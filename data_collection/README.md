@@ -49,14 +49,18 @@ code can share the same canonical dataset without depending on one another.
 1. Open the popup and turn on **Collection mode**.
 2. Browse YouTube normally. Each standard `/watch?v=...` visit is recorded, including YouTube's in-page navigation.
 3. Return to the popup to view the count and videos.
-4. Use **Copy URLs**, **Export TXT** for the import inbox, or **Export JSON** to
-   download a complete `sources.json` snapshot.
+4. Use **Export TXT**. It opens the browser's normal Save As dialog; select this
+   project's `data_collection/inbox/` directory.
 
 Video IDs are used for deduplication. URLs are canonicalized to `https://www.youtube.com/watch?v=VIDEO_ID`, so playlist, timestamp, and tracking parameters do not create duplicates. Turning collection mode on while already viewing a video records it too.
 
-## Storage and export
+## Extension storage and transfer
 
-Mode and records are stored in the browser profile with `chrome.storage.local`, surviving tab closures and browser restarts. Nothing is uploaded. Exports contain `schemaVersion`, `source`, `exportedAt`, and a `videos` array. Each video contains `videoId`, canonical `url`, `collectedAt`, a best-effort optional `title`, and a `pending` processing status.
+Mode and records are stored in the browser profile with `chrome.storage.local`,
+surviving tab closures and browser restarts. Nothing is uploaded. TXT files
+contain one canonical YouTube URL per line, matching the inbox import format.
+The extension uses Chromium's user-initiated Save As picker; it has no
+unrestricted filesystem access and does not hardcode a destination.
 
 Clearing requires a second confirming click and removes videos only, leaving the mode setting unchanged.
 
@@ -76,8 +80,9 @@ The numbered menu provides:
 3. Extract rough challenges
 4. Review/clean challenges
 5. Export to Google Sheets
-6. Run full pipeline (1-5)
-7. Exit
+6. Run data collection pipeline (1-3)
+7. Run full pipeline
+8. Exit
 ```
 
 The menu calls the same reusable functions as the individual phase scripts; it
@@ -107,9 +112,8 @@ Copy one or more `.txt` files into `data_collection/inbox/`. Files may contain:
 - `youtu.be/...` URLs; or
 - bare 11-character YouTube IDs, one per line.
 
-The extension's **Export TXT** output can be moved directly into the inbox;
-**Copy URLs** can also be pasted into a text file. Run the import independently
-with:
+The extension's **Export TXT** output can be saved directly into the inbox. Run
+the import independently with:
 
 ```powershell
 python data_collection/scripts/import_sources.py
@@ -124,7 +128,7 @@ sources are also retained for inspection.
 
 ## Acquire transcripts (Phase 2)
 
-Place the extension export at `data/sources.json`, then run:
+After importing the extension's TXT file into `data/sources.json`, run:
 
 ```powershell
 python data_collection/scripts/acquire_transcripts.py --input data/sources.json
@@ -304,9 +308,19 @@ omitted from the collaboration sheet. Each run clears and replaces the
 generated worksheet contents, so it cannot append duplicate rows. The header is
 bold and frozen. If the configured worksheet does not exist, it is created.
 
+## Run the data-collection-only pipeline
+
+Choose option 6 in the central CLI to run only the automatic collection stages:
+
+1. Import all available inbox files.
+2. Acquire only missing transcripts.
+3. Create only missing rough challenge records.
+
+It then stops without starting interactive review or Google Sheets export.
+
 ## Run the full pipeline
 
-Choose option 6 in the central CLI. It runs, in order:
+Choose option 7 in the central CLI. It runs, in order:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.

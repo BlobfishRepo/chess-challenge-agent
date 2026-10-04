@@ -81,13 +81,17 @@ def run_export() -> None:
     )
 
 
-def run_pipeline() -> None:
+def run_data_collection_pipeline() -> None:
     print("\nPhase 1: Import collected sources")
     run_import()
     print("\nPhase 2: Acquire transcripts")
     run_acquisition()
     print("\nPhase 3: Extract rough challenges")
     run_extraction()
+
+
+def run_pipeline() -> None:
+    run_data_collection_pipeline()
     print("\nPhase 4: Review/clean challenges")
     run_review()
     print("\nPhase 5: Export to Google Sheets")
@@ -101,7 +105,8 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "3": run_extraction,
         "4": run_review,
         "5": run_export,
-        "6": run_pipeline,
+        "6": run_data_collection_pipeline,
+        "7": run_pipeline,
     }
     while True:
         print(
@@ -111,20 +116,21 @@ def main(input_func: Callable[[str], str] = input) -> int:
             "3. Extract rough challenges\n"
             "4. Review/clean challenges\n"
             "5. Export to Google Sheets\n"
-            "6. Run full pipeline (1-5)\n"
-            "7. Exit"
+            "6. Run data collection pipeline (1-3)\n"
+            "7. Run full pipeline\n"
+            "8. Exit"
         )
         try:
             choice = input_func("Select an option: ").strip()
         except (EOFError, KeyboardInterrupt):
             print("\nExiting.")
             return 0
-        if choice == "7":
+        if choice == "8":
             print("Exiting.")
             return 0
         action = actions.get(choice)
         if action is None:
-            print("Please enter a number from 1 to 7.")
+            print("Please enter a number from 1 to 8.")
             continue
         try:
             action()

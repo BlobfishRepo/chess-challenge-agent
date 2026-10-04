@@ -2,8 +2,7 @@ const DEFAULT_STATE = { collectionMode: false, videos: [] };
 const elements = {
   mode: document.querySelector("#mode"), modeLabel: document.querySelector("#mode-label"),
   count: document.querySelector("#count"), empty: document.querySelector("#empty"),
-  videos: document.querySelector("#videos"), copy: document.querySelector("#copy"),
-  exportText: document.querySelector("#export-text"), export: document.querySelector("#export"),
+  videos: document.querySelector("#videos"), exportText: document.querySelector("#export-text"),
   clear: document.querySelector("#clear"),
   status: document.querySelector("#status")
 };
@@ -24,9 +23,7 @@ function render() {
   elements.modeLabel.className = enabled ? "mode-on" : "mode-off";
   elements.count.textContent = `${videos.length} ${videos.length === 1 ? "video" : "videos"} collected`;
   elements.empty.hidden = videos.length > 0;
-  elements.copy.disabled = videos.length === 0;
   elements.exportText.disabled = videos.length === 0;
-  elements.export.disabled = videos.length === 0;
   elements.clear.disabled = videos.length === 0;
   elements.videos.replaceChildren(...videos.map((video) => {
     const item = document.createElement("li");
@@ -55,42 +52,27 @@ elements.mode.addEventListener("change", async () => {
   render();
 });
 
-elements.copy.addEventListener("click", async () => {
+elements.exportText.addEventListener("click", async () => {
+  if (typeof window.showSaveFilePicker !== "function") {
+    setStatus("Save As is not supported by this browser.");
+    return;
+  }
+
   try {
-    await navigator.clipboard.writeText(videos.map((video) => video.url).join("\n"));
-    setStatus("URLs copied to clipboard.");
-  } catch { setStatus("Could not access the clipboard."); }
-});
-
-elements.exportText.addEventListener("click", () => {
-  const blob = new Blob([`${videos.map((video) => video.url).join("\n")}\n`], {
-    type: "text/plain"
-  });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `collected-youtube-urls-${new Date().toISOString().slice(0, 10)}.txt`;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  setStatus("Text export created.");
-});
-
-elements.export.addEventListener("click", () => {
-  const exportVideos = videos.map((video) => ({ ...video, status: video.status || "pending" }));
-  const payload = {
-    schemaVersion: 1,
-    source: "Chess Simp",
-    exportedAt: new Date().toISOString(),
-    videos: exportVideos
-  };
-  const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "sources.json";
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  setStatus("JSON export created.");
+    const handle = await window.showSaveFilePicker({
+      suggestedName: `collected-youtube-urls-${new Date().toISOString().slice(0, 10)}.txt`,
+      types: [{
+        description: "Text files",
+        accept: { "text/plain": [".txt"] }
+      }]
+    });
+    const writable = await handle.createWritable();
+    await writable.write(`${videos.map((video) => video.url).join("\n")}\n`);
+    await writable.close();
+    setStatus("Text export saved.");
+  } catch (error) {
+    if (error?.name !== "AbortError") setStatus("Text export could not be saved.");
+  }
 });
 
 elements.clear.addEventListener("click", async () => {
