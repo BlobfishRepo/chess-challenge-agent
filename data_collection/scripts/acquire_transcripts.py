@@ -28,8 +28,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("data/transcripts.json"),
-        help="Raw transcript store (default: data/transcripts.json)",
+        default=Path("data/raw_transcripts.json"),
+        help="Raw transcript store (default: data/raw_transcripts.json)",
     )
     parser.add_argument(
         "--seconds", type=float, default=60.0, help="Opening time range to retain (default: 60)"
@@ -69,4 +69,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

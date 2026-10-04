@@ -1,13 +1,15 @@
 # Chess Challenge Data Collection
 
-This project currently provides two phases of a data-collection pipeline for
+This project currently provides three phases of a data-collection pipeline for
 natural-language chess challenges:
 
 1. A Chrome/Chromium extension for manually collecting YouTube sources.
 2. A Python CLI for acquiring approximately the first 60 seconds of raw,
    timestamped transcript from those sources.
+3. A deterministic Python CLI that mechanically joins transcript segments into
+   rough, human-readable challenge records.
 
-It does not identify, rewrite, normalize, or classify challenges.
+It does not use an LLM or semantically rewrite, classify, or validate challenges.
 
 ## Project structure
 
@@ -16,7 +18,7 @@ data/                         Shared dataset interface at the repository root
 data_collection/
     README.md                 Data-collection documentation
     extension/                Manifest V3 browser extension
-    scripts/                  Transcript acquisition CLI
+    scripts/                  Transcript acquisition and rough extraction CLIs
     transcript_pipeline/      Parsing, storage, and replaceable backends
     tests/                    Offline unit tests
     requirements.txt          Runtime dependency
@@ -77,7 +79,7 @@ python data_collection/scripts/acquire_transcripts.py --input data/sources.json
 Useful options:
 
 ```text
---output data/transcripts.json  Raw transcript destination (the default)
+--output data/raw_transcripts.json  Raw transcript destination (the default)
 --seconds 60                    Opening time range to retain
 --reprocess                     Replace existing successful records
 ```
@@ -97,11 +99,51 @@ To exclude a video, set its `status` to `excluded` in `data/sources.json`.
 Failures remain pending and gain a `lastError` object. This permits a later run
 to retry transient failures. Invalid records are reported and left unchanged.
 
-Raw results are stored separately in `data/transcripts.json`. Each unique video
-ID has at most one record containing the canonical URL, caption/STT method,
-language metadata when available, requested time range, acquisition time, and
-timestamped segments. Writes are atomic. A normal rerun skips existing results;
-`--reprocess` replaces them rather than appending duplicates.
+Raw results are stored separately in `data/raw_transcripts.json`. Each unique
+video ID has at most one record containing the canonical URL, caption/STT
+method, language metadata when available, requested time range, acquisition
+time, and timestamped segments. Writes are atomic. A normal rerun skips existing
+results; `--reprocess` replaces them rather than appending duplicates.
+
+## Extract rough challenges
+
+After transcript acquisition, run:
+
+```powershell
+python data_collection/scripts/extract_rough_challenges.py
+```
+
+The defaults are equivalent to:
+
+```powershell
+python data_collection/scripts/extract_rough_challenges.py `
+  --input data/raw_transcripts.json `
+  --sources data/sources.json `
+  --output data/challenges.json
+```
+
+Phase 3 performs no network requests and requires no additional dependencies.
+For each non-excluded transcript it:
+
+- joins segment text with spaces;
+- normalizes repeated whitespace;
+- removes standalone caption-only markers such as `[Music]` and `[Applause]`;
+- retains all other speech from the acquired window, including gameplay or
+  boilerplate after the challenge statement.
+
+New records receive the next unused stable ID (`CH000001`, `CH000002`, and so
+on), `challengeText: null`, and `isValidated: false`. The source video ID is
+stored as `sourceVideoId` so reruns can reliably avoid duplicates. Existing IDs
+are never renumbered.
+
+A normal rerun skips videos already represented in `data/challenges.json`. Use
+`--reprocess` to refresh only their `roughText` and source provenance without
+changing IDs or overwriting future human-edited `challengeText` and
+`isValidated` fields. Excluded sources are always skipped. Malformed transcript
+records produce warnings while remaining records continue processing.
+
+`data/raw_transcripts.json` is treated as read-only provenance by Phase 3 and
+is never replaced or modified.
 
 ## Local speech-to-text fallback
 

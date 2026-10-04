@@ -8,14 +8,17 @@ from .backends import (
     YouTubeCaptionBackend,
 )
 from .pipeline import ProcessingSummary, process_sources
+from .rough_challenges import ExtractionSummary, build_rough_text, extract_rough_challenges
 
 __all__ = [
     "CaptionsUnavailableError",
+    "ExtractionSummary",
     "LocalSpeechToTextBackend",
     "ProcessingSummary",
     "TranscriptAcquisitionError",
     "TranscriptResult",
     "YouTubeCaptionBackend",
+    "build_rough_text",
+    "extract_rough_challenges",
     "process_sources",
 ]
-
