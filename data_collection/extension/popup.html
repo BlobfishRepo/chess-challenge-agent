@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Challenge Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div><h1>Challenge Collection</h1><p id="count">0 videos collected</p></div>
+    <label class="switch" aria-label="Toggle collection mode">
+      <input id="mode" type="checkbox"><span class="slider"></span>
+    </label>
+  </header>
+  <div id="mode-label" class="mode-off">Collection mode is OFF</div>
+  <main><p id="empty">No videos collected yet.</p><ol id="videos" aria-label="Collected videos"></ol></main>
+  <footer>
+    <button id="copy" type="button">Copy URLs</button>
+    <button id="export" type="button">Export JSON</button>
+    <button id="clear" class="danger" type="button">Clear Collection</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
+
