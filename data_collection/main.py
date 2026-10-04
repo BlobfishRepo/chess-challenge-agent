@@ -12,6 +12,11 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from data_collection.challenge_review import review_pending_challenges  # noqa: E402
+from data_collection.google_sheets_export import (  # noqa: E402
+    SheetsExportError,
+    export_challenges_to_sheets,
+    load_export_config,
+)
 from data_collection.source_import import import_source_files  # noqa: E402
 from data_collection.transcript_pipeline.backends import (  # noqa: E402
     TranscriptAcquisitionError,
@@ -67,6 +72,15 @@ def run_review() -> None:
     )
 
 
+def run_export() -> None:
+    config = load_export_config()
+    summary = export_challenges_to_sheets(CHALLENGES_PATH, config)
+    print(
+        f"Exported {summary.records_exported} challenge records to Google Sheets "
+        f"worksheet {summary.worksheet_title!r}."
+    )
+
+
 def run_pipeline() -> None:
     print("\nPhase 1: Import collected sources")
     run_import()
@@ -76,6 +90,8 @@ def run_pipeline() -> None:
     run_extraction()
     print("\nPhase 4: Review/clean challenges")
     run_review()
+    print("\nPhase 5: Export to Google Sheets")
+    run_export()
 
 
 def main(input_func: Callable[[str], str] = input) -> int:
@@ -84,7 +100,8 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "2": run_acquisition,
         "3": run_extraction,
         "4": run_review,
-        "5": run_pipeline,
+        "5": run_export,
+        "6": run_pipeline,
     }
     while True:
         print(
@@ -93,24 +110,25 @@ def main(input_func: Callable[[str], str] = input) -> int:
             "2. Acquire transcripts\n"
             "3. Extract rough challenges\n"
             "4. Review/clean challenges\n"
-            "5. Run pipeline\n"
-            "6. Exit"
+            "5. Export to Google Sheets\n"
+            "6. Run full pipeline (1-5)\n"
+            "7. Exit"
         )
         try:
             choice = input_func("Select an option: ").strip()
         except (EOFError, KeyboardInterrupt):
             print("\nExiting.")
             return 0
-        if choice == "6":
+        if choice == "7":
             print("Exiting.")
             return 0
         action = actions.get(choice)
         if action is None:
-            print("Please enter a number from 1 to 6.")
+            print("Please enter a number from 1 to 7.")
             continue
         try:
             action()
-        except (DataFormatError, TranscriptAcquisitionError, OSError) as error:
+        except (DataFormatError, SheetsExportError, TranscriptAcquisitionError, OSError) as error:
             print(f"Error: {error}", file=sys.stderr)
 
 

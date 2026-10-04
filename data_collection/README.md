@@ -1,6 +1,6 @@
 # Chess Challenge Data Collection
 
-This project currently provides four phases of a data-collection pipeline for
+This project currently provides five phases of a data-collection pipeline for
 natural-language chess challenges:
 
 1. A Chrome/Chromium extension for manually collecting YouTube sources.
@@ -10,6 +10,8 @@ natural-language chess challenges:
    rough, human-readable challenge records.
 4. An interactive batch reviewer for manually cleaning and including, excluding,
    or deferring pending challenges.
+5. A one-way, deterministic export of the canonical challenge dataset to a
+   shared Google Sheets worksheet.
 
 It does not use an LLM or automatically rewrite, classify, or validate challenges;
 validation occurs only through the Phase 4 human review.
@@ -27,6 +29,7 @@ data_collection/
     transcript_pipeline/      Parsing, storage, and replaceable backends
     tests/                    Offline unit tests
     requirements.txt          Runtime dependency
+    google_sheets.example.json  Safe local configuration template
 ```
 
 All data-collection tooling lives under `data_collection/`. The root-level
@@ -72,14 +75,15 @@ The numbered menu provides:
 2. Acquire transcripts
 3. Extract rough challenges
 4. Review/clean challenges
-5. Run pipeline
-6. Exit
+5. Export to Google Sheets
+6. Run full pipeline (1-5)
+7. Exit
 ```
 
 The menu calls the same reusable functions as the individual phase scripts; it
 does not maintain a separate implementation.
 
-## Install transcript acquisition
+## Install Python dependencies
 
 Python 3.10 or newer is recommended. From the repository root:
 
@@ -89,11 +93,11 @@ python -m venv .venv
 python -m pip install -r data_collection/requirements.txt
 ```
 
-The only runtime dependency is
-[`youtube-transcript-api`](https://github.com/jdepoix/youtube-transcript-api).
-It retrieves manual or automatically generated YouTube captions without an API
-key. It uses an undocumented YouTube endpoint, so transient blocking or future
-YouTube changes are possible.
+The dependencies include
+[`youtube-transcript-api`](https://github.com/jdepoix/youtube-transcript-api)
+for captions and the official Google API Python client/authentication libraries
+for Sheets export. Caption retrieval uses an undocumented YouTube endpoint, so
+transient blocking or future YouTube changes are possible.
 
 ## Import collected sources
 
@@ -225,17 +229,95 @@ displayed. Enter `:quit` at the cleaned-text prompt, `q` at the status prompt,
 or press Ctrl+C to stop without losing previously completed reviews. Phase 4
 never changes `roughText`, source metadata, or challenge IDs.
 
+## Export to Google Sheets (Phase 5)
+
+`data/challenges.json` remains the canonical dataset. Export is strictly
+one-way: the tool never reads spreadsheet rows back into JSON.
+
+### Google Cloud and spreadsheet setup
+
+1. Create or select a project in the
+   [Google Cloud console](https://console.cloud.google.com/).
+2. Open **APIs & Services > Library**, find **Google Sheets API**, and enable it
+   for that project.
+3. Open **IAM & Admin > Service Accounts**, create a service account, and note
+   its email address. No interactive end-user OAuth client is required.
+4. Open the service account, choose **Keys > Add key > Create new key > JSON**,
+   and download the key. Treat it as a secret.
+5. Create or open the target spreadsheet. Click **Share**, add the service-account
+   email from the key's `client_email` field, and grant it **Editor** access.
+6. Copy the spreadsheet ID from its URL—the text between `/d/` and `/edit`.
+
+Keep the key under the ignored `data_collection/credentials/` directory or
+another secure location. Never commit or share it.
+
+### Local configuration
+
+Copy the safe template:
+
+```powershell
+Copy-Item data_collection/google_sheets.example.json `
+  data_collection/google_sheets.local.json
+```
+
+Edit the ignored local file:
+
+```json
+{
+  "spreadsheetId": "YOUR_SPREADSHEET_ID",
+  "credentialsPath": "credentials/google-sheets-service-account.json",
+  "worksheetTitle": "Challenges"
+}
+```
+
+Relative credential paths are resolved from `data_collection/`. Both the local
+configuration and `data_collection/credentials/` are ignored by Git.
+
+Environment variables can be used instead:
+
+```powershell
+$env:CHESS_SHEETS_SPREADSHEET_ID = "YOUR_SPREADSHEET_ID"
+$env:GOOGLE_APPLICATION_CREDENTIALS = "C:\secure\google-service-account.json"
+$env:CHESS_SHEETS_WORKSHEET = "Challenges" # optional
+```
+
+Environment variables take precedence over local configuration.
+
+### Run the export
+
+Choose option 5 in the central CLI or run:
+
+```powershell
+python data_collection/scripts/export_google_sheets.py
+```
+
+The exporter includes every challenge—pending, included, excluded, validated,
+and unvalidated—with these columns:
+
+```text
+Challenge ID | Challenge Text | Review Status | Validated | Source | Source URL
+```
+
+Records without `reviewStatus` export as `pending`. Rows are sorted by stable
+Challenge ID. `roughText` stays only in the canonical JSON and is intentionally
+omitted from the collaboration sheet. Each run clears and replaces the
+generated worksheet contents, so it cannot append duplicate rows. The header is
+bold and frozen. If the configured worksheet does not exist, it is created.
+
 ## Run the full pipeline
 
-Choose option 5 in the central CLI. It runs, in order:
+Choose option 6 in the central CLI. It runs, in order:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
 3. Create only missing rough challenge records.
 4. Start the pending challenge reviewer.
+5. Export the current challenge dataset to Google Sheets.
 
 The existing idempotency checks remain active, so already processed sources,
-transcripts, and challenge records are skipped rather than regenerated.
+transcripts, and challenge records are skipped rather than regenerated. If the
+reviewer is quit early, all prior review decisions remain saved and the current
+partially reviewed dataset is still exported.
 
 ## Local speech-to-text fallback
 
@@ -250,7 +332,7 @@ and a heavyweight transcription model are intentionally not bundled yet.
 
 Parsing, atomic storage, import deletion safety, deduplication, transcript
 upserts, exclusions, resume/reprocess behavior, and all Phase 4 review outcomes
-are tested without network access:
+and deterministic Sheets synchronization are tested without network access:
 
 ```powershell
 python -m unittest discover -s data_collection/tests -v
