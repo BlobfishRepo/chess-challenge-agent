@@ -5,7 +5,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_collection.transcript_pipeline.backends import TranscriptResult
+from data_collection.transcript_pipeline.backends import (
+    CaptionsUnavailableError,
+    TranscriptResult,
+    YouTubeBlockedError,
+)
 from data_collection.transcript_pipeline.pipeline import process_sources
 
 
@@ -72,6 +76,84 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(summary.processed, 1)
             self.assertEqual(backend.calls, 1)
             self.assertEqual(len(json.loads(output.read_text())["transcripts"]), 1)
+
+    def test_request_limit_and_delay_apply_only_to_new_caption_requests(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "sources.json"
+            output = root / "transcripts.json"
+            sources.write_text(json.dumps([
+                {"videoId": "abcdefghijk"},
+                {"videoId": "lmnopqrstuv"},
+                {"videoId": "zyxwvutsrqp"},
+            ]))
+            delays = []
+            backend = FakeCaptionBackend()
+            summary = process_sources(
+                sources, output, backend,
+                max_caption_requests=2,
+                min_delay_seconds=5,
+                max_delay_seconds=10,
+                random_uniform=lambda low, high: 7.5,
+                sleep=delays.append,
+                report=lambda _message: None,
+            )
+            self.assertEqual(summary.processed, 2)
+            self.assertEqual(summary.caption_requests, 2)
+            self.assertTrue(summary.request_limit_reached)
+            self.assertEqual(delays, [7.5])
+
+    def test_ip_block_stops_run_without_requesting_remaining_sources(self) -> None:
+        class BlockedBackend(FakeCaptionBackend):
+            def fetch(self, source, limit_seconds):
+                self.calls += 1
+                raise YouTubeBlockedError("blocked")
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "sources.json"
+            output = root / "transcripts.json"
+            sources.write_text(json.dumps([
+                {"videoId": "abcdefghijk"}, {"videoId": "lmnopqrstuv"}
+            ]))
+            backend = BlockedBackend()
+            summary = process_sources(
+                sources, output, backend, sleep=lambda _delay: None, report=lambda _message: None
+            )
+            self.assertTrue(summary.blocked)
+            self.assertEqual(backend.calls, 1)
+            records = json.loads(sources.read_text())
+            self.assertEqual(records[0]["lastError"]["kind"], "ip_blocked")
+            self.assertNotIn("lastError", records[1])
+
+    def test_caption_unavailable_uses_stt_result(self) -> None:
+        class MissingCaptions(FakeCaptionBackend):
+            def fetch(self, source, limit_seconds):
+                self.calls += 1
+                raise CaptionsUnavailableError("none")
+
+        class FakeStt:
+            def transcribe(self, source, limit_seconds):
+                return TranscriptResult(
+                    method="audio_whisper",
+                    language="English",
+                    language_code="en",
+                    is_generated=True,
+                    segments=[{"startSeconds": 0.0, "durationSeconds": 1.0, "text": "speech"}],
+                )
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "sources.json"
+            output = root / "transcripts.json"
+            sources.write_text(json.dumps([{"videoId": "abcdefghijk"}]))
+            summary = process_sources(
+                sources, output, MissingCaptions(), local_stt_backend=FakeStt(),
+                report=lambda _message: None,
+            )
+            record = json.loads(output.read_text())["transcripts"][0]
+            self.assertEqual(summary.processed, 1)
+            self.assertEqual(record["method"], "audio_whisper")
 
 
 if __name__ == "__main__":

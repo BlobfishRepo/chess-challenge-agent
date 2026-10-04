@@ -36,7 +36,7 @@ class ChallengeReviewTests(unittest.TestCase):
 
             summary = review_pending_challenges(
                 path,
-                input_func=response_input(["clean one", "1", "", "2", "draft three", "3"]),
+                input_func=response_input(["clean one", "", "", "2", "draft three", "3"]),
                 report=lambda _message: None,
             )
 
@@ -52,6 +52,24 @@ class ChallengeReviewTests(unittest.TestCase):
             self.assertEqual(records[2]["reviewStatus"], "pending")
             self.assertFalse(records[2]["isValidated"])
             self.assertNotIn("challengeText", records[3])
+
+    def test_empty_status_response_defaults_to_included(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "challenges.json"
+            path.write_text(
+                json.dumps([{"challengeId": "CH000001", "roughText": "rough", "sourceUrl": "url"}]),
+                encoding="utf-8",
+            )
+
+            review_pending_challenges(
+                path,
+                input_func=response_input(["clean challenge", ""]),
+                report=lambda _message: None,
+            )
+
+            record = json.loads(path.read_text(encoding="utf-8"))[0]
+            self.assertEqual(record["reviewStatus"], "included")
+            self.assertTrue(record["isValidated"])
 
     def test_quit_keeps_previously_saved_review(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

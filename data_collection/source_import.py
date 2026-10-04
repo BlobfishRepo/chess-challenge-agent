@@ -16,6 +16,7 @@ from .transcript_pipeline.storage import (
     normalize_source,
     video_id_from_url,
 )
+from .terminal import success, warning
 
 URL_PATTERN = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 BARE_ID_PATTERN = re.compile(r"^\s*([A-Za-z0-9_-]{11})\s*$", re.MULTILINE)
@@ -67,7 +68,7 @@ def import_source_files(
     files = sorted(path for path in inbox_path.iterdir() if path.is_file() and path.suffix.lower() == ".txt")
     summary.files_discovered = len(files)
     if not files:
-        report(f"No .txt files found in {inbox_path}.")
+        report(f"{warning('[SKIP]')} No .txt files found in {inbox_path}.")
         return summary
 
     sources = load_source_document(source_path)
@@ -75,7 +76,7 @@ def import_source_files(
     for index, raw_source in enumerate(sources.records):
         source, problem = normalize_source(dict(raw_source) if isinstance(raw_source, dict) else raw_source)
         if problem:
-            report(f"source record {index}: warning: {problem}")
+            report(f"{warning('[WARN]')} source record {index}: {problem}")
             continue
         assert source is not None
         known_ids.add(source["videoId"])
@@ -86,7 +87,7 @@ def import_source_files(
             video_ids = extract_video_ids(text)
             if not video_ids:
                 summary.failed_files += 1
-                report(f"{path.name}: no valid YouTube URLs or video IDs; file retained")
+                report(f"{warning('[WARN]')} {path.name}: no valid YouTube URLs or video IDs; file retained")
                 continue
 
             file_added = 0
@@ -127,17 +128,17 @@ def import_source_files(
             except OSError as error:
                 summary.failed_files += 1
                 report(
-                    f"{path.name}: sources saved, but imported file could not be deleted and was retained: {error}"
+                    f"{warning('[WARN]')} {path.name}: sources saved, but imported file could not be deleted and was retained: {error}"
                 )
             else:
                 summary.files_imported += 1
                 report(
-                    f"{path.name}: discovered={len(video_ids)}, added={file_added}, "
+                    f"{success('[OK]')} {path.name}: discovered={len(video_ids)}, added={file_added}, "
                     f"duplicates={file_duplicates}; imported file deleted"
                 )
         except (OSError, UnicodeError, ValueError) as error:
             summary.failed_files += 1
-            report(f"{path.name}: import failed; file retained: {error}")
+            report(f"{warning('[WARN]')} {path.name}: import failed; file retained: {error}")
 
     return summary
 
@@ -155,7 +156,7 @@ def export_known_video_ids(
         source, problem = normalize_source(dict(raw_source) if isinstance(raw_source, dict) else raw_source)
         if problem:
             malformed += 1
-            report(f"source record {index}: warning: {problem}")
+            report(f"{warning('[WARN]')} source record {index}: {problem}")
             continue
         assert source is not None
         video_ids.add(source["videoId"])

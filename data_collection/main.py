@@ -12,13 +12,16 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from data_collection.challenge_review import review_pending_challenges  # noqa: E402
+from data_collection.dataset_status import calculate_dataset_status, format_dataset_status  # noqa: E402
 from data_collection.google_sheets_export import (  # noqa: E402
     SheetsExportError,
     export_challenges_to_sheets,
     load_export_config,
 )
 from data_collection.source_import import export_known_video_ids, import_source_files  # noqa: E402
+from data_collection.terminal import error as error_text, heading, success, warning  # noqa: E402
 from data_collection.transcript_pipeline.backends import (  # noqa: E402
+    AudioWhisperBackend,
     TranscriptAcquisitionError,
     YouTubeCaptionBackend,
 )
@@ -38,8 +41,9 @@ KNOWN_VIDEOS_PATH = REPOSITORY_ROOT / "data_collection" / "known_videos.txt"
 
 def run_import() -> None:
     summary = import_source_files(INBOX_DIR, SOURCES_PATH)
+    prefix = warning("[WARN]") if summary.failed_files else success("[OK]")
     print(
-        f"Import summary: files={summary.files_discovered}, imported={summary.files_imported}, "
+        f"{prefix} Import summary: files={summary.files_discovered}, imported={summary.files_imported}, "
         f"discovered={summary.sources_discovered}, added={summary.added}, "
         f"duplicates={summary.duplicates}, failed={summary.failed_files}"
     )
@@ -48,7 +52,7 @@ def run_import() -> None:
 
 def run_known_video_export() -> None:
     summary = export_known_video_ids(SOURCES_PATH, KNOWN_VIDEOS_PATH)
-    print(f"Exported {summary.exported} known video IDs to {summary.output_path}.")
+    print(f"{success('[OK]')} Exported {summary.exported} known video IDs to {summary.output_path}.")
 
 
 def run_acquisition() -> None:
@@ -56,25 +60,29 @@ def run_acquisition() -> None:
         SOURCES_PATH,
         TRANSCRIPTS_PATH,
         YouTubeCaptionBackend(),
+        local_stt_backend=AudioWhisperBackend(),
     )
+    prefix = warning("[WARN]") if summary.failed or summary.malformed else success("[OK]")
     print(
-        f"Transcript summary: processed={summary.processed}, skipped={summary.skipped}, "
+        f"{prefix} Transcript summary: processed={summary.processed}, skipped={summary.skipped}, "
         f"excluded={summary.excluded}, failed={summary.failed}, malformed={summary.malformed}"
     )
 
 
 def run_extraction() -> None:
     summary = extract_rough_challenges(TRANSCRIPTS_PATH, SOURCES_PATH, CHALLENGES_PATH)
+    prefix = warning("[WARN]") if summary.malformed else success("[OK]")
     print(
-        f"Extraction summary: created={summary.created}, updated={summary.updated}, "
+        f"{prefix} Extraction summary: created={summary.created}, updated={summary.updated}, "
         f"skipped={summary.skipped}, excluded={summary.excluded}, malformed={summary.malformed}"
     )
 
 
 def run_review() -> None:
     summary = review_pending_challenges(CHALLENGES_PATH)
+    prefix = warning("[WARN]") if summary.malformed or summary.pending else success("[OK]")
     print(
-        f"Review summary: included={summary.included}, excluded={summary.excluded}, "
+        f"{prefix} Review summary: included={summary.included}, excluded={summary.excluded}, "
         f"pending={summary.pending}, malformed={summary.malformed}"
     )
 
@@ -83,25 +91,30 @@ def run_export() -> None:
     config = load_export_config()
     summary = export_challenges_to_sheets(CHALLENGES_PATH, config)
     print(
-        f"Exported {summary.records_exported} challenge records to Google Sheets "
+        f"{success('[OK]')} Exported {summary.records_exported} challenge records to Google Sheets "
         f"worksheet {summary.worksheet_title!r}."
     )
 
 
+def run_dataset_status() -> None:
+    status = calculate_dataset_status(SOURCES_PATH, TRANSCRIPTS_PATH, CHALLENGES_PATH)
+    print(format_dataset_status(status))
+
+
 def run_data_collection_pipeline() -> None:
-    print("\nPhase 1: Import collected sources")
+    print("\n" + heading("[Phase 1] Importing collected sources"))
     run_import()
-    print("\nPhase 2: Acquire transcripts")
+    print("\n" + heading("[Phase 2] Acquiring transcripts"))
     run_acquisition()
-    print("\nPhase 3: Extract rough challenges")
+    print("\n" + heading("[Phase 3] Extracting rough challenges"))
     run_extraction()
 
 
 def run_pipeline() -> None:
     run_data_collection_pipeline()
-    print("\nPhase 4: Review/clean challenges")
+    print("\n" + heading("[Phase 4] Reviewing/cleaning challenges"))
     run_review()
-    print("\nPhase 5: Export to Google Sheets")
+    print("\n" + heading("[Phase 5] Exporting to Google Sheets"))
     run_export()
 
 
@@ -113,38 +126,40 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "4": run_known_video_export,
         "5": run_review,
         "6": run_export,
-        "7": run_data_collection_pipeline,
-        "8": run_pipeline,
+        "7": run_dataset_status,
+        "8": run_data_collection_pipeline,
+        "9": run_pipeline,
     }
     while True:
         print(
-            "\nChess Challenge Data Collection\n\n"
+            "\n" + heading("Chess Challenge Data Collection") + "\n\n"
             "1. Import collected sources\n"
             "2. Acquire transcripts\n"
             "3. Extract rough challenges\n"
             "4. Export known video IDs for extension\n"
             "5. Review/clean challenges\n"
             "6. Export to Google Sheets\n"
-            "7. Run data collection pipeline (1-4)\n"
-            "8. Run full pipeline\n"
-            "9. Exit"
+            "7. Show dataset status\n"
+            "8. Run data collection pipeline (1-4)\n"
+            "9. Run full pipeline\n"
+            "10. Exit"
         )
         try:
             choice = input_func("Select an option: ").strip()
         except (EOFError, KeyboardInterrupt):
             print("\nExiting.")
             return 0
-        if choice == "9":
+        if choice == "10":
             print("Exiting.")
             return 0
         action = actions.get(choice)
         if action is None:
-            print("Please enter a number from 1 to 9.")
+            print(warning("Please enter a number from 1 to 10."))
             continue
         try:
             action()
         except (DataFormatError, SheetsExportError, TranscriptAcquisitionError, OSError) as error:
-            print(f"Error: {error}", file=sys.stderr)
+            print(error_text(f"[ERROR] {error}", stream=sys.stderr), file=sys.stderr)
 
 
 if __name__ == "__main__":

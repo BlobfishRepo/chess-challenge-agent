@@ -15,6 +15,7 @@ from data_collection.transcript_pipeline.rough_challenges import (  # noqa: E402
     extract_rough_challenges,
 )
 from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.terminal import error as error_text, success  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -57,11 +58,11 @@ def main(argv: list[str] | None = None) -> int:
             reprocess=args.reprocess,
         )
     except (DataFormatError, OSError) as error:
-        print(f"error: {error}", file=sys.stderr)
+        print(error_text(f"[ERROR] {error}", stream=sys.stderr), file=sys.stderr)
         return 2
 
     print(
-        "Summary: "
+        f"{success('[OK]')} Summary: "
         f"created={summary.created}, updated={summary.updated}, skipped={summary.skipped}, "
         f"excluded={summary.excluded}, malformed={summary.malformed}"
     )

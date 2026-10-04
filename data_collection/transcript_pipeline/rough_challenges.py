@@ -16,6 +16,7 @@ from .storage import (
     read_json,
     video_id_from_url,
 )
+from ..terminal import success, warning
 
 CHALLENGE_ID_PATTERN = re.compile(r"^CH(\d{6,})$")
 WHITESPACE_PATTERN = re.compile(r"\s+")
@@ -87,7 +88,7 @@ def extract_rough_challenges(
     for index, raw_source in enumerate(source_document.records):
         source, problem = normalize_source(raw_source)
         if problem:
-            report(f"source record {index}: malformed: {problem}")
+            report(f"{warning('[WARN]')} source record {index}: malformed: {problem}")
             continue
         assert source is not None
         if source["status"] == "excluded":
@@ -103,7 +104,7 @@ def extract_rough_challenges(
     highest_id = 0
     for index, challenge in enumerate(challenges):
         if not isinstance(challenge, dict):
-            report(f"challenge record {index}: malformed: record is not an object")
+            report(f"{warning('[WARN]')} challenge record {index}: malformed: record is not an object")
             continue
         challenge_id = challenge.get("challengeId")
         if isinstance(challenge_id, str) and (match := CHALLENGE_ID_PATTERN.fullmatch(challenge_id)):
@@ -121,7 +122,7 @@ def extract_rough_challenges(
     for index, transcript in enumerate(transcript_document["transcripts"]):
         if not isinstance(transcript, dict):
             summary.malformed += 1
-            report(f"transcript record {index}: malformed: record is not an object")
+            report(f"{warning('[WARN]')} transcript record {index}: malformed: record is not an object")
             continue
         video_id = transcript.get("videoId")
         source_url = transcript.get("url")
@@ -129,28 +130,28 @@ def extract_rough_challenges(
             video_id = video_id_from_url(source_url)
         if not isinstance(video_id, str) or not VIDEO_ID_PATTERN.fullmatch(video_id):
             summary.malformed += 1
-            report(f"transcript record {index}: malformed: missing or invalid videoId/watch URL")
+            report(f"{warning('[WARN]')} transcript record {index}: malformed: missing or invalid videoId/watch URL")
             continue
         if video_id in seen_transcripts:
             summary.malformed += 1
-            report(f"{video_id}: duplicate raw transcript record skipped")
+            report(f"{warning('[SKIP]')} {video_id} — duplicate raw transcript record")
             continue
         seen_transcripts.add(video_id)
 
         if video_id in excluded_ids:
             summary.excluded += 1
-            report(f"{video_id}: excluded")
+            report(f"{warning('[SKIP]')} {video_id} — excluded")
             continue
 
         existing = existing_by_video.get(video_id)
         if existing is not None and not reprocess:
             summary.skipped += 1
-            report(f"{video_id}: challenge already exists")
+            report(f"{warning('[SKIP]')} {video_id} — challenge already exists")
             continue
 
         rough_text, warnings = build_rough_text(transcript.get("segments"))
-        for warning in warnings:
-            report(f"{video_id}: warning: {warning}")
+        for warning_message in warnings:
+            report(f"{warning('[WARN]')} {video_id} — {warning_message}")
         if rough_text is None:
             summary.malformed += 1
             continue
@@ -165,7 +166,7 @@ def extract_rough_challenges(
                 existing["source"] = source_name
             summary.updated += 1
             changed = True
-            report(f"{video_id}: rough text updated in {existing.get('challengeId', 'existing record')}")
+            report(f"{success('[OK]')} {video_id} — rough text updated in {existing.get('challengeId', 'existing record')}")
             continue
 
         highest_id += 1
@@ -183,7 +184,7 @@ def extract_rough_challenges(
         existing_by_video[video_id] = challenge
         summary.created += 1
         changed = True
-        report(f"{video_id}: created {challenge['challengeId']}")
+        report(f"{success('[OK]')} {video_id} — created {challenge['challengeId']}")
 
     if changed:
         atomic_write_json(challenge_path, challenges)

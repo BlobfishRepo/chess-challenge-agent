@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .transcript_pipeline.storage import DataFormatError, atomic_write_json, read_json
+from .terminal import heading, muted, success, warning
 
 VALID_REVIEW_STATUSES = {"pending", "included", "excluded"}
 
@@ -37,24 +38,22 @@ def review_pending_challenges(
     for index, challenge in enumerate(challenges):
         if not isinstance(challenge, dict):
             summary.malformed += 1
-            report(f"challenge record {index}: malformed: record is not an object")
+            report(f"{warning('[WARN]')} challenge record {index}: malformed: record is not an object")
             continue
         status = challenge.get("reviewStatus", "pending")
         if status not in VALID_REVIEW_STATUSES:
             summary.malformed += 1
-            report(
-                f"{challenge.get('challengeId', f'record {index}')}: malformed reviewStatus {status!r}; skipped"
-            )
+            report(f"{warning('[WARN]')} {challenge.get('challengeId', f'record {index}')}: malformed reviewStatus {status!r}; skipped")
             continue
         if status == "pending":
             pending_records.append(challenge)
 
     if not pending_records:
-        report("No pending challenges to review.")
+        report(f"{success('[OK]')} No pending challenges to review.")
         return summary
 
-    report(f"Pending challenges: {len(pending_records)}")
-    report("Enter :quit for challenge text or q for status to stop safely.")
+    report(heading(f"Pending challenges: {len(pending_records)}"))
+    report(muted("Enter :quit for challenge text or q for status to stop safely."))
 
     for position, challenge in enumerate(pending_records, start=1):
         challenge_id = challenge.get("challengeId")
@@ -62,12 +61,12 @@ def review_pending_challenges(
         source_url = challenge.get("sourceUrl")
         if not isinstance(challenge_id, str) or not isinstance(rough_text, str):
             summary.malformed += 1
-            report(f"challenge record {position}: malformed: missing challengeId or roughText; skipped")
+            report(f"{warning('[WARN]')} challenge record {position}: malformed: missing challengeId or roughText; skipped")
             continue
 
         report("")
         report("=" * min(width, 88))
-        report(f"[{position}/{len(pending_records)}] {challenge_id}")
+        report(heading(f"[{position}/{len(pending_records)}] {challenge_id}"))
         report("Rough transcript:")
         report(textwrap.fill(rough_text, width=max(width, 20)))
         report(f"Source: {source_url or '(unavailable)'}")
@@ -90,7 +89,7 @@ def review_pending_challenges(
             report("Review stopped. Previously completed reviews are saved.")
             break
         if status_choice == "included" and not cleaned_text:
-            report("Included challenges require non-blank cleaned text; this challenge remains pending.")
+            report(f"{warning('[WARN]')} Included challenges require non-blank cleaned text; this challenge remains pending.")
             challenge["challengeText"] = None
             challenge["reviewStatus"] = "pending"
             challenge["isValidated"] = False
@@ -111,7 +110,8 @@ def review_pending_challenges(
             summary.pending += 1
 
         atomic_write_json(challenge_path, challenges)
-        report(f"Saved {challenge_id} as {status_choice}.")
+        prefix = success("[OK]") if status_choice in {"included", "excluded"} else warning("[PENDING]")
+        report(f"{prefix} Saved {challenge_id} as {status_choice}.")
 
     return summary
 
@@ -120,11 +120,15 @@ def _prompt_status(input_func: Callable[[str], str], report: Any) -> str | None:
     choices = {"1": "included", "2": "excluded", "3": "pending"}
     while True:
         try:
-            value = input_func("Review status (1=included, 2=excluded, 3=pending, q=quit): ").strip().lower()
+            value = input_func(
+                "Review status (Enter/1=included, 2=excluded, 3=pending, q=quit): "
+            ).strip().lower()
         except (EOFError, KeyboardInterrupt):
             return None
         if value in {"q", ":quit"}:
             return None
+        if value == "":
+            return "included"
         if value in choices:
             return choices[value]
-        report("Please enter 1, 2, 3, or q.")
+        report(warning("Please press Enter for included, or enter 1, 2, 3, or q."))

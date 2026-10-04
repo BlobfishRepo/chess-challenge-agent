@@ -13,6 +13,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 from data_collection.source_import import export_known_video_ids  # noqa: E402
 from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.terminal import error as error_text, success  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -27,9 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         summary = export_known_video_ids(args.sources, args.output)
     except (DataFormatError, OSError) as error:
-        print(f"error: {error}", file=sys.stderr)
+        print(error_text(f"[ERROR] {error}", stream=sys.stderr), file=sys.stderr)
         return 2
-    print(f"Exported {summary.exported} known video IDs to {summary.output_path}.")
+    print(f"{success('[OK]')} Exported {summary.exported} known video IDs to {summary.output_path}.")
     return 1 if summary.malformed else 0
 
 

@@ -13,6 +13,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 from data_collection.challenge_review import review_pending_challenges  # noqa: E402
 from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.terminal import error as error_text, success  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -32,10 +33,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         summary = review_pending_challenges(args.input, width=max(args.width, 20))
     except (DataFormatError, OSError) as error:
-        print(f"error: {error}", file=sys.stderr)
+        print(error_text(f"[ERROR] {error}", stream=sys.stderr), file=sys.stderr)
         return 2
     print(
-        "Summary: "
+        f"{success('[OK]')} Summary: "
         f"included={summary.included}, excluded={summary.excluded}, "
         f"pending={summary.pending}, malformed={summary.malformed}"
     )
@@ -44,4 +45,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import os
+import tempfile
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Protocol
 
 
@@ -28,6 +31,13 @@ class CaptionsUnavailableError(TranscriptAcquisitionError):
         super().__init__(message, kind="captions_unavailable")
 
 
+class YouTubeBlockedError(TranscriptAcquisitionError):
+    """A run-wide YouTube/IP block; no more YouTube requests should be made."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, kind="ip_blocked")
+
+
 class LocalSpeechToTextBackend(Protocol):
     """Interface for a future backend that transcribes locally available audio.
 
@@ -47,6 +57,115 @@ class UnconfiguredLocalSpeechToTextBackend:
         )
 
 
+class AudioWhisperBackend:
+    """Download a short audio section with yt-dlp and transcribe it locally."""
+
+    def __init__(
+        self,
+        *,
+        model_size: str = "base.en",
+        device: str = "auto",
+        compute_type: str = "int8",
+    ) -> None:
+        self.model_size = model_size
+        self.device = device
+        self.compute_type = compute_type
+        self._model: Any | None = None
+
+    def transcribe(self, source: dict[str, Any], limit_seconds: float) -> TranscriptResult:
+        try:
+            from yt_dlp import YoutubeDL
+            from yt_dlp.utils import download_range_func
+        except ImportError as error:
+            raise TranscriptAcquisitionError(
+                "audio fallback requires yt-dlp; install data_collection/requirements-stt.txt",
+                kind="dependency_missing",
+            ) from error
+
+        with tempfile.TemporaryDirectory(prefix="chess-challenge-audio-") as directory:
+            output_template = str(Path(directory) / "audio.%(ext)s")
+            options = {
+                "format": "bestaudio/best",
+                "outtmpl": output_template,
+                "quiet": True,
+                "no_warnings": True,
+                "noplaylist": True,
+                "retries": 1,
+                "fragment_retries": 1,
+                "extractor_retries": 1,
+                "download_ranges": download_range_func(None, [(0.0, float(limit_seconds))]),
+                "force_keyframes_at_cuts": True,
+                "postprocessors": [
+                    {"key": "FFmpegExtractAudio", "preferredcodec": "wav"}
+                ],
+            }
+            try:
+                with YoutubeDL(options) as downloader:
+                    downloader.download([source["url"]])
+            except Exception as error:
+                message = _compact_error(error)
+                if _looks_like_youtube_block(error):
+                    raise YouTubeBlockedError(message) from error
+                raise TranscriptAcquisitionError(message, kind="audio_download_error") from error
+
+            audio_files = list(Path(directory).glob("*.wav"))
+            if not audio_files:
+                raise TranscriptAcquisitionError(
+                    "yt-dlp did not produce the expected WAV audio file",
+                    kind="audio_download_error",
+                )
+            model = self._load_model()
+            try:
+                segments_iter, info = model.transcribe(
+                    str(audio_files[0]),
+                    language="en",
+                    vad_filter=True,
+                )
+                segments = [
+                    {
+                        "startSeconds": float(segment.start),
+                        "durationSeconds": max(0.0, float(segment.end) - float(segment.start)),
+                        "text": str(segment.text).strip(),
+                    }
+                    for segment in segments_iter
+                    if float(segment.start) < limit_seconds and str(segment.text).strip()
+                ]
+            except Exception as error:
+                raise TranscriptAcquisitionError(
+                    _compact_error(error), kind="speech_to_text_error"
+                ) from error
+            if not segments:
+                raise TranscriptAcquisitionError(
+                    "Whisper found no spoken segments in the requested time range",
+                    kind="speech_to_text_empty",
+                )
+            language = getattr(info, "language", None) or "en"
+            return TranscriptResult(
+                method="audio_whisper",
+                segments=segments,
+                language="English" if language == "en" else language,
+                language_code=language,
+                is_generated=True,
+            )
+
+    def _load_model(self) -> Any:
+        if self._model is None:
+            try:
+                from faster_whisper import WhisperModel
+            except ImportError as error:
+                raise TranscriptAcquisitionError(
+                    "audio fallback requires faster-whisper; install data_collection/requirements-stt.txt",
+                    kind="dependency_missing",
+                ) from error
+            self._model = WhisperModel(
+                self.model_size,
+                device=self.device,
+                compute_type=self.compute_type,
+                download_root=os.environ.get("CHESS_WHISPER_MODEL_DIR"),
+            )
+        return self._model
+
+
 class YouTubeCaptionBackend:
     """Caption adapter; all third-party API details are contained here."""
 
@@ -57,12 +176,10 @@ class YouTubeCaptionBackend:
         "VideoUnavailable",
         "VideoUnplayable",
     }
+    _BLOCK_ERRORS = {"IpBlocked", "RequestBlocked", "TooManyRequests"}
     _TRANSIENT_ERRORS = {
         "CouldNotRetrieveTranscript",
         "FailedToCreateConsentCookie",
-        "IpBlocked",
-        "RequestBlocked",
-        "TooManyRequests",
         "YouTubeRequestFailed",
     }
 
@@ -103,6 +220,8 @@ class YouTubeCaptionBackend:
                 raise CaptionsUnavailableError(message) from error
             if name in self._VIDEO_ERRORS:
                 raise TranscriptAcquisitionError(message, kind="video_unavailable") from error
+            if name in self._BLOCK_ERRORS or _looks_like_youtube_block(error):
+                raise YouTubeBlockedError(message) from error
             kind = "transient" if name in self._TRANSIENT_ERRORS else "caption_error"
             raise TranscriptAcquisitionError(message, kind=kind) from error
 
@@ -132,3 +251,20 @@ class YouTubeCaptionBackend:
 def _compact_error(error: Exception) -> str:
     message = " ".join(str(error).split())
     return message[:500] or type(error).__name__
+
+
+def _looks_like_youtube_block(error: Exception) -> bool:
+    name = type(error).__name__.lower()
+    message = str(error).lower()
+    signals = (
+        "requestblocked",
+        "ipblocked",
+        "too many requests",
+        "http error 429",
+        "status code 429",
+        "http error 403",
+        "confirm you're not a bot",
+        "sign in to confirm you’re not a bot",
+        "sign in to confirm you're not a bot",
+    )
+    return "blocked" in name or any(signal in message for signal in signals)

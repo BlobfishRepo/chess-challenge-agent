@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 from types import SimpleNamespace
 
-from data_collection.transcript_pipeline.backends import YouTubeCaptionBackend
+from data_collection.transcript_pipeline.backends import YouTubeBlockedError, YouTubeCaptionBackend
 
 
 class FakeTrack:
@@ -62,6 +62,17 @@ class BackendTests(unittest.TestCase):
         result = YouTubeCaptionBackend(api).fetch({"videoId": "abcdefghijk"}, 60.0)
         self.assertEqual(result.method, "youtube_manual_captions")
         self.assertEqual([segment["text"] for segment in result.segments], ["opening", "boundary"])
+
+    def test_transcript_library_ip_block_has_run_stopping_error(self):
+        class RequestBlocked(Exception):
+            pass
+
+        class BlockedApi:
+            def list(self, _video_id):
+                raise RequestBlocked("YouTube blocked this IP")
+
+        with self.assertRaises(YouTubeBlockedError):
+            YouTubeCaptionBackend(BlockedApi()).fetch({"videoId": "abcdefghijk"}, 60.0)
 
 
 if __name__ == "__main__":

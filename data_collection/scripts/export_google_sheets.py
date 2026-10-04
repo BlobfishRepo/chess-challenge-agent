@@ -17,6 +17,7 @@ from data_collection.google_sheets_export import (  # noqa: E402
     load_export_config,
 )
 from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.terminal import error as error_text, success  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -42,10 +43,10 @@ def main(argv: list[str] | None = None) -> int:
         config = load_export_config(args.config)
         summary = export_challenges_to_sheets(args.input, config)
     except (DataFormatError, SheetsExportError, OSError) as error:
-        print(f"error: {error}", file=sys.stderr)
+        print(error_text(f"[ERROR] {error}", stream=sys.stderr), file=sys.stderr)
         return 2
     print(
-        f"Exported {summary.records_exported} challenge records to worksheet "
+        f"{success('[OK]')} Exported {summary.records_exported} challenge records to worksheet "
         f"{summary.worksheet_title!r}."
     )
     return 0
@@ -53,4 +54,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

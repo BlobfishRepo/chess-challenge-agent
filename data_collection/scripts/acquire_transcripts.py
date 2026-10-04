@@ -13,11 +13,13 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from data_collection.transcript_pipeline.backends import (  # noqa: E402
+    AudioWhisperBackend,
     TranscriptAcquisitionError,
     YouTubeCaptionBackend,
 )
 from data_collection.transcript_pipeline.pipeline import process_sources  # noqa: E402
 from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.terminal import error as error_text, success  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -37,32 +39,52 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reprocess", action="store_true", help="Replace existing transcript records instead of skipping them"
     )
+    parser.add_argument("--min-delay", type=float, default=5.0, help="Minimum delay between caption requests (default: 5)")
+    parser.add_argument("--max-delay", type=float, default=10.0, help="Maximum delay between caption requests (default: 10)")
+    parser.add_argument("--max-requests", type=int, default=25, help="Maximum caption requests this run (default: 25)")
+    parser.add_argument("--no-stt-fallback", action="store_true", help="Disable optional audio/Whisper fallback")
+    parser.add_argument("--whisper-model", default="base.en", help="faster-whisper model (default: base.en)")
+    parser.add_argument("--whisper-device", default="auto", help="Whisper device (default: auto)")
+    parser.add_argument("--whisper-compute-type", default="int8", help="Whisper compute type (default: int8)")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.seconds <= 0:
-        print("error: --seconds must be greater than zero", file=sys.stderr)
+        print(error_text("[ERROR] --seconds must be greater than zero", stream=sys.stderr), file=sys.stderr)
+        return 2
+    if args.min_delay < 0 or args.max_delay < args.min_delay or args.max_requests <= 0:
+        print(error_text("[ERROR] delays must be non-negative, max-delay >= min-delay, and max-requests > 0", stream=sys.stderr), file=sys.stderr)
         return 2
 
     try:
         backend = YouTubeCaptionBackend()
+        stt_backend = None if args.no_stt_fallback else AudioWhisperBackend(
+            model_size=args.whisper_model,
+            device=args.whisper_device,
+            compute_type=args.whisper_compute_type,
+        )
         summary = process_sources(
             args.input,
             args.output,
             backend,
+            local_stt_backend=stt_backend,
             limit_seconds=args.seconds,
             reprocess=args.reprocess,
+            min_delay_seconds=args.min_delay,
+            max_delay_seconds=args.max_delay,
+            max_caption_requests=args.max_requests,
         )
     except (DataFormatError, TranscriptAcquisitionError, OSError) as error:
-        print(f"error: {error}", file=sys.stderr)
+        print(error_text(f"[ERROR] {error}", stream=sys.stderr), file=sys.stderr)
         return 2
 
     print(
-        "Summary: "
+        f"{success('[OK]')} Summary: "
         f"processed={summary.processed}, skipped={summary.skipped}, "
         f"excluded={summary.excluded}, failed={summary.failed}, malformed={summary.malformed}"
+        f", caption_requests={summary.caption_requests}, blocked={summary.blocked}"
     )
     return 1 if summary.failed or summary.malformed else 0
 

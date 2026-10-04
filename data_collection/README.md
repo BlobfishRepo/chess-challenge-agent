@@ -96,13 +96,19 @@ The numbered menu provides:
 4. Export known video IDs for extension
 5. Review/clean challenges
 6. Export to Google Sheets
-7. Run data collection pipeline (1-4)
-8. Run full pipeline
-9. Exit
+7. Show dataset status
+8. Run data collection pipeline (1-4)
+9. Run full pipeline
+10. Exit
 ```
 
 The menu calls the same reusable functions as the individual phase scripts; it
 does not maintain a separate implementation.
+
+Interactive terminal output uses restrained ANSI colors for headings and
+success/warning/error prefixes. Redirected output automatically remains plain
+text. Set the standard `NO_COLOR` environment variable to disable colors
+explicitly.
 
 ## Install Python dependencies
 
@@ -183,7 +189,18 @@ Useful options:
 --output data/raw_transcripts.json  Raw transcript destination (the default)
 --seconds 60                    Opening time range to retain
 --reprocess                     Replace existing successful records
+--min-delay 5                   Minimum randomized caption-request delay
+--max-delay 10                  Maximum randomized caption-request delay
+--max-requests 25               Caption requests allowed in this run
+--no-stt-fallback               Disable audio/Whisper fallback
 ```
+
+Caption requests are spaced by a random 5–10 second delay by default and each
+run stops after 25 requests. Both controls are configurable with the options
+above. Successfully acquired transcripts and source status are saved atomically
+after every video. If the caption library reports an IP-wide block, Phase 2
+records that failure and immediately stops all further YouTube requests for the
+run; it does not attempt audio downloads from the same blocked IP.
 
 The CLI accepts both the extension's wrapper object containing `videos` and a
 legacy plain list of video records. Existing fields are preserved. A record
@@ -260,7 +277,8 @@ record, the CLI displays its challenge ID, complete word-wrapped `roughText`,
 and source URL, then asks for exactly two review values:
 
 1. The human-written final `challengeText` (no automatic rewriting occurs).
-2. A numeric status: `1` included, `2` excluded, or `3` pending.
+2. A status: press Enter (or enter `1`) for included, `2` for excluded, or `3`
+   for pending.
 
 The resulting rules are:
 
@@ -353,7 +371,7 @@ bold and frozen. If the configured worksheet does not exist, it is created.
 
 ## Run the data-collection-only pipeline
 
-Choose option 7 in the central CLI to run only the automatic collection stages:
+Choose option 8 in the central CLI to run only the automatic collection stages:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
@@ -364,7 +382,7 @@ It then stops without starting interactive review or Google Sheets export.
 
 ## Run the full pipeline
 
-Choose option 8 in the central CLI. It runs, in order:
+Choose option 9 in the central CLI. It runs, in order:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
@@ -379,12 +397,30 @@ partially reviewed dataset is still exported.
 
 ## Local speech-to-text fallback
 
-Caption acquisition and local speech-to-text use separate interfaces in
-`transcript_pipeline/backends.py`. When captions are unavailable, the pipeline
-calls `LocalSpeechToTextBackend.transcribe(source, limit_seconds)`. Phase 2
-includes an explicit unconfigured implementation, so the source remains pending
-with a useful error until a local audio/STT backend is supplied. Audio download
-and a heavyweight transcription model are intentionally not bundled yet.
+When captions are unavailable, Phase 2 uses `yt-dlp` to request only the opening
+audio section and `faster-whisper` to transcribe it locally. Temporary audio is
+deleted after each attempt. Install the optional dependencies with:
+
+```powershell
+python -m pip install -r data_collection/requirements-stt.txt
+```
+
+FFmpeg must also be installed and available on `PATH`; `yt-dlp` uses it to cut
+and convert the audio. The default model is `base.en`. Override it with
+`--whisper-model`, and use `--whisper-device` / `--whisper-compute-type` for
+hardware-specific settings. `CHESS_WHISPER_MODEL_DIR` may point to a persistent
+model-cache directory. The first fallback run may download the selected model.
+
+Caption records retain their existing `youtube_auto_captions` or
+`youtube_manual_captions` method. Local fallback records use `audio_whisper` and
+the same timestamped-segment schema, so Phase 3 needs no special handling.
+
+## Dataset status
+
+Choose central CLI option 7 to inspect the current JSON files without modifying
+them. The report shows source/transcript/challenge totals, transcript methods,
+validation and review counts, and lightweight duplicate/orphan consistency
+checks. Records without `reviewStatus` count as pending.
 
 ## Tests
 
