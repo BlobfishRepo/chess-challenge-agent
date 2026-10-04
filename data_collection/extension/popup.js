@@ -61,12 +61,18 @@ elements.copy.addEventListener("click", async () => {
 });
 
 elements.export.addEventListener("click", () => {
-  const payload = { schemaVersion: 1, source: "Chess Simp", exportedAt: new Date().toISOString(), videos };
+  const exportVideos = videos.map((video) => ({ ...video, status: video.status || "pending" }));
+  const payload = {
+    schemaVersion: 1,
+    source: "Chess Simp",
+    exportedAt: new Date().toISOString(),
+    videos: exportVideos
+  };
   const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `chess-simp-videos-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = "sources.json";
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   setStatus("JSON export created.");
