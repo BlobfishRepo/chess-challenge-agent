@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import shutil
+import subprocess
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -39,34 +41,14 @@ class YouTubeBlockedError(TranscriptAcquisitionError):
 
 
 class LocalSpeechToTextBackend(Protocol):
-    """Interface for a future backend that transcribes locally available audio.
-
-    Implementations are responsible for acquiring/extracting audio and should
-    return timestamped segments in the same shape as TranscriptResult.
-    """
-
     def transcribe(self, source: dict[str, Any], limit_seconds: float) -> TranscriptResult:
         ...
 
 
-class UnconfiguredLocalSpeechToTextBackend:
-    def transcribe(self, source: dict[str, Any], limit_seconds: float) -> TranscriptResult:
-        raise TranscriptAcquisitionError(
-            "captions are unavailable and no local speech-to-text backend is configured",
-            kind="fallback_unconfigured",
-        )
-
-
 class AudioWhisperBackend:
-    """Download a short audio section with yt-dlp and transcribe it locally."""
+    """Acquire a short audio section with yt-dlp and transcribe it locally."""
 
-    def __init__(
-        self,
-        *,
-        model_size: str = "base.en",
-        device: str = "auto",
-        compute_type: str = "int8",
-    ) -> None:
+    def __init__(self, *, model_size: str = "base.en", device: str = "cpu", compute_type: str = "int8") -> None:
         self.model_size = model_size
         self.device = device
         self.compute_type = compute_type
@@ -74,31 +56,35 @@ class AudioWhisperBackend:
 
     def transcribe(self, source: dict[str, Any], limit_seconds: float) -> TranscriptResult:
         try:
+            import imageio_ffmpeg
             from yt_dlp import YoutubeDL
-            from yt_dlp.utils import download_range_func
         except ImportError as error:
             raise TranscriptAcquisitionError(
-                "audio fallback requires yt-dlp; install data_collection/requirements-stt.txt",
+                "audio fallback dependencies are missing; install data_collection/requirements-stt.txt",
                 kind="dependency_missing",
             ) from error
 
         with tempfile.TemporaryDirectory(prefix="chess-challenge-audio-") as directory:
-            output_template = str(Path(directory) / "audio.%(ext)s")
+            ffmpeg_alias = Path(directory) / "ffmpeg.exe"
+            ffmpeg_source = Path(imageio_ffmpeg.get_ffmpeg_exe())
+            try:
+                os.link(ffmpeg_source, ffmpeg_alias)
+            except OSError:
+                shutil.copy2(ffmpeg_source, ffmpeg_alias)
             options = {
                 "format": "bestaudio/best",
-                "outtmpl": output_template,
+                "outtmpl": str(Path(directory) / "audio.%(ext)s"),
                 "quiet": True,
                 "no_warnings": True,
+                "noprogress": True,
                 "noplaylist": True,
                 "retries": 1,
                 "fragment_retries": 1,
                 "extractor_retries": 1,
-                "download_ranges": download_range_func(None, [(0.0, float(limit_seconds))]),
-                "force_keyframes_at_cuts": True,
-                "postprocessors": [
-                    {"key": "FFmpegExtractAudio", "preferredcodec": "wav"}
-                ],
+                "ffmpeg_location": directory,
             }
+            original_path = os.environ.get("PATH", "")
+            os.environ["PATH"] = f"{directory}{os.pathsep}{original_path}"
             try:
                 with YoutubeDL(options) as downloader:
                     downloader.download([source["url"]])
@@ -107,19 +93,32 @@ class AudioWhisperBackend:
                 if _looks_like_youtube_block(error):
                     raise YouTubeBlockedError(message) from error
                 raise TranscriptAcquisitionError(message, kind="audio_download_error") from error
+            finally:
+                os.environ["PATH"] = original_path
 
-            audio_files = list(Path(directory).glob("*.wav"))
-            if not audio_files:
+            downloaded = [
+                path for path in Path(directory).glob("audio.*")
+                if path.suffix not in {".part", ".ytdl"}
+            ]
+            if not downloaded:
+                raise TranscriptAcquisitionError("yt-dlp did not produce audio", kind="audio_download_error")
+            wav_path = Path(directory) / "opening.wav"
+            conversion = subprocess.run(
+                [
+                    str(ffmpeg_alias), "-y", "-loglevel", "error",
+                    "-i", str(downloaded[0]), "-t", str(float(limit_seconds)),
+                    "-vn", "-ac", "1", "-ar", "16000", str(wav_path),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            if conversion.returncode != 0 or not wav_path.exists():
                 raise TranscriptAcquisitionError(
-                    "yt-dlp did not produce the expected WAV audio file",
-                    kind="audio_download_error",
+                    _compact_error(RuntimeError(conversion.stderr)), kind="audio_conversion_error"
                 )
-            model = self._load_model()
             try:
-                segments_iter, info = model.transcribe(
-                    str(audio_files[0]),
-                    language="en",
-                    vad_filter=True,
+                segments_iter, info = self._load_model().transcribe(
+                    str(wav_path), language="en", vad_filter=True
                 )
                 segments = [
                     {
@@ -130,23 +129,14 @@ class AudioWhisperBackend:
                     for segment in segments_iter
                     if float(segment.start) < limit_seconds and str(segment.text).strip()
                 ]
+            except TranscriptAcquisitionError:
+                raise
             except Exception as error:
-                raise TranscriptAcquisitionError(
-                    _compact_error(error), kind="speech_to_text_error"
-                ) from error
+                raise TranscriptAcquisitionError(_compact_error(error), kind="speech_to_text_error") from error
             if not segments:
-                raise TranscriptAcquisitionError(
-                    "Whisper found no spoken segments in the requested time range",
-                    kind="speech_to_text_empty",
-                )
+                raise TranscriptAcquisitionError("Whisper found no speech", kind="speech_to_text_empty")
             language = getattr(info, "language", None) or "en"
-            return TranscriptResult(
-                method="audio_whisper",
-                segments=segments,
-                language="English" if language == "en" else language,
-                language_code=language,
-                is_generated=True,
-            )
+            return TranscriptResult("audio_whisper", segments, "English", language, True)
 
     def _load_model(self) -> Any:
         if self._model is None:
@@ -154,7 +144,7 @@ class AudioWhisperBackend:
                 from faster_whisper import WhisperModel
             except ImportError as error:
                 raise TranscriptAcquisitionError(
-                    "audio fallback requires faster-whisper; install data_collection/requirements-stt.txt",
+                    "faster-whisper is missing; install data_collection/requirements-stt.txt",
                     kind="dependency_missing",
                 ) from error
             self._model = WhisperModel(
@@ -202,7 +192,7 @@ class YouTubeCaptionBackend:
             if not available:
                 raise CaptionsUnavailableError("video has no caption tracks")
             # Prefer English, then manual captions, while still accepting any
-            # caption language rather than unnecessarily falling back to STT.
+            # available caption language.
             selected = min(
                 available,
                 key=lambda track: (

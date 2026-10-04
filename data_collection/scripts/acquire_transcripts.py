@@ -12,13 +12,13 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from data_collection.transcript_pipeline.backends import (  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.backends import (  # noqa: E402
     AudioWhisperBackend,
     TranscriptAcquisitionError,
     YouTubeCaptionBackend,
 )
-from data_collection.transcript_pipeline.pipeline import process_sources  # noqa: E402
-from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.pipeline import process_sources  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.storage import DataFormatError  # noqa: E402
 from data_collection.terminal import error as error_text, success  # noqa: E402
 
 
@@ -42,9 +42,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--min-delay", type=float, default=5.0, help="Minimum delay between caption requests (default: 5)")
     parser.add_argument("--max-delay", type=float, default=10.0, help="Maximum delay between caption requests (default: 10)")
     parser.add_argument("--max-requests", type=int, default=25, help="Maximum caption requests this run (default: 25)")
-    parser.add_argument("--no-stt-fallback", action="store_true", help="Disable optional audio/Whisper fallback")
+    parser.add_argument("--no-stt-fallback", action="store_true", help="Disable audio/Whisper fallback")
     parser.add_argument("--whisper-model", default="base.en", help="faster-whisper model (default: base.en)")
-    parser.add_argument("--whisper-device", default="auto", help="Whisper device (default: auto)")
+    parser.add_argument("--whisper-device", default="cpu", help="Whisper device (default: cpu)")
     parser.add_argument("--whisper-compute-type", default="int8", help="Whisper compute type (default: int8)")
     return parser
 

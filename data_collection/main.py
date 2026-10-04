@@ -11,25 +11,25 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from data_collection.challenge_review import review_pending_challenges  # noqa: E402
-from data_collection.dataset_status import calculate_dataset_status, format_dataset_status  # noqa: E402
-from data_collection.google_sheets_export import (  # noqa: E402
+from data_collection.pipeline.challenge_review import review_pending_challenges  # noqa: E402
+from data_collection.pipeline.dataset_status import calculate_dataset_status, format_dataset_status  # noqa: E402
+from data_collection.pipeline.google_sheets_export import (  # noqa: E402
     SheetsExportError,
     export_challenges_to_sheets,
     load_export_config,
 )
-from data_collection.source_import import export_known_video_ids, import_source_files  # noqa: E402
+from data_collection.pipeline.source_import import export_known_video_ids, import_source_files  # noqa: E402
 from data_collection.terminal import error as error_text, heading, success, warning  # noqa: E402
-from data_collection.transcript_pipeline.backends import (  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.backends import (  # noqa: E402
     AudioWhisperBackend,
     TranscriptAcquisitionError,
     YouTubeCaptionBackend,
 )
-from data_collection.transcript_pipeline.pipeline import process_sources  # noqa: E402
-from data_collection.transcript_pipeline.rough_challenges import (  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.pipeline import process_sources  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.rough_challenges import (  # noqa: E402
     extract_rough_challenges,
 )
-from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.storage import DataFormatError  # noqa: E402
 
 DATA_DIR = REPOSITORY_ROOT / "data"
 INBOX_DIR = REPOSITORY_ROOT / "data_collection" / "inbox"
@@ -79,11 +79,11 @@ def run_extraction() -> None:
 
 
 def run_review() -> None:
-    summary = review_pending_challenges(CHALLENGES_PATH)
+    summary = review_pending_challenges(CHALLENGES_PATH, source_path=SOURCES_PATH)
     prefix = warning("[WARN]") if summary.malformed or summary.pending else success("[OK]")
     print(
         f"{prefix} Review summary: included={summary.included}, excluded={summary.excluded}, "
-        f"pending={summary.pending}, malformed={summary.malformed}"
+        f"pending={summary.pending}, removed={summary.removed}, malformed={summary.malformed}"
     )
 
 

@@ -16,7 +16,7 @@ from .transcript_pipeline.storage import (
     normalize_source,
     video_id_from_url,
 )
-from .terminal import success, warning
+from ..terminal import success, warning
 
 URL_PATTERN = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 BARE_ID_PATTERN = re.compile(r"^\s*([A-Za-z0-9_-]{11})\s*$", re.MULTILINE)

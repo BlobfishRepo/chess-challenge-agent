@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_collection.google_sheets_export import (
+from data_collection.pipeline.google_sheets_export import (
     HEADERS,
     SheetsExportConfig,
     build_export_rows,

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from data_collection.source_import import extract_video_ids, export_known_video_ids, import_source_files
+from data_collection.pipeline.source_import import extract_video_ids, export_known_video_ids, import_source_files
 
 
 class SourceImportTests(unittest.TestCase):
@@ -87,7 +87,7 @@ zyxwvutsrqp
             sources.write_text("[]", encoding="utf-8")
 
             with patch(
-                "data_collection.source_import.atomic_write_json",
+                "data_collection.pipeline.source_import.atomic_write_json",
                 side_effect=OSError("simulated save failure"),
             ):
                 summary = import_source_files(inbox, sources, report=lambda _message: None)

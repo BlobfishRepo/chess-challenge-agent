@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_collection.dataset_status import calculate_dataset_status, format_dataset_status
+from data_collection.pipeline.dataset_status import calculate_dataset_status, format_dataset_status
 
 
 class DatasetStatusTests(unittest.TestCase):
@@ -35,7 +35,10 @@ class DatasetStatusTests(unittest.TestCase):
             self.assertEqual(status.sources, 3)
             self.assertEqual(status.transcripts_processed, 3)
             self.assertEqual(status.transcripts_remaining, 0)
-            self.assertEqual(status.transcript_methods, {"YouTube captions": 1, "Audio/STT": 1})
+            self.assertEqual(
+                status.transcript_methods,
+                {"youtube_auto_captions": 1, "audio_whisper": 1},
+            )
             self.assertEqual((status.validated, status.not_validated), (1, 1))
             self.assertEqual(status.review_statuses, {"included": 1, "excluded": 0, "pending": 1})
             self.assertEqual(status.issue_count, 4)

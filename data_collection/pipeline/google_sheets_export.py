@@ -47,7 +47,7 @@ def load_export_config(
 ) -> SheetsExportConfig:
     if environment is None:
         environment = os.environ
-    config_path = config_path or Path(__file__).resolve().parent / "google_sheets.local.json"
+    config_path = config_path or Path(__file__).resolve().parents[1] / "google_sheets.local.json"
     local: dict[str, Any] = {}
     if config_path.exists():
         try:

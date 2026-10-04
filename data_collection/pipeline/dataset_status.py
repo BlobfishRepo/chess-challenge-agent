@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .transcript_pipeline.storage import DataFormatError, read_json
-from .terminal import error, heading, success, warning
+from ..terminal import error, heading, success, warning
 
 
 @dataclass(frozen=True)
@@ -71,12 +71,7 @@ def calculate_dataset_status(
         if item.get("videoId") not in transcript_ids:
             continue
         method = str(item.get("method") or "unknown")
-        if method.startswith("youtube_"):
-            method_counts["YouTube captions"] += 1
-        elif method == "audio_whisper" or "whisper" in method or "stt" in method:
-            method_counts["Audio/STT"] += 1
-        else:
-            method_counts[method] += 1
+        method_counts[method] += 1
 
     review_counts: Counter[str] = Counter()
     for item in challenges:
@@ -118,8 +113,7 @@ def format_dataset_status(status: DatasetStatus) -> str:
             f"  Remaining:                {warning(f'{status.transcripts_remaining:>6}')}",
         ]
     )
-    preferred = ["YouTube captions", "Audio/STT"]
-    for label in preferred + sorted(set(status.transcript_methods) - set(preferred)):
+    for label in sorted(status.transcript_methods):
         lines.append(f"  {label + ':':<26}{status.transcript_methods.get(label, 0):>6}")
     lines.extend(
         [

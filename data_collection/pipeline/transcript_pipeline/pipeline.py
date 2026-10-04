@@ -13,7 +13,6 @@ from .backends import (
     CaptionsUnavailableError,
     LocalSpeechToTextBackend,
     TranscriptAcquisitionError,
-    UnconfiguredLocalSpeechToTextBackend,
     YouTubeBlockedError,
 )
 from .storage import (
@@ -23,7 +22,7 @@ from .storage import (
     normalize_source,
     upsert_transcript,
 )
-from ..terminal import error as error_text, muted, success, warning
+from ...terminal import error as error_text, muted, success, warning
 
 
 @dataclass
@@ -60,9 +59,10 @@ def process_sources(
         for item in transcripts["transcripts"]
         if isinstance(item, dict) and item.get("videoId")
     }
-    fallback = local_stt_backend or UnconfiguredLocalSpeechToTextBackend()
     summary = ProcessingSummary()
-    made_caption_request = False
+    made_network_request = False
+    videos_attempted = 0
+    captions_blocked = False
 
     for index, raw_record in enumerate(sources.records):
         source, problem = normalize_source(raw_record)
@@ -85,7 +85,7 @@ def process_sources(
             atomic_write_json(input_path, sources.document)
             continue
 
-        if max_caption_requests is not None and summary.caption_requests >= max_caption_requests:
+        if max_caption_requests is not None and videos_attempted >= max_caption_requests:
             summary.request_limit_reached = True
             report(
                 f"{warning('[WARN]')} Caption request limit ({max_caption_requests}) reached; "
@@ -93,93 +93,59 @@ def process_sources(
             )
             break
 
-        if made_caption_request and max_delay_seconds > 0:
+        if made_network_request and max_delay_seconds > 0:
             delay = random_uniform(min_delay_seconds, max_delay_seconds)
             report(muted(f"Waiting {delay:.1f}s before the next caption request."))
             sleep(delay)
 
+        videos_attempted += 1
+        made_network_request = True
+        probing_audio_after_block = False
         try:
-            summary.caption_requests += 1
-            made_caption_request = True
-            result = caption_backend.fetch(source, limit_seconds)
-        except CaptionsUnavailableError:
-            report(f"{warning('[WARN]')} {video_id} — captions unavailable; trying audio/Whisper fallback")
-            try:
-                result = fallback.transcribe(source, limit_seconds)
-            except YouTubeBlockedError as error:
-                _record_failure(source, error)
-                summary.failed += 1
-                summary.blocked = True
-                atomic_write_json(input_path, sources.document)
-                report(
-                    f"{error_text('[ERROR]')} {video_id} — YouTube appears to have blocked the current IP while obtaining audio; "
-                    "all further YouTube network activity stopped for this run."
-                )
-                break
-            except TranscriptAcquisitionError as error:
-                _record_failure(source, error)
-                summary.failed += 1
-                report(f"{warning('[WARN]')} {video_id} — {error.kind}: {error}")
-                atomic_write_json(input_path, sources.document)
-                continue
-            except Exception as error:
-                wrapped = TranscriptAcquisitionError(
-                    " ".join(str(error).split())[:500] or type(error).__name__,
-                    kind="fallback_error",
-                )
-                _record_failure(source, wrapped)
-                summary.failed += 1
-                report(f"{warning('[WARN]')} {video_id} — {wrapped.kind}: {wrapped}")
-                atomic_write_json(input_path, sources.document)
-                continue
+            if captions_blocked:
+                if local_stt_backend is None:
+                    raise YouTubeBlockedError("caption access is blocked and audio fallback is disabled")
+                result = local_stt_backend.transcribe(source, limit_seconds)
+            else:
+                try:
+                    summary.caption_requests += 1
+                    result = caption_backend.fetch(source, limit_seconds)
+                except CaptionsUnavailableError as caption_error:
+                    if local_stt_backend is None:
+                        raise caption_error
+                    report(f"{warning('[WARN]')} {video_id} — captions unavailable; trying audio fallback")
+                    result = local_stt_backend.transcribe(source, limit_seconds)
+                except YouTubeBlockedError:
+                    if local_stt_backend is None:
+                        raise
+                    captions_blocked = True
+                    probing_audio_after_block = True
+                    report(
+                        f"{warning('[WARN]')} Caption access appears blocked; trying one audio probe."
+                    )
+                    result = local_stt_backend.transcribe(source, limit_seconds)
+                except TranscriptAcquisitionError as caption_error:
+                    if caption_error.kind != "caption_error" or local_stt_backend is None:
+                        raise
+                    report(f"{warning('[WARN]')} {video_id} — caption request failed; trying audio fallback")
+                    result = local_stt_backend.transcribe(source, limit_seconds)
         except YouTubeBlockedError as error:
             _record_failure(source, error)
             summary.failed += 1
             summary.blocked = True
             atomic_write_json(input_path, sources.document)
-            report(
-                f"{error_text('[ERROR]')} {video_id} — YouTube appears to have blocked the current IP; "
-                "caption acquisition and all further YouTube network activity stopped for this run."
-            )
+            report(f"{error_text('[ERROR]')} YouTube audio access is also blocked; stopping this run.")
             break
         except TranscriptAcquisitionError as error:
-            if error.kind == "caption_error":
-                report(f"{warning('[WARN]')} {video_id} — caption request failed; trying audio/Whisper fallback")
-                try:
-                    result = fallback.transcribe(source, limit_seconds)
-                except YouTubeBlockedError as fallback_error:
-                    _record_failure(source, fallback_error)
-                    summary.failed += 1
-                    summary.blocked = True
-                    atomic_write_json(input_path, sources.document)
-                    report(
-                        f"{error_text('[ERROR]')} {video_id} — YouTube appears to have blocked the current IP while obtaining audio; "
-                        "all further YouTube network activity stopped for this run."
-                    )
-                    break
-                except TranscriptAcquisitionError as fallback_error:
-                    _record_failure(source, fallback_error)
-                    summary.failed += 1
-                    report(f"{warning('[WARN]')} {video_id} — {fallback_error.kind}: {fallback_error}")
-                    atomic_write_json(input_path, sources.document)
-                    continue
-                except Exception as fallback_error:
-                    wrapped = TranscriptAcquisitionError(
-                        " ".join(str(fallback_error).split())[:500]
-                        or type(fallback_error).__name__,
-                        kind="fallback_error",
-                    )
-                    _record_failure(source, wrapped)
-                    summary.failed += 1
-                    report(f"{warning('[WARN]')} {video_id} — {wrapped.kind}: {wrapped}")
-                    atomic_write_json(input_path, sources.document)
-                    continue
-            else:
-                _record_failure(source, error)
-                summary.failed += 1
-                report(f"{warning('[WARN]')} {video_id} — {error.kind}: {error}")
-                atomic_write_json(input_path, sources.document)
-                continue
+            _record_failure(source, error)
+            summary.failed += 1
+            report(f"{warning('[WARN]')} {video_id} — {error.kind}: {error}")
+            atomic_write_json(input_path, sources.document)
+            if probing_audio_after_block:
+                summary.blocked = True
+                report(f"{error_text('[ERROR]')} Audio probe failed after caption blocking; stopping this run.")
+                break
+            continue
         except Exception as error:
             wrapped = TranscriptAcquisitionError(" ".join(str(error).split())[:500] or type(error).__name__)
             _record_failure(source, wrapped)

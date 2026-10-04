@@ -25,8 +25,10 @@ data_collection/
     extension/                Manifest V3 browser extension
     inbox/                    Drop location for collected URL text files
     main.py                   Central menu and full-pipeline orchestration
+    terminal.py               Shared terminal presentation helpers
     scripts/                  Independently runnable phase CLIs
-    transcript_pipeline/      Parsing, storage, and replaceable backends
+    pipeline/                 Reusable stage implementations
+        transcript_pipeline/  Parsing, storage, and replaceable backends
     tests/                    Offline unit tests
     requirements.txt          Runtime dependency
     google_sheets.example.json  Safe local configuration template
@@ -200,7 +202,9 @@ run stops after 25 requests. Both controls are configurable with the options
 above. Successfully acquired transcripts and source status are saved atomically
 after every video. If the caption library reports an IP-wide block, Phase 2
 records that failure and immediately stops all further YouTube requests for the
-run; it does not attempt audio downloads from the same blocked IP.
+run. With the audio fallback enabled, a caption block triggers one cautious
+audio probe. If it succeeds, the rest of that run uses audio without retrying
+captions; if it fails, Phase 2 stops.
 
 The CLI accepts both the extension's wrapper object containing `videos` and a
 legacy plain list of video records. Existing fields are preserved. A record
@@ -218,7 +222,7 @@ Failures remain pending and gain a `lastError` object. This permits a later run
 to retry transient failures. Invalid records are reported and left unchanged.
 
 Raw results are stored separately in `data/raw_transcripts.json`. Each unique
-video ID has at most one record containing the canonical URL, caption/STT
+video ID has at most one record containing the canonical URL, caption
 method, language metadata when available, requested time range, acquisition
 time, and timestamped segments. Writes are atomic. A normal rerun skips existing
 results; `--reprocess` replaces them rather than appending duplicates.
@@ -277,13 +281,17 @@ record, the CLI displays its challenge ID, complete word-wrapped `roughText`,
 and source URL, then asks for exactly two review values:
 
 1. The human-written final `challengeText` (no automatic rewriting occurs).
-2. A status: press Enter (or enter `1`) for included, `2` for excluded, or `3`
-   for pending.
+2. A status: press Enter (or enter `1`) for included, `2` for excluded, `3`
+   for pending, or `9` to remove the challenge.
 
 The resulting rules are:
 
 - **Included:** cleaned text is required, `reviewStatus` becomes `included`, and
   `isValidated` becomes `true`.
+- **Removed:** the challenge record is deleted without renumbering any other
+  challenge. Its source is retained but marked `excluded`, preventing Phase 3
+  from recreating the challenge. The raw transcript remains available as
+  provenance.
 - **Excluded:** text may be blank; `isValidated` is true only when cleaned text
   was supplied.
 - **Pending:** any entered draft is saved, but `isValidated` remains false and
@@ -397,23 +405,21 @@ partially reviewed dataset is still exported.
 
 ## Local speech-to-text fallback
 
-When captions are unavailable, Phase 2 uses `yt-dlp` to request only the opening
-audio section and `faster-whisper` to transcribe it locally. Temporary audio is
-deleted after each attempt. Install the optional dependencies with:
+YouTube captions remain preferred. When captions are unavailable—or the caption
+endpoint is blocked while ordinary audio remains accessible—Phase 2 can acquire
+approximately the opening 60 seconds with `yt-dlp` and transcribe it locally
+with `faster-whisper`. Install the optional dependencies with:
 
 ```powershell
 python -m pip install -r data_collection/requirements-stt.txt
 ```
 
-FFmpeg must also be installed and available on `PATH`; `yt-dlp` uses it to cut
-and convert the audio. The default model is `base.en`. Override it with
-`--whisper-model`, and use `--whisper-device` / `--whisper-compute-type` for
-hardware-specific settings. `CHESS_WHISPER_MODEL_DIR` may point to a persistent
-model-cache directory. The first fallback run may download the selected model.
-
-Caption records retain their existing `youtube_auto_captions` or
-`youtube_manual_captions` method. Local fallback records use `audio_whisper` and
-the same timestamped-segment schema, so Phase 3 needs no special handling.
+The optional requirements include a bundled FFmpeg executable through
+`imageio-ffmpeg`, so a separate system FFmpeg installation is not required.
+Temporary audio is deleted after each attempt. Fallback records use the
+`audio_whisper` method and the same timestamped segment schema as captions.
+The reliable default is CPU with INT8 computation; compatible CUDA systems can
+opt in with `--whisper-device cuda` and an appropriate compute type.
 
 ## Dataset status
 

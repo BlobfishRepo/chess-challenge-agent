@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_collection.transcript_pipeline.rough_challenges import (
+from data_collection.pipeline.transcript_pipeline.rough_challenges import (
     build_rough_text,
     extract_rough_challenges,
 )

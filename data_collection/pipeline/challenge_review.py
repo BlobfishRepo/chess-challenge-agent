@@ -7,8 +7,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
-from .transcript_pipeline.storage import DataFormatError, atomic_write_json, read_json
-from .terminal import heading, muted, success, warning
+from .transcript_pipeline.storage import (
+    DataFormatError,
+    atomic_write_json,
+    load_source_document,
+    normalize_source,
+    read_json,
+    video_id_from_url,
+)
+from ..terminal import heading, muted, success, warning
 
 VALID_REVIEW_STATUSES = {"pending", "included", "excluded"}
 
@@ -18,6 +25,7 @@ class ReviewSummary:
     included: int = 0
     excluded: int = 0
     pending: int = 0
+    removed: int = 0
     malformed: int = 0
     quit_early: bool = False
 
@@ -25,6 +33,7 @@ class ReviewSummary:
 def review_pending_challenges(
     challenge_path: Path,
     *,
+    source_path: Path | None = None,
     input_func: Callable[[str], str] = input,
     report: Any = print,
     width: int = 88,
@@ -69,7 +78,7 @@ def review_pending_challenges(
         report(heading(f"[{position}/{len(pending_records)}] {challenge_id}"))
         report("Rough transcript:")
         report(textwrap.fill(rough_text, width=max(width, 20)))
-        report(f"Source: {source_url or '(unavailable)'}")
+        report(muted(f"Source: {source_url or '(unavailable)'}"))
 
         try:
             cleaned_input = input_func("Cleaned challenge text (:quit to stop): ")
@@ -88,6 +97,22 @@ def review_pending_challenges(
             summary.quit_early = True
             report("Review stopped. Previously completed reviews are saved.")
             break
+        if status_choice == "removed":
+            video_id = challenge.get("sourceVideoId")
+            if not isinstance(video_id, str) and isinstance(challenge.get("sourceUrl"), str):
+                video_id = video_id_from_url(challenge["sourceUrl"])
+            if source_path is not None and not _exclude_source(source_path, video_id):
+                summary.pending += 1
+                report(
+                    f"{warning('[WARN]')} Could not find source {video_id!r}; "
+                    f"{challenge_id} was not removed."
+                )
+                continue
+            challenges[:] = [record for record in challenges if record is not challenge]
+            atomic_write_json(challenge_path, challenges)
+            summary.removed += 1
+            report(f"{warning('[REMOVE]')} Removed {challenge_id}; its source is excluded.")
+            continue
         if status_choice == "included" and not cleaned_text:
             report(f"{warning('[WARN]')} Included challenges require non-blank cleaned text; this challenge remains pending.")
             challenge["challengeText"] = None
@@ -117,11 +142,11 @@ def review_pending_challenges(
 
 
 def _prompt_status(input_func: Callable[[str], str], report: Any) -> str | None:
-    choices = {"1": "included", "2": "excluded", "3": "pending"}
+    choices = {"1": "included", "2": "excluded", "3": "pending", "9": "removed"}
     while True:
         try:
             value = input_func(
-                "Review status (Enter/1=included, 2=excluded, 3=pending, q=quit): "
+                "Review status (Enter/1=included, 2=excluded, 3=pending, 9=remove, q=quit): "
             ).strip().lower()
         except (EOFError, KeyboardInterrupt):
             return None
@@ -131,4 +156,18 @@ def _prompt_status(input_func: Callable[[str], str], report: Any) -> str | None:
             return "included"
         if value in choices:
             return choices[value]
-        report(warning("Please press Enter for included, or enter 1, 2, 3, or q."))
+        report(warning("Please press Enter for included, or enter 1, 2, 3, 9, or q."))
+
+
+def _exclude_source(source_path: Path, video_id: Any) -> bool:
+    if not isinstance(video_id, str):
+        return False
+    sources = load_source_document(source_path)
+    for raw_source in sources.records:
+        source, problem = normalize_source(raw_source)
+        if problem is None and source is not None and source["videoId"] == video_id:
+            source["status"] = "excluded"
+            source.pop("lastError", None)
+            atomic_write_json(source_path, sources.document)
+            return True
+    return False

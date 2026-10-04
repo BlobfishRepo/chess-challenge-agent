@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_collection.challenge_review import review_pending_challenges
+from data_collection.pipeline.challenge_review import review_pending_challenges
 
 
 def response_input(responses):
@@ -107,6 +107,55 @@ class ChallengeReviewTests(unittest.TestCase):
             self.assertEqual(record["reviewStatus"], "excluded")
             self.assertEqual(record["challengeText"], "clean but ineligible")
             self.assertTrue(record["isValidated"])
+
+    def test_remove_deletes_challenge_and_excludes_source_without_renumbering(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            challenge_path = root / "challenges.json"
+            source_path = root / "sources.json"
+            challenge_path.write_text(
+                json.dumps(
+                    [
+                        {
+                            "challengeId": "CH000040",
+                            "roughText": "alternate mode",
+                            "sourceVideoId": "abcdefghijk",
+                        },
+                        {
+                            "challengeId": "CH000041",
+                            "roughText": "keep this",
+                            "sourceVideoId": "lmnopqrstuv",
+                            "reviewStatus": "included",
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            source_path.write_text(
+                json.dumps(
+                    {
+                        "videos": [
+                            {"videoId": "abcdefghijk", "status": "processed"},
+                            {"videoId": "lmnopqrstuv", "status": "processed"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            summary = review_pending_challenges(
+                challenge_path,
+                source_path=source_path,
+                input_func=response_input(["", "9"]),
+                report=lambda _message: None,
+            )
+
+            challenges = json.loads(challenge_path.read_text(encoding="utf-8"))
+            sources = json.loads(source_path.read_text(encoding="utf-8"))["videos"]
+            self.assertEqual(summary.removed, 1)
+            self.assertEqual([record["challengeId"] for record in challenges], ["CH000041"])
+            self.assertEqual(sources[0]["status"], "excluded")
+            self.assertEqual(sources[1]["status"], "processed")
 
 
 if __name__ == "__main__":

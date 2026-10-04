@@ -5,12 +5,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_collection.transcript_pipeline.backends import (
+from data_collection.pipeline.transcript_pipeline.backends import (
     CaptionsUnavailableError,
     TranscriptResult,
     YouTubeBlockedError,
 )
-from data_collection.transcript_pipeline.pipeline import process_sources
+from data_collection.pipeline.transcript_pipeline.pipeline import process_sources
 
 
 class FakeCaptionBackend:
@@ -126,7 +126,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(records[0]["lastError"]["kind"], "ip_blocked")
             self.assertNotIn("lastError", records[1])
 
-    def test_caption_unavailable_uses_stt_result(self) -> None:
+    def test_caption_unavailable_uses_stt_fallback(self) -> None:
         class MissingCaptions(FakeCaptionBackend):
             def fetch(self, source, limit_seconds):
                 self.calls += 1
@@ -136,9 +136,6 @@ class PipelineTests(unittest.TestCase):
             def transcribe(self, source, limit_seconds):
                 return TranscriptResult(
                     method="audio_whisper",
-                    language="English",
-                    language_code="en",
-                    is_generated=True,
                     segments=[{"startSeconds": 0.0, "durationSeconds": 1.0, "text": "speech"}],
                 )
 
@@ -154,6 +151,41 @@ class PipelineTests(unittest.TestCase):
             record = json.loads(output.read_text())["transcripts"][0]
             self.assertEqual(summary.processed, 1)
             self.assertEqual(record["method"], "audio_whisper")
+
+    def test_caption_ip_block_probes_audio_once_then_uses_audio_only(self) -> None:
+        class BlockedCaptions(FakeCaptionBackend):
+            def fetch(self, source, limit_seconds):
+                self.calls += 1
+                raise YouTubeBlockedError("caption endpoint blocked")
+
+        class FakeStt:
+            def __init__(self):
+                self.calls = 0
+
+            def transcribe(self, source, limit_seconds):
+                self.calls += 1
+                return TranscriptResult(
+                    method="audio_whisper",
+                    segments=[{"startSeconds": 0.0, "durationSeconds": 1.0, "text": "speech"}],
+                )
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "sources.json"
+            output = root / "transcripts.json"
+            sources.write_text(json.dumps([
+                {"videoId": "abcdefghijk"}, {"videoId": "lmnopqrstuv"}
+            ]))
+            captions = BlockedCaptions()
+            stt = FakeStt()
+            summary = process_sources(
+                sources, output, captions, local_stt_backend=stt,
+                sleep=lambda _delay: None, report=lambda _message: None,
+            )
+            self.assertEqual(summary.processed, 2)
+            self.assertEqual(captions.calls, 1)
+            self.assertEqual(stt.calls, 2)
+            self.assertFalse(summary.blocked)
 
 
 if __name__ == "__main__":

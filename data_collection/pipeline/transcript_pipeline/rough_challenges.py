@@ -16,7 +16,7 @@ from .storage import (
     read_json,
     video_id_from_url,
 )
-from ..terminal import success, warning
+from ...terminal import success, warning
 
 CHALLENGE_ID_PATTERN = re.compile(r"^CH(\d{6,})$")
 WHITESPACE_PATTERN = re.compile(r"\s+")

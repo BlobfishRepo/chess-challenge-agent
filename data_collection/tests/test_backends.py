@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 from types import SimpleNamespace
 
-from data_collection.transcript_pipeline.backends import YouTubeBlockedError, YouTubeCaptionBackend
+from data_collection.pipeline.transcript_pipeline.backends import YouTubeBlockedError, YouTubeCaptionBackend
 
 
 class FakeTrack:

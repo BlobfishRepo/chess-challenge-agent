@@ -11,10 +11,10 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from data_collection.transcript_pipeline.rough_challenges import (  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.rough_challenges import (  # noqa: E402
     extract_rough_challenges,
 )
-from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.storage import DataFormatError  # noqa: E402
 from data_collection.terminal import error as error_text, success  # noqa: E402
 
 

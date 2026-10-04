@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_collection.transcript_pipeline.storage import (
+from data_collection.pipeline.transcript_pipeline.storage import (
     DataFormatError,
     atomic_write_json,
     load_source_document,
