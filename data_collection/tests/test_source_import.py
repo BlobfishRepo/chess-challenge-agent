@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from data_collection.source_import import extract_video_ids, import_source_files
+from data_collection.source_import import extract_video_ids, export_known_video_ids, import_source_files
 
 
 class SourceImportTests(unittest.TestCase):
@@ -96,6 +96,28 @@ zyxwvutsrqp
             self.assertEqual(summary.added, 0)
             self.assertTrue(incoming.exists())
             self.assertEqual(json.loads(sources.read_text(encoding="utf-8")), [])
+
+    def test_exports_known_video_ids_deduplicated_and_sorted(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "sources.json"
+            output = root / "known_videos.txt"
+            sources.write_text(
+                json.dumps(
+                    {
+                        "source": "Chess Simp",
+                        "videos": [
+                            {"videoId": "zyxwvutsrqp"},
+                            {"url": "https://youtube.com/watch?v=abcdefghijk&t=20"},
+                            {"videoId": "zyxwvutsrqp"},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            summary = export_known_video_ids(sources, output, report=lambda _message: None)
+            self.assertEqual(summary.exported, 2)
+            self.assertEqual(output.read_text(encoding="utf-8"), "abcdefghijk\nzyxwvutsrqp\n")
 
 
 if __name__ == "__main__":

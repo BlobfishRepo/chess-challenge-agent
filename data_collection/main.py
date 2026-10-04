@@ -17,7 +17,7 @@ from data_collection.google_sheets_export import (  # noqa: E402
     export_challenges_to_sheets,
     load_export_config,
 )
-from data_collection.source_import import import_source_files  # noqa: E402
+from data_collection.source_import import export_known_video_ids, import_source_files  # noqa: E402
 from data_collection.transcript_pipeline.backends import (  # noqa: E402
     TranscriptAcquisitionError,
     YouTubeCaptionBackend,
@@ -33,6 +33,7 @@ INBOX_DIR = REPOSITORY_ROOT / "data_collection" / "inbox"
 SOURCES_PATH = DATA_DIR / "sources.json"
 TRANSCRIPTS_PATH = DATA_DIR / "raw_transcripts.json"
 CHALLENGES_PATH = DATA_DIR / "challenges.json"
+KNOWN_VIDEOS_PATH = REPOSITORY_ROOT / "data_collection" / "known_videos.txt"
 
 
 def run_import() -> None:
@@ -42,6 +43,12 @@ def run_import() -> None:
         f"discovered={summary.sources_discovered}, added={summary.added}, "
         f"duplicates={summary.duplicates}, failed={summary.failed_files}"
     )
+    run_known_video_export()
+
+
+def run_known_video_export() -> None:
+    summary = export_known_video_ids(SOURCES_PATH, KNOWN_VIDEOS_PATH)
+    print(f"Exported {summary.exported} known video IDs to {summary.output_path}.")
 
 
 def run_acquisition() -> None:
@@ -105,8 +112,9 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "3": run_extraction,
         "4": run_review,
         "5": run_export,
-        "6": run_data_collection_pipeline,
-        "7": run_pipeline,
+        "6": run_known_video_export,
+        "7": run_data_collection_pipeline,
+        "8": run_pipeline,
     }
     while True:
         print(
@@ -116,21 +124,22 @@ def main(input_func: Callable[[str], str] = input) -> int:
             "3. Extract rough challenges\n"
             "4. Review/clean challenges\n"
             "5. Export to Google Sheets\n"
-            "6. Run data collection pipeline (1-3)\n"
-            "7. Run full pipeline\n"
-            "8. Exit"
+            "6. Export known video IDs for extension\n"
+            "7. Run data collection pipeline (1-3)\n"
+            "8. Run full pipeline\n"
+            "9. Exit"
         )
         try:
             choice = input_func("Select an option: ").strip()
         except (EOFError, KeyboardInterrupt):
             print("\nExiting.")
             return 0
-        if choice == "8":
+        if choice == "9":
             print("Exiting.")
             return 0
         action = actions.get(choice)
         if action is None:
-            print("Please enter a number from 1 to 8.")
+            print("Please enter a number from 1 to 9.")
             continue
         try:
             action()

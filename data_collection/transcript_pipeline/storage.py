@@ -96,12 +96,15 @@ def read_json(path: Path) -> Any:
 
 
 def atomic_write_json(path: Path, document: Any) -> None:
+    atomic_write_text(path, json.dumps(document, ensure_ascii=False, indent=2) + "\n")
+
+
+def atomic_write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
-            json.dump(document, handle, ensure_ascii=False, indent=2)
-            handle.write("\n")
+            handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temporary_name, path)
@@ -111,4 +114,3 @@ def atomic_write_json(path: Path, document: Any) -> None:
         except FileNotFoundError:
             pass
         raise
-

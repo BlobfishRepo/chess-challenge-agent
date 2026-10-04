@@ -11,6 +11,7 @@ from typing import Any
 from .transcript_pipeline.storage import (
     VIDEO_ID_PATTERN,
     atomic_write_json,
+    atomic_write_text,
     load_source_document,
     normalize_source,
     video_id_from_url,
@@ -28,6 +29,13 @@ class ImportSummary:
     added: int = 0
     duplicates: int = 0
     failed_files: int = 0
+
+
+@dataclass
+class KnownVideoExportSummary:
+    exported: int
+    malformed: int
+    output_path: Path
 
 
 def extract_video_ids(text: str) -> list[str]:
@@ -132,6 +140,30 @@ def import_source_files(
             report(f"{path.name}: import failed; file retained: {error}")
 
     return summary
+
+
+def export_known_video_ids(
+    source_path: Path,
+    output_path: Path,
+    *,
+    report: Any = print,
+) -> KnownVideoExportSummary:
+    sources = load_source_document(source_path)
+    video_ids: set[str] = set()
+    malformed = 0
+    for index, raw_source in enumerate(sources.records):
+        source, problem = normalize_source(dict(raw_source) if isinstance(raw_source, dict) else raw_source)
+        if problem:
+            malformed += 1
+            report(f"source record {index}: warning: {problem}")
+            continue
+        assert source is not None
+        video_ids.add(source["videoId"])
+
+    ordered_ids = sorted(video_ids)
+    contents = "".join(f"{video_id}\n" for video_id in ordered_ids)
+    atomic_write_text(output_path, contents)
+    return KnownVideoExportSummary(len(ordered_ids), malformed, output_path)
 
 
 def _now() -> str:

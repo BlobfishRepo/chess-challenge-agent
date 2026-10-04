@@ -1,10 +1,14 @@
+const { extractVideoId, markKnownVideoCards } = globalThis.ChallengeCollector;
+
 let lastUrl = location.href;
 let feedbackTimer;
+let markingTimer;
+let knownVideoIds = new Set();
 
 function getCurrentVideo() {
   const url = new URL(location.href);
   if (url.pathname !== "/watch") return null;
-  const videoId = url.searchParams.get("v");
+  const videoId = extractVideoId(url.href);
   if (!videoId) return null;
 
   const heading = document.querySelector("h1.ytd-watch-metadata yt-formatted-string");
@@ -35,6 +39,14 @@ function handlePossibleNavigation() {
   if (location.href === lastUrl) return;
   lastUrl = location.href;
   captureWithTitleRetries();
+  scheduleCardMarking();
+}
+
+function scheduleCardMarking() {
+  window.clearTimeout(markingTimer);
+  markingTimer = window.setTimeout(() => {
+    markKnownVideoCards(document, knownVideoIds);
+  }, 100);
 }
 
 function showFeedback() {
@@ -59,13 +71,25 @@ function showFeedback() {
 document.addEventListener("yt-navigate-finish", () => {
   lastUrl = location.href;
   captureWithTitleRetries();
+  scheduleCardMarking();
 });
 window.addEventListener("popstate", handlePossibleNavigation);
-new MutationObserver(handlePossibleNavigation).observe(document.documentElement, { childList: true, subtree: true });
+new MutationObserver(() => {
+  handlePossibleNavigation();
+  scheduleCardMarking();
+}).observe(document.documentElement, { childList: true, subtree: true });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && changes.collectionMode?.newValue === true) captureWithTitleRetries();
+  if (area !== "local") return;
+  if (changes.collectionMode?.newValue === true) captureWithTitleRetries();
+  if (changes.knownVideoIds) {
+    knownVideoIds = new Set(changes.knownVideoIds.newValue || []);
+    scheduleCardMarking();
+  }
 });
 
+chrome.storage.local.get({ knownVideoIds: [] }).then((state) => {
+  knownVideoIds = new Set(state.knownVideoIds || []);
+  scheduleCardMarking();
+});
 captureWithTitleRetries();
-

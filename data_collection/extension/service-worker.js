@@ -1,49 +1,75 @@
-const DEFAULT_STATE = { collectionMode: false, videos: [] };
-let recordQueue = Promise.resolve();
+importScripts("shared.js");
 
-chrome.runtime.onInstalled.addListener(async () => {
-  const state = await chrome.storage.local.get(DEFAULT_STATE);
-  await chrome.storage.local.set(state);
+const {
+  clearCollectionInState,
+  forgetVideoInState,
+  importKnownIntoState,
+  normalizeState,
+  recordVideoInState
+} = globalThis.ChallengeCollector;
+const DEFAULT_STATE = { collectionMode: false, videos: [], knownVideoIds: [] };
+let storageQueue = Promise.resolve();
+
+chrome.runtime.onInstalled.addListener(() => {
+  enqueueStorageWork(migrateStorage);
 });
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (message?.type !== "record-video") return false;
-  // Serialize writes so simultaneous navigation in multiple tabs cannot create
-  // duplicate records through overlapping read/modify/write operations.
-  recordQueue = recordQueue
-    .catch(() => undefined)
-    .then(() => recordVideo(message.video));
-  recordQueue
+  let operation;
+  if (message?.type === "record-video") operation = () => recordVideo(message.video);
+  else if (message?.type === "import-known-video-ids") {
+    operation = () => importKnownVideoIds(message.videoIds);
+  } else if (message?.type === "clear-collection") operation = clearCollection;
+  else if (message?.type === "forget-video") operation = () => forgetVideo(message.video);
+  else return false;
+
+  enqueueStorageWork(operation)
     .then(sendResponse)
-    .catch((error) => sendResponse({ added: false, error: error.message }));
+    .catch((error) => sendResponse({ ok: false, error: error.message }));
   return true;
 });
 
-async function recordVideo(candidate) {
-  const state = await chrome.storage.local.get(DEFAULT_STATE);
-  if (!state.collectionMode || !isValidVideo(candidate)) return { added: false };
-
-  const videos = Array.isArray(state.videos) ? state.videos : [];
-  const existingIndex = videos.findIndex((video) => video.videoId === candidate.videoId);
-  if (existingIndex !== -1) {
-    if (candidate.title && videos[existingIndex].title !== candidate.title) {
-      videos[existingIndex] = { ...videos[existingIndex], title: candidate.title };
-      await chrome.storage.local.set({ videos });
-    }
-    return { added: false };
-  }
-
-  const video = {
-    videoId: candidate.videoId,
-    url: `https://www.youtube.com/watch?v=${candidate.videoId}`,
-    collectedAt: new Date().toISOString()
-  };
-  if (candidate.title) video.title = candidate.title;
-  videos.push(video);
-  await chrome.storage.local.set({ videos });
-  return { added: true, count: videos.length };
+function enqueueStorageWork(operation) {
+  storageQueue = storageQueue.catch(() => undefined).then(operation);
+  return storageQueue;
 }
 
-function isValidVideo(video) {
-  return Boolean(video && typeof video.videoId === "string" && /^[A-Za-z0-9_-]{6,20}$/.test(video.videoId));
+async function migrateStorage() {
+  const state = await chrome.storage.local.get(DEFAULT_STATE);
+  const migrated = normalizeState(state);
+  await chrome.storage.local.set(migrated);
+  return { ok: true, knownCount: migrated.knownVideoIds.length };
+}
+
+async function recordVideo(candidate) {
+  const state = await chrome.storage.local.get(DEFAULT_STATE);
+  const result = recordVideoInState(state, candidate);
+  await chrome.storage.local.set(result.state);
+  return { ok: true, added: result.added, knownAdded: result.knownAdded, count: result.state.videos.length };
+}
+
+async function importKnownVideoIds(candidates) {
+  const state = await chrome.storage.local.get(DEFAULT_STATE);
+  const result = importKnownIntoState(state, candidates);
+  await chrome.storage.local.set(result.state);
+  return {
+    ok: true,
+    found: result.found,
+    imported: result.imported,
+    alreadyKnown: result.alreadyKnown,
+    knownCount: result.state.knownVideoIds.length
+  };
+}
+
+async function clearCollection() {
+  const state = await chrome.storage.local.get(DEFAULT_STATE);
+  await chrome.storage.local.set(clearCollectionInState(state));
+  return { ok: true };
+}
+
+async function forgetVideo(candidate) {
+  const state = await chrome.storage.local.get(DEFAULT_STATE);
+  const result = forgetVideoInState(state, candidate);
+  await chrome.storage.local.set(result.state);
+  return { ok: true, removed: result.removed, videoId: result.videoId };
 }

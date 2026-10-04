@@ -48,8 +48,10 @@ code can share the same canonical dataset without depending on one another.
 
 1. Open the popup and turn on **Collection mode**.
 2. Browse YouTube normally. Each standard `/watch?v=...` visit is recorded, including YouTube's in-page navigation.
-3. Return to the popup to view the count and videos.
-4. Use **Export TXT**. It opens the browser's normal Save As dialog; select this
+3. Previously known videos appear with desaturated thumbnails and a small
+   **COLLECTED** badge on channel, search, home, and recommendation cards.
+4. Return to the popup to view the current export-buffer count and videos.
+5. Use **Export TXT**. It opens the browser's normal Save As dialog; select this
    project's `data_collection/inbox/` directory.
 
 Video IDs are used for deduplication. URLs are canonicalized to `https://www.youtube.com/watch?v=VIDEO_ID`, so playlist, timestamp, and tracking parameters do not create duplicates. Turning collection mode on while already viewing a video records it too.
@@ -62,7 +64,20 @@ contain one canonical YouTube URL per line, matching the inbox import format.
 The extension uses Chromium's user-initiated Save As picker; it has no
 unrestricted filesystem access and does not hardcode a destination.
 
-Clearing requires a second confirming click and removes videos only, leaving the mode setting unchanged.
+The extension keeps two separate collections:
+
+- `videos`: the current batch waiting to be exported;
+- `knownVideoIds`: persistent marking history.
+
+Recording a video adds it to both. Clearing requires a second confirming click
+and clears only the export buffer; known history and visual markings remain.
+Existing buffered records are merged into known history automatically when the
+updated extension is loaded.
+
+Use **Import Known Videos** to merge a `.txt` file containing watch URLs,
+parameterized YouTube URLs, `youtu.be` URLs, or raw video IDs. Imports are
+additive and deduplicated by video ID. Open YouTube pages update when storage
+changes; dynamic cards loaded while scrolling are processed in debounced batches.
 
 ## Central CLI
 
@@ -80,9 +95,10 @@ The numbered menu provides:
 3. Extract rough challenges
 4. Review/clean challenges
 5. Export to Google Sheets
-6. Run data collection pipeline (1-3)
-7. Run full pipeline
-8. Exit
+6. Export known video IDs for extension
+7. Run data collection pipeline (1-3)
+8. Run full pipeline
+9. Exit
 ```
 
 The menu calls the same reusable functions as the individual phase scripts; it
@@ -125,6 +141,33 @@ are appended, with `status: "pending"`. Each successfully imported text file is
 deleted only after the updated source dataset has been atomically saved. A file
 that cannot be decoded, parsed, or saved is retained. Files containing no valid
 sources are also retained for inspection.
+
+The import command also regenerates `data_collection/known_videos.txt` from all
+valid records in `data/sources.json`.
+
+## Synchronize known videos back to the extension
+
+Generate the file explicitly with central CLI option 6 or:
+
+```powershell
+python data_collection/scripts/export_known_videos.py
+```
+
+The deterministic output is `data_collection/known_videos.txt`, with unique
+video IDs sorted and written one per line. Open the extension popup, click
+**Import Known Videos**, and select this file. Python intentionally does not
+modify browser storage or generated extension source files directly.
+
+The intended large-scale loop is:
+
+```text
+Browse and collect videos
+→ Export TXT to data_collection/inbox/
+→ Run the data collection pipeline
+→ Regenerate data_collection/known_videos.txt
+→ Import known_videos.txt into the extension when synchronization is needed
+→ Continue browsing with known videos visibly marked
+```
 
 ## Acquire transcripts (Phase 2)
 
@@ -310,7 +353,7 @@ bold and frozen. If the configured worksheet does not exist, it is created.
 
 ## Run the data-collection-only pipeline
 
-Choose option 6 in the central CLI to run only the automatic collection stages:
+Choose option 7 in the central CLI to run only the automatic collection stages:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
@@ -320,7 +363,7 @@ It then stops without starting interactive review or Google Sheets export.
 
 ## Run the full pipeline
 
-Choose option 7 in the central CLI. It runs, in order:
+Choose option 8 in the central CLI. It runs, in order:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
@@ -350,6 +393,7 @@ and deterministic Sheets synchronization are tested without network access:
 
 ```powershell
 python -m unittest discover -s data_collection/tests -v
+node --test data_collection/extension/tests/collector.test.js
 ```
 
 ## Limitations

@@ -11,7 +11,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from data_collection.source_import import import_source_files  # noqa: E402
+from data_collection.source_import import export_known_video_ids, import_source_files  # noqa: E402
 from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
 
 
@@ -22,6 +22,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("data_collection/inbox"),
         help="Inbox directory (default: data_collection/inbox)",
+    )
+    parser.add_argument(
+        "--known-output",
+        type=Path,
+        default=Path("data_collection/known_videos.txt"),
+        help="Extension synchronization file (default: data_collection/known_videos.txt)",
     )
     parser.add_argument(
         "--sources",
@@ -36,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         summary = import_source_files(args.inbox, args.sources)
+        known_summary = export_known_video_ids(args.sources, args.known_output)
     except (DataFormatError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
@@ -45,9 +52,9 @@ def main(argv: list[str] | None = None) -> int:
         f"discovered={summary.sources_discovered}, added={summary.added}, "
         f"duplicates={summary.duplicates}, failed_files={summary.failed_files}"
     )
+    print(f"Exported {known_summary.exported} known video IDs to {known_summary.output_path}.")
     return 1 if summary.failed_files else 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
