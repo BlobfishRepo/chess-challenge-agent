@@ -12,6 +12,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from data_collection.pipeline.challenge_review import review_pending_challenges  # noqa: E402
+from data_collection.pipeline.challenge_editor import edit_challenge  # noqa: E402
 from data_collection.pipeline.dataset_status import calculate_dataset_status, format_dataset_status  # noqa: E402
 from data_collection.pipeline.google_sheets_export import (  # noqa: E402
     SheetsExportError,
@@ -87,6 +88,10 @@ def run_review() -> None:
     )
 
 
+def run_challenge_editor() -> None:
+    edit_challenge(CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH)
+
+
 def run_export() -> None:
     config = load_export_config()
     summary = export_challenges_to_sheets(CHALLENGES_PATH, config)
@@ -125,10 +130,11 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "3": run_extraction,
         "4": run_known_video_export,
         "5": run_review,
-        "6": run_export,
-        "7": run_dataset_status,
-        "8": run_data_collection_pipeline,
-        "9": run_pipeline,
+        "6": run_challenge_editor,
+        "7": run_export,
+        "8": run_dataset_status,
+        "9": run_data_collection_pipeline,
+        "10": run_pipeline,
     }
     while True:
         print(
@@ -138,23 +144,24 @@ def main(input_func: Callable[[str], str] = input) -> int:
             "3. Extract rough challenges\n"
             "4. Export known video IDs for extension\n"
             "5. Review/clean challenges\n"
-            "6. Export to Google Sheets\n"
-            "7. Show dataset status\n"
-            "8. Run data collection pipeline (1-4)\n"
-            "9. Run full pipeline\n"
-            "10. Exit"
+            "6. Edit/reprocess a challenge\n"
+            "7. Export to Google Sheets\n"
+            "8. Show dataset status\n"
+            "9. Run data collection pipeline (1-4)\n"
+            "10. Run full pipeline\n"
+            "11. Exit"
         )
         try:
             choice = input_func("Select an option: ").strip()
         except (EOFError, KeyboardInterrupt):
             print("\nExiting.")
             return 0
-        if choice == "10":
+        if choice == "11":
             print("Exiting.")
             return 0
         action = actions.get(choice)
         if action is None:
-            print(warning("Please enter a number from 1 to 10."))
+            print(warning("Please enter a number from 1 to 11."))
             continue
         try:
             action()

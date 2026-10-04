@@ -7,6 +7,7 @@ from pathlib import Path
 
 from data_collection.pipeline.transcript_pipeline.backends import (
     CaptionsUnavailableError,
+    TranscriptAcquisitionError,
     TranscriptResult,
     YouTubeBlockedError,
 )
@@ -62,7 +63,8 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(source_data["videos"][1]["status"], "excluded")
             transcripts = json.loads(output.read_text(encoding="utf-8"))["transcripts"]
             self.assertEqual(len(transcripts), 1)
-            self.assertEqual(transcripts[0]["timeRange"]["endSeconds"], 60.0)
+            self.assertEqual(transcripts[0]["timeRange"]["endSeconds"], 1.5)
+            self.assertEqual(transcripts[0]["acquisitionWindow"]["endSeconds"], 20.0)
 
     def test_reprocess_replaces_existing_record(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -126,7 +128,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(records[0]["lastError"]["kind"], "ip_blocked")
             self.assertNotIn("lastError", records[1])
 
-    def test_caption_unavailable_uses_stt_fallback(self) -> None:
+    def test_whisper_is_preferred_and_only_first_meaningful_segment_is_stored(self) -> None:
         class MissingCaptions(FakeCaptionBackend):
             def fetch(self, source, limit_seconds):
                 self.calls += 1
@@ -136,7 +138,11 @@ class PipelineTests(unittest.TestCase):
             def transcribe(self, source, limit_seconds):
                 return TranscriptResult(
                     method="audio_whisper",
-                    segments=[{"startSeconds": 0.0, "durationSeconds": 1.0, "text": "speech"}],
+                    segments=[
+                        {"startSeconds": 0.0, "durationSeconds": 1.0, "text": ""},
+                        {"startSeconds": 1.0, "durationSeconds": 2.0, "text": "challenge"},
+                        {"startSeconds": 3.0, "durationSeconds": 2.0, "text": "commentary"},
+                    ],
                 )
 
         with tempfile.TemporaryDirectory() as directory:
@@ -151,23 +157,44 @@ class PipelineTests(unittest.TestCase):
             record = json.loads(output.read_text())["transcripts"][0]
             self.assertEqual(summary.processed, 1)
             self.assertEqual(record["method"], "audio_whisper")
+            self.assertEqual([item["text"] for item in record["segments"]], ["challenge"])
+            self.assertEqual(summary.caption_requests, 0)
 
-    def test_caption_ip_block_probes_audio_once_then_uses_audio_only(self) -> None:
-        class BlockedCaptions(FakeCaptionBackend):
+    def test_whisper_failure_falls_back_to_first_caption_segment(self) -> None:
+        class FailedStt:
+            def transcribe(self, source, limit_seconds):
+                raise TranscriptAcquisitionError("model unavailable", kind="dependency_missing")
+
+        class Captions(FakeCaptionBackend):
             def fetch(self, source, limit_seconds):
                 self.calls += 1
-                raise YouTubeBlockedError("caption endpoint blocked")
+                return TranscriptResult("youtube_auto_captions", [
+                    {"startSeconds": 0.0, "durationSeconds": 1.0, "text": "first caption"},
+                    {"startSeconds": 1.0, "durationSeconds": 1.0, "text": "second caption"},
+                ])
 
-        class FakeStt:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "sources.json"
+            output = root / "transcripts.json"
+            sources.write_text(json.dumps([{"videoId": "abcdefghijk"}]))
+            summary = process_sources(
+                sources, output, Captions(), local_stt_backend=FailedStt(),
+                report=lambda _message: None,
+            )
+            record = json.loads(output.read_text())["transcripts"][0]
+            self.assertEqual(summary.processed, 1)
+            self.assertEqual(record["method"], "youtube_auto_captions")
+            self.assertEqual([item["text"] for item in record["segments"]], ["first caption"])
+
+    def test_audio_block_probes_captions_once_then_uses_captions_only(self) -> None:
+        class BlockedStt:
             def __init__(self):
                 self.calls = 0
 
             def transcribe(self, source, limit_seconds):
                 self.calls += 1
-                return TranscriptResult(
-                    method="audio_whisper",
-                    segments=[{"startSeconds": 0.0, "durationSeconds": 1.0, "text": "speech"}],
-                )
+                raise YouTubeBlockedError("audio endpoint blocked")
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -176,15 +203,15 @@ class PipelineTests(unittest.TestCase):
             sources.write_text(json.dumps([
                 {"videoId": "abcdefghijk"}, {"videoId": "lmnopqrstuv"}
             ]))
-            captions = BlockedCaptions()
-            stt = FakeStt()
+            captions = FakeCaptionBackend()
+            stt = BlockedStt()
             summary = process_sources(
                 sources, output, captions, local_stt_backend=stt,
                 sleep=lambda _delay: None, report=lambda _message: None,
             )
             self.assertEqual(summary.processed, 2)
-            self.assertEqual(captions.calls, 1)
-            self.assertEqual(stt.calls, 2)
+            self.assertEqual(captions.calls, 2)
+            self.assertEqual(stt.calls, 1)
             self.assertFalse(summary.blocked)
 
 

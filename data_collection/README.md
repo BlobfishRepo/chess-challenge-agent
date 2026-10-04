@@ -97,15 +97,21 @@ The numbered menu provides:
 3. Extract rough challenges
 4. Export known video IDs for extension
 5. Review/clean challenges
-6. Export to Google Sheets
-7. Show dataset status
-8. Run data collection pipeline (1-4)
-9. Run full pipeline
-10. Exit
+6. Edit/reprocess a challenge
+7. Export to Google Sheets
+8. Show dataset status
+9. Run data collection pipeline (1-4)
+10. Run full pipeline
+11. Exit
 ```
 
 The menu calls the same reusable functions as the individual phase scripts; it
 does not maintain a separate implementation.
+
+### Main program workflow
+
+See [Data-collection workflow](WORKFLOW.md) for a Mermaid diagram of the central
+CLI, persistent datasets, human-review paths, and external integrations.
 
 Interactive terminal output uses restrained ANSI colors for headings and
 success/warning/error prefixes. Redirected output automatically remains plain
@@ -189,22 +195,27 @@ Useful options:
 
 ```text
 --output data/raw_transcripts.json  Raw transcript destination (the default)
---seconds 60                    Opening time range to retain
+--seconds 20                    Initial audio/caption acquisition window
+--all-segments                  Keep all segments in that window (default: first only)
 --reprocess                     Replace existing successful records
---min-delay 5                   Minimum randomized caption-request delay
---max-delay 10                  Maximum randomized caption-request delay
---max-requests 25               Caption requests allowed in this run
---no-stt-fallback               Disable audio/Whisper fallback
+--min-delay 5                   Minimum randomized video-request delay
+--max-delay 10                  Maximum randomized video-request delay
+--max-requests 25               Videos attempted in this run
+--captions-only                 Disable primary audio/Whisper acquisition
 ```
 
-Caption requests are spaced by a random 5–10 second delay by default and each
-run stops after 25 requests. Both controls are configurable with the options
-above. Successfully acquired transcripts and source status are saved atomically
-after every video. If the caption library reports an IP-wide block, Phase 2
-records that failure and immediately stops all further YouTube requests for the
-run. With the audio fallback enabled, a caption block triggers one cautious
-audio probe. If it succeeds, the rest of that run uses audio without retrying
-captions; if it fails, Phase 2 stops.
+Video requests are spaced by a randomized delay and each run stops after 25
+attempts by default. Whisper audio transcription is attempted first. If it is
+unavailable or fails for a video, YouTube captions are the fallback. Normal
+acquisition retains only the first non-empty segment, using a conservative
+20-second opening window. The segment keeps its timestamps; `acquisitionWindow`
+records the requested window and `timeRange` describes the retained material.
+
+Successful transcripts and source status are saved atomically after every
+video. Audio and caption blocking are handled independently. If audio access is
+blocked, Phase 2 probes captions once and can continue caption-only; a caption
+IP block stops the run immediately. Existing successful transcripts are skipped
+and are not regenerated merely because the preferred method changed.
 
 The CLI accepts both the extension's wrapper object containing `videos` and a
 legacy plain list of video records. Existing fields are preserved. A record
@@ -358,7 +369,7 @@ Environment variables take precedence over local configuration.
 
 ### Run the export
 
-Choose option 6 in the central CLI or run:
+Choose option 7 in the central CLI or run:
 
 ```powershell
 python data_collection/scripts/export_google_sheets.py
@@ -379,7 +390,7 @@ bold and frozen. If the configured worksheet does not exist, it is created.
 
 ## Run the data-collection-only pipeline
 
-Choose option 8 in the central CLI to run only the automatic collection stages:
+Choose option 9 in the central CLI to run only the automatic collection stages:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
@@ -390,7 +401,7 @@ It then stops without starting interactive review or Google Sheets export.
 
 ## Run the full pipeline
 
-Choose option 9 in the central CLI. It runs, in order:
+Choose option 10 in the central CLI. It runs, in order:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
@@ -403,27 +414,39 @@ transcripts, and challenge records are skipped rather than regenerated. If the
 reviewer is quit early, all prior review decisions remain saved and the current
 partially reviewed dataset is still exported.
 
-## Local speech-to-text fallback
+## Local Whisper transcription
 
-YouTube captions remain preferred. When captions are unavailable—or the caption
-endpoint is blocked while ordinary audio remains accessible—Phase 2 can acquire
-approximately the opening 60 seconds with `yt-dlp` and transcribe it locally
-with `faster-whisper`. Install the optional dependencies with:
+Whisper is the preferred Phase 2 method. Install its dependencies with:
 
 ```powershell
 python -m pip install -r data_collection/requirements-stt.txt
 ```
 
-The optional requirements include a bundled FFmpeg executable through
+The requirements include a bundled FFmpeg executable through
 `imageio-ffmpeg`, so a separate system FFmpeg installation is not required.
-Temporary audio is deleted after each attempt. Fallback records use the
+Temporary audio is deleted after each attempt. Whisper records use the
 `audio_whisper` method and the same timestamped segment schema as captions.
 The reliable default is CPU with INT8 computation; compatible CUDA systems can
 opt in with `--whisper-device cuda` and an appropriate compute type.
 
+## Targeted challenge editing and reprocessing
+
+Choose central CLI option 6 and enter a challenge ID such as `CH000013`. This
+editor can open pending, included, excluded, or validated challenges. It edits
+only deliberate review fields, can rebuild rough text, and can force transcript
+regeneration with either Whisper or captions.
+
+Regeneration offers the first meaningful segment (the default 20-second opening
+acquisition) or all segments from approximately the first 60 seconds. It
+bypasses normal processed-video skipping. Failed acquisition preserves the old
+transcript. Success replaces the transcript and updates `roughText`, while
+clearing the previous `challengeText` and resetting the challenge to
+`reviewStatus: "pending"` and `isValidated: false` for fresh human review. The
+stable challenge ID and source metadata are preserved.
+
 ## Dataset status
 
-Choose central CLI option 7 to inspect the current JSON files without modifying
+Choose central CLI option 8 to inspect the current JSON files without modifying
 them. The report shows source/transcript/challenge totals, transcript methods,
 validation and review counts, and lightweight duplicate/orphan consistency
 checks. Records without `reviewStatus` count as pending.

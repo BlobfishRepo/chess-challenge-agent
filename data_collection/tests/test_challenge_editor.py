@@ -1,0 +1,109 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from data_collection.pipeline.challenge_editor import (
+    load_challenge_context,
+    regenerate_challenge_transcript,
+    update_challenge_fields,
+)
+from data_collection.pipeline.transcript_pipeline.backends import TranscriptAcquisitionError, TranscriptResult
+
+
+class FakeBackend:
+    def __init__(self, *, fail=False):
+        self.fail = fail
+        self.seconds = []
+
+    def transcribe(self, source, limit_seconds):
+        self.seconds.append(limit_seconds)
+        if self.fail:
+            raise TranscriptAcquisitionError("failed", kind="test")
+        return TranscriptResult("audio_whisper", [
+            {"startSeconds": 0.2, "durationSeconds": 2.0, "text": "new challenge"},
+            {"startSeconds": 2.2, "durationSeconds": 3.0, "text": "more context"},
+        ], "English", "en", True)
+
+    def fetch(self, source, limit_seconds):
+        return self.transcribe(source, limit_seconds)
+
+
+class ChallengeEditorTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        root = Path(self.temp.name)
+        self.sources = root / "sources.json"
+        self.transcripts = root / "raw_transcripts.json"
+        self.challenges = root / "challenges.json"
+        self.sources.write_text(json.dumps({"source": "Chess Simp", "videos": [{
+            "videoId": "abcdefghijk", "url": "https://www.youtube.com/watch?v=abcdefghijk",
+            "status": "processed",
+        }]}), encoding="utf-8")
+        self.transcripts.write_text(json.dumps({"transcripts": [{
+            "videoId": "abcdefghijk", "method": "old", "segments": [{"text": "old"}],
+        }]}), encoding="utf-8")
+        self.challenges.write_text(json.dumps([{
+            "challengeId": "CH000013", "roughText": "old rough", "challengeText": "human text",
+            "source": "Chess Simp", "sourceUrl": "https://www.youtube.com/watch?v=abcdefghijk",
+            "sourceVideoId": "abcdefghijk", "reviewStatus": "included", "isValidated": True,
+        }]), encoding="utf-8")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_targeted_edit_works_for_processed_record_and_validates_values(self):
+        changed = update_challenge_fields(self.challenges, "CH000013", reviewStatus="excluded")
+        self.assertEqual(changed["reviewStatus"], "excluded")
+        with self.assertRaises(ValueError):
+            update_challenge_fields(self.challenges, "CH000013", reviewStatus="maybe")
+        with self.assertRaises(Exception):
+            load_challenge_context(self.challenges, self.sources, self.transcripts, "13")
+
+    def test_first_segment_regeneration_bypasses_existing_and_resets_review(self):
+        backend = FakeBackend()
+        regenerate_challenge_transcript(
+            self.challenges, self.sources, self.transcripts, "CH000013",
+            method="whisper", first_segment_only=True, whisper_backend=backend)
+        self.assertEqual(backend.seconds, [20.0])
+        transcript = json.loads(self.transcripts.read_text())["transcripts"][0]
+        self.assertEqual([segment["text"] for segment in transcript["segments"]], ["new challenge"])
+        challenge = json.loads(self.challenges.read_text())[0]
+        self.assertEqual(challenge["roughText"], "new challenge")
+        self.assertIsNone(challenge["challengeText"])
+        self.assertEqual(challenge["reviewStatus"], "pending")
+        self.assertFalse(challenge["isValidated"])
+
+    def test_sixty_second_regeneration_keeps_all_segments(self):
+        backend = FakeBackend()
+        regenerate_challenge_transcript(
+            self.challenges, self.sources, self.transcripts, "CH000013",
+            method="whisper", first_segment_only=False, whisper_backend=backend)
+        self.assertEqual(backend.seconds, [60.0])
+        self.assertEqual(json.loads(self.challenges.read_text())[0]["roughText"],
+                         "new challenge more context")
+
+    def test_caption_regeneration_supports_sixty_second_context(self):
+        backend = FakeBackend()
+        regenerate_challenge_transcript(
+            self.challenges, self.sources, self.transcripts, "CH000013",
+            method="captions", first_segment_only=False, caption_backend=backend)
+        self.assertEqual(backend.seconds, [60.0])
+        transcript = json.loads(self.transcripts.read_text())["transcripts"][0]
+        self.assertEqual(len(transcript["segments"]), 2)
+
+    def test_failed_regeneration_preserves_old_transcript_and_challenge(self):
+        transcript_before = self.transcripts.read_bytes()
+        challenge_before = self.challenges.read_bytes()
+        with self.assertRaises(TranscriptAcquisitionError):
+            regenerate_challenge_transcript(
+                self.challenges, self.sources, self.transcripts, "CH000013",
+                method="whisper", first_segment_only=True, whisper_backend=FakeBackend(fail=True))
+        self.assertEqual(self.transcripts.read_bytes(), transcript_before)
+        self.assertEqual(self.challenges.read_bytes(), challenge_before)
+
+
+if __name__ == "__main__":
+    unittest.main()

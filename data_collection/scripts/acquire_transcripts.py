@@ -34,15 +34,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Raw transcript store (default: data/raw_transcripts.json)",
     )
     parser.add_argument(
-        "--seconds", type=float, default=60.0, help="Opening time range to retain (default: 60)"
+        "--seconds", type=float, default=20.0,
+        help="Opening acquisition window in seconds (default: 20)"
     )
     parser.add_argument(
         "--reprocess", action="store_true", help="Replace existing transcript records instead of skipping them"
     )
-    parser.add_argument("--min-delay", type=float, default=5.0, help="Minimum delay between caption requests (default: 5)")
-    parser.add_argument("--max-delay", type=float, default=10.0, help="Maximum delay between caption requests (default: 10)")
-    parser.add_argument("--max-requests", type=int, default=25, help="Maximum caption requests this run (default: 25)")
-    parser.add_argument("--no-stt-fallback", action="store_true", help="Disable audio/Whisper fallback")
+    parser.add_argument("--all-segments", action="store_true", help="Keep all segments in the acquisition window")
+    parser.add_argument("--min-delay", type=float, default=5.0, help="Minimum delay between video requests (default: 5)")
+    parser.add_argument("--max-delay", type=float, default=10.0, help="Maximum delay between video requests (default: 10)")
+    parser.add_argument("--max-requests", type=int, default=25, help="Maximum videos attempted this run (default: 25)")
+    parser.add_argument("--no-stt-fallback", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--captions-only", action="store_true", help="Disable primary Whisper acquisition")
     parser.add_argument("--whisper-model", default="base.en", help="faster-whisper model (default: base.en)")
     parser.add_argument("--whisper-device", default="cpu", help="Whisper device (default: cpu)")
     parser.add_argument("--whisper-compute-type", default="int8", help="Whisper compute type (default: int8)")
@@ -60,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         backend = YouTubeCaptionBackend()
-        stt_backend = None if args.no_stt_fallback else AudioWhisperBackend(
+        stt_backend = None if args.no_stt_fallback or args.captions_only else AudioWhisperBackend(
             model_size=args.whisper_model,
             device=args.whisper_device,
             compute_type=args.whisper_compute_type,
@@ -71,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
             backend,
             local_stt_backend=stt_backend,
             limit_seconds=args.seconds,
+            first_segment_only=not args.all_segments,
             reprocess=args.reprocess,
             min_delay_seconds=args.min_delay,
             max_delay_seconds=args.max_delay,
