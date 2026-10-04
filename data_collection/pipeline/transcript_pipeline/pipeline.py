@@ -15,6 +15,7 @@ from .rough_challenges import build_rough_text
 from ...terminal import error as error_text, muted, success, warning
 
 DEFAULT_INITIAL_WINDOW_SECONDS = 20.0
+DEFAULT_WHISPER_SEGMENT_LIMIT = 3
 
 
 @dataclass
@@ -30,13 +31,14 @@ class ProcessingSummary:
     blocked: bool = False
 
 
-def select_transcript_segments(result: TranscriptResult, *, first_segment_only: bool) -> TranscriptResult:
-    """Remove empty segments and optionally retain the first meaningful one."""
+def select_transcript_segments(result: TranscriptResult, *, first_segment_only: bool,
+                               segment_limit: int = 1) -> TranscriptResult:
+    """Remove empty segments and optionally retain a limited meaningful prefix."""
     segments = [segment for segment in result.segments if isinstance(segment, dict)
                 and isinstance(segment.get("text"), str) and segment["text"].strip()
                 and build_rough_text([segment])[0] is not None]
     if first_segment_only:
-        segments = segments[:1]
+        segments = segments[:segment_limit]
     if not segments:
         raise TranscriptAcquisitionError("transcript contained no meaningful segments", kind="transcript_empty")
     return TranscriptResult(result.method, segments, result.language, result.language_code, result.is_generated)
@@ -75,7 +77,11 @@ def acquire_transcript(source: dict[str, Any], *, caption_backend: Any,
     if allow_whisper and whisper_backend is not None:
         try:
             result = whisper_backend.transcribe(source, limit_seconds)
-            return select_transcript_segments(result, first_segment_only=first_segment_only), "whisper"
+            return select_transcript_segments(
+                result,
+                first_segment_only=first_segment_only,
+                segment_limit=DEFAULT_WHISPER_SEGMENT_LIMIT,
+            ), "whisper"
         except YouTubeBlockedError as error:
             error.backend = "whisper"
             raise

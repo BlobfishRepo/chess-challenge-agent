@@ -128,7 +128,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(records[0]["lastError"]["kind"], "ip_blocked")
             self.assertNotIn("lastError", records[1])
 
-    def test_whisper_is_preferred_and_only_first_meaningful_segment_is_stored(self) -> None:
+    def test_whisper_is_preferred_and_first_three_meaningful_segments_are_stored(self) -> None:
         class MissingCaptions(FakeCaptionBackend):
             def fetch(self, source, limit_seconds):
                 self.calls += 1
@@ -142,6 +142,8 @@ class PipelineTests(unittest.TestCase):
                         {"startSeconds": 0.0, "durationSeconds": 1.0, "text": ""},
                         {"startSeconds": 1.0, "durationSeconds": 2.0, "text": "challenge"},
                         {"startSeconds": 3.0, "durationSeconds": 2.0, "text": "commentary"},
+                        {"startSeconds": 5.0, "durationSeconds": 2.0, "text": "continuation"},
+                        {"startSeconds": 7.0, "durationSeconds": 2.0, "text": "not retained"},
                     ],
                 )
 
@@ -157,7 +159,10 @@ class PipelineTests(unittest.TestCase):
             record = json.loads(output.read_text())["transcripts"][0]
             self.assertEqual(summary.processed, 1)
             self.assertEqual(record["method"], "audio_whisper")
-            self.assertEqual([item["text"] for item in record["segments"]], ["challenge"])
+            self.assertEqual(
+                [item["text"] for item in record["segments"]],
+                ["challenge", "commentary", "continuation"],
+            )
             self.assertEqual(summary.caption_requests, 0)
 
     def test_whisper_failure_falls_back_to_first_caption_segment(self) -> None:

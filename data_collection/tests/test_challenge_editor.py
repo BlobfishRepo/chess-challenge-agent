@@ -62,16 +62,19 @@ class ChallengeEditorTests(unittest.TestCase):
         with self.assertRaises(Exception):
             load_challenge_context(self.challenges, self.sources, self.transcripts, "13")
 
-    def test_first_segment_regeneration_bypasses_existing_and_resets_review(self):
+    def test_short_whisper_regeneration_keeps_up_to_three_segments_and_resets_review(self):
         backend = FakeBackend()
         regenerate_challenge_transcript(
             self.challenges, self.sources, self.transcripts, "CH000013",
             method="whisper", first_segment_only=True, whisper_backend=backend)
         self.assertEqual(backend.seconds, [20.0])
         transcript = json.loads(self.transcripts.read_text())["transcripts"][0]
-        self.assertEqual([segment["text"] for segment in transcript["segments"]], ["new challenge"])
+        self.assertEqual(
+            [segment["text"] for segment in transcript["segments"]],
+            ["new challenge", "more context"],
+        )
         challenge = json.loads(self.challenges.read_text())[0]
-        self.assertEqual(challenge["roughText"], "new challenge")
+        self.assertEqual(challenge["roughText"], "new challenge more context")
         self.assertIsNone(challenge["challengeText"])
         self.assertEqual(challenge["reviewStatus"], "pending")
         self.assertFalse(challenge["isValidated"])

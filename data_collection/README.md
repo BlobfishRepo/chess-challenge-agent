@@ -196,7 +196,7 @@ Useful options:
 ```text
 --output data/raw_transcripts.json  Raw transcript destination (the default)
 --seconds 20                    Initial audio/caption acquisition window
---all-segments                  Keep all segments in that window (default: first only)
+--all-segments                  Keep all segments in that window (default: first 3 for Whisper)
 --reprocess                     Replace existing successful records
 --min-delay 5                   Minimum randomized video-request delay
 --max-delay 10                  Maximum randomized video-request delay
@@ -207,9 +207,10 @@ Useful options:
 Video requests are spaced by a randomized delay and each run stops after 25
 attempts by default. Whisper audio transcription is attempted first. If it is
 unavailable or fails for a video, YouTube captions are the fallback. Normal
-acquisition retains only the first non-empty segment, using a conservative
-20-second opening window. The segment keeps its timestamps; `acquisitionWindow`
-records the requested window and `timeRange` describes the retained material.
+acquisition retains the first three non-empty Whisper segments (or the first
+non-empty caption segment), using a conservative 20-second opening window. The
+segments keep their timestamps; `acquisitionWindow` records the requested
+window and `timeRange` describes the retained material.
 
 Successful transcripts and source status are saved atomically after every
 video. Audio and caption blocking are handled independently. If audio access is

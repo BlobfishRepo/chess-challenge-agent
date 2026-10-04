@@ -11,6 +11,7 @@ from .challenge_review import VALID_REVIEW_STATUSES
 from .transcript_pipeline.backends import AudioWhisperBackend, YouTubeCaptionBackend
 from .transcript_pipeline.pipeline import (
     DEFAULT_INITIAL_WINDOW_SECONDS,
+    DEFAULT_WHISPER_SEGMENT_LIMIT,
     build_transcript_record,
     select_transcript_segments,
 )
@@ -99,7 +100,11 @@ def regenerate_challenge_transcript(
         result = backend.fetch(source, seconds)
     else:
         raise ValueError("method must be whisper or captions")
-    result = select_transcript_segments(result, first_segment_only=first_segment_only)
+    result = select_transcript_segments(
+        result,
+        first_segment_only=first_segment_only,
+        segment_limit=DEFAULT_WHISPER_SEGMENT_LIMIT if method == "whisper" else 1,
+    )
     rough_text, warnings = build_rough_text(result.segments)
     if rough_text is None:
         raise DataFormatError("regenerated transcript has no usable rough text: " + "; ".join(warnings))
