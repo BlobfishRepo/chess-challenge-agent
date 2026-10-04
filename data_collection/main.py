@@ -110,9 +110,9 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "1": run_import,
         "2": run_acquisition,
         "3": run_extraction,
-        "4": run_review,
-        "5": run_export,
-        "6": run_known_video_export,
+        "4": run_known_video_export,
+        "5": run_review,
+        "6": run_export,
         "7": run_data_collection_pipeline,
         "8": run_pipeline,
     }
@@ -122,10 +122,10 @@ def main(input_func: Callable[[str], str] = input) -> int:
             "1. Import collected sources\n"
             "2. Acquire transcripts\n"
             "3. Extract rough challenges\n"
-            "4. Review/clean challenges\n"
-            "5. Export to Google Sheets\n"
-            "6. Export known video IDs for extension\n"
-            "7. Run data collection pipeline (1-3)\n"
+            "4. Export known video IDs for extension\n"
+            "5. Review/clean challenges\n"
+            "6. Export to Google Sheets\n"
+            "7. Run data collection pipeline (1-4)\n"
             "8. Run full pipeline\n"
             "9. Exit"
         )

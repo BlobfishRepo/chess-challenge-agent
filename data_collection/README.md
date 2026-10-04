@@ -93,10 +93,10 @@ The numbered menu provides:
 1. Import collected sources
 2. Acquire transcripts
 3. Extract rough challenges
-4. Review/clean challenges
-5. Export to Google Sheets
-6. Export known video IDs for extension
-7. Run data collection pipeline (1-3)
+4. Export known video IDs for extension
+5. Review/clean challenges
+6. Export to Google Sheets
+7. Run data collection pipeline (1-4)
 8. Run full pipeline
 9. Exit
 ```
@@ -147,7 +147,7 @@ valid records in `data/sources.json`.
 
 ## Synchronize known videos back to the extension
 
-Generate the file explicitly with central CLI option 6 or:
+Generate the file explicitly with central CLI option 4 or:
 
 ```powershell
 python data_collection/scripts/export_known_videos.py
@@ -332,7 +332,7 @@ Environment variables take precedence over local configuration.
 
 ### Run the export
 
-Choose option 5 in the central CLI or run:
+Choose option 6 in the central CLI or run:
 
 ```powershell
 python data_collection/scripts/export_google_sheets.py
@@ -358,6 +358,7 @@ Choose option 7 in the central CLI to run only the automatic collection stages:
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
 3. Create only missing rough challenge records.
+4. Regenerate `known_videos.txt` as part of source import.
 
 It then stops without starting interactive review or Google Sheets export.
 

@@ -7,7 +7,7 @@ from data_collection import main
 
 
 class MainPipelineTests(unittest.TestCase):
-    def test_data_collection_pipeline_runs_only_phases_one_through_three(self):
+    def test_data_collection_pipeline_runs_only_automatic_stages(self):
         calls = []
         with (
             patch.object(main, "run_import", side_effect=lambda: calls.append("import")),
