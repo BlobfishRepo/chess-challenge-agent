@@ -1,6 +1,6 @@
 # Chess Challenge Data Collection
 
-This project currently provides three phases of a data-collection pipeline for
+This project currently provides four phases of a data-collection pipeline for
 natural-language chess challenges:
 
 1. A Chrome/Chromium extension for manually collecting YouTube sources.
@@ -8,8 +8,11 @@ natural-language chess challenges:
    timestamped transcript from those sources.
 3. A deterministic Python CLI that mechanically joins transcript segments into
    rough, human-readable challenge records.
+4. An interactive batch reviewer for manually cleaning and including, excluding,
+   or deferring pending challenges.
 
-It does not use an LLM or semantically rewrite, classify, or validate challenges.
+It does not use an LLM or automatically rewrite, classify, or validate challenges;
+validation occurs only through the Phase 4 human review.
 
 ## Project structure
 
@@ -18,7 +21,9 @@ data/                         Shared dataset interface at the repository root
 data_collection/
     README.md                 Data-collection documentation
     extension/                Manifest V3 browser extension
-    scripts/                  Transcript acquisition and rough extraction CLIs
+    inbox/                    Drop location for collected URL text files
+    main.py                   Central menu and full-pipeline orchestration
+    scripts/                  Independently runnable phase CLIs
     transcript_pipeline/      Parsing, storage, and replaceable backends
     tests/                    Offline unit tests
     requirements.txt          Runtime dependency
@@ -41,8 +46,8 @@ code can share the same canonical dataset without depending on one another.
 1. Open the popup and turn on **Collection mode**.
 2. Browse YouTube normally. Each standard `/watch?v=...` visit is recorded, including YouTube's in-page navigation.
 3. Return to the popup to view the count and videos.
-4. Use **Copy URLs** for a newline-separated list or **Export JSON** to download
-   `sources.json`.
+4. Use **Copy URLs**, **Export TXT** for the import inbox, or **Export JSON** to
+   download a complete `sources.json` snapshot.
 
 Video IDs are used for deduplication. URLs are canonicalized to `https://www.youtube.com/watch?v=VIDEO_ID`, so playlist, timestamp, and tracking parameters do not create duplicates. Turning collection mode on while already viewing a video records it too.
 
@@ -51,6 +56,28 @@ Video IDs are used for deduplication. URLs are canonicalized to `https://www.you
 Mode and records are stored in the browser profile with `chrome.storage.local`, surviving tab closures and browser restarts. Nothing is uploaded. Exports contain `schemaVersion`, `source`, `exportedAt`, and a `videos` array. Each video contains `videoId`, canonical `url`, `collectedAt`, a best-effort optional `title`, and a `pending` processing status.
 
 Clearing requires a second confirming click and removes videos only, leaving the mode setting unchanged.
+
+## Central CLI
+
+From the repository root, run:
+
+```powershell
+python data_collection/main.py
+```
+
+The numbered menu provides:
+
+```text
+1. Import collected sources
+2. Acquire transcripts
+3. Extract rough challenges
+4. Review/clean challenges
+5. Run pipeline
+6. Exit
+```
+
+The menu calls the same reusable functions as the individual phase scripts; it
+does not maintain a separate implementation.
 
 ## Install transcript acquisition
 
@@ -68,7 +95,30 @@ It retrieves manual or automatically generated YouTube captions without an API
 key. It uses an undocumented YouTube endpoint, so transient blocking or future
 YouTube changes are possible.
 
-## Acquire transcripts
+## Import collected sources
+
+Copy one or more `.txt` files into `data_collection/inbox/`. Files may contain:
+
+- canonical or parameterized `youtube.com/watch?v=...` URLs;
+- `youtu.be/...` URLs; or
+- bare 11-character YouTube IDs, one per line.
+
+The extension's **Export TXT** output can be moved directly into the inbox;
+**Copy URLs** can also be pasted into a text file. Run the import independently
+with:
+
+```powershell
+python data_collection/scripts/import_sources.py
+```
+
+Files are processed in filename order. URLs are canonicalized and deduplicated
+by video ID against both prior files and `data/sources.json`. Only new records
+are appended, with `status: "pending"`. Each successfully imported text file is
+deleted only after the updated source dataset has been atomically saved. A file
+that cannot be decoded, parsed, or saved is retained. Files containing no valid
+sources are also retained for inspection.
+
+## Acquire transcripts (Phase 2)
 
 Place the extension export at `data/sources.json`, then run:
 
@@ -105,7 +155,7 @@ method, language metadata when available, requested time range, acquisition
 time, and timestamped segments. Writes are atomic. A normal rerun skips existing
 results; `--reprocess` replaces them rather than appending duplicates.
 
-## Extract rough challenges
+## Extract rough challenges (Phase 3)
 
 After transcript acquisition, run:
 
@@ -132,9 +182,9 @@ For each non-excluded transcript it:
   boilerplate after the challenge statement.
 
 New records receive the next unused stable ID (`CH000001`, `CH000002`, and so
-on), `challengeText: null`, and `isValidated: false`. The source video ID is
-stored as `sourceVideoId` so reruns can reliably avoid duplicates. Existing IDs
-are never renumbered.
+on), `challengeText: null`, `reviewStatus: "pending"`, and
+`isValidated: false`. The source video ID is stored as `sourceVideoId` so reruns
+can reliably avoid duplicates. Existing IDs are never renumbered.
 
 A normal rerun skips videos already represented in `data/challenges.json`. Use
 `--reprocess` to refresh only their `roughText` and source provenance without
@@ -144,6 +194,48 @@ records produce warnings while remaining records continue processing.
 
 `data/raw_transcripts.json` is treated as read-only provenance by Phase 3 and
 is never replaced or modified.
+
+## Review and clean challenges (Phase 4)
+
+Run the batch reviewer independently with:
+
+```powershell
+python data_collection/scripts/review_challenges.py
+```
+
+Only records whose `reviewStatus` is `pending` are shown. Records without this
+field are treated as pending for compatibility with Phase 3 output. For each
+record, the CLI displays its challenge ID, complete word-wrapped `roughText`,
+and source URL, then asks for exactly two review values:
+
+1. The human-written final `challengeText` (no automatic rewriting occurs).
+2. A numeric status: `1` included, `2` excluded, or `3` pending.
+
+The resulting rules are:
+
+- **Included:** cleaned text is required, `reviewStatus` becomes `included`, and
+  `isValidated` becomes `true`.
+- **Excluded:** text may be blank; `isValidated` is true only when cleaned text
+  was supplied.
+- **Pending:** any entered draft is saved, but `isValidated` remains false and
+  the record is offered again on a later run.
+
+Every completed decision is atomically saved before the next challenge is
+displayed. Enter `:quit` at the cleaned-text prompt, `q` at the status prompt,
+or press Ctrl+C to stop without losing previously completed reviews. Phase 4
+never changes `roughText`, source metadata, or challenge IDs.
+
+## Run the full pipeline
+
+Choose option 5 in the central CLI. It runs, in order:
+
+1. Import all available inbox files.
+2. Acquire only missing transcripts.
+3. Create only missing rough challenge records.
+4. Start the pending challenge reviewer.
+
+The existing idempotency checks remain active, so already processed sources,
+transcripts, and challenge records are skipped rather than regenerated.
 
 ## Local speech-to-text fallback
 
@@ -156,8 +248,9 @@ and a heavyweight transcription model are intentionally not bundled yet.
 
 ## Tests
 
-The parsing, atomic storage, upsert, status, exclusion, resume, and reprocess
-behavior is tested without network access:
+Parsing, atomic storage, import deletion safety, deduplication, transcript
+upserts, exclusions, resume/reprocess behavior, and all Phase 4 review outcomes
+are tested without network access:
 
 ```powershell
 python -m unittest discover -s data_collection/tests -v

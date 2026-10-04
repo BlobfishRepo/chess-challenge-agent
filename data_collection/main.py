@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Central menu and orchestration for the data-collection pipeline."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Callable
+
+REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from data_collection.challenge_review import review_pending_challenges  # noqa: E402
+from data_collection.source_import import import_source_files  # noqa: E402
+from data_collection.transcript_pipeline.backends import (  # noqa: E402
+    TranscriptAcquisitionError,
+    YouTubeCaptionBackend,
+)
+from data_collection.transcript_pipeline.pipeline import process_sources  # noqa: E402
+from data_collection.transcript_pipeline.rough_challenges import (  # noqa: E402
+    extract_rough_challenges,
+)
+from data_collection.transcript_pipeline.storage import DataFormatError  # noqa: E402
+
+DATA_DIR = REPOSITORY_ROOT / "data"
+INBOX_DIR = REPOSITORY_ROOT / "data_collection" / "inbox"
+SOURCES_PATH = DATA_DIR / "sources.json"
+TRANSCRIPTS_PATH = DATA_DIR / "raw_transcripts.json"
+CHALLENGES_PATH = DATA_DIR / "challenges.json"
+
+
+def run_import() -> None:
+    summary = import_source_files(INBOX_DIR, SOURCES_PATH)
+    print(
+        f"Import summary: files={summary.files_discovered}, imported={summary.files_imported}, "
+        f"discovered={summary.sources_discovered}, added={summary.added}, "
+        f"duplicates={summary.duplicates}, failed={summary.failed_files}"
+    )
+
+
+def run_acquisition() -> None:
+    summary = process_sources(
+        SOURCES_PATH,
+        TRANSCRIPTS_PATH,
+        YouTubeCaptionBackend(),
+    )
+    print(
+        f"Transcript summary: processed={summary.processed}, skipped={summary.skipped}, "
+        f"excluded={summary.excluded}, failed={summary.failed}, malformed={summary.malformed}"
+    )
+
+
+def run_extraction() -> None:
+    summary = extract_rough_challenges(TRANSCRIPTS_PATH, SOURCES_PATH, CHALLENGES_PATH)
+    print(
+        f"Extraction summary: created={summary.created}, updated={summary.updated}, "
+        f"skipped={summary.skipped}, excluded={summary.excluded}, malformed={summary.malformed}"
+    )
+
+
+def run_review() -> None:
+    summary = review_pending_challenges(CHALLENGES_PATH)
+    print(
+        f"Review summary: included={summary.included}, excluded={summary.excluded}, "
+        f"pending={summary.pending}, malformed={summary.malformed}"
+    )
+
+
+def run_pipeline() -> None:
+    print("\nPhase 1: Import collected sources")
+    run_import()
+    print("\nPhase 2: Acquire transcripts")
+    run_acquisition()
+    print("\nPhase 3: Extract rough challenges")
+    run_extraction()
+    print("\nPhase 4: Review/clean challenges")
+    run_review()
+
+
+def main(input_func: Callable[[str], str] = input) -> int:
+    actions = {
+        "1": run_import,
+        "2": run_acquisition,
+        "3": run_extraction,
+        "4": run_review,
+        "5": run_pipeline,
+    }
+    while True:
+        print(
+            "\nChess Challenge Data Collection\n\n"
+            "1. Import collected sources\n"
+            "2. Acquire transcripts\n"
+            "3. Extract rough challenges\n"
+            "4. Review/clean challenges\n"
+            "5. Run pipeline\n"
+            "6. Exit"
+        )
+        try:
+            choice = input_func("Select an option: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nExiting.")
+            return 0
+        if choice == "6":
+            print("Exiting.")
+            return 0
+        action = actions.get(choice)
+        if action is None:
+            print("Please enter a number from 1 to 6.")
+            continue
+        try:
+            action()
+        except (DataFormatError, TranscriptAcquisitionError, OSError) as error:
+            print(f"Error: {error}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

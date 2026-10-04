@@ -176,6 +176,7 @@ def extract_rough_challenges(
             "source": source_name,
             "sourceUrl": canonical_url,
             "sourceVideoId": video_id,
+            "reviewStatus": "pending",
             "isValidated": False,
         }
         challenges.append(challenge)

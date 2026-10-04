@@ -3,7 +3,8 @@ const elements = {
   mode: document.querySelector("#mode"), modeLabel: document.querySelector("#mode-label"),
   count: document.querySelector("#count"), empty: document.querySelector("#empty"),
   videos: document.querySelector("#videos"), copy: document.querySelector("#copy"),
-  export: document.querySelector("#export"), clear: document.querySelector("#clear"),
+  exportText: document.querySelector("#export-text"), export: document.querySelector("#export"),
+  clear: document.querySelector("#clear"),
   status: document.querySelector("#status")
 };
 let videos = [];
@@ -24,6 +25,7 @@ function render() {
   elements.count.textContent = `${videos.length} ${videos.length === 1 ? "video" : "videos"} collected`;
   elements.empty.hidden = videos.length > 0;
   elements.copy.disabled = videos.length === 0;
+  elements.exportText.disabled = videos.length === 0;
   elements.export.disabled = videos.length === 0;
   elements.clear.disabled = videos.length === 0;
   elements.videos.replaceChildren(...videos.map((video) => {
@@ -58,6 +60,19 @@ elements.copy.addEventListener("click", async () => {
     await navigator.clipboard.writeText(videos.map((video) => video.url).join("\n"));
     setStatus("URLs copied to clipboard.");
   } catch { setStatus("Could not access the clipboard."); }
+});
+
+elements.exportText.addEventListener("click", () => {
+  const blob = new Blob([`${videos.map((video) => video.url).join("\n")}\n`], {
+    type: "text/plain"
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `collected-youtube-urls-${new Date().toISOString().slice(0, 10)}.txt`;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus("Text export created.");
 });
 
 elements.export.addEventListener("click", () => {
