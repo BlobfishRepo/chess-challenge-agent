@@ -25,6 +25,7 @@ class ReviewSummary:
     included: int = 0
     excluded: int = 0
     pending: int = 0
+    oversight: int = 0
     removed: int = 0
     malformed: int = 0
     quit_early: bool = False
@@ -62,7 +63,7 @@ def review_pending_challenges(
         return summary
 
     report(heading(f"Pending challenges: {len(pending_records)}"))
-    report(muted("Enter :quit for challenge text or q for status to stop safely."))
+    report(muted("Enter :redo to flag for oversight, or :quit/q to stop safely."))
 
     for position, challenge in enumerate(pending_records, start=1):
         challenge_id = challenge.get("challengeId")
@@ -81,7 +82,7 @@ def review_pending_challenges(
         report(muted(f"Source: {source_url or '(unavailable)'}"))
 
         try:
-            cleaned_input = input_func("Cleaned challenge text (:quit to stop): ")
+            cleaned_input = input_func("Cleaned challenge text (:redo for oversight, :quit to stop): ")
         except (EOFError, KeyboardInterrupt):
             summary.quit_early = True
             report("\nReview stopped. Previously completed reviews are saved.")
@@ -90,14 +91,26 @@ def review_pending_challenges(
             summary.quit_early = True
             report("Review stopped. Previously completed reviews are saved.")
             break
+        if cleaned_input.strip().lower() == ":redo":
+            challenge["needsOversight"] = True
+            atomic_write_json(challenge_path, challenges)
+            summary.oversight += 1
+            report(f"{warning('[OVERSIGHT]')} Flagged {challenge_id}; review status was not changed.")
+            continue
         cleaned_text = cleaned_input.strip()
 
-        status_result = _prompt_status(input_func, report)
-        if status_result is None:
+        status_choice = _prompt_status(input_func, report)
+        if status_choice is None:
             summary.quit_early = True
             report("Review stopped. Previously completed reviews are saved.")
             break
-        status_choice, needs_oversight = status_result
+        if status_choice == "oversight":
+            challenge["challengeText"] = cleaned_text or None
+            challenge["needsOversight"] = True
+            atomic_write_json(challenge_path, challenges)
+            summary.oversight += 1
+            report(f"{warning('[OVERSIGHT]')} Saved {challenge_id} for oversight; review status was not changed.")
+            continue
         if status_choice == "removed":
             video_id = challenge.get("sourceVideoId")
             if not isinstance(video_id, str) and isinstance(challenge.get("sourceUrl"), str):
@@ -125,7 +138,7 @@ def review_pending_challenges(
 
         challenge["challengeText"] = cleaned_text or None
         challenge["reviewStatus"] = status_choice
-        challenge["needsOversight"] = needs_oversight
+        challenge["needsOversight"] = False
         if status_choice == "included":
             challenge["isValidated"] = True
             summary.included += 1
@@ -138,30 +151,28 @@ def review_pending_challenges(
 
         atomic_write_json(challenge_path, challenges)
         prefix = success("[OK]") if status_choice in {"included", "excluded"} else warning("[PENDING]")
-        oversight_note = "; needs oversight" if needs_oversight else ""
-        report(f"{prefix} Saved {challenge_id} as {status_choice}{oversight_note}.")
+        report(f"{prefix} Saved {challenge_id} as {status_choice}.")
 
     return summary
 
 
-def _prompt_status(input_func: Callable[[str], str], report: Any) -> tuple[str, bool] | None:
-    choices = {"1": "included", "2": "excluded", "3": "pending", "9": "removed"}
+def _prompt_status(input_func: Callable[[str], str], report: Any) -> str | None:
+    choices = {"1": "included", "2": "excluded", "3": "pending",
+               "5": "oversight", "9": "removed"}
     while True:
         try:
             value = input_func(
-                "Status (Enter/1=included, 2=excluded, 3=pending; add o for oversight; 9=remove, q=quit): "
+                "Status (Enter/1=included, 2=excluded, 3=pending, 5=oversight, 9=remove, q=quit): "
             ).strip().lower()
         except (EOFError, KeyboardInterrupt):
             return None
         if value in {"q", ":quit"}:
             return None
-        needs_oversight = value.endswith("o")
-        base = value[:-1] if needs_oversight else value
-        if base == "":
-            return "included", needs_oversight
-        if base in choices:
-            return choices[base], needs_oversight
-        report(warning("Press Enter for included, or enter 1, 2, 3 (optionally with o), 9, or q."))
+        if value == "":
+            return "included"
+        if value in choices:
+            return choices[value]
+        report(warning("Press Enter for included, or enter 1, 2, 3, 5, 9, or q."))
 
 
 def _exclude_source(source_path: Path, video_id: Any) -> bool:

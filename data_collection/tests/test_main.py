@@ -1,13 +1,32 @@
 from __future__ import annotations
 
 import unittest
+import os
 from unittest.mock import patch
 
 from data_collection import main
 from data_collection.settings import CollectionSettings
+from data_collection.terminal import BOLD_GREEN, MUTED, RESET
+
+
+class InteractiveStream:
+    def isatty(self):
+        return True
 
 
 class MainPipelineTests(unittest.TestCase):
+    def test_main_menu_mutes_completed_import_and_highlights_primary_actions(self):
+        with patch.dict(os.environ, {}, clear=True):
+            menu = main.format_main_menu(stream=InteractiveStream())
+        self.assertIn(f"{MUTED}1. Import collected sources (DONE){RESET}", menu)
+        for label in (
+            "2. Acquire transcripts",
+            "3. Extract rough challenges",
+            "5. Review/clean challenges",
+            "8. Export to Google Sheets",
+        ):
+            self.assertIn(f"{BOLD_GREEN}{label}{RESET}", menu)
+
     def test_acquisition_uses_local_caption_and_limit_settings(self):
         with (
             patch.object(main, "load_settings", return_value=CollectionSettings(True, 7)),

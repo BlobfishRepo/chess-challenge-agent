@@ -8,6 +8,7 @@ from typing import Any
 
 RESET = "\033[0m"
 BOLD_CYAN = "\033[1;36m"
+BOLD_GREEN = "\033[1;32m"
 GREEN = "\033[32m"
 YELLOW = "\033[33m"
 RED = "\033[31m"
@@ -31,6 +32,10 @@ def _format(value: Any, code: str, stream: Any | None = None) -> str:
 
 def heading(value: Any, *, stream: Any | None = None) -> str:
     return _format(value, BOLD_CYAN, stream)
+
+
+def primary(value: Any, *, stream: Any | None = None) -> str:
+    return _format(value, BOLD_GREEN, stream)
 
 
 def success(value: Any, *, stream: Any | None = None) -> str:

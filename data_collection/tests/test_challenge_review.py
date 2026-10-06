@@ -14,19 +14,39 @@ def response_input(responses):
 
 
 class ChallengeReviewTests(unittest.TestCase):
-    def test_review_can_flag_included_and_excluded_challenges_for_oversight(self) -> None:
+    def test_redo_flags_oversight_and_skips_status_prompt(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "challenges.json"
             path.write_text(json.dumps([
                 {"challengeId": "CH000001", "roughText": "one"},
                 {"challengeId": "CH000002", "roughText": "two"},
             ]), encoding="utf-8")
-            review_pending_challenges(
-                path, input_func=response_input(["clean one", "1o", "", "2o"]),
+            summary = review_pending_challenges(
+                path, input_func=response_input([":redo", "clean two", "1"]),
                 report=lambda _message: None)
             records = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual([item["reviewStatus"] for item in records], ["included", "excluded"])
-            self.assertTrue(all(item["needsOversight"] for item in records))
+            self.assertTrue(records[0]["needsOversight"])
+            self.assertNotIn("reviewStatus", records[0])
+            self.assertNotIn("challengeText", records[0])
+            self.assertEqual(records[1]["reviewStatus"], "included")
+            self.assertEqual(summary.oversight, 1)
+
+    def test_status_five_flags_oversight_and_preserves_entered_text(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "challenges.json"
+            path.write_text(json.dumps([{
+                "challengeId": "CH000001", "roughText": "one",
+                "reviewStatus": "pending", "isValidated": False,
+            }]), encoding="utf-8")
+            summary = review_pending_challenges(
+                path, input_func=response_input(["draft correction", "5"]),
+                report=lambda _message: None)
+            record = json.loads(path.read_text(encoding="utf-8"))[0]
+            self.assertEqual(record["challengeText"], "draft correction")
+            self.assertEqual(record["reviewStatus"], "pending")
+            self.assertFalse(record["isValidated"])
+            self.assertTrue(record["needsOversight"])
+            self.assertEqual(summary.oversight, 1)
 
     def test_applies_all_three_status_rules(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

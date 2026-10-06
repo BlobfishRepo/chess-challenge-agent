@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 if str(REPOSITORY_ROOT) not in sys.path:
@@ -20,7 +20,7 @@ from data_collection.pipeline.google_sheets_export import (  # noqa: E402
     load_export_config,
 )
 from data_collection.pipeline.source_import import export_known_video_ids, import_source_files  # noqa: E402
-from data_collection.terminal import error as error_text, heading, success, warning  # noqa: E402
+from data_collection.terminal import error as error_text, heading, muted, primary, success, warning  # noqa: E402
 from data_collection.pipeline.transcript_pipeline.backends import (  # noqa: E402
     AudioWhisperBackend,
     TranscriptAcquisitionError,
@@ -88,7 +88,8 @@ def run_review() -> None:
     prefix = warning("[WARN]") if summary.malformed or summary.pending else success("[OK]")
     print(
         f"{prefix} Review summary: included={summary.included}, excluded={summary.excluded}, "
-        f"pending={summary.pending}, removed={summary.removed}, malformed={summary.malformed}"
+        f"pending={summary.pending}, oversight={summary.oversight}, "
+        f"removed={summary.removed}, malformed={summary.malformed}"
     )
 
 
@@ -97,11 +98,7 @@ def run_challenge_editor() -> None:
 
 
 def run_oversight_review() -> None:
-    settings = load_settings()
-    review_oversight_challenges(
-        CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH,
-        captions_enabled=settings.youtubeCaptionFallback,
-    )
+    review_oversight_challenges(CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH)
 
 
 def run_settings() -> None:
@@ -139,6 +136,26 @@ def run_pipeline() -> None:
     run_export()
 
 
+def format_main_menu(*, stream: Any | None = None) -> str:
+    """Render the menu with completed/setup and primary actions distinguished."""
+    return (
+        "\n" + heading("Chess Challenge Data Collection", stream=stream) + "\n\n"
+        + muted("1. Import collected sources (DONE)", stream=stream) + "\n"
+        + primary("2. Acquire transcripts", stream=stream) + "\n"
+        + primary("3. Extract rough challenges", stream=stream) + "\n"
+        + "4. Export known video IDs for extension\n"
+        + primary("5. Review/clean challenges", stream=stream) + "\n"
+        + "6. Review challenges needing oversight\n"
+        + "7. Edit a specific challenge\n"
+        + primary("8. Export to Google Sheets", stream=stream) + "\n"
+        + "9. Show dataset status\n"
+        + "10. Settings\n"
+        + "11. Run data collection pipeline\n"
+        + "12. Run full pipeline\n"
+        + "13. Exit"
+    )
+
+
 def main(input_func: Callable[[str], str] = input) -> int:
     actions = {
         "1": run_import,
@@ -155,22 +172,7 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "12": run_pipeline,
     }
     while True:
-        print(
-            "\n" + heading("Chess Challenge Data Collection") + "\n\n"
-            "1. Import collected sources\n"
-            "2. Acquire transcripts\n"
-            "3. Extract rough challenges\n"
-            "4. Export known video IDs for extension\n"
-            "5. Review/clean challenges\n"
-            "6. Review challenges needing oversight\n"
-            "7. Edit a specific challenge\n"
-            "8. Export to Google Sheets\n"
-            "9. Show dataset status\n"
-            "10. Settings\n"
-            "11. Run data collection pipeline\n"
-            "12. Run full pipeline\n"
-            "13. Exit"
-        )
+        print(format_main_menu())
         try:
             choice = input_func("Select an option: ").strip()
         except (EOFError, KeyboardInterrupt):

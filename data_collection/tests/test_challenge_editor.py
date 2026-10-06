@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from data_collection.pipeline.challenge_editor import (
     load_challenge_context,
@@ -74,7 +75,7 @@ class ChallengeEditorTests(unittest.TestCase):
         output = []
         completed = review_oversight_challenges(
             self.challenges, self.sources, self.transcripts,
-            input_func=lambda _prompt: "5", report=output.append)
+            input_func=lambda _prompt: "", report=output.append)
         saved = json.loads(self.challenges.read_text())
         self.assertEqual(completed, 1)
         self.assertFalse(saved[0]["needsOversight"])
@@ -85,7 +86,7 @@ class ChallengeEditorTests(unittest.TestCase):
         records = json.loads(self.challenges.read_text())
         records[0]["needsOversight"] = True
         self.challenges.write_text(json.dumps(records), encoding="utf-8")
-        answers = iter(["1", "5"])
+        answers = iter(["1", "4"])
         backend = FakeBackend()
         review_oversight_challenges(
             self.challenges, self.sources, self.transcripts,
@@ -97,6 +98,40 @@ class ChallengeEditorTests(unittest.TestCase):
         self.assertEqual(saved["challengeText"], "human text")
         self.assertEqual(saved["reviewStatus"], "included")
         self.assertFalse(saved["needsOversight"])
+
+    def test_oversight_caption_regeneration_is_always_available(self):
+        records = json.loads(self.challenges.read_text())
+        records[0]["needsOversight"] = True
+        self.challenges.write_text(json.dumps(records), encoding="utf-8")
+        answers = iter(["3", ""])
+        backend = FakeBackend()
+        review_oversight_challenges(
+            self.challenges, self.sources, self.transcripts,
+            input_func=lambda _prompt: next(answers), report=lambda _message: None,
+            caption_backend=backend)
+        self.assertEqual(backend.seconds, [60.0])
+
+    def test_oversight_combines_text_and_status_editing_and_highlights_main_actions(self):
+        records = json.loads(self.challenges.read_text())
+        records[0]["needsOversight"] = True
+        self.challenges.write_text(json.dumps(records), encoding="utf-8")
+        answers = iter(["2", "revised challenge", "2", ""])
+        output = []
+        with patch(
+            "data_collection.pipeline.challenge_editor.primary",
+            side_effect=lambda value: f"<PRIMARY>{value}</PRIMARY>",
+        ):
+            review_oversight_challenges(
+                self.challenges, self.sources, self.transcripts,
+                input_func=lambda _prompt: next(answers), report=output.append)
+        saved = json.loads(self.challenges.read_text())[0]
+        self.assertEqual(saved["challengeText"], "revised challenge")
+        self.assertEqual(saved["reviewStatus"], "excluded")
+        self.assertTrue(saved["isValidated"])
+        self.assertFalse(saved["needsOversight"])
+        rendered = "\n".join(output)
+        for option in ("1.", "2.", "4."):
+            self.assertIn(f"<PRIMARY>{option}", rendered)
 
     def test_short_whisper_regeneration_preserves_human_review(self):
         backend = FakeBackend()

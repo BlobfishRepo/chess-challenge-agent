@@ -92,7 +92,7 @@ python data_collection/main.py
 The numbered menu provides:
 
 ```text
-1. Import collected sources
+1. Import collected sources (DONE)
 2. Acquire transcripts
 3. Extract rough challenges
 4. Export known video IDs for extension
@@ -106,6 +106,11 @@ The numbered menu provides:
 12. Run full pipeline
 13. Exit
 ```
+
+The completed import entry is shown in muted text. Acquire transcripts,
+extract rough challenges, review/clean challenges, and export to Google Sheets
+are highlighted in bold green as the primary workflow actions in interactive
+terminals, distinct from the cyan title styling.
 
 The menu calls the same reusable functions as the individual phase scripts; it
 does not maintain a separate implementation.
@@ -298,8 +303,12 @@ and source URL, then asks for exactly two review values:
 
 1. The human-written final `challengeText` (no automatic rewriting occurs).
 2. A status: press Enter (or enter `1`) for included, `2` for excluded, `3`
-   for pending, or `9` to remove the challenge. Add `o` to a status (`1o`,
-   `2o`, or `3o`; `o` means included) to flag it for oversight.
+   for pending, `5` for oversight, or `9` to remove the challenge.
+
+Enter `:redo` at the cleaned-text prompt to flag the challenge for oversight
+immediately and skip the status prompt. Choosing `5` at the status prompt also
+flags it and preserves cleaned text entered just before it. Both choices leave
+the current review status unchanged and advance to the next challenge.
 
 The resulting rules are:
 
@@ -322,10 +331,17 @@ never changes `roughText`, source metadata, or challenge IDs.
 `needsOversight` is independent of review status, so included and excluded
 records can remain flagged. Central menu option 6 reviews every flagged record,
 including validated records. It can reacquire approximately 60 seconds with
-Whisper (or captions when globally enabled), edit text/status, resolve the flag,
+Whisper or explicitly with captions, edit cleaned text and review status
+together using the normal review interaction, resolve the flag,
 keep it flagged and continue, or quit safely. Successful reacquisition replaces
 the transcript and `roughText` but preserves human `challengeText`, status, and
 validation; failures leave the prior transcript and challenge unchanged.
+Pressing Enter in the oversight action menu marks the current issue resolved
+and continues, making that the fast default after checking or repairing it.
+The primary oversight actions—Whisper regeneration, combined text/status editing,
+and resolving oversight—are highlighted in bold green. Explicit caption
+regeneration is always available here, independent of the automatic-fallback
+setting.
 
 ## Export to Google Sheets (Phase 5)
 

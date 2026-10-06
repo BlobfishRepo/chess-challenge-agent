@@ -26,7 +26,7 @@ from .transcript_pipeline.storage import (
     upsert_transcript,
     video_id_from_url,
 )
-from ..terminal import error as error_text, heading, muted, success, warning
+from ..terminal import error as error_text, heading, muted, primary, success, warning
 
 CHALLENGE_ID_PATTERN = re.compile(r"^CH\d{6,}$")
 
@@ -194,7 +194,6 @@ def edit_challenge(challenge_path: Path, source_path: Path, transcript_path: Pat
 
 def review_oversight_challenges(
     challenge_path: Path, source_path: Path, transcript_path: Path, *,
-    captions_enabled: bool = False,
     input_func: Callable[[str], str] = input, report: Any = print,
     whisper_backend: Any | None = None, caption_backend: Any | None = None,
 ) -> int:
@@ -222,13 +221,16 @@ def review_oversight_challenges(
                 str(challenge.get("roughText") or "(none)"), 88))
             report("\nCleaned challenge text:\n" + textwrap.fill(
                 str(challenge.get("challengeText") or "(none)"), 88))
-            caption_option = "\n2. Regenerate first 60 seconds with YouTube captions" if captions_enabled else ""
-            report("\n1. Regenerate first 60 seconds with Whisper" + caption_option +
-                   "\n3. Edit challenge text\n4. Change review status\n"
-                   "5. Mark oversight resolved and continue\n6. Keep flagged and continue\n7. Quit")
+            report("\n" + primary("1. Regenerate first 60 seconds with Whisper") +
+                   "\n" + primary("2. Edit challenge text and review status") +
+                   "\n3. Regenerate first 60 seconds with YouTube captions\n" +
+                   primary("4. Mark oversight resolved and continue (Enter)") +
+                   "\n5. Keep flagged and continue\n6. Quit")
             choice = input_func("Select an operation: ").strip()
+            if choice == "":
+                choice = "4"
             try:
-                if choice == "1" or (choice == "2" and captions_enabled):
+                if choice in {"1", "3"}:
                     regenerate_challenge_transcript(
                         challenge_path, source_path, transcript_path, challenge_id,
                         method="whisper" if choice == "1" else "captions",
@@ -237,20 +239,28 @@ def review_oversight_challenges(
                     _items, challenge, _source, _transcript = load_challenge_context(
                         challenge_path, source_path, transcript_path, challenge_id)
                     report(f"{success('[OK]')} Transcript and rough text updated; human review fields preserved.")
-                elif choice == "3":
-                    value = input_func("Challenge text (blank clears it): ").strip() or None
-                    challenge = update_challenge_fields(challenge_path, challenge_id, challengeText=value)
+                elif choice == "2":
+                    cleaned_text = input_func("Cleaned challenge text: ").strip()
+                    status = _prompt_oversight_review_status(input_func, report)
+                    if status is None:
+                        continue
+                    if status == "included" and not cleaned_text:
+                        report(warning("Included challenges require non-blank cleaned text; no changes were saved."))
+                        continue
+                    challenge = update_challenge_fields(
+                        challenge_path, challenge_id,
+                        challengeText=cleaned_text or None,
+                        reviewStatus=status,
+                        isValidated=status == "included" or (status == "excluded" and bool(cleaned_text)),
+                    )
                 elif choice == "4":
-                    value = input_func("Review status (pending/included/excluded): ").strip().lower()
-                    challenge = update_challenge_fields(challenge_path, challenge_id, reviewStatus=value)
-                elif choice == "5":
                     update_challenge_fields(challenge_path, challenge_id, needsOversight=False)
                     completed += 1
                     break
-                elif choice == "6":
+                elif choice == "5":
                     completed += 1
                     break
-                elif choice == "7":
+                elif choice == "6":
                     report("Oversight review stopped. Previously completed changes are saved.")
                     return completed
                 else:
@@ -258,3 +268,21 @@ def review_oversight_challenges(
             except (DataFormatError, ValueError, OSError, RuntimeError) as error:
                 report(error_text(f"[ERROR] {error}"))
     return completed
+
+
+def _prompt_oversight_review_status(input_func: Callable[[str], str], report: Any) -> str | None:
+    choices = {"1": "included", "2": "excluded", "3": "pending"}
+    while True:
+        try:
+            value = input_func(
+                "Review status (Enter/1=included, 2=excluded, 3=pending, q=cancel): "
+            ).strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            return None
+        if value in {"q", ":quit"}:
+            return None
+        if value == "":
+            return "included"
+        if value in choices:
+            return choices[value]
+        report(warning("Press Enter for included, or enter 1, 2, 3, or q."))
