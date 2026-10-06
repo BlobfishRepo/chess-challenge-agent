@@ -19,6 +19,7 @@ from data_collection.pipeline.transcript_pipeline.backends import (  # noqa: E40
 )
 from data_collection.pipeline.transcript_pipeline.pipeline import process_sources  # noqa: E402
 from data_collection.pipeline.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.settings import SettingsError, load_settings  # noqa: E402
 from data_collection.terminal import error as error_text, success  # noqa: E402
 
 
@@ -43,9 +44,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--all-segments", action="store_true", help="Keep all segments in the acquisition window")
     parser.add_argument("--min-delay", type=float, default=5.0, help="Minimum delay between video requests (default: 5)")
     parser.add_argument("--max-delay", type=float, default=10.0, help="Maximum delay between video requests (default: 10)")
-    parser.add_argument("--max-requests", type=int, default=25, help="Maximum videos attempted this run (default: 25)")
+    parser.add_argument("--max-requests", type=int, default=None, help="Override the configured per-run video limit")
     parser.add_argument("--no-stt-fallback", action="store_true", help=argparse.SUPPRESS)
-    parser.add_argument("--captions-only", action="store_true", help="Disable primary Whisper acquisition")
+    parser.add_argument("--captions-only", action="store_true", help="Explicitly use captions instead of Whisper")
     parser.add_argument("--whisper-model", default="base.en", help="faster-whisper model (default: base.en)")
     parser.add_argument("--whisper-device", default="cpu", help="Whisper device (default: cpu)")
     parser.add_argument("--whisper-compute-type", default="int8", help="Whisper compute type (default: int8)")
@@ -57,11 +58,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.seconds <= 0:
         print(error_text("[ERROR] --seconds must be greater than zero", stream=sys.stderr), file=sys.stderr)
         return 2
-    if args.min_delay < 0 or args.max_delay < args.min_delay or args.max_requests <= 0:
+    if args.min_delay < 0 or args.max_delay < args.min_delay or (args.max_requests is not None and args.max_requests <= 0):
         print(error_text("[ERROR] delays must be non-negative, max-delay >= min-delay, and max-requests > 0", stream=sys.stderr), file=sys.stderr)
         return 2
 
     try:
+        settings = load_settings()
         backend = YouTubeCaptionBackend()
         stt_backend = None if args.no_stt_fallback or args.captions_only else AudioWhisperBackend(
             model_size=args.whisper_model,
@@ -78,9 +80,10 @@ def main(argv: list[str] | None = None) -> int:
             reprocess=args.reprocess,
             min_delay_seconds=args.min_delay,
             max_delay_seconds=args.max_delay,
-            max_caption_requests=args.max_requests,
+            max_caption_requests=args.max_requests or settings.maxVideosPerTranscriptRun,
+            allow_captions=args.captions_only or settings.youtubeCaptionFallback,
         )
-    except (DataFormatError, TranscriptAcquisitionError, OSError) as error:
+    except (DataFormatError, SettingsError, TranscriptAcquisitionError, OSError) as error:
         print(error_text(f"[ERROR] {error}", stream=sys.stderr), file=sys.stderr)
         return 2
 

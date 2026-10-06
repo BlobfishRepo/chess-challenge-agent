@@ -8,6 +8,7 @@ from pathlib import Path
 from data_collection.pipeline.challenge_editor import (
     load_challenge_context,
     regenerate_challenge_transcript,
+    review_oversight_challenges,
     update_challenge_fields,
 )
 from data_collection.pipeline.transcript_pipeline.backends import TranscriptAcquisitionError, TranscriptResult
@@ -62,7 +63,42 @@ class ChallengeEditorTests(unittest.TestCase):
         with self.assertRaises(Exception):
             load_challenge_context(self.challenges, self.sources, self.transcripts, "13")
 
-    def test_short_whisper_regeneration_keeps_up_to_three_segments_and_resets_review(self):
+    def test_oversight_review_selects_only_flagged_and_can_resolve(self):
+        records = json.loads(self.challenges.read_text())
+        records[0]["needsOversight"] = True
+        records.append({
+            "challengeId": "CH000014", "roughText": "not flagged",
+            "sourceVideoId": "abcdefghijk", "reviewStatus": "excluded",
+        })
+        self.challenges.write_text(json.dumps(records), encoding="utf-8")
+        output = []
+        completed = review_oversight_challenges(
+            self.challenges, self.sources, self.transcripts,
+            input_func=lambda _prompt: "5", report=output.append)
+        saved = json.loads(self.challenges.read_text())
+        self.assertEqual(completed, 1)
+        self.assertFalse(saved[0]["needsOversight"])
+        self.assertNotIn("needsOversight", saved[1])
+        self.assertNotIn("CH000014", "\n".join(output))
+
+    def test_oversight_regeneration_uses_sixty_seconds_and_preserves_human_fields(self):
+        records = json.loads(self.challenges.read_text())
+        records[0]["needsOversight"] = True
+        self.challenges.write_text(json.dumps(records), encoding="utf-8")
+        answers = iter(["1", "5"])
+        backend = FakeBackend()
+        review_oversight_challenges(
+            self.challenges, self.sources, self.transcripts,
+            input_func=lambda _prompt: next(answers), report=lambda _message: None,
+            whisper_backend=backend)
+        saved = json.loads(self.challenges.read_text())[0]
+        self.assertEqual(backend.seconds, [60.0])
+        self.assertEqual(saved["roughText"], "new challenge more context")
+        self.assertEqual(saved["challengeText"], "human text")
+        self.assertEqual(saved["reviewStatus"], "included")
+        self.assertFalse(saved["needsOversight"])
+
+    def test_short_whisper_regeneration_preserves_human_review(self):
         backend = FakeBackend()
         regenerate_challenge_transcript(
             self.challenges, self.sources, self.transcripts, "CH000013",
@@ -75,9 +111,9 @@ class ChallengeEditorTests(unittest.TestCase):
         )
         challenge = json.loads(self.challenges.read_text())[0]
         self.assertEqual(challenge["roughText"], "new challenge more context")
-        self.assertIsNone(challenge["challengeText"])
-        self.assertEqual(challenge["reviewStatus"], "pending")
-        self.assertFalse(challenge["isValidated"])
+        self.assertEqual(challenge["challengeText"], "human text")
+        self.assertEqual(challenge["reviewStatus"], "included")
+        self.assertTrue(challenge["isValidated"])
 
     def test_sixty_second_regeneration_keeps_all_segments(self):
         backend = FakeBackend()

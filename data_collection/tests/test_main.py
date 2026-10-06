@@ -4,9 +4,26 @@ import unittest
 from unittest.mock import patch
 
 from data_collection import main
+from data_collection.settings import CollectionSettings
 
 
 class MainPipelineTests(unittest.TestCase):
+    def test_acquisition_uses_local_caption_and_limit_settings(self):
+        with (
+            patch.object(main, "load_settings", return_value=CollectionSettings(True, 7)),
+            patch.object(main, "AudioWhisperBackend"),
+            patch.object(main, "YouTubeCaptionBackend"),
+            patch.object(main, "process_sources") as process,
+        ):
+            process.return_value.failed = 0
+            process.return_value.malformed = 0
+            process.return_value.processed = 0
+            process.return_value.skipped = 0
+            process.return_value.excluded = 0
+            main.run_acquisition()
+        self.assertTrue(process.call_args.kwargs["allow_captions"])
+        self.assertEqual(process.call_args.kwargs["max_caption_requests"], 7)
+
     def test_data_collection_pipeline_runs_only_automatic_stages(self):
         calls = []
         with (

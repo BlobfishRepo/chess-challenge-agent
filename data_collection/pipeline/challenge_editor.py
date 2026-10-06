@@ -62,15 +62,17 @@ def load_challenge_context(challenge_path: Path, source_path: Path, transcript_p
 
 def update_challenge_fields(challenge_path: Path, challenge_id: str, **changes: Any) -> dict[str, Any]:
     """Update only explicitly supplied human-review fields."""
-    allowed = {"challengeText", "reviewStatus", "isValidated"}
+    allowed = {"challengeText", "reviewStatus", "isValidated", "needsOversight"}
     if set(changes) - allowed:
-        raise ValueError("only challengeText, reviewStatus, and isValidated may be edited")
+        raise ValueError("only challengeText, reviewStatus, isValidated, and needsOversight may be edited")
     if "reviewStatus" in changes and changes["reviewStatus"] not in VALID_REVIEW_STATUSES:
         raise ValueError("reviewStatus must be pending, included, or excluded")
     if "challengeText" in changes and changes["challengeText"] is not None and not isinstance(changes["challengeText"], str):
         raise ValueError("challengeText must be text or null")
     if "isValidated" in changes and not isinstance(changes["isValidated"], bool):
         raise ValueError("isValidated must be true or false")
+    if "needsOversight" in changes and not isinstance(changes["needsOversight"], bool):
+        raise ValueError("needsOversight must be true or false")
     challenges = read_json(challenge_path)
     if not isinstance(challenges, list):
         raise DataFormatError("challenge JSON must be a list of records")
@@ -117,12 +119,8 @@ def regenerate_challenge_transcript(
     transcripts = load_transcript_document(transcript_path)
     upsert_transcript(transcripts, transcript)
     atomic_write_json(transcript_path, transcripts)
-    # A new transcript invalidates the previous extraction/review. Keep the
-    # stable identity and source metadata, but require a fresh human edit.
+    # Transcript repair must not overwrite human review decisions.
     challenge["roughText"] = rough_text
-    challenge["challengeText"] = None
-    challenge["reviewStatus"] = "pending"
-    challenge["isValidated"] = False
     atomic_write_json(challenge_path, challenges)
     return transcript
 
@@ -163,14 +161,13 @@ def edit_challenge(challenge_path: Path, source_path: Path, transcript_path: Pat
         report("")
         report(heading(f"Challenge: {challenge_id}"))
         report(f"Status: {challenge.get('reviewStatus', 'pending')}")
-        report(f"Validated: {str(bool(challenge.get('isValidated'))).lower()}")
+        report(f"Needs oversight: {str(bool(challenge.get('needsOversight', False))).lower()}")
         report(f"Source: {challenge.get('source') or '(unknown)'}")
         report(muted(f"URL: {challenge.get('sourceUrl') or '(unknown)'}"))
         report("\nRough text:\n" + textwrap.fill(str(challenge.get("roughText") or "(none)"), 88))
         report("\nChallenge text:\n" + textwrap.fill(str(challenge.get("challengeText") or "(none)"), 88))
-        report("\n1. Edit challenge text\n2. Change review status\n3. Change validated status\n"
-               "4. Regenerate transcript with Whisper\n5. Regenerate transcript with YouTube captions\n"
-               "6. Regenerate rough text from current transcript\n7. Back")
+        report("\n1. Edit challenge text\n2. Change review status\n"
+               "3. Change needs-oversight status\n4. Back")
         choice = input_func("Select an operation: ").strip()
         try:
             if choice == "1":
@@ -180,30 +177,84 @@ def edit_challenge(challenge_path: Path, source_path: Path, transcript_path: Pat
                 value = input_func("Review status (pending/included/excluded): ").strip().lower()
                 challenge = update_challenge_fields(challenge_path, challenge_id, reviewStatus=value)
             elif choice == "3":
-                value = input_func("Validated? (y/n): ").strip().lower()
+                value = input_func("Needs oversight? (y/n): ").strip().lower()
                 if value not in {"y", "yes", "n", "no"}:
                     raise ValueError("enter y or n")
                 challenge = update_challenge_fields(challenge_path, challenge_id,
-                                                    isValidated=value in {"y", "yes"})
-            elif choice in {"4", "5"}:
-                context = input_func("Context (Enter/1=first segment, 2=first 60 seconds): ").strip()
-                if context not in {"", "1", "2"}:
-                    raise ValueError("enter 1 or 2")
-                regenerate_challenge_transcript(
-                    challenge_path, source_path, transcript_path, challenge_id,
-                    method="whisper" if choice == "4" else "captions",
-                    first_segment_only=context != "2")
-                _items, challenge, _source, transcript = load_challenge_context(
-                    challenge_path, source_path, transcript_path, challenge_id)
-            elif choice == "6":
-                regenerate_rough_text(challenge_path, transcript_path, challenge_id)
-                _items, challenge, _source, transcript = load_challenge_context(
-                    challenge_path, source_path, transcript_path, challenge_id)
-            elif choice == "7":
+                                                    needsOversight=value in {"y", "yes"})
+            elif choice == "4":
                 return
             else:
-                report(warning("Please enter a number from 1 to 7."))
+                report(warning("Please enter a number from 1 to 4."))
                 continue
             report(f"{success('[OK]')} Saved {challenge_id}.")
         except (DataFormatError, ValueError, OSError, RuntimeError) as error:
             report(error_text(f"[ERROR] {error}"))
+
+
+def review_oversight_challenges(
+    challenge_path: Path, source_path: Path, transcript_path: Path, *,
+    captions_enabled: bool = False,
+    input_func: Callable[[str], str] = input, report: Any = print,
+    whisper_backend: Any | None = None, caption_backend: Any | None = None,
+) -> int:
+    """Review every flagged challenge, including already validated records."""
+    challenges = read_json(challenge_path)
+    if not isinstance(challenges, list):
+        raise DataFormatError("challenge JSON must be a list of records")
+    flagged = [item for item in challenges
+               if isinstance(item, dict) and item.get("needsOversight") is True]
+    if not flagged:
+        report(f"{success('[OK]')} No challenges need oversight.")
+        return 0
+    completed = 0
+    for position, challenge in enumerate(flagged, start=1):
+        challenge_id = challenge.get("challengeId")
+        if not isinstance(challenge_id, str):
+            report(f"{warning('[WARN]')} Flagged record {position} has no challenge ID; skipped.")
+            continue
+        while True:
+            report("")
+            report(heading(f"Oversight [{position}/{len(flagged)}] {challenge_id}"))
+            report(f"Source URL: {challenge.get('sourceUrl') or '(unknown)'}")
+            report(f"Review status: {challenge.get('reviewStatus', 'pending')}")
+            report("\nCurrent transcript / rough text:\n" + textwrap.fill(
+                str(challenge.get("roughText") or "(none)"), 88))
+            report("\nCleaned challenge text:\n" + textwrap.fill(
+                str(challenge.get("challengeText") or "(none)"), 88))
+            caption_option = "\n2. Regenerate first 60 seconds with YouTube captions" if captions_enabled else ""
+            report("\n1. Regenerate first 60 seconds with Whisper" + caption_option +
+                   "\n3. Edit challenge text\n4. Change review status\n"
+                   "5. Mark oversight resolved and continue\n6. Keep flagged and continue\n7. Quit")
+            choice = input_func("Select an operation: ").strip()
+            try:
+                if choice == "1" or (choice == "2" and captions_enabled):
+                    regenerate_challenge_transcript(
+                        challenge_path, source_path, transcript_path, challenge_id,
+                        method="whisper" if choice == "1" else "captions",
+                        first_segment_only=False,
+                        whisper_backend=whisper_backend, caption_backend=caption_backend)
+                    _items, challenge, _source, _transcript = load_challenge_context(
+                        challenge_path, source_path, transcript_path, challenge_id)
+                    report(f"{success('[OK]')} Transcript and rough text updated; human review fields preserved.")
+                elif choice == "3":
+                    value = input_func("Challenge text (blank clears it): ").strip() or None
+                    challenge = update_challenge_fields(challenge_path, challenge_id, challengeText=value)
+                elif choice == "4":
+                    value = input_func("Review status (pending/included/excluded): ").strip().lower()
+                    challenge = update_challenge_fields(challenge_path, challenge_id, reviewStatus=value)
+                elif choice == "5":
+                    update_challenge_fields(challenge_path, challenge_id, needsOversight=False)
+                    completed += 1
+                    break
+                elif choice == "6":
+                    completed += 1
+                    break
+                elif choice == "7":
+                    report("Oversight review stopped. Previously completed changes are saved.")
+                    return completed
+                else:
+                    report(warning("Choose an available operation from the menu."))
+            except (DataFormatError, ValueError, OSError, RuntimeError) as error:
+                report(error_text(f"[ERROR] {error}"))
+    return completed

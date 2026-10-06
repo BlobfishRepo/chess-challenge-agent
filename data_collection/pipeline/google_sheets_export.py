@@ -16,7 +16,6 @@ HEADERS = [
     "Challenge ID",
     "Challenge Text",
     "Review Status",
-    "Validated",
     "Source",
     "Source URL",
 ]
@@ -106,7 +105,6 @@ def build_export_rows(challenge_path: Path) -> list[list[Any]]:
                 _cell_text(challenge.get("challengeId")),
                 _cell_text(challenge.get("challengeText")),
                 _cell_text(challenge.get("reviewStatus") or "pending"),
-                bool(challenge.get("isValidated", False)),
                 _cell_text(challenge.get("source")),
                 _cell_text(challenge.get("sourceUrl")),
             ]

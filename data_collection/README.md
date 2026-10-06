@@ -97,12 +97,14 @@ The numbered menu provides:
 3. Extract rough challenges
 4. Export known video IDs for extension
 5. Review/clean challenges
-6. Edit/reprocess a challenge
-7. Export to Google Sheets
-8. Show dataset status
-9. Run data collection pipeline (1-4)
-10. Run full pipeline
-11. Exit
+6. Review challenges needing oversight
+7. Edit a specific challenge
+8. Export to Google Sheets
+9. Show dataset status
+10. Settings
+11. Run data collection pipeline
+12. Run full pipeline
+13. Exit
 ```
 
 The menu calls the same reusable functions as the individual phase scripts; it
@@ -200,13 +202,14 @@ Useful options:
 --reprocess                     Replace existing successful records
 --min-delay 5                   Minimum randomized video-request delay
 --max-delay 10                  Maximum randomized video-request delay
---max-requests 25               Videos attempted in this run
---captions-only                 Disable primary audio/Whisper acquisition
+--max-requests 25               Override the configured run limit
+--captions-only                 Explicitly use captions instead of Whisper
 ```
 
-Video requests are spaced by a randomized delay and each run stops after 25
-attempts by default. Whisper audio transcription is attempted first. If it is
-unavailable or fails for a video, YouTube captions are the fallback. Normal
+Video requests are spaced by a randomized delay and each run stops at the
+configured limit (25 by default). Whisper audio transcription is attempted
+first. Caption fallback is disabled by default and is attempted after Whisper
+failure only when enabled in Settings. Normal
 acquisition retains the first three non-empty Whisper segments (or the first
 non-empty caption segment), using a conservative 20-second opening window. The
 segments keep their timestamps; `acquisitionWindow` records the requested
@@ -214,7 +217,7 @@ window and `timeRange` describes the retained material.
 
 Successful transcripts and source status are saved atomically after every
 video. Audio and caption blocking are handled independently. If audio access is
-blocked, Phase 2 probes captions once and can continue caption-only; a caption
+blocked and captions are enabled, Phase 2 probes captions once and can continue caption-only; a caption
 IP block stops the run immediately. Existing successful transcripts are skipped
 and are not regenerated merely because the preferred method changed.
 
@@ -266,8 +269,9 @@ For each non-excluded transcript it:
   boilerplate after the challenge statement.
 
 New records receive the next unused stable ID (`CH000001`, `CH000002`, and so
-on), `challengeText: null`, `reviewStatus: "pending"`, and
-`isValidated: false`. The source video ID is stored as `sourceVideoId` so reruns
+on), `challengeText: null`, `reviewStatus: "pending"`, `isValidated: false`,
+and `needsOversight: false`. Older records without `needsOversight` behave as
+false and do not require migration. The source video ID is stored as `sourceVideoId` so reruns
 can reliably avoid duplicates. Existing IDs are never renumbered.
 
 A normal rerun skips videos already represented in `data/challenges.json`. Use
@@ -294,7 +298,8 @@ and source URL, then asks for exactly two review values:
 
 1. The human-written final `challengeText` (no automatic rewriting occurs).
 2. A status: press Enter (or enter `1`) for included, `2` for excluded, `3`
-   for pending, or `9` to remove the challenge.
+   for pending, or `9` to remove the challenge. Add `o` to a status (`1o`,
+   `2o`, or `3o`; `o` means included) to flag it for oversight.
 
 The resulting rules are:
 
@@ -313,6 +318,14 @@ Every completed decision is atomically saved before the next challenge is
 displayed. Enter `:quit` at the cleaned-text prompt, `q` at the status prompt,
 or press Ctrl+C to stop without losing previously completed reviews. Phase 4
 never changes `roughText`, source metadata, or challenge IDs.
+
+`needsOversight` is independent of review status, so included and excluded
+records can remain flagged. Central menu option 6 reviews every flagged record,
+including validated records. It can reacquire approximately 60 seconds with
+Whisper (or captions when globally enabled), edit text/status, resolve the flag,
+keep it flagged and continue, or quit safely. Successful reacquisition replaces
+the transcript and `roughText` but preserves human `challengeText`, status, and
+validation; failures leave the prior transcript and challenge unchanged.
 
 ## Export to Google Sheets (Phase 5)
 
@@ -370,17 +383,17 @@ Environment variables take precedence over local configuration.
 
 ### Run the export
 
-Choose option 7 in the central CLI or run:
+Choose option 8 in the central CLI or run:
 
 ```powershell
 python data_collection/scripts/export_google_sheets.py
 ```
 
-The exporter includes every challenge—pending, included, excluded, validated,
-and unvalidated—with these columns:
+The exporter includes every pending, included, and excluded challenge with
+these columns:
 
 ```text
-Challenge ID | Challenge Text | Review Status | Validated | Source | Source URL
+Challenge ID | Challenge Text | Review Status | Source | Source URL
 ```
 
 Records without `reviewStatus` export as `pending`. Rows are sorted by stable
@@ -391,7 +404,7 @@ bold and frozen. If the configured worksheet does not exist, it is created.
 
 ## Run the data-collection-only pipeline
 
-Choose option 9 in the central CLI to run only the automatic collection stages:
+Choose option 11 in the central CLI to run only the automatic collection stages:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
@@ -402,7 +415,7 @@ It then stops without starting interactive review or Google Sheets export.
 
 ## Run the full pipeline
 
-Choose option 10 in the central CLI. It runs, in order:
+Choose option 12 in the central CLI. It runs, in order:
 
 1. Import all available inbox files.
 2. Acquire only missing transcripts.
@@ -430,26 +443,27 @@ Temporary audio is deleted after each attempt. Whisper records use the
 The reliable default is CPU with INT8 computation; compatible CUDA systems can
 opt in with `--whisper-device cuda` and an appropriate compute type.
 
-## Targeted challenge editing and reprocessing
+## Targeted challenge editing
 
-Choose central CLI option 6 and enter a challenge ID such as `CH000013`. This
-editor can open pending, included, excluded, or validated challenges. It edits
-only deliberate review fields, can rebuild rough text, and can force transcript
-regeneration with either Whisper or captions.
+Choose central CLI option 7 and enter a challenge ID such as `CH000013`. The
+editor opens records regardless of review status and keeps its normal interface
+focused on `challengeText`, `reviewStatus`, and `needsOversight`. Transcript
+repair lives in the dedicated oversight workflow.
 
-Regeneration offers the first meaningful segment (the default 20-second opening
-acquisition) or all segments from approximately the first 60 seconds. It
-bypasses normal processed-video skipping. Failed acquisition preserves the old
-transcript. Success replaces the transcript and updates `roughText`, while
-clearing the previous `challengeText` and resetting the challenge to
-`reviewStatus: "pending"` and `isValidated: false` for fresh human review. The
-stable challenge ID and source metadata are preserved.
+## Settings
+
+Central menu option 10 controls machine-specific preferences. Settings are
+stored in ignored `data_collection/settings.local.json`; the tracked
+`settings.example.json` documents the schema. YouTube caption fallback defaults
+to OFF, and the maximum transcript run size defaults to 25. The maximum must be
+a positive integer. This local file is persistent user configuration and must
+not be treated as disposable.
 
 ## Dataset status
 
-Choose central CLI option 8 to inspect the current JSON files without modifying
+Choose central CLI option 9 to inspect the current JSON files without modifying
 them. The report shows source/transcript/challenge totals, transcript methods,
-validation and review counts, and lightweight duplicate/orphan consistency
+validation, review, and independent oversight counts, plus lightweight duplicate/orphan consistency
 checks. Records without `reviewStatus` count as pending.
 
 ## Tests

@@ -13,7 +13,8 @@ flowchart TD
     Inbox --> Import
     Import --> Sources[(data/sources.json)]
 
-    Sources --> Acquire([2. Acquire transcripts<br/>Local Whisper primary<br/>YouTube captions fallback])
+    Settings[(settings.local.json<br/>captions OFF; max 25 by default)] --> Acquire
+    Sources --> Acquire([2. Acquire transcripts<br/>Local Whisper primary<br/>Caption fallback only when enabled])
     YouTube[[YouTube]] --> Acquire
     Acquire --> Transcripts[(data/raw_transcripts.json)]
 
@@ -23,13 +24,16 @@ flowchart TD
     RoughChallenges --> Review([5. Review/clean pending challenges])
     Human{{Human reviewer}} --> Review
     Review --> ReviewedChallenges[(data/challenges.json<br/>updated in place)]
-    ReviewedChallenges --> SheetExport([7. Export to Google Sheets])
+    ReviewedChallenges --> SheetExport([8. Export to Google Sheets])
     SheetExport --> Sheets[[Google Sheets]]
 
     Sources -.-> Known([4. Export known video IDs<br/>also runs after import])
     Known --> KnownFile[/known_videos.txt<br/>import into extension/]
 
-    ReviewedChallenges -.-> Edit([6. Edit/reprocess one challenge<br/>May replace its transcript and rough text<br/>Resets regenerated challenge to pending])
+    ReviewedChallenges -.-> Oversight([6. Review flagged challenges<br/>60-second transcript repair<br/>Preserves human review fields])
+    ReviewedChallenges -.-> Edit([7. Edit one challenge<br/>Text, status, oversight flag])
 
-    ReviewedChallenges -.-> Status([8. Show dataset status<br/>Read-only summary of all three JSON files])
+    ReviewedChallenges -.-> Status([9. Show dataset status<br/>Read-only summary of all three JSON files])
+    Menu -.-> SettingsMenu([10. Settings])
+    SettingsMenu --> Settings
 ```

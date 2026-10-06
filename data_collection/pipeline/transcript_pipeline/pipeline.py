@@ -87,13 +87,15 @@ def acquire_transcript(source: dict[str, Any], *, caption_backend: Any,
             raise
         except TranscriptAcquisitionError as error:
             whisper_error = error
-            report(f"{warning('[WARN]')} {source['videoId']} — Whisper unavailable ({error.kind}); trying YouTube captions")
+            suffix = "; trying YouTube captions" if allow_captions else ""
+            report(f"{warning('[WARN]')} {source['videoId']} — Whisper unavailable ({error.kind}){suffix}")
         except Exception as error:
             whisper_error = TranscriptAcquisitionError(
                 " ".join(str(error).split())[:500] or type(error).__name__,
                 kind="speech_to_text_error",
             )
-            report(f"{warning('[WARN]')} {source['videoId']} — Whisper failed; trying YouTube captions")
+            suffix = "; trying YouTube captions" if allow_captions else ""
+            report(f"{warning('[WARN]')} {source['videoId']} — Whisper failed{suffix}")
     if allow_captions:
         try:
             result = caption_backend.fetch(source, limit_seconds)
@@ -112,6 +114,7 @@ def process_sources(input_path: Path, output_path: Path, caption_backend: Any, *
                     first_segment_only: bool = True, reprocess: bool = False,
                     min_delay_seconds: float = 5.0, max_delay_seconds: float = 10.0,
                     max_caption_requests: int | None = 25, sleep: Any = time.sleep,
+                    allow_captions: bool = False,
                     random_uniform: Any = random.uniform, report: Any = print) -> ProcessingSummary:
     sources = load_source_document(input_path)
     transcripts = load_transcript_document(output_path)
@@ -158,11 +161,12 @@ def process_sources(input_path: Path, output_path: Path, caption_backend: Any, *
                 result, used = acquire_transcript(
                     source, caption_backend=caption_backend, whisper_backend=local_stt_backend,
                     limit_seconds=limit_seconds, first_segment_only=first_segment_only,
-                    allow_whisper=not whisper_blocked, report=report)
+                    allow_whisper=not whisper_blocked, allow_captions=allow_captions,
+                    report=report)
             except YouTubeBlockedError as blocked_error:
                 # Audio and caption endpoints can be blocked independently. Probe
                 # captions once, then avoid audio for the remainder of this run.
-                if (getattr(blocked_error, "backend", None) == "whisper"
+                if (allow_captions and getattr(blocked_error, "backend", None) == "whisper"
                         and local_stt_backend is not None and not whisper_blocked):
                     whisper_blocked = True
                     report(f"{warning('[WARN]')} {video_id} — audio access appears blocked; trying captions once")

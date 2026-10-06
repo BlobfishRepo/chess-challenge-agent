@@ -179,6 +179,7 @@ def extract_rough_challenges(
             "sourceVideoId": video_id,
             "reviewStatus": "pending",
             "isValidated": False,
+            "needsOversight": False,
         }
         challenges.append(challenge)
         existing_by_video[video_id] = challenge

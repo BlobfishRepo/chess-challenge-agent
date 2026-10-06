@@ -30,6 +30,23 @@ class FakeCaptionBackend:
 
 
 class PipelineTests(unittest.TestCase):
+    def test_captions_are_disabled_by_default(self) -> None:
+        class FailedStt:
+            def transcribe(self, source, limit_seconds):
+                raise TranscriptAcquisitionError("failed", kind="test")
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "sources.json"
+            output = root / "transcripts.json"
+            sources.write_text(json.dumps([{"videoId": "abcdefghijk"}]))
+            captions = FakeCaptionBackend()
+            summary = process_sources(
+                sources, output, captions, local_stt_backend=FailedStt(),
+                report=lambda _message: None)
+            self.assertEqual(summary.processed, 0)
+            self.assertEqual(captions.calls, 0)
+
     def test_processing_is_resumable_idempotent_and_skips_excluded(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -50,8 +67,8 @@ class PipelineTests(unittest.TestCase):
             )
             backend = FakeCaptionBackend()
 
-            first = process_sources(sources, output, backend, report=lambda _message: None)
-            second = process_sources(sources, output, backend, report=lambda _message: None)
+            first = process_sources(sources, output, backend, allow_captions=True, report=lambda _message: None)
+            second = process_sources(sources, output, backend, allow_captions=True, report=lambda _message: None)
 
             self.assertEqual(first.processed, 1)
             self.assertEqual(first.excluded, 1)
@@ -74,7 +91,8 @@ class PipelineTests(unittest.TestCase):
             sources.write_text(json.dumps([{"videoId": "abcdefghijk", "status": "processed"}]))
             output.write_text(json.dumps({"schemaVersion": 1, "transcripts": [{"videoId": "abcdefghijk"}]}))
             backend = FakeCaptionBackend()
-            summary = process_sources(sources, output, backend, reprocess=True, report=lambda _message: None)
+            summary = process_sources(sources, output, backend, reprocess=True,
+                                      allow_captions=True, report=lambda _message: None)
             self.assertEqual(summary.processed, 1)
             self.assertEqual(backend.calls, 1)
             self.assertEqual(len(json.loads(output.read_text())["transcripts"]), 1)
@@ -98,6 +116,7 @@ class PipelineTests(unittest.TestCase):
                 max_delay_seconds=10,
                 random_uniform=lambda low, high: 7.5,
                 sleep=delays.append,
+                allow_captions=True,
                 report=lambda _message: None,
             )
             self.assertEqual(summary.processed, 2)
@@ -120,7 +139,8 @@ class PipelineTests(unittest.TestCase):
             ]))
             backend = BlockedBackend()
             summary = process_sources(
-                sources, output, backend, sleep=lambda _delay: None, report=lambda _message: None
+                sources, output, backend, allow_captions=True,
+                sleep=lambda _delay: None, report=lambda _message: None
             )
             self.assertTrue(summary.blocked)
             self.assertEqual(backend.calls, 1)
@@ -154,7 +174,7 @@ class PipelineTests(unittest.TestCase):
             sources.write_text(json.dumps([{"videoId": "abcdefghijk"}]))
             summary = process_sources(
                 sources, output, MissingCaptions(), local_stt_backend=FakeStt(),
-                report=lambda _message: None,
+                allow_captions=True, report=lambda _message: None,
             )
             record = json.loads(output.read_text())["transcripts"][0]
             self.assertEqual(summary.processed, 1)
@@ -185,7 +205,7 @@ class PipelineTests(unittest.TestCase):
             sources.write_text(json.dumps([{"videoId": "abcdefghijk"}]))
             summary = process_sources(
                 sources, output, Captions(), local_stt_backend=FailedStt(),
-                report=lambda _message: None,
+                allow_captions=True, report=lambda _message: None,
             )
             record = json.loads(output.read_text())["transcripts"][0]
             self.assertEqual(summary.processed, 1)
@@ -212,7 +232,8 @@ class PipelineTests(unittest.TestCase):
             stt = BlockedStt()
             summary = process_sources(
                 sources, output, captions, local_stt_backend=stt,
-                sleep=lambda _delay: None, report=lambda _message: None,
+                allow_captions=True, sleep=lambda _delay: None,
+                report=lambda _message: None,
             )
             self.assertEqual(summary.processed, 2)
             self.assertEqual(captions.calls, 2)

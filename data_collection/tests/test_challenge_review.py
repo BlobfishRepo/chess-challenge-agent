@@ -14,6 +14,20 @@ def response_input(responses):
 
 
 class ChallengeReviewTests(unittest.TestCase):
+    def test_review_can_flag_included_and_excluded_challenges_for_oversight(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "challenges.json"
+            path.write_text(json.dumps([
+                {"challengeId": "CH000001", "roughText": "one"},
+                {"challengeId": "CH000002", "roughText": "two"},
+            ]), encoding="utf-8")
+            review_pending_challenges(
+                path, input_func=response_input(["clean one", "1o", "", "2o"]),
+                report=lambda _message: None)
+            records = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual([item["reviewStatus"] for item in records], ["included", "excluded"])
+            self.assertTrue(all(item["needsOversight"] for item in records))
+
     def test_applies_all_three_status_rules(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "challenges.json"

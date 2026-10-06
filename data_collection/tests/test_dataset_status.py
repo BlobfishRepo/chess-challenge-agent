@@ -25,7 +25,7 @@ class DatasetStatusTests(unittest.TestCase):
                 {"videoId": "lmnopqrstuv", "method": "audio_whisper", "segments": [{"text": "b"}]},
             ]}))
             challenges.write_text(json.dumps([
-                {"challengeId": "CH000001", "sourceVideoId": "abcdefghijk", "isValidated": True, "reviewStatus": "included"},
+                {"challengeId": "CH000001", "sourceVideoId": "abcdefghijk", "isValidated": True, "reviewStatus": "included", "needsOversight": True},
                 {"challengeId": "CH000001", "sourceVideoId": "zyxwvutsrqp", "isValidated": False},
             ]))
             before = (sources.read_bytes(), transcripts.read_bytes(), challenges.read_bytes())
@@ -41,9 +41,11 @@ class DatasetStatusTests(unittest.TestCase):
             )
             self.assertEqual((status.validated, status.not_validated), (1, 1))
             self.assertEqual(status.review_statuses, {"included": 1, "excluded": 0, "pending": 1})
+            self.assertEqual(status.needs_oversight, 1)
             self.assertEqual(status.issue_count, 4)
             self.assertEqual(before, after)
             self.assertIn("Dataset Status", format_dataset_status(status))
+            self.assertIn("Needs oversight:", format_dataset_status(status))
 
 
 if __name__ == "__main__":

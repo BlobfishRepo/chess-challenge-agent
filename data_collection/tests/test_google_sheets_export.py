@@ -103,8 +103,9 @@ class GoogleSheetsExportTests(unittest.TestCase):
             )
             rows = build_export_rows(path)
             self.assertEqual(rows[0], HEADERS)
-            self.assertEqual(rows[1], ["CH000002", "Clean text", "included", True, "Chess Simp", "url2"])
-            self.assertEqual(rows[2], ["CH000010", "", "pending", False, "Chess Simp", "url10"])
+            self.assertEqual(HEADERS, ["Challenge ID", "Challenge Text", "Review Status", "Source", "Source URL"])
+            self.assertEqual(rows[1], ["CH000002", "Clean text", "included", "Chess Simp", "url2"])
+            self.assertEqual(rows[2], ["CH000010", "", "pending", "Chess Simp", "url10"])
             self.assertNotIn("must not export", str(rows))
 
     def test_export_clears_then_replaces_existing_worksheet_and_formats_header(self):

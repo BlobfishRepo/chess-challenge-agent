@@ -12,7 +12,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from data_collection.pipeline.challenge_review import review_pending_challenges  # noqa: E402
-from data_collection.pipeline.challenge_editor import edit_challenge  # noqa: E402
+from data_collection.pipeline.challenge_editor import edit_challenge, review_oversight_challenges  # noqa: E402
 from data_collection.pipeline.dataset_status import calculate_dataset_status, format_dataset_status  # noqa: E402
 from data_collection.pipeline.google_sheets_export import (  # noqa: E402
     SheetsExportError,
@@ -31,6 +31,7 @@ from data_collection.pipeline.transcript_pipeline.rough_challenges import (  # n
     extract_rough_challenges,
 )
 from data_collection.pipeline.transcript_pipeline.storage import DataFormatError  # noqa: E402
+from data_collection.settings import SettingsError, load_settings, settings_menu  # noqa: E402
 
 DATA_DIR = REPOSITORY_ROOT / "data"
 INBOX_DIR = REPOSITORY_ROOT / "data_collection" / "inbox"
@@ -57,11 +58,14 @@ def run_known_video_export() -> None:
 
 
 def run_acquisition() -> None:
+    settings = load_settings()
     summary = process_sources(
         SOURCES_PATH,
         TRANSCRIPTS_PATH,
         YouTubeCaptionBackend(),
         local_stt_backend=AudioWhisperBackend(),
+        allow_captions=settings.youtubeCaptionFallback,
+        max_caption_requests=settings.maxVideosPerTranscriptRun,
     )
     prefix = warning("[WARN]") if summary.failed or summary.malformed else success("[OK]")
     print(
@@ -90,6 +94,18 @@ def run_review() -> None:
 
 def run_challenge_editor() -> None:
     edit_challenge(CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH)
+
+
+def run_oversight_review() -> None:
+    settings = load_settings()
+    review_oversight_challenges(
+        CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH,
+        captions_enabled=settings.youtubeCaptionFallback,
+    )
+
+
+def run_settings() -> None:
+    settings_menu()
 
 
 def run_export() -> None:
@@ -130,11 +146,13 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "3": run_extraction,
         "4": run_known_video_export,
         "5": run_review,
-        "6": run_challenge_editor,
-        "7": run_export,
-        "8": run_dataset_status,
-        "9": run_data_collection_pipeline,
-        "10": run_pipeline,
+        "6": run_oversight_review,
+        "7": run_challenge_editor,
+        "8": run_export,
+        "9": run_dataset_status,
+        "10": run_settings,
+        "11": run_data_collection_pipeline,
+        "12": run_pipeline,
     }
     while True:
         print(
@@ -144,28 +162,30 @@ def main(input_func: Callable[[str], str] = input) -> int:
             "3. Extract rough challenges\n"
             "4. Export known video IDs for extension\n"
             "5. Review/clean challenges\n"
-            "6. Edit/reprocess a challenge\n"
-            "7. Export to Google Sheets\n"
-            "8. Show dataset status\n"
-            "9. Run data collection pipeline (1-4)\n"
-            "10. Run full pipeline\n"
-            "11. Exit"
+            "6. Review challenges needing oversight\n"
+            "7. Edit a specific challenge\n"
+            "8. Export to Google Sheets\n"
+            "9. Show dataset status\n"
+            "10. Settings\n"
+            "11. Run data collection pipeline\n"
+            "12. Run full pipeline\n"
+            "13. Exit"
         )
         try:
             choice = input_func("Select an option: ").strip()
         except (EOFError, KeyboardInterrupt):
             print("\nExiting.")
             return 0
-        if choice == "11":
+        if choice == "13":
             print("Exiting.")
             return 0
         action = actions.get(choice)
         if action is None:
-            print(warning("Please enter a number from 1 to 11."))
+            print(warning("Please enter a number from 1 to 13."))
             continue
         try:
             action()
-        except (DataFormatError, SheetsExportError, TranscriptAcquisitionError, OSError) as error:
+        except (DataFormatError, SettingsError, SheetsExportError, TranscriptAcquisitionError, OSError) as error:
             print(error_text(f"[ERROR] {error}", stream=sys.stderr), file=sys.stderr)
 
 

@@ -21,6 +21,7 @@ class DatasetStatus:
     validated: int = 0
     not_validated: int = 0
     review_statuses: dict[str, int] = field(default_factory=dict)
+    needs_oversight: int = 0
     consistency_issues: dict[str, int] = field(default_factory=dict)
 
     @property
@@ -99,6 +100,7 @@ def calculate_dataset_status(
         validated=sum(item.get("isValidated") is True for item in challenge_records),
         not_validated=len(challenges) - sum(item.get("isValidated") is True for item in challenge_records),
         review_statuses={name: review_counts[name] for name in ("included", "excluded", "pending")},
+        needs_oversight=sum(item.get("needsOversight") is True for item in challenge_records),
         consistency_issues=issues,
     )
 
@@ -127,6 +129,7 @@ def format_dataset_status(status: DatasetStatus) -> str:
             f"  Included:                 {success(included)}",
             f"  Excluded:                 {status.review_statuses.get('excluded', 0):>6}",
             f"  Pending:                  {warning(pending)}",
+            f"  Needs oversight:          {warning(f'{status.needs_oversight:>6}')}",
             "",
             f"Consistency issues:         {(success if status.issue_count == 0 else error)(f'{status.issue_count:>6}')}",
         ]
