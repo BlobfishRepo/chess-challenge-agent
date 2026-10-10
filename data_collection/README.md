@@ -207,12 +207,15 @@ Useful options:
 --reprocess                     Replace existing successful records
 --min-delay 5                   Minimum randomized video-request delay
 --max-delay 10                  Maximum randomized video-request delay
---max-requests 25               Override the configured run limit
+--max-requests 25               Override the configured per-cycle limit
 --captions-only                 Explicitly use captions instead of Whisper
 ```
 
-Video requests are spaced by a randomized delay and each run stops at the
-configured limit (25 by default). Whisper audio transcription is attempted
+Video requests are spaced by a randomized delay and each acquisition cycle stops at the
+configured video limit (25 by default). The number of cycles is configurable;
+`-1` runs until a cycle makes no progress. On HTTP 403, acquisition waits 30
+seconds and retries once, then halts if the retry also receives HTTP 403.
+Whisper audio transcription is attempted
 first. Caption fallback is disabled by default and is attempted after Whisper
 failure only when enabled in Settings. Normal
 acquisition retains the first three non-empty Whisper segments (or the first
@@ -471,9 +474,10 @@ repair lives in the dedicated oversight workflow.
 Central menu option 10 controls machine-specific preferences. Settings are
 stored in ignored `data_collection/settings.local.json`; the tracked
 `settings.example.json` documents the schema. YouTube caption fallback defaults
-to OFF, and the maximum transcript run size defaults to 25. The maximum must be
-a positive integer. This local file is persistent user configuration and must
-not be treated as disposable.
+to OFF, and the maximum transcript cycle size defaults to 25. The maximum must
+be a positive integer. `transcriptAcquisitionCycles` defaults to `-1` (unlimited
+while progress is being made) and also accepts positive integers. This local
+file is persistent user configuration and must not be treated as disposable.
 
 ## Dataset status
 

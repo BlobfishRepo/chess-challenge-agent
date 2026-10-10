@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from data_collection.pipeline.challenge_editor import (
     load_challenge_context,
+    open_source_video,
     regenerate_challenge_transcript,
     review_oversight_challenges,
     update_challenge_fields,
@@ -86,7 +87,7 @@ class ChallengeEditorTests(unittest.TestCase):
         records = json.loads(self.challenges.read_text())
         records[0]["needsOversight"] = True
         self.challenges.write_text(json.dumps(records), encoding="utf-8")
-        answers = iter(["1", "4"])
+        answers = iter(["1", "5"])
         backend = FakeBackend()
         review_oversight_challenges(
             self.challenges, self.sources, self.transcripts,
@@ -130,8 +131,76 @@ class ChallengeEditorTests(unittest.TestCase):
         self.assertTrue(saved["isValidated"])
         self.assertFalse(saved["needsOversight"])
         rendered = "\n".join(output)
-        for option in ("1.", "2.", "4."):
+        for option in ("1.", "2.", "5."):
             self.assertIn(f"<PRIMARY>{option}", rendered)
+
+    def test_oversight_opens_source_and_returns_to_same_flagged_challenge(self):
+        records = json.loads(self.challenges.read_text())
+        records[0]["needsOversight"] = True
+        self.challenges.write_text(json.dumps(records), encoding="utf-8")
+        answers = iter(["4", "6"])
+        output = []
+        with patch("data_collection.pipeline.challenge_editor.open_source_video") as opener:
+            completed = review_oversight_challenges(
+                self.challenges, self.sources, self.transcripts,
+                input_func=lambda _prompt: next(answers), report=output.append)
+        opener.assert_called_once_with(records[0]["sourceUrl"], report=output.append)
+        saved = json.loads(self.challenges.read_text())[0]
+        self.assertEqual(completed, 1)
+        self.assertTrue(saved["needsOversight"])
+        self.assertEqual(saved["reviewStatus"], "included")
+        self.assertEqual("\n".join(output).count("Oversight [1/1] CH000013"), 2)
+
+    def test_open_source_video_prefers_chrome_and_prints_url(self):
+        calls = []
+
+        class BrowserError(Exception):
+            pass
+
+        class Chrome:
+            def open(self, url, new):
+                calls.append(("chrome", url, new))
+                return True
+
+        class Browsers:
+            Error = BrowserError
+
+            def get(self, name):
+                calls.append(("get", name))
+                return Chrome()
+
+            def open(self, url, new):
+                calls.append(("default", url, new))
+                return True
+
+        output = []
+        url = "https://www.youtube.com/watch?v=abcdefghijk"
+        self.assertTrue(open_source_video(url, report=output.append, browser_module=Browsers()))
+        self.assertEqual(output, [f"Source URL: {url}"])
+        self.assertEqual(calls, [("get", "google-chrome"), ("chrome", url, 2)])
+
+    def test_open_source_video_falls_back_to_default_browser(self):
+        calls = []
+
+        class BrowserError(Exception):
+            pass
+
+        class Browsers:
+            Error = BrowserError
+
+            def get(self, name):
+                calls.append(("get", name))
+                raise BrowserError
+
+            def open(self, url, new):
+                calls.append(("default", url, new))
+                return True
+
+        url = "https://www.youtube.com/watch?v=abcdefghijk"
+        with patch("data_collection.pipeline.challenge_editor._find_chrome_executable", return_value=None):
+            self.assertTrue(open_source_video(url, report=lambda _message: None,
+                                              browser_module=Browsers()))
+        self.assertEqual(calls[-1], ("default", url, 2))
 
     def test_short_whisper_regeneration_preserves_human_review(self):
         backend = FakeBackend()

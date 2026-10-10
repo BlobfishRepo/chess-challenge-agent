@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import re
+import shutil
 import textwrap
+import webbrowser
 from pathlib import Path
 from typing import Any, Callable
 
@@ -29,6 +32,47 @@ from .transcript_pipeline.storage import (
 from ..terminal import error as error_text, heading, muted, primary, success, warning
 
 CHALLENGE_ID_PATTERN = re.compile(r"^CH\d{6,}$")
+
+
+def open_source_video(source_url: str, *, report: Any = print,
+                      browser_module: Any = webbrowser) -> bool:
+    """Print a source URL and open it in Chrome, falling back to the default browser."""
+    report(f"Source URL: {source_url}")
+    for browser_name in ("google-chrome", "chrome"):
+        try:
+            chrome = browser_module.get(browser_name)
+            if chrome.open(source_url, new=2):
+                return True
+        except (browser_module.Error, OSError):
+            continue
+    chrome_executable = _find_chrome_executable()
+    if chrome_executable is not None:
+        try:
+            if browser_module.BackgroundBrowser(str(chrome_executable)).open(source_url, new=2):
+                return True
+        except (browser_module.Error, OSError):
+            pass
+    try:
+        opened = bool(browser_module.open(source_url, new=2))
+    except (browser_module.Error, OSError):
+        opened = False
+    if not opened:
+        report(warning("Browser launch failed; copy the source URL shown above."))
+    return opened
+
+
+def _find_chrome_executable() -> Path | None:
+    for executable_name in ("google-chrome", "google-chrome-stable", "chrome", "chrome.exe"):
+        executable = shutil.which(executable_name)
+        if executable:
+            return Path(executable)
+    for environment_name in ("LOCALAPPDATA", "PROGRAMFILES", "PROGRAMFILES(X86)"):
+        root = os.environ.get(environment_name)
+        if root:
+            candidate = Path(root) / "Google" / "Chrome" / "Application" / "chrome.exe"
+            if candidate.is_file():
+                return candidate
+    return None
 
 
 def load_challenge_context(challenge_path: Path, source_path: Path, transcript_path: Path,
@@ -224,11 +268,12 @@ def review_oversight_challenges(
             report("\n" + primary("1. Regenerate first 60 seconds with Whisper") +
                    "\n" + primary("2. Edit challenge text and review status") +
                    "\n3. Regenerate first 60 seconds with YouTube captions\n" +
-                   primary("4. Mark oversight resolved and continue (Enter)") +
-                   "\n5. Keep flagged and continue\n6. Quit")
+                   "4. Open source video in browser\n" +
+                   primary("5. Mark oversight resolved and continue (Enter)") +
+                   "\n6. Keep flagged and continue\n7. Quit")
             choice = input_func("Select an operation: ").strip()
             if choice == "":
-                choice = "4"
+                choice = "5"
             try:
                 if choice in {"1", "3"}:
                     regenerate_challenge_transcript(
@@ -254,13 +299,19 @@ def review_oversight_challenges(
                         isValidated=status == "included" or (status == "excluded" and bool(cleaned_text)),
                     )
                 elif choice == "4":
+                    source_url = challenge.get("sourceUrl")
+                    if not isinstance(source_url, str) or not source_url.strip():
+                        report(warning("This challenge has no source URL to open."))
+                    else:
+                        open_source_video(source_url, report=report)
+                elif choice == "5":
                     update_challenge_fields(challenge_path, challenge_id, needsOversight=False)
                     completed += 1
                     break
-                elif choice == "5":
+                elif choice == "6":
                     completed += 1
                     break
-                elif choice == "6":
+                elif choice == "7":
                     report("Oversight review stopped. Previously completed changes are saved.")
                     return completed
                 else:

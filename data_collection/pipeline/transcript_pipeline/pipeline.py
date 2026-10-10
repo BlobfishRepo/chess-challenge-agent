@@ -29,6 +29,42 @@ class ProcessingSummary:
     whisper_requests: int = 0
     request_limit_reached: bool = False
     blocked: bool = False
+    http_403: bool = False
+
+    def add(self, other: "ProcessingSummary") -> None:
+        for field in ("processed", "skipped", "excluded", "failed", "malformed",
+                      "caption_requests", "whisper_requests"):
+            setattr(self, field, getattr(self, field) + getattr(other, field))
+        self.request_limit_reached = other.request_limit_reached
+        self.blocked = other.blocked
+        self.http_403 = other.http_403
+
+
+def process_source_cycles(*args: Any, cycles: int = -1,
+                          blocked_retry_delay_seconds: float = 30.0,
+                          cycle_sleep: Any = time.sleep, report: Any = print,
+                          **kwargs: Any) -> ProcessingSummary:
+    """Run acquisition passes, retrying one HTTP 403 after a short cooldown."""
+    total = ProcessingSummary()
+    completed_cycles = 0
+    retried_http_403 = False
+    while cycles == -1 or completed_cycles < cycles:
+        summary = process_sources(*args, report=report, **kwargs)
+        total.add(summary)
+        if summary.blocked:
+            if summary.http_403 and not retried_http_403:
+                retried_http_403 = True
+                report(warning(
+                    f"[WARN] HTTP 403 received; waiting {blocked_retry_delay_seconds:g} seconds before one retry."
+                ))
+                cycle_sleep(blocked_retry_delay_seconds)
+                continue
+            break
+        retried_http_403 = False
+        completed_cycles += 1
+        if cycles == -1 and summary.processed == 0:
+            break
+    return total
 
 
 def select_transcript_segments(result: TranscriptResult, *, first_segment_only: bool,
@@ -164,6 +200,8 @@ def process_sources(input_path: Path, output_path: Path, caption_backend: Any, *
                     allow_whisper=not whisper_blocked, allow_captions=allow_captions,
                     report=report)
             except YouTubeBlockedError as blocked_error:
+                if "403" in str(blocked_error).lower():
+                    raise blocked_error
                 # Audio and caption endpoints can be blocked independently. Probe
                 # captions once, then avoid audio for the remainder of this run.
                 if (allow_captions and getattr(blocked_error, "backend", None) == "whisper"
@@ -183,6 +221,7 @@ def process_sources(input_path: Path, output_path: Path, caption_backend: Any, *
             _record_failure(source, error)
             summary.failed += 1
             summary.blocked = True
+            summary.http_403 = "403" in str(error).lower()
             atomic_write_json(input_path, sources.document)
             report(f"{error_text('[ERROR]')} YouTube appears to have blocked this IP; stopping this run.")
             break

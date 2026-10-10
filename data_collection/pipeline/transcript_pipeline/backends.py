@@ -48,6 +48,8 @@ class LocalSpeechToTextBackend(Protocol):
 class AudioWhisperBackend:
     """Acquire a short audio section with yt-dlp and transcribe it locally."""
 
+    _DOWNLOAD_SECONDS = 30.0
+
     def __init__(self, *, model_size: str = "base.en", device: str = "cpu", compute_type: str = "int8") -> None:
         self.model_size = model_size
         self.device = device
@@ -58,6 +60,7 @@ class AudioWhisperBackend:
         try:
             import imageio_ffmpeg
             from yt_dlp import YoutubeDL
+            from yt_dlp.utils import download_range_func
         except ImportError as error:
             raise TranscriptAcquisitionError(
                 "audio fallback dependencies are missing; install data_collection/requirements-stt.txt",
@@ -82,6 +85,11 @@ class AudioWhisperBackend:
                 "fragment_retries": 1,
                 "extractor_retries": 1,
                 "ffmpeg_location": directory,
+                # Request the section through yt-dlp's ranged FFmpeg downloader.
+                # Actual transferred bytes still depend on the remote protocol.
+                "download_ranges": download_range_func(
+                    None, [(0.0, self._DOWNLOAD_SECONDS)]
+                ),
             }
             original_path = os.environ.get("PATH", "")
             os.environ["PATH"] = f"{directory}{os.pathsep}{original_path}"
@@ -106,15 +114,20 @@ class AudioWhisperBackend:
             conversion = subprocess.run(
                 [
                     str(ffmpeg_alias), "-y", "-loglevel", "error",
-                    "-i", str(downloaded[0]), "-t", str(float(limit_seconds)),
+                    "-i", str(downloaded[0]), "-t",
+                    str(min(float(limit_seconds), self._DOWNLOAD_SECONDS)),
                     "-vn", "-ac", "1", "-ar", "16000", str(wav_path),
                 ],
                 capture_output=True,
                 text=True,
             )
             if conversion.returncode != 0 or not wav_path.exists():
+                detail = conversion.stderr.strip()
+                message = f"FFmpeg exited with code {conversion.returncode}"
+                if detail:
+                    message += f": {detail}"
                 raise TranscriptAcquisitionError(
-                    _compact_error(RuntimeError(conversion.stderr)), kind="audio_conversion_error"
+                    _compact_error(RuntimeError(message)), kind="audio_conversion_error"
                 )
             try:
                 segments_iter, info = self._load_model().transcribe(

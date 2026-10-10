@@ -17,7 +17,7 @@ from data_collection.pipeline.transcript_pipeline.backends import (  # noqa: E40
     TranscriptAcquisitionError,
     YouTubeCaptionBackend,
 )
-from data_collection.pipeline.transcript_pipeline.pipeline import process_sources  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.pipeline import process_source_cycles  # noqa: E402
 from data_collection.pipeline.transcript_pipeline.storage import DataFormatError  # noqa: E402
 from data_collection.settings import SettingsError, load_settings  # noqa: E402
 from data_collection.terminal import error as error_text, success  # noqa: E402
@@ -44,7 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--all-segments", action="store_true", help="Keep all segments in the acquisition window")
     parser.add_argument("--min-delay", type=float, default=5.0, help="Minimum delay between video requests (default: 5)")
     parser.add_argument("--max-delay", type=float, default=10.0, help="Maximum delay between video requests (default: 10)")
-    parser.add_argument("--max-requests", type=int, default=None, help="Override the configured per-run video limit")
+    parser.add_argument("--max-requests", type=int, default=None, help="Override the configured per-cycle video limit")
     parser.add_argument("--no-stt-fallback", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--captions-only", action="store_true", help="Explicitly use captions instead of Whisper")
     parser.add_argument("--whisper-model", default="base.en", help="faster-whisper model (default: base.en)")
@@ -70,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
             device=args.whisper_device,
             compute_type=args.whisper_compute_type,
         )
-        summary = process_sources(
+        summary = process_source_cycles(
             args.input,
             args.output,
             backend,
@@ -81,6 +81,7 @@ def main(argv: list[str] | None = None) -> int:
             min_delay_seconds=args.min_delay,
             max_delay_seconds=args.max_delay,
             max_caption_requests=args.max_requests or settings.maxVideosPerTranscriptRun,
+            cycles=settings.transcriptAcquisitionCycles,
             allow_captions=args.captions_only or settings.youtubeCaptionFallback,
         )
     except (DataFormatError, SettingsError, TranscriptAcquisitionError, OSError) as error:

@@ -26,7 +26,7 @@ from data_collection.pipeline.transcript_pipeline.backends import (  # noqa: E40
     TranscriptAcquisitionError,
     YouTubeCaptionBackend,
 )
-from data_collection.pipeline.transcript_pipeline.pipeline import process_sources  # noqa: E402
+from data_collection.pipeline.transcript_pipeline.pipeline import process_source_cycles  # noqa: E402
 from data_collection.pipeline.transcript_pipeline.rough_challenges import (  # noqa: E402
     extract_rough_challenges,
 )
@@ -59,13 +59,14 @@ def run_known_video_export() -> None:
 
 def run_acquisition() -> None:
     settings = load_settings()
-    summary = process_sources(
+    summary = process_source_cycles(
         SOURCES_PATH,
         TRANSCRIPTS_PATH,
         YouTubeCaptionBackend(),
         local_stt_backend=AudioWhisperBackend(),
         allow_captions=settings.youtubeCaptionFallback,
         max_caption_requests=settings.maxVideosPerTranscriptRun,
+        cycles=settings.transcriptAcquisitionCycles,
     )
     prefix = warning("[WARN]") if summary.failed or summary.malformed else success("[OK]")
     print(
@@ -141,9 +142,9 @@ def format_main_menu(*, stream: Any | None = None) -> str:
     return (
         "\n" + heading("Chess Challenge Data Collection", stream=stream) + "\n\n"
         + muted("1. Import collected sources (DONE)", stream=stream) + "\n"
-        + primary("2. Acquire transcripts", stream=stream) + "\n"
-        + primary("3. Extract rough challenges", stream=stream) + "\n"
-        + "4. Export known video IDs for extension\n"
+        + muted("2. Acquire transcripts (DONE)", stream=stream) + "\n"
+        + muted("3. Extract rough challenges (DONE)", stream=stream) + "\n"
+        + muted("4. Export known video IDs for extension (DONE)", stream=stream) + "\n"
         + primary("5. Review/clean challenges", stream=stream) + "\n"
         + "6. Review challenges needing oversight\n"
         + "7. Edit a specific challenge\n"

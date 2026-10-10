@@ -19,12 +19,10 @@ class MainPipelineTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             menu = main.format_main_menu(stream=InteractiveStream())
         self.assertIn(f"{MUTED}1. Import collected sources (DONE){RESET}", menu)
-        for label in (
-            "2. Acquire transcripts",
-            "3. Extract rough challenges",
-            "5. Review/clean challenges",
-            "8. Export to Google Sheets",
-        ):
+        for label in ("1. Import collected sources", "2. Acquire transcripts",
+                      "3. Extract rough challenges", "4. Export known video IDs for extension"):
+            self.assertIn(f"{MUTED}{label} (DONE){RESET}", menu)
+        for label in ("5. Review/clean challenges", "8. Export to Google Sheets"):
             self.assertIn(f"{BOLD_GREEN}{label}{RESET}", menu)
 
     def test_acquisition_uses_local_caption_and_limit_settings(self):
@@ -32,7 +30,7 @@ class MainPipelineTests(unittest.TestCase):
             patch.object(main, "load_settings", return_value=CollectionSettings(True, 7)),
             patch.object(main, "AudioWhisperBackend"),
             patch.object(main, "YouTubeCaptionBackend"),
-            patch.object(main, "process_sources") as process,
+            patch.object(main, "process_source_cycles") as process,
         ):
             process.return_value.failed = 0
             process.return_value.malformed = 0
@@ -42,6 +40,7 @@ class MainPipelineTests(unittest.TestCase):
             main.run_acquisition()
         self.assertTrue(process.call_args.kwargs["allow_captions"])
         self.assertEqual(process.call_args.kwargs["max_caption_requests"], 7)
+        self.assertEqual(process.call_args.kwargs["cycles"], -1)
 
     def test_data_collection_pipeline_runs_only_automatic_stages(self):
         calls = []

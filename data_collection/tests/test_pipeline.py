@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from data_collection.pipeline.transcript_pipeline.backends import (
@@ -11,7 +12,7 @@ from data_collection.pipeline.transcript_pipeline.backends import (
     TranscriptResult,
     YouTubeBlockedError,
 )
-from data_collection.pipeline.transcript_pipeline.pipeline import process_sources
+from data_collection.pipeline.transcript_pipeline.pipeline import ProcessingSummary, process_source_cycles, process_sources
 
 
 class FakeCaptionBackend:
@@ -30,6 +31,51 @@ class FakeCaptionBackend:
 
 
 class PipelineTests(unittest.TestCase):
+    def test_cycles_retry_one_http_403_after_thirty_seconds(self) -> None:
+        attempts = [
+            ProcessingSummary(failed=1, blocked=True, http_403=True),
+            ProcessingSummary(processed=1),
+        ]
+        delays = []
+        with patch(
+            "data_collection.pipeline.transcript_pipeline.pipeline.process_sources",
+            side_effect=attempts,
+        ) as process:
+            summary = process_source_cycles(
+                Path("sources.json"), Path("transcripts.json"), object(),
+                cycles=1, cycle_sleep=delays.append, report=lambda _message: None,
+            )
+        self.assertEqual(process.call_count, 2)
+        self.assertEqual(delays, [30.0])
+        self.assertEqual(summary.processed, 1)
+        self.assertFalse(summary.blocked)
+
+    def test_cycles_halt_after_second_http_403(self) -> None:
+        blocked = ProcessingSummary(failed=1, blocked=True, http_403=True)
+        delays = []
+        with patch(
+            "data_collection.pipeline.transcript_pipeline.pipeline.process_sources",
+            side_effect=[blocked, blocked],
+        ) as process:
+            summary = process_source_cycles(
+                Path("sources.json"), Path("transcripts.json"), object(),
+                cycles=-1, cycle_sleep=delays.append, report=lambda _message: None,
+            )
+        self.assertEqual(process.call_count, 2)
+        self.assertEqual(delays, [30.0])
+        self.assertTrue(summary.blocked)
+
+    def test_unlimited_cycles_stop_when_no_progress_is_made(self) -> None:
+        with patch(
+            "data_collection.pipeline.transcript_pipeline.pipeline.process_sources",
+            side_effect=[ProcessingSummary(processed=2), ProcessingSummary(failed=1)],
+        ) as process:
+            process_source_cycles(
+                Path("sources.json"), Path("transcripts.json"), object(),
+                cycles=-1, report=lambda _message: None,
+            )
+        self.assertEqual(process.call_count, 2)
+
     def test_captions_are_disabled_by_default(self) -> None:
         class FailedStt:
             def transcribe(self, source, limit_seconds):
@@ -239,6 +285,25 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(captions.calls, 2)
             self.assertEqual(stt.calls, 1)
             self.assertFalse(summary.blocked)
+
+    def test_audio_http_403_is_exposed_for_delayed_retry_before_caption_fallback(self) -> None:
+        class BlockedStt:
+            def transcribe(self, source, limit_seconds):
+                raise YouTubeBlockedError("HTTP Error 403: Forbidden")
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "sources.json"
+            output = root / "transcripts.json"
+            sources.write_text(json.dumps([{"videoId": "abcdefghijk"}]))
+            captions = FakeCaptionBackend()
+            summary = process_sources(
+                sources, output, captions, local_stt_backend=BlockedStt(),
+                allow_captions=True, report=lambda _message: None,
+            )
+            self.assertTrue(summary.blocked)
+            self.assertTrue(summary.http_403)
+            self.assertEqual(captions.calls, 0)
 
 
 if __name__ == "__main__":
