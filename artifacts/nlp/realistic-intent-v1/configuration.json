@@ -1,0 +1,569 @@
+{
+  "pipeline_version": 1,
+  "grammar_version": "1.0.0",
+  "model_type": "t5_encoder_intent",
+  "prompt_prefix": "Chess restriction: ",
+  "max_input_tokens": 256,
+  "targets": [
+    {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Clarify the intended meaning or missing parameter before translating."
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(CAPTURE(T),CHECK(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID EQ(FILE(TO(T)),G)"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID EQ(TO(T),b4)"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID EQ(TYPE(MAN(T)),BISHOP)"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "This restriction requires capabilities outside the current turn-local grammar."
+    }
+  ],
+  "base_model": "artifacts\\nlp\\realistic-local-v2\\best",
+  "dataset": "artifacts\\nlp\\realistic-dataset-v2",
+  "dataset_manifest": {
+    "pipeline_version": 1,
+    "grammar_version": "1.0.0",
+    "protocol": "known_meaning_wording_v1",
+    "human_reviewed": false,
+    "source_sha256": "34fddc0cca7bdc0c8f42acf95d744c3a6919342a9f2b595e2cd91c9088892dcc",
+    "limitations": "Known grammar meanings deliberately overlap. Validation/test wording is AI-authored and shares parent meanings and fixtures. Not source-video-held-out or novel-rule generalization.",
+    "splits": {
+      "train": {
+        "count": 280,
+        "sha256": "56669f8050b9f761cce81fd18defd9d332d593f6e40555111688897d4980ddeb",
+        "status_counts": {
+          "unsupported": 120,
+          "translated": 133,
+          "ambiguous": 27
+        },
+        "provenance_counts": {
+          "agent_annotation": 241,
+          "developer_seed": 39
+        }
+      },
+      "validation": {
+        "count": 34,
+        "sha256": "b929123653030809d8b30e0deecdc0c73bb4750038b64bad81891438913a1b16",
+        "status_counts": {
+          "translated": 27,
+          "unsupported": 4,
+          "ambiguous": 3
+        },
+        "provenance_counts": {
+          "agent_annotation": 34
+        }
+      },
+      "test": {
+        "count": 37,
+        "sha256": "519e2bc709c2569b5e45dfdf3770b98a3f1223d5b0bab74367c0d1739ea8d56e",
+        "status_counts": {
+          "translated": 27,
+          "unsupported": 7,
+          "ambiguous": 3
+        },
+        "provenance_counts": {
+          "agent_annotation": 37
+        }
+      }
+    }
+  },
+  "human_reviewed": false,
+  "seed": 42,
+  "epochs": 24,
+  "batch_size": 8,
+  "threads": 4,
+  "encoder_learning_rate": 0.0001,
+  "head_learning_rate": 0.001,
+  "loss": "Cross entropy weighted equally across statuses, then equally across grammar classes within each status",
+  "class_weights": [
+    3.4567902088165283,
+    0.8641975522041321,
+    0.8641975522041321,
+    0.8641975522041321,
+    0.6913580298423767,
+    0.6913580298423767,
+    0.5761317014694214,
+    0.6913580298423767,
+    0.5761317014694214,
+    0.5761317014694214,
+    0.5761317014694214,
+    0.4938271641731262,
+    0.6913580298423767,
+    0.6913580298423767,
+    0.8641975522041321,
+    0.43209877610206604,
+    0.6913580298423767,
+    0.6913580298423767,
+    0.5761317014694214,
+    0.8641975522041321,
+    0.6913580298423767,
+    0.8641975522041321,
+    0.8641975522041321,
+    0.8641975522041321,
+    0.8641975522041321,
+    0.8641975522041321,
+    0.8641975522041321,
+    0.8641975522041321,
+    0.7777777910232544
+  ],
+  "class_counts": {
+    "28": 120,
+    "22": 4,
+    "0": 27,
+    "11": 7,
+    "16": 5,
+    "24": 4,
+    "17": 5,
+    "19": 4,
+    "14": 4,
+    "26": 4,
+    "25": 4,
+    "3": 4,
+    "21": 4,
+    "23": 4,
+    "27": 4,
+    "20": 5,
+    "15": 8,
+    "2": 4,
+    "18": 6,
+    "1": 4,
+    "9": 6,
+    "12": 5,
+    "13": 5,
+    "7": 5,
+    "10": 6,
+    "8": 6,
+    "6": 6,
+    "5": 5,
+    "4": 5
+  },
+  "encoder_missing_keys": [],
+  "encoder_source_configuration": {
+    "pipeline_version": 1,
+    "grammar_version": "1.0.0",
+    "experiment": "external_annotations_known_rule_wording",
+    "prompt_prefix": "Translate this chess restriction into grammar v1, or classify it as AMBIGUOUS or UNSUPPORTED: ",
+    "model_name": "artifacts\\nlp\\flan-familiar-native-v1\\best",
+    "seed": 42,
+    "device": "cpu",
+    "torch_threads": 4,
+    "epochs": 8,
+    "batch_size": 8,
+    "learning_rate": 0.0003,
+    "max_input_tokens": 256,
+    "max_output_tokens": 384,
+    "eval_every_epochs": 4,
+    "validation_mode": "known-rules",
+    "pilot_only": true,
+    "human_reviewed": false,
+    "agent_labels": true,
+    "dataset": "artifacts\\nlp\\realistic-dataset-v2",
+    "dataset_manifest": {
+      "pipeline_version": 1,
+      "grammar_version": "1.0.0",
+      "protocol": "known_meaning_wording_v1",
+      "human_reviewed": false,
+      "source_sha256": "34fddc0cca7bdc0c8f42acf95d744c3a6919342a9f2b595e2cd91c9088892dcc",
+      "limitations": "Known grammar meanings deliberately overlap. Validation/test wording is AI-authored and shares parent meanings and fixtures. Not source-video-held-out or novel-rule generalization.",
+      "splits": {
+        "train": {
+          "count": 280,
+          "sha256": "56669f8050b9f761cce81fd18defd9d332d593f6e40555111688897d4980ddeb",
+          "status_counts": {
+            "unsupported": 120,
+            "translated": 133,
+            "ambiguous": 27
+          },
+          "provenance_counts": {
+            "agent_annotation": 241,
+            "developer_seed": 39
+          }
+        },
+        "validation": {
+          "count": 34,
+          "sha256": "b929123653030809d8b30e0deecdc0c73bb4750038b64bad81891438913a1b16",
+          "status_counts": {
+            "translated": 27,
+            "unsupported": 4,
+            "ambiguous": 3
+          },
+          "provenance_counts": {
+            "agent_annotation": 34
+          }
+        },
+        "test": {
+          "count": 37,
+          "sha256": "519e2bc709c2569b5e45dfdf3770b98a3f1223d5b0bab74367c0d1739ea8d56e",
+          "status_counts": {
+            "translated": 27,
+            "unsupported": 7,
+            "ambiguous": 3
+          },
+          "provenance_counts": {
+            "agent_annotation": 37
+          }
+        }
+      }
+    },
+    "split_hashes": {
+      "train": "56669f8050b9f761cce81fd18defd9d332d593f6e40555111688897d4980ddeb",
+      "validation": "b929123653030809d8b30e0deecdc0c73bb4750038b64bad81891438913a1b16",
+      "test": "519e2bc709c2569b5e45dfdf3770b98a3f1223d5b0bab74367c0d1739ea8d56e"
+    },
+    "evaluation_role": "Known grammar meanings deliberately overlap. Validation/test wording is AI-authored and shares parent meanings and fixtures. Not source-video-held-out or novel-rule generalization.",
+    "initial_checkpoint_configuration": {
+      "pipeline_version": 1,
+      "grammar_version": "1.0.0",
+      "experiment": "known_rule_wording_pilot",
+      "pilot_only": true,
+      "model_name": "artifacts\\nlp\\flan-local-native-v3\\last",
+      "prompt_prefix": "Translate this chess restriction into grammar v1, or classify it as AMBIGUOUS or UNSUPPORTED: ",
+      "max_input_tokens": 256,
+      "max_output_tokens": 128,
+      "seed": 42,
+      "epochs": 20,
+      "batch_size": 8,
+      "learning_rate": 0.0003,
+      "device": "cpu",
+      "torch_threads": 4,
+      "tokenizer_mode": "native",
+      "eval_every_epochs": 5,
+      "evaluation_role": "New wording for known starter meanings, not unseen-rule generalization. All original starter examples are training data here, including old pilot holdouts.",
+      "provenance": "Developer seed/reference labels only; no human approvals",
+      "probe_source": "artifacts\\nlp\\local-native-v3-probes.json",
+      "probe_source_sha256": "40ddd3fb6c3ea79380dc660f90e313687123bc2d453386c453d309ca194c5dfa",
+      "initial_checkpoint_configuration": {
+        "pipeline_version": 1,
+        "grammar_version": "1.0.0",
+        "model_name": "C:\\Users\\jelan\\chess-challenge-agent\\artifacts\\nlp\\flan-pilot-v1\\model-cache\\models--google--flan-t5-small\\snapshots\\0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+        "requested_revision": "main",
+        "resolved_revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+        "prompt_prefix": "Translate this chess restriction into grammar v1, or classify it as AMBIGUOUS or UNSUPPORTED: ",
+        "max_input_tokens": 256,
+        "max_output_tokens": 128,
+        "epochs": 20,
+        "batch_size": 8,
+        "learning_rate": 0.001,
+        "seed": 42,
+        "device": "cpu",
+        "torch_threads": 2,
+        "pilot_only": true,
+        "tokenizer_mode": "native",
+        "added_tokens": 0,
+        "eval_every_epochs": 5,
+        "python": "3.13.9",
+        "packages": {
+          "torch": "2.14.1",
+          "transformers": "4.57.6",
+          "tokenizers": "0.22.2"
+        },
+        "dataset_manifest": {
+          "pipeline_version": 1,
+          "grammar_version": "1.0.0",
+          "seed": 0,
+          "pilot_only": true,
+          "provenance_counts": {
+            "developer_seed": 49
+          },
+          "split_strategy": "connected groups by family, identical canonical target, text, source video; approximately 70/15/15 by group, stratified by status where possible",
+          "splits": {
+            "train": {
+              "count": 30,
+              "sha256": "429507407bbaae23249017ec66ceed7cbbfd0bcd585006d76383b2d61559869f",
+              "status_counts": {
+                "translated": 26,
+                "unsupported": 2,
+                "ambiguous": 2
+              }
+            },
+            "validation": {
+              "count": 9,
+              "sha256": "b36e6ff78f640993b4b4ab95c101f354d328c6c692d66e7974c89d452b2080ca",
+              "status_counts": {
+                "unsupported": 2,
+                "translated": 5,
+                "ambiguous": 2
+              }
+            },
+            "test": {
+              "count": 10,
+              "sha256": "0f3801e9ec8eda47db41fa8bacea4966de0c75d22f3ed7fa8e3036715c86a4c1",
+              "status_counts": {
+                "translated": 6,
+                "unsupported": 2,
+                "ambiguous": 2
+              }
+            }
+          },
+          "warnings": []
+        },
+        "checkpoint_epoch": 20,
+        "checkpoint_role": "last"
+      },
+      "split_hashes": {
+        "train": "7fb3dcb49dc47836c6da389864e529ae50e2a9da5c1cc19f6505af048366983e",
+        "validation": "d8c5d6dc853d69594159b0400e7f06c95ac716781fefbc653e5cbb91b0cb5ec6",
+        "test": "3b65965566ea74437a7dd361a64dad2d1b618f490ee97d8074cd41cf0c878ebb"
+      },
+      "packages": {
+        "torch": "2.14.1",
+        "transformers": "4.57.6",
+        "tokenizers": "0.22.2"
+      },
+      "checkpoint_epoch": 10,
+      "checkpoint_role": "best"
+    },
+    "packages": {
+      "torch": "2.14.1",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2"
+    },
+    "checkpoint_epoch": 8,
+    "checkpoint_role": "best"
+  }
+}

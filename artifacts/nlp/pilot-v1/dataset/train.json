@@ -1,0 +1,1598 @@
+[
+  {
+    "example_id": "seed:both_pawn_captures:0",
+    "group_id": "both_pawn_captures",
+    "text": "Neither player's pawns may capture.",
+    "text_sha256": "d77c0055b781984e00768b7395b9499edd445df6ab6e6b2bb205673d3b8f4f5d",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:both_pawn_captures:1",
+    "group_id": "both_pawn_captures",
+    "text": "Both players' pawns cannot capture.",
+    "text_sha256": "435ea247c60be2fc93458373a6f9e3f6c28a9f457c21d01c251e87214a8f8e75",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:both_pawn_captures:2",
+    "group_id": "both_pawn_captures",
+    "text": "Pawns cannot capture.",
+    "text_sha256": "c77b75b6b892588b6940ce0e435db085b667a6d21d642c5d0173477f5dedfc3d",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:engine:0",
+    "group_id": "engine",
+    "text": "If my opponent blunders, you lose.",
+    "text_sha256": "405a2cc50bdca04fbd908aa8a94e14b91a257622a3fb9884b92ccbbb643ba8dc",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires engine analysis outside grammar v1."
+    },
+    "fixtures": []
+  },
+  {
+    "example_id": "seed:engine:1",
+    "group_id": "engine",
+    "text": "Never blunder according to Stockfish.",
+    "text_sha256": "2d7c5eec9ed4433f8045c4169cd30e16618eb4a3f6d6a3a0ed4a1e5d6f798446",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires engine analysis outside grammar v1."
+    },
+    "fixtures": []
+  },
+  {
+    "example_id": "seed:king_castle_exception:0",
+    "group_id": "king_castle_exception",
+    "text": "If a king moves, you lose. Castling doesn't count.",
+    "text_sha256": "e7784d9d57ed68e85151983d43b33408dfee09be14088a478bfe32507ecf2c00",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "white",
+        "violated": true
+      }
+    ]
+  },
+  {
+    "example_id": "seed:king_castle_exception:1",
+    "group_id": "king_castle_exception",
+    "text": "Neither king may move except when castling.",
+    "text_sha256": "3bf6dcf384a957d868a9b06fa49fc7c4269a8080ef5470cb991686d1002af923",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "white",
+        "violated": true
+      }
+    ]
+  },
+  {
+    "example_id": "seed:no_pawn_or_rook:0",
+    "group_id": "no_pawn_or_rook",
+    "text": "If you move your pawn or rook, you lose.",
+    "text_sha256": "502aa045af8905229f1a43ee48e959bbfc5f23f4520006449bf71468391a7bad",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:no_pawn_or_rook:1",
+    "group_id": "no_pawn_or_rook",
+    "text": "Your pawns and rooks cannot move.",
+    "text_sha256": "32257bc23d3992ceabb11862bbf73b4c26369327861061a25b37f0832e72c85f",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:no_queen:0",
+    "group_id": "no_queen",
+    "text": "Do not move your queen.",
+    "text_sha256": "a6846db463b63483fd602aee9d8a27c0415d525fce3fa28f42e5925db6025c65",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:no_queen:1",
+    "group_id": "no_queen",
+    "text": "Your queens cannot move.",
+    "text_sha256": "43486670a72cb8ff6933b34c464ed760f909ccb1c2ff01db54a508e10b57fc74",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:no_queen:2",
+    "group_id": "no_queen",
+    "text": "You may not move your queen.",
+    "text_sha256": "aa1ab2be0511c3213012bd3aa8f5ba310a2f2968ceaefc01339fc384d9974668",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:odd_rank_capture:0",
+    "group_id": "odd_rank_capture",
+    "text": "You cannot capture on odd-numbered ranks.",
+    "text_sha256": "52f5e164bb9610a2275c3d01f7ad2fa941258237c83c8e5cf7d1ed57e32260e8",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3p4/4P3/8/4K3 w - - 0 1",
+        "move": "e3d4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:odd_rank_capture:1",
+    "group_id": "odd_rank_capture",
+    "text": "You may not capture on odd ranks.",
+    "text_sha256": "8d69a8088031381bb5583f1409d41780116357f1d8e67f16e7548e21cf4d3226",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3p4/4P3/8/4K3 w - - 0 1",
+        "move": "e3d4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:opponent_no_check:0",
+    "group_id": "opponent_no_check",
+    "text": "Your opponent cannot give check.",
+    "text_sha256": "7aaa108f3654f51af097d6a0db02b7d3de6da1c3cfac9c4f38c8211b46d262b6",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2d3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7d6",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:opponent_no_check:1",
+    "group_id": "opponent_no_check",
+    "text": "Your opponent may not give check.",
+    "text_sha256": "1840f69b691a6b7ed45a5fdd94a10559ab8a7ddcf1ee815a053d1f74c4695d5d",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2d3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7d6",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:opponent_pawn_captures:0",
+    "group_id": "opponent_pawn_captures",
+    "text": "Your opponent's pawns cannot capture.",
+    "text_sha256": "099fc9f6eab488a879c9c8ccc05d536f154de8a1b369c72dbca34f5270c57fe5",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:opponent_pawn_captures:1",
+    "group_id": "opponent_pawn_captures",
+    "text": "Your opponent's pawns may not capture.",
+    "text_sha256": "2dbf58c219e812caba3c2bf925187fd7a8a9b62c1fb3312545ee0f586d3fabb2",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:pacifist:0",
+    "group_id": "pacifist",
+    "text": "Pacifist: you cannot check or capture.",
+    "text_sha256": "83dbb002906928011d8262405a7c3b223e192bc59e8d484553359e2760e4762f",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2d3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7d6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:pacifist:1",
+    "group_id": "pacifist",
+    "text": "You cannot capture or give check.",
+    "text_sha256": "1f78fe535d45bf4bcc90909f1845100aa201cf0883cd5dd712fbb75ab93010fd",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2d3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7d6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:pacifist:2",
+    "group_id": "pacifist",
+    "text": "You may not check or capture.",
+    "text_sha256": "a26649576f646193941ae2b84e7df321be9043daefe3bde0dff2be8629b68143",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2d3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7d6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:pawn_captures_only:0",
+    "group_id": "pawn_captures_only",
+    "text": "Only capture with pawns.",
+    "text_sha256": "6561962018c404f3ee1b58b33dc4c58b019c7062e88bac0e67a1e628339eba85",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(NEQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:pawn_captures_only:1",
+    "group_id": "pawn_captures_only",
+    "text": "You can only capture with pawns.",
+    "text_sha256": "c30a3b0035ea676aa0667c5439b95b7a253f145c901709a9dfc06b276ae91929",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(NEQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:pawn_captures_only:2",
+    "group_id": "pawn_captures_only",
+    "text": "Only your pawns may capture.",
+    "text_sha256": "4fad0d1738d215f946d29d972fd1f77916178d8eaeb122803dcfc937d979be40",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(NEQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:piece_diagonals:0",
+    "group_id": "piece_diagonals",
+    "text": "Your pieces can only move diagonally.",
+    "text_sha256": "6b362a133f045385fd76f996ae6b6e95ae0d8bbc1416d45bafb020856d18b5f2",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4e5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5e4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": true
+      }
+    ]
+  },
+  {
+    "example_id": "seed:piece_diagonals:1",
+    "group_id": "piece_diagonals",
+    "text": "Your pieces must move diagonally.",
+    "text_sha256": "8e1e057dc095a754b4795d6c8c21abe8e8562ad3b0fbe3c40916e5aa9f67cfb4",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4e5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5e4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": true
+      }
+    ]
+  },
+  {
+    "example_id": "seed:queen_distance:0",
+    "group_id": "queen_distance",
+    "text": "If a queen moves further than 1 square, you lose.",
+    "text_sha256": "b9504649121d97ada564d96af9eaa8cc1568be880bb70e85058d1893b9b49690",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4f6",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5f3",
+        "self_color": "white",
+        "violated": true
+      }
+    ]
+  },
+  {
+    "example_id": "seed:queen_distance:1",
+    "group_id": "queen_distance",
+    "text": "If a queen moves more than 1 square, you lose.",
+    "text_sha256": "fe128e16d73e7839f9fb92dee5c6bb1cbcff0997335e495d8bc37e61f3a9856e",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4f6",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5f3",
+        "self_color": "white",
+        "violated": true
+      }
+    ]
+  },
+  {
+    "example_id": "seed:unclear_reference:0",
+    "group_id": "unclear_reference",
+    "text": "Do not move that piece.",
+    "text_sha256": "bb25f08c6da3bc677ca233af1f692eeff04f91ca416afeaee5c96d348632ddc3",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "The referenced unit or destination is unspecified."
+    },
+    "fixtures": []
+  },
+  {
+    "example_id": "seed:unclear_reference:1",
+    "group_id": "unclear_reference",
+    "text": "You may move only there.",
+    "text_sha256": "19d18f8b01ae761a9808554545715ac3963bd60862e96e948738e8dc464138ef",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "The referenced unit or destination is unspecified."
+    },
+    "fixtures": []
+  }
+]

@@ -36,5 +36,9 @@ and threefold draws. Automatic terminal states are resolved on construction and
 after each committed move.
 
 Current challenge state is intentionally turn-local. Objective rules, natural
-language conversion, reward machines, model integration, and UI code are not
-part of this version.
+language conversion, reward machines, and UI code are not part of this version.
+
+An optional [masked-PPO agent and training setup](rl/README.md) is available in
+`chess_app/rl/`. Install its separate requirements to train, evaluate, or load a
+policy. Snapshots now also include parsed rules and replayable move history;
+existing five-argument snapshot construction remains supported.

@@ -1,0 +1,54 @@
+{
+  "source_sha256_unchanged": "34fddc0cca7bdc0c8f42acf95d744c3a6919342a9f2b595e2cd91c9088892dcc",
+  "labels_checked": 159,
+  "all_eight_user_reference_rules_match": true,
+  "freshness_and_split_checks_passed": true,
+  "tests": {
+    "base": {
+      "passed": 195,
+      "skipped_optional_ml": 1
+    },
+    "isolated_optional_ml": {
+      "passed": 5
+    }
+  },
+  "powershell_helpers_parse": true,
+  "git_diff_check": "passed",
+  "packages": {
+    "torch": "2.14.1",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0"
+  },
+  "selected_epoch": 22,
+  "test_metrics": {
+    "examples": 37,
+    "status_accuracy": 0.7567567567567568,
+    "canonical_match_rate": 0.6216216216216216,
+    "invalid_outputs": 0,
+    "supported_examples": 27,
+    "rejected_examples": 10,
+    "executable_rate_on_supported": 0.8518518518518519,
+    "false_acceptance_rate": 0.3,
+    "fixture_count": 528,
+    "fixture_accuracy": 0.7878787878787878,
+    "macro_behavior_accuracy": 0.7982668387630975,
+    "macro_balanced_behavior_accuracy": 0.7542971223928524,
+    "macro_forbidden_move_recall": 0.6851851851851852,
+    "macro_allowed_move_accuracy": 0.8234090596005196,
+    "status_confusion": {
+      "translated->translated": 23,
+      "translated->unsupported": 4,
+      "unsupported->unsupported": 4,
+      "unsupported->translated": 1,
+      "ambiguous->ambiguous": 1,
+      "ambiguous->translated": 2,
+      "unsupported->ambiguous": 2
+    }
+  },
+  "training_source_exact": {
+    "correct": 158,
+    "total": 159
+  },
+  "limitations": "AI-authored known-meaning wording probes; experimental finite-inventory model; actor and rejection errors remain."
+}

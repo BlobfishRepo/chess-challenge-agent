@@ -1,0 +1,217 @@
+"""Small supervised seq2seq training loop with generated validation metrics."""
+
+from __future__ import annotations
+
+from copy import deepcopy
+from importlib.metadata import version
+import math
+from pathlib import Path
+import platform
+import random
+
+from chess_app.nlp.contracts import (GRAMMAR_VERSION, PIPELINE_VERSION, TranslationResult,
+                                     meaning_key, model_target, parse_model_output)
+from chess_app.nlp.dataset import load_prepared
+from chess_app.nlp.evaluation import evaluate_examples
+from chess_app.nlp.io import new_directory, write_json
+from chess_app.nlp.model import PROMPT_PREFIX, Seq2SeqTranslator, input_prompt, ml_dependencies
+
+
+def add_grammar_tokens(tokenizer) -> int:
+    from chess_app.grammar.registry import FUNCTIONS, SYMBOL_TYPES
+    from tokenizers import AddedToken
+    vocabulary = sorted(set(FUNCTIONS) | set(SYMBOL_TYPES) | {"FORBID", "TRANSLATED", "AMBIGUOUS", "UNSUPPORTED"})
+    # Single-letter symbols must not split ordinary words such as "The" or "ALLow".
+    return tokenizer.add_tokens([AddedToken(token, single_word=True, normalized=False) for token in vocabulary])
+
+
+def tokenize_examples(rows, tokenizer, max_input_tokens: int, max_output_tokens: int) -> list[dict]:
+    """Fail on unknown target tokens, lossy round trips, and length overflow."""
+    encoded = []
+    for row in rows:
+        target = TranslationResult.from_dict(row["target"])
+        input_ids = tokenizer(input_prompt(row["text"]), truncation=False)["input_ids"]
+        labels = tokenizer(model_target(target), truncation=False)["input_ids"]
+        if len(input_ids) > max_input_tokens or len(labels) > max_output_tokens:
+            raise ValueError(f"Token limit exceeded for {row['example_id']}; no truncation is allowed")
+        if tokenizer.unk_token_id is not None and tokenizer.unk_token_id in labels:
+            raise ValueError(f"Unknown target tokens for {row['example_id']}; use a lossless tokenizer")
+        recovered = parse_model_output(tokenizer.decode(labels, skip_special_tokens=True))
+        if meaning_key(recovered) != meaning_key(target):
+            raise ValueError(f"Lossy target-tokenizer round trip for {row['example_id']}")
+        encoded.append({"input_ids": input_ids, "attention_mask": [1] * len(input_ids), "labels": labels})
+    return encoded
+
+
+def make_batch(items: list[dict], pad_id: int, torch, device: str) -> dict:
+    max_input = max(len(item["input_ids"]) for item in items)
+    max_output = max(len(item["labels"]) for item in items)
+    return {key: torch.tensor([item[key] + [padding] * (length - len(item[key])) for item in items],
+                              dtype=torch.long, device=device)
+            for key, length, padding in (("input_ids", max_input, pad_id),
+                                         ("attention_mask", max_input, 0), ("labels", max_output, -100))}
+
+
+class _LiveTranslator(Seq2SeqTranslator):
+    def __init__(self, model, tokenizer, torch, device, max_input_tokens, max_output_tokens):
+        self.model, self.tokenizer, self.torch, self.device = model, tokenizer, torch, device
+        self.max_input_tokens, self.max_output_tokens = max_input_tokens, max_output_tokens
+        self.generations = {}
+
+    def translate(self, text: str) -> TranslationResult:
+        diagnostic = self.inspect(text)
+        self.generations[text] = diagnostic
+        if diagnostic["validation_error"]:
+            raise ValueError(diagnostic["validation_error"])
+        return TranslationResult.from_dict(diagnostic["translation"])
+
+
+def checkpoint_score(metrics: dict, validation_loss: float) -> tuple:
+    """Balance allowed/forbidden moves and penalize accepting rejected requests."""
+    balanced = metrics["macro_balanced_behavior_accuracy"] or 0
+    false_acceptance = metrics["false_acceptance_rate"] or 0
+    return (balanced * (1 - false_acceptance), balanced, metrics["status_accuracy"],
+            metrics["canonical_match_rate"], -validation_loss)
+
+
+def validation_token_loss(model, data: list[dict], tokenizer, torch, batch_size: int, device: str) -> float:
+    total, tokens = 0.0, 0
+    with torch.inference_mode():
+        for start in range(0, len(data), batch_size):
+            batch = make_batch(data[start:start + batch_size], tokenizer.pad_token_id, torch, device)
+            count = int((batch["labels"] != -100).sum().item())
+            loss = float(model(**batch).loss.detach().cpu())
+            if not math.isfinite(loss):
+                raise ValueError("Nonfinite validation loss")
+            total += loss * count
+            tokens += count
+    return total / tokens
+
+
+def _save_checkpoint(path, model, tokenizer, configuration, epoch, role):
+    new_directory(path)
+    model.save_pretrained(str(path))
+    tokenizer.save_pretrained(str(path))
+    write_json(path / "nlp_configuration.json", {**configuration, "checkpoint_epoch": epoch, "checkpoint_role": role})
+
+
+def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, epochs: int,
+              batch_size: int, learning_rate: float, seed: int, device: str,
+              max_input_tokens: int, max_output_tokens: int, configuration: dict,
+              eval_every_epochs: int = 1, stop_on_perfect: bool = False,
+              validation_mode: str = "generation") -> dict:
+    """No test rows enter this function. Save the best epoch by generated validation score."""
+    torch, _, _ = ml_dependencies()
+    train_data = tokenize_examples(train_rows, tokenizer, max_input_tokens, max_output_tokens)
+    validation_data = tokenize_examples(validation_rows, tokenizer, max_input_tokens, max_output_tokens)
+    if not train_data or not validation_data or eval_every_epochs < 1:
+        raise ValueError("Nonempty training/evaluation data and a positive evaluation interval are required")
+    model.to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
+    best_score = None
+    best_state = None
+    best_epoch = None
+    history = []
+    rng = random.Random(seed)
+    if validation_mode == "known-rules":
+        from chess_app.nlp.catalogue import KnownRuleTranslator
+        translator = KnownRuleTranslator.from_training(model, tokenizer, torch, device, max_input_tokens, max_output_tokens, train_rows)
+    elif validation_mode == "generation":
+        translator = _LiveTranslator(model, tokenizer, torch, device, max_input_tokens, max_output_tokens)
+    else:
+        raise ValueError("Unknown validation decoding mode")
+    for epoch in range(1, epochs + 1):
+        model.train()
+        order = list(range(len(train_data)))
+        rng.shuffle(order)
+        losses = []
+        for start in range(0, len(order), batch_size):
+            batch = make_batch([train_data[index] for index in order[start:start + batch_size]], tokenizer.pad_token_id, torch, device)
+            optimizer.zero_grad(set_to_none=True)
+            loss = model(**batch).loss
+            if not torch.isfinite(loss):
+                raise ValueError("Nonfinite training loss")
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            losses.append(float(loss.detach().cpu()))
+        model.eval()
+        val_loss = validation_token_loss(model, validation_data, tokenizer, torch, batch_size, device)
+        report, metrics = None, None
+        translator.generations.clear()
+        if epoch % eval_every_epochs == 0 or epoch == epochs:
+            report = evaluate_examples(validation_rows, translator)
+            metrics = report["metrics"]
+            score = checkpoint_score(metrics, val_loss)
+            if best_score is None or score > best_score:
+                best_score, best_epoch = score, epoch
+                best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+        history.append({"epoch": epoch, "training_loss": sum(losses) / len(losses),
+                        "validation_loss": val_loss, "validation": metrics})
+        diagnostic_key = "candidate_scoring" if validation_mode == "known-rules" else "raw_generations"
+        write_json(output / f"epoch-{epoch:03d}.json", {"training": history[-1], "validation_report": report,
+                   diagnostic_key: dict(translator.generations)})
+        status = f"{metrics['status_accuracy']:.3f}" if metrics else "not-evaluated"
+        print(f"epoch={epoch} loss={history[-1]['training_loss']:.4f} validation_loss={val_loss:.4f} validation_status={status}", flush=True)
+        if stop_on_perfect and metrics and metrics["canonical_match_rate"] == 1:
+            break
+    _save_checkpoint(output / "last", model, tokenizer, configuration, epoch, "last")
+    model.load_state_dict(best_state)
+    _save_checkpoint(output / "best", model, tokenizer, configuration, best_epoch, "best")
+    summary = {"best_epoch": best_epoch, "last_epoch": epoch,
+               "validation_mode": validation_mode,
+               "selection": "validation macro balanced behavior times (1 - false acceptance), balanced behavior, status accuracy, canonical match, then lowest validation token loss",
+               "evaluation_interval_epochs": eval_every_epochs, "history": history, "test_evaluated": False}
+    write_json(output / "training_summary.json", summary)
+    return summary
+
+
+def train(dataset: Path, output: Path, *, model_name: str = "google/flan-t5-small", revision: str = "main",
+          epochs: int = 10, batch_size: int = 4, learning_rate: float = 3e-4, seed: int = 0,
+          device: str = "cpu", max_input_tokens: int = 256, max_output_tokens: int = 384,
+          allow_seed_data: bool = False, local_files_only: bool = False, torch_threads: int = 1,
+          tokenizer_mode: str = "native", eval_every_epochs: int = 1,
+          allow_agent_labels: bool = False) -> dict:
+    if tokenizer_mode not in {"native", "grammar"}:
+        raise ValueError("tokenizer_mode must be native or grammar")
+    if min(epochs, batch_size, max_input_tokens, max_output_tokens, torch_threads, eval_every_epochs) < 1 or not math.isfinite(learning_rate) or learning_rate <= 0:
+        raise ValueError("Training sizes must be positive and learning rate must be finite and positive")
+    if output.exists():
+        raise ValueError("Training output directory already exists; select a new path")
+    manifest, splits = load_prepared(dataset)
+    has_seeds = any(row["provenance"] == "developer_seed" for rows in splits.values() for row in rows)
+    has_agent_labels = any(row["provenance"] == "agent_annotation" for rows in splits.values() for row in rows)
+    if has_agent_labels and not allow_agent_labels:
+        raise ValueError("AI-authored labels are not human approvals. Pass --allow-agent-labels explicitly")
+    if has_seeds and not allow_seed_data:
+        raise ValueError("Developer seed data is a wiring pilot only. Pass --allow-seed-data explicitly for a pilot")
+    if not any(row["target"]["status"] == "translated" for row in splits["train"]) or not any(row["target"]["status"] == "translated" for row in splits["validation"]):
+        raise ValueError("Train and validation must both contain supported grammar examples")
+    torch, model_class, tokenizer_class = ml_dependencies()
+    from transformers import set_seed
+    torch.set_num_threads(torch_threads)
+    set_seed(seed)
+    # Downloads and library caches are confined to this new, explicit run directory.
+    new_directory(output)
+    cache = output / "model-cache"
+    tokenizer = tokenizer_class.from_pretrained(model_name, revision=revision, cache_dir=str(cache), local_files_only=local_files_only)
+    model = model_class.from_pretrained(model_name, revision=revision, cache_dir=str(cache), local_files_only=local_files_only)
+    added_tokens = add_grammar_tokens(tokenizer) if tokenizer_mode == "grammar" else 0
+    if added_tokens and len(tokenizer) > model.get_input_embeddings().num_embeddings:
+        model.resize_token_embeddings(len(tokenizer))
+    configuration = {"pipeline_version": PIPELINE_VERSION, "grammar_version": GRAMMAR_VERSION,
+                     "model_name": model_name, "requested_revision": revision,
+                     "resolved_revision": getattr(model.config, "_commit_hash", None),
+                     "prompt_prefix": PROMPT_PREFIX, "max_input_tokens": max_input_tokens, "max_output_tokens": max_output_tokens,
+                     "epochs": epochs, "batch_size": batch_size, "learning_rate": learning_rate,
+                     "seed": seed, "device": device, "torch_threads": torch_threads, "pilot_only": has_seeds or has_agent_labels,
+                     "agent_labels": has_agent_labels, "human_reviewed": not (has_seeds or has_agent_labels),
+                     "tokenizer_mode": tokenizer_mode, "added_tokens": added_tokens,
+                     "eval_every_epochs": eval_every_epochs,
+                     "python": platform.python_version(), "packages": {name: version(name) for name in ("torch", "transformers", "tokenizers")},
+                     "dataset_manifest": deepcopy(manifest)}
+    write_json(output / "configuration.json", configuration)
+    return fit_model(model, tokenizer, splits["train"], splits["validation"], output=output, epochs=epochs,
+                     batch_size=batch_size, learning_rate=learning_rate, seed=seed, device=device,
+                     max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens, configuration=configuration,
+                     eval_every_epochs=eval_every_epochs)

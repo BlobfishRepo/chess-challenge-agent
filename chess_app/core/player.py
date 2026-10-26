@@ -7,6 +7,8 @@ from typing import Protocol
 
 import chess
 
+from chess_app.grammar.ast import Rule
+
 
 @dataclass(frozen=True, slots=True)
 class GameSnapshot:
@@ -15,9 +17,18 @@ class GameSnapshot:
     legal_moves: tuple[str, ...]
     compliant_moves: tuple[str, ...]
     challenged_color: chess.Color | None
+    rules: tuple[Rule, ...] = ()
+    initial_fen: str | None = None
+    history: tuple[str, ...] = ()
 
     def board(self) -> chess.Board:
-        return chess.Board(self.fen)
+        """Rebuild a defensive board, preserving repetition history when available."""
+        if self.initial_fen is None:
+            return chess.Board(self.fen)
+        board = chess.Board(self.initial_fen)
+        for uci in self.history:
+            board.push_uci(uci)
+        return board
 
 
 class MoveSelector(Protocol):

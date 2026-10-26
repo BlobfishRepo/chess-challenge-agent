@@ -1,0 +1,4139 @@
+[
+  {
+    "example_id": "realistic-test:self_pawn_captures",
+    "group_id": "self_pawn_captures",
+    "text": "A pawn of yours taking an enemy unit is a losing action.",
+    "text_sha256": "837db27c188f1aa262e55e2d1b9f65f12c2d83350735ca35c154505759aa5cfe",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8b",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8n",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:self_pawn_captures:2",
+    "parent_text_sha256": "8da67d1d83d0e3d6f5693a4921ae68fed468b7dadce665b808ffd5f87ada3993",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:pawn_captures_only",
+    "group_id": "pawn_captures_only",
+    "text": "Taking with a knight, bishop, rook, queen, or king loses; your pawn captures are fine.",
+    "text_sha256": "825f38be30ddb54ca2c20828e626d1a5455c1b5e50031bb25f76ab5e4350f877",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "a1a8",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3Rp3/4K3 w - - 0 1",
+        "move": "e1e2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:pawn_captures_only:2",
+    "parent_text_sha256": "4fad0d1738d215f946d29d972fd1f77916178d8eaeb122803dcfc937d979be40",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:pieces_a_file",
+    "group_id": "pieces_a_file",
+    "text": "Your pawns may use column a, but landing there with any other unit loses.",
+    "text_sha256": "573a80ec3e7a8f7b6767655a17c6de442a9b0faded725315655262ab9d5bbeff",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "b8a6",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "7k/3P4/8/8/8/8/8/K7 w - - 0 1",
+        "move": "a1a2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8b7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:pieces_a_file:1",
+    "parent_text_sha256": "ae506d20be0375d3fdcf64633cc985953455f91bfe47739739e1d332950cc88c",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:queen_distance",
+    "group_id": "queen_distance",
+    "text": "Each queen move by either side must have maximum file-or-rank displacement at most one.",
+    "text_sha256": "2a97fddf5104564d7d461fb4c599d44b5399140b67cc0f9ea705e19b3efd658a",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a2",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4c3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:queen_distance:1",
+    "parent_text_sha256": "fe128e16d73e7839f9fb92dee5c6bb1cbcff0997335e495d8bc37e61f3a9856e",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:piece_diagonals",
+    "group_id": "piece_diagonals",
+    "text": "You lose on a non-diagonal move by one of your non-pawn units; pawn moves are exempt.",
+    "text_sha256": "9579b8a27cbd7bd0d43ecf4e83f32766ad74668e6ec0e98eeb5ca95f439fcb47",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1c3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8b7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "black",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:piece_diagonals:1",
+    "parent_text_sha256": "8e1e057dc095a754b4795d6c8c21abe8e8562ad3b0fbe3c40916e5aa9f67cfb4",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:king_castle_exception",
+    "group_id": "king_castle_exception",
+    "text": "Castling with either king is allowed; moving either king any other way ends the challenge.",
+    "text_sha256": "98e008b05b67707a334f11f7f54f0c76a2f43f045078bd04ca50b2041f9987cf",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "d2d1b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "d2d1b",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "black",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:king_castle_exception:1",
+    "parent_text_sha256": "3bf6dcf384a957d868a9b06fa49fc7c4269a8080ef5470cb991686d1002af923",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:odd_rank_capture",
+    "group_id": "odd_rank_capture",
+    "text": "A capture by you fails the challenge when its destination rank has odd parity.",
+    "text_sha256": "15badbbe14e2ec4d2516846f84c7c94a147679755e57e9fd69c37b61dc044669",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "a8a1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 1",
+        "move": "e4d3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/6p1/4K2R b - - 0 1",
+        "move": "g2h1b",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/3p4/4P3/4K3 w - - 0 1",
+        "move": "e2d3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "h8h1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3rP3/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "e8e7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:odd_rank_capture:1",
+    "parent_text_sha256": "8d69a8088031381bb5583f1409d41780116357f1d8e67f16e7548e21cf4d3226",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:pacifist",
+    "group_id": "pacifist",
+    "text": "On each of your turns, capturing and giving check are both losing actions.",
+    "text_sha256": "190152664dd7a4801e1a0564d5e536cb5f8001e57edefaee544fc505b4eb0a8a",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "d2d1q",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8q",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8r",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4d8",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3Rp3/4K3 w - - 0 1",
+        "move": "e1e2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:pacifist:2",
+    "parent_text_sha256": "a26649576f646193941ae2b84e7df321be9043daefe3bde0dff2be8629b68143",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:no_queen",
+    "group_id": "no_queen",
+    "text": "The moving unit on your turns must never be a queen.",
+    "text_sha256": "1621091059549f5b89a8a6beb24b7beb1b7583e7323e6dde88d369464b2421b9",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a2",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:no_queen:2",
+    "parent_text_sha256": "aa1ab2be0511c3213012bd3aa8f5ba310a2f2968ceaefc01339fc384d9974668",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:no_castling",
+    "group_id": "no_castling",
+    "text": "Performing a castle with your own king fails this challenge.",
+    "text_sha256": "5cc1a591b0ec3017d97828c28df870ee586233b4cdf1938443303f48e1b5711c",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8c8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:no_castling:2",
+    "parent_text_sha256": "91ee58b9a84e091c81f10e7f59ec3c1b0d5ce40081086c2239bfd8873efa9f33",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:no_captures",
+    "group_id": "no_captures",
+    "text": "Any of your captures, including en passant, is a losing move.",
+    "text_sha256": "65ac0a5ae8a181bef83bc683f1555e83c5f3c6ea8dd44d8c2f0c7089e9058bcb",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8b",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8n",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "a1a8",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3Rp3/4K3 w - - 0 1",
+        "move": "e1e2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:no_captures:2",
+    "parent_text_sha256": "43e58ed2c30f76440a6e01168c80674aa08e7b2996f6b529f4f8bd80aeec070d",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:opponent_pawn_captures",
+    "group_id": "opponent_pawn_captures",
+    "text": "It is your opponent's pawn captures, not your own, that trigger the loss.",
+    "text_sha256": "b2ba35cfbfccec631161214ac1af5832d7893c621a3c41033b9294cf172b869f",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8b",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8n",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:opponent_pawn_captures:1",
+    "parent_text_sha256": "2dbf58c219e812caba3c2bf925187fd7a8a9b62c1fb3312545ee0f586d3fabb2",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:both_pawn_captures",
+    "group_id": "both_pawn_captures",
+    "text": "Pawns on both teams are allowed quiet moves only.",
+    "text_sha256": "824a7387d18071fb5e736ad21a7137d235702ced2f827d73ebf02c6a28f2e93f",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8b",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:both_pawn_captures:1",
+    "parent_text_sha256": "435ea247c60be2fc93458373a6f9e3f6c28a9f457c21d01c251e87214a8f8e75",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:no_pawn_or_rook",
+    "group_id": "no_pawn_or_rook",
+    "text": "You lose as soon as you choose one of your rooks or pawns to move.",
+    "text_sha256": "0c8ceaa09330ea23b5b81b1f835ea5c49b2edc179705f94bdfd656af373e2909",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "d2d1b",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:no_pawn_or_rook:1",
+    "parent_text_sha256": "32257bc23d3992ceabb11862bbf73b4c26369327861061a25b37f0832e72c85f",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:opponent_no_check",
+    "group_id": "opponent_no_check",
+    "text": "The opponent must not give check, including by a discovered attack.",
+    "text_sha256": "b68050f9c2559b75581d537cae7ac73a616dfe60cb42706185a8e33526460b83",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "d2d1q",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "8/8/8/k2pP2R/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8q",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8r",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4d8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:opponent_no_check:1",
+    "parent_text_sha256": "1840f69b691a6b7ed45a5fdd94a10559ab8a7ddcf1ee815a053d1f74c4695d5d",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:global_pieces_a_file",
+    "group_id": "global_pieces_a_file",
+    "text": "Pawns of either color may use file a; no other unit may land there.",
+    "text_sha256": "eedeca51f4939bc5c90b1254a5612cfd688a6c4d957da8b8d87581293d155570",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "b8a6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "7k/3P4/8/8/8/8/8/K7 w - - 0 1",
+        "move": "a1a2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8b7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8b7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1c3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4b2",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4b4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4b2",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000003",
+    "parent_text_sha256": "36ec540e18cb99fc9715d0e9e12b576fc6b7e6a2181c318e77a2bb3348125276",
+    "source_video_id": "Sfq2ODslCPk"
+  },
+  {
+    "example_id": "realistic-test:global_piece_color_change",
+    "group_id": "global_piece_color_change",
+    "text": "Any non-pawn of either player changing from light to dark or vice versa is losing, including castling's rook.",
+    "text_sha256": "1e4d4b2cb78409a547982cfcfec1d68c7cee5c454e9b257b5fb5c3130e7227df",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1c3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8b7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8b7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4b4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d2",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000048",
+    "parent_text_sha256": "0790cb9434d7da96c56f1a40e54fba3a12ab58c11c5830a7195fbaaca41fb33b",
+    "source_video_id": "e7RFhRDr0Zs"
+  },
+  {
+    "example_id": "realistic-test:global_first_pawn_single",
+    "group_id": "global_first_pawn_single",
+    "text": "For either side, a pawn making its first move cannot advance just one rank.",
+    "text_sha256": "2962a3f0a537af93535c326bc400bf57962c3293273e4755e9096ec9d56c2e22",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "a7a6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "a7a6",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b2b3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b2b4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000053",
+    "parent_text_sha256": "74d33c490879c6484d4135220ad0d3435ce9ddf4052b5956fee14e1f643c2a65",
+    "source_video_id": "6U6qoKUd2Rs"
+  },
+  {
+    "example_id": "realistic-test:self_diagonal_except_knights",
+    "group_id": "self_diagonal_except_knights",
+    "text": "You may move a knight freely; all other units you move, even pawns, must travel diagonally.",
+    "text_sha256": "a6850aad741252662c8f65adb30c06b634ee0e98c39780435e170578874e9055",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8b7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "black",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000057",
+    "parent_text_sha256": "468f8696ba64832ce387536d0dddfd767d6157030896b2a9585330c13dfd1183",
+    "source_video_id": "9qmCJp15MkY"
+  },
+  {
+    "example_id": "realistic-test:global_b4",
+    "group_id": "global_b4",
+    "text": "Any arrival at b4 by either team immediately triggers your loss.",
+    "text_sha256": "d7fad6444747c47f63e87eff19d07391d8a43fade1dc1a2d113a1c82dc4e6beb",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID EQ(TO(T),b4)"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b2b4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b2b4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4b4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4b4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000061",
+    "parent_text_sha256": "f2e6a4dc53dc63812e5d4abfe45a68c342727794e754da04b6ed4158fad50f26",
+    "source_video_id": "pB1dxikyB7A"
+  },
+  {
+    "example_id": "realistic-test:global_g_file",
+    "group_id": "global_g_file",
+    "text": "An arrival anywhere on the g-file loses, whether White or Black moved.",
+    "text_sha256": "9904e8aa0b9a94363c649e28bab3a9d3159fca2c8a8926724c5c308ea26bfd6c",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID EQ(FILE(TO(T)),G)"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g2g3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g2g3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g7g5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g7g5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g2g4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4g2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4g1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4g4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4g1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000062",
+    "parent_text_sha256": "9d0da9a802ba4224e82bce736680e61201801fff254b42746e0459523b973eea",
+    "source_video_id": "865HcuKbyEo"
+  },
+  {
+    "example_id": "realistic-test:global_capture_radius_one",
+    "group_id": "global_capture_radius_one",
+    "text": "A capture by either color fails if the destination is more than one square away, including diagonal distance.",
+    "text_sha256": "4ba619181749040ea9d6a5271279953d2d96cc73a1d48cd94b90c1465655340c",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "a1a8",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000069",
+    "parent_text_sha256": "cc1d600dbcefae4ff1c947f6df41bc11b7c15b103fae361855fbbfdd7835584c",
+    "source_video_id": "YwbWHcXInXI"
+  },
+  {
+    "example_id": "realistic-test:global_piece_distance_one",
+    "group_id": "global_piece_distance_one",
+    "text": "A non-pawn moving just one square ends the challenge; pawns are exempt.",
+    "text_sha256": "04855de7f0637e4a1fba6568b453ecaf678a6d8b21649f2ec712328a95ca4e0a",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4c3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4c4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4c3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "d2d1b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "d2d1b",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "black",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000070",
+    "parent_text_sha256": "449c38dfbfc8e2921113ab1310bb75467f6b46dfadc17444aeb089993dfbff6e",
+    "source_video_id": "VS39P5OZOtk"
+  },
+  {
+    "example_id": "realistic-test:global_kingside_to_queenside",
+    "group_id": "global_kingside_to_queenside",
+    "text": "The forbidden transition for any non-pawn is from a kingside file to a queenside file, regardless of side.",
+    "text_sha256": "9fadaf7ee361f0976bfe84f6125c283ed39485a9eee47b3662f804d2ffaacb63",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e8d7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e8d7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "7k/8/8/8/4Q3/8/8/4K3 w - - 0 1",
+        "move": "e4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1e2",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000072",
+    "parent_text_sha256": "4f93e3c917ca5b7a975530e831812de644d7f7b84b9ff497483d4262d17dac2d",
+    "source_video_id": "8k3MFcpSIlc"
+  },
+  {
+    "example_id": "realistic-test:global_bishop_moves",
+    "group_id": "global_bishop_moves",
+    "text": "Bishop moves by White or Black are losing events.",
+    "text_sha256": "0795e6427e17a537b55fc31a8776229a0666412c26a8eccea2372e5ef37ea40f",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID EQ(TYPE(MAN(T)),BISHOP)"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3b4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3b4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a2",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000094",
+    "parent_text_sha256": "e43d7067eb439da9a90da642edf66ba36a049e387f24cfa8b23b7c6bc4023c7b",
+    "source_video_id": "EB7x8ir-Qfg"
+  },
+  {
+    "example_id": "realistic-test:global_capture_check",
+    "group_id": "global_capture_check",
+    "text": "Taking a unit and checking the king in the same turn is forbidden to both sides.",
+    "text_sha256": "5f2ca576c9f4f1a09f8d4c6a4e2a82fcf88631b94aa79605dca58f4acbfad4f5",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(CAPTURE(T),CHECK(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "a1a8",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "a1a8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "a8a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "a8a1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "8/8/8/k2pP2R/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8q",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8q",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "h1h8",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000106",
+    "parent_text_sha256": "67d0ac59195349a5cccd74b7206a34e24a5572b9646ab1a575d44adec2a514b6",
+    "source_video_id": "l7vlWOXGxkk"
+  },
+  {
+    "example_id": "realistic-test:global_center_exit",
+    "group_id": "global_center_exit",
+    "text": "Both sides must keep a unit within the central sixteen squares whenever its move starts there.",
+    "text_sha256": "8c2ba3cc360983759210c2d8d97c5ee43f8e943e9a897b41c3a7f04dd74530fc",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4e2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4e2",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5e7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5e7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/3P4/8/8/8/8/4K3 w - - 0 1",
+        "move": "d6d7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4g2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4a1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "k7/8/8/8/8/8/3p4/7K b - - 0 1",
+        "move": "a8a7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1c1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7g8b",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "b1a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+        "move": "d4c3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4c4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4c3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e1d1",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000156",
+    "parent_text_sha256": "40d3405ec3cbab94d6846e8e944a285055bc4234f2743096507896448f01334e",
+    "source_video_id": "7lGHt7GWtvg"
+  },
+  {
+    "example_id": "realistic-test:reject:engine",
+    "group_id": "capability:engine",
+    "text": "If Stockfish classifies my move as a blunder, the challenge ends.",
+    "text_sha256": "6045f29dfdda194506e46084c2ad1033a4c775b7c1fcf9a3dc9b2a1a63ac53e6",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:engine:1",
+    "parent_text_sha256": "2d7c5eec9ed4433f8045c4169cd30e16618eb4a3f6d6a3a0ed4a1e5d6f798446",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:reject:history",
+    "group_id": "capability:history",
+    "text": "I lose if I move the same individual unit on three successive turns.",
+    "text_sha256": "a0c63b98200a567ed5afd7ba67236f1e4086827a12f4389cb5a11fc3b0a7eac2",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:objective:0",
+    "parent_text_sha256": "1ed2f46346196f5a2c30218fe179b51dfd2e584cffbf1d0ec97674bfbc80318a",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:reject:board",
+    "group_id": "capability:board",
+    "text": "I lose if my bishop is undefended after any turn.",
+    "text_sha256": "408cdf30e1447b7f1c788c3dee9d69f3dd1183ab7c4db818a5cd048d0e15b1c3",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:objective:1",
+    "parent_text_sha256": "fa3e99320f32125acce93f497ca4461f2986cb67c9d8a53cba47d748b9309245",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:reject:external",
+    "group_id": "capability:external",
+    "text": "A player taking longer than three seconds to move makes me lose.",
+    "text_sha256": "c3cb20949a7023ca622b4b6958baa44da6ffccf6c19143914ad61f2f464e7b7e",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000153",
+    "parent_text_sha256": "b8a6a02e857b3a80ab8b31498bc5b91516d53383bdd62778bfcd5f94506e04e7",
+    "source_video_id": "B5AWrJLdF9A"
+  },
+  {
+    "example_id": "realistic-test:reject:unclear",
+    "group_id": "capability:unclear",
+    "text": "I lose whenever a move is rude.",
+    "text_sha256": "0a48ccd4f5ccd571d3524f0b8222d73ec7e8e0d80424aee6549e8526fe6a5290",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:unclear_reference:1",
+    "parent_text_sha256": "19d18f8b01ae761a9808554545715ac3963bd60862e96e948738e8dc464138ef",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:reject:random",
+    "group_id": "capability:random",
+    "text": "I must move a randomly selected unit whose identity has not been provided.",
+    "text_sha256": "e3d62938e9b3ffab061675e4deae3983fcb0465369322780178f34b799c02c78",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "The randomized parameter, selection procedure, and when it changes must be supplied before translation."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000075",
+    "parent_text_sha256": "8299d4849877f4257a16cf8d3a4f591d17bb07426449049ca974d1e18ad37931",
+    "source_video_id": "oPrD2KwNdS4"
+  },
+  {
+    "example_id": "realistic-test:reject:capture_rank",
+    "group_id": "capability:capture_rank",
+    "text": "If a unit is captured on an odd-numbered rank, the challenge fails.",
+    "text_sha256": "5e94500cccf6a140464ecf4685bbb1880846d887550b88e703d4f960ee07efc3",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Clarify destination rank versus the captured unit's square; en passant makes these interpretations different."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000013",
+    "parent_text_sha256": "031da237bae403cd9e4133485d13d36c24bee4c18a69d6c63647ddec7e0e4487",
+    "source_video_id": "PDB2miuFEIY"
+  },
+  {
+    "example_id": "realistic-test:extra:0",
+    "group_id": "capability:history",
+    "text": "On every seventh turn, the moving unit must match the unit used two turns ago.",
+    "text_sha256": "73a7f017f7433fc3a77849d3be5017beacbf02077bbbf19a85121bdc5d80d962",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:objective:0",
+    "parent_text_sha256": "1ed2f46346196f5a2c30218fe179b51dfd2e584cffbf1d0ec97674bfbc80318a",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:extra:1",
+    "group_id": "capability:board",
+    "text": "The challenge fails whenever no pawn has any legal move.",
+    "text_sha256": "bfdded6976571a876d9653cda2d139b79c899972c0d2e8bcfed000f6d321e8b6",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "seed:objective:1",
+    "parent_text_sha256": "fa3e99320f32125acce93f497ca4461f2986cb67c9d8a53cba47d748b9309245",
+    "source_video_id": null
+  },
+  {
+    "example_id": "realistic-test:extra:2",
+    "group_id": "capability:external",
+    "text": "An accepted draw offer requires me to draw a picture.",
+    "text_sha256": "765bf8568396124f7209764a75dde36f7010aa7f6113bcf8bdfd20dca4023d56",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "annotator": "Codex",
+    "annotation_origin": "agent_paraphrase",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
+    },
+    "fixtures": [],
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "parent_example_id": "CH000153",
+    "parent_text_sha256": "b8a6a02e857b3a80ab8b31498bc5b91516d53383bdd62778bfcd5f94506e04e7",
+    "source_video_id": "B5AWrJLdF9A"
+  }
+]

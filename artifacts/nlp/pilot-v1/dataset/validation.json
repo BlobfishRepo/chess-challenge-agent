@@ -1,0 +1,374 @@
+[
+  {
+    "example_id": "seed:history:0",
+    "group_id": "history",
+    "text": "Match your opponent's last move distance.",
+    "text_sha256": "59e8b77937227e52aede34b97c00d6843f4954f23af472e921e43757aad48b37",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires turn history outside grammar v1."
+    },
+    "fixtures": []
+  },
+  {
+    "example_id": "seed:history:1",
+    "group_id": "history",
+    "text": "Move the same piece twice.",
+    "text_sha256": "8eaaddce9fef0c6df5ffd4c94432ee96176d3a72553ed3fb98018d34358c7fd1",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires turn history outside grammar v1."
+    },
+    "fixtures": []
+  },
+  {
+    "example_id": "seed:no_castling:0",
+    "group_id": "no_castling",
+    "text": "You cannot castle.",
+    "text_sha256": "4dc52695beabbde2c8712b0c0d315a36c845d887905c7341077d4d3312e64baf",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:no_castling:1",
+    "group_id": "no_castling",
+    "text": "You may not castle.",
+    "text_sha256": "455e4abb9b91c412d99b5b777c73a100dee2e80df0bbcdb4e2d4bd78794007bf",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:no_castling:2",
+    "group_id": "no_castling",
+    "text": "You must not castle.",
+    "text_sha256": "91ee58b9a84e091c81f10e7f59ec3c1b0d5ce40081086c2239bfd8873efa9f33",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:pieces_a_file:0",
+    "group_id": "pieces_a_file",
+    "text": "Your pieces cannot land on the a-file.",
+    "text_sha256": "03317f18485e0a38e37f097ece892b313a428b421f58fbb404017e593506c47d",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4b4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5b5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "a7a6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a5",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:pieces_a_file:1",
+    "group_id": "pieces_a_file",
+    "text": "Your pieces may not land on the a-file.",
+    "text_sha256": "ae506d20be0375d3fdcf64633cc985953455f91bfe47739739e1d332950cc88c",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4b4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5b5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "a7a6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a5",
+        "self_color": "white",
+        "violated": false
+      }
+    ]
+  },
+  {
+    "example_id": "seed:unclear_safety:0",
+    "group_id": "unclear_safety",
+    "text": "Only make safe captures.",
+    "text_sha256": "a26ad0bf09e0eceda1d2cf72f37453531d75c5e046721aa3ab095c850ab784cc",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Safe or aggressive requires a precise operational definition."
+    },
+    "fixtures": []
+  },
+  {
+    "example_id": "seed:unclear_safety:1",
+    "group_id": "unclear_safety",
+    "text": "Do not play too aggressively.",
+    "text_sha256": "d1e78305cf4264e9544268f87ef413362d7ba1c48bf17fd1a71c0ca4dbc9ac53",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Safe or aggressive requires a precise operational definition."
+    },
+    "fixtures": []
+  }
+]

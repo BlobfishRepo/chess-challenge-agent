@@ -60,6 +60,7 @@ class ChessGame:
             raise ValueError("challenged_color is required for a nonempty challenge")
         self._challenged_color = challenged_color
         self._board = chess.Board(fen) if fen is not None else chess.Board()
+        self._initial_fen = self._board.fen()
         self._result: GameResult | None = None
         self._history: list[chess.Move] = []
         self._resolve_position()
@@ -95,7 +96,11 @@ class ChessGame:
     def snapshot(self) -> GameSnapshot:
         legal = tuple(move.uci() for move in self._board.legal_moves)
         compliant = tuple(move.uci() for move in self.compliant_moves())
-        return GameSnapshot(self._board.fen(), self._board.turn, legal, compliant, self._challenged_color)
+        return GameSnapshot(
+            self._board.fen(), self._board.turn, legal, compliant, self._challenged_color,
+            rules=self._rules, initial_fen=self._initial_fen,
+            history=tuple(move.uci() for move in self._history),
+        )
 
     def submit_move(self, move: str | chess.Move) -> MoveOutcome:
         if self._result is not None:

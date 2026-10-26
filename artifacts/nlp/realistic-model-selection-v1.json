@@ -1,0 +1,117 @@
+{
+  "criterion": "Same validation data; balanced move behavior times (1 - false acceptance), balanced behavior, status accuracy, canonical match. Losses from different objectives are not compared.",
+  "test_used_for_model_selection": false,
+  "candidates": [
+    {
+      "checkpoint": "artifacts\\nlp\\realistic-local-v2\\best",
+      "backend": "known-rules",
+      "best_epoch": 8,
+      "validation_metrics": {
+        "examples": 34,
+        "status_accuracy": 0.7647058823529411,
+        "canonical_match_rate": 0.47058823529411764,
+        "invalid_outputs": 0,
+        "supported_examples": 27,
+        "rejected_examples": 7,
+        "executable_rate_on_supported": 0.8518518518518519,
+        "false_acceptance_rate": 0.2857142857142857,
+        "fixture_count": 528,
+        "fixture_accuracy": 0.7462121212121212,
+        "macro_behavior_accuracy": 0.7652728081963192,
+        "macro_balanced_behavior_accuracy": 0.7054737433906093,
+        "macro_forbidden_move_recall": 0.6164342480131954,
+        "macro_allowed_move_accuracy": 0.7945132387680233,
+        "status_confusion": {
+          "translated->unsupported": 3,
+          "translated->translated": 23,
+          "translated->ambiguous": 1,
+          "unsupported->unsupported": 2,
+          "unsupported->ambiguous": 1,
+          "unsupported->translated": 1,
+          "ambiguous->translated": 1,
+          "ambiguous->unsupported": 1,
+          "ambiguous->ambiguous": 1
+        }
+      },
+      "selection_score": [
+        0.5039098167075781,
+        0.7054737433906093,
+        0.7647058823529411,
+        0.47058823529411764
+      ]
+    },
+    {
+      "checkpoint": "artifacts\\nlp\\realistic-intent-v1\\best",
+      "backend": "intent",
+      "best_epoch": 22,
+      "validation_metrics": {
+        "examples": 34,
+        "status_accuracy": 0.8823529411764706,
+        "canonical_match_rate": 0.6470588235294118,
+        "invalid_outputs": 0,
+        "supported_examples": 27,
+        "rejected_examples": 7,
+        "executable_rate_on_supported": 0.9629629629629629,
+        "false_acceptance_rate": 0.14285714285714285,
+        "fixture_count": 528,
+        "fixture_accuracy": 0.8806818181818182,
+        "macro_behavior_accuracy": 0.9062458736013745,
+        "macro_balanced_behavior_accuracy": 0.868054825863235,
+        "macro_forbidden_move_recall": 0.8027051381073228,
+        "macro_allowed_move_accuracy": 0.9334045136191471,
+        "status_confusion": {
+          "translated->translated": 26,
+          "translated->unsupported": 1,
+          "unsupported->unsupported": 2,
+          "unsupported->ambiguous": 1,
+          "unsupported->translated": 1,
+          "ambiguous->ambiguous": 2,
+          "ambiguous->unsupported": 1
+        }
+      },
+      "selection_score": [
+        0.7440469935970586,
+        0.868054825863235,
+        0.8823529411764706,
+        0.6470588235294118
+      ]
+    }
+  ],
+  "selected": {
+    "checkpoint": "artifacts\\nlp\\realistic-intent-v1\\best",
+    "backend": "intent",
+    "best_epoch": 22,
+    "validation_metrics": {
+      "examples": 34,
+      "status_accuracy": 0.8823529411764706,
+      "canonical_match_rate": 0.6470588235294118,
+      "invalid_outputs": 0,
+      "supported_examples": 27,
+      "rejected_examples": 7,
+      "executable_rate_on_supported": 0.9629629629629629,
+      "false_acceptance_rate": 0.14285714285714285,
+      "fixture_count": 528,
+      "fixture_accuracy": 0.8806818181818182,
+      "macro_behavior_accuracy": 0.9062458736013745,
+      "macro_balanced_behavior_accuracy": 0.868054825863235,
+      "macro_forbidden_move_recall": 0.8027051381073228,
+      "macro_allowed_move_accuracy": 0.9334045136191471,
+      "status_confusion": {
+        "translated->translated": 26,
+        "translated->unsupported": 1,
+        "unsupported->unsupported": 2,
+        "unsupported->ambiguous": 1,
+        "unsupported->translated": 1,
+        "ambiguous->ambiguous": 2,
+        "ambiguous->unsupported": 1
+      }
+    },
+    "selection_score": [
+      0.7440469935970586,
+      0.868054825863235,
+      0.8823529411764706,
+      0.6470588235294118
+    ]
+  },
+  "length_penalty_selection": "Zero retained; nonzero penalties worsened validation false acceptance."
+}

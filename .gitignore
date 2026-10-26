@@ -2,6 +2,34 @@
 __pycache__/
 *.py[cod]
 
+# Local agent checkpoints and training logs
+/runs/
+
+# Local NLP checkpoint snapshots and per-epoch training logs
+/artifacts/nlp/*/best/
+/artifacts/nlp/*/last/
+/artifacts/nlp/*/epoch-*.json
+
+# Historical NLP experiments stay local; retain current data and result evidence.
+/artifacts/nlp/familiar-wording-v1-plan.json
+/artifacts/nlp/flan-local-native-v3/
+/artifacts/nlp/flan-pilot-v1/
+/artifacts/nlp/flan-sanity-native-v1/
+/artifacts/nlp/local-native-v3-probes.json
+/artifacts/nlp/pipeline-review*.json
+/artifacts/nlp/realistic-intent-plan-v1.json
+/artifacts/nlp/realistic-length-selection-v1/
+/artifacts/nlp/realistic-local-v2/
+/artifacts/nlp/realistic-intent-v1/.gitignore
+/artifacts/nlp/flan-familiar-native-v1/*
+!/artifacts/nlp/flan-familiar-native-v1/train.json
+!/artifacts/nlp/flan-familiar-native-v1/validation.json
+!/artifacts/nlp/flan-familiar-native-v1/test.json
+!/artifacts/nlp/flan-familiar-native-v1/results.json
+!/artifacts/nlp/flan-familiar-native-v1/known-rule-results.json
+/artifacts/nlp/pilot-v1/*
+!/artifacts/nlp/pilot-v1/dataset/
+
 # Local Google Sheets configuration and service-account credentials
 data_collection/google_sheets.local.json
 data_collection/settings.local.json

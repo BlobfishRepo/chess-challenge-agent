@@ -1,0 +1,40 @@
+{
+  "pipeline_version": 1,
+  "grammar_version": "1.0.0",
+  "seed": 0,
+  "pilot_only": true,
+  "provenance_counts": {
+    "developer_seed": 49
+  },
+  "split_strategy": "connected groups by family, identical canonical target, text, source video; approximately 70/15/15 by group, stratified by status where possible",
+  "splits": {
+    "train": {
+      "count": 30,
+      "sha256": "429507407bbaae23249017ec66ceed7cbbfd0bcd585006d76383b2d61559869f",
+      "status_counts": {
+        "translated": 26,
+        "unsupported": 2,
+        "ambiguous": 2
+      }
+    },
+    "validation": {
+      "count": 9,
+      "sha256": "b36e6ff78f640993b4b4ab95c101f354d328c6c692d66e7974c89d452b2080ca",
+      "status_counts": {
+        "unsupported": 2,
+        "translated": 5,
+        "ambiguous": 2
+      }
+    },
+    "test": {
+      "count": 10,
+      "sha256": "0f3801e9ec8eda47db41fa8bacea4966de0c75d22f3ed7fa8e3036715c86a4c1",
+      "status_counts": {
+        "translated": 6,
+        "unsupported": 2,
+        "ambiguous": 2
+      }
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,853 @@
+{
+  "pipeline_version": 1,
+  "grammar_version": "1.0.0",
+  "label_author": "Codex (AI)",
+  "human_reviewed": false,
+  "authorization": "User explicitly requested agent labeling of supplied and repository challenges followed by training.",
+  "source_path": "data\\challenges.json",
+  "source_sha256": "34fddc0cca7bdc0c8f42acf95d744c3a6919342a9f2b595e2cd91c9088892dcc",
+  "attachment_path": "C:\\Users\\jelan\\.codex\\attachments\\11bb24cb-209f-4283-964c-20d92a2e5176\\Pasted text.txt",
+  "attachment_sha256": "79c5c1a7720e2a9375d6af567c3da742a699dab0dd31261c0918fba62993dbf1",
+  "attachment_lines": 153,
+  "user_table_rows": 8,
+  "eligible_source_records": 134,
+  "unique_labels": 159,
+  "status_counts": {
+    "unsupported": 114,
+    "translated": 24,
+    "ambiguous": 21
+  },
+  "independent_legal_move_checks": 22792,
+  "checks_by_translated_group": {
+    "global_pieces_a_file": 1036,
+    "pawn_captures_only": 1036,
+    "no_pawn_or_rook": 1036,
+    "global_piece_color_change": 1036,
+    "king_castle_exception": 1036,
+    "global_first_pawn_single": 1036,
+    "self_diagonal_except_knights": 1036,
+    "global_b4": 1036,
+    "global_g_file": 1036,
+    "global_capture_radius_one": 1036,
+    "global_piece_distance_one": 1036,
+    "global_kingside_to_queenside": 1036,
+    "global_bishop_moves": 1036,
+    "queen_distance": 1036,
+    "pacifist": 1036,
+    "global_capture_check": 1036,
+    "both_pawn_captures": 1036,
+    "global_center_exit": 1036,
+    "self_pawn_captures": 1036,
+    "pieces_a_file": 1036,
+    "piece_diagonals": 1036,
+    "odd_rank_capture": 1036
+  },
+  "input_coverage": [
+    {
+      "origin": "user_attachment",
+      "line": 1,
+      "example_id": "CH000001"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 2,
+      "example_id": "CH000002"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 3,
+      "example_id": "CH000003"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 5,
+      "example_id": "CH000005"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 6,
+      "example_id": "CH000006"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 7,
+      "example_id": "CH000007"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 8,
+      "example_id": "CH000008"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 9,
+      "example_id": "CH000009"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 10,
+      "example_id": "CH000010"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 11,
+      "example_id": "CH000011"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 12,
+      "example_id": "CH000012"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 13,
+      "example_id": "CH000013"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 14,
+      "example_id": "CH000014"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 15,
+      "example_id": "CH000015"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 16,
+      "example_id": "CH000016"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 17,
+      "example_id": "CH000017"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 18,
+      "example_id": "CH000018"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 19,
+      "example_id": "CH000019"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 20,
+      "example_id": "CH000020"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 21,
+      "example_id": "CH000021"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 22,
+      "example_id": "CH000022"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 23,
+      "example_id": "CH000023"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 24,
+      "example_id": "CH000024"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 25,
+      "example_id": "CH000025"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 26,
+      "example_id": "CH000026"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 27,
+      "example_id": "CH000027"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 28,
+      "example_id": "CH000028"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 29,
+      "example_id": "CH000029"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 30,
+      "example_id": "CH000030"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 31,
+      "example_id": "CH000031"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 33,
+      "example_id": "CH000033"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 34,
+      "example_id": "CH000034"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 35,
+      "example_id": "CH000035"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 36,
+      "example_id": "CH000036"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 37,
+      "example_id": "CH000037"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 38,
+      "example_id": "CH000038"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 39,
+      "example_id": "CH000039"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 40,
+      "example_id": "CH000041"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 41,
+      "example_id": "CH000042"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 42,
+      "example_id": "CH000043"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 43,
+      "example_id": "CH000044"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 44,
+      "example_id": "CH000045"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 45,
+      "example_id": "CH000046"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 46,
+      "example_id": "CH000047"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 47,
+      "example_id": "CH000048"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 48,
+      "example_id": "CH000049"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 49,
+      "example_id": "CH000050"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 50,
+      "example_id": "CH000051"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 51,
+      "example_id": "CH000052"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 52,
+      "example_id": "CH000053"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 53,
+      "example_id": "CH000054"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 54,
+      "example_id": "CH000055"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 55,
+      "example_id": "CH000056"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 56,
+      "example_id": "CH000057"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 57,
+      "example_id": "CH000058"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 58,
+      "example_id": "CH000059"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 59,
+      "example_id": "CH000060"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 60,
+      "example_id": "CH000061"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 61,
+      "example_id": "CH000062"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 62,
+      "example_id": "CH000063"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 63,
+      "example_id": "CH000064"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 64,
+      "example_id": "CH000065"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 65,
+      "example_id": "CH000066"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 66,
+      "example_id": "CH000067"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 67,
+      "example_id": "CH000068"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 68,
+      "example_id": "CH000069"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 69,
+      "example_id": "CH000070"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 70,
+      "example_id": "CH000071"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 71,
+      "example_id": "CH000072"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 72,
+      "example_id": "CH000073"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 73,
+      "example_id": "CH000074"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 74,
+      "example_id": "CH000075"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 75,
+      "example_id": "CH000076"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 77,
+      "example_id": "CH000078"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 78,
+      "example_id": "CH000079"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 79,
+      "example_id": "CH000080"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 80,
+      "example_id": "CH000081"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 81,
+      "example_id": "CH000082"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 82,
+      "example_id": "CH000083"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 83,
+      "example_id": "CH000084"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 84,
+      "example_id": "CH000085"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 85,
+      "example_id": "CH000086"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 86,
+      "example_id": "CH000087"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 87,
+      "example_id": "CH000088"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 88,
+      "example_id": "CH000089"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 89,
+      "example_id": "CH000090"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 90,
+      "example_id": "CH000091"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 91,
+      "example_id": "CH000092"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 92,
+      "example_id": "CH000093"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 93,
+      "example_id": "CH000094"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 94,
+      "example_id": "CH000095"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 95,
+      "example_id": "CH000096"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 96,
+      "example_id": "CH000097"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 97,
+      "example_id": "CH000098"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 98,
+      "example_id": "CH000099"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 99,
+      "example_id": "CH000100"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 100,
+      "example_id": "CH000101"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 101,
+      "example_id": "CH000102"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 102,
+      "example_id": "CH000103"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 103,
+      "example_id": "CH000104"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 104,
+      "example_id": "CH000105"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 105,
+      "example_id": "CH000106"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 106,
+      "example_id": "CH000107"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 107,
+      "example_id": "CH000108"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 108,
+      "example_id": "CH000109"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 109,
+      "example_id": "CH000110"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 110,
+      "example_id": "CH000111"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 111,
+      "example_id": "CH000112"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 113,
+      "example_id": "CH000114"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 114,
+      "example_id": "CH000115"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 115,
+      "example_id": "CH000116"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 116,
+      "example_id": "CH000117"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 117,
+      "example_id": "CH000118"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 118,
+      "example_id": "CH000119"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 119,
+      "example_id": "CH000120"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 120,
+      "example_id": "CH000121"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 121,
+      "example_id": "CH000122"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 122,
+      "example_id": "CH000123"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 123,
+      "example_id": "CH000124"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 124,
+      "example_id": "CH000125"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 125,
+      "example_id": "CH000126"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 126,
+      "example_id": "CH000127"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 127,
+      "example_id": "CH000128"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 128,
+      "example_id": "CH000129"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 129,
+      "example_id": "CH000130"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 130,
+      "example_id": "CH000131"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 131,
+      "example_id": "CH000132"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 132,
+      "example_id": "CH000133"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 133,
+      "example_id": "CH000134"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 134,
+      "example_id": "CH000135"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 135,
+      "example_id": "CH000136"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 136,
+      "example_id": "CH000137"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 137,
+      "example_id": "CH000138"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 138,
+      "example_id": "CH000139"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 139,
+      "example_id": "CH000140"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 140,
+      "example_id": "CH000141"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 141,
+      "example_id": "CH000142"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 142,
+      "example_id": "CH000143"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 143,
+      "example_id": "CH000144"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 144,
+      "example_id": "CH000145"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 145,
+      "example_id": "CH000146"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 147,
+      "example_id": "CH000148"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 148,
+      "example_id": "CH000149"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 149,
+      "example_id": "CH000151"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 150,
+      "example_id": "CH000152"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 151,
+      "example_id": "CH000153"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 152,
+      "example_id": "CH000154"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 153,
+      "example_id": "CH000155"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 154,
+      "example_id": "CH000156"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 155,
+      "example_id": "CH000157"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 156,
+      "example_id": "CH000158"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 157,
+      "example_id": "CH000159"
+    },
+    {
+      "origin": "user_attachment",
+      "line": 158,
+      "example_id": "CH000160"
+    },
+    {
+      "origin": "user_table",
+      "supplied_id": "CH000111",
+      "example_id": "USER:CH000111"
+    },
+    {
+      "origin": "user_table",
+      "supplied_id": "CH000012",
+      "example_id": "USER:CH000012"
+    },
+    {
+      "origin": "user_table",
+      "supplied_id": "MO000001",
+      "example_id": "USER:MO000001"
+    },
+    {
+      "origin": "user_table",
+      "supplied_id": "CH000099",
+      "example_id": "CH000099"
+    },
+    {
+      "origin": "user_table",
+      "supplied_id": "MO000003",
+      "example_id": "USER:MO000003"
+    },
+    {
+      "origin": "user_table",
+      "supplied_id": "CH000050",
+      "example_id": "CH000050"
+    },
+    {
+      "origin": "user_table",
+      "supplied_id": "MO000004",
+      "example_id": "USER:MO000004"
+    },
+    {
+      "origin": "user_table",
+      "supplied_id": "CH000101",
+      "example_id": "USER:CH000101"
+    }
+  ],
+  "notes": "Attachment-only texts corresponding to excluded/ineligible repository records are retained as explicitly supplied user inputs. Repository eligibility and human approval are not changed. No partial restrictions substituted for complete unsupported challenges."
+}

@@ -1,0 +1,1268 @@
+[
+  {
+    "example_id": "local-v3-probe:00",
+    "group_id": "self_pawn_captures",
+    "text": "Your pawns are not allowed to capture.",
+    "text_sha256": "e15cff94ebc4489814230e9895c274b7e843a643ef4abaea743a455b0be0560d",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8q",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 1",
+        "move": "e4d3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/6p1/4K2R b - - 0 1",
+        "move": "g2h1q",
+        "self_color": "black",
+        "violated": true
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:01",
+    "group_id": "self_pawn_captures",
+    "text": "Capturing with your pawns is forbidden.",
+    "text_sha256": "d03c4f2a9a3f49b8e2c2f5389c106c2c7dfd08074a4164f766af1d1b490bfd19",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k2r/6P1/8/8/8/8/8/4K3 w - - 0 1",
+        "move": "g7h8q",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 1",
+        "move": "e4d3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/6p1/4K2R b - - 0 1",
+        "move": "g2h1q",
+        "self_color": "black",
+        "violated": true
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:02",
+    "group_id": "pawn_captures_only",
+    "text": "Chess, but you can only capture with pawns.",
+    "text_sha256": "9f73adbe0e3046dc7a390fbc7527b333c86c95b09514c0ecabf9d5e3dee3d449",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(NEQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:03",
+    "group_id": "pawn_captures_only",
+    "text": "You may capture only with pawns.",
+    "text_sha256": "19f7d88ec687f991bb263beb8c23c176e8693228c35fe48cc816c1338edd38e2",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(NEQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:04",
+    "group_id": "pawn_captures_only",
+    "text": "You must use a pawn whenever you capture.",
+    "text_sha256": "7d11796395a136999284320e21e71afafa1ef9569fd0d59a707733170196ccda",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(NEQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/5N2/8/8/4K3 w - - 0 1",
+        "move": "f4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/5n2/3P4/8/8/4K3 b - - 0 1",
+        "move": "f5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:05",
+    "group_id": "no_queen",
+    "text": "You must never move your queen.",
+    "text_sha256": "1b8195b2337bfc4fb8b4457b4d93635684aa5931de8747d1be8c80228644864e",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:06",
+    "group_id": "no_queen",
+    "text": "Moving your queen loses the challenge.",
+    "text_sha256": "f3a5b5ca49e6a1ea48808be0fdf43ee2a8f3151343fb87e42b40e22a9541ee1c",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:07",
+    "group_id": "opponent_pawn_captures",
+    "text": "Your opponent is forbidden from capturing with pawns.",
+    "text_sha256": "2780541637ef15f29c31f68587f2eaffbc1b066e6b79810808261d5d6b08a0f4",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:08",
+    "group_id": "both_pawn_captures",
+    "text": "Pawn captures by either player are forbidden.",
+    "text_sha256": "d5ac8e744bf9606de02292a068f5f8a0239331ad8eac2673e5a506ec64c441af",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:09",
+    "group_id": "pacifist",
+    "text": "Any capture or check by you loses the challenge.",
+    "text_sha256": "9ccb0d9c86d5b380e664161d605478cb07ce038bb21662e72cf3ac1f7c3454d1",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2d3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7d6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/4p3/3P4/8/8/4K3 b - - 0 1",
+        "move": "e5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:10",
+    "group_id": "no_pawn_or_rook",
+    "text": "You are forbidden from moving pawns or rooks.",
+    "text_sha256": "c73f23697ba850dacf61959a51309b3767d775561f146367abf901d747d5c7be",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:11",
+    "group_id": "no_castling",
+    "text": "Castling is forbidden for you.",
+    "text_sha256": "36905bdd991fc7caa79a5b81af2814fa2b92d55742096ad5bfe73920468a2113",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:12",
+    "group_id": "pieces_a_file",
+    "text": "None of your non-pawn pieces may finish a move on file a.",
+    "text_sha256": "c6a1267ba26d17703b784c89f6fe40990051e5e5546312e98d04c936bd32cf3f",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4b4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "a2a3",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+        "move": "d4a4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a5",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5b5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "a7a6",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3r4/8/8/8/4K3 b - - 0 1",
+        "move": "d5a5",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:13",
+    "group_id": "king_castle_exception",
+    "text": "A move by either king loses the challenge unless it is castling.",
+    "text_sha256": "e6dac13cd9963b8d0c0c5be7402b71bae83c06e4d148fe64bb1c429ebcb489a8",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1g1",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "move": "e1f1",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8g8",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1",
+        "move": "e8f8",
+        "self_color": "white",
+        "violated": true
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:14",
+    "group_id": "opponent_no_check",
+    "text": "You lose if your opponent gives check.",
+    "text_sha256": "bf8270097ccb5cad72c71065027bfbf9662277c9a09fcdd5ada648ce44c86b8a",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2e2",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/8/8/3R4/4K3 w - - 0 1",
+        "move": "d2d3",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7e7",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/3r4/8/8/8/8/8/4K3 b - - 0 1",
+        "move": "d7d6",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:15",
+    "group_id": "queen_distance",
+    "text": "You lose if either queen moves more than one square.",
+    "text_sha256": "c89ba8e907dca347be06089bca8b8e70dc65a3228d2699bef4ca25068115c469",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d6",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4f6",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d3",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5f3",
+        "self_color": "white",
+        "violated": true
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:16",
+    "group_id": "odd_rank_capture",
+    "text": "You may not capture on rank 1, 3, 5, or 7.",
+    "text_sha256": "bd359edc84531a69a9a6becd8e9d6b4c73f967eb15f59a52e1250d68e1145593",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+        "move": "e5d6",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3p4/4P3/8/4K3 w - - 0 1",
+        "move": "e3d4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:17",
+    "group_id": "piece_diagonals",
+    "text": "Every move with one of your non-pawn pieces must be diagonal.",
+    "text_sha256": "9fc965d87e5adad69fd0e86e402542300473a9a11b65dc27d8019e744258ff8c",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.0.0",
+      "rules": [
+        "FORBID AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4e5",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "move": "d4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "g1f3",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5e4",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "4k3/8/8/3q4/8/8/8/4K3 b - - 0 1",
+        "move": "d5d4",
+        "self_color": "black",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e7e5",
+        "self_color": "black",
+        "violated": false
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "g8f6",
+        "self_color": "black",
+        "violated": true
+      }
+    ],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:18",
+    "group_id": "unclear_safety",
+    "text": "Only choose safe moves.",
+    "text_sha256": "5c49a8c14684bc9b00c5326e2491b3b24bb6a2021a0cfccbd927f0d969f7eba4",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Safe or aggressive requires a precise operational definition."
+    },
+    "fixtures": [],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:19",
+    "group_id": "unclear_reference",
+    "text": "Never move that one.",
+    "text_sha256": "68d2408319ecae906e0f1506f6cf100e660fb2084db01027502e1d18a09a15c9",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "The referenced unit or destination is unspecified."
+    },
+    "fixtures": [],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:20",
+    "group_id": "unclear",
+    "text": "Make sensible moves.",
+    "text_sha256": "e7fa5f1bb268eb65972479979c5552785a03b5a51819b6dd941e2fa60abc4de2",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "ambiguous",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "The requested restriction is not defined precisely."
+    },
+    "fixtures": [],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:21",
+    "group_id": "history",
+    "text": "Your next move must match your previous move.",
+    "text_sha256": "381f00e73ddb88081e17b4036e957495f1777a65d4761aeff685fcea48d01f34",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires turn history outside grammar v1."
+    },
+    "fixtures": [],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:22",
+    "group_id": "objective",
+    "text": "Get a pawn to the last rank before turn twenty.",
+    "text_sha256": "75911270403778d886996bf0d2a235a84f1f74c190dc882ec3873d85efd8c931",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires temporal objectives or board-state predicates outside grammar v1."
+    },
+    "fixtures": [],
+    "diagnostic_role": "new_wording_familiar_family"
+  },
+  {
+    "example_id": "local-v3-probe:23",
+    "group_id": "engine",
+    "text": "Never make an engine-classified blunder.",
+    "text_sha256": "1c1ee61d2eaa713fd3767ea4f318e3475f46a79cc5ad7172de135b2e0cf7fb34",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "reviewer": null,
+    "target": {
+      "status": "unsupported",
+      "grammar_version": "1.0.0",
+      "rules": [],
+      "assumptions": [],
+      "reason": "Requires engine analysis outside grammar v1."
+    },
+    "fixtures": [],
+    "diagnostic_role": "new_wording_familiar_family"
+  }
+]
