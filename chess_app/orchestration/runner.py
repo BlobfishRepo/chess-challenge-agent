@@ -1,0 +1,131 @@
+"""Framework-independent match execution and serializable records."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Any
+from uuid import uuid4
+
+import chess
+
+from chess_app.agents.registry import AgentRegistry, agent_registry
+from chess_app.core.game import ChessGame
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _color_name(color: chess.Color | None) -> str | None:
+    if color is None:
+        return None
+    return "white" if color == chess.WHITE else "black"
+
+
+def _rule_text(rule: Any) -> str:
+    return repr(rule)
+
+
+def _cleanup(agent: Any) -> None:
+    close = getattr(agent, "close", None)
+    if callable(close):
+        close()
+
+
+def run_match(
+    *,
+    challenge: str,
+    challenged_color: chess.Color,
+    white_config: dict[str, Any],
+    black_config: dict[str, Any],
+    seed: int | None = None,
+    max_plies: int = 500,
+    initial_fen: str = chess.STARTING_FEN,
+    batch_id: str | None = None,
+    game_id: str | None = None,
+    registry: AgentRegistry = agent_registry,
+) -> dict[str, Any]:
+    if max_plies < 1:
+        raise ValueError("max_plies must be positive")
+    game_id = game_id or str(uuid4())
+    started_at = _now()
+    game = ChessGame(challenge, challenged_color, initial_fen)
+    agents: dict[chess.Color, Any] = {}
+    moves: list[dict[str, Any]] = []
+    rejected_attempt: dict[str, Any] | None = None
+    error: str | None = None
+    termination_reason: str | None = None
+    winner: str | None = None
+    result_code: str | None = None
+    status = "running"
+    try:
+        agents[chess.WHITE] = registry.create(white_config, seed=seed)
+        agents[chess.BLACK] = registry.create(black_config, seed=None if seed is None else seed + 1)
+        while not game.is_over and len(moves) < max_plies:
+            state = game.snapshot()
+            actor = state.turn
+            uci = agents[actor].choose_move(state)
+            move = chess.Move.from_uci(uci)
+            before = game.board
+            san = before.san(move)
+            fen_before = before.fen()
+            outcome = game.submit_move(move)
+            if outcome.committed:
+                moves.append({
+                    "ply": len(moves) + 1,
+                    "color": _color_name(actor),
+                    "uci": uci,
+                    "san": san,
+                    "fen_before": fen_before,
+                    "fen_after": game.board.fen(),
+                    "in_check": game.board.is_check(),
+                    "check_square": chess.square_name(game.board.king(game.board.turn)) if game.board.is_check() else None,
+                })
+            else:
+                rejected_attempt = {
+                    "color": _color_name(actor), "uci": uci, "san": san,
+                    "fen_before": fen_before,
+                    "violated_rules": [_rule_text(rule) for rule in outcome.result.violated_rules],
+                }
+        if game.result is not None:
+            status = "complete"
+            termination_reason = game.result.reason.value
+            winner = _color_name(game.result.winner)
+            result_code = game.result.result_code
+        elif len(moves) >= max_plies:
+            status = "incomplete"
+            termination_reason = "maximum_plies"
+    except Exception as exc:  # Agent failures become records rather than killing a batch.
+        status = "error"
+        termination_reason = "agent_error"
+        error = f"{type(exc).__name__}: {exc}"
+    finally:
+        for agent in agents.values():
+            try:
+                _cleanup(agent)
+            except Exception as exc:
+                error = error or f"agent cleanup failed: {exc}"
+                status = "error"
+                termination_reason = "agent_error"
+    return {
+        "id": game_id,
+        "batch_id": batch_id,
+        "created_at": started_at,
+        "completed_at": _now(),
+        "status": status,
+        "initial_fen": initial_fen,
+        "challenge": challenge,
+        "challenged_color": _color_name(challenged_color),
+        "white_agent": white_config,
+        "black_agent": black_config,
+        "seed": seed,
+        "max_plies": max_plies,
+        "moves": moves,
+        "ply_count": len(moves),
+        "winner": winner,
+        "result": result_code,
+        "termination_reason": termination_reason,
+        "violated_rules": rejected_attempt["violated_rules"] if rejected_attempt else [],
+        "rejected_attempt": rejected_attempt,
+        "error": error,
+    }
