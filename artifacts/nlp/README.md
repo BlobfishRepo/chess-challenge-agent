@@ -1,5 +1,9 @@
 # Versioned NLP data and results
 
+The authoritative classification and lifecycle catalog is
+[`data/nlp/catalog.json`](../../data/nlp/catalog.json). Physical paths remain in
+their established roots so historical manifests and commands stay reproducible.
+
 The repository keeps the inputs and evidence needed to inspect the current
 translation work. Saved model checkpoints and historical experiment output
 remain local and are excluded by the root `.gitignore`.

@@ -22,6 +22,7 @@ from chess_app.nlp.contracts import (GRAMMAR_VERSION, PIPELINE_VERSION, Translat
                                      meaning_key, normalize_text, text_hash)
 from chess_app.nlp.dataset import eligible, source_records, validate_example
 from chess_app.nlp.io import new_directory, write_json
+from chess_app.nlp.paths import ORIGINAL_CHALLENGES
 
 
 # Each source ID was read in full; these are curation decisions, not a keyword
@@ -354,7 +355,7 @@ def build_labels(sources: Path, attachment: Path, output: Path) -> tuple[list[di
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sources", type=Path, default=Path("data/challenges.json"))
+    parser.add_argument("--sources", type=Path, default=ORIGINAL_CHALLENGES)
     parser.add_argument("--attachment", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)

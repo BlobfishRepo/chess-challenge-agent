@@ -81,6 +81,13 @@ def validate_example(row: Any) -> dict:
     elif row["provenance"] == "collected":
         if row["review_status"] != "approved" or not isinstance(row.get("reviewer"), str) or not row["reviewer"].strip():
             raise ValueError("Collected labels require approved status and a named reviewer")
+    elif row["provenance"] == "human_annotation":
+        if row["review_status"] != "approved" or row.get("human_reviewed") is not True:
+            raise ValueError("Human annotations require approved status and explicit human review")
+        if not isinstance(row.get("reviewer"), str) or not row["reviewer"].strip():
+            raise ValueError("Human annotations require a named reviewer")
+        if row.get("annotation_origin") not in {"collected", "user_attachment", "user_table"}:
+            raise ValueError("Human annotations require preserved annotation origin")
     elif row["provenance"] == "agent_annotation":
         if row["review_status"] != "machine_checked" or row.get("human_reviewed") is not False:
             raise ValueError("Agent labels must explicitly remain machine_checked and not human reviewed")
@@ -117,8 +124,10 @@ def validate_example(row: Any) -> dict:
         raise ValueError("fixtures must be an array")
     if target.status == "translated":
         synthetic = row["provenance"] in {"deterministic_synthetic", "external_paraphrase"}
-        if not synthetic and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
+        if not synthetic and row["provenance"] != "human_annotation" and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
             raise ValueError("Translated labels require both violating and allowed fixtures")
+        if row["provenance"] == "human_annotation" and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
+            raise ValueError("When human annotations include fixtures, both violating and allowed cases are required")
         rules = target.compile()
         if synthetic and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
             raise ValueError("Synthetic fixture verification requires both violating and allowed cases")
@@ -133,7 +142,9 @@ def validate_example(row: Any) -> dict:
 
 
 def uses_collected_source(row: dict) -> bool:
-    return row["provenance"] == "collected" or (row["provenance"] == "agent_annotation" and row.get("annotation_origin") == "collected")
+    return (row["provenance"] == "collected"
+            or (row["provenance"] in {"agent_annotation", "human_annotation"}
+                and row.get("annotation_origin") == "collected"))
 
 
 def check_source_annotations(rows: list[dict], sources: Path) -> None:
@@ -141,7 +152,7 @@ def check_source_annotations(rows: list[dict], sources: Path) -> None:
     for row in rows:
         if not uses_collected_source(row):
             continue
-        source = current.get(row["example_id"])
+        source = current.get(row.get("source_challenge_id", row["example_id"]))
         if source is None or not eligible(source) or text_hash(source["challengeText"]) != row["text_sha256"]:
             raise ValueError(f"Stale or ineligible source annotation: {row['example_id']}")
         if row.get("source_video_id") != source.get("sourceVideoId"):

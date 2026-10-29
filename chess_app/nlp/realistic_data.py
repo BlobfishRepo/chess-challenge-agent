@@ -13,6 +13,7 @@ from chess_app.nlp.contracts import TranslationResult, meaning_key, normalize_te
 from chess_app.nlp.dataset import prepare_wording_dataset, validate_example
 from chess_app.nlp.io import read_json, write_json
 from chess_app.nlp.realistic import REASONS, _agent_row, checked_fixtures, reference
+from chess_app.nlp.paths import FAMILIAR_WORDING_ARTIFACT, ORIGINAL_CHALLENGES
 
 
 # Three training phrasings, then one validation and one test phrasing. These
@@ -179,7 +180,7 @@ def prepare(labels_path: Path, output: Path, sources: Path) -> dict:
         row["label_notes"] += " Previously inspected October 24 probe, deliberately retired into training."
         training.append(row)
     # Guard against accidentally calling previously inspected wording 'fresh'.
-    old_paths = [Path("artifacts/nlp/flan-familiar-native-v1/validation.json"), Path("artifacts/nlp/flan-familiar-native-v1/test.json")]
+    old_paths = [FAMILIAR_WORDING_ARTIFACT / "validation.json", FAMILIAR_WORDING_ARTIFACT / "test.json"]
     old_texts = {normalize_text(row["text"]) for path in old_paths if path.is_file() for row in read_json(path)}
     if any(normalize_text(row["text"]) in old_texts for row in validation + test):
         raise ValueError("New evaluation accidentally reuses an inspected old wording probe")
@@ -197,7 +198,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--labels", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--sources", type=Path, default=Path("data/challenges.json"))
+    parser.add_argument("--sources", type=Path, default=ORIGINAL_CHALLENGES)
     args = parser.parse_args(argv)
     try:
         manifest = prepare(args.labels, args.output, args.sources)

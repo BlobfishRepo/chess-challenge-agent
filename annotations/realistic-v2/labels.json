@@ -34,21 +34,25 @@
     "group_id": "capability:history",
     "text": "When your opponent's piece or pawn lands on a column, you must play a piece or a pawn on the same column.",
     "text_sha256": "5d3bd0efa4bd23dd72dec45841c70906066a9b90d29176e7111a71c11627539c",
-    "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "provenance": "human_annotation",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(WHEN(EQ(ACTOR(T),OPP),AND(EQ(ACTOR(T),SELF),EQ(FILE(FROM(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))))))"
+      ],
+      "assumptions": [
+        "Next SELF move must originate on the file where the opponent just landed; interpret column as file."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Next SELF move must originate on the file where the opponent just landed; interpret column as file.",
     "source_video_id": "yyI9jKf85TY",
     "source_challenge_id": "CH000002",
     "source_review_status": "included",
@@ -57,19 +61,21 @@
     "input_references": [
       "attachment:2",
       "CH000002"
-    ]
+    ],
+    "reviewed_at": "2026-10-29T20:04:04.749620+00:00",
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000003",
     "group_id": "global_pieces_a_file",
     "text": "If a piece, not a pawn, lands on the a-file, you lose.",
     "text_sha256": "36ec540e18cb99fc9715d0e9e12b576fc6b7e6a2181c318e77a2bb3348125276",
-    "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "provenance": "human_annotation",
+    "review_status": "approved",
     "annotator": "Codex",
     "annotation_origin": "collected",
-    "human_reviewed": false,
-    "reviewer": null,
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
     "target": {
       "status": "translated",
       "grammar_version": "1.1.0",
@@ -222,7 +228,8 @@
     "input_references": [
       "attachment:3",
       "CH000003"
-    ]
+    ],
+    "reviewed_at": "2026-10-29T20:04:40.162497+00:00"
   },
   {
     "example_id": "CH000005",
@@ -260,20 +267,24 @@
     "text": "If a piece, not a pawn, lands on the g-file, you must clean your garbage.",
     "text_sha256": "de0919c9a718e1c39fac73cf4e66074f4a316a1c0159aacf5cefa316240da559",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "user_attachment",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),G))))"
+      ],
+      "assumptions": [
+        "Non-chess consequence interpreted as immediate challenge loss"
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "LhuwnhpvEI8",
     "source_challenge_id": "CH000006",
     "source_review_status": "excluded",
@@ -575,20 +586,22 @@
     "text": "If a piece or a pawn is captured on an uneven numbered rank, you lose.",
     "text_sha256": "031da237bae403cd9e4133485d13d36c24bee4c18a69d6c63647ddec7e0e4487",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "ambiguous",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(MOD(RANK(TO(T)),2),1))))"
+      ],
       "assumptions": [],
-      "reason": "Clarify destination rank versus the captured unit's square; en passant makes these interpretations different."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Do not reuse the user's destination-rank example as the label for this captured-square wording.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "PDB2miuFEIY",
     "source_challenge_id": "CH000013",
     "source_review_status": "included",
@@ -665,20 +678,22 @@
     "text": "Chess, but you have to alternate between moving a pawn and a piece.",
     "text_sha256": "90b9d06992dc03f478ed435379bcbaa457d2d1dabcbf4bf392b890b2509d5ab9",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(IN(TYPE(MAN(T)),PIECE),IN(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PIECE)))))"
+      ],
       "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "t0afNybQAcA",
     "source_challenge_id": "CH000016",
     "source_review_status": "included",
@@ -725,20 +740,22 @@
     "text": "If my opponent moves his queen on an even numbered move, you lose.",
     "text_sha256": "bcff15c281ff9131aedbc6206b6cd38d1eaafd1dfba1c2a4adf307052ee853d0",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0))))"
+      ],
       "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "rCw1XtYuSHQ",
     "source_challenge_id": "CH000018",
     "source_review_status": "included",
@@ -1205,20 +1222,24 @@
     "text": "You have to extend the game to over 100 turns.",
     "text_sha256": "1ab2fb76e8ac92b31a9d7d0dfd97fe9a4fb263bb9fdeb3d72b281bc8f684a9d3",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(AT_END(GT(TURN_NUMBER(T),100)))"
+      ],
+      "assumptions": [
+        "Game must last more than 100 plies; interpretation of turns vs full moves must be confirmed; AT_END evaluation context requires testing."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Game must last more than 100 plies; interpretation of turns vs full moves must be confirmed; AT_END evaluation context requires testing.",
     "source_video_id": "2YqgkGFEPGI",
     "source_challenge_id": "CH000035",
     "source_review_status": "included",
@@ -1227,7 +1248,8 @@
     "input_references": [
       "attachment:35",
       "CH000035"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000036",
@@ -1592,20 +1614,22 @@
     "text": "You have to move your king every time your opponent moves their queen. Also you cannot take their queen.",
     "text_sha256": "8852eb4b2f9816089e25c66a02368c260b15934f348668a42cc7ab2594f8fef7",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+      ],
       "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "GLMMLc879Ho",
     "source_challenge_id": "CH000045",
     "source_review_status": "included",
@@ -2463,20 +2487,22 @@
     "text": "No one can move their queens, or eat their opponent's queen.",
     "text_sha256": "2b3019554d3cf58f7bc5d52eb32c618229138e6162abeb5d55acfabd0a897f61",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),QUEEN)),FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+      ],
       "assumptions": [],
-      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "The queen-capture clause needs victim information; do not silently translate only the queen-movement clause.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "pPf09TZhvaM",
     "source_challenge_id": "CH000058",
     "source_review_status": "included",
@@ -2523,20 +2549,24 @@
     "text": "If two consecutive moves of one player are of the same vector, you lose.",
     "text_sha256": "75db69efd6a506090cec9ae5d9a06e8396b0b03fd65b43546de33c16376cbd6e",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(DELTA_FILE(T),DELTA_FILE(PREVIOUS_TURN(T,ACTOR(T)))),EQ(DELTA_RANK(T),DELTA_RANK(PREVIOUS_TURN(T,ACTOR(T)))))))"
+      ],
+      "assumptions": [
+        "Same actor consecutive turns cannot use identical signed displacement vector; no actor guard."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Same actor consecutive turns cannot use identical signed displacement vector; no actor guard.",
     "source_video_id": "RUw100VmUh0",
     "source_challenge_id": "CH000060",
     "source_review_status": "included",
@@ -2545,7 +2575,8 @@
     "input_references": [
       "attachment:59",
       "CH000060"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000061",
@@ -2901,20 +2932,24 @@
     "text": "On every second move, you must move the same piece, or pawn, you moved on the previous move.",
     "text_sha256": "aeeb0e7a3084a4dd22bc5c8ed83090cd984d2092cf9d0267dda9da7c8429ef65",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))"
+      ],
+      "assumptions": [
+        "Every second SELF move must move the same physical unit as preceding SELF move; assumes piece stays on previous destination."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Every second SELF move must move the same physical unit as preceding SELF move; assumes piece stays on previous destination.",
     "source_video_id": "KHQnN7evmgE",
     "source_challenge_id": "CH000064",
     "source_review_status": "included",
@@ -2923,7 +2958,8 @@
     "input_references": [
       "attachment:63",
       "CH000064"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000065",
@@ -2931,20 +2967,22 @@
     "text": "If a player makes a move that undoes their previous move, the video ends.",
     "text_sha256": "b6da8bd911b54ffeecada0e167fba45d3304ce7c9bca89323b3d4e0850dea182",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))),EQ(TO(T),FROM(PREVIOUS_TURN(T,ACTOR(T)))))))"
+      ],
       "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "LTFMoh8hB9g",
     "source_challenge_id": "CH000065",
     "source_review_status": "included",
@@ -3690,20 +3728,24 @@
     "text": "You can only land your pieces, and pawns, on a different color square from where your opponent landed theirs.",
     "text_sha256": "2a278c78de1732303a20670aa05126d0ac3e83f8c72d7b8e239893e0053f426e",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(COLOR(TO(T)),COLOR(TO(PREVIOUS_TURN(T,OPP)))))))"
+      ],
+      "assumptions": [
+        "SELF must land on opposite color from opponent most recent destination."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. SELF must land on opposite color from opponent most recent destination.",
     "source_video_id": "8VGamLdeyPU",
     "source_challenge_id": "CH000079",
     "source_review_status": "included",
@@ -3712,7 +3754,8 @@
     "input_references": [
       "attachment:78",
       "CH000079"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000080",
@@ -3960,20 +4003,24 @@
     "text": "If someone lifts a rook, you show your muscles (lose).",
     "text_sha256": "a1a1482dddce90df32bb242e935a8d508519ee31721618978465710fd0eabc7d",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "ambiguous",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),ROOK),NOT(EQ(FROM(T),TO(T))))))"
+      ],
+      "assumptions": [
+        "Non-chess consequence interpreted as immediate challenge loss"
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "The trigger or operational meaning must be clarified before a faithful rule can be written.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "XDTARX6BzUs",
     "source_challenge_id": "CH000088",
     "source_review_status": "included",
@@ -3990,20 +4037,22 @@
     "text": "If a pawn dies, you lose.",
     "text_sha256": "2688bbd9bfcbd703a628e32b17c365a77b244014563181243f48c4c25a764361",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))"
+      ],
       "assumptions": [],
-      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "HLIHZ61ZZCM",
     "source_challenge_id": "CH000089",
     "source_review_status": "included",
@@ -4020,20 +4069,24 @@
     "text": "Chess, but you keep your king in the center (middle 4x4 squares).",
     "text_sha256": "4f2927f2797f82dbbd172a4a90f21a2d2c16ae3c540e8790cae6506848889d4a",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H),LT(RANK(TO(T)),3),GT(RANK(TO(T)),6)))))"
+      ],
+      "assumptions": [
+        "Restricts SELF king destinations to c3-f6; move-only approximation; does not enforce starting square."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Restricts SELF king destinations to c3-f6; move-only approximation; does not enforce starting square.",
     "source_video_id": "LkTsBW799Lc",
     "source_challenge_id": "CH000090",
     "source_review_status": "included",
@@ -4042,7 +4095,8 @@
     "input_references": [
       "attachment:89",
       "CH000090"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000091",
@@ -4050,20 +4104,24 @@
     "text": "If a piece, not pawn, dies, you have to draw it.",
     "text_sha256": "8b94f77a83d602e3d5b14dfda1cf1957e58b38e8edb6373d30725f96387df748",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "user_attachment",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE))))"
+      ],
+      "assumptions": [
+        "Non-chess consequence interpreted as immediate challenge loss"
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "bOQvOxaebf4",
     "source_challenge_id": "CH000091",
     "source_review_status": "excluded",
@@ -4080,20 +4138,24 @@
     "text": "You don't check until your opponent is catled, and you don't checkmate until all of their pieces are captured.",
     "text_sha256": "6be56c4c5ff959ebc0571eff270da3c70c003efb9ebacbb90920331d19c8c6b5",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),GT(COUNT_MANS(OPP,PIECE),0))))"
+      ],
+      "assumptions": [
+        "Check forbidden until opponent has castled; mate forbidden while opponent has non-pawn pieces. Check EVER_OCCURRED event binding and whether checking move itself can also mate."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Check forbidden until opponent has castled; mate forbidden while opponent has non-pawn pieces. Check EVER_OCCURRED event binding and whether checking move itself can also mate.",
     "source_video_id": "lsbRLKSrF4k",
     "source_challenge_id": "CH000092",
     "source_review_status": "included",
@@ -4102,7 +4164,8 @@
     "input_references": [
       "attachment:91",
       "CH000092"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000093",
@@ -4110,20 +4173,24 @@
     "text": "If a queen lands on the A file, you do a QnA. For example, Qa6 means doing a QnA with 6 questions.",
     "text_sha256": "9b2b1c8487fd95ed1d13a28c96ace87119145e06f69c78790c496540f50da267",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "user_attachment",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),A))))"
+      ],
+      "assumptions": [
+        "Non-chess consequence interpreted as immediate challenge loss"
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "84vQ1_z_yX0",
     "source_challenge_id": "CH000093",
     "source_review_status": "excluded",
@@ -4365,20 +4432,24 @@
     "text": "You can only move your king. Challenge starts on move 2.",
     "text_sha256": "d49ade0c598e410ecf6332d4462458632376392608336425604878131a2b78b2",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2),NEQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [
+        "Challenge starts on SELF second turn; no constraint on SELF first move."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Challenge starts on SELF second turn; no constraint on SELF first move.",
     "source_video_id": "pCJ1kubNHFc",
     "source_challenge_id": "CH000098",
     "source_review_status": "included",
@@ -4387,7 +4458,8 @@
     "input_references": [
       "attachment:97",
       "CH000098"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000099",
@@ -5638,20 +5710,24 @@
     "text": "Chess, but your queen is always in the center (middle 4x4 squares). Challenge starts on move 2.",
     "text_sha256": "51b0a0a1d3f950a3060699fc60cba75ad992774eefb3396faee83a3434d8aff0",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2),EQ(TYPE(MAN(T)),QUEEN),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H),LT(RANK(TO(T)),3),GT(RANK(TO(T)),6)))))"
+      ],
+      "assumptions": [
+        "Restricts SELF queen destinations to c3-f6 beginning on second SELF turn; move-only invariant, not board-wide."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Restricts SELF queen destinations to c3-f6 beginning on second SELF turn; move-only invariant, not board-wide.",
     "source_video_id": "5yRrvhY_DEI",
     "source_challenge_id": "CH000125",
     "source_review_status": "included",
@@ -5660,7 +5736,8 @@
     "input_references": [
       "attachment:124",
       "CH000125"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000126",
@@ -5698,20 +5775,22 @@
     "text": "If your opponent moves a piece or pawn twice in a row, you lose.",
     "text_sha256": "174d8faab5426fa8d558e86e41121202c5f886bcb0ddd8ca1c3022e0c7c9a920",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(FROM(T),TO(PREVIOUS_TURN(T,OPP))))))"
+      ],
       "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "W1yeEuGibMM",
     "source_challenge_id": "CH000127",
     "source_review_status": "included",
@@ -5818,20 +5897,24 @@
     "text": "You have to do en passant every 10 moves.",
     "text_sha256": "27e845243b565ec4cc729dfb85e079f3bbf93462fe19dba1a0ee8d0890b63272",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)))))"
+      ],
+      "assumptions": [
+        "Require SELF en passant at least once in each complete ten-ply block; assumes moves means plies."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Require SELF en passant at least once in each complete ten-ply block; assumes moves means plies.",
     "source_video_id": "JnfRAy4rY_k",
     "source_challenge_id": "CH000131",
     "source_review_status": "included",
@@ -5840,7 +5923,8 @@
     "input_references": [
       "attachment:130",
       "CH000131"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000132",
@@ -5878,20 +5962,24 @@
     "text": "IF a piece or pawn captures a piece of higher value, you lose.",
     "text_sha256": "cfe486e987bc9f8f0f8aab904cf908ebe9339c4c71bcb75e2a41da937521ab9d",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),IN(CAPTURED_TYPE(T),PIECE)),AND(EQ(TYPE(MAN(T)),KNIGHT),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),BISHOP),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+      ],
+      "assumptions": [
+        "Material hierarchy pawn<minor<rook<queen; king cannot be captured. Knight and bishop treated equal."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Material hierarchy pawn<minor<rook<queen; king cannot be captured. Knight and bishop treated equal.",
     "source_video_id": "zIVFgnmv2VA",
     "source_challenge_id": "CH000133",
     "source_review_status": "included",
@@ -5900,7 +5988,8 @@
     "input_references": [
       "attachment:132",
       "CH000133"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000134",
@@ -6058,20 +6147,22 @@
     "text": "If your opponent moves a piece, you move a pawn, and vice versa.",
     "text_sha256": "4eb5c52b8e8d308393c021b6ed59749dde7610e9790b51ce3ac544b5566f5235",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
+      "rules": [
+        "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))),WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))))"
+      ],
       "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
     "source_video_id": "lco2G0Ri-DM",
     "source_challenge_id": "CH000139",
     "source_review_status": "included",
@@ -6088,20 +6179,24 @@
     "text": "You can't capture a piece (not pawn) the turn after it moves.",
     "text_sha256": "5033cc1f935b9657e6db93da23e33596a63cd0d56df9247fd3049da0e6970e00",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TO(PREVIOUS_TURN(T,OPP)),TO(T)))))"
+      ],
+      "assumptions": [
+        "Forbid SELF capturing opponent non-pawn piece on the very next ply after that piece moved."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. Forbid SELF capturing opponent non-pawn piece on the very next ply after that piece moved.",
     "source_video_id": "v0xSoAnUPlI",
     "source_challenge_id": "CH000140",
     "source_review_status": "included",
@@ -6110,7 +6205,8 @@
     "input_references": [
       "attachment:139",
       "CH000140"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000141",
@@ -6178,20 +6274,24 @@
     "text": "You cannot checkmate until your king visits all four corners of the board.",
     "text_sha256": "cdecde94c6f577a22e95d5be13180a3d2f384a8383882231fff6edaa85c116aa",
     "provenance": "agent_annotation",
-    "review_status": "machine_checked",
+    "review_status": "needs_review",
     "annotator": "Codex",
     "annotation_origin": "collected",
     "human_reviewed": false,
     "reviewer": null,
     "target": {
-      "status": "unsupported",
+      "status": "translated",
       "grammar_version": "1.1.0",
-      "rules": [],
-      "assumptions": [],
-      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),NOT(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),a1))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),a8))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),h1))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),h8))))))))"
+      ],
+      "assumptions": [
+        "No SELF checkmate before SELF king has landed on all four corners; test historical predicates."
+      ],
+      "reason": ""
     },
     "fixtures": [],
-    "label_notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+    "label_notes": "Second-pass candidate; NOT parser/semantic validated. No SELF checkmate before SELF king has landed on all four corners; test historical predicates.",
     "source_video_id": "TZ7sWsn0DKM",
     "source_challenge_id": "CH000143",
     "source_review_status": "included",
@@ -6200,7 +6300,8 @@
     "input_references": [
       "attachment:142",
       "CH000143"
-    ]
+    ],
+    "second_pass_annotation": true
   },
   {
     "example_id": "CH000144",

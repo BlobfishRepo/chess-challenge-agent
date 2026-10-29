@@ -12,6 +12,7 @@ from chess_app.nlp.dataset import (audit_sources, check_source_annotations, load
                                    load_wording_prepared, make_queue, prepare_dataset, validate_example)
 from chess_app.nlp.evaluation import evaluate_examples
 from chess_app.nlp.io import read_json, write_json
+from chess_app.nlp.paths import ORIGINAL_CHALLENGES, REALISTIC_ANNOTATIONS
 from chess_app.nlp.templates import TemplateTranslator
 
 
@@ -97,10 +98,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     audit = commands.add_parser("audit", help="Read-only audit of collected text and label availability")
-    audit.add_argument("--sources", type=Path, default=Path("data/challenges.json"))
+    audit.add_argument("--sources", type=Path, default=ORIGINAL_CHALLENGES)
     audit.add_argument("--output", type=Path)
     queue = commands.add_parser("queue", help="Create a separate review queue; candidates remain unapproved")
-    queue.add_argument("--sources", type=Path, default=Path("data/challenges.json"))
+    queue.add_argument("--sources", type=Path, default=ORIGINAL_CHALLENGES)
     queue.add_argument("--output", type=Path, required=True)
     label = commands.add_parser("label", help="Record a human-reviewed label in a NEW annotation file")
     label.add_argument("--queue", type=Path, required=True)
@@ -110,11 +111,11 @@ def main(argv: list[str] | None = None) -> int:
     label.add_argument("--group", required=True, help="Shared family ID for related examples/paraphrases")
     label.add_argument("--fixtures", type=Path)
     label.add_argument("--previous", type=Path)
-    label.add_argument("--sources", type=Path, default=Path("data/challenges.json"))
+    label.add_argument("--sources", type=Path, default=ORIGINAL_CHALLENGES)
     label.add_argument("--output", type=Path, required=True)
     prepare = commands.add_parser("prepare", help="Freeze checked labels into grouped train/validation/test splits")
     prepare.add_argument("--annotations", type=Path)
-    prepare.add_argument("--sources", type=Path, default=Path("data/challenges.json"))
+    prepare.add_argument("--sources", type=Path, default=ORIGINAL_CHALLENGES)
     prepare.add_argument("--include-seeds", action="store_true", help="Include developer reference data for a wiring pilot")
     prepare.add_argument("--seed", type=int, default=0)
     prepare.add_argument("--output", type=Path, required=True)
@@ -183,6 +184,19 @@ def main(argv: list[str] | None = None) -> int:
     inspect_data = commands.add_parser("inspect-dataset", help="Print a deterministic sample of generated examples")
     inspect_data.add_argument("--input", type=Path, required=True)
     inspect_data.add_argument("--limit", type=int, default=5)
+    annotate = commands.add_parser("annotate", help="Interactively review realistic Grammar v1.1 annotations")
+    annotate.add_argument("--input", type=Path, default=REALISTIC_ANNOTATIONS)
+    annotate.add_argument("--reviewer", required=True)
+    annotate.add_argument("--status", choices=("translated", "unsupported", "ambiguous"))
+    annotate.add_argument("--reviewed", choices=("yes", "no", "any"), default="any")
+    annotate.add_argument("--id")
+    annotate.add_argument("--source")
+    annotate.add_argument("--unsupported", action="store_true")
+    annotate.add_argument("--has-translation", action="store_true")
+    annotate.add_argument("--requires-v1-1", action="store_true")
+    annotate.add_argument("--session", type=Path)
+    annotate.add_argument("--backup-dir", type=Path)
+    annotate.add_argument("--editor")
     args = parser.parse_args(argv)
     try:
         if args.command == "generate-synthetic":
@@ -219,6 +233,17 @@ def main(argv: list[str] | None = None) -> int:
             report = [{"example_id": row["example_id"], "tier": row.get("generation", {}).get("complexity_tier"),
                        "text": row["text"], "grammar": TranslationResult.from_dict(row["target"]).grammar,
                        "validation": row.get("validation")} for row in sorted(rows, key=lambda item: item["example_id"])[:args.limit]]
+        elif args.command == "annotate":
+            from chess_app.nlp.annotation_cli import filter_annotations, load_annotations, run_session
+            rows = load_annotations(args.input)
+            reviewed = None if args.reviewed == "any" else args.reviewed == "yes"
+            indices = filter_annotations(rows, status=args.status, reviewed=reviewed,
+                         challenge_id=args.id, source=args.source, unsupported=args.unsupported,
+                         has_translation=args.has_translation, requires_v1_1=args.requires_v1_1)
+            session = args.session or args.input.with_name(args.input.stem + ".annotation-session.json")
+            run_session(args.input, args.reviewer, indices, session_path=session,
+                        backup_dir=args.backup_dir, editor=args.editor)
+            return 0
         elif args.command == "audit":
             report = audit_sources(args.sources)
             if args.output:

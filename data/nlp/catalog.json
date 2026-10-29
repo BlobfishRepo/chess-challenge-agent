@@ -1,0 +1,29 @@
+{
+  "catalog_version": 1,
+  "layout": "preservation_first_existing_roots",
+  "sources": [
+    {"name": "video sources", "path": "data/sources.json", "authority": "original"},
+    {"name": "raw transcripts", "path": "data/raw_transcripts.json", "authority": "original"},
+    {"name": "reviewed Chess Simp challenges", "path": "data/challenges.json", "authority": "canonical_challenge_source"}
+  ],
+  "annotations": [
+    {"name": "realistic Grammar v1.1 labels", "path": "annotations/realistic-v2/labels.json", "authority": "canonical_editable_annotations", "grammar_version": "1.1.0"},
+    {"name": "realistic annotation manifest", "path": "annotations/realistic-v2/manifest.json", "authority": "annotation_metadata"}
+  ],
+  "artifacts": [
+    {"name": "realistic prepared dataset v2", "path": "artifacts/nlp/realistic-dataset-v2", "classification": "prepared_dataset", "lifecycle": "active_but_requires_semantic_rereview"},
+    {"name": "synthetic demo v4 source", "path": "artifacts/nlp/synthetic-demo-v4", "classification": "synthetic_generated", "lifecycle": "demonstration"},
+    {"name": "synthetic demo v4 unseen structures", "path": "artifacts/nlp/synthetic-demo-v4-unseen-structures", "classification": "prepared_dataset", "lifecycle": "demonstration"},
+    {"name": "pilot starter dataset", "path": "artifacts/nlp/pilot-v1", "classification": "prepared_dataset", "lifecycle": "historical"},
+    {"name": "familiar wording baseline", "path": "artifacts/nlp/flan-familiar-native-v1", "classification": "historical_evaluation", "lifecycle": "historical"},
+    {"name": "realistic intent experiment", "path": "artifacts/nlp/realistic-intent-v1", "classification": "experiment_output", "lifecycle": "historical_checkpoint_incompatible_with_pipeline_v2"}
+  ],
+  "cleanup_candidates": [
+    {"path": "artifacts/nlp/synthetic-demo-v1", "reason": "obsolete generated demonstration; preserve unless explicitly approved"},
+    {"path": "artifacts/nlp/synthetic-demo-v1-unseen-structures", "reason": "obsolete generated demonstration split; preserve unless explicitly approved"},
+    {"path": "artifacts/nlp/synthetic-demo-v2", "reason": "obsolete generated demonstration; preserve unless explicitly approved"},
+    {"path": "artifacts/nlp/synthetic-demo-v2-unseen-structures", "reason": "obsolete generated demonstration split; preserve unless explicitly approved"},
+    {"path": "artifacts/nlp/synthetic-demo-v3", "reason": "obsolete generated demonstration; preserve unless explicitly approved"},
+    {"path": "artifacts/nlp/synthetic-demo-v3-unseen-structures", "reason": "obsolete generated demonstration split; preserve unless explicitly approved"}
+  ]
+}
