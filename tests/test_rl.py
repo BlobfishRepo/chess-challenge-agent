@@ -75,17 +75,17 @@ def test_snapshot_retains_rules_and_repetition_history_without_breaking_old_call
 
 def test_same_current_mask_can_have_different_challenge_observations():
     queen = ChessGame(PRESETS["no_queen"], chess.WHITE).snapshot()
-    rook = ChessGame("FORBID AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), ROOK))", chess.WHITE).snapshot()
+    rook = ChessGame("CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), ROOK))))", chess.WHITE).snapshot()
     assert queen.compliant_moves == rook.compliant_moves
     assert not np.array_equal(encode_observation(queen)["grammar"], encode_observation(rook)["grammar"])
-    spaced = ChessGame("FORBID  AND( EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN) )", chess.WHITE).snapshot()
+    spaced = ChessGame("CHALLENGE(FORBID( AND( EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN) )))", chess.WHITE).snapshot()
     np.testing.assert_array_equal(encode_observation(queen)["grammar"], encode_observation(spaced)["grammar"])
     with pytest.raises(ValueError, match="byte"):
-        ChallengeSpec("oversized", "\n".join(["FORBID CAPTURE(T)"] * MAX_GRAMMAR_BYTES))
+        ChallengeSpec("oversized", "\n".join(["CHALLENGE(FORBID(CAPTURE(T)))"] * MAX_GRAMMAR_BYTES))
 
 
 def test_mask_filters_only_self_and_opponent_can_trigger_failure():
-    challenge = ChallengeSpec("opponent_e5", "FORBID AND(EQ(ACTOR(T), OPP), EQ(TO(T), e5))")
+    challenge = ChallengeSpec("opponent_e5", "CHALLENGE(FORBID(AND(EQ(ACTOR(T), OPP), EQ(TO(T), e5))))")
     env = ChallengeChessEnv([challenge], learner_color="white", opponent=ScriptedOpponent("e7e5"))
     env.reset(seed=4)
     _, reward, terminated, truncated, info = env.step(encode_move(chess.Move.from_uci("e2e4")))
@@ -98,7 +98,7 @@ def test_mask_filters_only_self_and_opponent_can_trigger_failure():
 
 
 def test_no_compliant_moves_after_opponent_reply_is_a_loss():
-    challenge = ChallengeSpec("must_capture", "FORBID AND(EQ(ACTOR(T), SELF), NOT(CAPTURE(T)))")
+    challenge = ChallengeSpec("must_capture", "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), NOT(CAPTURE(T)))))")
     env = ChallengeChessEnv([challenge], learner_color="white", opponent=ScriptedOpponent("h8g8"),
                             fen="7k/p7/8/8/8/8/8/R6K w - - 0 1")
     env.reset(seed=1)
@@ -138,17 +138,17 @@ def test_real_terminal_outcome_takes_precedence_over_time_limit(fen, move, rewar
 
 
 def test_masked_action_is_not_substituted_and_terminal_starts_are_rejected():
-    challenge = ChallengeSpec("no_e4", "FORBID EQ(TO(T), e4)")
+    challenge = ChallengeSpec("no_e4", "CHALLENGE(FORBID(EQ(TO(T), e4)))")
     env = ChallengeChessEnv([challenge], learner_color="white")
     env.reset(seed=0)
     before = env.game.board.fen()
     _, reward, terminated, _, info = env.step(encode_move(chess.Move.from_uci("e2e4")))
     assert reward == -1.0 and terminated and info["reason"] == "invalid_action"
     assert env.game.board.fen() == before
-    impossible = ChallengeChessEnv([ChallengeSpec("none", "FORBID EQ(ACTOR(T), SELF)")], learner_color="white")
+    impossible = ChallengeChessEnv([ChallengeSpec("none", "CHALLENGE(FORBID(EQ(ACTOR(T), SELF)))")], learner_color="white")
     with pytest.raises(ValueError, match="first decision"):
         impossible.reset()
-    opening_loss = ChallengeChessEnv([ChallengeSpec("none", "FORBID EQ(ACTOR(T), OPP)")], learner_color="black")
+    opening_loss = ChallengeChessEnv([ChallengeSpec("none", "CHALLENGE(FORBID(EQ(ACTOR(T), OPP)))")], learner_color="black")
     with pytest.raises(ValueError, match="first decision"):
         opening_loss.reset()
 
@@ -200,7 +200,7 @@ def test_console_playback_shows_both_sides_and_stops_without_claiming_a_draw():
 def test_console_playback_explains_opponent_triggered_violation():
     from chess_app.rl.play import watch_game
 
-    game = ChessGame("FORBID AND(EQ(ACTOR(T), OPP), EQ(TO(T), e5))", chess.WHITE)
+    game = ChessGame("CHALLENGE(FORBID(AND(EQ(ACTOR(T), OPP), EQ(TO(T), e5))))", chess.WHITE)
     lines = []
     watch_game(game, ScriptedOpponent("e2e4"), ScriptedOpponent("e7e5"), delay=0, report=lines.append)
     assert len(game.history) == 1 and game.result.winner == chess.BLACK

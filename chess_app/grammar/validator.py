@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from chess_app.grammar.ast import Expression, FunctionCall, Literal, Rule, Symbol
+from chess_app.grammar.ast import Challenge, Expression, FunctionCall, Literal, Rule, Symbol
 from chess_app.grammar.registry import FUNCTIONS, SYMBOL_TYPES, ValueType
 
 _SQUARE = re.compile(r"^[a-h][1-8]$")
@@ -14,7 +14,8 @@ class ValidationError(ValueError):
     pass
 
 
-def validate_expression(expression: Expression) -> ValueType:
+def validate_expression(expression: Expression, bindings: dict[str, ValueType] | None = None) -> ValueType:
+    bindings = bindings or {}
     if isinstance(expression, Literal):
         if isinstance(expression.value, bool):
             return ValueType.BOOLEAN
@@ -24,17 +25,33 @@ def validate_expression(expression: Expression) -> ValueType:
             return ValueType.SQUARE
         raise ValidationError(f"unsupported literal {expression.value!r}")
     if isinstance(expression, Symbol):
+        if expression.name in bindings: return bindings[expression.name]
         try:
             return SYMBOL_TYPES[expression.name]
         except KeyError as error:
             raise ValidationError(f"unknown symbol {expression.name!r}") from error
     if not isinstance(expression, FunctionCall):
         raise ValidationError(f"unsupported AST node {type(expression).__name__}")
+    if expression.name in {"EVER_OCCURRED", "COUNT_EVENTS"}:
+        if len(expression.args) != 1 or validate_expression(expression.args[0], bindings) != ValueType.BOOLEAN:
+            raise ValidationError(f"{expression.name} expects one Boolean expression")
+        return ValueType.BOOLEAN if expression.name == "EVER_OCCURRED" else ValueType.NUMBER
+    if expression.name in {"EXISTS", "FORALL"}:
+        if len(expression.args) != 3 or not isinstance(expression.args[0], Symbol):
+            raise ValidationError(f"{expression.name} expects variable, collection, condition")
+        variable = expression.args[0].name
+        if variable in SYMBOL_TYPES or variable in bindings:
+            raise ValidationError(f"variable {variable!r} shadows an existing binding or reserved symbol")
+        if validate_expression(expression.args[1], bindings) != ValueType.MAN_COLLECTION:
+            raise ValidationError(f"{expression.name} argument 2 expects ManCollection")
+        if validate_expression(expression.args[2], {**bindings, variable: ValueType.MAN}) != ValueType.BOOLEAN:
+            raise ValidationError(f"{expression.name} argument 3 expects Boolean")
+        return ValueType.BOOLEAN
     try:
         spec = FUNCTIONS[expression.name]
     except KeyError as error:
         raise ValidationError(f"unknown function {expression.name!r}") from error
-    actual = tuple(validate_expression(argument) for argument in expression.args)
+    actual = tuple(validate_expression(argument, bindings) for argument in expression.args)
     if spec.same_type:
         if len(actual) != 2:
             raise ValidationError(f"{expression.name} expects exactly 2 arguments, got {len(actual)}")
@@ -58,13 +75,26 @@ def validate_expression(expression: Expression) -> ValueType:
 
 
 def validate_rule(rule: Rule) -> Rule:
-    if rule.kind != "FORBID":
-        raise ValidationError(f"unsupported rule kind {rule.kind!r}")
-    result = validate_expression(rule.expression)
-    if result != ValueType.BOOLEAN:
-        raise ValidationError(f"FORBID requires Boolean expression, got {result.value}")
+    arities = {"FORBID": (1, 1), "ACHIEVE": (1, 1), "AT_END": (1, 1), "BEFORE": (2, 2), "SEQUENCE": (2, None), "WHEN": (2, 2), "WITHIN": (2, 2), "WITHIN_AFTER": (3, 3), "EACH_BLOCK": (2, 2)}
+    if rule.kind not in arities: raise ValidationError(f"unsupported rule kind {rule.kind!r}")
+    low, high = arities[rule.kind]
+    if len(rule.args) < low or (high is not None and len(rule.args) > high):
+        raise ValidationError(f"{rule.kind} expects {'at least ' + str(low) if high is None else 'exactly ' + str(low)} arguments")
+    if rule.kind in {"WITHIN", "WITHIN_AFTER", "EACH_BLOCK"}:
+        first = rule.args[0]
+        if not isinstance(first, Literal) or not isinstance(first.value, int) or first.value < 1:
+            raise ValidationError(f"{rule.kind} requires a positive integer ply count")
+    for index, arg in enumerate(rule.args):
+        if isinstance(arg, Rule):
+            if rule.kind != "EACH_BLOCK" or index != 1 or arg.kind != "ACHIEVE":
+                raise ValidationError("nested rules are only allowed as EACH_BLOCK(n,ACHIEVE(condition))")
+            validate_rule(arg)
+        elif index == 0 and rule.kind in {"WITHIN", "WITHIN_AFTER", "EACH_BLOCK"}: continue
+        elif validate_expression(arg) != ValueType.BOOLEAN:
+            raise ValidationError(f"{rule.kind} argument {index + 1} requires Boolean")
     return rule
 
 
-def validate_challenge(rules: tuple[Rule, ...] | list[Rule]) -> tuple[Rule, ...]:
-    return tuple(validate_rule(rule) for rule in rules)
+def validate_challenge(challenge: Challenge) -> Challenge:
+    if not isinstance(challenge, Challenge): raise ValidationError("expected Challenge AST root")
+    return Challenge(tuple(validate_rule(rule) for rule in challenge.rules))

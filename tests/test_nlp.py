@@ -29,10 +29,10 @@ def test_all_seed_references_and_behavior():
     assert report["metrics"]["false_acceptance_rate"] == 0
 
 
-@pytest.mark.parametrize("rules", [(), ("",), ("FORBID CAPTURE(SELF)",),
-                                      ("FORBID PREVIOUS(T)",), ("FORBID FROM(T)",),
-                                      ("FORBID CAPTURE(T) FORBID CHECK(T)",),
-                                      ("FORBID IN(RANK(TO(T)),{1,3,5,7})",)])
+@pytest.mark.parametrize("rules", [(), ("",), ("CHALLENGE(FORBID(CAPTURE(SELF)))",),
+                                      ("CHALLENGE(FORBID(PREVIOUS(T)))",), ("CHALLENGE(FORBID(FROM(T)))",),
+                                      ("CHALLENGE(FORBID(CAPTURE(T) FORBID CHECK(T)))",),
+                                      ("CHALLENGE(FORBID(IN(RANK(TO(T)),{1,3,5,7})))",)])
 def test_bad_grammar_cannot_be_translated(rules):
     with pytest.raises(ValueError):
         TranslationResult("translated", rules)
@@ -45,8 +45,8 @@ def test_contract_rejects_extra_fields_versions_and_rejected_rules():
     with pytest.raises(ValueError, match="version"):
         TranslationResult.from_dict({**result, "grammar_version": "2"})
     with pytest.raises(ValueError):
-        TranslationResult("unsupported", ("FORBID CAPTURE(T)",), "not supported")
-    oversized = tuple("FORBID CAPTURE(T)" for _ in range(50))
+        TranslationResult("unsupported", ("CHALLENGE(FORBID(CAPTURE(T)))",), "not supported")
+    oversized = ("CHALLENGE(" + ",".join("FORBID(CAPTURE(T))" for _ in range(50)) + ")",)
     with pytest.raises(ValueError, match="512"):
         TranslationResult("translated", oversized)
 
@@ -54,12 +54,12 @@ def test_contract_rejects_extra_fields_versions_and_rejected_rules():
 @pytest.mark.parametrize("literal", ["0.0000001", "100000000000000000000.0", "-0.0000001"])
 def test_numeric_canonicalization_rejects_unparseable_exponent_output(literal):
     with pytest.raises(ValueError, match="exponent"):
-        TranslationResult("translated", (f"FORBID GT(DISTANCE(FROM(T),TO(T)),{literal})",))
+        TranslationResult("translated", (f"CHALLENGE(FORBID(GT(DISTANCE(FROM(T),TO(T)),{literal})))",))
 
 
 @pytest.mark.parametrize("literal", ["0.5", "-1.25", "2", "0.0001"])
 def test_supported_numeric_results_round_trip_and_compile(literal):
-    result = TranslationResult("translated", (f"FORBID GT(DISTANCE(FROM(T),TO(T)),{literal})",))
+    result = TranslationResult("translated", (f"CHALLENGE(FORBID(GT(DISTANCE(FROM(T),TO(T)),{literal})))",))
     reloaded = TranslationResult.from_dict(json.loads(json.dumps(result.to_dict())))
     assert reloaded.compile() == result.compile()
     assert meaning_key(parse_model_output(model_target(reloaded))) == meaning_key(result)
@@ -96,7 +96,7 @@ def test_equivalent_different_grammar_gets_behavior_credit():
 
     class FlatAnd:
         def translate(self, text):
-            return TranslationResult("translated", ("FORBID AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),EQ(ACTOR(T),SELF))",))
+            return TranslationResult("translated", ("CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),EQ(ACTOR(T),SELF))))",))
 
     metrics = evaluate_examples([row], FlatAnd())["metrics"]
     assert metrics["canonical_match_rate"] == 0
@@ -117,7 +117,7 @@ def test_invalid_generation_and_missing_behavior_count_as_failure():
 def test_false_acceptance_is_reported():
     class Overconfident:
         def translate(self, text):
-            return TranslationResult("translated", ("FORBID CAPTURE(T)",))
+            return TranslationResult("translated", ("CHALLENGE(FORBID(CAPTURE(T)))",))
 
     metrics = evaluate_examples([seed_examples()[-1]], Overconfident())["metrics"]
     assert metrics["false_acceptance_rate"] == 1
@@ -300,7 +300,7 @@ def test_checkpoint_selection_prefers_correct_or_abstain_over_allowing_everythin
 
     class AllowEverything:
         def translate(self, text):
-            return TranslationResult("translated", ("FORBID NEQ(ACTOR(T),ACTOR(T))",))
+            return TranslationResult("translated", ("CHALLENGE(FORBID(NEQ(ACTOR(T),ACTOR(T))))",))
 
     class CorrectOrAbstain:
         def translate(self, text):

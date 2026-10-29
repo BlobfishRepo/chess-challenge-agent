@@ -8,9 +8,10 @@ from enum import Enum
 import chess
 
 from chess_app.core.player import GameSnapshot
-from chess_app.grammar.ast import Rule
-from chess_app.grammar.evaluator import EvaluationContext, compliant_legal_moves, evaluate_challenge
+from chess_app.grammar.ast import Challenge, Rule
+from chess_app.grammar.evaluator import EvaluationContext, compliant_legal_moves
 from chess_app.grammar.parser import parse_challenge
+from chess_app.grammar.reward_machine import compile_reward_machines
 from chess_app.grammar.validator import validate_challenge
 
 
@@ -49,13 +50,13 @@ class MoveOutcome:
 class ChessGame:
     def __init__(
         self,
-        challenge: str | tuple[Rule, ...] | list[Rule] = (),
+        challenge: str | Challenge = "CHALLENGE()",
         challenged_color: chess.Color | None = None,
         fen: str | None = None,
     ) -> None:
-        if isinstance(challenge, str):
-            challenge = parse_challenge(challenge)
-        self._rules = validate_challenge(challenge)
+        if isinstance(challenge, str): challenge = parse_challenge(challenge)
+        self._challenge = validate_challenge(challenge)
+        self._rules = self._challenge.rules
         if self._rules and challenged_color is None:
             raise ValueError("challenged_color is required for a nonempty challenge")
         self._challenged_color = challenged_color
@@ -63,6 +64,8 @@ class ChessGame:
         self._initial_fen = self._board.fen()
         self._result: GameResult | None = None
         self._history: list[chess.Move] = []
+        self._events: list[EvaluationContext] = []
+        self._monitor = compile_reward_machines(self._challenge)
         self._resolve_position()
 
     @property
@@ -72,6 +75,8 @@ class ChessGame:
 
     @property
     def rules(self) -> tuple[Rule, ...]: return self._rules
+    @property
+    def challenge(self) -> Challenge: return self._challenge
 
     @property
     def challenged_color(self) -> chess.Color | None: return self._challenged_color
@@ -91,14 +96,16 @@ class ChessGame:
     def compliant_moves(self) -> tuple[chess.Move, ...]:
         if self._challenged_color is None or not self._rules:
             return self.legal_moves()
-        return compliant_legal_moves(self._board, self._rules, self._challenged_color)
+        return compliant_legal_moves(self._board, self._challenge, self._challenged_color, tuple(self._events))
 
     def snapshot(self) -> GameSnapshot:
         legal = tuple(move.uci() for move in self._board.legal_moves)
         compliant = tuple(move.uci() for move in self.compliant_moves())
         return GameSnapshot(
             self._board.fen(), self._board.turn, legal, compliant, self._challenged_color,
-            rules=self._rules, initial_fen=self._initial_fen,
+            rules=self._rules, challenge=self._challenge, challenge_progress=self._monitor.progress,
+            challenge_failed=bool(self._monitor.failed_rules), challenge_satisfied=self._monitor.satisfied,
+            initial_fen=self._initial_fen,
             history=tuple(move.uci() for move in self._history),
         )
 
@@ -112,14 +119,25 @@ class ChessGame:
                 raise ValueError(f"invalid UCI move {move!r}") from error
         if move not in self._board.legal_moves:
             raise ValueError(f"illegal move {move.uci()}")
+        pre = self._board.copy(stack=True)
+        event = EvaluationContext(pre, move, self._challenged_color if self._challenged_color is not None else self._board.turn,
+                                  turn_index=len(self._events)+1,
+                                  player_turn_index=1+sum(e.actor==self._board.turn for e in self._events), history=tuple(self._events))
         if self._challenged_color is not None:
-            evaluation = evaluate_challenge(self._rules, EvaluationContext(self._board, move, self._challenged_color))
-            if evaluation.violated:
-                self._result = GameResult(not self._challenged_color, TerminationReason.CHALLENGE_VIOLATION, evaluation.violated_rules)
+            violations = self._monitor.immediate_violations(event)
+            if violations:
+                self._result = GameResult(not self._challenged_color, TerminationReason.CHALLENGE_VIOLATION, violations)
                 return MoveOutcome(move, False, self._result)
         self._board.push(move)
         self._history.append(move)
         self._resolve_position()
+        event = EvaluationContext(pre, move, event.self_color, self._board.copy(stack=True), event.turn_index,
+                                  event.player_turn_index, tuple(self._events), self._result is not None,
+                                  None if self._result is None else self._result.winner)
+        self._events.append(event)
+        self._monitor.transition(event)
+        if self._monitor.failed_rules:
+            self._result = GameResult(not event.self_color, TerminationReason.CHALLENGE_VIOLATION, self._monitor.failed_rules)
         return MoveOutcome(move, True, self._result)
 
     def claim_draw(self) -> GameResult:
@@ -131,6 +149,9 @@ class ChessGame:
             self._result = GameResult(None, TerminationReason.THREEFOLD_REPETITION)
         else:
             raise ValueError("no draw can currently be claimed")
+        self._monitor.finalize(None, self._events[-1] if self._events else None)
+        if self._monitor.failed_rules:
+            self._result = GameResult(not self._challenged_color, TerminationReason.CHALLENGE_VIOLATION, self._monitor.failed_rules)
         return self._result
 
     def _resolve_position(self) -> None:

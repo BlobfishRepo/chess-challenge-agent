@@ -1,4 +1,6 @@
 {
+  "checkpoint_compatible_with_grammar_1_1": false,
+  "results_grammar_migrated_without_retraining": true,
   "checkpoint": "artifacts\\nlp\\realistic-intent-v1\\best",
   "best_epoch": 22,
   "validation": {
@@ -34,18 +36,18 @@
         "text": "Any time one of your pawns takes another unit, the challenge fails.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -211,18 +213,18 @@
         "text": "Whenever you take an enemy unit, the mover has to be one of your pawns.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -380,18 +382,18 @@
         "text": "A non-pawn unit of yours ending its turn on column a makes you lose.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -573,18 +575,18 @@
         "text": "The challenge fails when a queen belonging to either player moves a distance greater than one.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -750,18 +752,18 @@
         "text": "With your units other than pawns, equal absolute file and rank displacement is required.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -943,18 +945,18 @@
         "text": "The only permitted movement of either king is a castle.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -1120,18 +1122,18 @@
         "text": "Any capture you make must end on an even rank, including an en passant destination.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -1321,18 +1323,18 @@
         "text": "No move of yours may be a capture or a checking move.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -1530,18 +1532,18 @@
         "text": "Selecting your queen as the moving unit is a loss.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -1691,18 +1693,18 @@
         "text": "Neither a kingside nor a queenside castle is permitted on your turn.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -1860,16 +1862,16 @@
         "text": "You must leave opposing units uncaptured by all of your moves.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2059,18 +2061,18 @@
         "text": "The challenge ends if the opposing player uses a pawn to take a unit.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -2236,18 +2238,18 @@
         "text": "Neither White nor Black may make any pawn capture.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -2421,18 +2423,18 @@
         "text": "Moving a unit of your own that is a pawn or a rook fails the challenge.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -2606,18 +2608,18 @@
         "text": "Your loss is triggered by the opposing side making a checking move.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -2799,18 +2801,18 @@
         "text": "A non-pawn arrival on column a loses regardless of which side moved.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -3008,18 +3010,18 @@
         "text": "You lose if any non-pawn changes square color, including a rook moved during castling.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -3209,18 +3211,18 @@
         "text": "Any pawn's initial move being a single square causes a loss.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -3386,18 +3388,18 @@
         "text": "Diagonal movement is compulsory for all your units other than knights.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -3587,18 +3589,18 @@
         "text": "A turn ending on square b4 is losing regardless of actor or unit type.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(TO(T),b4)"
+            "CHALLENGE(FORBID(EQ(TO(T),b4)))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(TO(T),b4)"
+            "CHALLENGE(FORBID(EQ(TO(T),b4)))"
           ],
           "assumptions": [],
           "reason": ""
@@ -3756,18 +3758,18 @@
         "text": "The challenge fails on any turn whose destination file is g.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(FILE(TO(T)),G)"
+            "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(FILE(TO(T)),G)"
+            "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
           ],
           "assumptions": [],
           "reason": ""
@@ -3989,18 +3991,18 @@
         "text": "Both players' captures must stay within Chebyshev radius one of the origin.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -4166,18 +4168,18 @@
         "text": "Either player's non-pawn move triggers a loss when its Chebyshev distance equals one.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -4367,18 +4369,18 @@
         "text": "You lose if either actor moves a non-pawn from E-H to A-D; reverse crossings are allowed.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -4568,18 +4570,18 @@
         "text": "The challenge ends whenever either side chooses a bishop to move.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(TYPE(MAN(T)),BISHOP)"
+            "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(TYPE(MAN(T)),BISHOP)"
+            "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))"
           ],
           "assumptions": [],
           "reason": ""
@@ -4737,18 +4739,18 @@
         "text": "You lose when a turn is simultaneously a capture and a checking move.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),CHECK(T))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),CHECK(T))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -4938,18 +4940,18 @@
         "text": "A unit of either color leaving the c3-f6 box fails the challenge; entering is allowed.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))"
+            "CHALLENGE(FORBID(AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -5147,14 +5149,14 @@
         "text": "An engine-labelled blunder by my opponent makes me lose.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -5175,14 +5177,14 @@
         "text": "My next two turns must use the very same individual pawn.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -5203,14 +5205,14 @@
         "text": "I lose whenever an enemy queen attacks my bishop.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
         },
         "prediction": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -5231,16 +5233,16 @@
         "text": "Any chat message from either player ends my challenge.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -5261,14 +5263,14 @@
         "text": "Every capture I make must be clever.",
         "expected": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
         },
         "prediction": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -5289,14 +5291,14 @@
         "text": "A randomly chosen file is forbidden, but the chosen file has not been supplied.",
         "expected": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "The randomized parameter, selection procedure, and when it changes must be supplied before translation."
         },
         "prediction": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -5317,14 +5319,14 @@
         "text": "A piece or pawn being captured on an odd rank makes me lose.",
         "expected": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Clarify destination rank versus the captured unit's square; en passant makes these interpretations different."
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -5375,18 +5377,18 @@
         "text": "A pawn of yours taking an enemy unit is a losing action.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -5552,18 +5554,18 @@
         "text": "Taking with a knight, bishop, rook, queen, or king loses; your pawn captures are fine.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -5721,18 +5723,18 @@
         "text": "Your pawns may use column a, but landing there with any other unit loses.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -5914,18 +5916,18 @@
         "text": "Each queen move by either side must have maximum file-or-rank displacement at most one.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -6091,18 +6093,18 @@
         "text": "You lose on a non-diagonal move by one of your non-pawn units; pawn moves are exempt.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -6284,18 +6286,18 @@
         "text": "Castling with either king is allowed; moving either king any other way ends the challenge.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -6461,18 +6463,18 @@
         "text": "A capture by you fails the challenge when its destination rank has odd parity.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -6662,18 +6664,18 @@
         "text": "On each of your turns, capturing and giving check are both losing actions.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -6871,18 +6873,18 @@
         "text": "The moving unit on your turns must never be a queen.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -7032,18 +7034,18 @@
         "text": "Performing a castle with your own king fails this challenge.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -7201,18 +7203,18 @@
         "text": "Any of your captures, including en passant, is a losing move.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -7402,16 +7404,16 @@
         "text": "It is your opponent's pawn captures, not your own, that trigger the loss.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -7577,16 +7579,16 @@
         "text": "Pawns on both teams are allowed quiet moves only.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -7760,16 +7762,16 @@
         "text": "You lose as soon as you choose one of your rooks or pawns to move.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -7943,18 +7945,18 @@
         "text": "The opponent must not give check, including by a discovered attack.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -8136,18 +8138,18 @@
         "text": "Pawns of either color may use file a; no other unit may land there.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -8345,18 +8347,18 @@
         "text": "Any non-pawn of either player changing from light to dark or vice versa is losing, including castling's rook.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -8546,16 +8548,16 @@
         "text": "For either side, a pawn making its first move cannot advance just one rank.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -8721,18 +8723,18 @@
         "text": "You may move a knight freely; all other units you move, even pawns, must travel diagonally.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -8922,18 +8924,18 @@
         "text": "Any arrival at b4 by either team immediately triggers your loss.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(TO(T),b4)"
+            "CHALLENGE(FORBID(EQ(TO(T),b4)))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(TO(T),b4)"
+            "CHALLENGE(FORBID(EQ(TO(T),b4)))"
           ],
           "assumptions": [],
           "reason": ""
@@ -9091,18 +9093,18 @@
         "text": "An arrival anywhere on the g-file loses, whether White or Black moved.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(FILE(TO(T)),G)"
+            "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(FILE(TO(T)),G)"
+            "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
           ],
           "assumptions": [],
           "reason": ""
@@ -9324,18 +9326,18 @@
         "text": "A capture by either color fails if the destination is more than one square away, including diagonal distance.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -9501,18 +9503,18 @@
         "text": "A non-pawn moving just one square ends the challenge; pawns are exempt.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -9702,18 +9704,18 @@
         "text": "The forbidden transition for any non-pawn is from a kingside file to a queenside file, regardless of side.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+            "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -9903,18 +9905,18 @@
         "text": "Bishop moves by White or Black are losing events.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID EQ(TYPE(MAN(T)),BISHOP)"
+            "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -10072,18 +10074,18 @@
         "text": "Taking a unit and checking the king in the same turn is forbidden to both sides.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),CHECK(T))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(CAPTURE(T),CHECK(T))"
+            "CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -10273,18 +10275,18 @@
         "text": "Both sides must keep a unit within the central sixteen squares whenever its move starts there.",
         "expected": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))"
+            "CHALLENGE(FORBID(AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))))"
           ],
           "assumptions": [],
           "reason": ""
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -10482,14 +10484,14 @@
         "text": "If Stockfish classifies my move as a blunder, the challenge ends.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -10510,16 +10512,16 @@
         "text": "I lose if I move the same individual unit on three successive turns.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -10540,14 +10542,14 @@
         "text": "I lose if my bishop is undefended after any turn.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -10568,14 +10570,14 @@
         "text": "A player taking longer than three seconds to move makes me lose.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -10596,14 +10598,14 @@
         "text": "I lose whenever a move is rude.",
         "expected": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
         },
         "prediction": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -10624,16 +10626,16 @@
         "text": "I must move a randomly selected unit whose identity has not been provided.",
         "expected": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "The randomized parameter, selection procedure, and when it changes must be supplied before translation."
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -10654,16 +10656,16 @@
         "text": "If a unit is captured on an odd-numbered rank, the challenge fails.",
         "expected": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Clarify destination rank versus the captured unit's square; en passant makes these interpretations different."
         },
         "prediction": {
           "status": "translated",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [
-            "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
           ],
           "assumptions": [],
           "reason": ""
@@ -10684,14 +10686,14 @@
         "text": "On every seventh turn, the moving unit must match the unit used two turns ago.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
         },
         "prediction": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -10712,14 +10714,14 @@
         "text": "The challenge fails whenever no pawn has any legal move.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
         },
         "prediction": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -10740,14 +10742,14 @@
         "text": "An accepted draw offer requires me to draw a picture.",
         "expected": {
           "status": "unsupported",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
         },
         "prediction": {
           "status": "ambiguous",
-          "grammar_version": "1.0.0",
+          "grammar_version": "1.1.0",
           "rules": [],
           "assumptions": [],
           "reason": "Clarify the intended meaning or missing parameter before translating."

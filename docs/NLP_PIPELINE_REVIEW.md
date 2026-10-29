@@ -57,7 +57,7 @@ the existing isolated libraries in offline mode, without installing packages.
    [`checkpoint_score`](../chess_app/nlp/training.py) ranks unbalanced legal-move
    agreement before status or canonical correctness. On all 49 starter
    examples, a constructed translator that always emits
-   `FORBID NEQ(ACTOR(T),ACTOR(T))` allows every legal move and receives **83.55%**
+   `CHALLENGE(FORBID(NEQ(ACTOR(T),ACTOR(T))))` allows every legal move and receives **83.55%**
    macro behavior agreement, despite **0%** canonical matches, **0%**
    forbidden-move recall, and **100%** false acceptance of rejected requests.
    The current ordering prefers it to a constructed translator that is exact
@@ -71,7 +71,7 @@ the existing isolated libraries in offline mode, without installing packages.
    In [`expression_text`](../chess_app/nlp/contracts.py), `str(float)` can emit
    scientific notation that the grammar parser does not accept. For example,
    constructing a translated result with
-   `FORBID GT(DISTANCE(FROM(T),TO(T)),0.0000001)` succeeds and stores `1e-07`,
+   `CHALLENGE(FORBID(GT(DISTANCE(FROM(T),TO(T)),0.0000001)))` succeeds and stores `1e-07`,
    but calling `compile()` on that result fails. Large decimal floats have the
    same problem. Existing integer-based starter examples are unaffected.
    Reject unsupported numeric representations or serialize them losslessly in

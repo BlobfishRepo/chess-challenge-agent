@@ -90,7 +90,7 @@ def seed_examples() -> list[dict]:
         # Rank parity is absolute: mirroring rank 5 gives rank 4, reversing that label.
         if group != "odd_rank_capture":
             fixtures = fixtures + [_mirrored(case) for case in fixtures]
-        result = TranslationResult("translated", ("FORBID " + condition,))
+        result = TranslationResult("translated", ("CHALLENGE(FORBID(" + condition + "))",))
         examples.extend(_example(group, index, text, result, fixtures) for index, text in enumerate(texts))
     rejections = [
         ("history", "unsupported", ["Match your opponent's last move distance.", "Move the same piece twice."], "Requires turn history outside grammar v1."),

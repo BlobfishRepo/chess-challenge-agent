@@ -19,7 +19,7 @@ from chess_app.agents import RandomAgent
 from chess_app.core import ChessGame
 
 
-CHALLENGE = "FORBID EQ(TYPE(MAN(T)), PAWN)"
+CHALLENGE = "CHALLENGE(FORBID(EQ(TYPE(MAN(T)), PAWN)))"
 
 RESET = "\033[0m"
 WHITE_PIECE = "\033[96m"  # Bright cyan.

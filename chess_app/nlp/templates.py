@@ -10,7 +10,7 @@ from chess_app.nlp.contracts import TranslationResult, normalize_text
 def _result(condition: str, actor: str | None = "SELF") -> TranslationResult:
     if actor:
         condition = f"AND(EQ(ACTOR(T),{actor}),{condition})"
-    return TranslationResult("translated", ("FORBID " + condition,))
+    return TranslationResult("translated", ("CHALLENGE(FORBID(" + condition + "))",))
 
 
 def _type(name: str) -> str:

@@ -9,31 +9,21 @@ import numpy as np
 from gymnasium import spaces
 
 from chess_app.core.player import GameSnapshot
-from chess_app.grammar.ast import Expression, FunctionCall, Literal, Rule, Symbol
+from chess_app.grammar.ast import Challenge
+from chess_app.grammar.serializer import challenge_text
 
-OBSERVATION_VERSION = 1
+OBSERVATION_VERSION = 2
 MAX_GRAMMAR_BYTES = 512
 METADATA_SIZE = 11
 
 
-def _expression_text(expression: Expression) -> str:
-    if isinstance(expression, Symbol):
-        return expression.name
-    if isinstance(expression, Literal):
-        return str(expression.value)
-    if isinstance(expression, FunctionCall):
-        return expression.name + "(" + ",".join(map(_expression_text, expression.args)) + ")"
-    raise TypeError(f"unsupported expression {type(expression).__name__}")
-
-
 @lru_cache(maxsize=1024)
-def grammar_text(rules: tuple[Rule, ...]) -> str:
-    """Canonical whitespace; preserve argument and rule order."""
-    return "\n".join(rule.kind + " " + _expression_text(rule.expression) for rule in rules)
+def grammar_text(challenge: Challenge) -> str:
+    return challenge_text(challenge)
 
 
-def encode_grammar(rules: tuple[Rule, ...]) -> np.ndarray:
-    data = grammar_text(rules).encode("ascii")
+def encode_grammar(challenge: Challenge) -> np.ndarray:
+    data = grammar_text(challenge).encode("ascii")
     if len(data) > MAX_GRAMMAR_BYTES:
         raise ValueError(f"challenge exceeds the {MAX_GRAMMAR_BYTES}-byte observation limit")
     result = np.zeros(MAX_GRAMMAR_BYTES, dtype=np.uint8)
@@ -68,4 +58,4 @@ def encode_observation(state: GameSnapshot) -> dict[str, np.ndarray]:
         min(board.fullmove_number / 1000.0, 1.0),
         board.is_repetition(2), board.is_repetition(3), board.is_repetition(4),
     ], dtype=np.float32)
-    return {"board": planes, "metadata": metadata, "grammar": encode_grammar(state.rules)}
+    return {"board": planes, "metadata": metadata, "grammar": encode_grammar(state.challenge)}

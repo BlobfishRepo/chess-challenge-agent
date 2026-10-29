@@ -1,14 +1,15 @@
 {
-  "pipeline_version": 1,
-  "grammar_version": "1.0.0",
+  "pipeline_version": 2,
+  "requires_v1_1_semantic_reannotation": true,
+  "grammar_version": "1.1.0",
   "protocol": "known_meaning_wording_v1",
   "human_reviewed": false,
   "source_sha256": "34fddc0cca7bdc0c8f42acf95d744c3a6919342a9f2b595e2cd91c9088892dcc",
-  "limitations": "Known grammar meanings deliberately overlap. Validation/test wording is AI-authored and shares parent meanings and fixtures. Not source-video-held-out or novel-rule generalization.",
+  "limitations": "Known grammar meanings deliberately overlap. Validation/test wording is AI-authored and shares parent meanings and fixtures. Not source-video-held-out or novel-rule generalization. Rejection labels predate v1.1 temporal capabilities and require semantic re-review.",
   "splits": {
     "train": {
       "count": 280,
-      "sha256": "56669f8050b9f761cce81fd18defd9d332d593f6e40555111688897d4980ddeb",
+      "sha256": "7b0292d35c371faf1118722a5cb24bff297281007e1ea0a31105f7034017149a",
       "status_counts": {
         "unsupported": 120,
         "translated": 133,
@@ -21,7 +22,7 @@
     },
     "validation": {
       "count": 34,
-      "sha256": "b929123653030809d8b30e0deecdc0c73bb4750038b64bad81891438913a1b16",
+      "sha256": "edcf03ead6ac9310c04fb32cbff8cead274e74ff4dc691da590f77618c57d8af",
       "status_counts": {
         "translated": 27,
         "unsupported": 4,
@@ -33,7 +34,7 @@
     },
     "test": {
       "count": 37,
-      "sha256": "519e2bc709c2569b5e45dfdf3770b98a3f1223d5b0bab74367c0d1739ea8d56e",
+      "sha256": "51e61080b4d399e4ce85284a3db284328729c8ad7fb1eadd01d1f957814f9a00",
       "status_counts": {
         "translated": 27,
         "unsupported": 7,

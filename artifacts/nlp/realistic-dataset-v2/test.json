@@ -12,9 +12,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -147,9 +147,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -276,9 +276,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -423,9 +423,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+        "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -558,9 +558,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -705,9 +705,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+        "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -840,9 +840,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -993,9 +993,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -1152,9 +1152,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -1275,9 +1275,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -1404,9 +1404,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -1557,9 +1557,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -1692,9 +1692,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+        "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -1833,9 +1833,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -1974,9 +1974,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),OPP),CHECK(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -2121,9 +2121,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -2280,9 +2280,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -2433,9 +2433,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+        "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -2568,9 +2568,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -2721,9 +2721,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID EQ(TO(T),b4)"
+        "CHALLENGE(FORBID(EQ(TO(T),b4)))"
       ],
       "assumptions": [],
       "reason": ""
@@ -2850,9 +2850,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID EQ(FILE(TO(T)),G)"
+        "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
       ],
       "assumptions": [],
       "reason": ""
@@ -3027,9 +3027,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+        "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -3162,9 +3162,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -3315,9 +3315,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -3468,9 +3468,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID EQ(TYPE(MAN(T)),BISHOP)"
+        "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))"
       ],
       "assumptions": [],
       "reason": ""
@@ -3597,9 +3597,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(CAPTURE(T),CHECK(T))"
+        "CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -3750,9 +3750,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))"
+        "CHALLENGE(FORBID(AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -3909,7 +3909,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
@@ -3933,7 +3933,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
@@ -3957,7 +3957,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
@@ -3981,7 +3981,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
@@ -4005,7 +4005,7 @@
     "reviewer": null,
     "target": {
       "status": "ambiguous",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
@@ -4029,7 +4029,7 @@
     "reviewer": null,
     "target": {
       "status": "ambiguous",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "The randomized parameter, selection procedure, and when it changes must be supplied before translation."
@@ -4053,7 +4053,7 @@
     "reviewer": null,
     "target": {
       "status": "ambiguous",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Clarify destination rank versus the captured unit's square; en passant makes these interpretations different."
@@ -4077,7 +4077,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
@@ -4101,7 +4101,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
@@ -4125,7 +4125,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."

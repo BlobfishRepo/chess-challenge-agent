@@ -9,7 +9,7 @@ or [labels.json](labels.json) for machine-readable labels and legal-move fixture
 | User table examples | 8 |
 | Distinct texts after linking duplicates | 159 |
 | Executable translated texts | 24 |
-| Unsupported in the current grammar | 114 |
+| Historically unsupported under v1.0 | 114 |
 | Need clarification | 21 |
 | Independently specified legal-move checks against translated references | 22,792 |
 
@@ -18,6 +18,10 @@ and are covered. The other attachment texts are kept as user-provided inputs;
 their repository exclusion/eligibility status is not changed. Labels were
 written by Codex under the user's explicit request. They are marked
 `agent_annotation` / `machine_checked`, **not human approval**.
+
+The formal strings have been migrated to v1.1.0 syntax. The rejection labels
+were authored before temporal/history support existed; those statuses are
+retained as historical data and require semantic re-review before retraining.
 
 The user's SELF-only CH000111 example is `USER:CH000111`; canonical CH000111
 remains global. The user's odd destination-rank set is expanded into OR/EQ

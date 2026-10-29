@@ -23,3 +23,9 @@ training can write a new checkpoint into a fresh local output directory.
 Historical reports referenced by older experiment guides may be available only
 on the machine that ran them. New annotation review queues can be created with
 `python -B -m chess_app.nlp queue --output path/to/new-review-queue.json`.
+
+Grammar strings and tracked datasets were mechanically migrated to canonical
+v1.1.0 for repository consistency. The recorded metrics still describe models
+trained under the old token/target contract; they were not recomputed. Ignored
+checkpoint weights are incompatible with NLP pipeline version 2 and must not be
+treated as v1.1.0 models. Retraining is required before local model inference.

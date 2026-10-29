@@ -15,33 +15,33 @@ def test_empty_challenge_and_illegal_move():
 
 
 def test_self_and_opponent_triggered_violations_are_not_committed():
-    self_game = ChessGame("FORBID CAPTURE(T)", chess.WHITE, "4k3/8/8/8/8/8/4p3/4K3 w - - 0 1")
+    self_game = ChessGame("CHALLENGE(FORBID(CAPTURE(T)))", chess.WHITE, "4k3/8/8/8/8/8/4p3/4K3 w - - 0 1")
     outcome = self_game.submit_move("e1e2")
     assert not outcome.committed and outcome.result.winner == chess.BLACK
     assert self_game.board.piece_at(chess.E2).color == chess.BLACK
 
-    opponent_game = ChessGame("FORBID EQ(ACTOR(T), OPP)", chess.WHITE)
+    opponent_game = ChessGame("CHALLENGE(FORBID(EQ(ACTOR(T), OPP)))", chess.WHITE)
     opponent_game.submit_move("e2e4")
     outcome = opponent_game.submit_move("e7e5")
     assert not outcome.committed and outcome.result.winner == chess.BLACK
 
 
 def test_multiple_simultaneous_rules_reported():
-    game = ChessGame("FORBID CAPTURE(T)\nFORBID EQ(TO(T), e2)", chess.WHITE,
+    game = ChessGame("CHALLENGE(FORBID(CAPTURE(T)),FORBID(EQ(TO(T),e2)))", chess.WHITE,
                      "4k3/8/8/8/8/8/4p3/4K3 w - - 0 1")
     result = game.submit_move("e1e2").result
     assert len(result.violated_rules) == 2
 
 
 def test_violation_overrides_checkmate():
-    game = ChessGame("FORBID CHECK(T)", chess.WHITE, "7k/5K2/6Q1/8/8/8/8/8 w - - 0 1")
+    game = ChessGame("CHALLENGE(FORBID(CHECK(T)))", chess.WHITE, "7k/5K2/6Q1/8/8/8/8/8 w - - 0 1")
     outcome = game.submit_move("g6g7")
     assert not outcome.committed
     assert outcome.result.reason == TerminationReason.CHALLENGE_VIOLATION
 
 
 def test_no_compliant_moves_is_distinct_from_no_legal_moves():
-    game = ChessGame("FORBID EQ(ACTOR(T), SELF)", chess.WHITE)
+    game = ChessGame("CHALLENGE(FORBID(EQ(ACTOR(T), SELF)))", chess.WHITE)
     assert game.result.reason == TerminationReason.NO_COMPLIANT_MOVES
     assert game.result.winner == chess.BLACK
     mate = ChessGame(fen="7k/6Q1/6K1/8/8/8/8/8 b - - 0 1")
@@ -76,7 +76,7 @@ def test_threefold_claim_and_fivefold_automatic():
 
 
 def test_random_agent_uses_compliant_mask_and_snapshot_is_defensive():
-    game = ChessGame("FORBID EQ(FROM(T), e2)", chess.WHITE)
+    game = ChessGame("CHALLENGE(FORBID(EQ(FROM(T), e2)))", chess.WHITE)
     snapshot = game.snapshot()
     assert "e2e4" in snapshot.legal_moves and "e2e4" not in snapshot.compliant_moves
     agent = RandomAgent(random.Random(1))
@@ -87,7 +87,7 @@ def test_random_agent_uses_compliant_mask_and_snapshot_is_defensive():
 
 
 def test_random_agents_integrate_for_several_plies():
-    game = ChessGame("FORBID AND(EQ(ACTOR(T), SELF), CAPTURE(T))", chess.WHITE)
+    game = ChessGame("CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T))))", chess.WHITE)
     agents = {chess.WHITE: RandomAgent(random.Random(2)), chess.BLACK: RandomAgent(random.Random(3))}
     for _ in range(12):
         if game.is_over:

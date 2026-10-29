@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from chess_app.grammar import Rule, parse_challenge, validate_challenge
+from chess_app.grammar import Challenge, Rule, parse_challenge, validate_challenge
 from chess_app.rl.observations import encode_grammar
 
 
@@ -13,23 +13,25 @@ from chess_app.rl.observations import encode_grammar
 class ChallengeSpec:
     name: str
     text: str
+    challenge: Challenge = field(init=False, repr=False)
     rules: tuple[Rule, ...] = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         if not self.name.strip():
             raise ValueError("challenge name cannot be empty")
-        rules = validate_challenge(parse_challenge(self.text))
-        encode_grammar(rules)  # Reject oversized inputs, never silently truncate.
-        object.__setattr__(self, "rules", rules)
+        challenge = validate_challenge(parse_challenge(self.text))
+        encode_grammar(challenge)  # Reject oversized inputs, never silently truncate.
+        object.__setattr__(self, "challenge", challenge)
+        object.__setattr__(self, "rules", challenge.rules)
 
 
 PRESETS = {
-    "standard": "",
-    "no_queen": "FORBID AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN))",
-    "no_castling": "FORBID AND(EQ(ACTOR(T), SELF), CASTLE(T))",
-    "no_captures": "FORBID AND(EQ(ACTOR(T), SELF), CAPTURE(T))",
-    "pawn_captures_only": "FORBID AND(EQ(ACTOR(T), SELF), CAPTURE(T), NEQ(TYPE(MAN(T)), PAWN))",
-    "opponent_no_check": "FORBID AND(EQ(ACTOR(T), OPP), CHECK(T))",
+    "standard": "CHALLENGE()",
+    "no_queen": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN))))",
+    "no_castling": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CASTLE(T))))",
+    "no_captures": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
+    "pawn_captures_only": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T), NEQ(TYPE(MAN(T)), PAWN))))",
+    "opponent_no_check": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), OPP), CHECK(T))))",
 }
 
 

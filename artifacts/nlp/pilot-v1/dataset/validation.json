@@ -9,7 +9,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires turn history outside grammar v1."
@@ -26,7 +26,7 @@
     "reviewer": null,
     "target": {
       "status": "unsupported",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Requires turn history outside grammar v1."
@@ -43,9 +43,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -99,9 +99,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -155,9 +155,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),CASTLE(T))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -211,9 +211,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A)))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A)))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -279,9 +279,9 @@
     "reviewer": null,
     "target": {
       "status": "translated",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [
-        "FORBID AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A)))"
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A)))))"
       ],
       "assumptions": [],
       "reason": ""
@@ -347,7 +347,7 @@
     "reviewer": null,
     "target": {
       "status": "ambiguous",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Safe or aggressive requires a precise operational definition."
@@ -364,7 +364,7 @@
     "reviewer": null,
     "target": {
       "status": "ambiguous",
-      "grammar_version": "1.0.0",
+      "grammar_version": "1.1.0",
       "rules": [],
       "assumptions": [],
       "reason": "Safe or aggressive requires a precise operational definition."

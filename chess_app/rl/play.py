@@ -88,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", type=Path, required=True, help="Saved PPO .zip checkpoint.")
     challenge = parser.add_mutually_exclusive_group()
     challenge.add_argument("--challenge", choices=sorted(PRESETS), help="Default: no_queen.")
-    challenge.add_argument("--rules-file", type=Path, help="File containing one challenge's FORBID rules.")
+    challenge.add_argument("--rules-file", type=Path, help="File containing one canonical CHALLENGE(...).")
     parser.add_argument("--opponent", choices=("random", "material"), default="random")
     parser.add_argument("--color", choices=("white", "black", "random"), default="white", help="PPO's color.")
     parser.add_argument("--seed", type=int, default=0)
@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         color = args.color
         if color == "random":
             color = random.Random(args.seed).choice(("white", "black"))
-        game = ChessGame(specs[0].rules, challenged_color=color == "white", fen=args.fen)
+        game = ChessGame(specs[0].challenge, challenged_color=color == "white", fen=args.fen)
         opponent = make_opponent(args.opponent, args.seed)
         print(f"PPO: {color}; opponent: {args.opponent}; challenge: {specs[0].name}", flush=True)
         print(specs[0].text or "No challenge restrictions.", flush=True)

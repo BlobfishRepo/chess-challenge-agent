@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from chess_app.grammar.ast import Expression, FunctionCall, Literal, Rule, Symbol
+from chess_app.grammar.ast import Challenge, Expression, FunctionCall, Literal, Rule, Symbol
 
 _TOKEN = re.compile(r"\s*(?:(?P<number>[+-]?(?:\d+\.\d+|\d+))|(?P<square>[a-h][1-8])|(?P<ident>[A-Za-z_][A-Za-z_0-9]*)|(?P<punct>[(),])|(?P<bad>\S))")
 
@@ -88,11 +88,37 @@ class _Parser:
         self.take(")")
         return FunctionCall(name, tuple(args))
 
-    def rule(self) -> Rule:
+    def rule(self, depth: int = 0) -> Rule:
+        token = self.current
+        if token.kind != "ident": raise ParseError("expected a rule", token.position)
+        kind = self.take().text
+        if kind not in {"FORBID", "ACHIEVE", "AT_END", "BEFORE", "SEQUENCE", "WHEN", "WITHIN", "WITHIN_AFTER", "EACH_BLOCK"}:
+            raise ParseError(f"unknown rule {kind!r}", token.position)
+        self.take("(")
+        args: list[Expression | Rule] = []
+        if self.current.text != ")":
+            while True:
+                if kind == "EACH_BLOCK" and len(args) == 1 and self.current.text == "ACHIEVE":
+                    args.append(self.rule(depth + 1))
+                else: args.append(self.expression(depth + 1))
+                if self.current.text != ",": break
+                self.take(",")
+        self.take(")")
+        return Rule(kind, tuple(args))
+
+    def challenge(self) -> Challenge:
         keyword = self.take()
-        if keyword.kind != "ident" or keyword.text != "FORBID":
-            raise ParseError("expected 'FORBID'", keyword.position)
-        return Rule("FORBID", self.expression())
+        if keyword.kind != "ident" or keyword.text != "CHALLENGE":
+            raise ParseError("expected 'CHALLENGE'", keyword.position)
+        self.take("(")
+        rules: list[Rule] = []
+        if self.current.text != ")":
+            while True:
+                rules.append(self.rule())
+                if self.current.text != ",": break
+                self.take(",")
+        self.take(")")
+        return Challenge(tuple(rules))
 
 
 def parse_rule(text: str, *, max_depth: int = 100) -> Rule:
@@ -103,10 +129,10 @@ def parse_rule(text: str, *, max_depth: int = 100) -> Rule:
     return rule
 
 
-def parse_challenge(text: str, *, max_depth: int = 100) -> tuple[Rule, ...]:
-    """Parse zero or more rules; all whitespace, including newlines, is flexible."""
+def parse_challenge(text: str, *, max_depth: int = 100) -> Challenge:
+    """Parse the single canonical CHALLENGE(...) root."""
     parser = _Parser(text, max_depth=max_depth)
-    rules: list[Rule] = []
-    while parser.current.kind != "eof":
-        rules.append(parser.rule())
-    return tuple(rules)
+    challenge = parser.challenge()
+    if parser.current.kind != "eof":
+        raise ParseError(f"unexpected trailing token {parser.current.text!r}", parser.current.position)
+    return challenge

@@ -72,7 +72,7 @@ def test_api_never_accepts_failed_or_invalid_generation(monkeypatch, mutation):
     else:
         target = json.loads(response["output"][0]["content"][0]["text"])
         if mutation == "invalid_grammar":
-            target["rules"] = ["FORBID CAPTURE(SELF)"]
+            target["rules"] = ["CHALLENGE(FORBID(CAPTURE(SELF)))"]
         elif mutation == "extra_field":
             target["approved"] = True
         else:

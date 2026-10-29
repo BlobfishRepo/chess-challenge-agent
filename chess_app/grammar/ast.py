@@ -28,4 +28,15 @@ Expression: TypeAlias = Symbol | Literal | FunctionCall
 @dataclass(frozen=True, slots=True)
 class Rule:
     kind: str
-    expression: Expression
+    args: tuple[Expression | Rule, ...]
+
+    @property
+    def expression(self) -> Expression:
+        if len(self.args) != 1 or isinstance(self.args[0], Rule):
+            raise ValueError(f"{self.kind} is not a unary condition rule")
+        return self.args[0]
+
+
+@dataclass(frozen=True, slots=True)
+class Challenge:
+    rules: tuple[Rule, ...]

@@ -8,7 +8,7 @@ challenges, and 21 requests needing clarification. These are AI-authored labels
 requested by the user, explicitly not human-reviewed approvals.
 
 Unsupported labels retain the whole challenge. For example, forced captures
-need an alternative-move query; a bare `FORBID NOT(CAPTURE(T))` would wrongly
+need an alternative-move query; a bare `CHALLENGE(FORBID(NOT(CAPTURE(T))))` would wrongly
 require a capture when none exists. Victim types, history, engine judgments,
 clocks, chat, and altered chess legality are not invented as new predicates.
 

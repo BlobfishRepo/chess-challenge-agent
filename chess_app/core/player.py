@@ -7,7 +7,8 @@ from typing import Protocol
 
 import chess
 
-from chess_app.grammar.ast import Rule
+from chess_app.grammar.ast import Challenge, Rule
+from chess_app.grammar.reward_machine import RuleProgress
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,6 +19,10 @@ class GameSnapshot:
     compliant_moves: tuple[str, ...]
     challenged_color: chess.Color | None
     rules: tuple[Rule, ...] = ()
+    challenge: Challenge = Challenge(())
+    challenge_progress: tuple[RuleProgress, ...] = ()
+    challenge_failed: bool = False
+    challenge_satisfied: bool = True
     initial_fen: str | None = None
     history: tuple[str, ...] = ()
 

@@ -26,7 +26,7 @@ def test_agent_registry_metadata_validation_and_seed():
 
 
 def test_match_maximum_plies_and_replay_positions():
-    record = run_match(challenge="", challenged_color=chess.WHITE, white_config=config(), black_config=config(), seed=9, max_plies=4)
+    record = run_match(challenge="CHALLENGE()", challenged_color=chess.WHITE, white_config=config(), black_config=config(), seed=9, max_plies=4)
     assert record["status"] == "incomplete"
     assert record["termination_reason"] == "maximum_plies"
     assert record["result"] is None and len(record["moves"]) == 4
@@ -38,7 +38,7 @@ def test_match_maximum_plies_and_replay_positions():
 
 
 def test_violation_can_be_caused_by_either_player():
-    always = "FORBID EQ(ACTOR(T), OPP)"
+    always = "CHALLENGE(FORBID(EQ(ACTOR(T), OPP)))"
     record = run_match(challenge=always, challenged_color=chess.WHITE, white_config=config(), black_config=config(), seed=1, max_plies=10)
     assert record["termination_reason"] == "challenge_violation"
     assert record["winner"] == "black"
@@ -52,7 +52,7 @@ def test_agent_error_is_distinct(tmp_path):
             raise RuntimeError("broken")
     registry = AgentRegistry()
     registry.register(AgentDefinition("broken", "Broken", "", (), lambda parameters, seed: Broken()))
-    record = run_match(challenge="", challenged_color=chess.WHITE, white_config={"type":"broken","parameters":{}}, black_config={"type":"broken","parameters":{}}, registry=registry)
+    record = run_match(challenge="CHALLENGE()", challenged_color=chess.WHITE, white_config={"type":"broken","parameters":{}}, black_config={"type":"broken","parameters":{}}, registry=registry)
     assert record["status"] == "error" and record["termination_reason"] == "agent_error"
     assert "broken" in record["error"]
 
@@ -69,13 +69,13 @@ def test_atomic_persistence_round_trip(tmp_path):
 def test_api_validation_agents_analysis_and_batch(tmp_path):
     with TestClient(create_app(storage_path=tmp_path)) as client:
         assert client.get("/api/agents").json()[0]["type"] == "random"
-        assert client.post("/api/challenges/validate", json={"challenge":"FORBID CAPTURE(T)"}).json()["valid"]
+        assert client.post("/api/challenges/validate", json={"challenge":"CHALLENGE(FORBID(CAPTURE(T)))"}).json()["valid"]
         assert not client.post("/api/challenges/validate", json={"challenge":"words"}).json()["valid"]
         start = chess.Board().fen()
         analysis = client.post("/api/analysis/move", json={"fen":start,"move":"e2e4"})
         assert analysis.status_code == 200 and analysis.json()["san"] == "e4"
         assert start == chess.Board().fen()
-        response = client.post("/api/batches", json={"challenge":"", "challenged_color":"white", "white_agent":config(), "black_agent":config(), "game_count":2, "seed":3, "max_plies":2})
+        response = client.post("/api/batches", json={"challenge":"CHALLENGE()", "challenged_color":"white", "white_agent":config(), "black_agent":config(), "game_count":2, "seed":3, "max_plies":2})
         assert response.status_code == 202
         batch_id = response.json()["id"]
         for _ in range(100):

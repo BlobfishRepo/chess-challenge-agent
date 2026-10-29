@@ -17,6 +17,7 @@ class ValueType(str, Enum):
     NUMBER = "Number"
     BOOLEAN = "Boolean"
     SQUARE_COLOR = "SquareColor"
+    MAN_COLLECTION = "ManCollection"
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,6 +37,12 @@ FUNCTIONS: dict[str, FunctionSpec] = {
     "CAPTURE": FunctionSpec((ValueType.TURN,), ValueType.BOOLEAN),
     "CHECK": FunctionSpec((ValueType.TURN,), ValueType.BOOLEAN),
     "CASTLE": FunctionSpec((ValueType.TURN,), ValueType.BOOLEAN),
+    "CHECKMATE": FunctionSpec((ValueType.TURN,), ValueType.BOOLEAN),
+    "EN_PASSANT": FunctionSpec((ValueType.TURN,), ValueType.BOOLEAN),
+    "CAPTURED_TYPE": FunctionSpec((ValueType.TURN,), ValueType.MAN_TYPE),
+    "TURN_NUMBER": FunctionSpec((ValueType.TURN,), ValueType.NUMBER),
+    "PLAYER_TURN_NUMBER": FunctionSpec((ValueType.TURN,), ValueType.NUMBER),
+    "PREVIOUS_TURN": FunctionSpec((ValueType.TURN, ValueType.PLAYER), ValueType.TURN),
     "TYPE": FunctionSpec((ValueType.MAN,), ValueType.MAN_TYPE),
     "FILE": FunctionSpec((ValueType.SQUARE,), ValueType.FILE),
     "RANK": FunctionSpec((ValueType.SQUARE,), ValueType.NUMBER),
@@ -54,6 +61,20 @@ FUNCTIONS: dict[str, FunctionSpec] = {
     "LTE": FunctionSpec((ValueType.NUMBER, ValueType.NUMBER), ValueType.BOOLEAN),
     "IN": FunctionSpec((ValueType.MAN_TYPE, ValueType.MAN_TYPE_GROUP), ValueType.BOOLEAN),
     "ABS": FunctionSpec((ValueType.NUMBER,), ValueType.NUMBER),
+    "ADD": FunctionSpec((ValueType.NUMBER, ValueType.NUMBER), ValueType.NUMBER),
+    "SUB": FunctionSpec((ValueType.NUMBER, ValueType.NUMBER), ValueType.NUMBER),
+    "MOD": FunctionSpec((ValueType.NUMBER, ValueType.NUMBER), ValueType.NUMBER),
+    "MANS": FunctionSpec((ValueType.PLAYER, ValueType.MAN_TYPE), ValueType.MAN_COLLECTION),
+    "COUNT_MANS": FunctionSpec((ValueType.PLAYER, ValueType.MAN_TYPE), ValueType.NUMBER),
+    "SQUARE": FunctionSpec((ValueType.MAN,), ValueType.SQUARE),
+    "ATTACKED": FunctionSpec((ValueType.MAN,), ValueType.BOOLEAN),
+    "DEFENDED": FunctionSpec((ValueType.MAN,), ValueType.BOOLEAN),
+    # These signatures are documented in the registry; the validator handles
+    # their scoped expression arguments specially.
+    "EVER_OCCURRED": FunctionSpec((ValueType.BOOLEAN,), ValueType.BOOLEAN),
+    "COUNT_EVENTS": FunctionSpec((ValueType.BOOLEAN,), ValueType.NUMBER),
+    "EXISTS": FunctionSpec((ValueType.MAN, ValueType.MAN_COLLECTION, ValueType.BOOLEAN), ValueType.BOOLEAN),
+    "FORALL": FunctionSpec((ValueType.MAN, ValueType.MAN_COLLECTION, ValueType.BOOLEAN), ValueType.BOOLEAN),
 }
 
 SYMBOL_TYPES: dict[str, ValueType] = {

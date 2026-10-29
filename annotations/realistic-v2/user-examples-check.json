@@ -5,7 +5,7 @@
       "supplied_id": "CH000111",
       "label_id": "USER:CH000111",
       "text": "Your pawns cannot capture.",
-      "executable_reference": "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))",
+      "executable_reference": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
       "canonical_match": true,
       "set_notation_expanded": false
     },
@@ -13,7 +13,7 @@
       "supplied_id": "CH000012",
       "label_id": "USER:CH000012",
       "text": "Only capture with pawns.",
-      "executable_reference": "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))",
+      "executable_reference": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))",
       "canonical_match": true,
       "set_notation_expanded": false
     },
@@ -21,7 +21,7 @@
       "supplied_id": "MO000001",
       "label_id": "USER:MO000001",
       "text": "Your pieces cannot land on the a-file.",
-      "executable_reference": "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))",
+      "executable_reference": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
       "canonical_match": true,
       "set_notation_expanded": false
     },
@@ -29,7 +29,7 @@
       "supplied_id": "CH000099",
       "label_id": "CH000099",
       "text": "If a queen moves further than 1 square, you lose.",
-      "executable_reference": "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))",
+      "executable_reference": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))",
       "canonical_match": true,
       "set_notation_expanded": false
     },
@@ -37,7 +37,7 @@
       "supplied_id": "MO000003",
       "label_id": "USER:MO000003",
       "text": "Your pieces can only move diagonally.",
-      "executable_reference": "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))",
+      "executable_reference": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))",
       "canonical_match": true,
       "set_notation_expanded": false
     },
@@ -45,7 +45,7 @@
       "supplied_id": "CH000050",
       "label_id": "CH000050",
       "text": "If a king moves, you lose. Castling doesn't count.",
-      "executable_reference": "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))",
+      "executable_reference": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))",
       "canonical_match": true,
       "set_notation_expanded": false
     },
@@ -53,7 +53,7 @@
       "supplied_id": "MO000004",
       "label_id": "USER:MO000004",
       "text": "You cannot capture on odd-numbered ranks.",
-      "executable_reference": "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))",
+      "executable_reference": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))",
       "canonical_match": true,
       "set_notation_expanded": true
     },
@@ -61,7 +61,7 @@
       "supplied_id": "CH000101",
       "label_id": "USER:CH000101",
       "text": "Pacifist: cannot check or capture.",
-      "executable_reference": "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))",
+      "executable_reference": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))",
       "canonical_match": true,
       "set_notation_expanded": false
     }

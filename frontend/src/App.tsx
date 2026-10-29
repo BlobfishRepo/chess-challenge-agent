@@ -3,7 +3,7 @@ import { api } from './api';
 import { GameViewer, label } from './GameViewer';
 import type { AgentDefinition, Batch, GameRecord } from './types';
 
-const DEFAULT_CHALLENGE = 'FORBID AND(EQ(ACTOR(T), SELF), CAPTURE(T))';
+const DEFAULT_CHALLENGE = 'CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T))))';
 
 export default function App() {
   const [agents, setAgents] = useState<AgentDefinition[]>([]);

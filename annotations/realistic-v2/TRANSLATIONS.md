@@ -27,7 +27,7 @@ Requires turn history, counters, persistent unit identity, or a temporal objecti
 If a piece, not a pawn, lands on the a-file, you lose.
 
 ```text
-FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))
+CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))
 ```
 
 22 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -81,7 +81,7 @@ The trigger or operational meaning must be clarified before a faithful rule can 
 Chess, but you can only capture with pawns.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))
 ```
 
 17 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -132,7 +132,7 @@ You have to take any pieces or pawns when it is possible for you to do so.
 
 Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.
 
-FORBID NOT(CAPTURE(T)) would wrongly lose when no capture exists. Conditional forced captures need alternative-move queries.
+CHALLENGE(FORBID(NOT(CAPTURE(T)) would wrongly lose when no capture exists. Conditional forced captures need alternative-move queries.))
 
 ## CH000020 — unsupported
 
@@ -249,7 +249,7 @@ Requires external events, clocks, chat, drawing/actions, or altered game rules o
 If you move your pawn or rook, you lose.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))
 ```
 
 19 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -303,7 +303,7 @@ Requires engine analysis or an external move-quality classification outside gram
 If a piece, not a pawn, changes its square color, you lose.
 
 ```text
-FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))
+CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))
 ```
 
 21 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -321,7 +321,7 @@ Requires turn history, counters, persistent unit identity, or a temporal objecti
 If a king moves, you lose. Castling doesn't count.
 
 ```text
-FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))
+CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))
 ```
 
 18 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -345,7 +345,7 @@ Requires engine analysis or an external move-quality classification outside gram
 If a pawn only moves one square in its first move, you lose.
 
 ```text
-FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))
+CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))
 ```
 
 18 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -375,7 +375,7 @@ Requires external events, clocks, chat, drawing/actions, or altered game rules o
 You can only move diagonally. Knights are fine.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))
 ```
 
 21 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -407,7 +407,7 @@ Requires turn history, counters, persistent unit identity, or a temporal objecti
 If a piece, or pawn, lands on b4, you go back in time (you lose).
 
 ```text
-FORBID EQ(TO(T),b4)
+CHALLENGE(FORBID(EQ(TO(T),b4)))
 ```
 
 17 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -419,7 +419,7 @@ The explicit '(you lose)' makes time-travel wording flavor: the trigger is TO(T)
 If a piece, or pawn, lands on the G-file, you go to jail (you lose).
 
 ```text
-FORBID EQ(FILE(TO(T)),G)
+CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))
 ```
 
 25 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -467,7 +467,7 @@ Requires external events, clocks, chat, drawing/actions, or altered game rules o
 100 rated chess, but all captures have to be within 1 square radius. Diagonal counts.
 
 ```text
-FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))
+CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))
 ```
 
 18 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -479,7 +479,7 @@ The rating is context. 'All captures' applies to either player; Chebyshev distan
 If a piece, not a pawn, moves only 1 square, you lose.
 
 ```text
-FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))
+CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))
 ```
 
 21 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -497,7 +497,7 @@ Requires external events, clocks, chat, drawing/actions, or altered game rules o
 If a piece, not a pawn, moves from the king's side to the queen's side, you lose.
 
 ```text
-FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))
+CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))
 ```
 
 21 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -633,7 +633,7 @@ Requires external events, clocks, chat, drawing/actions, or altered game rules o
 If someone moves a bishop, you draw an elephant (lose).
 
 ```text
-FORBID EQ(TYPE(MAN(T)),BISHOP)
+CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))
 ```
 
 17 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -669,7 +669,7 @@ Requires turn history, counters, persistent unit identity, or a temporal objecti
 If a queen moves further than 1 square, you lose.
 
 ```text
-FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))
+CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))
 ```
 
 18 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -687,7 +687,7 @@ Requires engine analysis or an external move-quality classification outside gram
 Pacifist challenge: you cannot check or capture.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))
 ```
 
 22 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -723,7 +723,7 @@ Requires turn history, counters, persistent unit identity, or a temporal objecti
 If a piece, or pawn, let's their king down (gets captured with Check), Risk Astley sings "Never Gonna Let you Down" (you lose).
 
 ```text
-FORBID AND(CAPTURE(T),CHECK(T))
+CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))
 ```
 
 21 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -759,7 +759,7 @@ Requires board-wide queries, captured-unit information, or comparisons with alte
 Pawns cannot capture.
 
 ```text
-FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))
+CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))
 ```
 
 19 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -802,7 +802,7 @@ Checks are forced.
 
 Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.
 
-FORBID NOT(CHECK(T)) would incorrectly require check even when no checking move exists.
+CHALLENGE(FORBID(NOT(CHECK(T)) would incorrectly require check even when no checking move exists.))
 
 ## CH000119 — unsupported
 
@@ -1021,7 +1021,7 @@ Requires turn history, counters, persistent unit identity, or a temporal objecti
 Chess, but centralized pieces or pawns must not get out (16 squares).
 
 ```text
-FORBID AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))
+CHALLENGE(FORBID(AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))))
 ```
 
 22 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -1057,7 +1057,7 @@ Requires engine analysis or an external move-quality classification outside gram
 Only capture with pawns.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))
 ```
 
 17 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -1069,7 +1069,7 @@ User-provided semantics; AI checked. User's Pending flags were not converted int
 Pacifist: cannot check or capture.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))
 ```
 
 22 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -1081,7 +1081,7 @@ User-provided semantics; AI checked. User's Pending flags were not converted int
 Your pawns cannot capture.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))
 ```
 
 18 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -1093,7 +1093,7 @@ User-provided semantics; AI checked. User's Pending flags were not converted int
 Your pieces cannot land on the a-file.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))
 ```
 
 20 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -1105,7 +1105,7 @@ User-provided semantics; AI checked. User's Pending flags were not converted int
 Your pieces can only move diagonally.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))
 ```
 
 20 distinguishing legal-move fixtures, including both colors/perspectives where applicable.
@@ -1117,7 +1117,7 @@ User-provided semantics; AI checked. User's Pending flags were not converted int
 You cannot capture on odd-numbered ranks.
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))
 ```
 
 21 distinguishing legal-move fixtures, including both colors/perspectives where applicable.

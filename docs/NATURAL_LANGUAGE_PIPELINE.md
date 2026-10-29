@@ -221,7 +221,7 @@ checkpoints are used through their existing interfaces. Canonical files under
 ## Language supported in this version
 
 The translator targets the executable turn-local subset of grammar version
-`1.0.0`. It can use the functions already registered in
+`1.1.0`. It can use the functions already registered in
 `chess_app/grammar/registry.py`; it cannot invent new predicates.
 
 Important conventions:
@@ -262,9 +262,9 @@ CLI results use JSON:
 ```json
 {
   "status": "translated",
-  "grammar_version": "1.0.0",
+  "grammar_version": "1.1.0",
   "rules": [
-    "FORBID AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))"
+    "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))))"
   ],
   "assumptions": [],
   "reason": ""

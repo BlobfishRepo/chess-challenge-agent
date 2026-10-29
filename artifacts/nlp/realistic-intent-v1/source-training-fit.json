@@ -8,14 +8,14 @@
       "text": "If a piece or a pawn lands on d3, the video goes 3D. Then if a piece or a pawn lands on d2, the video goes 2D. Then if a piece or a pawn lands on d5, the game changes to 5D Chess with Multiverse Time Travel.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -27,14 +27,14 @@
       "text": "When your opponent's piece or pawn lands on a column, you must play a piece or a pawn on the same column.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -46,18 +46,18 @@
       "text": "If a piece, not a pawn, lands on the a-file, you lose.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+          "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+          "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -69,14 +69,14 @@
       "text": "Good evening Agent, this is an emergency. Our army has been fighting way over aggressively in our recent battles. Your mission, should you choose to accept it: you have to retreat a piece back to its starting position every time a capture happens. Good luck Agent.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -88,14 +88,14 @@
       "text": "If a piece, not a pawn, lands on the g-file, you must clean your garbage.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -107,14 +107,14 @@
       "text": "If my opponent blunders, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -126,14 +126,14 @@
       "text": "If a piece, or a pawn, lands on a randomized file, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The randomized parameter, selection procedure, and when it changes must be supplied before translation."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -145,14 +145,14 @@
       "text": "You're hungry. Your pieces and pawns must capture at least one piece and one pawn each before they can check the enemy king.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -164,14 +164,14 @@
       "text": "Chess, but you always have to move your pieces in a specific order: pawn, knight, bishop, rook, queen, and king.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -183,14 +183,14 @@
       "text": "Chess but your queen acts like a second king.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -202,18 +202,18 @@
       "text": "Chess, but you can only capture with pawns.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -225,14 +225,14 @@
       "text": "If a piece or a pawn is captured on an uneven numbered rank, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify destination rank versus the captured unit's square; en passant makes these interpretations different."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -244,14 +244,14 @@
       "text": "If my opponent plays the best move, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -263,14 +263,14 @@
       "text": "If someone spends more than 20 seconds on a single move, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -282,14 +282,14 @@
       "text": "Chess, but you have to alternate between moving a pawn and a piece.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -301,14 +301,14 @@
       "text": "If neither player's pawn structure contains a tetris piece, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -320,14 +320,14 @@
       "text": "If my opponent moves his queen on an even numbered move, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -339,14 +339,14 @@
       "text": "You have to take any pieces or pawns when it is possible for you to do so.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -358,14 +358,14 @@
       "text": "You have to move the same piece or pawn as your opponent did last move.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -377,14 +377,14 @@
       "text": "If a blunder of a piece, not a pawn, is not a blunder to Stockfish, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -396,14 +396,14 @@
       "text": "If your piece, not pawn, is a knight's distance away from your opponent's same piece, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -415,14 +415,14 @@
       "text": "If your queen is attacked, you lose. Also your queen must be beyond your pawn rank since move 2.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -434,14 +434,14 @@
       "text": "If a piece, not a pawn, is not defended, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -453,14 +453,14 @@
       "text": "You have to predict your opponent's move or else you lose. You have 4 predictions.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -472,14 +472,14 @@
       "text": "If a hanging piece, not pawn, is not free, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -491,14 +491,14 @@
       "text": "If your opponent can't check your king starting from move 3, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -510,14 +510,14 @@
       "text": "You cannot capture a piece normally. It must be through some sort of tactic.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -529,14 +529,14 @@
       "text": "If your opponent moves a piece, not pawn, over the middle of the board, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -548,14 +548,14 @@
       "text": "If my opponent can blunder a piece, not a pawn, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -567,14 +567,14 @@
       "text": "If you can't play the best move or a book move, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -586,14 +586,14 @@
       "text": "If my opponent plays a very aggressive move, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -605,14 +605,14 @@
       "text": "If your opponent gets a question mark from the engine, you answer a question from the comment section.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -624,14 +624,14 @@
       "text": "You have to extend the game to over 100 turns.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -643,14 +643,14 @@
       "text": "If my opponent types in chat, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -662,14 +662,14 @@
       "text": "If you can't over analyze a move from your opponent, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -681,14 +681,14 @@
       "text": "If a draw offer is accepted, you need to show your drawing skill. You must offer draw on every move.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -700,18 +700,18 @@
       "text": "If you move your pawn or rook, you lose.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -723,14 +723,14 @@
       "text": "You randomize which piece or pawn you have to move.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The randomized parameter, selection procedure, and when it changes must be supplied before translation."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -742,14 +742,14 @@
       "text": "If your opponent plays a move that has never been played before, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -761,14 +761,14 @@
       "text": "If your opponent pre-moves, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -780,14 +780,14 @@
       "text": "If an equal trade of pieces, not pawns, happens, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -799,14 +799,14 @@
       "text": "You have to move your king every time your opponent moves their queen. Also you cannot take their queen.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -818,14 +818,14 @@
       "text": "If you can't tell whether a move is a book move, best, move, excellent move, or so on, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -837,14 +837,14 @@
       "text": "You can only capture if your opponent blunders.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -856,18 +856,18 @@
       "text": "If a piece, not a pawn, changes its square color, you lose.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+          "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))"
+          "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -879,14 +879,14 @@
       "text": "If a piece or pawn gets captured, identical pieces or pawns can't move any more.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -898,18 +898,18 @@
       "text": "If a king moves, you lose. Castling doesn't count.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))"
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -921,14 +921,14 @@
       "text": "If a piece or pawn is attacked, it gets immobilized.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -940,14 +940,14 @@
       "text": "You can only make 3 best moves.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -959,18 +959,18 @@
       "text": "If a pawn only moves one square in its first move, you lose.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))"
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -982,14 +982,14 @@
       "text": "If a piece, not pawn, is sacrificed, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -1001,14 +1001,14 @@
       "text": "If a move is not very aggressive, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -1020,14 +1020,14 @@
       "text": "You need to teach your opponent how to enpassant.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1039,18 +1039,18 @@
       "text": "You can only move diagonally. Knights are fine.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1062,14 +1062,14 @@
       "text": "No one can move their queens, or eat their opponent's queen.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1081,14 +1081,14 @@
       "text": "Each series of 8 moves has to be on a unique file.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1100,14 +1100,14 @@
       "text": "If two consecutive moves of one player are of the same vector, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1119,18 +1119,18 @@
       "text": "If a piece, or pawn, lands on b4, you go back in time (you lose).",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID EQ(TO(T),b4)"
+          "CHALLENGE(FORBID(EQ(TO(T),b4)))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID EQ(TO(T),b4)"
+          "CHALLENGE(FORBID(EQ(TO(T),b4)))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1142,18 +1142,18 @@
       "text": "If a piece, or pawn, lands on the G-file, you go to jail (you lose).",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID EQ(FILE(TO(T)),G)"
+          "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID EQ(FILE(TO(T)),G)"
+          "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1165,14 +1165,14 @@
       "text": "Once you develop a piece, not pawn, you must use that piece until it gets captured.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1184,14 +1184,14 @@
       "text": "On every second move, you must move the same piece, or pawn, you moved on the previous move.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1203,14 +1203,14 @@
       "text": "If a player makes a move that undoes their previous move, the video ends.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1222,14 +1222,14 @@
       "text": "When the opponent's piece or pawn moves, you must move any pieces or pawns which has the same or more value than it.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1241,14 +1241,14 @@
       "text": "If my opponent follows my lead, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -1260,14 +1260,14 @@
       "text": "You have to pre-move every 7th move.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1279,18 +1279,18 @@
       "text": "100 rated chess, but all captures have to be within 1 square radius. Diagonal counts.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+          "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))"
+          "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1302,18 +1302,18 @@
       "text": "If a piece, not a pawn, moves only 1 square, you lose.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+          "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))"
+          "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1325,14 +1325,14 @@
       "text": "100 rated chess, but for every second your opponent spends, you spend 5.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1344,18 +1344,18 @@
       "text": "If a piece, not a pawn, moves from the king's side to the queen's side, you lose.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+          "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))"
+          "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1367,14 +1367,14 @@
       "text": "If none of my pieces, and pawns, are attacked, I lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1386,14 +1386,14 @@
       "text": "Chess, but you play against bot. Also, you have to win without losing any material.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1405,14 +1405,14 @@
       "text": "You use a random number generator for how many steps that your pieces, or pawns, have to move. Number between 1 and 5.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The randomized parameter, selection procedure, and when it changes must be supplied before translation."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -1424,14 +1424,14 @@
       "text": "You can't move a piece, not pawn, until its brother is dead.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -1443,14 +1443,14 @@
       "text": "If the opponent makes an aggressive move, you play a passive move and vice-versa.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -1462,14 +1462,14 @@
       "text": "You can only land your pieces, and pawns, on a different color square from where your opponent landed theirs.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1481,14 +1481,14 @@
       "text": "Chess, but you only have six hundred and ninety dollars, and you pay your soldiers for every moves. King: $0. Pawn: $10. Bishop: $30. Knight: $30. Rook: $50. Queen: $90.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1500,14 +1500,14 @@
       "text": "If your opponent's queen is in front of their king, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -1519,14 +1519,14 @@
       "text": "If a piece attacks three pieces or pawns at the same time, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1538,14 +1538,14 @@
       "text": "If someone loses the right to castle, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1557,14 +1557,14 @@
       "text": "If your opponent pieces, not pawns, see 20 squares or more, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1576,14 +1576,14 @@
       "text": "If the opponent rejects en passant, you lose. If possible, you must always offer an en passant.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1595,14 +1595,14 @@
       "text": "You must take if it is possible.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1614,14 +1614,14 @@
       "text": "If stockfish thinks that the game is balanced (less than 1.0 advantage to either player), you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1633,14 +1633,14 @@
       "text": "If someone lifts a rook, you show your muscles (lose).",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -1652,14 +1652,14 @@
       "text": "If a pawn dies, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1671,14 +1671,14 @@
       "text": "Chess, but you keep your king in the center (middle 4x4 squares).",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1690,14 +1690,14 @@
       "text": "If a piece, not pawn, dies, you have to draw it.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1709,14 +1709,14 @@
       "text": "You don't check until your opponent is catled, and you don't checkmate until all of their pieces are captured.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1728,14 +1728,14 @@
       "text": "If a queen lands on the A file, you do a QnA. For example, Qa6 means doing a QnA with 6 questions.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1747,18 +1747,18 @@
       "text": "If someone moves a bishop, you draw an elephant (lose).",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID EQ(TYPE(MAN(T)),BISHOP)"
+          "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID EQ(TYPE(MAN(T)),BISHOP)"
+          "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1770,14 +1770,14 @@
       "text": "You must tell your opponent when he blunders and let him keep that piece.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1789,14 +1789,14 @@
       "text": "If stockfish sees a 1.0 material advantage, you go fishing (lose).",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1808,14 +1808,14 @@
       "text": "Chess, but you have to take a pawn first, then you can take knights, then you can take bishops, continuing with rooks, queens, and finally checkmate.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1827,14 +1827,14 @@
       "text": "You can only move your king. Challenge starts on move 2.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1846,18 +1846,18 @@
       "text": "If a queen moves further than 1 square, you lose.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))"
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1869,14 +1869,14 @@
       "text": "Your opponent has to have a missed win, before you can win.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1888,18 +1888,18 @@
       "text": "Pacifist challenge: you cannot check or capture.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -1911,14 +1911,14 @@
       "text": "If anyone has a missed win, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1930,14 +1930,14 @@
       "text": "Xmas special: you give away any pieces (not pawns), when possible, but if the opponent doesn't take it, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1949,14 +1949,14 @@
       "text": "If the same piece, or pawn, captures twice, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1968,14 +1968,14 @@
       "text": "Chess but, you can only move pawns until you are checked. Additionally, you have to move pawns 2 squares forward on their first move.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -1987,18 +1987,18 @@
       "text": "If a piece, or pawn, let's their king down (gets captured with Check), Risk Astley sings \"Never Gonna Let you Down\" (you lose).",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(CAPTURE(T),CHECK(T))"
+          "CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(CAPTURE(T),CHECK(T))"
+          "CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -2010,14 +2010,14 @@
       "text": "If a pawn is stopped, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -2029,14 +2029,14 @@
       "text": "New year chess: you give away 2 pawns, 0 rooks, 2 bishops, and 2 knights, but if the opponent refuses you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2048,14 +2048,14 @@
       "text": "If a rook can move, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2067,14 +2067,14 @@
       "text": "If your king is in check and cannot move out of check, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2086,18 +2086,18 @@
       "text": "Pawns cannot capture.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -2109,14 +2109,14 @@
       "text": "If a bishop goes to a long diagonal, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -2128,14 +2128,14 @@
       "text": "Neither woman can kill, unless their man is next to them.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -2147,14 +2147,14 @@
       "text": "If a piece, not pawn, doesn't protect anything, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2166,14 +2166,14 @@
       "text": "Chess, but every time a bishUP moves, you move your king up. You cannot take your opponent's bishops.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2185,14 +2185,14 @@
       "text": "The pieces, not pawns, can only make the longest available move in that direction.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2204,14 +2204,14 @@
       "text": "Checks are forced.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2223,14 +2223,14 @@
       "text": "If a kind of piece goes extinct for one side, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2242,14 +2242,14 @@
       "text": "All pieces, and pawns, must be adjacent all the time. The first move doesn't count.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2261,14 +2261,14 @@
       "text": "If your opponent sacrifices a knight or a bishop, you lose.",
       "expected": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written."
       },
       "prediction": {
         "status": "ambiguous",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Clarify the intended meaning or missing parameter before translating."
@@ -2280,14 +2280,14 @@
       "text": "If something attacks a knight, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2299,14 +2299,14 @@
       "text": "Every time your opponent blunders a piece, not pawn, you counter-blunder back with the same valued piece.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2318,14 +2318,14 @@
       "text": "Your king is riding your opponent's horses. If they go up, your king will go up. If they go down, your king will go down.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2337,14 +2337,14 @@
       "text": "Chess, but your queen is always in the center (middle 4x4 squares). Challenge starts on move 2.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2356,14 +2356,14 @@
       "text": "Chess, but your opponent's pawns caught covid. If a piece, or pawn, is next to a pawn, it can't move anymore.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2375,14 +2375,14 @@
       "text": "If your opponent moves a piece or pawn twice in a row, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2394,14 +2394,14 @@
       "text": "You can't take the unprotected pieces and pawns.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2413,14 +2413,14 @@
       "text": "You and your opponent cannot capture a piece, or pawn, with the same kind of piece, or pawn.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2432,14 +2432,14 @@
       "text": "Your queen is blind: make sure she doesn't see any of your opponent's pieces, or pawns.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2451,14 +2451,14 @@
       "text": "You have to do en passant every 10 moves.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2470,14 +2470,14 @@
       "text": "If your pawn can move, it has to.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2489,14 +2489,14 @@
       "text": "IF a piece or pawn captures a piece of higher value, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2508,14 +2508,14 @@
       "text": "Chess, but queens are always protected. You cannot take your opponent's queen, or lose your own queen.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2527,14 +2527,14 @@
       "text": "Every third move has to be a blunder, according to Stockfish.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2546,14 +2546,14 @@
       "text": "If any piece or pawn is attacked from its back, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2565,14 +2565,14 @@
       "text": "You blunder your queen every time your opponent blunders a piece, not pawn.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2584,14 +2584,14 @@
       "text": "If you can blunder a pawn, you have to.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2603,14 +2603,14 @@
       "text": "If your opponent moves a piece, you move a pawn, and vice versa.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2622,14 +2622,14 @@
       "text": "You can't capture a piece (not pawn) the turn after it moves.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2641,14 +2641,14 @@
       "text": "You cannot capture a piece, or pawn, unless it has captured a piece, or pawn, of yours.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2660,14 +2660,14 @@
       "text": "Valentine chess, if you can feed your opponent's queen with a piece, or pawn, you have to. You cannot take your opponent's queen.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2679,14 +2679,14 @@
       "text": "You cannot checkmate until your king visits all four corners of the board.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2698,14 +2698,14 @@
       "text": "Chess, but open files and half-open files paralyze any pieces, and pawns, on that same file.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2717,14 +2717,14 @@
       "text": "The enemy queen is an ice queen. All of your pieces, or pawns, in the line of sight of the queen cannot move.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2736,14 +2736,14 @@
       "text": "Your king is a commander. You can only move something if your king can see it.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2755,14 +2755,14 @@
       "text": "Your queen has to stay next to an opponent's piece. Not pawn. Mission starts on move 5.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2774,14 +2774,14 @@
       "text": "If a protected piece, not pawn, dies, all of its protectors also have to die, as soon as possible. Only applies to your own pieces.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2793,14 +2793,14 @@
       "text": "If a queen is forked, the challenge is forked (you lose).",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2812,14 +2812,14 @@
       "text": "You do not let your opponent enter your half of the board.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2831,14 +2831,14 @@
       "text": "You must stat ein chat what your next move will be before taking your current move.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2850,14 +2850,14 @@
       "text": "If your opponent blunders a piece, not pawn, you have to undo your last move. Does not apply to the king.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2869,14 +2869,14 @@
       "text": "Any of your pieces, or pawns, who capture an enemy piece, or pawn, become heroes. If a hero dies, you lose.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2888,18 +2888,18 @@
       "text": "Chess, but centralized pieces or pawns must not get out (16 squares).",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))"
+          "CHALLENGE(FORBID(AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))"
+          "CHALLENGE(FORBID(AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -2911,14 +2911,14 @@
       "text": "Bishops must never see the same square.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2930,14 +2930,14 @@
       "text": "You haev to move your piece, not pawn, 3 times before moving another one, not pawn.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2949,14 +2949,14 @@
       "text": "You have to blunder every piece, not pawn, at least once, for the true 100-elo experience.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2968,14 +2968,14 @@
       "text": "If you can blunder any checkmate, you have to. You must play the Hyper Bongcloud opening.",
       "expected": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "Requires engine analysis or an external move-quality classification outside grammar v1."
       },
       "prediction": {
         "status": "unsupported",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [],
         "assumptions": [],
         "reason": "This restriction requires capabilities outside the current turn-local grammar."
@@ -2987,18 +2987,18 @@
       "text": "Only capture with pawns.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -3010,18 +3010,18 @@
       "text": "Pacifist: cannot check or capture.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -3033,18 +3033,18 @@
       "text": "Your pawns cannot capture.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -3056,18 +3056,18 @@
       "text": "Your pieces cannot land on the a-file.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -3079,18 +3079,18 @@
       "text": "Your pieces can only move diagonally.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))"
         ],
         "assumptions": [],
         "reason": ""
@@ -3102,18 +3102,18 @@
       "text": "You cannot capture on odd-numbered ranks.",
       "expected": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
         ],
         "assumptions": [],
         "reason": ""
       },
       "prediction": {
         "status": "translated",
-        "grammar_version": "1.0.0",
+        "grammar_version": "1.1.0",
         "rules": [
-          "FORBID AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))"
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))"
         ],
         "assumptions": [],
         "reason": ""

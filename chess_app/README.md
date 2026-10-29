@@ -10,7 +10,7 @@ from chess_app.agents import RandomAgent
 from chess_app.core import ChessGame
 
 game = ChessGame(
-    "FORBID AND(EQ(ACTOR(T), SELF), CAPTURE(T))",
+    "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
     challenged_color=chess.WHITE,
 )
 white = RandomAgent()

@@ -25,9 +25,9 @@ on this machine; it does not modify the existing ignored virtual environment.
 The three reference outputs, with whitespace normalized, are:
 
 ```text
-FORBID AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))
-FORBID AND(EQ(ACTOR(T),SELF),AND(NEQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))
-FORBID AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NEQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))))
+CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))
 ```
 
 Notice the `EQ` versus `NEQ` difference: preventing pawn captures and allowing

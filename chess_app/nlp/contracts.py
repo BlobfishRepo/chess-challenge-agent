@@ -9,10 +9,10 @@ import math
 import re
 from typing import Any
 
-from chess_app.grammar import FunctionCall, Literal, Rule, Symbol, parse_rule, validate_rule
+from chess_app.grammar import Challenge, challenge_text, parse_challenge, validate_challenge
 
-GRAMMAR_VERSION = "1.0.0"
-PIPELINE_VERSION = 1
+GRAMMAR_VERSION = "1.1.0"
+PIPELINE_VERSION = 2
 # Matches the existing PPO observation contract; NLP does not import the RL stack.
 MAX_GRAMMAR_BYTES = 512
 STATUSES = {"translated", "ambiguous", "unsupported"}
@@ -25,25 +25,6 @@ def normalize_text(text: str) -> str:
 def text_hash(text: str) -> str:
     """Hash the exact source text, so edits invalidate annotations."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def expression_text(node: Any) -> str:
-    if isinstance(node, Symbol):
-        return node.name
-    if isinstance(node, Literal):
-        if isinstance(node.value, float) and not math.isfinite(node.value):
-            raise ValueError("Grammar numbers must be finite")
-        rendered = str(node.value)
-        if isinstance(node.value, float) and "e" in rendered.lower():
-            raise ValueError("Grammar numbers must serialize without exponent notation")
-        return rendered
-    if isinstance(node, FunctionCall):
-        return node.name + "(" + ",".join(expression_text(arg) for arg in node.args) + ")"
-    raise ValueError(f"Unsupported grammar node: {type(node).__name__}")
-
-
-def rule_text(rule: Rule) -> str:
-    return rule.kind + " " + expression_text(rule.expression)
 
 
 @dataclass(frozen=True)
@@ -66,11 +47,11 @@ class TranslationResult:
             if not isinstance(value, tuple) or any(not isinstance(item, str) for item in value):
                 raise ValueError(f"{name} must be a tuple of strings")
         if self.status == "translated":
-            if not self.rules:
-                raise ValueError("A translated restriction must contain at least one FORBID rule")
-            compiled = tuple(validate_rule(parse_rule(text)) for text in self.rules)
-            canonical = tuple(rule_text(rule) for rule in compiled)
-            if len("\n".join(canonical).encode("ascii")) > MAX_GRAMMAR_BYTES:
+            if len(self.rules) != 1:
+                raise ValueError("A translated result must contain exactly one CHALLENGE(...) grammar string")
+            compiled = validate_challenge(parse_challenge(self.rules[0]))
+            canonical = (challenge_text(compiled),)
+            if len(canonical[0].encode("ascii")) > MAX_GRAMMAR_BYTES:
                 raise ValueError(f"Grammar exceeds the {MAX_GRAMMAR_BYTES}-byte PPO limit")
             object.__setattr__(self, "rules", canonical)
         elif self.rules or self.assumptions or not self.reason.strip():
@@ -78,12 +59,12 @@ class TranslationResult:
 
     @property
     def grammar(self) -> str:
-        return "\n".join(self.rules)
+        return self.rules[0] if self.rules else ""
 
-    def compile(self) -> tuple[Rule, ...]:
+    def compile(self) -> Challenge:
         if self.status != "translated":
             raise ValueError(f"Cannot compile a {self.status} result")
-        return tuple(validate_rule(parse_rule(text)) for text in self.rules)
+        return validate_challenge(parse_challenge(self.grammar))
 
     def to_dict(self) -> dict[str, Any]:
         return {"status": self.status, "grammar_version": self.grammar_version,
@@ -109,15 +90,15 @@ def model_target(result: TranslationResult) -> str:
 
 
 def parse_model_output(text: str) -> TranslationResult:
-    # Tokenizers may normalize newlines. FORBID still delimits individual rules.
+    # Tokenizers may normalize whitespace; the parser still requires CHALLENGE(...).
     match = re.fullmatch(r"\s*(TRANSLATED|AMBIGUOUS|UNSUPPORTED)\s+(.+?)\s*", text, re.DOTALL)
     if not match:
         raise ValueError("Model output must start with TRANSLATED, AMBIGUOUS, or UNSUPPORTED")
     status, body = match.group(1).lower(), match.group(2)
     if status == "translated":
         from chess_app.grammar import parse_challenge, validate_challenge
-        rules = validate_challenge(parse_challenge(body))
-        return TranslationResult(status, tuple(rule_text(rule) for rule in rules))
+        challenge = validate_challenge(parse_challenge(body))
+        return TranslationResult(status, (challenge_text(challenge),))
     return TranslationResult(status, reason=body)
 
 

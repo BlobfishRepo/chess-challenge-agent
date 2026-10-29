@@ -162,7 +162,7 @@ from chess_app.agents.ppo_agent import PPOAgent
 from chess_app.core import ChessGame
 
 game = ChessGame(
-    "FORBID AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN))",
+    "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN))))",
     challenged_color=chess.WHITE,
 )
 agent = PPOAgent.load("runs/first-agent/final_model.zip")

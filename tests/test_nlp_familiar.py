@@ -25,7 +25,7 @@ def test_familiar_wording_is_disjoint_and_covers_the_same_starter_reference_mean
 
 
 def test_known_rule_catalogue_keeps_rejection_classes_and_validates_targets():
-    targets = [TranslationResult("translated", ("FORBID CAPTURE(T)",)).to_dict(),
+    targets = [TranslationResult("translated", ("CHALLENGE(FORBID(CAPTURE(T)))",)).to_dict(),
                TranslationResult("ambiguous", reason="Missing context").to_dict(),
                TranslationResult("unsupported", reason="Requires history").to_dict()]
     data = {"pipeline_version": PIPELINE_VERSION, "grammar_version": GRAMMAR_VERSION, "targets": targets}

@@ -60,7 +60,7 @@ NOTES = {
     1: "Display changes are not loss predicates, and 5D chess changes standard legality. No FORBID approximation.",
     3: "No actor guard: either player's non-pawn unit landing on file A causes SELF to lose.",
     13: "Do not reuse the user's destination-rank example as the label for this captured-square wording.",
-    19: "FORBID NOT(CAPTURE(T)) would wrongly lose when no capture exists. Conditional forced captures need alternative-move queries.",
+    19: "CHALLENGE(FORBID(NOT(CAPTURE(T)) would wrongly lose when no capture exists. Conditional forced captures need alternative-move queries.))",
     29: "Define whether 'over the middle' means entering a half, crossing a boundary, or visiting a central region.",
     48: "Only non-pawns, both actors. Queenside castling also changes the rook's square color (A->D), although the king keeps its color; that secondary movement is included. Kingside castling preserves both colors.",
     53: "In standard chess, pawns cannot return to their initial rank. Direction-sensitive rank 2->3 or 7->6 identifies a one-square first move, including a first capture. Rank 7->8 White and 2->1 Black promotions are not first moves.",
@@ -75,7 +75,7 @@ NOTES = {
     94: "The explicit '(lose)' is executable: either player's bishop move triggers SELF's loss.",
     106: "A legal capture that gives check triggers the loss, including en passant discovered checks and capture-promotions.",
     111: "Canonical repo/attachment wording is global. The user's 'Your pawns' variant is a separate SELF-only example.",
-    118: "FORBID NOT(CHECK(T)) would incorrectly require check even when no checking move exists.",
+    118: "CHALLENGE(FORBID(NOT(CHECK(T)) would incorrectly require check even when no checking move exists.))",
     152: "A general SELF-relative half-board/occupancy rule needs a player-color or board-perspective predicate. Do not assume SELF is White or substitute a weaker crossing-only interpretation.",
     156: "Centralized means currently in the middle 4x4 (files C-F, ranks 3-6). A move from inside to outside loses; a move entering the region is allowed. No persistent identity predicate is needed for this boundary condition.",
 }
@@ -142,7 +142,7 @@ def reference(key: str) -> TranslationResult:
     conditions = rules[key]
     if actor:
         conditions = [f"EQ(ACTOR(T),{actor})"] + conditions
-    return TranslationResult("translated", ("FORBID " + _and(*conditions),))
+    return TranslationResult("translated", ("CHALLENGE(FORBID(" + _and(*conditions) + "))",))
 
 
 def independent_violation(key: str, board: chess.Board, move: chess.Move, self_color: bool) -> bool:

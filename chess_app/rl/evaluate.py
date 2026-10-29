@@ -81,7 +81,7 @@ def add_game_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--challenge", action="append", choices=sorted(PRESETS),
                         help="Repeat to sample multiple presets; default: no_queen.")
     parser.add_argument("--rules-file", type=Path, action="append",
-                        help="UTF-8 file of FORBID rules, treated as one challenge; repeat for multiple files.")
+                        help="UTF-8 file containing one canonical CHALLENGE(...); repeat for multiple files.")
     parser.add_argument("--color", choices=("white", "black", "random"), default="random",
                         help="Learner color; evaluation alternates colors when random.")
     parser.add_argument("--opponent", choices=("random", "material"), default="random")

@@ -76,7 +76,7 @@ def test_training_never_truncates_or_changes_target_meaning(tmp_path):
     assert batch["input_ids"].shape[0] == 2
     assert batch["labels"].shape[0] == 2
     # A target token absent from the tokenizer must fail before any optimizer step.
-    rows[0]["target"]["rules"] = ["FORBID EQ(FROM(T), h8)"]
+    rows[0]["target"]["rules"] = ["CHALLENGE(FORBID(EQ(FROM(T), h8)))"]
     with pytest.raises(ValueError, match="Unknown target"):
         tokenize_examples(rows, tokenizer, 256, 256)
 

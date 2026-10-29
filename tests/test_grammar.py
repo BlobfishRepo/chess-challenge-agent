@@ -16,7 +16,7 @@ def context(fen: str, uci: str, self_color=chess.WHITE) -> EvaluationContext:
 
 
 def expression(source: str):
-    return parse_rule("FORBID " + source).expression
+    return parse_rule(f"FORBID({source})").expression
 
 
 def value(source: str, ctx: EvaluationContext):
@@ -24,22 +24,24 @@ def value(source: str, ctx: EvaluationContext):
 
 
 def test_ast_is_immutable_and_structural():
-    rule = Rule("FORBID", FunctionCall("CAPTURE", (Symbol("T"),)))
-    assert rule == parse_rule("FORBID CAPTURE(T)")
+    rule = Rule("FORBID", (FunctionCall("CAPTURE", (Symbol("T"),)),))
+    assert rule == parse_rule("FORBID(CAPTURE(T))")
     with pytest.raises(Exception):
         rule.kind = "OTHER"
 
 
 def test_parser_multiple_rules_numbers_whitespace_and_errors():
-    rules = parse_challenge("\n FORBID CAPTURE(\n T)\nFORBID GT(ABS(-2.5), 2) \n")
-    assert len(rules) == 2
-    assert rules[1].expression.args[0].args[0] == Literal(-2.5)
+    challenge = parse_challenge("CHALLENGE(FORBID(CAPTURE(T)),FORBID(GT(ABS(-2.5),2)))")
+    assert len(challenge.rules) == 2
+    assert challenge.rules[1].expression.args[0].args[0] == Literal(-2.5)
+    with pytest.raises(ParseError, match="CHALLENGE"):
+        parse_challenge("FORBID(CAPTURE(T))")
     with pytest.raises(ParseError, match="trailing"):
-        parse_rule("FORBID CAPTURE(T) junk")
+        parse_rule("FORBID(CAPTURE(T)) junk")
     with pytest.raises(ParseError, match="expected '\\)'"):
-        parse_rule("FORBID CAPTURE(T")
+        parse_rule("FORBID(CAPTURE(T)")
     with pytest.raises(ParseError, match="nesting"):
-        parse_rule("FORBID NOT(NOT(NOT(CAPTURE(T))))", max_depth=2)
+        parse_rule("FORBID(NOT(NOT(NOT(CAPTURE(T)))))", max_depth=2)
 
 
 @pytest.mark.parametrize("source", [
@@ -47,7 +49,7 @@ def test_parser_multiple_rules_numbers_whitespace_and_errors():
     "IN(TYPE(MAN(T)), PIECE)", "AND(CAPTURE(T), NOT(CHECK(T)))",
 ])
 def test_valid_rules(source):
-    assert validate_rule(parse_rule("FORBID " + source))
+    assert validate_rule(parse_rule(f"FORBID({source})"))
 
 
 @pytest.mark.parametrize(("source", "message"), [
@@ -62,7 +64,7 @@ def test_valid_rules(source):
 ])
 def test_invalid_rules(source, message):
     with pytest.raises(ValidationError, match=message):
-        validate_rule(parse_rule("FORBID " + source))
+        validate_rule(parse_rule(f"FORBID({source})"))
 
 
 def test_literal_and_symbol_types():

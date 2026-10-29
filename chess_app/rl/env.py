@@ -91,7 +91,7 @@ class ChallengeChessEnv(gym.Env):
         self.learner_steps = 0
         self._violation_actor: str | None = None
         self._done = True
-        self._game = ChessGame(self.challenge.rules, self.learner_color, self.initial_fen)
+        self._game = ChessGame(self.challenge.challenge, self.learner_color, self.initial_fen)
         self._opponent = self._custom_opponent or make_opponent(
             self.opponent_kind, int(self.np_random.integers(2**31)),
         )
