@@ -1,0 +1,1229 @@
+[
+  {
+    "example_id": "synthetic:0499617e1775e2a7a735",
+    "group_id": "meaning:611134f76b8e5435",
+    "meaning_id": "meaning:611134f76b8e5435",
+    "text": "The challenge fails whenever this is true: your opponent moves a bishop.",
+    "text_sha256": "606593cfadf4e0ad4a62e3c12a5f57e4a7fdd1589e294d9f14f68e5b6e35156e",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece",
+      "seed": 2026,
+      "target_index": 32,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:062b737adf1d3445baba",
+    "group_id": "meaning:5ecd2962004e2b5f",
+    "meaning_id": "meaning:5ecd2962004e2b5f",
+    "text": "Formal challenge requirement: Before the condition “your opponent moves a bishop” is allowed, “your opponent finishes a move on rank 8” must have occurred on an earlier individual turn; the later event is not required.",
+    "text_sha256": "094128a46ebdd7c7024c843a7a795f2876496916764371280ab97e7388020324",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),8)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "before:actor_rank+actor_piece",
+      "seed": 2026,
+      "target_index": 26,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "BEFORE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "RANK",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "OPP",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "BEFORE|ACTOR+AND+EQ+MAN+RANK+TO+TYPE",
+      "structure_signature": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#)),AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+OPP+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:12478e6d7c08deca4627"
+  },
+  {
+    "example_id": "synthetic:0a3f1c33c75a8ca48e7c",
+    "group_id": "meaning:d695f37f04bce1bb",
+    "meaning_id": "meaning:d695f37f04bce1bb",
+    "text": "Formal challenge requirement: The challenge fails whenever this is true: (you have at least 4 kings after the turn) or (you have at least 1 knight after the turn).",
+    "text_sha256": "e160e8f547e2f69a941275a4a95a386c5faad3feada693eaef2c4706b27bc712",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(OR(GTE(COUNT_MANS(SELF,KING),4),GTE(COUNT_MANS(SELF,KNIGHT),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:logical_or:board_count+board_count",
+      "seed": 2026,
+      "target_index": 41,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "COUNT_MANS",
+        "GTE",
+        "OR"
+      ],
+      "parameters": [
+        "KING",
+        "KNIGHT",
+        "SELF",
+        "1",
+        "4"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|COUNT_MANS+GTE+OR",
+      "structure_signature": "CHALLENGE(FORBID(OR(GTE(COUNT_MANS(PARAM,PARAM),#),GTE(COUNT_MANS(PARAM,PARAM),#))))",
+      "parameter_signature": "KING+KNIGHT+SELF+1+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:fecdf6410c34c5d688ce"
+  },
+  {
+    "example_id": "synthetic:0fd592d08aa2fd6342ff",
+    "group_id": "meaning:a7c38bf80713a9ab",
+    "meaning_id": "meaning:a7c38bf80713a9ab",
+    "text": "The challenge fails whenever this is true: your opponent finishes a move on rank 2.",
+    "text_sha256": "0f3944cb6fff5f0c46c72a227221bfaf7e4707324feb68de13afe14d9fa90002",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_rank",
+      "seed": 2026,
+      "target_index": 29,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+RANK+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:12478e6d7c08deca4627",
+    "group_id": "meaning:5ecd2962004e2b5f",
+    "meaning_id": "meaning:5ecd2962004e2b5f",
+    "text": "Before the condition “your opponent moves a bishop” is allowed, “your opponent finishes a move on rank 8” must have occurred on an earlier individual turn; the later event is not required.",
+    "text_sha256": "1b85cdb2724c7211cf099a521f0a7c0059ecccd2d7b8d54ffa6e47e75956b00e",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),8)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "before:actor_rank+actor_piece",
+      "seed": 2026,
+      "target_index": 26,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "BEFORE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "RANK",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "OPP",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "BEFORE|ACTOR+AND+EQ+MAN+RANK+TO+TYPE",
+      "structure_signature": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#)),AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+OPP+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:1d8cd8989fcffe18cd7a",
+    "group_id": "meaning:f5da44f679360474",
+    "meaning_id": "meaning:f5da44f679360474",
+    "text": "Required: Whenever “(you have at least 4 rooks after the turn) or (you give check)” becomes true, “you capture with a bishop” must become true within the following 8 individual plies, excluding the triggering ply.",
+    "text_sha256": "d2d24f3a6717912ccbe2deb1272d81b12badd3542e0fb8e6a2c4d3e6287f7cd5",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(8,OR(GTE(COUNT_MANS(SELF,ROOK),4),AND(EQ(ACTOR(T),SELF),CHECK(T))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:logical_or:board_count+actor_check+actor_piece_capture",
+      "seed": 2026,
+      "target_index": 33,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CHECK",
+        "COUNT_MANS",
+        "EQ",
+        "GTE",
+        "MAN",
+        "OR",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "ROOK",
+        "SELF",
+        "4",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+CAPTURE+CHECK+COUNT_MANS+EQ+GTE+MAN+OR+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,OR(GTE(COUNT_MANS(PARAM,PARAM),#),AND(EQ(ACTOR(T),PARAM),CHECK(T))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+ROOK+SELF+4+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:8f8bc9d743be15d4d20b"
+  },
+  {
+    "example_id": "synthetic:20133b350240452bd499",
+    "group_id": "meaning:5ecd2962004e2b5f",
+    "meaning_id": "meaning:5ecd2962004e2b5f",
+    "text": "Required: Before the condition “your opponent moves a bishop” is allowed, “your opponent finishes a move on rank 8” must have occurred on an earlier individual turn; the later event is not required.",
+    "text_sha256": "19e54c805d7f0c76220ef6456d19853d2be5b821edb384db6290768953593639",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),8)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "before:actor_rank+actor_piece",
+      "seed": 2026,
+      "target_index": 26,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "BEFORE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "RANK",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "OPP",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "BEFORE|ACTOR+AND+EQ+MAN+RANK+TO+TYPE",
+      "structure_signature": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#)),AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+OPP+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:12478e6d7c08deca4627"
+  },
+  {
+    "example_id": "synthetic:278ddb8e7ad8d5233c3f",
+    "group_id": "meaning:168ead34f7eba7e8",
+    "meaning_id": "meaning:168ead34f7eba7e8",
+    "text": "Required: The following event or state is forbidden: you move to g1.",
+    "text_sha256": "6545f3a45923c3663115f9eb6a9de9875397c89e3bf020eaf8620d9e38bc7a3c",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TO(T),g1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_destination",
+      "seed": 2026,
+      "target_index": 38,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "g1"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "SELF+g1"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:ac56a96778b518f8e130"
+  },
+  {
+    "example_id": "synthetic:3e128bdeeed2410ce589",
+    "group_id": "meaning:a3c9a752c8276973",
+    "meaning_id": "meaning:a3c9a752c8276973",
+    "text": "Formal challenge requirement: The challenge fails whenever this is true: your opponent moves to g6.",
+    "text_sha256": "d191475cc4a957a5f4b9e05b3e5b28fdaa5d0d1b3a6812c17255f11b4514220b",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TO(T),g6))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_destination",
+      "seed": 2026,
+      "target_index": 15,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "g6"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "OPP+g6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:69ee19af6b5482006c7e"
+  },
+  {
+    "example_id": "synthetic:5c2eab7c10fdf2ac375b",
+    "group_id": "meaning:f5da44f679360474",
+    "meaning_id": "meaning:f5da44f679360474",
+    "text": "Formal challenge requirement: Whenever “(you have at least 4 rooks after the turn) or (you give check)” becomes true, “you capture with a bishop” must become true within the following 8 individual plies, excluding the triggering ply.",
+    "text_sha256": "fe406916a71b273851b03ec78ac0a3d0dfe65359d5993763afca5ab606eaeb65",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(8,OR(GTE(COUNT_MANS(SELF,ROOK),4),AND(EQ(ACTOR(T),SELF),CHECK(T))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:logical_or:board_count+actor_check+actor_piece_capture",
+      "seed": 2026,
+      "target_index": 33,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CHECK",
+        "COUNT_MANS",
+        "EQ",
+        "GTE",
+        "MAN",
+        "OR",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "ROOK",
+        "SELF",
+        "4",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+CAPTURE+CHECK+COUNT_MANS+EQ+GTE+MAN+OR+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,OR(GTE(COUNT_MANS(PARAM,PARAM),#),AND(EQ(ACTOR(T),PARAM),CHECK(T))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+ROOK+SELF+4+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:8f8bc9d743be15d4d20b"
+  },
+  {
+    "example_id": "synthetic:5f3a3d89eaf88b3d2830",
+    "group_id": "meaning:611134f76b8e5435",
+    "meaning_id": "meaning:611134f76b8e5435",
+    "text": "Required: The following event or state is forbidden: your opponent moves a bishop.",
+    "text_sha256": "2e568a269dea194300bff36cf7365c721fcb56e996c4eb09ff0320bce86f7433",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece",
+      "seed": 2026,
+      "target_index": 32,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:0499617e1775e2a7a735"
+  },
+  {
+    "example_id": "synthetic:69ee19af6b5482006c7e",
+    "group_id": "meaning:a3c9a752c8276973",
+    "meaning_id": "meaning:a3c9a752c8276973",
+    "text": "The challenge fails whenever this is true: your opponent moves to g6.",
+    "text_sha256": "f8bcb7c7425379b90a3dd99065b604ccc5e098eb88dfb8a75cd341af496937c3",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TO(T),g6))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_destination",
+      "seed": 2026,
+      "target_index": 15,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "g6"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "OPP+g6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:89677a895deaca83eadf",
+    "group_id": "meaning:a3c9a752c8276973",
+    "meaning_id": "meaning:a3c9a752c8276973",
+    "text": "Required: The following event or state is forbidden: your opponent moves to g6.",
+    "text_sha256": "2ea9e9a1792a1c5b0ed18625c07a373a5ef9ddd438cac3cae5d06ed4735bab99",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TO(T),g6))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_destination",
+      "seed": 2026,
+      "target_index": 15,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "g6"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "OPP+g6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:69ee19af6b5482006c7e"
+  },
+  {
+    "example_id": "synthetic:8f8bc9d743be15d4d20b",
+    "group_id": "meaning:f5da44f679360474",
+    "meaning_id": "meaning:f5da44f679360474",
+    "text": "Whenever “(you have at least 4 rooks after the turn) or (you give check)” becomes true, “you capture with a bishop” must become true within the following 8 individual plies, excluding the triggering ply.",
+    "text_sha256": "368680a3a98bb75de509dbe93c7410eea9b4dc4ee7b14662d8fe03dfef647edd",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(8,OR(GTE(COUNT_MANS(SELF,ROOK),4),AND(EQ(ACTOR(T),SELF),CHECK(T))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:logical_or:board_count+actor_check+actor_piece_capture",
+      "seed": 2026,
+      "target_index": 33,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CHECK",
+        "COUNT_MANS",
+        "EQ",
+        "GTE",
+        "MAN",
+        "OR",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "ROOK",
+        "SELF",
+        "4",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+CAPTURE+CHECK+COUNT_MANS+EQ+GTE+MAN+OR+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,OR(GTE(COUNT_MANS(PARAM,PARAM),#),AND(EQ(ACTOR(T),PARAM),CHECK(T))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+ROOK+SELF+4+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:ac56a96778b518f8e130",
+    "group_id": "meaning:168ead34f7eba7e8",
+    "meaning_id": "meaning:168ead34f7eba7e8",
+    "text": "The challenge fails whenever this is true: you move to g1.",
+    "text_sha256": "42c5079a1047cef60da28665213df229b08ce1daf3c19bfcbed882fa92fc65e4",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TO(T),g1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_destination",
+      "seed": 2026,
+      "target_index": 38,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "g1"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "SELF+g1"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:c0f078810889815d4787",
+    "group_id": "meaning:611134f76b8e5435",
+    "meaning_id": "meaning:611134f76b8e5435",
+    "text": "Formal challenge requirement: The challenge fails whenever this is true: your opponent moves a bishop.",
+    "text_sha256": "1f9543d6935ed2980c038f6502b511430ede294bde404e7981e3543176c04db5",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece",
+      "seed": 2026,
+      "target_index": 32,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "BISHOP",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "BISHOP+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:0499617e1775e2a7a735"
+  },
+  {
+    "example_id": "synthetic:cf6ed4828e29092eddd1",
+    "group_id": "meaning:168ead34f7eba7e8",
+    "meaning_id": "meaning:168ead34f7eba7e8",
+    "text": "Formal challenge requirement: The challenge fails whenever this is true: you move to g1.",
+    "text_sha256": "86dbb831b0ad1af7bc463b16f29e267dffd4b21c331005b057a49164f4e38f39",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TO(T),g1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_destination",
+      "seed": 2026,
+      "target_index": 38,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "g1"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "SELF+g1"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:ac56a96778b518f8e130"
+  },
+  {
+    "example_id": "synthetic:d971a3a4a42c9d6c5a54",
+    "group_id": "meaning:a7c38bf80713a9ab",
+    "meaning_id": "meaning:a7c38bf80713a9ab",
+    "text": "Formal challenge requirement: The challenge fails whenever this is true: your opponent finishes a move on rank 2.",
+    "text_sha256": "f0f7768f6687173257cdcb8bc077d177dc71bb56ec4d66e873fbb00c89085025",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_rank",
+      "seed": 2026,
+      "target_index": 29,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+RANK+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:0fd592d08aa2fd6342ff"
+  },
+  {
+    "example_id": "synthetic:e1b50c58d835ecf50e78",
+    "group_id": "meaning:a7c38bf80713a9ab",
+    "meaning_id": "meaning:a7c38bf80713a9ab",
+    "text": "Required: The following event or state is forbidden: your opponent finishes a move on rank 2.",
+    "text_sha256": "eb1f5d56e051a419e71fe797a3ea10f98a81d776dc80979bb52a592ca4ac76e5",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_rank",
+      "seed": 2026,
+      "target_index": 29,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+RANK+TO",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:0fd592d08aa2fd6342ff"
+  },
+  {
+    "example_id": "synthetic:fc7f46f7e896aeed56ca",
+    "group_id": "meaning:d695f37f04bce1bb",
+    "meaning_id": "meaning:d695f37f04bce1bb",
+    "text": "Required: The following event or state is forbidden: (you have at least 4 kings after the turn) or (you have at least 1 knight after the turn).",
+    "text_sha256": "f9b2a46eccef3465eca138d787bec35f55a830d6a0a51d8d47c32e879014a0d3",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(OR(GTE(COUNT_MANS(SELF,KING),4),GTE(COUNT_MANS(SELF,KNIGHT),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:logical_or:board_count+board_count",
+      "seed": 2026,
+      "target_index": 41,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "COUNT_MANS",
+        "GTE",
+        "OR"
+      ],
+      "parameters": [
+        "KING",
+        "KNIGHT",
+        "SELF",
+        "1",
+        "4"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|COUNT_MANS+GTE+OR",
+      "structure_signature": "CHALLENGE(FORBID(OR(GTE(COUNT_MANS(PARAM,PARAM),#),GTE(COUNT_MANS(PARAM,PARAM),#))))",
+      "parameter_signature": "KING+KNIGHT+SELF+1+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:fecdf6410c34c5d688ce"
+  },
+  {
+    "example_id": "synthetic:fecdf6410c34c5d688ce",
+    "group_id": "meaning:d695f37f04bce1bb",
+    "meaning_id": "meaning:d695f37f04bce1bb",
+    "text": "The challenge fails whenever this is true: (you have at least 4 kings after the turn) or (you have at least 1 knight after the turn).",
+    "text_sha256": "07f51454af8e3d971f0b21966f5b4032c6502b98e006a77cb0caded147b05d58",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(OR(GTE(COUNT_MANS(SELF,KING),4),GTE(COUNT_MANS(SELF,KNIGHT),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:logical_or:board_count+board_count",
+      "seed": 2026,
+      "target_index": 41,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "COUNT_MANS",
+        "GTE",
+        "OR"
+      ],
+      "parameters": [
+        "KING",
+        "KNIGHT",
+        "SELF",
+        "1",
+        "4"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|COUNT_MANS+GTE+OR",
+      "structure_signature": "CHALLENGE(FORBID(OR(GTE(COUNT_MANS(PARAM,PARAM),#),GTE(COUNT_MANS(PARAM,PARAM),#))))",
+      "parameter_signature": "KING+KNIGHT+SELF+1+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  }
+]

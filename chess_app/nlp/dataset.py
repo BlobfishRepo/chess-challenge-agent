@@ -90,6 +90,23 @@ def validate_example(row: Any) -> dict:
             raise ValueError("Agent labels require an explicit input origin")
         if row["annotation_origin"] == "agent_paraphrase" and not row.get("parent_example_id"):
             raise ValueError("Agent paraphrases require parent provenance")
+    elif row["provenance"] == "deterministic_synthetic":
+        if row["review_status"] != "machine_checked" or row.get("human_reviewed") is not False:
+            raise ValueError("Synthetic examples must remain machine_checked and not human reviewed")
+        if row.get("source_category") != "deterministic_synthetic":
+            raise ValueError("Synthetic examples require explicit source_category")
+        generation = row.get("generation")
+        validation = row.get("validation")
+        if not isinstance(generation, dict) or not isinstance(generation.get("recipe_id"), str):
+            raise ValueError("Synthetic examples require generation recipe provenance")
+        if not isinstance(validation, dict) or validation.get("level") not in {
+                "structural", "semantic_sanity", "evaluator_fixture", "human_reviewed"}:
+            raise ValueError("Synthetic examples require an explicit validation level")
+    elif row["provenance"] == "external_paraphrase":
+        if row["review_status"] != "machine_checked" or row.get("human_reviewed") is not False:
+            raise ValueError("External paraphrases must remain unreviewed")
+        if row.get("source_category") != "external_unverified_paraphrase" or not row.get("parent_example_id"):
+            raise ValueError("External paraphrases require source category and parent provenance")
     else:
         raise ValueError("Unknown example provenance")
     target = TranslationResult.from_dict(row.get("target"))
@@ -99,9 +116,12 @@ def validate_example(row: Any) -> dict:
     if not isinstance(fixtures, list):
         raise ValueError("fixtures must be an array")
     if target.status == "translated":
-        if {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
+        synthetic = row["provenance"] in {"deterministic_synthetic", "external_paraphrase"}
+        if not synthetic and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
             raise ValueError("Translated labels require both violating and allowed fixtures")
         rules = target.compile()
+        if synthetic and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
+            raise ValueError("Synthetic fixture verification requires both violating and allowed cases")
         for case in fixtures:
             board, move, color = validate_fixture(case)
             actual = evaluate_challenge(rules, EvaluationContext(board, move, color)).violated
@@ -224,6 +244,9 @@ def prepare_dataset(rows: list[dict], output: Path, seed: int = 0, sources: Path
 
 def load_prepared(path: Path) -> tuple[dict, dict[str, list[dict]]]:
     manifest = read_json(path / "manifest.json")
+    if str(manifest.get("protocol", "")).startswith("synthetic_"):
+        from chess_app.nlp.synthetic import load_synthetic_prepared
+        return load_synthetic_prepared(path, manifest)
     if manifest.get("pipeline_version") != PIPELINE_VERSION or manifest.get("grammar_version") != GRAMMAR_VERSION:
         raise ValueError("Incompatible dataset version")
     splits = {name: read_json(path / f"{name}.json") for name in ("train", "validation", "test")}

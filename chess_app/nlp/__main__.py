@@ -42,6 +42,17 @@ def _add_backend(parser):
     parser.add_argument("--torch-threads", type=int, default=1)
 
 
+def _synthetic_rows(path: Path) -> list[dict]:
+    if path.is_dir():
+        examples = path / "examples.json"
+        if examples.is_file(): return read_json(examples)
+        rows = []
+        for name in ("train", "validation", "test"):
+            rows.extend(read_json(path / f"{name}.json"))
+        return rows
+    return read_json(path)
+
+
 def approve_label(queue: Path, example_id: str, result_path: Path, reviewer: str,
                   group: str, fixtures: Path | None, previous: Path | None, sources: Path) -> list[dict]:
     pending = read_json(queue)
@@ -147,9 +158,68 @@ def main(argv: list[str] | None = None) -> int:
     export.add_argument("--text", required=True)
     export.add_argument("--reviewer", required=True)
     export.add_argument("--output", type=Path, required=True)
+    generate = commands.add_parser("generate-synthetic", help="Generate deterministic Grammar v1.1 synthetic examples")
+    generate.add_argument("--config", type=Path)
+    generate.add_argument("--count", type=int)
+    generate.add_argument("--seed", type=int)
+    generate.add_argument("--paraphrases-per-target", type=int)
+    generate.add_argument("--max-expression-depth", type=int)
+    generate.add_argument("--max-rule-count", type=int)
+    generate.add_argument("--tiers", help="Comma-separated complexity tiers, e.g. 1,2,3,4")
+    generate.add_argument("--rule-families", help="Comma-separated top-level rule names")
+    generate.add_argument("--output", type=Path)
+    generate.add_argument("--dry-run", action="store_true", help="Validate and preview without writing files")
+    validate_data = commands.add_parser("validate-dataset", help="Validate generated examples and report coverage")
+    validate_data.add_argument("--input", type=Path, required=True)
+    validate_data.add_argument("--output", type=Path)
+    split_data = commands.add_parser("split-dataset", help="Create controlled synthetic train/validation/test splits")
+    split_data.add_argument("--input", type=Path, required=True)
+    split_data.add_argument("--protocol", choices=("unseen-wording", "unseen-parameters", "unseen-combinations", "unseen-structures"), required=True)
+    split_data.add_argument("--seed", type=int, default=2026)
+    split_data.add_argument("--output", type=Path, required=True)
+    data_report = commands.add_parser("dataset-report", help="Report coverage for generated examples")
+    data_report.add_argument("--input", type=Path, required=True)
+    data_report.add_argument("--output", type=Path)
+    inspect_data = commands.add_parser("inspect-dataset", help="Print a deterministic sample of generated examples")
+    inspect_data.add_argument("--input", type=Path, required=True)
+    inspect_data.add_argument("--limit", type=int, default=5)
     args = parser.parse_args(argv)
     try:
-        if args.command == "audit":
+        if args.command == "generate-synthetic":
+            from chess_app.nlp.synthetic import SyntheticConfig, generate_examples, coverage_report, write_generated_dataset
+            raw = read_json(args.config) if args.config else {}
+            if not isinstance(raw, dict): raise ValueError("Synthetic config must be a JSON object")
+            overrides = {name: getattr(args, name) for name in ("count", "seed", "paraphrases_per_target",
+                         "max_expression_depth", "max_rule_count") if getattr(args, name) is not None}
+            if args.tiers: overrides["tiers"] = [int(value) for value in args.tiers.split(",")]
+            if args.rule_families: overrides["rule_families"] = [value.strip().upper() for value in args.rule_families.split(",") if value.strip()]
+            config = SyntheticConfig.from_dict({**raw, **overrides})
+            if args.dry_run:
+                rows, rejected = generate_examples(config)
+                report = {"coverage": coverage_report(rows, rejected),
+                          "sample": [{"text": row["text"], "grammar": row["target"]["rules"][0]} for row in rows[:5]]}
+            else:
+                if args.output is None: raise ValueError("--output is required unless --dry-run is used")
+                report = write_generated_dataset(args.output, config)
+        elif args.command == "validate-dataset":
+            from chess_app.nlp.synthetic import validate_synthetic_rows
+            report = validate_synthetic_rows(_synthetic_rows(args.input))
+            if args.output: write_json(args.output, report)
+        elif args.command == "split-dataset":
+            from chess_app.nlp.synthetic import write_splits
+            report = write_splits(_synthetic_rows(args.input), args.output, args.protocol, args.seed)
+        elif args.command == "dataset-report":
+            from chess_app.nlp.synthetic import coverage_report, validate_synthetic_rows
+            rows = _synthetic_rows(args.input); validate_synthetic_rows(rows)
+            report = coverage_report(rows)
+            if args.output: write_json(args.output, report)
+        elif args.command == "inspect-dataset":
+            rows = _synthetic_rows(args.input)
+            if args.limit < 1: raise ValueError("--limit must be positive")
+            report = [{"example_id": row["example_id"], "tier": row.get("generation", {}).get("complexity_tier"),
+                       "text": row["text"], "grammar": TranslationResult.from_dict(row["target"]).grammar,
+                       "validation": row.get("validation")} for row in sorted(rows, key=lambda item: item["example_id"])[:args.limit]]
+        elif args.command == "audit":
             report = audit_sources(args.sources)
             if args.output:
                 write_json(args.output, report)

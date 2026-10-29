@@ -20,7 +20,9 @@ from chess_app.nlp.model import PROMPT_PREFIX, Seq2SeqTranslator, input_prompt, 
 def add_grammar_tokens(tokenizer) -> int:
     from chess_app.grammar.registry import FUNCTIONS, SYMBOL_TYPES
     from tokenizers import AddedToken
-    vocabulary = sorted(set(FUNCTIONS) | set(SYMBOL_TYPES) | {"FORBID", "TRANSLATED", "AMBIGUOUS", "UNSUPPORTED"})
+    vocabulary = sorted(set(FUNCTIONS) | set(SYMBOL_TYPES) |
+        {"CHALLENGE", "FORBID", "ACHIEVE", "AT_END", "BEFORE", "SEQUENCE", "WHEN",
+         "WITHIN", "WITHIN_AFTER", "EACH_BLOCK", "TRANSLATED", "AMBIGUOUS", "UNSUPPORTED"})
     # Single-letter symbols must not split ordinary words such as "The" or "ALLow".
     return tokenizer.add_tokens([AddedToken(token, single_word=True, normalized=False) for token in vocabulary])
 
@@ -181,6 +183,8 @@ def train(dataset: Path, output: Path, *, model_name: str = "google/flan-t5-smal
     manifest, splits = load_prepared(dataset)
     has_seeds = any(row["provenance"] == "developer_seed" for rows in splits.values() for row in rows)
     has_agent_labels = any(row["provenance"] == "agent_annotation" for rows in splits.values() for row in rows)
+    has_synthetic = any(row["provenance"] in {"deterministic_synthetic", "external_paraphrase"}
+                        for rows in splits.values() for row in rows)
     if has_agent_labels and not allow_agent_labels:
         raise ValueError("AI-authored labels are not human approvals. Pass --allow-agent-labels explicitly")
     if has_seeds and not allow_seed_data:
@@ -204,8 +208,10 @@ def train(dataset: Path, output: Path, *, model_name: str = "google/flan-t5-smal
                      "resolved_revision": getattr(model.config, "_commit_hash", None),
                      "prompt_prefix": PROMPT_PREFIX, "max_input_tokens": max_input_tokens, "max_output_tokens": max_output_tokens,
                      "epochs": epochs, "batch_size": batch_size, "learning_rate": learning_rate,
-                     "seed": seed, "device": device, "torch_threads": torch_threads, "pilot_only": has_seeds or has_agent_labels,
-                     "agent_labels": has_agent_labels, "human_reviewed": not (has_seeds or has_agent_labels),
+                     "seed": seed, "device": device, "torch_threads": torch_threads,
+                     "pilot_only": has_seeds or has_agent_labels or has_synthetic,
+                     "agent_labels": has_agent_labels, "synthetic_data": has_synthetic,
+                     "human_reviewed": not (has_seeds or has_agent_labels or has_synthetic),
                      "tokenizer_mode": tokenizer_mode, "added_tokens": added_tokens,
                      "eval_every_epochs": eval_every_epochs,
                      "python": platform.python_version(), "packages": {name: version(name) for name in ("torch", "transformers", "tokenizers")},

@@ -1,5 +1,8 @@
 # Natural language to grammar
 
+The [synthetic dataset guide](../../docs/SYNTHETIC_NLP_DATASETS.md) documents
+offline Grammar v1.1.0 generation and controlled evaluation protocols.
+
 The [full pipeline guide](../../docs/NATURAL_LANGUAGE_PIPELINE.md) covers the data
 audit, annotation workflow, dataset splits, optional model training, testing,
 and integration with challenge-aware PPO.

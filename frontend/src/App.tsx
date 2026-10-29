@@ -16,11 +16,18 @@ export default function App() {
   const [gameCount, setGameCount] = useState(8); const [maxPlies, setMaxPlies] = useState(500); const [seed, setSeed] = useState('');
   const [validity, setValidity] = useState<{valid: boolean; message: string} | null>(null);
   const [error, setError] = useState(''); const [loading, setLoading] = useState(false);
-  const refresh = async () => { const list = await api.batches(); setBatches(list); if (selected) setSelected(list.find((item) => item.id === selected.id) ?? selected); };
+  const refresh = async (preferredBatchId?: string) => {
+    const list = await api.batches();
+    setBatches(list);
+    setSelected((current) => {
+      const batchId = preferredBatchId ?? current?.id;
+      return batchId ? list.find((item) => item.id === batchId) ?? current : current;
+    });
+  };
   useEffect(() => { Promise.all([api.agents(), api.batches()]).then(([a, b]) => { setAgents(a); setBatches(b); }).catch((e) => setError(e.message)); }, []);
   useEffect(() => { if (!selected || !['queued', 'running', 'cancelling'].includes(selected.status)) return; const timer = window.setInterval(() => void refresh(), 750); return () => window.clearInterval(timer); }, [selected]);
   const validate = async () => { const result = await api.validateChallenge(challenge); setValidity({ valid: result.valid, message: result.valid ? `${result.rule_count} rule${result.rule_count === 1 ? '' : 's'} ready` : result.error ?? 'Invalid challenge' }); return result.valid; };
-  const submit = async (event: FormEvent) => { event.preventDefault(); setError(''); if (!(await validate())) return; setLoading(true); try { const batch = await api.createBatch({ challenge, challenged_color: challengedColor, white_agent: {type: whiteAgent, parameters: {}}, black_agent: {type: blackAgent, parameters: {}}, game_count: gameCount, max_plies: maxPlies, seed: seed === '' ? null : Number(seed) }); setSelected(batch); await refresh(); } catch (e) { setError((e as Error).message); } finally { setLoading(false); } };
+  const submit = async (event: FormEvent) => { event.preventDefault(); setError(''); if (!(await validate())) return; setLoading(true); try { const batch = await api.createBatch({ challenge, challenged_color: challengedColor, white_agent: {type: whiteAgent, parameters: {}}, black_agent: {type: blackAgent, parameters: {}}, game_count: gameCount, max_plies: maxPlies, seed: seed === '' ? null : Number(seed) }); setSelected(batch); await refresh(batch.id); } catch (e) { setError((e as Error).message); } finally { setLoading(false); } };
   const stats = useMemo(() => aggregate(selected?.games ?? []), [selected]);
   if (game) return <GameViewer game={game} onBack={() => setGame(null)} />;
   return <main className="page"><header className="masthead"><div className="brand-mark">♞</div><div><span className="eyebrow">Rutgers · Chess Challenges</span><h1>Constraint Game Lab</h1></div><div className="status-dot"><i /> Local workspace</div></header>

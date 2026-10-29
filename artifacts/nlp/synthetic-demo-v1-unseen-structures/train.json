@@ -1,0 +1,6152 @@
+[
+  {
+    "example_id": "synthetic:002abbb372c5d92b6021",
+    "group_id": "meaning:363049f244ca487a",
+    "meaning_id": "meaning:363049f244ca487a",
+    "text": "Within the first 7 individual plies, you make a move that does not give check must occur.",
+    "text_sha256": "f35bc6cfe1589318f345f80133b4bfc7f071aea9cb547aa912ddd002678f573d",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(7,AND(EQ(ACTOR(T),SELF),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_not_check",
+      "seed": 2026,
+      "target_index": 14,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "NOT"
+      ],
+      "parameters": [
+        "SELF",
+        "7"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ+NOT",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "SELF+7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:0186f74bcae8315a26a8",
+    "group_id": "meaning:3736946291982a35",
+    "meaning_id": "meaning:3736946291982a35",
+    "text": "Required: Never allow your opponent make a capture.",
+    "text_sha256": "65b71613e61d91436b9578adeb1f197b91f100e07f115ca42e07b558f15ebde7",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_capture",
+      "seed": 2026,
+      "target_index": 20,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:4f285724969bc79e07e2"
+  },
+  {
+    "example_id": "synthetic:05767c837f637ee6cede",
+    "group_id": "meaning:acc01af5a2a050b4",
+    "meaning_id": "meaning:acc01af5a2a050b4",
+    "text": "Required: Within the first 8 individual plies, you castle must occur.",
+    "text_sha256": "1c02ea5c86de42fb1e13d144588b40e18aa87b477d71d14c6932e70b0f4114f6",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_castle",
+      "seed": 2026,
+      "target_index": 47,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF",
+        "8"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "SELF+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:b62eb60a88e0183b3440"
+  },
+  {
+    "example_id": "synthetic:059937b117aa1d1ff057",
+    "group_id": "meaning:90b330b1c167dfc0",
+    "meaning_id": "meaning:90b330b1c167dfc0",
+    "text": "Within the first 8 individual plies, your opponent give check must occur.",
+    "text_sha256": "bd8702e4a1f874d774a4f2229fd8ab30465428661fe4d10aebe0319ae143005d",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_check",
+      "seed": 2026,
+      "target_index": 28,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP",
+        "8"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "OPP+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:093318b8de5a3a30dd97",
+    "group_id": "meaning:eacde71033d85182",
+    "meaning_id": "meaning:eacde71033d85182",
+    "text": "Formal challenge requirement: In every complete nonoverlapping block of 7 individual plies, your opponent move a non-pawn piece must occur at least once; an incomplete final block is exempt.",
+    "text_sha256": "c841077fb6a06a8a91a10f4890471d9748aa6415975af48729eda74b2588fb4f",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(7,ACHIEVE(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:actor_piece_group",
+      "seed": 2026,
+      "target_index": 5,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "EACH_BLOCK"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PIECE",
+        "7"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "EACH_BLOCK|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),PIECE)))))",
+      "parameter_signature": "OPP+PIECE+7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:1262d97262c650500221"
+  },
+  {
+    "example_id": "synthetic:0b283fcb4f991bcaee0a",
+    "group_id": "meaning:4c32aa570d3b1a85",
+    "meaning_id": "meaning:4c32aa570d3b1a85",
+    "text": "Formal challenge requirement: If the following relevant events occur, they must occur in this order: you move to c2; then your opponent have made a capture at least once by this turn; then you finish a move on rank 3. Unrelated individual turns are ignored.",
+    "text_sha256": "5e35ca55ad20a24d6cefc77e0cda7476540b8f936fa0e1d697915c33560b8d00",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),c2)),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "sequence:actor_destination+history_ever_capture+actor_rank",
+      "seed": 2026,
+      "target_index": 39,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "SELF",
+        "3",
+        "c2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "SEQUENCE|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+RANK+TO",
+      "structure_signature": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+SELF+3+c2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:1fc54a52bb6db07b3b27"
+  },
+  {
+    "example_id": "synthetic:0bfae398c551bf3b7bf3",
+    "group_id": "meaning:7247d5f827cb62d0",
+    "meaning_id": "meaning:7247d5f827cb62d0",
+    "text": "The challenge fails whenever your opponent capture with a king.",
+    "text_sha256": "f0d5bdcb4399712d311dfc8e247d14e19dee89e9f3637f265be37a66d6dcce3a",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece_capture",
+      "seed": 2026,
+      "target_index": 12,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "KING+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:0c42ecac6fb42b17e6f9",
+    "group_id": "meaning:4934d2a76730ed78",
+    "meaning_id": "meaning:4934d2a76730ed78",
+    "text": "Required: Whenever your opponent move farther than 3 squares, your opponent have at least 4 pawns after the turn must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "752e19eb5daf2676dc45c595add28ae5fc56856161e7931b5d312a66b78e4990",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),3)),GTE(COUNT_MANS(OPP,PAWN),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:actor_distance+board_count",
+      "seed": 2026,
+      "target_index": 21,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "COUNT_MANS",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "GTE",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "3",
+        "4"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WHEN|ACTOR+AND+COUNT_MANS+DISTANCE+EQ+FROM+GT+GTE+TO",
+      "structure_signature": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#)),GTE(COUNT_MANS(PARAM,PARAM),#)))",
+      "parameter_signature": "OPP+PAWN+3+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:6a4efbcc08dab1d6535c"
+  },
+  {
+    "example_id": "synthetic:113eeb75b5c545f046af",
+    "group_id": "meaning:5833cb2464ac0b54",
+    "meaning_id": "meaning:5833cb2464ac0b54",
+    "text": "Whenever your opponent move a queen, your opponent move farther than 2 squares must occur within the following 2 individual plies, excluding the triggering ply.",
+    "text_sha256": "01aab05993b3b4fc7bcf3336e4af322232c02d40b1fc70f9b46b49df8b082cb3",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:actor_piece+actor_distance",
+      "seed": 2026,
+      "target_index": 17,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "MAN",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "QUEEN",
+        "2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+DISTANCE+EQ+FROM+GT+MAN+TO+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+      "parameter_signature": "OPP+QUEEN+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:1156009fca12579fb62c",
+    "group_id": "meaning:1d232c947fac632e",
+    "meaning_id": "meaning:1d232c947fac632e",
+    "text": "Required: Never allow you make a capture.",
+    "text_sha256": "5262b2e5ae1ce2822f4fa55976f94288a4003d5654ef108b80b2b4461dca99c8",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "generation": {
+      "recipe_id": "forbid:actor_capture",
+      "seed": 2026,
+      "target_index": 46,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "evaluator_fixture",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": true,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:277b04858244c194c31f"
+  },
+  {
+    "example_id": "synthetic:1262d97262c650500221",
+    "group_id": "meaning:eacde71033d85182",
+    "meaning_id": "meaning:eacde71033d85182",
+    "text": "In every complete nonoverlapping block of 7 individual plies, your opponent move a non-pawn piece must occur at least once; an incomplete final block is exempt.",
+    "text_sha256": "e64737a6d6af94888a02fe453d7df079934df97dcb38d4f44788509b71ba97df",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(7,ACHIEVE(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:actor_piece_group",
+      "seed": 2026,
+      "target_index": 5,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "EACH_BLOCK"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PIECE",
+        "7"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "EACH_BLOCK|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),PIECE)))))",
+      "parameter_signature": "OPP+PIECE+7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:1520dc461698e7c9eecb",
+    "group_id": "meaning:665c2276cf4ecbc4",
+    "meaning_id": "meaning:665c2276cf4ecbc4",
+    "text": "Before the game ends, ensure that the global individual-turn number is even.",
+    "text_sha256": "ae1a5bbf9fd153861deacd248d7830e5c05880c10b1fb675b5bb0057a2d44c16",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:turn_parity",
+      "seed": 2026,
+      "target_index": 31,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "EQ",
+        "MOD",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|EQ+MOD+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(ACHIEVE(EQ(MOD(TURN_NUMBER(T),#),#)))",
+      "parameter_signature": "0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:1707d4a67b53b3a6aaa4",
+    "group_id": "meaning:17801a8755acbd79",
+    "meaning_id": "meaning:17801a8755acbd79",
+    "text": "Formal challenge requirement: Before the game ends, ensure that your opponent capture with a king.",
+    "text_sha256": "25fb00fcdaf1190f18bf30e445da6d01554ec43a2012995a445f4c42b0e560aa",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_capture",
+      "seed": 2026,
+      "target_index": 9,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CAPTURE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "KING+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:e6df0b29546d2cdf13ec"
+  },
+  {
+    "example_id": "synthetic:18e7aa0159aed9ae59cd",
+    "group_id": "meaning:7a1eee9b8aa735ee",
+    "meaning_id": "meaning:7a1eee9b8aa735ee",
+    "text": "Required: Whenever you capture with a queen, you have made a capture at least once by this turn must occur within the following 5 individual plies, excluding the triggering ply.",
+    "text_sha256": "8b0ee4c91b534cf357770a244ac6d90279066c8adb75da27a1ce69de6cae1fc9",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(5,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN)),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:actor_piece_capture+history_ever_capture",
+      "seed": 2026,
+      "target_index": 40,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "QUEEN",
+        "SELF",
+        "5"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+MAN+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))))",
+      "parameter_signature": "QUEEN+SELF+5"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:5d6f6d046332698e04cd"
+  },
+  {
+    "example_id": "synthetic:1be8bd6cd72f0930d607",
+    "group_id": "meaning:c55bcd0b6cedd992",
+    "meaning_id": "meaning:c55bcd0b6cedd992",
+    "text": "Required: Never allow your opponent castle.",
+    "text_sha256": "15c71dc7cd60c1d57e08ee7602e9a3e5c5b7450ab2bd63ed43eba0c086fc0c13",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_castle",
+      "seed": 2026,
+      "target_index": 25,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:9f515d3d264e9933e894"
+  },
+  {
+    "example_id": "synthetic:1efc9ce9e098d4aa84f1",
+    "group_id": "meaning:4f76f970491f10f6",
+    "meaning_id": "meaning:4f76f970491f10f6",
+    "text": "Formal challenge requirement: Before the game ends, ensure that your opponent give check.",
+    "text_sha256": "1371aa26c28a46015bebccfa30f5b1aef190ceb7e31b5cd420ae4fc0f64f7e9e",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_check",
+      "seed": 2026,
+      "target_index": 27,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:de8d05a0fc184b02fab7"
+  },
+  {
+    "example_id": "synthetic:1fc54a52bb6db07b3b27",
+    "group_id": "meaning:4c32aa570d3b1a85",
+    "meaning_id": "meaning:4c32aa570d3b1a85",
+    "text": "If the following relevant events occur, they must occur in this order: you move to c2; then your opponent have made a capture at least once by this turn; then you finish a move on rank 3. Unrelated individual turns are ignored.",
+    "text_sha256": "03a21b37073d417375816eae800b5aa799823ffb0094ae4d675ddd9541214b25",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),c2)),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "sequence:actor_destination+history_ever_capture+actor_rank",
+      "seed": 2026,
+      "target_index": 39,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "SELF",
+        "3",
+        "c2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "SEQUENCE|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+RANK+TO",
+      "structure_signature": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+SELF+3+c2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:20605ec6077e1cfd0b58",
+    "group_id": "meaning:1e11bf7b8bd03df1",
+    "meaning_id": "meaning:1e11bf7b8bd03df1",
+    "text": "Before the game ends, ensure that you give check.",
+    "text_sha256": "d75a6452c697c5d2e3081e43a5aa804709fa1380da473b07d496d0f6647bada2",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_check",
+      "seed": 2026,
+      "target_index": 7,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:238e92d1a672577de1c4",
+    "group_id": "meaning:ce9738131a334010",
+    "meaning_id": "meaning:ce9738131a334010",
+    "text": "Required: Follow all of these independent challenge rules: (1) Whenever (you have at least 2 knights after the turn) or (your opponent make a move that does not give check), you capture with a pawn must happen on your next individual turn; the triggering turn does not count. (2) At least once before the game ends, (your opponent castle) and (your opponent have at least 4 knights after the turn). (3) When you win the chess game, your final individual turn must satisfy this condition: your opponent make a capture.",
+    "text_sha256": "100c52ed328d24bdaf21c22d5ab585e70391a2bef9f231bb5efa309eaa35ae7a",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(OR(GTE(COUNT_MANS(SELF,KNIGHT),2),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))),ACHIEVE(AND(AND(EQ(ACTOR(T),OPP),CASTLE(T)),GTE(COUNT_MANS(OPP,KNIGHT),4))),AT_END(AND(EQ(ACTOR(T),OPP),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:logical_or:board_count+actor_not_check+actor_piece_capture+achieve:logical_and:actor_castle+board_count+at_end:actor_capture",
+      "seed": 2026,
+      "target_index": 37,
+      "template_variant": 1,
+      "complexity_tier": 4,
+      "rule_families": [
+        "WHEN",
+        "ACHIEVE",
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "CHECK",
+        "COUNT_MANS",
+        "EQ",
+        "GTE",
+        "MAN",
+        "NOT",
+        "OR",
+        "TYPE"
+      ],
+      "parameters": [
+        "KNIGHT",
+        "OPP",
+        "PAWN",
+        "SELF",
+        "2",
+        "4"
+      ],
+      "expression_depth": 5,
+      "rule_count": 3,
+      "combination_signature": "WHEN+ACHIEVE+AT_END|ACTOR+AND+CAPTURE+CASTLE+CHECK+COUNT_MANS+EQ+GTE+MAN+NOT+OR+TYPE",
+      "structure_signature": "CHALLENGE(WHEN(OR(GTE(COUNT_MANS(PARAM,PARAM),#),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))),ACHIEVE(AND(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),GTE(COUNT_MANS(PARAM,PARAM),#))),AT_END(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "KNIGHT+OPP+PAWN+SELF+2+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:6f797f28f0ea98a7a11a"
+  },
+  {
+    "example_id": "synthetic:2758a532edd0d0bada2b",
+    "group_id": "meaning:5979c3104d2310c0",
+    "meaning_id": "meaning:5979c3104d2310c0",
+    "text": "Before the game ends, ensure that your opponent finish a move on rank 1.",
+    "text_sha256": "f18c9d7c932923e6e0f5f53c546fe0acb63697aa276e551aed603af1658faebb",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_rank",
+      "seed": 2026,
+      "target_index": 45,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "1"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+RANK+TO",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+1"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:277b04858244c194c31f",
+    "group_id": "meaning:1d232c947fac632e",
+    "meaning_id": "meaning:1d232c947fac632e",
+    "text": "The challenge fails whenever you make a capture.",
+    "text_sha256": "86f542410b6971c20b9770a546051efefef5a4dc51d47951cf115250fa873047",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "generation": {
+      "recipe_id": "forbid:actor_capture",
+      "seed": 2026,
+      "target_index": 46,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "evaluator_fixture",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": true,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:280b68e3fb49d6421972",
+    "group_id": "meaning:4c32aa570d3b1a85",
+    "meaning_id": "meaning:4c32aa570d3b1a85",
+    "text": "Required: If the following relevant events occur, they must occur in this order: you move to c2; then your opponent have made a capture at least once by this turn; then you finish a move on rank 3. Unrelated individual turns are ignored.",
+    "text_sha256": "6e50187d89edf56efbe74bd8bde4a66f15302a1772010dc8c21642779da6927f",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),c2)),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "sequence:actor_destination+history_ever_capture+actor_rank",
+      "seed": 2026,
+      "target_index": 39,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "SELF",
+        "3",
+        "c2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "SEQUENCE|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+RANK+TO",
+      "structure_signature": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+SELF+3+c2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:1fc54a52bb6db07b3b27"
+  },
+  {
+    "example_id": "synthetic:2bb7198f3f9f33d3fe69",
+    "group_id": "meaning:b3408161c82d78e4",
+    "meaning_id": "meaning:b3408161c82d78e4",
+    "text": "Required: In every complete nonoverlapping block of 8 individual plies, (you move to d7) or (you give check) must occur at least once; an incomplete final block is exempt.",
+    "text_sha256": "6272e77ec3d52c99b9522ac145b3405f89f0078a802df845244c3ec93c266f45",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(8,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7)),AND(EQ(ACTOR(T),SELF),CHECK(T))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:logical_or:actor_destination+actor_check",
+      "seed": 2026,
+      "target_index": 30,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "EACH_BLOCK"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "OR",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "8",
+        "d7"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "EACH_BLOCK|ACTOR+AND+CHECK+EQ+OR+TO",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(OR(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#)),AND(EQ(ACTOR(T),PARAM),CHECK(T))))))",
+      "parameter_signature": "SELF+8+d7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:74f5e0421b46b9931d02"
+  },
+  {
+    "example_id": "synthetic:2defb0c3c821941a1995",
+    "group_id": "meaning:b5548a29eabdf2ff",
+    "meaning_id": "meaning:b5548a29eabdf2ff",
+    "text": "When you win the chess game, your final individual turn must satisfy this condition: you move to f4.",
+    "text_sha256": "3d58a4ac55802a4349e699fdc5b8a5acb0d7039dbbd3d53fd69a4e065c61141d",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TO(T),f4))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_destination",
+      "seed": 2026,
+      "target_index": 44,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "f4"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "AT_END|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "SELF+f4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:35974720f126bd0110ba",
+    "group_id": "meaning:5833cb2464ac0b54",
+    "meaning_id": "meaning:5833cb2464ac0b54",
+    "text": "Required: Whenever your opponent move a queen, your opponent move farther than 2 squares must occur within the following 2 individual plies, excluding the triggering ply.",
+    "text_sha256": "60ea0de8d0d9a180c959cd0b14f2fb5ca02b162da8ed54b9118d37609fb21216",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:actor_piece+actor_distance",
+      "seed": 2026,
+      "target_index": 17,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "MAN",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "QUEEN",
+        "2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+DISTANCE+EQ+FROM+GT+MAN+TO+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+      "parameter_signature": "OPP+QUEEN+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:113eeb75b5c545f046af"
+  },
+  {
+    "example_id": "synthetic:389bd94d3d83b3caa60b",
+    "group_id": "meaning:addcadc3a682e6d5",
+    "meaning_id": "meaning:addcadc3a682e6d5",
+    "text": "Within the first 6 individual plies, your opponent make a move that does not give check must occur.",
+    "text_sha256": "8b7930e49091102ccbb03f3163a313e038b78ad77ce3ae5f832cf881bcf234f5",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_not_check",
+      "seed": 2026,
+      "target_index": 49,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "NOT"
+      ],
+      "parameters": [
+        "OPP",
+        "6"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ+NOT",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:3a11165e84f3848e12a3",
+    "group_id": "meaning:5253ea15fa0cf4ec",
+    "meaning_id": "meaning:5253ea15fa0cf4ec",
+    "text": "Before the game ends, ensure that you move a piece.",
+    "text_sha256": "f86867de2b52c7e513f53f87f7e820ff83fd6287b95f3df254ced2c9b59b8e1c",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_group",
+      "seed": 2026,
+      "target_index": 0,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "ALL",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),ALL))))",
+      "parameter_signature": "ALL+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:3a4ac5588535cedb3085",
+    "group_id": "meaning:5979c3104d2310c0",
+    "meaning_id": "meaning:5979c3104d2310c0",
+    "text": "Required: At least once before the game ends, your opponent finish a move on rank 1.",
+    "text_sha256": "a9b0175a5a6e87bc0a1b41fb99e616c0000b95100ab5a14f0ebd3ea2e62f4543",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_rank",
+      "seed": 2026,
+      "target_index": 45,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "1"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+RANK+TO",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+1"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:2758a532edd0d0bada2b"
+  },
+  {
+    "example_id": "synthetic:413a08d94078778d8873",
+    "group_id": "meaning:7247d5f827cb62d0",
+    "meaning_id": "meaning:7247d5f827cb62d0",
+    "text": "Formal challenge requirement: The challenge fails whenever your opponent capture with a king.",
+    "text_sha256": "0704f6a0c634a2a8864a10d82eb75bb732373729753857a514a2019ba8f075ad",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece_capture",
+      "seed": 2026,
+      "target_index": 12,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "KING+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:0bfae398c551bf3b7bf3"
+  },
+  {
+    "example_id": "synthetic:42eba9a43f6fed6ec332",
+    "group_id": "meaning:e5282d932a3e2e7f",
+    "meaning_id": "meaning:e5282d932a3e2e7f",
+    "text": "Formal challenge requirement: When you win the chess game, your final individual turn must satisfy this condition: you make a capture.",
+    "text_sha256": "e934b8ca99be509011777e3de9ea15c89329d283e61574cefd3729ec49fc7075",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_capture",
+      "seed": 2026,
+      "target_index": 11,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "AT_END|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:750bd9df3591d5c6d2ea"
+  },
+  {
+    "example_id": "synthetic:4a5ec27c531173b0dcff",
+    "group_id": "meaning:dcd27ced0c0db8b7",
+    "meaning_id": "meaning:dcd27ced0c0db8b7",
+    "text": "Required: Never allow the global individual-turn number is even.",
+    "text_sha256": "d8dfba52f2d1397491c5de45c9762f984f4a2e60e01b0fb400208cb19e67cfd6",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:turn_parity",
+      "seed": 2026,
+      "target_index": 4,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "EQ",
+        "MOD",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|EQ+MOD+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),#),#)))",
+      "parameter_signature": "0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:de40c615fad7a26cf939"
+  },
+  {
+    "example_id": "synthetic:4b83891a4e87e215decb",
+    "group_id": "meaning:00ea6ee25eae4cfb",
+    "meaning_id": "meaning:00ea6ee25eae4cfb",
+    "text": "Within the first 8 individual plies, your opponent move farther than 1 squares must occur.",
+    "text_sha256": "40ad302ca35e46dc5debd3a0c948ba42d0ae07756d3ebdb71e613619a77d32e7",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_distance",
+      "seed": 2026,
+      "target_index": 2,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "1",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+DISTANCE+EQ+FROM+GT+TO",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+      "parameter_signature": "OPP+1+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:4f285724969bc79e07e2",
+    "group_id": "meaning:3736946291982a35",
+    "meaning_id": "meaning:3736946291982a35",
+    "text": "The challenge fails whenever your opponent make a capture.",
+    "text_sha256": "441bd03ad7e13c7bf3fc6d387ca784dab96072d1ff9e4a5eec667709076f47af",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_capture",
+      "seed": 2026,
+      "target_index": 20,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:524ccf176a856d1cc6a8",
+    "group_id": "meaning:5833cb2464ac0b54",
+    "meaning_id": "meaning:5833cb2464ac0b54",
+    "text": "Formal challenge requirement: Whenever your opponent move a queen, your opponent move farther than 2 squares must occur within the following 2 individual plies, excluding the triggering ply.",
+    "text_sha256": "11bca45ac33fe253f252a383eb2adfb21cda724a7c03b96ff267254c551d02bc",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:actor_piece+actor_distance",
+      "seed": 2026,
+      "target_index": 17,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "MAN",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "QUEEN",
+        "2"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+DISTANCE+EQ+FROM+GT+MAN+TO+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+      "parameter_signature": "OPP+QUEEN+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:113eeb75b5c545f046af"
+  },
+  {
+    "example_id": "synthetic:545e2e2757f3062def60",
+    "group_id": "meaning:be7a3f2577aac3e7",
+    "meaning_id": "meaning:be7a3f2577aac3e7",
+    "text": "Required: Never allow you move a piece.",
+    "text_sha256": "e063d2fbf1d4207e883824c3d3aef6bb512e95381a9c6375b9c78a8a8bbcf48a",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece_group",
+      "seed": 2026,
+      "target_index": 3,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "ALL",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),ALL))))",
+      "parameter_signature": "ALL+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:fede5153b4c9036ff431"
+  },
+  {
+    "example_id": "synthetic:55a72d75d9d46b995f51",
+    "group_id": "meaning:b5548a29eabdf2ff",
+    "meaning_id": "meaning:b5548a29eabdf2ff",
+    "text": "Formal challenge requirement: When you win the chess game, your final individual turn must satisfy this condition: you move to f4.",
+    "text_sha256": "39972393bae01ab830fb318e80a0c203c595a284ac13a295701f4a9a03643e36",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TO(T),f4))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_destination",
+      "seed": 2026,
+      "target_index": 44,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "f4"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "AT_END|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "SELF+f4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:2defb0c3c821941a1995"
+  },
+  {
+    "example_id": "synthetic:59194e5c27a54aa9022d",
+    "group_id": "meaning:9e3c3cbeddfdd416",
+    "meaning_id": "meaning:9e3c3cbeddfdd416",
+    "text": "Required: Follow all of these independent challenge rules: (1) When you win the chess game, your final individual turn must satisfy this condition: your opponent move a rook. (2) Whenever (your opponent castle) or (you move to f6), your opponent make a capture must occur within the following 7 individual plies, excluding the triggering ply. (3) Whenever your opponent capture with a king, your opponent give check must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "b1c33dde7d923904e542d8c90f74a4a19bd61a57f2469861338a3d56d06328cf",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))),WITHIN_AFTER(7,OR(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TO(T),f6))),AND(EQ(ACTOR(T),OPP),CAPTURE(T))),WHEN(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING)),AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_piece+within_after:logical_or:actor_castle+actor_destination+actor_capture+when:actor_piece_capture+actor_check",
+      "seed": 2026,
+      "target_index": 35,
+      "template_variant": 1,
+      "complexity_tier": 4,
+      "rule_families": [
+        "AT_END",
+        "WITHIN_AFTER",
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "CHECK",
+        "EQ",
+        "MAN",
+        "OR",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP",
+        "ROOK",
+        "SELF",
+        "7",
+        "f6"
+      ],
+      "expression_depth": 5,
+      "rule_count": 3,
+      "combination_signature": "AT_END+WITHIN_AFTER+WHEN|ACTOR+AND+CAPTURE+CASTLE+CHECK+EQ+MAN+OR+TO+TYPE",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))),WITHIN_AFTER(#,OR(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),WHEN(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "KING+OPP+ROOK+SELF+7+f6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:dfdf502a3a1180a927e8"
+  },
+  {
+    "example_id": "synthetic:5d6f6d046332698e04cd",
+    "group_id": "meaning:7a1eee9b8aa735ee",
+    "meaning_id": "meaning:7a1eee9b8aa735ee",
+    "text": "Whenever you capture with a queen, you have made a capture at least once by this turn must occur within the following 5 individual plies, excluding the triggering ply.",
+    "text_sha256": "3ed47abeadf9d8f80ccc1d537351c8f42d5b4747fdefaeae612548e953832da2",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(5,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN)),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:actor_piece_capture+history_ever_capture",
+      "seed": 2026,
+      "target_index": 40,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "QUEEN",
+        "SELF",
+        "5"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+MAN+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))))",
+      "parameter_signature": "QUEEN+SELF+5"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:5f612d38ed7d9b2602e4",
+    "group_id": "meaning:81f484769c7b295c",
+    "meaning_id": "meaning:81f484769c7b295c",
+    "text": "Before the game ends, ensure that your opponent move a major piece.",
+    "text_sha256": "9c06653883d1e3eda95742fa1d54d16dada02cc27672dac96b25158cab001d63",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MAJOR))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_group",
+      "seed": 2026,
+      "target_index": 10,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "MAJOR",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),MAJOR))))",
+      "parameter_signature": "MAJOR+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:60dd7fb43a3feeab6f16",
+    "group_id": "meaning:b3408161c82d78e4",
+    "meaning_id": "meaning:b3408161c82d78e4",
+    "text": "Formal challenge requirement: In every complete nonoverlapping block of 8 individual plies, (you move to d7) or (you give check) must occur at least once; an incomplete final block is exempt.",
+    "text_sha256": "a6acd4c884c69643b50e28d404bf70b1956819de679d88267bc0857340ce2e0c",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(8,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7)),AND(EQ(ACTOR(T),SELF),CHECK(T))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:logical_or:actor_destination+actor_check",
+      "seed": 2026,
+      "target_index": 30,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "EACH_BLOCK"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "OR",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "8",
+        "d7"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "EACH_BLOCK|ACTOR+AND+CHECK+EQ+OR+TO",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(OR(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#)),AND(EQ(ACTOR(T),PARAM),CHECK(T))))))",
+      "parameter_signature": "SELF+8+d7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:74f5e0421b46b9931d02"
+  },
+  {
+    "example_id": "synthetic:63357dd5a01202a2731d",
+    "group_id": "meaning:addcadc3a682e6d5",
+    "meaning_id": "meaning:addcadc3a682e6d5",
+    "text": "Required: Within the first 6 individual plies, your opponent make a move that does not give check must occur.",
+    "text_sha256": "6ca336643fb6208d01f0191228b45842dd28e175bac66e51c7366ee830c11c13",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_not_check",
+      "seed": 2026,
+      "target_index": 49,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "NOT"
+      ],
+      "parameters": [
+        "OPP",
+        "6"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ+NOT",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:389bd94d3d83b3caa60b"
+  },
+  {
+    "example_id": "synthetic:68a495a35cbc890a84c3",
+    "group_id": "meaning:ce9738131a334010",
+    "meaning_id": "meaning:ce9738131a334010",
+    "text": "Formal challenge requirement: You must satisfy each independent rule: Whenever (you have at least 2 knights after the turn) or (your opponent make a move that does not give check), you capture with a pawn must happen on your next individual turn; the triggering turn does not count. Also, Before the game ends, ensure that (your opponent castle) and (your opponent have at least 4 knights after the turn). Also, When you win the chess game, your final individual turn must satisfy this condition: your opponent make a capture.",
+    "text_sha256": "2c9bd7c0bb9fb548f69b69b2aabd538a7a188f6a9772831b9751d9c5226c992e",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(OR(GTE(COUNT_MANS(SELF,KNIGHT),2),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))),ACHIEVE(AND(AND(EQ(ACTOR(T),OPP),CASTLE(T)),GTE(COUNT_MANS(OPP,KNIGHT),4))),AT_END(AND(EQ(ACTOR(T),OPP),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:logical_or:board_count+actor_not_check+actor_piece_capture+achieve:logical_and:actor_castle+board_count+at_end:actor_capture",
+      "seed": 2026,
+      "target_index": 37,
+      "template_variant": 2,
+      "complexity_tier": 4,
+      "rule_families": [
+        "WHEN",
+        "ACHIEVE",
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "CHECK",
+        "COUNT_MANS",
+        "EQ",
+        "GTE",
+        "MAN",
+        "NOT",
+        "OR",
+        "TYPE"
+      ],
+      "parameters": [
+        "KNIGHT",
+        "OPP",
+        "PAWN",
+        "SELF",
+        "2",
+        "4"
+      ],
+      "expression_depth": 5,
+      "rule_count": 3,
+      "combination_signature": "WHEN+ACHIEVE+AT_END|ACTOR+AND+CAPTURE+CASTLE+CHECK+COUNT_MANS+EQ+GTE+MAN+NOT+OR+TYPE",
+      "structure_signature": "CHALLENGE(WHEN(OR(GTE(COUNT_MANS(PARAM,PARAM),#),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))),ACHIEVE(AND(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),GTE(COUNT_MANS(PARAM,PARAM),#))),AT_END(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "KNIGHT+OPP+PAWN+SELF+2+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:6f797f28f0ea98a7a11a"
+  },
+  {
+    "example_id": "synthetic:6a4efbcc08dab1d6535c",
+    "group_id": "meaning:4934d2a76730ed78",
+    "meaning_id": "meaning:4934d2a76730ed78",
+    "text": "Whenever your opponent move farther than 3 squares, your opponent have at least 4 pawns after the turn must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "a5ea04bbec4d7a2795c822e3dd6d7fd9b812ed88235dbd24da44573b8b45da58",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),3)),GTE(COUNT_MANS(OPP,PAWN),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:actor_distance+board_count",
+      "seed": 2026,
+      "target_index": 21,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "COUNT_MANS",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "GTE",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "3",
+        "4"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WHEN|ACTOR+AND+COUNT_MANS+DISTANCE+EQ+FROM+GT+GTE+TO",
+      "structure_signature": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#)),GTE(COUNT_MANS(PARAM,PARAM),#)))",
+      "parameter_signature": "OPP+PAWN+3+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:6b2334e529062800d5cc",
+    "group_id": "meaning:be7a3f2577aac3e7",
+    "meaning_id": "meaning:be7a3f2577aac3e7",
+    "text": "Formal challenge requirement: The challenge fails whenever you move a piece.",
+    "text_sha256": "37fec4f32f07e1429ad8b32d8663cabbe102bdd64cb3c31961d06bb471365a14",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece_group",
+      "seed": 2026,
+      "target_index": 3,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "ALL",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),ALL))))",
+      "parameter_signature": "ALL+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:fede5153b4c9036ff431"
+  },
+  {
+    "example_id": "synthetic:6c7d0deed018cee195c2",
+    "group_id": "meaning:78337695025a5be5",
+    "meaning_id": "meaning:78337695025a5be5",
+    "text": "Whenever your opponent have made a capture at least once by this turn, you make a move that does not give check must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "3cce0d1f1d11c5972256ec5458bdd2aa6e51fbe50d99c99f21bbbefd2b632ec5",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),AND(EQ(ACTOR(T),SELF),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:history_ever_capture+actor_not_check",
+      "seed": 2026,
+      "target_index": 13,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CHECK",
+        "EQ",
+        "EVER_OCCURRED",
+        "NOT"
+      ],
+      "parameters": [
+        "OPP",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WHEN|ACTOR+AND+CAPTURE+CHECK+EQ+EVER_OCCURRED+NOT",
+      "structure_signature": "CHALLENGE(WHEN(EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:6dc8f320a10dddff6f46",
+    "group_id": "meaning:90b330b1c167dfc0",
+    "meaning_id": "meaning:90b330b1c167dfc0",
+    "text": "Required: Within the first 8 individual plies, your opponent give check must occur.",
+    "text_sha256": "4976188dfe8c226a18555d20789e50e15bd3ecfd695aaa411e8237857a91e80e",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_check",
+      "seed": 2026,
+      "target_index": 28,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP",
+        "8"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "OPP+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:059937b117aa1d1ff057"
+  },
+  {
+    "example_id": "synthetic:6eadd96c3eff8ab39b93",
+    "group_id": "meaning:78337695025a5be5",
+    "meaning_id": "meaning:78337695025a5be5",
+    "text": "Formal challenge requirement: Whenever your opponent have made a capture at least once by this turn, you make a move that does not give check must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "e73836945c7e38c87209b873ceacb3812914e935045c2fc5eb1b596114765b9b",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),AND(EQ(ACTOR(T),SELF),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:history_ever_capture+actor_not_check",
+      "seed": 2026,
+      "target_index": 13,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CHECK",
+        "EQ",
+        "EVER_OCCURRED",
+        "NOT"
+      ],
+      "parameters": [
+        "OPP",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WHEN|ACTOR+AND+CAPTURE+CHECK+EQ+EVER_OCCURRED+NOT",
+      "structure_signature": "CHALLENGE(WHEN(EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:6c7d0deed018cee195c2"
+  },
+  {
+    "example_id": "synthetic:6f797f28f0ea98a7a11a",
+    "group_id": "meaning:ce9738131a334010",
+    "meaning_id": "meaning:ce9738131a334010",
+    "text": "You must satisfy each independent rule: Whenever (you have at least 2 knights after the turn) or (your opponent make a move that does not give check), you capture with a pawn must happen on your next individual turn; the triggering turn does not count. Also, Before the game ends, ensure that (your opponent castle) and (your opponent have at least 4 knights after the turn). Also, When you win the chess game, your final individual turn must satisfy this condition: your opponent make a capture.",
+    "text_sha256": "3ea389d181a27b5dd76d2d0ac3612d16f8c68b749c02b3898ba542aa227dab68",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(OR(GTE(COUNT_MANS(SELF,KNIGHT),2),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))),ACHIEVE(AND(AND(EQ(ACTOR(T),OPP),CASTLE(T)),GTE(COUNT_MANS(OPP,KNIGHT),4))),AT_END(AND(EQ(ACTOR(T),OPP),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:logical_or:board_count+actor_not_check+actor_piece_capture+achieve:logical_and:actor_castle+board_count+at_end:actor_capture",
+      "seed": 2026,
+      "target_index": 37,
+      "template_variant": 0,
+      "complexity_tier": 4,
+      "rule_families": [
+        "WHEN",
+        "ACHIEVE",
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "CHECK",
+        "COUNT_MANS",
+        "EQ",
+        "GTE",
+        "MAN",
+        "NOT",
+        "OR",
+        "TYPE"
+      ],
+      "parameters": [
+        "KNIGHT",
+        "OPP",
+        "PAWN",
+        "SELF",
+        "2",
+        "4"
+      ],
+      "expression_depth": 5,
+      "rule_count": 3,
+      "combination_signature": "WHEN+ACHIEVE+AT_END|ACTOR+AND+CAPTURE+CASTLE+CHECK+COUNT_MANS+EQ+GTE+MAN+NOT+OR+TYPE",
+      "structure_signature": "CHALLENGE(WHEN(OR(GTE(COUNT_MANS(PARAM,PARAM),#),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))),ACHIEVE(AND(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),GTE(COUNT_MANS(PARAM,PARAM),#))),AT_END(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "KNIGHT+OPP+PAWN+SELF+2+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:715bc91129e7c6ff8c4f",
+    "group_id": "meaning:7fc211875088d9e5",
+    "meaning_id": "meaning:7fc211875088d9e5",
+    "text": "Required: Follow all of these independent challenge rules: (1) In every complete nonoverlapping block of 8 individual plies, you make a capture must occur at least once; an incomplete final block is exempt. (2) If the following relevant events occur, they must occur in this order: your opponent move a pawn; then you make a capture; then you have made a capture at least once by this turn. Unrelated individual turns are ignored.",
+    "text_sha256": "cadffc587371932b95407540a56e075ecff1fea7a4c327c365c74964414ac20d",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(8,ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))),SEQUENCE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T)),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:actor_capture+sequence:actor_piece+actor_capture+history_ever_capture",
+      "seed": 2026,
+      "target_index": 16,
+      "template_variant": 1,
+      "complexity_tier": 4,
+      "rule_families": [
+        "EACH_BLOCK",
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "SELF",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 2,
+      "combination_signature": "EACH_BLOCK+SEQUENCE|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+MAN+TYPE",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))),SEQUENCE(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),CAPTURE(T)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))))",
+      "parameter_signature": "OPP+PAWN+SELF+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:d020f7cf65ca67ab9913"
+  },
+  {
+    "example_id": "synthetic:74f5e0421b46b9931d02",
+    "group_id": "meaning:b3408161c82d78e4",
+    "meaning_id": "meaning:b3408161c82d78e4",
+    "text": "In every complete nonoverlapping block of 8 individual plies, (you move to d7) or (you give check) must occur at least once; an incomplete final block is exempt.",
+    "text_sha256": "97439931f6b00566aff1d02f14b6a8b03045ab46a9853f4f1c066a2d2a255ece",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(8,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7)),AND(EQ(ACTOR(T),SELF),CHECK(T))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:logical_or:actor_destination+actor_check",
+      "seed": 2026,
+      "target_index": 30,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "EACH_BLOCK"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "OR",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "8",
+        "d7"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "EACH_BLOCK|ACTOR+AND+CHECK+EQ+OR+TO",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(OR(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#)),AND(EQ(ACTOR(T),PARAM),CHECK(T))))))",
+      "parameter_signature": "SELF+8+d7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:750bd9df3591d5c6d2ea",
+    "group_id": "meaning:e5282d932a3e2e7f",
+    "meaning_id": "meaning:e5282d932a3e2e7f",
+    "text": "When you win the chess game, your final individual turn must satisfy this condition: you make a capture.",
+    "text_sha256": "e27e524b0f760ccc33c0666fccb2e67e4519a7eea4223117460ef0ee33af2cb1",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_capture",
+      "seed": 2026,
+      "target_index": 11,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "AT_END|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:783adf1226b155d8abcf",
+    "group_id": "meaning:363049f244ca487a",
+    "meaning_id": "meaning:363049f244ca487a",
+    "text": "Required: Within the first 7 individual plies, you make a move that does not give check must occur.",
+    "text_sha256": "6267d12a55f40b9faec6f9e4edc46f157f7595b9c7e366c132fc1e76960c4fe6",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(7,AND(EQ(ACTOR(T),SELF),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_not_check",
+      "seed": 2026,
+      "target_index": 14,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "NOT"
+      ],
+      "parameters": [
+        "SELF",
+        "7"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ+NOT",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "SELF+7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:002abbb372c5d92b6021"
+  },
+  {
+    "example_id": "synthetic:79ef491b46a9b4594ca4",
+    "group_id": "meaning:1e11bf7b8bd03df1",
+    "meaning_id": "meaning:1e11bf7b8bd03df1",
+    "text": "Formal challenge requirement: Before the game ends, ensure that you give check.",
+    "text_sha256": "391ead5fba29612e7ed3baa4ecfb399b9b250b2c30e39c3bbd46cd63ed441b70",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_check",
+      "seed": 2026,
+      "target_index": 7,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:20605ec6077e1cfd0b58"
+  },
+  {
+    "example_id": "synthetic:7afd9804077ec02b68c0",
+    "group_id": "meaning:35f939b8c9f42462",
+    "meaning_id": "meaning:35f939b8c9f42462",
+    "text": "Formal challenge requirement: Before your opponent make a move that does not give check is allowed, the global individual-turn number is even must have occurred on an earlier individual turn; the later event is not required.",
+    "text_sha256": "699cc302a093bbfe05a6303712ff035d37c97a1b6bda3b3ef6804ccaeea1bc2f",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(EQ(MOD(TURN_NUMBER(T),2),0),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "before:turn_parity+actor_not_check",
+      "seed": 2026,
+      "target_index": 19,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "BEFORE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "MOD",
+        "NOT",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "OPP",
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "BEFORE|ACTOR+AND+CHECK+EQ+MOD+NOT+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(BEFORE(EQ(MOD(TURN_NUMBER(T),#),#),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:cb8efc332478544a9dd8"
+  },
+  {
+    "example_id": "synthetic:7b068a94f53a4c651273",
+    "group_id": "meaning:addcadc3a682e6d5",
+    "meaning_id": "meaning:addcadc3a682e6d5",
+    "text": "Formal challenge requirement: Within the first 6 individual plies, your opponent make a move that does not give check must occur.",
+    "text_sha256": "a88ac35db7b708b60dff80a81e4b4a66393340178fd652c0175a50cc7b40eb11",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_not_check",
+      "seed": 2026,
+      "target_index": 49,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "NOT"
+      ],
+      "parameters": [
+        "OPP",
+        "6"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ+NOT",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:389bd94d3d83b3caa60b"
+  },
+  {
+    "example_id": "synthetic:7dab4b489759ee3d1474",
+    "group_id": "meaning:4934d2a76730ed78",
+    "meaning_id": "meaning:4934d2a76730ed78",
+    "text": "Formal challenge requirement: Whenever your opponent move farther than 3 squares, your opponent have at least 4 pawns after the turn must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "ef18a7ca5d5824183370d7cf3fbc46212b5c85c384b1fe2660ef8f4a8a1f135f",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),3)),GTE(COUNT_MANS(OPP,PAWN),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:actor_distance+board_count",
+      "seed": 2026,
+      "target_index": 21,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "COUNT_MANS",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "GTE",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "3",
+        "4"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WHEN|ACTOR+AND+COUNT_MANS+DISTANCE+EQ+FROM+GT+GTE+TO",
+      "structure_signature": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#)),GTE(COUNT_MANS(PARAM,PARAM),#)))",
+      "parameter_signature": "OPP+PAWN+3+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:6a4efbcc08dab1d6535c"
+  },
+  {
+    "example_id": "synthetic:7e2624e9a9b88e0618b8",
+    "group_id": "meaning:17801a8755acbd79",
+    "meaning_id": "meaning:17801a8755acbd79",
+    "text": "Required: At least once before the game ends, your opponent capture with a king.",
+    "text_sha256": "5872d8abe7f68142eacfa64cb57b91e5eb39a237343918bbb763ff9a461ae1d5",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_capture",
+      "seed": 2026,
+      "target_index": 9,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CAPTURE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "KING+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:e6df0b29546d2cdf13ec"
+  },
+  {
+    "example_id": "synthetic:822a02df709fec87b569",
+    "group_id": "meaning:b5548a29eabdf2ff",
+    "meaning_id": "meaning:b5548a29eabdf2ff",
+    "text": "Required: When you win the chess game, your final individual turn must satisfy this condition: you move to f4.",
+    "text_sha256": "16795a5b0e49a75e2b60607c11c1e88c13fb3d8ee92725c093c22f57ec6c4649",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TO(T),f4))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_destination",
+      "seed": 2026,
+      "target_index": 44,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "TO"
+      ],
+      "parameters": [
+        "SELF",
+        "f4"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "AT_END|ACTOR+AND+EQ+TO",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))))",
+      "parameter_signature": "SELF+f4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:2defb0c3c821941a1995"
+  },
+  {
+    "example_id": "synthetic:826717bcab5e1bde3ff9",
+    "group_id": "meaning:c55bcd0b6cedd992",
+    "meaning_id": "meaning:c55bcd0b6cedd992",
+    "text": "Formal challenge requirement: The challenge fails whenever your opponent castle.",
+    "text_sha256": "a6510fd283ee7ebdac50358095de81bdad974cb2806ba8e32b2872df07f53bee",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_castle",
+      "seed": 2026,
+      "target_index": 25,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:9f515d3d264e9933e894"
+  },
+  {
+    "example_id": "synthetic:873b6d5dba3915da6bd5",
+    "group_id": "meaning:fbef1596d95c0a71",
+    "meaning_id": "meaning:fbef1596d95c0a71",
+    "text": "If the following relevant events occur, they must occur in this order: your opponent castle; then you capture with a pawn. Unrelated individual turns are ignored.",
+    "text_sha256": "31b6daa7fd7c46bc157d62f2d65422d7ac14fe02f0b2feb4bd57f7c04d2f5e63",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "sequence:actor_castle+actor_piece_capture",
+      "seed": 2026,
+      "target_index": 6,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "SEQUENCE|ACTOR+AND+CAPTURE+CASTLE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "OPP+PAWN+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:883e55c07f956e1bf7b3",
+    "group_id": "meaning:7fc211875088d9e5",
+    "meaning_id": "meaning:7fc211875088d9e5",
+    "text": "Formal challenge requirement: You must satisfy each independent rule: In every complete nonoverlapping block of 8 individual plies, you make a capture must occur at least once; an incomplete final block is exempt. Also, If the following relevant events occur, they must occur in this order: your opponent move a pawn; then you make a capture; then you have made a capture at least once by this turn. Unrelated individual turns are ignored.",
+    "text_sha256": "81cd3785055e1f338e4917505c157223d1724ed7c2a38a381be2cc5f42f3cb84",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(8,ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))),SEQUENCE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T)),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:actor_capture+sequence:actor_piece+actor_capture+history_ever_capture",
+      "seed": 2026,
+      "target_index": 16,
+      "template_variant": 2,
+      "complexity_tier": 4,
+      "rule_families": [
+        "EACH_BLOCK",
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "SELF",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 2,
+      "combination_signature": "EACH_BLOCK+SEQUENCE|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+MAN+TYPE",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))),SEQUENCE(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),CAPTURE(T)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))))",
+      "parameter_signature": "OPP+PAWN+SELF+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:d020f7cf65ca67ab9913"
+  },
+  {
+    "example_id": "synthetic:88f6825564fe087430bf",
+    "group_id": "meaning:665c2276cf4ecbc4",
+    "meaning_id": "meaning:665c2276cf4ecbc4",
+    "text": "Required: At least once before the game ends, the global individual-turn number is even.",
+    "text_sha256": "39b37bbd2778bab264cb3738555f8ec537619b89026b357ea7217032d8cb5525",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:turn_parity",
+      "seed": 2026,
+      "target_index": 31,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "EQ",
+        "MOD",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|EQ+MOD+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(ACHIEVE(EQ(MOD(TURN_NUMBER(T),#),#)))",
+      "parameter_signature": "0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:1520dc461698e7c9eecb"
+  },
+  {
+    "example_id": "synthetic:919b9e1a9a7564c22d53",
+    "group_id": "meaning:5253ea15fa0cf4ec",
+    "meaning_id": "meaning:5253ea15fa0cf4ec",
+    "text": "Required: At least once before the game ends, you move a piece.",
+    "text_sha256": "bd408d2af747c2ffeb61e5c1a4003e5c17250261207967e2ccebca741e35ce37",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_group",
+      "seed": 2026,
+      "target_index": 0,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "ALL",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),ALL))))",
+      "parameter_signature": "ALL+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:3a11165e84f3848e12a3"
+  },
+  {
+    "example_id": "synthetic:948e1d2cca7ed099b611",
+    "group_id": "meaning:1d3bbf4c6ea67fb2",
+    "meaning_id": "meaning:1d3bbf4c6ea67fb2",
+    "text": "Formal challenge requirement: The challenge fails whenever you castle.",
+    "text_sha256": "c6e47bf465808f899d9939ca774db09d07a1a89a34584b327d0e385b2f0f3bea",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_castle",
+      "seed": 2026,
+      "target_index": 24,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:bbe12be010f8efd3c137"
+  },
+  {
+    "example_id": "synthetic:99a03435847178c3708d",
+    "group_id": "meaning:0470a112f63fdbea",
+    "meaning_id": "meaning:0470a112f63fdbea",
+    "text": "Formal challenge requirement: The challenge fails whenever you give check.",
+    "text_sha256": "31ad712125b5ab18a47e4640c687b5766be226d7dc39680c0569e9771757152d",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_check",
+      "seed": 2026,
+      "target_index": 42,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:ed94ab81f4c80cdf2d20"
+  },
+  {
+    "example_id": "synthetic:9e154ff9ff036eff42e3",
+    "group_id": "meaning:1e11bf7b8bd03df1",
+    "meaning_id": "meaning:1e11bf7b8bd03df1",
+    "text": "Required: At least once before the game ends, you give check.",
+    "text_sha256": "caa43f1cc54a14077309ec8e7b6e298c2e456badcc48380476d5a50eeb96f095",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_check",
+      "seed": 2026,
+      "target_index": 7,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:20605ec6077e1cfd0b58"
+  },
+  {
+    "example_id": "synthetic:9ea183dcda7d6ddc6029",
+    "group_id": "meaning:5979c3104d2310c0",
+    "meaning_id": "meaning:5979c3104d2310c0",
+    "text": "Formal challenge requirement: Before the game ends, ensure that your opponent finish a move on rank 1.",
+    "text_sha256": "a893970c33cdeb25aed5f3ff0567db2829f1d2ee40593be19e553335b697eaf9",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_rank",
+      "seed": 2026,
+      "target_index": 45,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "RANK",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "1"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+RANK+TO",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),EQ(RANK(TO(T)),#))))",
+      "parameter_signature": "OPP+1"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:2758a532edd0d0bada2b"
+  },
+  {
+    "example_id": "synthetic:9f515d3d264e9933e894",
+    "group_id": "meaning:c55bcd0b6cedd992",
+    "meaning_id": "meaning:c55bcd0b6cedd992",
+    "text": "The challenge fails whenever your opponent castle.",
+    "text_sha256": "e702350c6825804d5a83009098a420733f7fbde692851c86d91ad7fc5e11fbc4",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_castle",
+      "seed": 2026,
+      "target_index": 25,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:a11ac5cd840aaa03cd47",
+    "group_id": "meaning:fbef1596d95c0a71",
+    "meaning_id": "meaning:fbef1596d95c0a71",
+    "text": "Formal challenge requirement: If the following relevant events occur, they must occur in this order: your opponent castle; then you capture with a pawn. Unrelated individual turns are ignored.",
+    "text_sha256": "8bf368d804cd32be35a890c4989b58e7e017ce471490908939b510724ed18b86",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "sequence:actor_castle+actor_piece_capture",
+      "seed": 2026,
+      "target_index": 6,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "SEQUENCE|ACTOR+AND+CAPTURE+CASTLE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "OPP+PAWN+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:873b6d5dba3915da6bd5"
+  },
+  {
+    "example_id": "synthetic:a5a6359825a30f68fd1b",
+    "group_id": "meaning:1d3bbf4c6ea67fb2",
+    "meaning_id": "meaning:1d3bbf4c6ea67fb2",
+    "text": "Required: Never allow you castle.",
+    "text_sha256": "c39391f947be135660b03d60fbc2f155988e7c742d1a80bcc814a3dab4cd0488",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_castle",
+      "seed": 2026,
+      "target_index": 24,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:bbe12be010f8efd3c137"
+  },
+  {
+    "example_id": "synthetic:a720d700345e2121672d",
+    "group_id": "meaning:eacde71033d85182",
+    "meaning_id": "meaning:eacde71033d85182",
+    "text": "Required: In every complete nonoverlapping block of 7 individual plies, your opponent move a non-pawn piece must occur at least once; an incomplete final block is exempt.",
+    "text_sha256": "a5113d4e617a020bfc6cea27a59001189dc4d55c4d075bc78a4fadc20c701cb5",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(7,ACHIEVE(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:actor_piece_group",
+      "seed": 2026,
+      "target_index": 5,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "EACH_BLOCK"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PIECE",
+        "7"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "EACH_BLOCK|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),PIECE)))))",
+      "parameter_signature": "OPP+PIECE+7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:1262d97262c650500221"
+  },
+  {
+    "example_id": "synthetic:a96c7ec6aa1b06e99533",
+    "group_id": "meaning:dcd27ced0c0db8b7",
+    "meaning_id": "meaning:dcd27ced0c0db8b7",
+    "text": "Formal challenge requirement: The challenge fails whenever the global individual-turn number is even.",
+    "text_sha256": "5fad66bc83a4e9a700b9265b2b9140b64364c21ea3670fb6406908ac2ea311be",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:turn_parity",
+      "seed": 2026,
+      "target_index": 4,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "EQ",
+        "MOD",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|EQ+MOD+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),#),#)))",
+      "parameter_signature": "0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:de40c615fad7a26cf939"
+  },
+  {
+    "example_id": "synthetic:ae302cc9ce3011189261",
+    "group_id": "meaning:363049f244ca487a",
+    "meaning_id": "meaning:363049f244ca487a",
+    "text": "Formal challenge requirement: Within the first 7 individual plies, you make a move that does not give check must occur.",
+    "text_sha256": "6b308e8465870fab20ed05b84fd07d0eb6f7fbc97a90d2febc626199ab747204",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(7,AND(EQ(ACTOR(T),SELF),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_not_check",
+      "seed": 2026,
+      "target_index": 14,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "NOT"
+      ],
+      "parameters": [
+        "SELF",
+        "7"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ+NOT",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "SELF+7"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:002abbb372c5d92b6021"
+  },
+  {
+    "example_id": "synthetic:b0dce58c9f8a12576726",
+    "group_id": "meaning:7247d5f827cb62d0",
+    "meaning_id": "meaning:7247d5f827cb62d0",
+    "text": "Required: Never allow your opponent capture with a king.",
+    "text_sha256": "23f835b7e40a4438597acffedc949aa6f9153d9f67c547550358c840f17d5e25",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece_capture",
+      "seed": 2026,
+      "target_index": 12,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "KING+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:0bfae398c551bf3b7bf3"
+  },
+  {
+    "example_id": "synthetic:b14093bee20e44fc0ed5",
+    "group_id": "meaning:81f484769c7b295c",
+    "meaning_id": "meaning:81f484769c7b295c",
+    "text": "Required: At least once before the game ends, your opponent move a major piece.",
+    "text_sha256": "2b62efa85b3a1af10329a5080a14b50425858667e9812e002432c66bb982bc66",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MAJOR))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_group",
+      "seed": 2026,
+      "target_index": 10,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "MAJOR",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),MAJOR))))",
+      "parameter_signature": "MAJOR+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:5f612d38ed7d9b2602e4"
+  },
+  {
+    "example_id": "synthetic:b29333ba326fd79d1601",
+    "group_id": "meaning:81f484769c7b295c",
+    "meaning_id": "meaning:81f484769c7b295c",
+    "text": "Formal challenge requirement: Before the game ends, ensure that your opponent move a major piece.",
+    "text_sha256": "c9fe2a7994a451e74d74616d7cc937257a606554948a982e6848d770cfbc1abb",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MAJOR))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_group",
+      "seed": 2026,
+      "target_index": 10,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "MAJOR",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),MAJOR))))",
+      "parameter_signature": "MAJOR+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:5f612d38ed7d9b2602e4"
+  },
+  {
+    "example_id": "synthetic:b62eb60a88e0183b3440",
+    "group_id": "meaning:acc01af5a2a050b4",
+    "meaning_id": "meaning:acc01af5a2a050b4",
+    "text": "Within the first 8 individual plies, you castle must occur.",
+    "text_sha256": "a7cd456bf229808568755611caf920f4d859d88b00bbbbc237bd66661019db0e",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_castle",
+      "seed": 2026,
+      "target_index": 47,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF",
+        "8"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "SELF+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:bbe12be010f8efd3c137",
+    "group_id": "meaning:1d3bbf4c6ea67fb2",
+    "meaning_id": "meaning:1d3bbf4c6ea67fb2",
+    "text": "The challenge fails whenever you castle.",
+    "text_sha256": "53f631b316b51ead4a04f5de8b0f278985111341ad489ff460c35333b289b11a",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_castle",
+      "seed": 2026,
+      "target_index": 24,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:c0287158e07f6262fa27",
+    "group_id": "meaning:35f939b8c9f42462",
+    "meaning_id": "meaning:35f939b8c9f42462",
+    "text": "Required: Before your opponent make a move that does not give check is allowed, the global individual-turn number is even must have occurred on an earlier individual turn; the later event is not required.",
+    "text_sha256": "f8d652a842d8d058c40a9889bdfec00e1aac51a82feb96cdef2c84559013a9e4",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(EQ(MOD(TURN_NUMBER(T),2),0),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "before:turn_parity+actor_not_check",
+      "seed": 2026,
+      "target_index": 19,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "BEFORE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "MOD",
+        "NOT",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "OPP",
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "BEFORE|ACTOR+AND+CHECK+EQ+MOD+NOT+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(BEFORE(EQ(MOD(TURN_NUMBER(T),#),#),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:cb8efc332478544a9dd8"
+  },
+  {
+    "example_id": "synthetic:c4028ad3a2624213f2c1",
+    "group_id": "meaning:fbef1596d95c0a71",
+    "meaning_id": "meaning:fbef1596d95c0a71",
+    "text": "Required: If the following relevant events occur, they must occur in this order: your opponent castle; then you capture with a pawn. Unrelated individual turns are ignored.",
+    "text_sha256": "cd30c590dc842cb02fd1baaf90f0f0b00a33cb3ad5af4ef418ec8fdb8e5f6a52",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "sequence:actor_castle+actor_piece_capture",
+      "seed": 2026,
+      "target_index": 6,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "SEQUENCE|ACTOR+AND+CAPTURE+CASTLE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "OPP+PAWN+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:873b6d5dba3915da6bd5"
+  },
+  {
+    "example_id": "synthetic:c43949c5a7de9caef9ac",
+    "group_id": "meaning:78337695025a5be5",
+    "meaning_id": "meaning:78337695025a5be5",
+    "text": "Required: Whenever your opponent have made a capture at least once by this turn, you make a move that does not give check must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "810fe92dcb19219e8a0096bb6735aac682229761d9c74f2eae430801e1d5cbc6",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WHEN(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),AND(EQ(ACTOR(T),SELF),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "when:history_ever_capture+actor_not_check",
+      "seed": 2026,
+      "target_index": 13,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CHECK",
+        "EQ",
+        "EVER_OCCURRED",
+        "NOT"
+      ],
+      "parameters": [
+        "OPP",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WHEN|ACTOR+AND+CAPTURE+CHECK+EQ+EVER_OCCURRED+NOT",
+      "structure_signature": "CHALLENGE(WHEN(EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:6c7d0deed018cee195c2"
+  },
+  {
+    "example_id": "synthetic:c4cbe3768b876c527a48",
+    "group_id": "meaning:3736946291982a35",
+    "meaning_id": "meaning:3736946291982a35",
+    "text": "Formal challenge requirement: The challenge fails whenever your opponent make a capture.",
+    "text_sha256": "fb8651219dce217a1bf0b75575384017c3ac28ce5efe7f5e6e75d74a8f3acdc8",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_capture",
+      "seed": 2026,
+      "target_index": 20,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:4f285724969bc79e07e2"
+  },
+  {
+    "example_id": "synthetic:c6dbde388060df66c14b",
+    "group_id": "meaning:9e3c3cbeddfdd416",
+    "meaning_id": "meaning:9e3c3cbeddfdd416",
+    "text": "Formal challenge requirement: You must satisfy each independent rule: When you win the chess game, your final individual turn must satisfy this condition: your opponent move a rook. Also, Whenever (your opponent castle) or (you move to f6), your opponent make a capture must occur within the following 7 individual plies, excluding the triggering ply. Also, Whenever your opponent capture with a king, your opponent give check must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "105a40859a4f30e4692dc0ef60ab91398e4a298c5977cb77d5df69defacfad7a",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))),WITHIN_AFTER(7,OR(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TO(T),f6))),AND(EQ(ACTOR(T),OPP),CAPTURE(T))),WHEN(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING)),AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_piece+within_after:logical_or:actor_castle+actor_destination+actor_capture+when:actor_piece_capture+actor_check",
+      "seed": 2026,
+      "target_index": 35,
+      "template_variant": 2,
+      "complexity_tier": 4,
+      "rule_families": [
+        "AT_END",
+        "WITHIN_AFTER",
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "CHECK",
+        "EQ",
+        "MAN",
+        "OR",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP",
+        "ROOK",
+        "SELF",
+        "7",
+        "f6"
+      ],
+      "expression_depth": 5,
+      "rule_count": 3,
+      "combination_signature": "AT_END+WITHIN_AFTER+WHEN|ACTOR+AND+CAPTURE+CASTLE+CHECK+EQ+MAN+OR+TO+TYPE",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))),WITHIN_AFTER(#,OR(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),WHEN(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "KING+OPP+ROOK+SELF+7+f6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:dfdf502a3a1180a927e8"
+  },
+  {
+    "example_id": "synthetic:ca0f66e509ee2714bbca",
+    "group_id": "meaning:00ea6ee25eae4cfb",
+    "meaning_id": "meaning:00ea6ee25eae4cfb",
+    "text": "Required: Within the first 8 individual plies, your opponent move farther than 1 squares must occur.",
+    "text_sha256": "fc661ab1c938d29b8b650a318aa98653c4839bfaa585e4f1d7a824f76bafaf2f",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_distance",
+      "seed": 2026,
+      "target_index": 2,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "1",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+DISTANCE+EQ+FROM+GT+TO",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+      "parameter_signature": "OPP+1+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:4b83891a4e87e215decb"
+  },
+  {
+    "example_id": "synthetic:cb8efc332478544a9dd8",
+    "group_id": "meaning:35f939b8c9f42462",
+    "meaning_id": "meaning:35f939b8c9f42462",
+    "text": "Before your opponent make a move that does not give check is allowed, the global individual-turn number is even must have occurred on an earlier individual turn; the later event is not required.",
+    "text_sha256": "57594602791ad2bafcfc4c90ff23a64bbb383cb119b12c6f27119887c1aec508",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(EQ(MOD(TURN_NUMBER(T),2),0),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "before:turn_parity+actor_not_check",
+      "seed": 2026,
+      "target_index": 19,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "BEFORE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ",
+        "MOD",
+        "NOT",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "OPP",
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "BEFORE|ACTOR+AND+CHECK+EQ+MOD+NOT+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(BEFORE(EQ(MOD(TURN_NUMBER(T),#),#),AND(EQ(ACTOR(T),PARAM),NOT(CHECK(T)))))",
+      "parameter_signature": "OPP+0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:d020f7cf65ca67ab9913",
+    "group_id": "meaning:7fc211875088d9e5",
+    "meaning_id": "meaning:7fc211875088d9e5",
+    "text": "You must satisfy each independent rule: In every complete nonoverlapping block of 8 individual plies, you make a capture must occur at least once; an incomplete final block is exempt. Also, If the following relevant events occur, they must occur in this order: your opponent move a pawn; then you make a capture; then you have made a capture at least once by this turn. Unrelated individual turns are ignored.",
+    "text_sha256": "705cc6bd57959b40ecb01187f679f36916e01bc15e459fb213f4498ef8cfce89",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(8,ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))),SEQUENCE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T)),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "each_block:actor_capture+sequence:actor_piece+actor_capture+history_ever_capture",
+      "seed": 2026,
+      "target_index": 16,
+      "template_variant": 0,
+      "complexity_tier": 4,
+      "rule_families": [
+        "EACH_BLOCK",
+        "SEQUENCE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "OPP",
+        "PAWN",
+        "SELF",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 2,
+      "combination_signature": "EACH_BLOCK+SEQUENCE|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+MAN+TYPE",
+      "structure_signature": "CHALLENGE(EACH_BLOCK(#,ACHIEVE(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))),SEQUENCE(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),CAPTURE(T)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))))",
+      "parameter_signature": "OPP+PAWN+SELF+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:d3b95a229c65e0938841",
+    "group_id": "meaning:665c2276cf4ecbc4",
+    "meaning_id": "meaning:665c2276cf4ecbc4",
+    "text": "Formal challenge requirement: Before the game ends, ensure that the global individual-turn number is even.",
+    "text_sha256": "f71948e67832409f7deb623dd74bd1475cc728b91a73c18e2c0e077323b7bbe0",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:turn_parity",
+      "seed": 2026,
+      "target_index": 31,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "EQ",
+        "MOD",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|EQ+MOD+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(ACHIEVE(EQ(MOD(TURN_NUMBER(T),#),#)))",
+      "parameter_signature": "0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:1520dc461698e7c9eecb"
+  },
+  {
+    "example_id": "synthetic:d538ac4d9c1dac7913ea",
+    "group_id": "meaning:90b330b1c167dfc0",
+    "meaning_id": "meaning:90b330b1c167dfc0",
+    "text": "Formal challenge requirement: Within the first 8 individual plies, your opponent give check must occur.",
+    "text_sha256": "e7cba26f7cf0cbd38574fddb9e753fc5be39b0f4d781360c75c701c9eaa7b01e",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_check",
+      "seed": 2026,
+      "target_index": 28,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP",
+        "8"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "OPP+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:059937b117aa1d1ff057"
+  },
+  {
+    "example_id": "synthetic:d6cd771e245423f78cfd",
+    "group_id": "meaning:00ea6ee25eae4cfb",
+    "meaning_id": "meaning:00ea6ee25eae4cfb",
+    "text": "Formal challenge requirement: Within the first 8 individual plies, your opponent move farther than 1 squares must occur.",
+    "text_sha256": "d1b510a0a93f1ee070a7303dad50d2fc09a757e55edc5d38ebce41251fffe611",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_distance",
+      "seed": 2026,
+      "target_index": 2,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "TO"
+      ],
+      "parameters": [
+        "OPP",
+        "1",
+        "8"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+DISTANCE+EQ+FROM+GT+TO",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+      "parameter_signature": "OPP+1+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:4b83891a4e87e215decb"
+  },
+  {
+    "example_id": "synthetic:de40c615fad7a26cf939",
+    "group_id": "meaning:dcd27ced0c0db8b7",
+    "meaning_id": "meaning:dcd27ced0c0db8b7",
+    "text": "The challenge fails whenever the global individual-turn number is even.",
+    "text_sha256": "eba6c112a6ee78df6606d9aff5ba07bb7cc26bf22b0a587a859d8242d22e4dd2",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:turn_parity",
+      "seed": 2026,
+      "target_index": 4,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "EQ",
+        "MOD",
+        "TURN_NUMBER"
+      ],
+      "parameters": [
+        "0",
+        "2"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|EQ+MOD+TURN_NUMBER",
+      "structure_signature": "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),#),#)))",
+      "parameter_signature": "0+2"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:de8d05a0fc184b02fab7",
+    "group_id": "meaning:4f76f970491f10f6",
+    "meaning_id": "meaning:4f76f970491f10f6",
+    "text": "Before the game ends, ensure that your opponent give check.",
+    "text_sha256": "7c335ec77229ed6a0b444af23e6d727f5e937bca2927f5a880da7d424fd576d3",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_check",
+      "seed": 2026,
+      "target_index": 27,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:dfdf502a3a1180a927e8",
+    "group_id": "meaning:9e3c3cbeddfdd416",
+    "meaning_id": "meaning:9e3c3cbeddfdd416",
+    "text": "You must satisfy each independent rule: When you win the chess game, your final individual turn must satisfy this condition: your opponent move a rook. Also, Whenever (your opponent castle) or (you move to f6), your opponent make a capture must occur within the following 7 individual plies, excluding the triggering ply. Also, Whenever your opponent capture with a king, your opponent give check must happen on your next individual turn; the triggering turn does not count.",
+    "text_sha256": "1ccc75f11fd03f6914ab98e21fb4019d2a38c16a1eb0a00bc754863a1afe5e83",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))),WITHIN_AFTER(7,OR(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TO(T),f6))),AND(EQ(ACTOR(T),OPP),CAPTURE(T))),WHEN(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING)),AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_piece+within_after:logical_or:actor_castle+actor_destination+actor_capture+when:actor_piece_capture+actor_check",
+      "seed": 2026,
+      "target_index": 35,
+      "template_variant": 0,
+      "complexity_tier": 4,
+      "rule_families": [
+        "AT_END",
+        "WITHIN_AFTER",
+        "WHEN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CASTLE",
+        "CHECK",
+        "EQ",
+        "MAN",
+        "OR",
+        "TO",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP",
+        "ROOK",
+        "SELF",
+        "7",
+        "f6"
+      ],
+      "expression_depth": 5,
+      "rule_count": 3,
+      "combination_signature": "AT_END+WITHIN_AFTER+WHEN|ACTOR+AND+CAPTURE+CASTLE+CHECK+EQ+MAN+OR+TO+TYPE",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),EQ(TYPE(MAN(T)),PARAM))),WITHIN_AFTER(#,OR(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),EQ(TO(T),#))),AND(EQ(ACTOR(T),PARAM),CAPTURE(T))),WHEN(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM)),AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "KING+OPP+ROOK+SELF+7+f6"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:e196367a9b4650cd36c8",
+    "group_id": "meaning:3c187892ef947dcc",
+    "meaning_id": "meaning:3c187892ef947dcc",
+    "text": "Required: When you win the chess game, your final individual turn must satisfy this condition: your opponent have at least 4 rooks after the turn.",
+    "text_sha256": "78b23b92fb08354d774f7cc07df9be0eb90422a379f721c9a2c12a343b84916e",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(GTE(COUNT_MANS(OPP,ROOK),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:board_count",
+      "seed": 2026,
+      "target_index": 43,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "COUNT_MANS",
+        "GTE"
+      ],
+      "parameters": [
+        "OPP",
+        "ROOK",
+        "4"
+      ],
+      "expression_depth": 3,
+      "rule_count": 1,
+      "combination_signature": "AT_END|COUNT_MANS+GTE",
+      "structure_signature": "CHALLENGE(AT_END(GTE(COUNT_MANS(PARAM,PARAM),#)))",
+      "parameter_signature": "OPP+ROOK+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:e1ff73e61286306e40f5"
+  },
+  {
+    "example_id": "synthetic:e1ff73e61286306e40f5",
+    "group_id": "meaning:3c187892ef947dcc",
+    "meaning_id": "meaning:3c187892ef947dcc",
+    "text": "When you win the chess game, your final individual turn must satisfy this condition: your opponent have at least 4 rooks after the turn.",
+    "text_sha256": "7604cf1194268e9f6c46c87704f5d1c0ee2fdb51a6ff273a805190d9f3414bfb",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(GTE(COUNT_MANS(OPP,ROOK),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:board_count",
+      "seed": 2026,
+      "target_index": 43,
+      "template_variant": 0,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "COUNT_MANS",
+        "GTE"
+      ],
+      "parameters": [
+        "OPP",
+        "ROOK",
+        "4"
+      ],
+      "expression_depth": 3,
+      "rule_count": 1,
+      "combination_signature": "AT_END|COUNT_MANS+GTE",
+      "structure_signature": "CHALLENGE(AT_END(GTE(COUNT_MANS(PARAM,PARAM),#)))",
+      "parameter_signature": "OPP+ROOK+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:e6df0b29546d2cdf13ec",
+    "group_id": "meaning:17801a8755acbd79",
+    "meaning_id": "meaning:17801a8755acbd79",
+    "text": "Before the game ends, ensure that your opponent capture with a king.",
+    "text_sha256": "cda6ecb010b73c5777e56cfeda00d992530918d2822d893d044b4d67ee0a2cfd",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_capture",
+      "seed": 2026,
+      "target_index": 9,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "KING",
+        "OPP"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CAPTURE+EQ+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM))))",
+      "parameter_signature": "KING+OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:eb2799ec61cb0129fce1",
+    "group_id": "meaning:4f76f970491f10f6",
+    "meaning_id": "meaning:4f76f970491f10f6",
+    "text": "Required: At least once before the game ends, your opponent give check.",
+    "text_sha256": "7bba4e2b16f42e791da59e9ff2e7b1e30b67753e7242fad9483cb846a8f1d31a",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_check",
+      "seed": 2026,
+      "target_index": 27,
+      "template_variant": 1,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "OPP"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "OPP"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:de8d05a0fc184b02fab7"
+  },
+  {
+    "example_id": "synthetic:ed94ab81f4c80cdf2d20",
+    "group_id": "meaning:0470a112f63fdbea",
+    "meaning_id": "meaning:0470a112f63fdbea",
+    "text": "The challenge fails whenever you give check.",
+    "text_sha256": "a1abf00d06dd6d2d8523fea31b60e598ef3962a1efcd3db62732487fb81aa002",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_check",
+      "seed": 2026,
+      "target_index": 42,
+      "template_variant": 0,
+      "complexity_tier": 3,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:ee8df15dd04ff55ab0b1",
+    "group_id": "meaning:e5282d932a3e2e7f",
+    "meaning_id": "meaning:e5282d932a3e2e7f",
+    "text": "Required: When you win the chess game, your final individual turn must satisfy this condition: you make a capture.",
+    "text_sha256": "f52d8f535333ee93751f4bf1c90ebb2be5d4cfb7cfcaaa94ea4bd4f310354241",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:actor_capture",
+      "seed": 2026,
+      "target_index": 11,
+      "template_variant": 1,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "AT_END|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:750bd9df3591d5c6d2ea"
+  },
+  {
+    "example_id": "synthetic:f1347ec5cf7e6703198c",
+    "group_id": "meaning:3c187892ef947dcc",
+    "meaning_id": "meaning:3c187892ef947dcc",
+    "text": "Formal challenge requirement: When you win the chess game, your final individual turn must satisfy this condition: your opponent have at least 4 rooks after the turn.",
+    "text_sha256": "8519f21467503a2d6239425ded895a9ffc395a993f54d7eaf7616be3a21f253b",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(GTE(COUNT_MANS(OPP,ROOK),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "at_end:board_count",
+      "seed": 2026,
+      "target_index": 43,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "AT_END"
+      ],
+      "operators": [
+        "COUNT_MANS",
+        "GTE"
+      ],
+      "parameters": [
+        "OPP",
+        "ROOK",
+        "4"
+      ],
+      "expression_depth": 3,
+      "rule_count": 1,
+      "combination_signature": "AT_END|COUNT_MANS+GTE",
+      "structure_signature": "CHALLENGE(AT_END(GTE(COUNT_MANS(PARAM,PARAM),#)))",
+      "parameter_signature": "OPP+ROOK+4"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:e1ff73e61286306e40f5"
+  },
+  {
+    "example_id": "synthetic:f3a6f70aa47308a5dcdd",
+    "group_id": "meaning:1d232c947fac632e",
+    "meaning_id": "meaning:1d232c947fac632e",
+    "text": "Formal challenge requirement: The challenge fails whenever you make a capture.",
+    "text_sha256": "cdb534965024ed5b4a5654ef7edbfd2968979966db9a1a92a03fc3872d18965a",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [
+      {
+        "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+        "move": "e4d5",
+        "self_color": "white",
+        "violated": true
+      },
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "move": "e2e4",
+        "self_color": "white",
+        "violated": false
+      }
+    ],
+    "generation": {
+      "recipe_id": "forbid:actor_capture",
+      "seed": 2026,
+      "target_index": 46,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CAPTURE+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CAPTURE(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "evaluator_fixture",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": true,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:277b04858244c194c31f"
+  },
+  {
+    "example_id": "synthetic:f6ccb7f7365dd6ab95a1",
+    "group_id": "meaning:0470a112f63fdbea",
+    "meaning_id": "meaning:0470a112f63fdbea",
+    "text": "Required: Never allow you give check.",
+    "text_sha256": "d95d2ddb694ec70d0b4029baed912279009b7ae9a9d23d3d0ed425f844f1acc6",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_check",
+      "seed": 2026,
+      "target_index": 42,
+      "template_variant": 1,
+      "complexity_tier": 3,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+CHECK+EQ",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),CHECK(T))))",
+      "parameter_signature": "SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:ed94ab81f4c80cdf2d20"
+  },
+  {
+    "example_id": "synthetic:f8a78e3437e9f898503d",
+    "group_id": "meaning:acc01af5a2a050b4",
+    "meaning_id": "meaning:acc01af5a2a050b4",
+    "text": "Formal challenge requirement: Within the first 8 individual plies, you castle must occur.",
+    "text_sha256": "65e763700cf50542aa7c7a9f5137941f02d47b282a3e6328100c61253d71325d",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within:actor_castle",
+      "seed": 2026,
+      "target_index": 47,
+      "template_variant": 2,
+      "complexity_tier": 2,
+      "rule_families": [
+        "WITHIN"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ],
+      "parameters": [
+        "SELF",
+        "8"
+      ],
+      "expression_depth": 4,
+      "rule_count": 1,
+      "combination_signature": "WITHIN|ACTOR+AND+CASTLE+EQ",
+      "structure_signature": "CHALLENGE(WITHIN(#,AND(EQ(ACTOR(T),PARAM),CASTLE(T))))",
+      "parameter_signature": "SELF+8"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:b62eb60a88e0183b3440"
+  },
+  {
+    "example_id": "synthetic:fcdcb431ef7a34b4e86d",
+    "group_id": "meaning:5253ea15fa0cf4ec",
+    "meaning_id": "meaning:5253ea15fa0cf4ec",
+    "text": "Formal challenge requirement: Before the game ends, ensure that you move a piece.",
+    "text_sha256": "ebcb9a127106e8945002e31c367a889d75bc2cc3cb7a4be414e0ddaa09aa5ecf",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "achieve:actor_piece_group",
+      "seed": 2026,
+      "target_index": 0,
+      "template_variant": 2,
+      "complexity_tier": 1,
+      "rule_families": [
+        "ACHIEVE"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "ALL",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "ACHIEVE|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),ALL))))",
+      "parameter_signature": "ALL+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:3a11165e84f3848e12a3"
+  },
+  {
+    "example_id": "synthetic:fede5153b4c9036ff431",
+    "group_id": "meaning:be7a3f2577aac3e7",
+    "meaning_id": "meaning:be7a3f2577aac3e7",
+    "text": "The challenge fails whenever you move a piece.",
+    "text_sha256": "7f4f43f0c4ed2221b4fd25cca05c56106939fd38f603e313a94bf738290ba899",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "forbid:actor_piece_group",
+      "seed": 2026,
+      "target_index": 3,
+      "template_variant": 0,
+      "complexity_tier": 1,
+      "rule_families": [
+        "FORBID"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "ALL",
+        "SELF"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "FORBID|ACTOR+AND+EQ+IN+MAN+TYPE",
+      "structure_signature": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),PARAM),IN(TYPE(MAN(T)),ALL))))",
+      "parameter_signature": "ALL+SELF"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": null
+  },
+  {
+    "example_id": "synthetic:fef8c67253e5c3fdb9b5",
+    "group_id": "meaning:7a1eee9b8aa735ee",
+    "meaning_id": "meaning:7a1eee9b8aa735ee",
+    "text": "Formal challenge requirement: Whenever you capture with a queen, you have made a capture at least once by this turn must occur within the following 5 individual plies, excluding the triggering ply.",
+    "text_sha256": "4d2bbc3f254719cf47ce410973fc0724374656c3b87407cb5c3ffbc9d73283e3",
+    "provenance": "deterministic_synthetic",
+    "source_category": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(5,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN)),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "fixtures": [],
+    "generation": {
+      "recipe_id": "within_after:actor_piece_capture+history_ever_capture",
+      "seed": 2026,
+      "target_index": 40,
+      "template_variant": 2,
+      "complexity_tier": 3,
+      "rule_families": [
+        "WITHIN_AFTER"
+      ],
+      "operators": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "EQ",
+        "EVER_OCCURRED",
+        "MAN",
+        "TYPE"
+      ],
+      "parameters": [
+        "QUEEN",
+        "SELF",
+        "5"
+      ],
+      "expression_depth": 5,
+      "rule_count": 1,
+      "combination_signature": "WITHIN_AFTER|ACTOR+AND+CAPTURE+EQ+EVER_OCCURRED+MAN+TYPE",
+      "structure_signature": "CHALLENGE(WITHIN_AFTER(#,AND(EQ(ACTOR(T),PARAM),CAPTURE(T),EQ(TYPE(MAN(T)),PARAM)),EVER_OCCURRED(AND(EQ(ACTOR(T),PARAM),CAPTURE(T)))))",
+      "parameter_signature": "QUEEN+SELF+5"
+    },
+    "validation": {
+      "level": "semantic_sanity",
+      "structural": true,
+      "canonical_round_trip": true,
+      "semantic_sanity": true,
+      "evaluator_fixture": false,
+      "human_reviewed": false
+    },
+    "parent_example_id": "synthetic:5d6f6d046332698e04cd"
+  }
+]
