@@ -38,8 +38,10 @@ def train_intent(dataset: Path, output: Path, model_path: Path, *, epochs: int =
         raise ValueError("Training settings must be positive and finite")
     manifest, splits = load_wording_prepared(dataset)
     all_rows = [r for rows in splits.values() for r in rows]
-    if any(r["provenance"] == "agent_annotation" for r in all_rows) and not allow_agent_labels:
-        raise ValueError("AI labels require --allow-agent-labels")
+    if any(r["provenance"] == "agent_annotation"
+           or (r["provenance"] == "human_annotation" and r.get("human_reviewed") is not True)
+           for r in all_rows) and not allow_agent_labels:
+        raise ValueError("AI-authored or unreviewed labels require --allow-agent-labels")
     if any(r["provenance"] == "developer_seed" for r in all_rows) and not allow_seed_data:
         raise ValueError("Developer references require --allow-seed-data")
     targets_by_key = {}

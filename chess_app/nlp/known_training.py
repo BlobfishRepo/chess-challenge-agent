@@ -28,10 +28,12 @@ def train_known(dataset: Path, output: Path, model_path: Path, *, epochs: int = 
         raise ValueError("Training sizes and learning rate must be finite and positive")
     manifest, splits = load_wording_prepared(dataset)
     rows = [row for split in splits.values() for row in split]
-    has_agents = any(row["provenance"] == "agent_annotation" for row in rows)
+    has_agents = any(row["provenance"] == "agent_annotation"
+                     or (row["provenance"] == "human_annotation" and row.get("human_reviewed") is not True)
+                     for row in rows)
     has_seeds = any(row["provenance"] == "developer_seed" for row in rows)
     if has_agents and not allow_agent_labels:
-        raise ValueError("AI-authored labels are not human approvals. Pass --allow-agent-labels explicitly")
+        raise ValueError("AI-authored or unreviewed labels require --allow-agent-labels explicitly")
     if has_seeds and not allow_seed_data:
         raise ValueError("Developer references require --allow-seed-data")
     if not model_path.is_dir():

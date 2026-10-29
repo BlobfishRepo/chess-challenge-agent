@@ -10,6 +10,7 @@ from chess_app.nlp.annotation_cli import (atomic_save, filter_annotations, load_
                                           reviewed_record, run_session, validate_draft)
 from chess_app.nlp.benchmark import seed_examples
 from chess_app.nlp.contracts import TranslationResult, text_hash
+from chess_app.nlp.dataset import validate_example
 
 
 def _machine_row(status="unsupported"):
@@ -93,3 +94,19 @@ def test_bad_text_hash_is_rejected(tmp_path):
     path = tmp_path / "labels.json"; _write(path, [row])
     with pytest.raises(ValueError, match="hash"):
         load_annotations(path)
+
+
+def test_human_authored_draft_remains_explicitly_unreviewed():
+    row = _machine_row("translated")
+    row.update(provenance="human_annotation", review_status="needs_review",
+               human_reviewed=False, reviewer=None)
+    validate_example(row)
+    row["human_reviewed"] = True
+    with pytest.raises(ValueError, match="explicitly unreviewed"):
+        validate_example(row)
+
+
+def test_agent_draft_with_grammar_can_remain_unreviewed_without_fixtures():
+    row = _machine_row("translated")
+    row.update(review_status="needs_review", human_reviewed=False, fixtures=[])
+    validate_example(row)

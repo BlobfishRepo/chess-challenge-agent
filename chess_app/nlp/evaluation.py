@@ -85,7 +85,10 @@ def evaluate_examples(rows: list[dict], translator: Translator) -> dict:
 
 
 def _average(values: list) -> float | None:
-    return mean(values) if values else None
+    # Fixture-backed behavior is unavailable for valid grammar rows without move
+    # fixtures. Missing evidence is neither success nor failure.
+    available = [value for value in values if value is not None]
+    return mean(available) if available else None
 
 
 def _class_accuracy(behavior: list[dict], violated: bool) -> float | None:

@@ -17,6 +17,12 @@ from chess_app.nlp.dataset import prepare_dataset
 from chess_app.nlp.evaluation import evaluate_examples
 from chess_app.nlp.model import Seq2SeqTranslator, input_prompt
 from chess_app.nlp.training import make_batch, tokenize_examples, train
+from chess_app.nlp.evaluation import _average
+
+
+def test_metric_average_ignores_unavailable_fixture_scores():
+    assert _average([None, 1.0, None, 0.0]) == .5
+    assert _average([None, None]) is None
 
 
 def _tiny_checkpoint(path):

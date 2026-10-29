@@ -82,15 +82,23 @@ def validate_example(row: Any) -> dict:
         if row["review_status"] != "approved" or not isinstance(row.get("reviewer"), str) or not row["reviewer"].strip():
             raise ValueError("Collected labels require approved status and a named reviewer")
     elif row["provenance"] == "human_annotation":
-        if row["review_status"] != "approved" or row.get("human_reviewed") is not True:
-            raise ValueError("Human annotations require approved status and explicit human review")
-        if not isinstance(row.get("reviewer"), str) or not row["reviewer"].strip():
-            raise ValueError("Human annotations require a named reviewer")
+        if row["review_status"] == "approved":
+            if row.get("human_reviewed") is not True:
+                raise ValueError("Approved human annotations require explicit human review")
+            if not isinstance(row.get("reviewer"), str) or not row["reviewer"].strip():
+                raise ValueError("Approved human annotations require a named reviewer")
+        elif row["review_status"] == "needs_review":
+            if row.get("human_reviewed") is not False:
+                raise ValueError("Draft human annotations must remain explicitly unreviewed")
+            if row.get("reviewer") is not None and (not isinstance(row["reviewer"], str) or not row["reviewer"].strip()):
+                raise ValueError("Draft reviewer must be null or a nonempty identifier")
+        else:
+            raise ValueError("Human annotations require approved or needs_review status")
         if row.get("annotation_origin") not in {"collected", "user_attachment", "user_table"}:
             raise ValueError("Human annotations require preserved annotation origin")
     elif row["provenance"] == "agent_annotation":
-        if row["review_status"] != "machine_checked" or row.get("human_reviewed") is not False:
-            raise ValueError("Agent labels must explicitly remain machine_checked and not human reviewed")
+        if row["review_status"] not in {"machine_checked", "needs_review"} or row.get("human_reviewed") is not False:
+            raise ValueError("Agent labels must remain machine_checked/needs_review and not human reviewed")
         if not isinstance(row.get("annotator"), str) or not row["annotator"].strip():
             raise ValueError("Agent labels require a named AI annotator")
         if row.get("annotation_origin") not in {"collected", "user_attachment", "user_table", "agent_paraphrase"}:
@@ -124,10 +132,11 @@ def validate_example(row: Any) -> dict:
         raise ValueError("fixtures must be an array")
     if target.status == "translated":
         synthetic = row["provenance"] in {"deterministic_synthetic", "external_paraphrase"}
-        if not synthetic and row["provenance"] != "human_annotation" and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
+        unverified_draft = row["provenance"] in {"human_annotation", "agent_annotation"} and row["review_status"] == "needs_review"
+        if not synthetic and row["provenance"] != "human_annotation" and not unverified_draft and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
             raise ValueError("Translated labels require both violating and allowed fixtures")
-        if row["provenance"] == "human_annotation" and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
-            raise ValueError("When human annotations include fixtures, both violating and allowed cases are required")
+        if (row["provenance"] == "human_annotation" or unverified_draft) and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
+            raise ValueError("When draft/human annotations include fixtures, both violating and allowed cases are required")
         rules = target.compile()
         if synthetic and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
             raise ValueError("Synthetic fixture verification requires both violating and allowed cases")
@@ -222,11 +231,15 @@ def grouped_split(rows: list[dict], seed: int) -> dict[str, list[dict]]:
     return {name: sorted(group, key=lambda row: row["example_id"]) for name, group in result.items()}
 
 
-def prepare_dataset(rows: list[dict], output: Path, seed: int = 0, sources: Path | None = None) -> dict:
+def prepare_dataset(rows: list[dict], output: Path, seed: int = 0, sources: Path | None = None,
+                    metadata: dict[str, Any] | None = None) -> dict:
     if not rows:
         raise ValueError("No labeled examples; annotate collected challenges or explicitly include seeds")
     for row in rows:
-        validate_example(row)
+        try:
+            validate_example(row)
+        except (ValueError, KeyError, TypeError) as error:
+            raise ValueError(f"Invalid annotation {row.get('example_id', '(unknown)')}: {error}") from error
     if len({row["example_id"] for row in rows}) != len(rows):
         raise ValueError("Duplicate example IDs")
     if any(uses_collected_source(row) for row in rows):
@@ -235,10 +248,16 @@ def prepare_dataset(rows: list[dict], output: Path, seed: int = 0, sources: Path
         check_source_annotations(rows, sources)
     partitions = grouped_split(rows, seed)
     manifest = {"pipeline_version": PIPELINE_VERSION, "grammar_version": GRAMMAR_VERSION, "seed": seed,
-                "pilot_only": any(row["provenance"] in {"developer_seed", "agent_annotation"} for row in rows),
+                "pilot_only": any(row["provenance"] in {"developer_seed", "agent_annotation"}
+                                  or row.get("human_reviewed") is not True for row in rows),
+                "human_reviewed_count": sum(row.get("human_reviewed") is True for row in rows),
+                "unreviewed_count": sum(row.get("human_reviewed") is not True for row in rows),
                 "provenance_counts": dict(Counter(row["provenance"] for row in rows)),
                 "split_strategy": "connected groups by family, identical canonical target, text, source video; approximately 70/15/15 by group, stratified by status where possible",
                 "splits": {}}
+    if metadata is not None:
+        if not isinstance(metadata, dict): raise ValueError("Preparation metadata must be an object")
+        manifest["preparation"] = metadata
     serialized = {name: json.dumps(group, ensure_ascii=False, sort_keys=True) for name, group in partitions.items()}
     for name, group in partitions.items():
         manifest["splits"][name] = {"count": len(group), "sha256": text_hash(serialized[name]),

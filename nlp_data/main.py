@@ -19,6 +19,7 @@ from chess_app.nlp.contracts import GRAMMAR_VERSION, TranslationResult  # noqa: 
 from chess_app.grammar import FunctionCall, Rule  # noqa: E402
 from chess_app.nlp.dataset import load_prepared, load_wording_prepared, prepare_dataset  # noqa: E402
 from chess_app.nlp.io import read_json  # noqa: E402
+from chess_app.nlp.export_examples import export_examples  # noqa: E402
 from chess_app.nlp.paths import (NLP_ARTIFACT_ROOT, NLP_STATE_DIR, ORIGINAL_CHALLENGES,  # noqa: E402
                                  REALISTIC_ANNOTATIONS, discover_datasets, inventory,
                                  repository_path, resolve_repository_path)
@@ -35,7 +36,7 @@ def select_preparation_rows(rows: list[dict], mode: str) -> tuple[list[dict], li
     def has_valid_grammar(row: dict) -> bool:
         try:
             result = TranslationResult.from_dict(row.get("target"))
-            return result.status == "translated" and bool(result.grammar)
+            return result.status == "translated" and bool(result.grammar) and not result.assumptions
         except (ValueError, TypeError, KeyError):
             return False
     if mode == "human-translated":
@@ -60,8 +61,9 @@ def format_main_menu(*, stream=None) -> str:
         + "5. Build a prepared dataset\n"
         + "6. Create a controlled synthetic split\n"
         + "7. View dataset manifests and lifecycle\n"
-        + "8. Show non-destructive cleanup candidates\n"
-        + muted("9. Exit", stream=stream)
+        + primary("8. Export challenge + grammar examples", stream=stream) + "\n"
+        + "9. Show non-destructive cleanup candidates\n"
+        + muted("10. Exit", stream=stream)
     )
 
 
@@ -202,26 +204,48 @@ class NLPDataManager:
         rows = load_annotations(annotation_path)
         self.output("Select records to include:")
         self.output("1. Human-reviewed records with grammar only")
-        self.output("2. Any record with valid grammar (human or machine-checked)")
+        self.output("2. Any training-ready grammar (human or machine-checked; unresolved assumptions excluded)")
         self.output("3. All labels, including unsupported and ambiguous classifications")
+        self.output("4. Any training-ready annotation grammar + synthetic dataset")
         selection = self.ask("Selection", "2")
-        mode = {"1": "human-translated", "2": "any-grammar", "3": "all-labels"}.get(selection)
-        if mode is None: raise ValueError("Please enter 1, 2, or 3")
-        selected, holdouts = select_preparation_rows(rows, mode)
+        mode = {"1": "human-translated", "2": "any-grammar", "3": "all-labels",
+                "4": "combined-grammar-synthetic"}.get(selection)
+        if mode is None: raise ValueError("Please enter 1, 2, 3, or 4")
+        annotation_mode = "any-grammar" if mode == "combined-grammar-synthetic" else mode
+        selected, holdouts = select_preparation_rows(rows, annotation_mode)
         if not selected: raise ValueError("No records match the selected preparation mode")
+        annotation_selected_count = len(selected)
+        input_sources = [{"path": repository_path(annotation_path), "kind": "annotations",
+                          "count": len(selected), "selection": annotation_mode}]
+        if mode == "combined-grammar-synthetic":
+            synthetic_path = resolve_repository_path(self.ask(
+                "Generated synthetic source directory", "artifacts/nlp/synthetic-demo-v4"))
+            synthetic_rows = self._dataset_rows(synthetic_path)
+            validate_synthetic_rows(synthetic_rows)
+            duplicate_ids = {row["example_id"] for row in selected} & {row["example_id"] for row in synthetic_rows}
+            if duplicate_ids: raise ValueError(f"Duplicate IDs across inputs: {sorted(duplicate_ids)[:5]}")
+            selected = selected + synthetic_rows
+            input_sources.append({"path": repository_path(synthetic_path), "kind": "synthetic_generated",
+                                  "count": len(synthetic_rows)})
         provenance = Counter(row["provenance"] for row in selected)
         status = Counter(row["target"]["status"] for row in selected)
-        output = resolve_repository_path(self.ask("New prepared dataset directory", "artifacts/nlp/prepared-reviewed-v1"))
+        default_output = ("artifacts/nlp/flan-combined-v1" if mode == "combined-grammar-synthetic"
+                          else "artifacts/nlp/prepared-reviewed-v1")
+        output = resolve_repository_path(self.ask("New prepared dataset directory", default_output))
         seed = int(self.ask("Split seed", "2026"))
-        self.output(json.dumps({"source": repository_path(annotation_path), "selection_mode": mode,
-                    "selected": len(selected), "excluded_by_selection": len(rows) - len(selected) - len(holdouts),
+        self.output(json.dumps({"sources": input_sources, "selection_mode": mode,
+                    "selected": len(selected), "annotation_records_selected": annotation_selected_count,
+                    "excluded_by_selection": len(rows) - annotation_selected_count - len(holdouts),
                     "excluded_human_evaluation_holdouts": len(holdouts), "provenance": dict(provenance),
                     "status": dict(status), "grammar_version": GRAMMAR_VERSION,
                     "split_strategy": "connected groups; approximately 70/15/15; no ID/text/meaning leakage"}, indent=2))
         if not self.confirm("Build this dataset in the new directory?"): return
         # Explicit evaluation holdouts are never passed to the splitter, preventing
         # silent leakage into its training partition.
-        manifest = prepare_dataset(selected, output, seed, ORIGINAL_CHALLENGES)
+        manifest = prepare_dataset(selected, output, seed, ORIGINAL_CHALLENGES,
+                                   metadata={"selection_mode": mode, "input_sources": input_sources,
+                                             "evaluation_holdouts_excluded": len(holdouts),
+                                             "combined_resplit": mode == "combined-grammar-synthetic"})
         self.output(json.dumps(manifest, indent=2))
 
     def split(self) -> None:
@@ -248,17 +272,28 @@ class NLPDataManager:
             self.output(f"- {item['path']} ({'present' if path.exists() else 'already absent'}): {item['reason']}")
         self.output("After explicit approval, remove an exact candidate with PowerShell Remove-Item -Recurse -LiteralPath '<path>'.")
 
+    def export(self) -> None:
+        source = resolve_repository_path(self.ask("Annotation file", repository_path(REALISTIC_ANNOTATIONS)))
+        self.output("1. All records with valid grammar (human and machine annotations)")
+        self.output("2. Human-reviewed grammar records only")
+        selection = self.ask("Selection", "1")
+        if selection not in {"1", "2"}: raise ValueError("Please enter 1 or 2")
+        output = resolve_repository_path(self.ask(
+            "New export directory", "artifacts/nlp/exports/challenge-grammar-v1"))
+        report = export_examples(source, output, human_only=selection == "2")
+        self.output(json.dumps({"output": repository_path(output), **report}, indent=2))
+
     def run(self) -> int:
         actions = {"1": self.annotate, "2": self.show_inventory, "3": self.synthetic,
                    "4": self.validate_or_inspect, "5": self.prepare, "6": self.split,
-                   "7": self.manifests, "8": self.cleanup}
+                   "7": self.manifests, "8": self.export, "9": self.cleanup}
         while True:
             self.output(format_main_menu())
             try: choice = self.input("Select an option: ").strip()
             except (EOFError, KeyboardInterrupt): self.output("\nExiting."); return 0
-            if choice == "9": self.output("Exiting."); return 0
+            if choice == "10": self.output("Exiting."); return 0
             action = actions.get(choice)
-            if action is None: self.output(warning("Please enter a number from 1 to 9.")); continue
+            if action is None: self.output(warning("Please enter a number from 1 to 10.")); continue
             try: action()
             except (OSError, ValueError, KeyError, TypeError) as error:
                 self.output(error_text(f"[ERROR] {error}", stream=sys.stderr))

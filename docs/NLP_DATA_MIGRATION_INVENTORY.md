@@ -56,3 +56,10 @@ The preparation menu offers three explicit selection modes: human-reviewed trans
 records, any translated record carrying valid grammar regardless of review provenance,
 or all labels including rejection classifications. The manifest summary reports the
 chosen mode and provenance counts before confirmation.
+
+A fourth combined mode adds a validated generated synthetic source (default:
+`artifacts/nlp/synthetic-demo-v4`) to all training-ready annotation grammars. It does
+not concatenate preexisting train/test partitions. Instead, it performs a fresh
+connected-group split over the combined records so identical text, canonical targets,
+families, and source groups cannot silently cross partitions. The manifest records
+both inputs and their counts.

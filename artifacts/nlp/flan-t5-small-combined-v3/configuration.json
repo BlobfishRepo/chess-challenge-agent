@@ -1,0 +1,92 @@
+{
+  "pipeline_version": 2,
+  "grammar_version": "1.1.0",
+  "model_name": "artifacts/nlp/flan-t5-small-combined-v1/model-cache/models--google--flan-t5-small/snapshots/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "requested_revision": "main",
+  "resolved_revision": null,
+  "prompt_prefix": "Translate this chess restriction into grammar v1, or classify it as AMBIGUOUS or UNSUPPORTED: ",
+  "max_input_tokens": 256,
+  "max_output_tokens": 384,
+  "epochs": 10,
+  "batch_size": 4,
+  "learning_rate": 0.0003,
+  "seed": 2026,
+  "device": "cuda",
+  "torch_threads": 4,
+  "pilot_only": true,
+  "agent_labels": true,
+  "synthetic_data": true,
+  "human_reviewed": false,
+  "tokenizer_mode": "native",
+  "added_tokens": 0,
+  "eval_every_epochs": 1,
+  "python": "3.14.0",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.22.0",
+    "tokenizers": "0.23.3"
+  },
+  "dataset_manifest": {
+    "pipeline_version": 2,
+    "grammar_version": "1.1.0",
+    "seed": 2026,
+    "pilot_only": true,
+    "human_reviewed_count": 1,
+    "unreviewed_count": 182,
+    "provenance_counts": {
+      "human_annotation": 1,
+      "agent_annotation": 32,
+      "deterministic_synthetic": 150
+    },
+    "split_strategy": "connected groups by family, identical canonical target, text, source video; approximately 70/15/15 by group, stratified by status where possible",
+    "splits": {
+      "train": {
+        "count": 121,
+        "sha256": "0938e2fa7032b7ba5d5ac432fc9c397bd3f00d96db83ef0b4178e85cb4e2b024",
+        "status_counts": {
+          "translated": 121
+        }
+      },
+      "validation": {
+        "count": 31,
+        "sha256": "35fda03c313ca3385a0a246e5dc715ef647341c2126e981f3ed695ce62e6ff06",
+        "status_counts": {
+          "translated": 31
+        }
+      },
+      "test": {
+        "count": 31,
+        "sha256": "6e34af03a7e602ce9ecbfb900066455dbd06fbde4b567f974d9e9ffb6396183a",
+        "status_counts": {
+          "translated": 31
+        }
+      }
+    },
+    "preparation": {
+      "selection_mode": "combined-grammar-synthetic",
+      "input_sources": [
+        {
+          "path": "annotations/realistic-v2/labels.json",
+          "kind": "annotations",
+          "count": 33,
+          "selection": "any-grammar"
+        },
+        {
+          "path": "artifacts/nlp/synthetic-demo-v4",
+          "kind": "synthetic_generated",
+          "count": 150
+        }
+      ],
+      "evaluation_holdouts_excluded": 0,
+      "combined_resplit": true
+    },
+    "warnings": [
+      "train has no ambiguous examples",
+      "train has no unsupported examples",
+      "validation has no ambiguous examples",
+      "validation has no unsupported examples",
+      "test has no ambiguous examples",
+      "test has no unsupported examples"
+    ]
+  }
+}

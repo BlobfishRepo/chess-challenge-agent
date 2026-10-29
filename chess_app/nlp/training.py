@@ -182,11 +182,13 @@ def train(dataset: Path, output: Path, *, model_name: str = "google/flan-t5-smal
         raise ValueError("Training output directory already exists; select a new path")
     manifest, splits = load_prepared(dataset)
     has_seeds = any(row["provenance"] == "developer_seed" for rows in splits.values() for row in rows)
-    has_agent_labels = any(row["provenance"] == "agent_annotation" for rows in splits.values() for row in rows)
+    has_agent_labels = any(row["provenance"] == "agent_annotation"
+                           or (row["provenance"] == "human_annotation" and row.get("human_reviewed") is not True)
+                           for rows in splits.values() for row in rows)
     has_synthetic = any(row["provenance"] in {"deterministic_synthetic", "external_paraphrase"}
                         for rows in splits.values() for row in rows)
     if has_agent_labels and not allow_agent_labels:
-        raise ValueError("AI-authored labels are not human approvals. Pass --allow-agent-labels explicitly")
+        raise ValueError("AI-authored or unreviewed labels require --allow-agent-labels explicitly")
     if has_seeds and not allow_seed_data:
         raise ValueError("Developer seed data is a wiring pilot only. Pass --allow-seed-data explicitly for a pilot")
     if not any(row["target"]["status"] == "translated" for row in splits["train"]) or not any(row["target"]["status"] == "translated" for row in splits["validation"]):
