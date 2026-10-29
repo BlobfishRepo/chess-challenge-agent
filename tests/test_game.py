@@ -14,7 +14,7 @@ def test_empty_challenge_and_illegal_move():
         game.submit_move("e2e5")
 
 
-def test_self_and_opponent_triggered_violations_are_not_committed():
+def test_self_violation_is_rejected_but_opponent_violation_is_committed():
     self_game = ChessGame("CHALLENGE(FORBID(CAPTURE(T)))", chess.WHITE, "4k3/8/8/8/8/8/4p3/4K3 w - - 0 1")
     outcome = self_game.submit_move("e1e2")
     assert not outcome.committed and outcome.result.winner == chess.BLACK
@@ -23,7 +23,7 @@ def test_self_and_opponent_triggered_violations_are_not_committed():
     opponent_game = ChessGame("CHALLENGE(FORBID(EQ(ACTOR(T), OPP)))", chess.WHITE)
     opponent_game.submit_move("e2e4")
     outcome = opponent_game.submit_move("e7e5")
-    assert not outcome.committed and outcome.result.winner == chess.BLACK
+    assert outcome.committed and outcome.result.winner == chess.BLACK
 
 
 def test_multiple_simultaneous_rules_reported():

@@ -51,7 +51,7 @@ def test_achievement_is_permanent_and_terminal_failure_overrides_win():
 
     failed = game("CHALLENGE(ACHIEVE(CAPTURE(T)))", "7k/5K2/6Q1/8/8/8/8/8 w - - 0 1")
     outcome = failed.submit_move("g6g7")
-    assert outcome.committed and outcome.result.reason == TerminationReason.CHALLENGE_VIOLATION
+    assert not outcome.committed and outcome.result.reason == TerminationReason.CHALLENGE_VIOLATION
     assert outcome.result.winner == chess.BLACK
 
 
@@ -170,4 +170,4 @@ def test_hypothetical_forbid_mask_does_not_mutate_state_and_opponent_can_trigger
     opponent=game("CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TO(T),e5))))")
     play(opponent,"e2e4")
     outcome=opponent.submit_move("e7e5")
-    assert not outcome.committed and outcome.result.reason==TerminationReason.CHALLENGE_VIOLATION
+    assert outcome.committed and outcome.result.reason==TerminationReason.CHALLENGE_VIOLATION

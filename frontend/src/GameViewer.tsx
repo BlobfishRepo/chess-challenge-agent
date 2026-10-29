@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChessBoard } from './ChessBoard';
 import { api } from './api';
+import { RewardMachineInspector } from './RewardMachineInspector';
 import type { GameRecord } from './types';
 
 type Variation = { fen: string; san?: string; uci?: string };
@@ -47,6 +48,7 @@ export function GameViewer({ game, onBack }: { game: GameRecord; onBack: () => v
         <div className="challenge-card"><span className="eyebrow">{game.challenged_color} challenge</span><code>{game.challenge}</code></div>
         <div className="moves"><div className="move-heading"><span>Move</span><span>White</span><span>Black</span></div>{pairs.map((pair, index) => <div className="move-row" key={index}><b>{index + 1}.</b>{pair.map((move) => <button key={move.ply} className={move.ply === ply ? 'active' : ''} onClick={() => setPly(move.ply)}>{move.san}</button>)}</div>)}</div>
         {game.rejected_attempt && <div className="violation"><strong>Rejected attempt: {game.rejected_attempt.san}</strong><span>{game.violated_rules.length} rule{game.violated_rules.length === 1 ? '' : 's'} violated</span></div>}
+        <RewardMachineInspector game={game} ply={ply} />
       </aside>
     </section>
   </main>;

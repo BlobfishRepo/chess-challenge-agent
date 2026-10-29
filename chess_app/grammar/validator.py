@@ -47,15 +47,27 @@ def validate_expression(expression: Expression, bindings: dict[str, ValueType] |
         if validate_expression(expression.args[2], {**bindings, variable: ValueType.MAN}) != ValueType.BOOLEAN:
             raise ValidationError(f"{expression.name} argument 3 expects Boolean")
         return ValueType.BOOLEAN
+    if expression.name == "DEFINED":
+        if len(expression.args) != 1:
+            raise ValidationError("DEFINED expects exactly 1 argument")
+        actual = validate_expression(expression.args[0], bindings)
+        if actual not in {ValueType.OPTIONAL_TURN, ValueType.OPTIONAL_MAN_TYPE}:
+            raise ValidationError("DEFINED expects a partial expression")
+        return ValueType.BOOLEAN
     try:
         spec = FUNCTIONS[expression.name]
     except KeyError as error:
         raise ValidationError(f"unknown function {expression.name!r}") from error
     actual = tuple(validate_expression(argument, bindings) for argument in expression.args)
+    if (expression.name == "MOD" and len(expression.args) == 2
+            and isinstance(expression.args[1], Literal) and expression.args[1].value == 0):
+        raise ValidationError("MOD divisor cannot be the literal zero")
+    underlying = {ValueType.OPTIONAL_TURN: ValueType.TURN, ValueType.OPTIONAL_MAN_TYPE: ValueType.MAN_TYPE}
     if spec.same_type:
         if len(actual) != 2:
             raise ValidationError(f"{expression.name} expects exactly 2 arguments, got {len(actual)}")
-        if actual[0] != actual[1]:
+        comparable = tuple(underlying.get(item, item) for item in actual)
+        if comparable[0] != comparable[1]:
             raise ValidationError(f"{expression.name} arguments must have matching types, got {actual[0].value} and {actual[1].value}")
     elif spec.variadic:
         minimum = spec.min_args or 0
@@ -63,13 +75,13 @@ def validate_expression(expression: Expression, bindings: dict[str, ValueType] |
             raise ValidationError(f"{expression.name} expects at least {minimum} arguments, got {len(actual)}")
         expected = spec.argument_types[0]
         for index, item in enumerate(actual, 1):
-            if item != expected:
+            if underlying.get(item, item) != expected:
                 raise ValidationError(f"{expression.name} argument {index} expects {expected.value}, got {item.value}")
     else:
         if len(actual) != len(spec.argument_types):
             raise ValidationError(f"{expression.name} expects exactly {len(spec.argument_types)} arguments, got {len(actual)}")
         for index, (item, expected) in enumerate(zip(actual, spec.argument_types), 1):
-            if item != expected:
+            if underlying.get(item, item) != expected:
                 raise ValidationError(f"{expression.name} argument {index} expects {expected.value}, got {item.value}")
     return spec.return_type
 

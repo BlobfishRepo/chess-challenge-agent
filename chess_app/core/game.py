@@ -9,7 +9,7 @@ import chess
 
 from chess_app.core.player import GameSnapshot
 from chess_app.grammar.ast import Challenge, Rule
-from chess_app.grammar.evaluator import EvaluationContext, compliant_legal_moves
+from chess_app.grammar.evaluator import EvaluationContext
 from chess_app.grammar.parser import parse_challenge
 from chess_app.grammar.reward_machine import compile_reward_machines
 from chess_app.grammar.validator import validate_challenge
@@ -94,9 +94,15 @@ class ChessGame:
         return tuple(self._board.legal_moves)
 
     def compliant_moves(self) -> tuple[chess.Move, ...]:
-        if self._challenged_color is None or not self._rules:
+        if (self._challenged_color is None or not self._rules
+                or self._board.turn != self._challenged_color):
             return self.legal_moves()
-        return compliant_legal_moves(self._board, self._challenge, self._challenged_color, tuple(self._events))
+        compliant: list[chess.Move] = []
+        for move in self._board.legal_moves:
+            event = self._make_event(move)
+            if not self._monitor.preview(event).would_fail:
+                compliant.append(move)
+        return tuple(compliant)
 
     def snapshot(self) -> GameSnapshot:
         legal = tuple(move.uci() for move in self._board.legal_moves)
@@ -104,7 +110,9 @@ class ChessGame:
         return GameSnapshot(
             self._board.fen(), self._board.turn, legal, compliant, self._challenged_color,
             rules=self._rules, challenge=self._challenge, challenge_progress=self._monitor.progress,
-            challenge_failed=bool(self._monitor.failed_rules), challenge_satisfied=self._monitor.satisfied,
+            challenge_failed=bool(self._monitor.failed_rules),
+            challenge_satisfied=(self._monitor.satisfied and
+                                 (self._result is None or self._result.winner == self._challenged_color)),
             initial_fen=self._initial_fen,
             history=tuple(move.uci() for move in self._history),
         )
@@ -119,25 +127,28 @@ class ChessGame:
                 raise ValueError(f"invalid UCI move {move!r}") from error
         if move not in self._board.legal_moves:
             raise ValueError(f"illegal move {move.uci()}")
-        pre = self._board.copy(stack=True)
-        event = EvaluationContext(pre, move, self._challenged_color if self._challenged_color is not None else self._board.turn,
-                                  turn_index=len(self._events)+1,
-                                  player_turn_index=1+sum(e.actor==self._board.turn for e in self._events), history=tuple(self._events))
-        if self._challenged_color is not None:
-            violations = self._monitor.immediate_violations(event)
+        event = self._make_event(move)
+        # Only SELF moves are rejected before commitment. Opponent events are
+        # committed, then may deterministically fail the challenge.
+        if event.actor == self._challenged_color:
+            violations = self._monitor.preview(event).violated_rules
             if violations:
                 self._result = GameResult(not self._challenged_color, TerminationReason.CHALLENGE_VIOLATION, violations)
                 return MoveOutcome(move, False, self._result)
         self._board.push(move)
         self._history.append(move)
-        self._resolve_position()
-        event = EvaluationContext(pre, move, event.self_color, self._board.copy(stack=True), event.turn_index,
-                                  event.player_turn_index, tuple(self._events), self._result is not None,
+        self._result = self._standard_result()
+        # Persist each event once without recursively retaining its prefix.
+        event = EvaluationContext(event.board, move, event.self_color, self._board.copy(stack=True),
+                                  event.turn_index, event.player_turn_index, tuple(self._events),
+                                  self._result is not None,
                                   None if self._result is None else self._result.winner)
-        self._events.append(event)
         self._monitor.transition(event)
+        self._events.append(event.without_history())
         if self._monitor.failed_rules:
             self._result = GameResult(not event.self_color, TerminationReason.CHALLENGE_VIOLATION, self._monitor.failed_rules)
+        elif self._result is None:
+            self._resolve_position()
         return MoveOutcome(move, True, self._result)
 
     def claim_draw(self) -> GameResult:
@@ -149,21 +160,45 @@ class ChessGame:
             self._result = GameResult(None, TerminationReason.THREEFOLD_REPETITION)
         else:
             raise ValueError("no draw can currently be claimed")
-        self._monitor.finalize(None, self._events[-1] if self._events else None)
+        self._monitor.finalize(None, self._terminal_view(self._events[-1], None) if self._events else None)
         if self._monitor.failed_rules:
             self._result = GameResult(not self._challenged_color, TerminationReason.CHALLENGE_VIOLATION, self._monitor.failed_rules)
         return self._result
 
+    def _make_event(self, move: chess.Move) -> EvaluationContext:
+        pre = self._board.copy(stack=True)
+        post = pre.copy(stack=True)
+        post.push(move)
+        standard = self._standard_result(post)
+        actor = pre.turn
+        return EvaluationContext(
+            pre, move, self._challenged_color if self._challenged_color is not None else actor,
+            post, len(self._events) + 1, 1 + sum(event.actor == actor for event in self._events),
+            tuple(self._events), standard is not None, None if standard is None else standard.winner,
+        )
+
+    def _terminal_view(self, event: EvaluationContext, winner: chess.Color | None) -> EvaluationContext:
+        return EvaluationContext(event.board, event.move, event.self_color, event.post_board,
+                                 event.turn_index, event.player_turn_index, tuple(self._events[:-1]), True, winner)
+
+    def _standard_result(self, board: chess.Board | None = None) -> GameResult | None:
+        board = self._board if board is None else board
+        if board.is_checkmate(): return GameResult(not board.turn, TerminationReason.CHECKMATE)
+        if board.is_stalemate(): return GameResult(None, TerminationReason.STALEMATE)
+        if board.is_insufficient_material(): return GameResult(None, TerminationReason.INSUFFICIENT_MATERIAL)
+        if board.is_fivefold_repetition(): return GameResult(None, TerminationReason.FIVEFOLD_REPETITION)
+        if board.is_seventyfive_moves(): return GameResult(None, TerminationReason.SEVENTY_FIVE_MOVES)
+        return None
+
     def _resolve_position(self) -> None:
-        if self._board.is_checkmate():
-            self._result = GameResult(not self._board.turn, TerminationReason.CHECKMATE)
-        elif self._board.is_stalemate():
-            self._result = GameResult(None, TerminationReason.STALEMATE)
-        elif self._board.is_insufficient_material():
-            self._result = GameResult(None, TerminationReason.INSUFFICIENT_MATERIAL)
-        elif self._board.is_fivefold_repetition():
-            self._result = GameResult(None, TerminationReason.FIVEFOLD_REPETITION)
-        elif self._board.is_seventyfive_moves():
-            self._result = GameResult(None, TerminationReason.SEVENTY_FIVE_MOVES)
+        self._result = self._standard_result()
+        if self._result is not None:
+            last = self._events[-1] if self._events else None
+            terminal = self._terminal_view(last, self._result.winner) if last is not None else None
+            self._monitor.finalize(self._result.winner, terminal)
+            if self._monitor.failed_rules and self._challenged_color is not None:
+                self._result = GameResult(not self._challenged_color, TerminationReason.CHALLENGE_VIOLATION,
+                                          self._monitor.failed_rules)
         elif self._challenged_color == self._board.turn and self._rules and any(self._board.legal_moves) and not self.compliant_moves():
             self._result = GameResult(not self._challenged_color, TerminationReason.NO_COMPLIANT_MOVES)
+            self._monitor.finalize(self._result.winner, self._events[-1] if self._events else None)

@@ -10,6 +10,11 @@ import chess
 
 from chess_app.agents.registry import AgentRegistry, agent_registry
 from chess_app.core.game import ChessGame
+from chess_app.grammar import challenge_text, rule_text
+from chess_app.nlp.contracts import GRAMMAR_VERSION
+
+
+MATCH_RECORD_SCHEMA_VERSION = 2
 
 
 def _now() -> str:
@@ -23,7 +28,54 @@ def _color_name(color: chess.Color | None) -> str | None:
 
 
 def _rule_text(rule: Any) -> str:
-    return repr(rule)
+    return rule_text(rule)
+
+
+def _json_value(value: Any) -> Any:
+    """Convert immutable progress metadata into deterministic JSON values."""
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    if isinstance(value, (tuple, list)):
+        return [_json_value(item) for item in value]
+    if isinstance(value, dict):
+        return {str(key): _json_value(item) for key, item in sorted(value.items(), key=lambda pair: str(pair[0]))}
+    raise TypeError(f"unsupported RM progress value {type(value).__name__}")
+
+
+def _serialize_progress(snapshot: Any, ply: int) -> dict[str, Any]:
+    rules: list[dict[str, Any]] = []
+    for index, item in enumerate(snapshot.challenge_progress):
+        progress = {key: _json_value(value) for key, value in item.progress}
+        if item.rule.kind == "WITHIN" and isinstance(progress.get("deadline"), int):
+            progress["remaining_plies"] = max(0, progress["deadline"] - ply)
+        elif item.rule.kind == "WITHIN_AFTER" and isinstance(progress.get("deadlines"), list):
+            progress["remaining_plies"] = [max(0, deadline - ply) for deadline in progress["deadlines"]]
+        elif item.rule.kind == "EACH_BLOCK" and isinstance(progress.get("block_size"), int):
+            size = progress["block_size"]
+            progress.update(current_block=ply // size + 1, block_position=ply % size,
+                            remaining_plies=size - (ply % size))
+        status = "failed" if item.failed else ("satisfied" if item.state == "satisfied" else
+                 ("pending" if item.pending else "active"))
+        rules.append({
+            "index": index,
+            "rule_id": item.rule_id,
+            "kind": item.rule.kind,
+            "expression": rule_text(item.rule),
+            "state": item.state,
+            "status": status,
+            "pending": item.pending,
+            "satisfied": item.satisfied,
+            "failed": item.failed,
+            "progress": progress,
+            "reward": item.reward,
+        })
+    return {
+        "ply": ply,
+        "fen": snapshot.fen,
+        "challenge_failed": snapshot.challenge_failed,
+        "challenge_satisfied": snapshot.challenge_satisfied,
+        "rules": rules,
+    }
 
 
 def _cleanup(agent: Any) -> None:
@@ -50,6 +102,12 @@ def run_match(
     game_id = game_id or str(uuid4())
     started_at = _now()
     game = ChessGame(challenge, challenged_color, initial_fen)
+    canonical_challenge = challenge_text(game.challenge)
+    initial_snapshot = game.snapshot()
+    challenge_rules = [{"index": index, "rule_id": progress.rule_id, "kind": progress.rule.kind,
+                        "expression": rule_text(progress.rule)}
+                       for index, progress in enumerate(initial_snapshot.challenge_progress)]
+    progress_by_ply = [_serialize_progress(initial_snapshot, 0)]
     agents: dict[chess.Color, Any] = {}
     moves: list[dict[str, Any]] = []
     rejected_attempt: dict[str, Any] | None = None
@@ -81,6 +139,7 @@ def run_match(
                     "in_check": game.board.is_check(),
                     "check_square": chess.square_name(game.board.king(game.board.turn)) if game.board.is_check() else None,
                 })
+                progress_by_ply.append(_serialize_progress(game.snapshot(), len(moves)))
             else:
                 rejected_attempt = {
                     "color": _color_name(actor), "uci": uci, "san": san,
@@ -114,7 +173,11 @@ def run_match(
         "completed_at": _now(),
         "status": status,
         "initial_fen": initial_fen,
-        "challenge": challenge,
+        "record_schema_version": MATCH_RECORD_SCHEMA_VERSION,
+        "grammar_version": GRAMMAR_VERSION,
+        "challenge": canonical_challenge,
+        "challenge_rules": challenge_rules,
+        "challenge_progress_by_ply": progress_by_ply,
         "challenged_color": _color_name(challenged_color),
         "white_agent": white_config,
         "black_agent": black_config,
@@ -125,7 +188,9 @@ def run_match(
         "winner": winner,
         "result": result_code,
         "termination_reason": termination_reason,
-        "violated_rules": rejected_attempt["violated_rules"] if rejected_attempt else [],
+        "violated_rules": (rejected_attempt["violated_rules"] if rejected_attempt else
+                           ([_rule_text(rule) for rule in game.result.violated_rules]
+                            if game.result is not None else [])),
         "rejected_attempt": rejected_attempt,
         "error": error,
     }

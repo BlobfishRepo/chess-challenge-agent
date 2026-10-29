@@ -18,6 +18,9 @@ class ValueType(str, Enum):
     BOOLEAN = "Boolean"
     SQUARE_COLOR = "SquareColor"
     MAN_COLLECTION = "ManCollection"
+    OPTIONAL_TURN = "OptionalTurn"
+    OPTIONAL_MAN_TYPE = "OptionalManType"
+    PARTIAL = "Partial"
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,10 +42,10 @@ FUNCTIONS: dict[str, FunctionSpec] = {
     "CASTLE": FunctionSpec((ValueType.TURN,), ValueType.BOOLEAN),
     "CHECKMATE": FunctionSpec((ValueType.TURN,), ValueType.BOOLEAN),
     "EN_PASSANT": FunctionSpec((ValueType.TURN,), ValueType.BOOLEAN),
-    "CAPTURED_TYPE": FunctionSpec((ValueType.TURN,), ValueType.MAN_TYPE),
+    "CAPTURED_TYPE": FunctionSpec((ValueType.TURN,), ValueType.OPTIONAL_MAN_TYPE),
     "TURN_NUMBER": FunctionSpec((ValueType.TURN,), ValueType.NUMBER),
     "PLAYER_TURN_NUMBER": FunctionSpec((ValueType.TURN,), ValueType.NUMBER),
-    "PREVIOUS_TURN": FunctionSpec((ValueType.TURN, ValueType.PLAYER), ValueType.TURN),
+    "PREVIOUS_TURN": FunctionSpec((ValueType.TURN, ValueType.PLAYER), ValueType.OPTIONAL_TURN),
     "TYPE": FunctionSpec((ValueType.MAN,), ValueType.MAN_TYPE),
     "FILE": FunctionSpec((ValueType.SQUARE,), ValueType.FILE),
     "RANK": FunctionSpec((ValueType.SQUARE,), ValueType.NUMBER),
@@ -64,6 +67,8 @@ FUNCTIONS: dict[str, FunctionSpec] = {
     "ADD": FunctionSpec((ValueType.NUMBER, ValueType.NUMBER), ValueType.NUMBER),
     "SUB": FunctionSpec((ValueType.NUMBER, ValueType.NUMBER), ValueType.NUMBER),
     "MOD": FunctionSpec((ValueType.NUMBER, ValueType.NUMBER), ValueType.NUMBER),
+    # The validator accepts either optional type for this generic predicate.
+    "DEFINED": FunctionSpec((ValueType.PARTIAL,), ValueType.BOOLEAN),
     "MANS": FunctionSpec((ValueType.PLAYER, ValueType.MAN_TYPE), ValueType.MAN_COLLECTION),
     "COUNT_MANS": FunctionSpec((ValueType.PLAYER, ValueType.MAN_TYPE), ValueType.NUMBER),
     "SQUARE": FunctionSpec((ValueType.MAN,), ValueType.SQUARE),
