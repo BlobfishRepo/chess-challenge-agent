@@ -1,0 +1,98 @@
+"""Cross-layer referential-integrity and leakage validation."""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+from chess_app.nlp.contracts import normalize_text, text_hash
+from chess_app.grammar import parse_challenge, validate_challenge
+from .ids import challenge_id_parts
+from .storage import RegistrySnapshot
+
+
+def _duplicates(rows: list[dict], key: str) -> list[str]:
+    counts = Counter(row.get(key) for row in rows)
+    return sorted(str(value) for value, count in counts.items() if value is not None and count > 1)
+
+
+def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None = None) -> dict[str, Any]:
+    errors: list[str] = []; warnings: list[str] = []
+    collections = ((snapshot.challenges, "challenge_id"), (snapshot.text_variants, "text_variant_id"),
+                   (snapshot.annotations, "annotation_id"), (snapshot.examples, "example_id"),
+                   (snapshot.datasets, "dataset_id"), (snapshot.runs, "run_id"),
+                   (snapshot.artifacts, "artifact_id"))
+    for rows, key in collections:
+        for value in _duplicates(rows, key): errors.append(f"duplicate {key}: {value}")
+    challenges = {row.get("challenge_id"): row for row in snapshot.challenges}
+    variants = {row.get("text_variant_id"): row for row in snapshot.text_variants}
+    annotations = {row.get("annotation_id"): row for row in snapshot.annotations}
+    examples = {row.get("example_id"): row for row in snapshot.examples}
+    runs = {row.get("run_id"): row for row in snapshot.runs}
+    for row in snapshot.challenges:
+        cid = row.get("challenge_id")
+        try: root, suffix = challenge_id_parts(cid)
+        except (TypeError, ValueError) as error: errors.append(str(error)); continue
+        if row.get("root_id") != root: errors.append(f"{cid}: root_id must be {root}")
+        parent = row.get("parent_id")
+        if suffix is None and parent is not None: errors.append(f"{cid}: root cannot have parent_id")
+        if suffix is not None:
+            if parent not in challenges: errors.append(f"{cid}: missing parent {parent}")
+            elif challenges[parent].get("root_id") != root: errors.append(f"{cid}: parent is outside root family")
+    exact_texts: dict[str, list[str]] = defaultdict(list)
+    for row in snapshot.text_variants:
+        vid, cid = row.get("text_variant_id"), row.get("challenge_id")
+        if cid not in challenges: errors.append(f"{vid}: missing challenge {cid}")
+        if row.get("text_sha256") != text_hash(row.get("text", "")): errors.append(f"{vid}: text hash mismatch")
+        exact_texts[normalize_text(row.get("text", ""))].append(vid)
+        source_variant = row.get("source_variant_id")
+        if source_variant is not None and source_variant not in variants: errors.append(f"{vid}: missing source variant {source_variant}")
+    for ids in exact_texts.values():
+        if len(ids) > 1: warnings.append("exact duplicate text variants: " + ", ".join(sorted(ids)))
+    for row in snapshot.annotations:
+        aid, cid, vid = row.get("annotation_id"), row.get("challenge_id"), row.get("text_variant_id")
+        if cid not in challenges: errors.append(f"{aid}: missing challenge {cid}")
+        if vid is not None and vid not in variants: errors.append(f"{aid}: missing text variant {vid}")
+        elif vid is not None and variants[vid].get("challenge_id") != cid: errors.append(f"{aid}: variant challenge mismatch")
+        if row.get("status") == "translated":
+            if not row.get("grammar"): errors.append(f"{aid}: translated annotation has no grammar")
+            else:
+                try: validate_challenge(parse_challenge(row["grammar"]))
+                except (ValueError, TypeError) as error: warnings.append(f"{aid}: legacy grammar is not executable: {error}")
+    for row in snapshot.examples:
+        eid, cid, vid, aid = (row.get(k) for k in ("example_id", "challenge_id", "text_variant_id", "annotation_id"))
+        if cid not in challenges: errors.append(f"{eid}: missing challenge {cid}")
+        if vid not in variants: errors.append(f"{eid}: missing text variant {vid}")
+        if aid not in annotations: errors.append(f"{eid}: missing annotation {aid}")
+        if vid in variants and variants[vid].get("challenge_id") != cid: errors.append(f"{eid}: variant challenge mismatch")
+        if aid in annotations and annotations[aid].get("challenge_id") != cid: errors.append(f"{eid}: annotation challenge mismatch")
+    for dataset in snapshot.datasets:
+        split_roots: dict[str, set[str]] = defaultdict(set)
+        for member in dataset.get("examples", []):
+            eid, split = member.get("example_id"), member.get("split")
+            if eid not in examples: errors.append(f"{dataset.get('dataset_id')}: missing example {eid}"); continue
+            if split not in {"train", "validation", "test", "unassigned", "excluded"}:
+                errors.append(f"{dataset.get('dataset_id')}: invalid split {split}"); continue
+            split_roots[examples[eid]["root_id"]].add(split)
+        if not dataset.get("allow_root_split_override"):
+            for root, splits in split_roots.items():
+                active = splits & {"train", "validation", "test"}
+                if len(active) > 1: errors.append(f"{dataset.get('dataset_id')}: root {root} crosses {sorted(active)}")
+    for row in snapshot.runs:
+        if row.get("dataset_id") is not None and row.get("dataset_id") not in {d.get("dataset_id") for d in snapshot.datasets}:
+            errors.append(f"{row.get('run_id')}: missing dataset {row.get('dataset_id')}")
+        if row.get("dataset_id") is None and row.get("provenance_status") != "legacy_unresolved":
+            errors.append(f"{row.get('run_id')}: unresolved dataset must be explicitly marked")
+    for row in snapshot.artifacts:
+        run_id = row.get("run_id")
+        if run_id is not None and run_id not in runs: errors.append(f"{row.get('artifact_id')}: missing run {run_id}")
+        if repository_root is not None and row.get("path"):
+            path = repository_root / row["path"]
+            if not path.exists(): warnings.append(f"{row.get('artifact_id')}: file missing: {row['path']}")
+    return {"valid": not errors, "errors": errors, "warnings": warnings,
+            "counts": {"challenges": len(snapshot.challenges), "root_challenges": sum(r.get("parent_id") is None for r in snapshot.challenges),
+                       "derived_challenges": sum(r.get("parent_id") is not None for r in snapshot.challenges),
+                       "text_variants": len(snapshot.text_variants), "annotations": len(snapshot.annotations),
+                       "training_examples": len(snapshot.examples), "datasets": len(snapshot.datasets),
+                       "runs": len(snapshot.runs), "artifacts": len(snapshot.artifacts)}}

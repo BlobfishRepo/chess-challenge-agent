@@ -88,7 +88,8 @@ def train_intent(dataset: Path, output: Path, model_path: Path, *, epochs: int =
               "encoder_learning_rate": encoder_learning_rate, "head_learning_rate": head_learning_rate,
               "loss": "Cross entropy weighted equally across statuses, then equally across grammar classes within each status",
               "class_weights": weights.tolist(), "class_counts": dict(counts),
-              "encoder_missing_keys": loading.get("missing_keys", []),
+              # Transformers 5 may return a set here; persist deterministic JSON.
+              "encoder_missing_keys": sorted(loading.get("missing_keys", [])),
               "encoder_source_configuration": read_json(model_path / "nlp_configuration.json")
               if (model_path / "nlp_configuration.json").is_file() else None,
               "packages": {name: version(name) for name in ("torch", "transformers", "tokenizers", "safetensors")}}

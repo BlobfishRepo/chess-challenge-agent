@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from chess_app.grammar import Challenge, Rule, parse_challenge, validate_challenge
-from chess_app.rl.observations import encode_grammar
+from chess_app.rl.observations import encode_grammar, validate_reward_machine_capacity
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,7 @@ class ChallengeSpec:
             raise ValueError("challenge name cannot be empty")
         challenge = validate_challenge(parse_challenge(self.text))
         encode_grammar(challenge)  # Reject oversized inputs, never silently truncate.
+        validate_reward_machine_capacity(challenge)
         object.__setattr__(self, "challenge", challenge)
         object.__setattr__(self, "rules", challenge.rules)
 
@@ -32,6 +33,11 @@ PRESETS = {
     "no_captures": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
     "pawn_captures_only": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T), NEQ(TYPE(MAN(T)), PAWN))))",
     "opponent_no_check": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), OPP), CHECK(T))))",
+    "achieve_capture": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
+    "capture_within_20": "CHALLENGE(WITHIN(20, AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
+    "pawn_then_knight": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), PAWN)), AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), KNIGHT))))",
+    "castle_before_check": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T), SELF), CASTLE(T)), AND(EQ(ACTOR(T), SELF), CHECK(T))))",
+    "answer_capture": "CHALLENGE(WHEN(AND(EQ(ACTOR(T), OPP), CAPTURE(T)), AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
 }
 
 

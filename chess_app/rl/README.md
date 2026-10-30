@@ -3,8 +3,9 @@
 This is the first trainable agent: `sb3-contrib` MaskablePPO, a small board CNN,
 a grammar encoder, and a single-learner Gymnasium environment wrapping
 `ChessGame`. It trains against a seeded random or one-ply material opponent.
-The default challenge is **do not move your queen**. Natural-language translation
-and temporal/objective challenges are separate future work.
+Observation schema v3 includes each independent Grammar v1.1.0 Reward Machine's
+family, status, and structural progress. The default challenge is **do not move
+your queen**.
 
 For the next learning diagnostic, see [the mate-in-one experiment](MATE_IN_ONE.md):
 one-decision tasks, a fixed 80/20 position split, and initial/random baselines.
@@ -91,6 +92,11 @@ Built-in names:
 | `no_captures` | SELF cannot capture |
 | `pawn_captures_only` | SELF can capture only with pawns |
 | `opponent_no_check` | SELF loses if OPP gives check |
+| `achieve_capture` | SELF must capture before the game ends |
+| `capture_within_20` | SELF must capture within 20 plies |
+| `pawn_then_knight` | SELF must move a pawn and then a knight |
+| `castle_before_check` | SELF must castle before giving check |
+| `answer_capture` | Answer each opponent capture with a capture |
 
 Repeat `--challenge` to sample uniformly from several challenges each episode.
 Use `--color white`, `--color black`, or the default `--color random`.
@@ -99,8 +105,8 @@ Use `--color white`, `--color black`, or the default `--color random`.
 python -m chess_app.rl.train --challenge no_queen --challenge no_castling --opponent material --timesteps 100000 --output runs/multiple
 ```
 
-Use `--rules-file path/to/custom.grammar` for your own newline-separated `FORBID`
-rules. Each file is one challenge, named after the filename without its
+Use `--rules-file path/to/custom.grammar` for your own canonical `CHALLENGE(...)`.
+Each file is one challenge, named after the filename without its
 extension. Files and presets may be combined. Multiple rules within a file all
 apply together; file names and selected preset names must be unique. A future
 NLP translator can supply the same rules through `ChallengeSpec(name, text)`.
@@ -108,7 +114,25 @@ NLP translator can supply the same rules through `ChallengeSpec(name, text)`.
 Rules are parsed and type-checked before training. Unsupported functions are
 rejected. Grammar is serialized with canonical whitespace into at most 512 ASCII
 bytes; longer challenges are rejected, never truncated. Names are labels for
-logging; the policy receives the grammar itself, not a challenge ID.
+logging; the policy receives the grammar itself, not a challenge ID. PPO supports
+at most eight independent top-level rules and rejects larger challenges rather
+than silently dropping monitor state.
+
+For the checkpoint automatically offered by the website, train into the default
+deployment directory:
+
+```powershell
+.\.venv\Scripts\python.exe -m chess_app.rl.train `
+  --challenge no_queen --challenge no_castling --challenge achieve_capture `
+  --challenge capture_within_20 --challenge pawn_then_knight `
+  --opponent material --color random --timesteps 100000 `
+  --n-steps 512 --batch-size 256 --n-epochs 4 --gamma 0.995 `
+  --progress-reward-scale 0.05 --eval-every 10000 --checkpoint-every 10000 `
+  --eval-episodes 20 --device cuda --seed 2026 --output runs/web-ppo-v1
+```
+
+Every output directory must be new. Use another directory name for another run,
+then set `CHESS_PPO_MODEL` to its `final_model.zip` before starting the website.
 
 ## Evaluate
 
@@ -187,12 +211,15 @@ a UCI move, and checks that the prediction belongs to the allowed moves.
   Snapshots preserve the original FEN and complete move sequence so enforcement
   retains exact repetition history. The policy receives only repetition
   summaries, not the complete historical position-count map.
-- `features.py` combines a board CNN, ordered byte-level grammar features, and
-  metadata. It is an initial task encoder; compositional generalization is an
-  experimental question, not a guarantee.
+- `features.py` combines a board CNN, ordered byte-level grammar features,
+  metadata, and a shared per-rule Reward Machine encoder. It is an initial task
+  encoder; compositional generalization is an experimental question, not a guarantee.
 - `env.py` supplies the authoritative mask and rewards: win `+1`, loss `-1`, draw
-  `0`, nonterminal `0`. Opponents retain all ordinary legal moves, including
-  moves triggering SELF's failure. No reward shaping is used.
+  `0`. Optional potential-based structural progress shaping defaults to `0.05`;
+  use `--progress-reward-scale 0` to disable it. Triggered and recurring rules
+  are deliberately not shaped. Correctness always comes from deterministic
+  Reward Machine transitions, never from shaping. Opponents retain all ordinary
+  legal moves, including moves triggering SELF's failure.
 - Empty compliant masks cause challenge losses through `ChessGame`. Setups
   that terminate before the first learner decision are rejected during reset
   with a descriptive error; they are not silently resampled. Use another FEN,
@@ -202,10 +229,24 @@ a UCI move, and checks that the prediction belongs to the allowed moves.
   side claims optional threefold/50-move draws; automatic chess draws remain.
 - A caller submitting a masked-out action gets an `invalid_action` terminal
   loss without changing the board. Correct masked PPO should never do this.
-- Checkpoints carry action/observation schema versions. Changing the schema
-  requires an explicit version bump and may require retraining. Adding a rule
-  supported by the existing vocabulary does not change action/observation shapes.
-  Temporal objectives will require evaluator/monitor state and observation changes.
+- Checkpoints carry action/observation schema versions. Schema v3 is incompatible
+  with older PPO checkpoints and requires retraining. Adding rules within the
+  fixed eight-slot limit does not change observation shapes.
+
+## Website deployment
+
+Start the website normally and select **Reward-machine PPO** for the challenged
+color. The default checkpoint is `runs/web-ppo-v1/final_model.zip`. To deploy a
+different compatible checkpoint in PowerShell:
+
+```powershell
+$env:CHESS_PPO_MODEL = "runs/my-run/final_model.zip"
+$env:CHESS_PPO_DEVICE = "cuda"  # optional; CPU is the web default
+.\run_website.cmd
+```
+
+The checkpoint is loaded lazily on first use and cached. The API rejects PPO on
+the unchallenged side and reports missing or incompatible checkpoints clearly.
 
 ## Tests
 

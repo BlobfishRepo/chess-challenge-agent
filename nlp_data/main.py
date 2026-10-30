@@ -25,6 +25,7 @@ from chess_app.nlp.paths import (NLP_ARTIFACT_ROOT, NLP_STATE_DIR, ORIGINAL_CHAL
                                  repository_path, resolve_repository_path)
 from chess_app.nlp.synthetic import (SyntheticConfig, coverage_report, generate_examples,  # noqa: E402
                                      validate_synthetic_rows, write_generated_dataset, write_splits)
+from chess_app.registry.menu import RegistryMenu  # noqa: E402
 
 Input = Callable[[str], str]
 
@@ -63,7 +64,8 @@ def format_main_menu(*, stream=None) -> str:
         + "7. View dataset manifests and lifecycle\n"
         + primary("8. Export challenge + grammar examples", stream=stream) + "\n"
         + "9. Show non-destructive cleanup candidates\n"
-        + muted("10. Exit", stream=stream)
+        + muted("10. Exit", stream=stream) + "\n"
+        + primary("11. Central challenge registry and provenance", stream=stream)
     )
 
 
@@ -283,17 +285,20 @@ class NLPDataManager:
         report = export_examples(source, output, human_only=selection == "2")
         self.output(json.dumps({"output": repository_path(output), **report}, indent=2))
 
+    def registry(self) -> None:
+        RegistryMenu(REPOSITORY_ROOT, input_func=self.input, output_func=self.output).run()
+
     def run(self) -> int:
         actions = {"1": self.annotate, "2": self.show_inventory, "3": self.synthetic,
                    "4": self.validate_or_inspect, "5": self.prepare, "6": self.split,
-                   "7": self.manifests, "8": self.export, "9": self.cleanup}
+                   "7": self.manifests, "8": self.export, "9": self.cleanup, "11": self.registry}
         while True:
             self.output(format_main_menu())
             try: choice = self.input("Select an option: ").strip()
             except (EOFError, KeyboardInterrupt): self.output("\nExiting."); return 0
             if choice == "10": self.output("Exiting."); return 0
             action = actions.get(choice)
-            if action is None: self.output(warning("Please enter a number from 1 to 10.")); continue
+            if action is None: self.output(warning("Please enter a number from 1 to 10, or 11 for the registry.")); continue
             try: action()
             except (OSError, ValueError, KeyError, TypeError) as error:
                 self.output(error_text(f"[ERROR] {error}", stream=sys.stderr))

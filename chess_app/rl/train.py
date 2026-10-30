@@ -38,6 +38,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--n-epochs", type=int, default=4)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--gamma", type=float, default=0.995)
+    parser.add_argument("--progress-reward-scale", type=float, default=0.05,
+                        help="Potential-based structural RM progress shaping; 0 disables it.")
     parser.add_argument("--ent-coef", type=float, default=0.01)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--torch-threads", type=int, default=1)
@@ -51,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     rollout_size = args.num_envs * args.n_steps
     if args.batch_size < 2 or rollout_size < 2 or rollout_size % args.batch_size:
         parser.error("rollout size (num-envs * n-steps) must be >= 2 and divisible by batch-size >= 2")
-    if args.learning_rate <= 0 or not 0 < args.gamma <= 1 or args.ent_coef < 0:
+    if args.learning_rate <= 0 or not 0 < args.gamma <= 1 or args.ent_coef < 0 or args.progress_reward_scale < 0:
         parser.error("learning-rate must be positive, gamma in (0, 1], and ent-coef nonnegative")
     if args.eval_every < 0 or args.checkpoint_every < 0:
         parser.error("evaluation and checkpoint intervals cannot be negative")
@@ -59,7 +61,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         challenges = load_challenges(args.challenge, args.rules_file)
         env_kwargs = dict(challenges=challenges, learner_color=args.color, opponent_kind=args.opponent,
-                          max_steps=args.max_steps, fen=args.fen)
+                          max_steps=args.max_steps, fen=args.fen,
+                          progress_reward_scale=args.progress_reward_scale, progress_discount=args.gamma)
         # Fail before creating a run if the chosen setup has no initial decision.
         probe = ChallengeChessEnv(**env_kwargs)
         try:
@@ -117,7 +120,8 @@ def main(argv: list[str] | None = None) -> int:
         model.save(output / "final_model.zip")
         eval_kwargs = dict(challenges=challenges, episodes=args.eval_episodes, seed=args.seed + 10000,
                            learner_color=args.color, opponent_kind=args.opponent,
-                           max_steps=args.max_steps, fen=args.fen)
+                           max_steps=args.max_steps, fen=args.fen,
+                           progress_reward_scale=args.progress_reward_scale, progress_discount=args.gamma)
         report = {
             "configuration": configuration,
             "ppo": evaluate_agent(PPOAgent(model), **eval_kwargs),

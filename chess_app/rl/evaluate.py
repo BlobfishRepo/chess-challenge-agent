@@ -40,11 +40,14 @@ def evaluate_agent(
     opponent_kind: str = "random",
     max_steps: int = 200,
     fen: str | None = None,
+    progress_reward_scale: float = 0.05,
+    progress_discount: float = 0.995,
 ) -> dict[str, Any]:
     if episodes < 1:
         raise ValueError("episodes must be positive")
     env = ChallengeChessEnv(challenges, learner_color=learner_color, opponent_kind=opponent_kind,
-                            max_steps=max_steps, fen=fen)
+                            max_steps=max_steps, fen=fen, progress_reward_scale=progress_reward_scale,
+                            progress_discount=progress_discount)
     records: list[dict[str, Any]] = []
     try:
         for episode in range(episodes):

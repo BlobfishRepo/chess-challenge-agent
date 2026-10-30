@@ -37,7 +37,7 @@ def scripted(*moves):
 
 
 def test_agent_registry_metadata_validation_and_seed():
-    assert [item.type for item in agent_registry.definitions()] == ["random"]
+    assert [item.type for item in agent_registry.definitions()] == ["random", "ppo"]
     first = agent_registry.create(config(), seed=4)
     second = agent_registry.create(config(), seed=4)
     state_moves = tuple(move.uci() for move in chess.Board().legal_moves)
@@ -170,3 +170,14 @@ def test_api_validation_agents_analysis_and_batch(tmp_path):
         assert batch["status"] == "complete" and len(batch["games"]) == 2
         assert all(game["termination_reason"] == "maximum_plies" for game in batch["games"])
         assert all(len(game["challenge_progress_by_ply"]) == game["ply_count"] + 1 for game in batch["games"])
+
+
+def test_api_rejects_ppo_on_unchallenged_side_before_loading_checkpoint(tmp_path):
+    with TestClient(create_app(storage_path=tmp_path)) as client:
+        response = client.post("/api/batches", json={
+            "challenge": "CHALLENGE()", "challenged_color": "white",
+            "white_agent": config(), "black_agent": {"type": "ppo", "parameters": {}},
+            "game_count": 1, "max_plies": 2,
+        })
+        assert response.status_code == 422
+        assert "challenged color" in response.json()["detail"]

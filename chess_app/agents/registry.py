@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import os
 import random
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 from typing import Any, Callable
 
 from chess_app.agents.random_agent import RandomAgent
@@ -58,6 +61,25 @@ def _random_factory(parameters: dict[str, Any], seed: int | None) -> MoveSelecto
     return RandomAgent(random.Random(seed))
 
 
+@lru_cache(maxsize=4)
+def _load_ppo(path: str, device: str) -> MoveSelector:
+    from chess_app.agents.ppo_agent import PPOAgent
+
+    checkpoint = Path(path)
+    if not checkpoint.is_file():
+        raise ValueError(
+            f"PPO checkpoint not found at {checkpoint}. Train it into runs/web-ppo-v1 "
+            "or set CHESS_PPO_MODEL to a compatible observation-v3 checkpoint."
+        )
+    return PPOAgent.load(checkpoint, device=device)
+
+
+def _ppo_factory(parameters: dict[str, Any], seed: int | None) -> MoveSelector:
+    path = os.environ.get("CHESS_PPO_MODEL", "runs/web-ppo-v1/final_model.zip")
+    device = os.environ.get("CHESS_PPO_DEVICE", "cpu")
+    return _load_ppo(str(Path(path).resolve()), device)
+
+
 agent_registry = AgentRegistry()
 agent_registry.register(AgentDefinition(
     type="random",
@@ -65,4 +87,11 @@ agent_registry.register(AgentDefinition(
     description="Chooses uniformly from the available legal moves.",
     parameters=(),
     factory=_random_factory,
+))
+agent_registry.register(AgentDefinition(
+    type="ppo",
+    label="Reward-machine PPO",
+    description="A trained MaskablePPO policy conditioned on Grammar v1.1.0 and reward-machine progress.",
+    parameters=(),
+    factory=_ppo_factory,
 ))

@@ -1,0 +1,24 @@
+[
+  {
+    "example_id": "VIEWER0004",
+    "challenge_id": "CH000013-0001",
+    "challenge_text": "You cannot capture on odd-numbered ranks.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T), OR(EQ(RANK(TO(T)), 1), EQ(RANK(TO(T)), 3), EQ(RANK(TO(T)), 5), EQ(RANK(TO(T)), 7)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0040",
+    "challenge_id": "CH000092",
+    "challenge_text": "You don't check until your opponent is catled, and you don't checkmate until all of their pieces are captured.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),OR(GT(COUNT_MANS(OPP,KNIGHT),0),GT(COUNT_MANS(OPP,BISHOP),0),GT(COUNT_MANS(OPP,ROOK),0),GT(COUNT_MANS(OPP,QUEEN),0)))))",
+    "id_status": "Existing ID",
+    "grammar_review_note": "Replaced PIECE group argument with checks for individual non-pawn piece types (KNIGHT, BISHOP, ROOK, QUEEN). Confirm COUNT_MANS signature and whether the intended rule excludes pawns."
+  },
+  {
+    "example_id": "VIEWER0049",
+    "challenge_id": "CH000133",
+    "challenge_text": "IF a piece or pawn captures a piece of higher value, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),IN(CAPTURED_TYPE(T),PIECE)),AND(EQ(TYPE(MAN(T)),KNIGHT),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),BISHOP),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+    "id_status": "Existing ID"
+  }
+]

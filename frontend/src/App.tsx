@@ -25,6 +25,10 @@ export default function App() {
     });
   };
   useEffect(() => { Promise.all([api.agents(), api.batches()]).then(([a, b]) => { setAgents(a); setBatches(b); }).catch((e) => setError(e.message)); }, []);
+  useEffect(() => {
+    if (challengedColor === 'white' && blackAgent === 'ppo') setBlackAgent('random');
+    if (challengedColor === 'black' && whiteAgent === 'ppo') setWhiteAgent('random');
+  }, [challengedColor, whiteAgent, blackAgent]);
   useEffect(() => { if (!selected || !['queued', 'running', 'cancelling'].includes(selected.status)) return; const timer = window.setInterval(() => void refresh(), 750); return () => window.clearInterval(timer); }, [selected]);
   const validate = async () => { const result = await api.validateChallenge(challenge); setValidity({ valid: result.valid, message: result.valid ? `${result.rule_count} rule${result.rule_count === 1 ? '' : 's'} ready` : result.error ?? 'Invalid challenge' }); return result.valid; };
   const submit = async (event: FormEvent) => { event.preventDefault(); setError(''); if (!(await validate())) return; setLoading(true); try { const batch = await api.createBatch({ challenge, challenged_color: challengedColor, white_agent: {type: whiteAgent, parameters: {}}, black_agent: {type: blackAgent, parameters: {}}, game_count: gameCount, max_plies: maxPlies, seed: seed === '' ? null : Number(seed) }); setSelected(batch); await refresh(batch.id); } catch (e) { setError((e as Error).message); } finally { setLoading(false); } };

@@ -14,7 +14,8 @@ from chess_app.rl.challenges import ChallengeSpec, PRESETS, load_challenges
 from chess_app.rl.encoding import ACTION_COUNT, decode_action, encode_move, moves_to_mask
 from chess_app.rl.env import ChallengeChessEnv
 from chess_app.rl.evaluate import evaluate_agent
-from chess_app.rl.observations import MAX_GRAMMAR_BYTES, encode_observation, observation_space
+from chess_app.rl.observations import (MAX_GRAMMAR_BYTES, MAX_REWARD_MACHINE_RULES,
+                                       encode_observation, observation_space)
 from chess_app.rl.opponents import make_opponent
 
 
@@ -81,7 +82,30 @@ def test_same_current_mask_can_have_different_challenge_observations():
     spaced = ChessGame("CHALLENGE(FORBID( AND( EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN) )))", chess.WHITE).snapshot()
     np.testing.assert_array_equal(encode_observation(queen)["grammar"], encode_observation(spaced)["grammar"])
     with pytest.raises(ValueError, match="byte"):
-        ChallengeSpec("oversized", "\n".join(["CHALLENGE(FORBID(CAPTURE(T)))"] * MAX_GRAMMAR_BYTES))
+        ChallengeSpec("oversized", f"CHALLENGE(FORBID(OR({','.join(['CAPTURE(T)'] * 100)})))")
+
+
+def test_reward_machine_progress_is_observed_and_rule_capacity_is_explicit():
+    game = ChessGame("CHALLENGE(SEQUENCE(EQ(TO(T),e4),EQ(TO(T),e5)))", chess.WHITE)
+    before = encode_observation(game.snapshot())
+    game.submit_move("e2e4")
+    after = encode_observation(game.snapshot())
+    assert not np.array_equal(before["reward_machine"], after["reward_machine"])
+    assert before["rm_global"][3] == 0 and after["reward_machine"][0, 13] == pytest.approx(.5)
+    rules = ",".join("FORBID(CAPTURE(T))" for _ in range(MAX_REWARD_MACHINE_RULES + 1))
+    with pytest.raises(ValueError, match="at most"):
+        ChallengeSpec("too_many", f"CHALLENGE({rules})")
+
+
+def test_achievement_progress_shaping_is_separate_from_terminal_reward():
+    challenge = ChallengeSpec("capture", "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))")
+    env = ChallengeChessEnv([challenge], learner_color="white", opponent=ScriptedOpponent("h8g8"),
+                            fen="7k/8/8/8/8/8/1r6/KR6 w - - 0 1",
+                            progress_reward_scale=.1, progress_discount=1.0)
+    env.reset(seed=1)
+    _, reward, terminated, truncated, info = env.step(encode_move(chess.Move.from_uci("b1b2")))
+    assert not terminated and not truncated
+    assert reward == pytest.approx(.1) and info["rm_progress_reward"] == pytest.approx(.1)
 
 
 def test_mask_filters_only_self_and_opponent_can_trigger_failure():
@@ -93,7 +117,7 @@ def test_mask_filters_only_self_and_opponent_can_trigger_failure():
     assert info["reason"] == "challenge_violation"
     assert info["violation_actor"] == "opponent"
     assert info["outcome"] == "loss"
-    assert len(env.game.history) == 1  # Controller rejects the violating reply.
+    assert len(env.game.history) == 2  # Opponent events commit, then fail the challenge.
     assert not env.action_masks().any()
 
 
@@ -203,9 +227,8 @@ def test_console_playback_explains_opponent_triggered_violation():
     game = ChessGame("CHALLENGE(FORBID(AND(EQ(ACTOR(T), OPP), EQ(TO(T), e5))))", chess.WHITE)
     lines = []
     watch_game(game, ScriptedOpponent("e2e4"), ScriptedOpponent("e7e5"), delay=0, report=lines.append)
-    assert len(game.history) == 1 and game.result.winner == chess.BLACK
-    assert any("Black attempted e5" in line for line in lines)
-    assert any("Hypothetical board" in line for line in lines)
+    assert len(game.history) == 2 and game.result.winner == chess.BLACK
+    assert any("Black played e5" in line for line in lines)
     assert "challenge_violation" in lines[-1]
 
 

@@ -1,0 +1,394 @@
+[
+  {
+    "example_id": "VIEWER0001",
+    "challenge_id": "CH000099",
+    "challenge_text": "If a queen moves further than 1 square, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN), GT(DISTANCE(FROM(T), TO(T)), 1))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0002",
+    "challenge_id": "CH000057-0001",
+    "challenge_text": "Your pieces can only move diagonally.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), IN(TYPE(MAN(T)), PIECE), NEQ(ABS(DELTA_FILE(T)), ABS(DELTA_RANK(T))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0003",
+    "challenge_id": "CH000050",
+    "challenge_text": "If a king moves, you lose. Castling doesn't count.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), KING), NOT(CASTLE(T)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0004",
+    "challenge_id": "CH000014-0001",
+    "challenge_text": "You cannot capture on odd-numbered ranks.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T), IN(RANK(TO(T)), {1, 3, 5, 7}))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0005",
+    "challenge_id": "CH000101",
+    "challenge_text": "Pacifist: cannot check or capture.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), OR(CHECK(T), CAPTURE(T)))))",
+    "id_status": "Possible paraphrase — verify"
+  },
+  {
+    "example_id": "VIEWER0006",
+    "challenge_id": "CH000974",
+    "challenge_text": "Capture at least one piece before winning.",
+    "grammar_representation": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
+    "id_status": "Provisional new ID — verify registry"
+  },
+  {
+    "example_id": "VIEWER0007",
+    "challenge_id": "CH000975",
+    "challenge_text": "Capture a piece within the first 10 turns.",
+    "grammar_representation": "CHALLENGE(WITHIN(10, AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
+    "id_status": "Provisional new ID — verify registry"
+  },
+  {
+    "example_id": "VIEWER0008",
+    "challenge_id": "CH000976",
+    "challenge_text": "Capture a rook before capturing a queen.",
+    "grammar_representation": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T), SELF), CAPTURE(T), EQ(CAPTURED_TYPE(T), ROOK)), AND(EQ(ACTOR(T), SELF), CAPTURE(T), EQ(CAPTURED_TYPE(T), QUEEN))))",
+    "id_status": "Provisional new ID — verify registry"
+  },
+  {
+    "example_id": "VIEWER0009",
+    "challenge_id": "CH000977",
+    "challenge_text": "Capture a pawn, then a knight, then a bishop, in that order.",
+    "grammar_representation": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T), SELF), CAPTURE(T), EQ(CAPTURED_TYPE(T), PAWN)), AND(EQ(ACTOR(T), SELF), CAPTURE(T), EQ(CAPTURED_TYPE(T), KNIGHT)), AND(EQ(ACTOR(T), SELF), CAPTURE(T), EQ(CAPTURED_TYPE(T), BISHOP))))",
+    "id_status": "Provisional new ID — verify registry"
+  },
+  {
+    "example_id": "VIEWER0010",
+    "challenge_id": "CH000978",
+    "challenge_text": "Whenever your opponent captures a piece, you must capture a piece on your next turn.",
+    "grammar_representation": "CHALLENGE(WHEN(AND(EQ(ACTOR(T), OPP), CAPTURE(T)), AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
+    "id_status": "Provisional new ID — verify registry"
+  },
+  {
+    "example_id": "VIEWER0011",
+    "challenge_id": "CH000979",
+    "challenge_text": "Whenever your opponent gives check, you must capture a piece within the following 4 turns.",
+    "grammar_representation": "CHALLENGE(WITHIN_AFTER(4, AND(EQ(ACTOR(T), OPP), CHECK(T)), AND(EQ(ACTOR(T), SELF), CAPTURE(T))))",
+    "id_status": "Provisional new ID — verify registry"
+  },
+  {
+    "example_id": "VIEWER0012",
+    "challenge_id": "CH000980",
+    "challenge_text": "Never capture with a queen, and capture at least one pawn before winning.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), EQ(TYPE(MAN(T)), QUEEN), CAPTURE(T))), ACHIEVE(AND(EQ(ACTOR(T), SELF), CAPTURE(T), EQ(CAPTURED_TYPE(T), PAWN))))",
+    "id_status": "Provisional new ID — verify registry"
+  },
+  {
+    "example_id": "VIEWER0013",
+    "challenge_id": "CH000002",
+    "challenge_text": "When your opponent's piece or pawn lands on a column, you must play a piece or a pawn on the same column.",
+    "grammar_representation": "CHALLENGE(WHEN(EQ(ACTOR(T),OPP),AND(EQ(ACTOR(T),SELF),EQ(FILE(FROM(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0014",
+    "challenge_id": "CH000003",
+    "challenge_text": "If a piece, not a pawn, lands on the a-file, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0015",
+    "challenge_id": "CH000006",
+    "challenge_text": "If a piece, not a pawn, lands on the g-file, you must clean your garbage.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),G))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0016",
+    "challenge_id": "CH000012",
+    "challenge_text": "Chess, but you can only capture with pawns.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0017",
+    "challenge_id": "CH000013",
+    "challenge_text": "If a piece or a pawn is captured on an uneven numbered rank, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(MOD(RANK(TO(T)),2),1))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0018",
+    "challenge_id": "CH000016",
+    "challenge_text": "Chess, but you have to alternate between moving a pawn and a piece.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(IN(TYPE(MAN(T)),PIECE),IN(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PIECE)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0019",
+    "challenge_id": "CH000018",
+    "challenge_text": "If my opponent moves his queen on an even numbered move, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0020",
+    "challenge_id": "CH000035",
+    "challenge_text": "You have to extend the game to over 100 turns.",
+    "grammar_representation": "CHALLENGE(AT_END(GT(TURN_NUMBER(T),100)))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0021",
+    "challenge_id": "CH000039",
+    "challenge_text": "If you move your pawn or rook, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),ROOK)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0022",
+    "challenge_id": "CH000045",
+    "challenge_text": "You have to move your king every time your opponent moves their queen. Also you cannot take their queen.",
+    "grammar_representation": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0023",
+    "challenge_id": "CH000048",
+    "challenge_text": "If a piece, not a pawn, changes its square color, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0024",
+    "challenge_id": "CH000053",
+    "challenge_text": "If a pawn only moves one square in its first move, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(RANK(FROM(T)),2),EQ(RANK(TO(T)),3)),AND(EQ(RANK(FROM(T)),7),EQ(RANK(TO(T)),6))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0025",
+    "challenge_id": "CH000057",
+    "challenge_text": "You can only move diagonally. Knights are fine.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KNIGHT),NEQ(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0026",
+    "challenge_id": "CH000058",
+    "challenge_text": "No one can move their queens, or eat their opponent's queen.",
+    "grammar_representation": "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),QUEEN)),FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0027",
+    "challenge_id": "CH000060",
+    "challenge_text": "If two consecutive moves of one player are of the same vector, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(DELTA_FILE(T),DELTA_FILE(PREVIOUS_TURN(T,ACTOR(T)))),EQ(DELTA_RANK(T),DELTA_RANK(PREVIOUS_TURN(T,ACTOR(T)))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0028",
+    "challenge_id": "CH000061",
+    "challenge_text": "If a piece, or pawn, lands on b4, you go back in time (you lose).",
+    "grammar_representation": "CHALLENGE(FORBID(EQ(TO(T),b4)))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0029",
+    "challenge_id": "CH000062",
+    "challenge_text": "If a piece, or pawn, lands on the G-file, you go to jail (you lose).",
+    "grammar_representation": "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0030",
+    "challenge_id": "CH000064",
+    "challenge_text": "On every second move, you must move the same piece, or pawn, you moved on the previous move.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0031",
+    "challenge_id": "CH000065",
+    "challenge_text": "If a player makes a move that undoes their previous move, the video ends.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))),EQ(TO(T),FROM(PREVIOUS_TURN(T,ACTOR(T)))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0032",
+    "challenge_id": "CH000069",
+    "challenge_text": "100 rated chess, but all captures have to be within 1 square radius. Diagonal counts.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0033",
+    "challenge_id": "CH000070",
+    "challenge_text": "If a piece, not a pawn, moves only 1 square, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0034",
+    "challenge_id": "CH000072",
+    "challenge_text": "If a piece, not a pawn, moves from the king's side to the queen's side, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0035",
+    "challenge_id": "CH000079",
+    "challenge_text": "You can only land your pieces, and pawns, on a different color square from where your opponent landed theirs.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(COLOR(TO(T)),COLOR(TO(PREVIOUS_TURN(T,OPP)))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0036",
+    "challenge_id": "CH000088",
+    "challenge_text": "If someone lifts a rook, you show your muscles (lose).",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),ROOK),NOT(EQ(FROM(T),TO(T))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0037",
+    "challenge_id": "CH000089",
+    "challenge_text": "If a pawn dies, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0038",
+    "challenge_id": "CH000090",
+    "challenge_text": "Chess, but you keep your king in the center (middle 4x4 squares).",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H),LT(RANK(TO(T)),3),GT(RANK(TO(T)),6)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0039",
+    "challenge_id": "CH000091",
+    "challenge_text": "If a piece, not pawn, dies, you have to draw it.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0040",
+    "challenge_id": "CH000092",
+    "challenge_text": "You don't check until your opponent is catled, and you don't checkmate until all of their pieces are captured.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),GT(COUNT_MANS(OPP,PIECE),0))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0041",
+    "challenge_id": "CH000093",
+    "challenge_text": "If a queen lands on the A file, you do a QnA. For example, Qa6 means doing a QnA with 6 questions.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),A))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0042",
+    "challenge_id": "CH000094",
+    "challenge_text": "If someone moves a bishop, you draw an elephant (lose).",
+    "grammar_representation": "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0043",
+    "challenge_id": "CH000098",
+    "challenge_text": "You can only move your king. Challenge starts on move 2.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2),NEQ(TYPE(MAN(T)),KING))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0044",
+    "challenge_id": "CH000106",
+    "challenge_text": "If a piece, or pawn, let's their king down (gets captured with Check), Risk Astley sings \"Never Gonna Let you Down\" (you lose).",
+    "grammar_representation": "CHALLENGE(FORBID(AND(CAPTURE(T),CHECK(T))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0045",
+    "challenge_id": "CH000111",
+    "challenge_text": "Pawns cannot capture.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0046",
+    "challenge_id": "CH000125",
+    "challenge_text": "Chess, but your queen is always in the center (middle 4x4 squares). Challenge starts on move 2.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2),EQ(TYPE(MAN(T)),QUEEN),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H),LT(RANK(TO(T)),3),GT(RANK(TO(T)),6)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0047",
+    "challenge_id": "CH000127",
+    "challenge_text": "If your opponent moves a piece or pawn twice in a row, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(FROM(T),TO(PREVIOUS_TURN(T,OPP))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0048",
+    "challenge_id": "CH000131",
+    "challenge_text": "You have to do en passant every 10 moves.",
+    "grammar_representation": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0049",
+    "challenge_id": "CH000133",
+    "challenge_text": "IF a piece or pawn captures a piece of higher value, you lose.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),IN(CAPTURED_TYPE(T),PIECE)),AND(EQ(TYPE(MAN(T)),KNIGHT),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),BISHOP),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0050",
+    "challenge_id": "CH000139",
+    "challenge_text": "If your opponent moves a piece, you move a pawn, and vice versa.",
+    "grammar_representation": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))),WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0051",
+    "challenge_id": "CH000140",
+    "challenge_text": "You can't capture a piece (not pawn) the turn after it moves.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TO(PREVIOUS_TURN(T,OPP)),TO(T)))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0052",
+    "challenge_id": "CH000143",
+    "challenge_text": "You cannot checkmate until your king visits all four corners of the board.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),NOT(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),a1))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),a8))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),h1))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),h8))))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0053",
+    "challenge_id": "CH000156",
+    "challenge_text": "Chess, but centralized pieces or pawns must not get out (16 squares).",
+    "grammar_representation": "CHALLENGE(FORBID(AND(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(FROM(T)),6)),NOT(AND(OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)),GTE(RANK(TO(T)),3),LTE(RANK(TO(T)),6))))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0054",
+    "challenge_id": "CH000111",
+    "challenge_text": "Your pawns cannot capture.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+    "id_status": "Possible paraphrase — verify"
+  },
+  {
+    "example_id": "VIEWER0055",
+    "challenge_id": "CH000003-0001",
+    "challenge_text": "Your pieces cannot land on the a-file.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+    "id_status": "Existing ID"
+  },
+  {
+    "example_id": "VIEWER0056",
+    "challenge_id": "CH000011-0001",
+    "challenge_text": "Your queen can only move one square at a time.",
+    "grammar_representation": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))",
+    "id_status": "Existing ID"
+  }
+]

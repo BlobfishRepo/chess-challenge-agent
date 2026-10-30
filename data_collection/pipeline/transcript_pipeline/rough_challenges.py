@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -114,6 +115,20 @@ def extract_rough_challenges(
             video_id = video_id_from_url(challenge["sourceUrl"])
         if isinstance(video_id, str) and video_id not in existing_by_video:
             existing_by_video[video_id] = challenge
+
+    # Once initialized, the central registry owns the global CH namespace.
+    # Reserve all registry roots so collection cannot reuse an ID allocated to a
+    # manual, synthetic, or historical challenge.
+    registry_path = challenge_path.parent / "registry" / "challenges.jsonl"
+    if registry_path.is_file():
+        for line_number, line in enumerate(registry_path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip(): continue
+            try: registry_row = json.loads(line)
+            except json.JSONDecodeError as error:
+                raise DataFormatError(f"invalid registry JSONL at line {line_number}: {error}") from error
+            registry_id = registry_row.get("challenge_id") if isinstance(registry_row, dict) else None
+            if isinstance(registry_id, str) and (match := CHALLENGE_ID_PATTERN.fullmatch(registry_id)):
+                highest_id = max(highest_id, int(match.group(1)))
 
     summary = ExtractionSummary()
     seen_transcripts: set[str] = set()

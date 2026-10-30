@@ -64,9 +64,13 @@ class BatchManager:
 
     def create(self, request: BatchRequest) -> dict[str, Any]:
         config = request.model_dump()
+        challenged_key = f"{request.challenged_color}_agent"
+        for key in ("white_agent", "black_agent"):
+            if config[key]["type"] == "ppo" and key != challenged_key:
+                raise ValueError("Reward-machine PPO can only be assigned to the challenged color")
+        ChessGame(request.challenge, _color(request.challenged_color))
         for key in ("white_agent", "black_agent"):
             agent_registry.create(config[key], seed=request.seed)
-        ChessGame(request.challenge, _color(request.challenged_color))
         batch = {
             "id": str(uuid4()), "created_at": _now(), "updated_at": _now(),
             "status": "queued", "completed_games": 0, "games": [],

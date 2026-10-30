@@ -1,0 +1,52 @@
+{
+  "pipeline_version": 2,
+  "grammar_version": "1.1.0",
+  "dataset_id": "DS000006",
+  "registry_manifest_hash": "386c167b7068e52d5f980cb52c81f7dc9ec04e4263aa088e93a8f4824b22ec3d",
+  "seed": 2026,
+  "pilot_only": true,
+  "human_reviewed_count": 1,
+  "unreviewed_count": 209,
+  "provenance_counts": {
+    "human_annotation": 29,
+    "agent_annotation": 31,
+    "deterministic_synthetic": 150
+  },
+  "split_strategy": "freeze_existing; new roots 85/15 train/validation; test unchanged",
+  "splits": {
+    "train": {
+      "count": 145,
+      "sha256": "265206d41405a83df233ac4b04328e1a0cef464ae11a100b6425feabd841cd3f",
+      "status_counts": {
+        "translated": 145
+      }
+    },
+    "validation": {
+      "count": 34,
+      "sha256": "aab934159c2c83c929c0ea748459df1ed611c417aa13932f7a08b266c2de16fd",
+      "status_counts": {
+        "translated": 34
+      }
+    },
+    "test": {
+      "count": 31,
+      "sha256": "16336919b633d1b5837b851808fdc60b12e0ca0b5a17ebbda369d634adadd62d",
+      "status_counts": {
+        "translated": 31
+      }
+    }
+  },
+  "preparation": {
+    "base_dataset_id": "DS000005",
+    "added": {
+      "train": 1,
+      "validation": 1
+    },
+    "repaired_inherited_root_crossings": {},
+    "excluded_base_examples_to_preserve_test_and_root_isolation": [],
+    "excluded_exact_pairs_already_in_base": [
+      "EX000556"
+    ],
+    "excluded_new_examples_in_test_families": []
+  }
+}

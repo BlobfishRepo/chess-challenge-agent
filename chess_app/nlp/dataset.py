@@ -171,6 +171,10 @@ def check_source_annotations(rows: list[dict], sources: Path) -> None:
 def leakage_keys(row: dict) -> list[str]:
     target = TranslationResult.from_dict(row["target"])
     keys = ["group:" + row["group_id"], "text:" + normalize_text(row["text"])]
+    # Registry-aware datasets keep an entire root challenge family together.
+    # Legacy rows lack this field and retain the established connected grouping.
+    if row.get("root_id"):
+        keys.append("root_challenge:" + row["root_id"])
     if target.status == "translated":
         keys.append("meaning:" + meaning_key(target))
     if row.get("source_video_id"):

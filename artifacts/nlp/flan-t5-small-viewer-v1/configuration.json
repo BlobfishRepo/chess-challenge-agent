@@ -1,0 +1,119 @@
+{
+  "pipeline_version": 2,
+  "grammar_version": "1.1.0",
+  "model_name": "google/flan-t5-small",
+  "requested_revision": "main",
+  "resolved_revision": null,
+  "prompt_prefix": "Translate this chess restriction into grammar v1, or classify it as AMBIGUOUS or UNSUPPORTED: ",
+  "max_input_tokens": 256,
+  "max_output_tokens": 384,
+  "epochs": 10,
+  "batch_size": 4,
+  "learning_rate": 0.0003,
+  "seed": 2026,
+  "device": "cuda",
+  "torch_threads": 1,
+  "pilot_only": true,
+  "agent_labels": true,
+  "synthetic_data": true,
+  "human_reviewed": false,
+  "tokenizer_mode": "native",
+  "added_tokens": 0,
+  "eval_every_epochs": 1,
+  "python": "3.14.0",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.22.0",
+    "tokenizers": "0.23.3"
+  },
+  "dataset_manifest": {
+    "pipeline_version": 2,
+    "grammar_version": "1.1.0",
+    "dataset_id": "DS000005",
+    "registry_manifest_hash": "01c99e96a0c283de6a741e11b99a528d9038e597cb4e8637a494494e935e6e8d",
+    "seed": 2026,
+    "pilot_only": true,
+    "human_reviewed_count": 1,
+    "unreviewed_count": 207,
+    "provenance_counts": {
+      "human_annotation": 27,
+      "agent_annotation": 31,
+      "deterministic_synthetic": 150
+    },
+    "split_strategy": "freeze_existing; new roots 85/15 train/validation; test unchanged",
+    "splits": {
+      "train": {
+        "count": 144,
+        "sha256": "d9e5818697cb63194df5164be58276c63254fc769b23a9db72ec80b10cb037b3",
+        "status_counts": {
+          "translated": 144
+        }
+      },
+      "validation": {
+        "count": 33,
+        "sha256": "fae4ae3a07a76d29a9feaf5dbcf0a26b5d166c7fdc00d8278ca286b2cfd84aeb",
+        "status_counts": {
+          "translated": 33
+        }
+      },
+      "test": {
+        "count": 31,
+        "sha256": "0aa7cb391a95325e8a596cf395c16849e8027a59328baf74fb0b6a5f6a76770a",
+        "status_counts": {
+          "translated": 31
+        }
+      }
+    },
+    "preparation": {
+      "base_dataset_id": "DS000001",
+      "added": {
+        "validation": 3,
+        "train": 23
+      },
+      "repaired_inherited_root_crossings": {
+        "CH000057": [
+          "train",
+          "validation"
+        ]
+      },
+      "excluded_base_examples_to_preserve_test_and_root_isolation": [
+        {
+          "example_id": "EX000054",
+          "root_id": "CH000057",
+          "old_split": "validation",
+          "kept_split": "train"
+        }
+      ],
+      "excluded_exact_pairs_already_in_base": [
+        "EX000528",
+        "EX000529",
+        "EX000531",
+        "EX000532",
+        "EX000533",
+        "EX000534",
+        "EX000535",
+        "EX000536",
+        "EX000537",
+        "EX000538",
+        "EX000540",
+        "EX000541",
+        "EX000543",
+        "EX000544",
+        "EX000545",
+        "EX000546",
+        "EX000547",
+        "EX000548",
+        "EX000549",
+        "EX000550",
+        "EX000551",
+        "EX000552",
+        "EX000553",
+        "EX000554",
+        "EX000555"
+      ],
+      "excluded_new_examples_in_test_families": [
+        "EX000542"
+      ]
+    }
+  }
+}

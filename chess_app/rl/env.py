@@ -13,7 +13,7 @@ from gymnasium import spaces
 from chess_app.core import ChessGame, MoveSelector, TerminationReason
 from chess_app.rl.challenges import ChallengeSpec, load_challenges
 from chess_app.rl.encoding import ACTION_COUNT, decode_action, moves_to_mask
-from chess_app.rl.observations import encode_observation, observation_space
+from chess_app.rl.observations import encode_observation, observation_space, reward_machine_potential
 from chess_app.rl.opponents import make_opponent
 
 
@@ -37,6 +37,8 @@ class ChallengeChessEnv(gym.Env):
         fen: str | None = None,
         opponent: MoveSelector | None = None,
         render_mode: str | None = None,
+        progress_reward_scale: float = 0.05,
+        progress_discount: float = 0.995,
     ) -> None:
         super().__init__()
         self.challenges = tuple(load_challenges() if challenges is None else challenges)
@@ -50,6 +52,8 @@ class ChallengeChessEnv(gym.Env):
             raise ValueError("opponent_kind must be random or material")
         if max_steps < 1:
             raise ValueError("max_steps must be positive")
+        if progress_reward_scale < 0 or not 0 < progress_discount <= 1:
+            raise ValueError("progress reward scale must be nonnegative and discount must be in (0, 1]")
         if render_mode not in (None, "ansi"):
             raise ValueError("render_mode must be None or ansi")
         if fen is not None and not chess.Board(fen).is_valid():
@@ -60,6 +64,8 @@ class ChallengeChessEnv(gym.Env):
         self.initial_fen = fen
         self.render_mode = render_mode
         self._custom_opponent = opponent
+        self.progress_reward_scale = progress_reward_scale
+        self.progress_discount = progress_discount
         self.action_space = spaces.Discrete(ACTION_COUNT)
         self.observation_space = observation_space()
         self._game: ChessGame | None = None
@@ -124,6 +130,7 @@ class ChallengeChessEnv(gym.Env):
             info.update(reason="invalid_action", outcome="loss", winner="black" if self.learner_color else "white")
             return encode_observation(self.game.snapshot()), -1.0, True, False, info
         self.learner_steps += 1
+        potential_before = reward_machine_potential(self.game.snapshot())
         self.game.submit_move(decode_action(int(action), self.game.board))
         if not self.game.is_over:
             self._play_opponent()
@@ -136,6 +143,11 @@ class ChallengeChessEnv(gym.Env):
         reward = 0.0
         if terminated and self.game.result.winner is not None:
             reward = 1.0 if self.game.result.winner == self.learner_color else -1.0
+        progress_reward = self.progress_reward_scale * (
+            self.progress_discount * reward_machine_potential(self.game.snapshot()) - potential_before
+        )
+        reward += progress_reward
+        info["rm_progress_reward"] = progress_reward
         return encode_observation(self.game.snapshot()), reward, terminated, truncated, info
 
     def _play_opponent(self) -> None:
@@ -160,6 +172,7 @@ class ChallengeChessEnv(gym.Env):
             "winner": winner,
             "result": None if result is None else result.result_code,
             "violation_actor": self._violation_actor,
+            "rm_progress_reward": 0.0,
         }
 
     def render(self) -> str:

@@ -1,0 +1,203 @@
+{
+  "input_count": 56,
+  "valid_count": 53,
+  "invalid_count": 3,
+  "created_example_ids": [
+    "EX000528",
+    "EX000529",
+    "EX000530",
+    "EX000531",
+    "EX000532",
+    "EX000533",
+    "EX000534",
+    "EX000535",
+    "EX000536",
+    "EX000537",
+    "EX000538",
+    "EX000539",
+    "EX000540",
+    "EX000541",
+    "EX000542",
+    "EX000543",
+    "EX000544",
+    "EX000545",
+    "EX000546",
+    "EX000547",
+    "EX000548",
+    "EX000549",
+    "EX000550",
+    "EX000551",
+    "EX000552",
+    "EX000553",
+    "EX000554",
+    "EX000555"
+  ],
+  "reused_example_ids": [
+    "EX000003",
+    "EX000502",
+    "EX000503",
+    "EX000506",
+    "EX000507",
+    "EX000508",
+    "EX000509",
+    "EX000510",
+    "EX000511",
+    "EX000512",
+    "EX000513",
+    "EX000514",
+    "EX000515",
+    "EX000516",
+    "EX000517",
+    "EX000518",
+    "EX000519",
+    "EX000520",
+    "EX000521",
+    "EX000522",
+    "EX000523",
+    "EX000524",
+    "EX000525",
+    "EX000526",
+    "EX000527"
+  ],
+  "dataset_candidate_example_ids": [
+    "EX000003",
+    "EX000502",
+    "EX000503",
+    "EX000506",
+    "EX000507",
+    "EX000508",
+    "EX000509",
+    "EX000510",
+    "EX000511",
+    "EX000512",
+    "EX000513",
+    "EX000514",
+    "EX000515",
+    "EX000516",
+    "EX000517",
+    "EX000518",
+    "EX000519",
+    "EX000520",
+    "EX000521",
+    "EX000522",
+    "EX000523",
+    "EX000524",
+    "EX000525",
+    "EX000526",
+    "EX000527",
+    "EX000528",
+    "EX000529",
+    "EX000530",
+    "EX000531",
+    "EX000532",
+    "EX000533",
+    "EX000534",
+    "EX000535",
+    "EX000536",
+    "EX000537",
+    "EX000538",
+    "EX000539",
+    "EX000540",
+    "EX000541",
+    "EX000542",
+    "EX000543",
+    "EX000544",
+    "EX000545",
+    "EX000546",
+    "EX000547",
+    "EX000548",
+    "EX000549",
+    "EX000550",
+    "EX000551",
+    "EX000552",
+    "EX000553",
+    "EX000554",
+    "EX000555"
+  ],
+  "remapped_ids": [
+    {
+      "external_id": "VIEWER0006",
+      "supplied_id": "CH000974",
+      "challenge_id": "CH000976",
+      "reason": "exact_text_and_grammar"
+    },
+    {
+      "external_id": "VIEWER0007",
+      "supplied_id": "CH000975",
+      "challenge_id": "CH001032",
+      "reason": "exact_text_and_grammar"
+    },
+    {
+      "external_id": "VIEWER0008",
+      "supplied_id": "CH000976",
+      "challenge_id": "CH001033",
+      "reason": "exact_text_and_grammar"
+    },
+    {
+      "external_id": "VIEWER0009",
+      "supplied_id": "CH000977",
+      "challenge_id": "CH001034",
+      "reason": "exact_text_and_grammar"
+    },
+    {
+      "external_id": "VIEWER0010",
+      "supplied_id": "CH000978",
+      "challenge_id": "CH001035",
+      "reason": "exact_text_and_grammar"
+    },
+    {
+      "external_id": "VIEWER0011",
+      "supplied_id": "CH000979",
+      "challenge_id": "CH001036",
+      "reason": "exact_text_and_grammar"
+    },
+    {
+      "external_id": "VIEWER0012",
+      "supplied_id": "CH000980",
+      "challenge_id": "CH001037",
+      "reason": "exact_text_and_grammar"
+    }
+  ],
+  "invalid": [
+    {
+      "external_id": "VIEWER0004",
+      "supplied_challenge_id": "CH000014-0001",
+      "challenge_text": "You cannot capture on odd-numbered ranks.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T), IN(RANK(TO(T)), {1, 3, 5, 7}))))",
+      "error": "unexpected character '{' at position 69"
+    },
+    {
+      "external_id": "VIEWER0040",
+      "supplied_challenge_id": "CH000092",
+      "challenge_text": "You don't check until your opponent is catled, and you don't checkmate until all of their pieces are captured.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),GT(COUNT_MANS(OPP,PIECE),0))))",
+      "error": "COUNT_MANS argument 2 expects ManType, got ManTypeGroup"
+    },
+    {
+      "external_id": "VIEWER0049",
+      "supplied_challenge_id": "CH000133",
+      "challenge_text": "IF a piece or pawn captures a piece of higher value, you lose.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),IN(CAPTURED_TYPE(T),PIECE)),AND(EQ(TYPE(MAN(T)),KNIGHT),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),BISHOP),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "error": "expected ')', found 'end of input' at position 317"
+    }
+  ],
+  "integrity": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "AN000088: legacy grammar is not executable: COUNT_MANS argument 2 expects ManType, got ManTypeGroup",
+      "AN000128: legacy grammar is not executable: expected ')', found 'end of input' at position 317"
+    ],
+    "counts": {
+      "challenges": 1039,
+      "root_challenges": 1035,
+      "derived_challenges": 4,
+      "text_variants": 1327,
+      "annotations": 553,
+      "training_examples": 555,
+      "datasets": 3,
+      "runs": 2,
+      "artifacts": 10
+    }
+  }
+}

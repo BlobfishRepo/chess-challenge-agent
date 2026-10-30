@@ -1,0 +1,88 @@
+{
+  "migration_version": "challenge_registry_v1",
+  "grammar_version": "1.1.0",
+  "inputs": {
+    "data/challenges.json": "7b6c96bc9781d29082e74f6cfc6c5c462ffa1b6cea786a867b502007f78d2c3b",
+    "annotations/realistic-v2/labels.json": "0030b1eaf5de873763b4c51457b152a756e22a8b92f147fca6138dabca7069c1",
+    "artifacts/nlp/synthetic-demo-v4/examples.json": "2ef8841caa5f3f7dbd64272be1e9aecfeb27984feb0775a013dfdd1216bc08dd"
+  },
+  "include_synthetic": true,
+  "known_absent_legacy_ids": [
+    "MO000002"
+  ],
+  "unresolved_records": [],
+  "unresolved_dataset_members": [],
+  "historical_independent_allocations": [
+    {
+      "challenge_id": "CH001024",
+      "legacy_group_id": "no_captures",
+      "reason": "no unique parent, grammar, or known group identity"
+    },
+    {
+      "challenge_id": "CH001025",
+      "legacy_group_id": "no_queen",
+      "reason": "no unique parent, grammar, or known group identity"
+    },
+    {
+      "challenge_id": "CH001026",
+      "legacy_group_id": "opponent_no_check",
+      "reason": "no unique parent, grammar, or known group identity"
+    },
+    {
+      "challenge_id": "CH001027",
+      "legacy_group_id": "opponent_pawn_captures",
+      "reason": "no unique parent, grammar, or known group identity"
+    },
+    {
+      "challenge_id": "CH001028",
+      "legacy_group_id": "capability:history",
+      "reason": "no unique parent, grammar, or known group identity"
+    },
+    {
+      "challenge_id": "CH001029",
+      "legacy_group_id": "capability:board",
+      "reason": "no unique parent, grammar, or known group identity"
+    },
+    {
+      "challenge_id": "CH001030",
+      "legacy_group_id": "capability:engine",
+      "reason": "no unique parent, grammar, or known group identity"
+    },
+    {
+      "challenge_id": "CH001031",
+      "legacy_group_id": "capability:unclear",
+      "reason": "no unique parent, grammar, or known group identity"
+    }
+  ],
+  "synthetic_examples_migrated": 150,
+  "integrity": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "AN000088: legacy grammar is not executable: COUNT_MANS argument 2 expects ManType, got ManTypeGroup",
+      "AN000128: legacy grammar is not executable: expected ')', found 'end of input' at position 317"
+    ],
+    "counts": {
+      "challenges": 1032,
+      "root_challenges": 1029,
+      "derived_challenges": 3,
+      "text_variants": 1319,
+      "annotations": 501,
+      "training_examples": 501,
+      "datasets": 3,
+      "runs": 2,
+      "artifacts": 10
+    }
+  },
+  "registry_hashes": {
+    "challenges": "14143d5d7469db018db9742e69c635b8baa7c0bcefa1d42310c5d5fbf957e6d2",
+    "text_variants": "6965f34140e2a0234ea661e0cdaf56a90dac8c8a533f2e826b32043f0998db72",
+    "annotations": "1313af1ef5299173c883e151c9e2b91b5af1ddf2c5edf4eef39cbfe81a19d6f4",
+    "training_examples": "d29117210b6edfb89dde3bc06bb7dd844e5306673d05994d085155399d0986e2",
+    "legacy_ids": "bedef56f91a39294c49b2269a3daaa2f094cc9bcb6b2268069de49f0ebd134ec",
+    "datasets": "33cfdb5d4935b7ac2d97bc6dc8a8d652f12e1e002f88842c9ad6c9dafe150b74",
+    "runs": "78df2462bd0bbb0759879ba65be353b28f7d41bcdaae32c40dcb831a3d3e9fdb",
+    "artifacts": "c38fa9442bb61aea51f5cb013973b4d5ad7e7813aefd8f1afc7e70e546b50e52"
+  },
+  "applied_at": "2026-10-30T02:29:30.716463+00:00"
+}

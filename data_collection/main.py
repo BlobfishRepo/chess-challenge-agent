@@ -32,6 +32,7 @@ from data_collection.pipeline.transcript_pipeline.rough_challenges import (  # n
 )
 from data_collection.pipeline.transcript_pipeline.storage import DataFormatError  # noqa: E402
 from data_collection.settings import SettingsError, load_settings, settings_menu  # noqa: E402
+from chess_app.registry.bridge import sync_collection_files  # noqa: E402
 
 DATA_DIR = REPOSITORY_ROOT / "data"
 INBOX_DIR = REPOSITORY_ROOT / "data_collection" / "inbox"
@@ -82,6 +83,7 @@ def run_extraction() -> None:
         f"{prefix} Extraction summary: created={summary.created}, updated={summary.updated}, "
         f"skipped={summary.skipped}, excluded={summary.excluded}, malformed={summary.malformed}"
     )
+    run_registry_sync()
 
 
 def run_review() -> None:
@@ -92,14 +94,26 @@ def run_review() -> None:
         f"pending={summary.pending}, oversight={summary.oversight}, "
         f"removed={summary.removed}, malformed={summary.malformed}"
     )
+    run_registry_sync()
 
 
 def run_challenge_editor() -> None:
     edit_challenge(CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH)
+    run_registry_sync()
 
 
 def run_oversight_review() -> None:
     review_oversight_challenges(CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH)
+    run_registry_sync()
+
+
+def run_registry_sync() -> None:
+    report = sync_collection_files(REPOSITORY_ROOT)
+    if report.get("skipped"):
+        print(f"{warning('[SKIP]')} Registry sync: {report['reason']}.")
+        return
+    print(f"{success('[OK]')} Registry sync: added={len(report['added'])}, "
+          f"text_changed={len(report['text_changed'])}, metadata_changed={len(report['metadata_changed'])}.")
 
 
 def run_settings() -> None:
@@ -153,7 +167,8 @@ def format_main_menu(*, stream: Any | None = None) -> str:
         + "10. Settings\n"
         + "11. Run data collection pipeline\n"
         + "12. Run full pipeline\n"
-        + "13. Exit"
+        + "13. Exit\n"
+        + "14. Synchronize reviewed challenges to central registry"
     )
 
 
@@ -171,6 +186,7 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "10": run_settings,
         "11": run_data_collection_pipeline,
         "12": run_pipeline,
+        "14": run_registry_sync,
     }
     while True:
         print(format_main_menu())
@@ -184,7 +200,7 @@ def main(input_func: Callable[[str], str] = input) -> int:
             return 0
         action = actions.get(choice)
         if action is None:
-            print(warning("Please enter a number from 1 to 13."))
+            print(warning("Please enter a number from 1 to 14."))
             continue
         try:
             action()
