@@ -13,6 +13,10 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 from data_collection.pipeline.challenge_review import review_pending_challenges  # noqa: E402
 from data_collection.pipeline.challenge_editor import edit_challenge, review_oversight_challenges  # noqa: E402
+from data_collection.pipeline.ai_cleanup import (  # noqa: E402
+    import_ai_cleanup_csvs,
+    review_imported_ai_cleanups,
+)
 from data_collection.pipeline.dataset_status import calculate_dataset_status, format_dataset_status  # noqa: E402
 from data_collection.pipeline.google_sheets_export import (  # noqa: E402
     SheetsExportError,
@@ -102,9 +106,24 @@ def run_challenge_editor() -> None:
     run_registry_sync()
 
 
-def run_oversight_review() -> None:
-    review_oversight_challenges(CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH)
+def run_cleanup_category() -> None:
+    print("1. Challenges needing oversight\n2. Imported AI cleanups")
+    category = input("Select a cleanup category: ").strip()
+    if category == "1":
+        review_oversight_challenges(CHALLENGES_PATH, SOURCES_PATH, TRANSCRIPTS_PATH)
+    elif category == "2":
+        review_imported_ai_cleanups(CHALLENGES_PATH)
+    else:
+        print(warning("Choose 1 or 2."))
     run_registry_sync()
+
+
+def run_ai_cleanup_import() -> None:
+    summary = import_ai_cleanup_csvs(CHALLENGES_PATH, INBOX_DIR)
+    print(f"{success('[OK]')} AI cleanup import: files={summary.files}, rows={summary.rows}, "
+          f"imported={summary.imported}, updated={summary.updated}, unchanged={summary.unchanged}, "
+          f"protected={summary.protected}, invalid={summary.invalid}, "
+          f"removed_files={summary.removed_files}, retained_files={summary.retained_files}.")
 
 
 def run_registry_sync() -> None:
@@ -160,7 +179,7 @@ def format_main_menu(*, stream: Any | None = None) -> str:
         + muted("3. Extract rough challenges (DONE)", stream=stream) + "\n"
         + muted("4. Export known video IDs for extension (DONE)", stream=stream) + "\n"
         + primary("5. Review/clean challenges", stream=stream) + "\n"
-        + "6. Review challenges needing oversight\n"
+        + "6. Clean up challenge category\n"
         + "7. Edit a specific challenge\n"
         + primary("8. Export to Google Sheets", stream=stream) + "\n"
         + "9. Show dataset status\n"
@@ -168,7 +187,8 @@ def format_main_menu(*, stream: Any | None = None) -> str:
         + "11. Run data collection pipeline\n"
         + "12. Run full pipeline\n"
         + "13. Exit\n"
-        + "14. Synchronize reviewed challenges to central registry"
+        + "14. Synchronize reviewed challenges to central registry\n"
+        + primary("15. Import AI-reviewed challenge CSV", stream=stream)
     )
 
 
@@ -179,7 +199,7 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "3": run_extraction,
         "4": run_known_video_export,
         "5": run_review,
-        "6": run_oversight_review,
+        "6": run_cleanup_category,
         "7": run_challenge_editor,
         "8": run_export,
         "9": run_dataset_status,
@@ -187,6 +207,7 @@ def main(input_func: Callable[[str], str] = input) -> int:
         "11": run_data_collection_pipeline,
         "12": run_pipeline,
         "14": run_registry_sync,
+        "15": run_ai_cleanup_import,
     }
     while True:
         print(format_main_menu())
@@ -200,7 +221,7 @@ def main(input_func: Callable[[str], str] = input) -> int:
             return 0
         action = actions.get(choice)
         if action is None:
-            print(warning("Please enter a number from 1 to 14."))
+            print(warning("Please enter a number from 1 to 15."))
             continue
         try:
             action()

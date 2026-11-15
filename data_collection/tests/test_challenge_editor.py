@@ -83,6 +83,42 @@ class ChallengeEditorTests(unittest.TestCase):
         self.assertNotIn("needsOversight", saved[1])
         self.assertNotIn("CH000014", "\n".join(output))
 
+    def test_oversight_review_recognizes_imported_oversight_proposal(self):
+        records = json.loads(self.challenges.read_text())
+        records[0]["needsOversight"] = False
+        records[0]["aiCleanupProposal"] = {
+            "proposedText": "Possible cleanup", "decision": "oversight",
+            "reason": "meaning is unclear", "sourceFile": "cleanup.csv",
+        }
+        self.challenges.write_text(json.dumps(records), encoding="utf-8")
+        output = []
+        review_oversight_challenges(
+            self.challenges, self.sources, self.transcripts,
+            input_func=lambda _prompt: "6", report=output.append)
+        rendered = "\n".join(output)
+        self.assertIn("CH000013", rendered)
+        self.assertIn("Possible cleanup", rendered)
+        self.assertIn("meaning is unclear", rendered)
+
+    def test_resolving_imported_oversight_consumes_proposal_as_pending_draft(self):
+        records = json.loads(self.challenges.read_text())
+        records[0].update(
+            challengeText=None, reviewStatus="pending", isValidated=False,
+            needsOversight=False,
+            aiCleanupProposal={"proposedText": "Possible cleanup", "decision": "oversight",
+                               "reason": "meaning is unclear", "sourceFile": "cleanup.csv"},
+        )
+        self.challenges.write_text(json.dumps(records), encoding="utf-8")
+        review_oversight_challenges(
+            self.challenges, self.sources, self.transcripts,
+            input_func=lambda _prompt: "", report=lambda _message: None)
+        saved = json.loads(self.challenges.read_text())[0]
+        self.assertEqual(saved["challengeText"], "Possible cleanup")
+        self.assertEqual(saved["reviewStatus"], "pending")
+        self.assertFalse(saved["isValidated"])
+        self.assertFalse(saved["needsOversight"])
+        self.assertIsNone(saved["aiCleanupProposal"])
+
     def test_oversight_regeneration_uses_sixty_seconds_and_preserves_human_fields(self):
         records = json.loads(self.challenges.read_text())
         records[0]["needsOversight"] = True

@@ -97,7 +97,7 @@ The numbered menu provides:
 3. Extract rough challenges
 4. Export known video IDs for extension
 5. Review/clean challenges
-6. Review challenges needing oversight
+6. Clean up challenge category
 7. Edit a specific challenge
 8. Export to Google Sheets
 9. Show dataset status
@@ -105,6 +105,8 @@ The numbered menu provides:
 11. Run data collection pipeline
 12. Run full pipeline
 13. Exit
+14. Synchronize reviewed challenges to central registry
+15. Import AI-reviewed challenge CSV
 ```
 
 The completed import entry is shown in muted text. Acquire transcripts,
@@ -114,6 +116,11 @@ terminals, distinct from the cyan title styling.
 
 The menu calls the same reusable functions as the individual phase scripts; it
 does not maintain a separate implementation.
+
+Option 6 selects either challenges already flagged for oversight or pending AI
+cleanup proposals. Option 15 imports the one-off CSV format documented in
+[`inbox/README.md`](inbox/README.md); imported rows remain pending until they
+are explicitly verified through option 6.
 
 ### Main program workflow
 

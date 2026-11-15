@@ -24,6 +24,8 @@ class MainPipelineTests(unittest.TestCase):
             self.assertIn(f"{MUTED}{label} (DONE){RESET}", menu)
         for label in ("5. Review/clean challenges", "8. Export to Google Sheets"):
             self.assertIn(f"{BOLD_GREEN}{label}{RESET}", menu)
+        self.assertIn("6. Clean up challenge category", menu)
+        self.assertIn(f"{BOLD_GREEN}15. Import AI-reviewed challenge CSV{RESET}", menu)
 
     def test_acquisition_uses_local_caption_and_limit_settings(self):
         with (

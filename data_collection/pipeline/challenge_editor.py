@@ -106,9 +106,9 @@ def load_challenge_context(challenge_path: Path, source_path: Path, transcript_p
 
 def update_challenge_fields(challenge_path: Path, challenge_id: str, **changes: Any) -> dict[str, Any]:
     """Update only explicitly supplied human-review fields."""
-    allowed = {"challengeText", "reviewStatus", "isValidated", "needsOversight"}
+    allowed = {"challengeText", "reviewStatus", "isValidated", "needsOversight", "aiCleanupProposal"}
     if set(changes) - allowed:
-        raise ValueError("only challengeText, reviewStatus, isValidated, and needsOversight may be edited")
+        raise ValueError("only supported challenge review fields may be edited")
     if "reviewStatus" in changes and changes["reviewStatus"] not in VALID_REVIEW_STATUSES:
         raise ValueError("reviewStatus must be pending, included, or excluded")
     if "challengeText" in changes and changes["challengeText"] is not None and not isinstance(changes["challengeText"], str):
@@ -117,6 +117,8 @@ def update_challenge_fields(challenge_path: Path, challenge_id: str, **changes: 
         raise ValueError("isValidated must be true or false")
     if "needsOversight" in changes and not isinstance(changes["needsOversight"], bool):
         raise ValueError("needsOversight must be true or false")
+    if "aiCleanupProposal" in changes and changes["aiCleanupProposal"] is not None:
+        raise ValueError("aiCleanupProposal may only be cleared by the review workflow")
     challenges = read_json(challenge_path)
     if not isinstance(challenges, list):
         raise DataFormatError("challenge JSON must be a list of records")
@@ -245,8 +247,10 @@ def review_oversight_challenges(
     challenges = read_json(challenge_path)
     if not isinstance(challenges, list):
         raise DataFormatError("challenge JSON must be a list of records")
-    flagged = [item for item in challenges
-               if isinstance(item, dict) and item.get("needsOversight") is True]
+    flagged = [item for item in challenges if isinstance(item, dict) and (
+        item.get("needsOversight") is True
+        or (isinstance(item.get("aiCleanupProposal"), dict)
+            and item["aiCleanupProposal"].get("decision") == "oversight"))]
     if not flagged:
         report(f"{success('[OK]')} No challenges need oversight.")
         return 0
@@ -265,6 +269,11 @@ def review_oversight_challenges(
                 str(challenge.get("roughText") or "(none)"), 88))
             report("\nCleaned challenge text:\n" + textwrap.fill(
                 str(challenge.get("challengeText") or "(none)"), 88))
+            proposal = challenge.get("aiCleanupProposal")
+            if isinstance(proposal, dict) and proposal.get("decision") == "oversight":
+                report("\nImported proposed cleaned challenge text:\n" + textwrap.fill(
+                    str(proposal.get("proposedText") or "(blank)"), 88))
+                report("Imported oversight reason: " + str(proposal.get("reason") or "(none)"))
             report("\n" + primary("1. Regenerate first 60 seconds with Whisper") +
                    "\n" + primary("2. Edit challenge text and review status") +
                    "\n3. Regenerate first 60 seconds with YouTube captions\n" +
@@ -292,12 +301,14 @@ def review_oversight_challenges(
                     if status == "included" and not cleaned_text:
                         report(warning("Included challenges require non-blank cleaned text; no changes were saved."))
                         continue
-                    challenge = update_challenge_fields(
-                        challenge_path, challenge_id,
-                        challengeText=cleaned_text or None,
-                        reviewStatus=status,
-                        isValidated=status == "included" or (status == "excluded" and bool(cleaned_text)),
-                    )
+                    changes = {
+                        "challengeText": cleaned_text or None,
+                        "reviewStatus": status,
+                        "isValidated": status == "included" or (status == "excluded" and bool(cleaned_text)),
+                    }
+                    if isinstance(challenge.get("aiCleanupProposal"), dict):
+                        changes["aiCleanupProposal"] = None
+                    challenge = update_challenge_fields(challenge_path, challenge_id, **changes)
                 elif choice == "4":
                     source_url = challenge.get("sourceUrl")
                     if not isinstance(source_url, str) or not source_url.strip():
@@ -305,7 +316,15 @@ def review_oversight_challenges(
                     else:
                         open_source_video(source_url, report=report)
                 elif choice == "5":
-                    update_challenge_fields(challenge_path, challenge_id, needsOversight=False)
+                    changes = {"needsOversight": False}
+                    proposal = challenge.get("aiCleanupProposal")
+                    if isinstance(proposal, dict) and proposal.get("decision") == "oversight":
+                        # Resolving an imported oversight proposal keeps its text
+                        # as an unvalidated draft and consumes the proposal.
+                        if not challenge.get("challengeText"):
+                            changes["challengeText"] = str(proposal.get("proposedText") or "").strip() or None
+                        changes["aiCleanupProposal"] = None
+                    update_challenge_fields(challenge_path, challenge_id, **changes)
                     completed += 1
                     break
                 elif choice == "6":
