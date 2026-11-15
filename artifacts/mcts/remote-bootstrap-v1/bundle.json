@@ -1,0 +1,30 @@
+{
+  "format": "mcts-remote-bootstrap-v1",
+  "files": {
+    "final.pt": {
+      "sha256": "5bbc0ca77a1d6bd83e66180c9f810f5e0ba509dc03028a9e5577ebddddfed07e",
+      "bytes": 1466383
+    },
+    "teacher.npz": {
+      "sha256": "2630dc1c2c934f53934cb332c14e4128e57c5fb13670cd14da344931e986155a",
+      "bytes": 866186
+    },
+    "positions.json": {
+      "sha256": "de9a72a5e48b486d2324b66b92454acb699714783d1b461b0730afb68fff5e44",
+      "bytes": 44061
+    },
+    "teacher-manifest.json": {
+      "sha256": "e8b1728c462eece17da6a7de17a620cbb1cc7f1f27cb09fe6f2a4d3aacffdcb3",
+      "bytes": 5168417
+    }
+  },
+  "suite_sha256": "9382077006e6ebfeb3cc295ceef29caf6d4f57fabbe06dc0668b96965f905c0e",
+  "train_positions": 2228,
+  "validation_positions": 598,
+  "model_config": {
+    "policy_scale": 0.5,
+    "value_scale": 0.0
+  },
+  "checkpoint_role": "Refined research candidate; weights only, fresh optimizer on resume.",
+  "portability": "Run from repository root; launcher explicitly overrides teacher replay path."
+}

@@ -1,0 +1,353 @@
+"""Bounded search-imitation/self-play training with explicit truncation handling."""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, replace
+from collections import Counter
+from copy import deepcopy
+import json
+from pathlib import Path
+import random
+from time import perf_counter
+
+import chess
+import numpy as np
+import torch
+from torch.nn import functional as F
+
+from chess_app.core import ChessGame
+from chess_app.grammar.serializer import challenge_text
+from chess_app.mcts.io import suite_fingerprint, write_json
+from chess_app.mcts.network import (NeuralEvaluator, PolicyValueNet, load_checkpoint,
+                                    save_checkpoint, tensor_batch, KnowledgePolicyValueNet, combine_knowledge,
+                                    SpatialKnowledgePolicyValueNet)
+from chess_app.mcts.search import HeuristicEvaluator, MCTSAgent, SearchConfig
+from chess_app.mcts.state import terminal_value
+from chess_app.rl.encoding import ACTION_COUNT, encode_move
+from chess_app.rl.mate_positions import generate_suite, load_suite, write_suite
+from chess_app.rl.observations import encode_observation
+
+
+@dataclass
+class Sample:
+    observation: dict[str, np.ndarray]
+    actions: list[int]
+    probabilities: list[float]
+    value: float
+    base_policy: list[float] | None = None
+    base_value: float = 0.0
+    move_features: np.ndarray | None = None
+    target_kind: str = "terminal_outcome"
+    move_squares: np.ndarray | None = None
+
+
+def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int,
+                 exploration_plies: int = 20, max_seconds: float = 60.0,
+                 progress: bool = False, forbidden_groups: set[str] | None = None,
+                 knowledge: bool = False) -> tuple[list[Sample], dict]:
+    if game.is_over:
+        raise ValueError("training position is already terminal")
+    pending = []
+    moves = []
+    trace = []
+    started = perf_counter()
+    cutoff = "ply_limit"
+    for ply in range(max_plies):
+        if perf_counter() - started >= max_seconds:
+            cutoff = "wall_time_limit"
+            break
+        if forbidden_groups:
+            from chess_app.rl.mate_positions import symmetry_group
+
+            if symmetry_group(game.board) in forbidden_groups:
+                cutoff = "held_out_overlap"
+                break
+        state = game.snapshot()
+        result = agent.search(game, temperature=1.0 if ply < exploration_plies else 0.0,
+                              add_noise=ply < exploration_plies)
+        actions = [encode_move(chess.Move.from_uci(move)) for move in result.policy]
+        sample = Sample(encode_observation(state), actions, list(result.policy.values()), 0.0)
+        if knowledge:
+            from chess_app.mcts.knowledge import knowledge_inputs
+
+            sample.base_policy, sample.base_value, sample.move_features = knowledge_inputs(game, tuple(result.policy))
+        pending.append((sample, state.turn))
+        trace.append({"initial_fen": state.initial_fen, "history": list(state.history),
+                      "turn": state.turn, "policy": result.policy, "search_seconds": result.seconds})
+        outcome = game.submit_move(result.move)
+        moves.append(result.move)
+        if not outcome.committed:
+            raise RuntimeError("search selected a masked move")
+        if game.is_over:
+            break
+        if progress and (ply + 1) % 20 == 0:
+            print(f"  {ply + 1} plies; {perf_counter() - started:.1f}s; "
+                  f"last search {result.seconds:.2f}s", flush=True)
+    # A cutoff is not a draw or loss. Do not invent value targets or finalize
+    # pending temporal objectives at an external limit. Discard these samples.
+    samples = ([replace(sample, value=terminal_value(game, color))
+                for sample, color in pending] if game.is_over else [])
+    for row, sample in zip(trace, samples):
+        row["value_target"] = sample.value
+    return samples, {
+        "seed": seed, "initial_fen": game.snapshot().initial_fen,
+        "challenged_color": game.challenged_color, "moves": moves,
+        "outcome": "completed" if game.is_over else "truncated",
+        "cutoff": None if game.is_over else cutoff,
+        "winner": None if game.result is None else game.result.winner,
+        "reason": None if game.result is None else game.result.reason.value,
+        "samples": len(samples), "discarded_samples": 0 if game.is_over else len(pending),
+        "seconds": perf_counter() - started, "trace": trace,
+    }
+
+
+def sample_predictions(model, batch, device):
+    observations = tensor_batch([sample.observation for sample in batch], device)
+    knowledge = isinstance(model, KnowledgePolicyValueNet)
+    if knowledge:
+        if any(sample.base_policy is None or sample.move_features is None for sample in batch):
+            raise ValueError("residual training requires fixed heuristic inputs")
+        size = max(len(sample.actions) for sample in batch)
+        features = np.zeros((len(batch), size, 16), dtype=np.float32)
+        base = np.zeros((len(batch), size), dtype=np.float32)
+        for row, sample in enumerate(batch):
+            features[row, :len(sample.actions)] = sample.move_features
+            base[row, :len(sample.actions)] = sample.base_policy
+        inputs = [observations, torch.as_tensor(features, device=device)]
+        if isinstance(model, SpatialKnowledgePolicyValueNet):
+            from chess_app.rl.encoding import decode_action
+
+            squares = np.zeros((len(batch), size, 2), dtype=np.int64)
+            for row, sample in enumerate(batch):
+                if sample.move_squares is None:
+                    board = chess.Board.empty()
+                    board.turn = bool(sample.observation["metadata"][0])
+                    sample.move_squares = np.asarray([(move.from_square, move.to_square)
+                                                     for move in (decode_action(action, board) for action in sample.actions)], dtype=np.int64)
+                squares[row, :len(sample.actions)] = sample.move_squares
+            inputs.append(torch.as_tensor(squares, device=device))
+        corrections, value_correction = model(*inputs)
+        logits, values = combine_knowledge(model, corrections, value_correction,
+                                           torch.as_tensor(base, device=device),
+                                           torch.tensor([sample.base_value for sample in batch], device=device))
+    else:
+        logits, values = model(observations)
+    mask = torch.zeros_like(logits, dtype=torch.bool)
+    target = torch.zeros_like(logits)
+    for row, sample in enumerate(batch):
+        indices = list(range(len(sample.actions))) if knowledge else sample.actions
+        mask[row, indices] = True
+        target[row, indices] = torch.tensor(sample.probabilities, device=device)
+    return logits, values, mask, target
+
+
+def optimize(model, optimizer, samples: list[Sample], *, epochs: int, batch_size: int,
+             device: str, rng: random.Random) -> dict:
+    if not samples:
+        return {"updates": 0, "policy_loss": None, "value_loss": None}
+    totals = np.zeros(2, dtype=np.float64)
+    updates = 0
+    model.train()
+    indices = list(range(len(samples)))
+    for _ in range(epochs):
+        rng.shuffle(indices)
+        for offset in range(0, len(indices), batch_size):
+            batch = [samples[index] for index in indices[offset:offset + batch_size]]
+            logits, values, mask, target = sample_predictions(model, batch, device)
+            log_probabilities = logits.masked_fill(~mask, -1e9).log_softmax(1)
+            policy_loss = -(target * log_probabilities).sum(1).mean()
+            value_loss = F.mse_loss(values, torch.tensor([sample.value for sample in batch], device=device))
+            loss = policy_loss + value_loss
+            if not torch.isfinite(loss):
+                raise RuntimeError("nonfinite training loss")
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+            optimizer.step()
+            totals += (policy_loss.item(), value_loss.item())
+            updates += 1
+    return {"updates": updates, "policy_loss": float(totals[0] / updates),
+            "value_loss": float(totals[1] / updates)}
+
+
+def run_training(args, challenges) -> dict:
+    from chess_app.mcts.validation import evaluate_mates
+
+    inference_device = getattr(args, "inference_device", None) or args.device
+    if any(device.startswith("cuda") for device in (args.device, inference_device)) and not torch.cuda.is_available():
+        raise ValueError("CUDA requested, but this PyTorch installation has no available CUDA device")
+    torch.set_num_threads(args.threads)
+    torch.manual_seed(args.seed)
+    rng = random.Random(args.seed)
+    suite_path = args.suite
+    if args.resume and suite_path is None:
+        suite_path = args.resume.parent / "positions.json"
+        if not suite_path.is_file():
+            raise ValueError("resume requires --suite or positions.json beside the checkpoint")
+    suite = load_suite(suite_path) if suite_path else generate_suite(args.mate_positions, args.dataset_seed)
+    suite_hash = suite_fingerprint(suite)
+    short_tasks = ()
+    if args.curriculum == "short":
+        from chess_app.mcts.short_tasks import generate_short_tasks
+
+        if args.fen or any(challenge.challenge.rules for challenge in challenges):
+            raise ValueError("short curriculum supplies its own starts/rules; omit --fen and custom challenges")
+        if args.max_plies < 4:
+            raise ValueError("short curriculum requires max-plies >=4 to resolve its temporal objectives")
+        short_tasks = generate_short_tasks(suite)
+    config = SearchConfig(simulations=args.simulations, max_depth=args.search_depth)
+    if args.resume:
+        model, checkpoint = load_checkpoint(args.resume, device=args.device)
+        if checkpoint.get("metadata", {}).get("suite_sha256") != suite_hash:
+            raise ValueError("resume suite differs from checkpoint provenance; preserve its original train/validation split")
+    else:
+        model_type = SpatialKnowledgePolicyValueNet if getattr(args, "knowledge_residual", False) else PolicyValueNet
+        model, checkpoint = model_type().to(args.device), {}
+    if getattr(args, "knowledge_residual", False) and not isinstance(model, KnowledgePolicyValueNet):
+        raise ValueError("knowledge-residual cannot reinterpret an existing plain neural checkpoint")
+    teacher_path = getattr(args, "teacher_replay", None) or checkpoint.get("metadata", {}).get("teacher_replay")
+    teacher_samples = []
+    if teacher_path:
+        from chess_app.mcts.pretrain import load_corpus
+
+        if not isinstance(model, KnowledgePolicyValueNet):
+            raise ValueError("teacher replay requires a residual knowledge checkpoint")
+        teacher_samples, _, corpus_metadata = load_corpus(Path(teacher_path))
+        if corpus_metadata["suite_sha256"] != suite_hash:
+            raise ValueError("teacher corpus differs from checkpoint suite")
+    checkpoint_metadata = {"suite_sha256": suite_hash}
+    if teacher_path:
+        checkpoint_metadata["teacher_replay"] = str(Path(teacher_path).resolve())
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=1e-4)
+    if "optimizer" in checkpoint:
+        optimizer.load_state_dict(checkpoint["optimizer"])
+        for group in optimizer.param_groups:
+            group["lr"] = args.learning_rate
+
+    def neural_evaluator():
+        # Keep optimization on its selected device. Sequential tree searches
+        # can use a synchronized inference copy without moving optimizer tensors.
+        inference_model = model if inference_device == args.device else deepcopy(model).to(inference_device)
+        return NeuralEvaluator(inference_model, device=inference_device)
+    for challenge in challenges:
+        for color in (chess.WHITE, chess.BLACK):
+            if ChessGame(challenge.challenge, color, args.fen).is_over:
+                raise ValueError(f"{challenge.name} has no initial decision for {chess.COLOR_NAMES[color]}")
+    output = args.output
+    output.mkdir(parents=True, exist_ok=False)
+    write_suite(output / "positions.json", suite)
+    if short_tasks:
+        write_json(output / "short_tasks.json", {
+            "schema_version": 1, "training_only": True, "source_suite_sha256": suite_hash,
+            "tasks": [asdict(task) for task in short_tasks],
+            "held_out_overlap": "Drop any episode reaching a held-out mate-position symmetry group.",
+        })
+    configuration = {"arguments": {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
+                     "search": asdict(config), "torch": str(torch.__version__),
+                     "suite_sha256": suite_hash, "suite_source": str(suite_path) if suite_path else "generated",
+                     "short_task_count": len(short_tasks),
+                     "short_task_grammars": sorted({task.grammar for task in short_tasks}),
+                     "challenges": [{"name": item.name, "text": item.text} for item in challenges],
+                     "value_perspective": "side_to_move", "reward": "terminal outcome only; no shaping",
+                     "supervision": "Self-play uses actual terminal results; retained teacher values are separately labelled search estimates.",
+                     "truncation": "discard unfinished games; never label as draws",
+                     "resume": "weights/optimizer restored; replay and RNG start fresh",
+                     "devices": {"optimization": args.device, "inference": inference_device},
+                     "teacher_replay_samples": len(teacher_samples),
+                     "teacher_replay": str(teacher_path) if teacher_path else None,
+                     "validation_role": "development validation; not an untouched final test"}
+    write_json(output / "configuration.json", configuration)
+    save_checkpoint(output / "initial.pt", model, metadata=checkpoint_metadata)
+    baseline = evaluate_mates(neural_evaluator(), suite.test)
+    write_json(output / "initial_validation.json", baseline)
+    replay: list[Sample] = []
+    iterations = []
+    full_games = 0
+    targets = Counter()
+    started = perf_counter()
+    try:
+        with (output / "experience.jsonl").open("x", encoding="utf-8") as experience:
+            for iteration in range(args.iterations):
+                teacher = iteration < args.bootstrap_iterations
+                evaluator = HeuristicEvaluator() if teacher else neural_evaluator()
+                episodes = []
+                for index in range(args.games_per_iteration):
+                    game_seed = args.seed + iteration * args.games_per_iteration + index
+                    agent = MCTSAgent(config, evaluator, seed=game_seed)
+                    use_mate = args.curriculum == "mates" or (args.curriculum == "mixed" and index % 4 != 3)
+                    if short_tasks:
+                        task = short_tasks[(iteration * args.games_per_iteration + index) % len(short_tasks)]
+                        game, name = task.game(), task.name
+                        task_type = "short_endgame"
+                    elif use_mate:
+                        position = rng.choice(suite.train)
+                        game = ChessGame("CHALLENGE()", chess.Board(position.fen).turn, position.fen)
+                        name = "standard_mate_curriculum"
+                        task_type = "mate_in_one"
+                    else:
+                        challenge = challenges[full_games % len(challenges)]
+                        full_games += 1
+                        game = ChessGame(challenge.challenge, bool(rng.getrandbits(1)), args.fen)
+                        name = challenge.name
+                        task_type = "full_game"
+                    samples, record = collect_game(game, agent, max_plies=args.max_plies, seed=game_seed,
+                                                   max_seconds=args.max_game_seconds, progress=True,
+                                                   forbidden_groups={p.group for p in suite.test},
+                                                   knowledge=isinstance(model, KnowledgePolicyValueNet))
+                    record.update(iteration=iteration + 1, challenge=name,
+                                  task_type=task_type,
+                                  grammar=challenge_text(game.challenge),
+                                  source="heuristic_mcts" if teacher else "neural_mcts")
+                    experience.write(json.dumps(record, allow_nan=False) + "\n")
+                    experience.flush()
+                    replay.extend(samples)
+                    targets.update(sample.value for sample in samples)
+                    replay = replay[-args.replay_size:]
+                    episodes.append({key: value for key, value in record.items() if key != "trace"})
+                    print(f"iteration {iteration + 1} game {index + 1}/{args.games_per_iteration}: "
+                          f"{name} {record['outcome']} ({len(record['moves'])} plies)", flush=True)
+                training_samples = replay + (rng.choices(teacher_samples, k=max(len(teacher_samples), len(replay) // 3))
+                                             if teacher_samples else [])
+                losses = optimize(model, optimizer, training_samples, epochs=args.epochs, batch_size=args.batch_size,
+                                  device=args.device, rng=rng)
+                validation = evaluate_mates(neural_evaluator(), suite.test)
+                record = {"iteration": iteration + 1, "source": "heuristic_mcts" if teacher else "neural_mcts",
+                          "replay_samples": len(replay), "losses": losses, "episodes": episodes,
+                          "teacher_replay_samples": len(training_samples) - len(replay),
+                          "policy_only_validation": validation, "elapsed_seconds": perf_counter() - started}
+                iterations.append(record)
+                write_json(output / f"iteration-{iteration + 1:04d}.json", record)
+                save_checkpoint(output / f"iteration-{iteration + 1:04d}.pt", model, optimizer=optimizer,
+                                metadata={**checkpoint_metadata, "iteration": iteration + 1, "seed": args.seed})
+                print(f"policy-only held-out mate accuracy: {validation['accuracy']:.1%}; "
+                      f"updates {losses['updates']}", flush=True)
+    except KeyboardInterrupt:
+        save_checkpoint(output / "interrupted.pt", model, optimizer=optimizer, metadata=checkpoint_metadata)
+        raise
+    games = [game for row in iterations for game in row["episodes"]]
+    full_completed = sum(game["outcome"] == "completed" and game["task_type"] == "full_game"
+                         for game in games)
+    short_completed = sum(game["outcome"] == "completed" and game["task_type"] == "short_endgame" for game in games)
+    limitations = []
+    if not full_completed:
+        limitations.append("No full starting-position games finished; full-game chess strength remains unvalidated.")
+    if not targets[-1.0]:
+        limitations.append("No losing-state value targets were observed; value learning lacks negative examples.")
+    summary = {"initial_policy_only": baseline,
+               "final_policy_only": evaluate_mates(neural_evaluator(), suite.test),
+               "iterations": len(iterations), "optimizer_updates": sum(row["losses"]["updates"] for row in iterations),
+               "completed_games": sum(game["outcome"] == "completed" for row in iterations for game in row["episodes"]),
+               "truncated_games": sum(game["outcome"] == "truncated" for row in iterations for game in row["episodes"]),
+               "training_signal": {"completed_full_games": full_completed,
+                                   "completed_short_games": short_completed,
+                                   "value_targets": {"win": targets[1.0], "draw": targets[0.0], "loss": targets[-1.0]},
+                                   "limitations": limitations},
+               "seconds": perf_counter() - started, "playing_strength_validated": False,
+               "next_step": "Run validate; a training run does not establish good chess strength."}
+    write_json(output / "summary.json", summary)
+    if not summary["optimizer_updates"]:
+        raise ValueError("No completed games supplied training targets; no final model was trained. "
+                         "Inspect summary.json and use shorter terminal tasks or larger game limits.")
+    save_checkpoint(output / "final.pt", model, optimizer=optimizer,
+                    metadata={**checkpoint_metadata, "iterations": args.iterations, "seed": args.seed})
+    return summary

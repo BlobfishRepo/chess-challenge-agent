@@ -1,0 +1,230 @@
+"""PUCT search with values consistently expressed for each node's player."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import math
+import random
+from time import perf_counter
+from typing import Protocol
+
+import chess
+
+from chess_app.core import ChessGame, GameSnapshot
+from chess_app.mcts.state import clone_game, from_snapshot, terminal_value
+
+PIECE_VALUES = {chess.PAWN: 1.0, chess.KNIGHT: 3.2, chess.BISHOP: 3.3,
+                chess.ROOK: 5.0, chess.QUEEN: 9.0, chess.KING: 0.0}
+
+
+class Evaluator(Protocol):
+    def evaluate(self, game: ChessGame, moves: tuple[str, ...]) -> tuple[dict[str, float], float]:
+        """Return move probabilities and a value for the side to move."""
+        ...
+
+
+def board_score(board: chess.Board, color: chess.Color) -> float:
+    score = 0.0
+    for square, piece in board.piece_map().items():
+        sign = 1 if piece.color == color else -1
+        center = 3.5 - (abs(chess.square_file(square) - 3.5) + abs(chess.square_rank(square) - 3.5)) / 2
+        advance = chess.square_rank(square) if piece.color else 7 - chess.square_rank(square)
+        positional = .035 * center if piece.piece_type != chess.KING else 0.0
+        if piece.piece_type == chess.PAWN:
+            positional += .025 * advance
+        score += sign * (PIECE_VALUES[piece.piece_type] + positional)
+    return score
+
+
+class HeuristicEvaluator:
+    """A transparent material/position baseline, not a trained chess engine."""
+
+    def evaluate(self, game: ChessGame, moves: tuple[str, ...]) -> tuple[dict[str, float], float]:
+        board = game.board
+        color = board.turn
+        scores = []
+        for uci in moves:
+            move = chess.Move.from_uci(uci)
+            board.push(move)
+            score = board_score(board, color)
+            if board.is_checkmate():
+                score += 20.0
+            elif board.is_stalemate() or board.is_insufficient_material():
+                score = 0.0
+            # Penalize hanging the moved piece; search still checks all replies.
+            piece = board.piece_at(move.to_square)
+            if piece and board.is_attacked_by(not color, move.to_square):
+                score -= .6 * PIECE_VALUES[piece.piece_type]
+            if board.is_check():
+                score += .1
+            scores.append(score)
+            board.pop()
+        peak = max(scores)
+        weights = [math.exp(max(-40.0, (score - peak) / 1.5)) for score in scores]
+        total = sum(weights)
+        return dict(zip(moves, (weight / total for weight in weights))), math.tanh(board_score(board, color) / 8.0)
+
+
+@dataclass(frozen=True)
+class SearchConfig:
+    simulations: int = 64
+    c_puct: float = 1.5
+    max_depth: int = 64
+    dirichlet_alpha: float = .3
+    noise_fraction: float = .25
+
+    def __post_init__(self):
+        if self.simulations < 1 or self.max_depth < 1:
+            raise ValueError("simulations and max_depth must be positive")
+        if not math.isfinite(self.c_puct) or self.c_puct <= 0:
+            raise ValueError("c_puct must be finite and positive")
+        if not math.isfinite(self.dirichlet_alpha) or self.dirichlet_alpha <= 0:
+            raise ValueError("dirichlet_alpha must be finite and positive")
+        if not 0 <= self.noise_fraction <= 1:
+            raise ValueError("noise_fraction must be in [0, 1]")
+
+
+@dataclass
+class Edge:
+    prior: float
+    visits: int = 0
+    value_sum: float = 0.0
+    child: Node | None = None
+
+    @property
+    def q(self) -> float:
+        return self.value_sum / self.visits if self.visits else 0.0
+
+
+@dataclass
+class Node:
+    game: ChessGame
+    edges: dict[str, Edge] = field(default_factory=dict)
+    visits: int = 0
+    value: float = 0.0
+    expanded: bool = False
+
+
+@dataclass(frozen=True)
+class SearchResult:
+    move: str
+    policy: dict[str, float]
+    visits: dict[str, int]
+    value: float
+    simulations: int
+    seconds: float
+
+
+class MCTSAgent:
+    def __init__(self, config: SearchConfig | None = None, evaluator: Evaluator | None = None,
+                 *, seed: int = 0):
+        self.config = config or SearchConfig()
+        self.evaluator = evaluator or HeuristicEvaluator()
+        self.rng = random.Random(seed)
+        self.last_result: SearchResult | None = None
+
+    def choose_move(self, state: GameSnapshot) -> str:
+        return self.search(from_snapshot(state)).move
+
+    def _expand(self, node: Node) -> float:
+        game = node.game
+        node.expanded = True
+        if game.is_over:
+            node.value = terminal_value(game, game.board.turn)
+            return node.value
+        moves = tuple(move.uci() for move in game.compliant_moves())
+        if not moves:
+            raise RuntimeError("nonterminal game has no available moves")
+        priors, value = self.evaluator.evaluate(game, moves)
+        if not math.isfinite(value) or not -1 <= value <= 1:
+            raise ValueError("evaluator value must be finite and in [-1, 1]")
+        if set(priors) != set(moves) or any(not math.isfinite(p) or p < 0 for p in priors.values()):
+            raise ValueError("evaluator must provide finite nonnegative priors for every allowed move")
+        total = sum(priors.values())
+        if total <= 0:
+            raise ValueError("evaluator prior mass must be positive")
+        # Shuffle once for reproducible tie breaking without a move-order bias.
+        shuffled = list(moves)
+        self.rng.shuffle(shuffled)
+        node.edges = {move: Edge(priors[move] / total) for move in shuffled}
+        node.value = value
+        return value
+
+    def search(self, game: ChessGame, *, temperature: float = 0.0, add_noise: bool = False) -> SearchResult:
+        if game.is_over:
+            raise ValueError("cannot search a terminal game")
+        if not math.isfinite(temperature) or temperature < 0:
+            raise ValueError("temperature must be finite and nonnegative")
+        started = perf_counter()
+        root = Node(clone_game(game))
+        self._expand(root)
+        color = root.game.board.turn
+        # Exact one-ply terminal scan is shared by heuristic and neural search.
+        # Its cost is included in timing. Network-only evaluation omits this scan.
+        wins = []
+        probe_rules = bool(root.game.rules) and root.game.challenged_color != color
+        probe_board = root.game.board
+        for move, edge in root.edges.items():
+            if not probe_rules:
+                # SELF can win immediately only through ordinary checkmate.
+                # Avoid running the rule controller on nonmating probe moves.
+                probe_board.push_uci(move)
+                possible_win = probe_board.is_checkmate()
+                probe_board.pop()
+                if not possible_win:
+                    continue
+            child = clone_game(root.game)
+            child.submit_move(move)
+            edge.child = Node(child)
+            if child.is_over:
+                if terminal_value(child, color) == 1.0:
+                    wins.append(move)
+        if add_noise and not wins:
+            noise = [self.rng.gammavariate(self.config.dirichlet_alpha, 1.0) for _ in root.edges]
+            total = sum(noise)
+            for edge, sample in zip(root.edges.values(), noise):
+                edge.prior = (1 - self.config.noise_fraction) * edge.prior + self.config.noise_fraction * sample / total
+        for _ in range(self.config.simulations):
+            if wins:
+                edge = min((root.edges[move] for move in wins), key=lambda item: item.visits)
+                edge.visits += 1
+                edge.value_sum += 1.0
+                root.visits += 1
+                continue
+            node = root
+            path: list[tuple[Node, Edge]] = []
+            depth = 0
+            while node.expanded and node.edges and depth < self.config.max_depth:
+                exploration = self.config.c_puct * math.sqrt(node.visits + 1)
+                move, edge = max(node.edges.items(), key=lambda item: item[1].q +
+                                 exploration * item[1].prior / (1 + item[1].visits))
+                path.append((node, edge))
+                if edge.child is None:
+                    child = clone_game(node.game)
+                    child.submit_move(move)
+                    edge.child = Node(child)
+                node = edge.child
+                depth += 1
+            value = self._expand(node) if not node.expanded else node.value
+            node.visits += 1
+            # Every committed move alternates players. Terminal losses can occur
+            # on the opponent's turn too; terminal_value uses the actual winner.
+            for parent, edge in reversed(path):
+                value = -value
+                edge.visits += 1
+                edge.value_sum += value
+                parent.visits += 1
+        visits = {move: edge.visits for move, edge in root.edges.items()}
+        policy = {move: count / self.config.simulations for move, count in visits.items()}
+        if temperature == 0:
+            move = max(root.edges, key=lambda item: (visits[item], root.edges[item].q, root.edges[item].prior))
+        else:
+            # Log-space weights remain safe even for very small temperatures.
+            maximum = max(visits.values())
+            weights = [math.exp(math.log(count / maximum) / temperature) if count else 0.0
+                       for count in visits.values()]
+            move = self.rng.choices(list(visits), weights=weights)[0]
+        value = sum(edge.value_sum for edge in root.edges.values()) / self.config.simulations
+        result = SearchResult(move, policy, visits, value, self.config.simulations, perf_counter() - started)
+        self.last_result = result
+        return result
