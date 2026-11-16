@@ -1,0 +1,366 @@
+"""Read-only training diagnostics, live dashboard, and create-only paper exports.
+
+Run directly with python -m chess_app.mcts.reporting; no GPU or torch import is needed.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+import csv
+from datetime import datetime, timezone
+import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import math
+import os
+from pathlib import Path
+import statistics
+import tempfile
+
+
+def plotting_available():
+    # A headless server needs no display; keep the font cache out of the checkout.
+    if "MPLCONFIGDIR" not in os.environ:
+        os.environ["MPLCONFIGDIR"] = tempfile.mkdtemp(prefix="mcts-plot-config-")
+    try:
+        import matplotlib
+    except ImportError as error:
+        raise ValueError("Install plotting extras: python -m pip install -r chess_app/mcts/requirements-plots.txt") from error
+    matplotlib.use("Agg")
+    import matplotlib.pyplot  # Validate the rendering dependencies before training starts.
+    return matplotlib
+
+
+def _number(value):
+    return value if isinstance(value, (int, float)) and math.isfinite(value) else None
+
+
+def _mean(values):
+    values = [value for value in values if value is not None]
+    return statistics.mean(values) if values else None
+
+
+def load_run(run: Path, evaluations=()):
+    """Read small iteration reports, never checkpoints or the large experience trace."""
+    run = Path(run).resolve()
+    if not run.is_dir():
+        raise ValueError(f"Training run not found: {run}")
+    sources, warnings = {}, []
+
+    def read(path):
+        raw = path.read_bytes()
+        sources[str(path)] = hashlib.sha256(raw).hexdigest()
+        return json.loads(raw.decode("utf-8-sig"))
+
+    config = read(run / "configuration.json") if (run / "configuration.json").is_file() else {}
+    initial = read(run / "initial_validation.json") if (run / "initial_validation.json").is_file() else {}
+    mode = config.get("value_evaluator", "unknown")
+    # Older runs recorded mode only indirectly through their parent configuration.
+    if mode == "unknown" and (run / "summary.json").is_file():
+        mode = read(run / "summary.json").get("value_evaluator", "unknown")
+    rows, episodes, challenge_counts, reasons = [], [], defaultdict(Counter), Counter()
+    files = sorted(run.glob("iteration-[0-9][0-9][0-9][0-9].json"))
+    updates, attempts, seen_iterations = 0, 0, set()
+    for path in files:
+        try:
+            record = read(path)
+        except json.JSONDecodeError:
+            if path != files[-1]:
+                raise ValueError(f"Invalid completed iteration report: {path}")
+            sources.pop(str(path), None)
+            warnings.append(f"Skipped incomplete newest report: {path.name}")
+            continue
+        iteration = record["iteration"]
+        if iteration in seen_iterations or iteration < 1:
+            raise ValueError("Iteration reports need unique positive iteration numbers")
+        seen_iterations.add(iteration)
+        games = record.get("episodes", [])
+        losses, phase = record.get("losses", {}), record.get("phase_seconds", {})
+        updates += losses.get("updates", 0)
+        attempts += len(games)
+        completed = sum(game.get("outcome") == "completed" for game in games)
+        targets = Counter()
+        total_plies = 0
+        for index, game in enumerate(games, 1):
+            name = game.get("challenge", "unknown")
+            outcome = game.get("outcome", "unknown")
+            n_plies = len(game.get("moves", []))
+            total_plies += n_plies
+            challenge_counts[name]["attempts"] += 1
+            challenge_counts[name][outcome] += 1
+            reason = game.get("reason") or game.get("cutoff") or "unknown"
+            reasons[reason] += 1
+            if (reason in {"challenge_violation", "no_compliant_moves"}
+                    and game.get("winner") is not None
+                    and game.get("winner") != game.get("challenged_color")):
+                challenge_counts[name]["rm_losses"] += 1
+            # Reconstruct only label COUNTS from verified episode summaries. No
+            # fabricated targets for cutoffs; teacher estimates are excluded.
+            count = game.get("samples", 0)
+            if outcome == "completed" and count:
+                winner = game.get("winner")
+                if winner is None:
+                    targets["draw"] += count
+                elif game.get("initial_fen"):
+                    white_to_move = game["initial_fen"].split()[1] == "w"
+                    wins = (count + 1) // 2 if winner == white_to_move else count // 2
+                    targets["win"] += wins
+                    targets["loss"] += count - wins
+            episodes.append({"iteration": iteration, "game": index, "challenge": name,
+                             "outcome": outcome, "termination": reason, "plies": n_plies,
+                             "seconds": game.get("seconds"), "samples": count,
+                             "challenged_color": game.get("challenged_color"), "winner": game.get("winner")})
+        game_seconds = phase.get("self_play", sum(game.get("seconds", 0) for game in games))
+        accuracy = record.get("policy_only_validation", {}).get("accuracy")
+        rows.append({"iteration": iteration, "optimizer_updates": losses.get("updates", 0),
+                     "cumulative_updates": updates, "attempts": len(games), "cumulative_attempts": attempts,
+                     "policy_cross_entropy": _number(losses.get("policy_loss")),
+                     "policy_kl": _number(losses.get("policy_kl")),
+                     "target_entropy": _number(losses.get("target_entropy")),
+                     "value_mse": _number(losses.get("value_loss")),
+                     "mate_accuracy": _number(accuracy), "completed": completed,
+                     "truncated": sum(game.get("outcome") == "truncated" for game in games),
+                     "completion_rate": completed / len(games) if games else None,
+                     "mean_plies": _mean([len(game.get("moves", [])) for game in games]),
+                     "self_play_seconds": game_seconds,
+                     "self_play_seconds_per_ply": game_seconds / total_plies if total_plies else None,
+                     "optimization_seconds": _number(phase.get("optimization")),
+                     "validation_seconds": _number(phase.get("mate_validation")),
+                     "elapsed_seconds": _number(record.get("elapsed_seconds")),
+                     "replay_samples": record.get("replay_samples"),
+                     "teacher_samples": record.get("teacher_replay_samples"),
+                     "target_win": targets["win"], "target_draw": targets["draw"], "target_loss": targets["loss"]})
+    challenge_rows = [{"challenge": name, "attempts": counts["attempts"],
+                       "completed": counts["completed"], "truncated": counts["truncated"],
+                       "rm_losses": counts["rm_losses"],
+                       "completion_rate": counts["completed"] / counts["attempts"]}
+                      for name, counts in sorted(challenge_counts.items())]
+    evaluation_rows = []
+    for evaluation in evaluations:
+        evaluation = Path(evaluation).resolve()
+        report = read(evaluation)
+        for opponent, match in report.get("matches", {}).items():
+            for challenge, summary in match.get("by_challenge", {"all": match["summary"]}).items():
+                evaluation_rows.append({"report": evaluation.name, "opponent": opponent, "challenge": challenge,
+                                        **{key: summary.get(key, 0) for key in
+                                           ("games", "wins", "draws", "losses", "truncated", "agent_errors")}})
+    notes = ["Single-run training diagnostics; no across-seed confidence interval is available.",
+             "Policy losses mix self-play and teacher replay; target/data distributions change between iterations.",
+             "Completion includes chess and reward-machine terminations; it does not mean challenge success.",
+             "Mate accuracy reuses a synthetic mate-in-one development set; it is not general chess strength.",
+             "Self-play label counts are positions, not game wins; cutoffs provide no labels.",
+             "Raw iteration means are plotted without smoothing; missing legacy metrics remain missing."]
+    if mode == "heuristic":
+        notes.append("Value MSE measures the fixed heuristic against training targets; the value head is disabled.")
+    elif mode == "unknown":
+        notes.append("Legacy run does not identify its value evaluator. Do not assume its value head was trained.")
+    if evaluations:
+        notes.append("Evaluation outcomes include cutoffs separately; no Elo or uncomputed confidence bounds are implied.")
+    return {"run": run.name, "configuration": config, "value_evaluator": mode,
+            "initial_mate_accuracy": _number(initial.get("accuracy")), "iterations": rows,
+            "episodes": episodes, "challenges": challenge_rows,
+            "termination_reasons": dict(sorted(reasons.items())), "evaluations": evaluation_rows,
+            "notes": notes, "warnings": warnings, "source_sha256": sources}
+
+
+def dashboard_html(data):
+    template = Path(__file__).with_name("training_dashboard.html").read_text(encoding="utf-8")
+    payload = json.dumps(data, allow_nan=False).replace("<", "\\u003c")
+    return template.replace("__TRAINING_DATA__", payload)
+
+
+def _draw_panel(ax, name, data):
+    from matplotlib.ticker import MaxNLocator
+
+    rows = data["iterations"]
+    x = [row["iteration"] for row in rows]
+    colors = ["#2166ac", "#ef8a62", "#439676"]
+
+    def line(key, label, color=colors[0], scale=1):
+        points = [(row["iteration"], row[key] * scale) for row in rows if row.get(key) is not None]
+        if points:
+            ax.plot(*zip(*points), marker="o", markersize=3, linewidth=1.4, label=label, color=color)
+
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", alpha=.2)
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Training iteration")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    if name in {"completion", "targets"}:
+        ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+    if name == "policy":
+        line("policy_cross_entropy", "Cross-entropy")
+        line("policy_kl", "Target-to-policy KL", colors[1])
+        ax.set(title="Policy fit on training replay", ylabel="Nats")
+        ax.legend(frameon=False, fontsize=8)
+    elif name == "value":
+        line("value_mse", "Value error", "#666666" if data["value_evaluator"] == "heuristic" else colors[0])
+        label = "Fixed heuristic error (not trained)" if data["value_evaluator"] == "heuristic" else "Value prediction error"
+        if data["value_evaluator"] == "unknown":
+            label = "Value error (legacy evaluator unknown)"
+        ax.set(title=label, ylabel="Training mean squared error")
+    elif name == "mates":
+        line("mate_accuracy", "Policy only", scale=100)
+        if data["initial_mate_accuracy"] is not None:
+            ax.scatter([0], [100 * data["initial_mate_accuracy"]], marker="s", color=colors[1], label="Before training")
+        ax.set(title="Mate-in-one development diagnostic", ylabel="Accuracy (%)", ylim=(0, 105))
+    elif name == "completion":
+        ax.bar(x, [row["completed"] for row in rows], label="Completed", color=colors[0])
+        ax.bar(x, [row["truncated"] for row in rows], bottom=[row["completed"] for row in rows],
+               label="Cutoff", color=colors[1], hatch="//")
+        ax.set(title="Self-play episode completion", ylabel="Game attempts")
+        ax.legend(frameon=False, fontsize=8)
+    elif name == "targets":
+        bottom = [0] * len(rows)
+        for key, label, color in zip(("target_win", "target_draw", "target_loss"),
+                                      ("+1", "0", "-1"), (colors[2], "#bbbbbb", colors[1])):
+            counts = [row[key] for row in rows]
+            ax.bar(x, counts, bottom=bottom, label=label, color=color)
+            bottom = [a + b for a, b in zip(bottom, counts)]
+        ax.set(title="Actual self-play value targets", ylabel="Labelled positions")
+        ax.legend(frameon=False, fontsize=8, ncol=3)
+    elif name == "challenges":
+        challenges = data["challenges"]
+        names = [row["challenge"].replace("_", " ") for row in challenges]
+        completed = [row["completed"] for row in challenges]
+        ax.barh(names, completed, color=colors[0], label="Completed")
+        ax.barh(names, [row["truncated"] for row in challenges], left=completed,
+                color=colors[1], hatch="//", label="Cutoff")
+        ax.set(title="Completion by training challenge", xlabel="Game attempts", ylabel="")
+        ax.legend(frameon=False, fontsize=8)
+        ax.tick_params(axis="y", labelsize=8)
+    elif name == "runtime":
+        for key, label, color in zip(("self_play_seconds", "optimization_seconds", "validation_seconds"),
+                                      ("Self-play", "Optimization", "Mate diagnostic"), colors):
+            line(key, label, color, scale=1 / 60)
+        ax.set(title="Measured phase time", ylabel="Minutes")
+        ax.legend(frameon=False, fontsize=8)
+    elif name == "evaluation":
+        labels, bottom = [], [0] * len(data["evaluations"])
+        for row in data["evaluations"]:
+            labels.append(f"{row['report']}\n{row['opponent']} / {row['challenge']}")
+        for key, label, color in zip(("wins", "draws", "losses", "truncated"),
+                                      ("Win", "Draw", "Loss", "Cutoff"),
+                                      (colors[2], "#bbbbbb", colors[1], "#9e85b8")):
+            counts = [row[key] for row in data["evaluations"]]
+            ax.barh(labels, counts, left=bottom, label=label, color=color)
+            bottom = [a + b for a, b in zip(bottom, counts)]
+        ax.set(title="External evaluation outcomes", xlabel="Games", ylabel="")
+        ax.legend(frameon=False, fontsize=8, ncol=4)
+
+
+def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
+    matplotlib = plotting_available()
+    import matplotlib.pyplot as plt
+
+    data = load_run(run, evaluations)
+    if not data["iterations"]:
+        raise ValueError("No completed iteration reports available yet")
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    for name, rows in (("iterations", data["iterations"]), ("episodes", data["episodes"]),
+                       ("challenges", data["challenges"]), ("evaluations", data["evaluations"])):
+        if rows:
+            with (output / f"{name}.csv").open("x", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+    with (output / "index.html").open("x", encoding="utf-8") as stream:
+        stream.write(dashboard_html(data))
+    with (output / "metrics.json").open("x", encoding="utf-8") as stream:
+        json.dump(data, stream, indent=2, allow_nan=False)
+    names = ["policy", "value", "mates", "completion", "targets", "challenges"]
+    with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 9, "svg.fonttype": "none",
+                         "pdf.fonttype": 42, "axes.titlesize": 10}):
+        def save(figure, name):
+            try:
+                for extension in ("png", "svg", "pdf"):
+                    with (output / f"{name}.{extension}").open("xb") as stream:
+                        figure.savefig(stream, format=extension, dpi=300, bbox_inches="tight")
+            finally:
+                plt.close(figure)
+
+        figure, axes = plt.subplots(3, 2, figsize=(12, 11), layout="constrained")
+        for ax, name in zip(axes.flat, names):
+            _draw_panel(ax, name, data)
+        figure.suptitle(f"{data['run']} | evaluator: {data['value_evaluator']}", fontsize=12)
+        save(figure, "overview")
+        if individual:
+            for name in names + ["runtime"] + (["evaluation"] if data["evaluations"] else []):
+                size = (7.2, max(3.4, .45 * len(data["evaluations"]))) if name == "evaluation" else (6.2, 4)
+                figure, ax = plt.subplots(figsize=size, layout="constrained")
+                _draw_panel(ax, name, data)
+                save(figure, name)
+    manifest = {"generated_utc": datetime.now(timezone.utc).isoformat(),
+                "run": str(Path(run).resolve()), "matplotlib": matplotlib.__version__,
+                "source_sha256": data["source_sha256"], "notes": data["notes"],
+                "figure_style": "raw iteration means; no smoothing or invented uncertainty",
+                "files": sorted(path.name for path in output.iterdir())}
+    with (output / "manifest.json").open("x", encoding="utf-8") as stream:
+        json.dump(manifest, stream, indent=2)
+    with (output / "CAPTIONS.md").open("x", encoding="utf-8") as stream:
+        stream.write("# Figure interpretation\n\n" + "\n\n".join(data["notes"]) + "\n\n"
+                     "Report training seed, source checkpoint, teacher replay, search budget, limits and compute devices "
+                     "from metrics.json. Repeat experiments with independent training seeds before claiming reproducibility. "
+                     "Use separate held-out matches for playing-strength claims; training loss is not chess strength.\n")
+    return data
+
+
+def dashboard_server(run: Path, port: int):
+    run = Path(run).resolve()
+    load_run(run)  # Fail before opening a listener if the run does not exist.
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            try:
+                if self.path not in ("/", "/data.json"):
+                    self.send_error(404)
+                    return
+                data = load_run(run)
+                content = (json.dumps(data, allow_nan=False) if self.path == "/data.json"
+                           else dashboard_html(data)).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json" if self.path == "/data.json" else "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(content)
+            except (OSError, ValueError, KeyError):
+                self.send_error(503, "Training reports are being updated; retry shortly")
+
+        def log_message(self, *_):
+            pass
+
+    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def serve_dashboard(run: Path, port: int):
+    with dashboard_server(run, port) as server:
+        print(f"Training dashboard: http://127.0.0.1:{server.server_port} (read-only, refreshes every 15 seconds)", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--output", type=Path, help="New export directory; existing directories are refused")
+    parser.add_argument("--evaluation", type=Path, action="append", default=[])
+    parser.add_argument("--serve", action="store_true", help="Read-only local dashboard; needs no plotting dependencies")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args(argv)
+    if args.serve:
+        if args.output or args.evaluation:
+            parser.error("--serve reads training reports only; use a separate export command for evaluation figures")
+        serve_dashboard(args.run, args.port)
+    else:
+        if args.output is None:
+            parser.error("export requires --output NEW_DIRECTORY")
+        export_report(args.run, args.output, evaluations=args.evaluation)
+        print(f"Figures and data: {args.output.resolve()}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

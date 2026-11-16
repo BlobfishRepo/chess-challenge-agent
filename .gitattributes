@@ -1,6 +1,7 @@
 # Linux launcher must keep Unix line endings on every development platform.
 scripts/train_mcts_remote.sh text eol=lf
 scripts/train_mcts_policy_value_remote.sh text eol=lf
+scripts/train_mcts_heuristic_remote.sh text eol=lf
 # Preserve checksum-verified bootstrap bytes across Windows/Linux checkouts.
 artifacts/mcts/remote-bootstrap-v1/* -text
 # JSON may retain CRLF in the byte-preserved bundle; retain all other checks.

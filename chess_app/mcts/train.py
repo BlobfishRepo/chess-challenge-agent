@@ -6,8 +6,10 @@ from dataclasses import asdict, dataclass, replace
 from collections import Counter
 from copy import deepcopy
 import json
+import hashlib
 from pathlib import Path
 import random
+import subprocess
 from time import perf_counter
 
 import chess
@@ -146,8 +148,9 @@ def optimize(model, optimizer, samples: list[Sample], *, epochs: int, batch_size
              device: str, rng: random.Random) -> dict:
     if not samples:
         return {"updates": 0, "policy_loss": None, "value_loss": None}
-    totals = np.zeros(2, dtype=np.float64)
+    totals = np.zeros(3, dtype=np.float64)
     updates = 0
+    observations = 0
     model.train()
     indices = list(range(len(samples)))
     for _ in range(epochs):
@@ -157,6 +160,7 @@ def optimize(model, optimizer, samples: list[Sample], *, epochs: int, batch_size
             logits, values, mask, target = sample_predictions(model, batch, device)
             log_probabilities = logits.masked_fill(~mask, -1e9).log_softmax(1)
             policy_loss = -(target * log_probabilities).sum(1).mean()
+            target_entropy = -(target * target.clamp_min(1e-30).log()).sum(1).mean()
             value_loss = F.mse_loss(values, torch.tensor([sample.value for sample in batch], device=device))
             loss = policy_loss + value_loss
             if not torch.isfinite(loss):
@@ -165,14 +169,23 @@ def optimize(model, optimizer, samples: list[Sample], *, epochs: int, batch_size
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
             optimizer.step()
-            totals += (policy_loss.item(), value_loss.item())
+            totals += np.asarray((policy_loss.item(), value_loss.item(), target_entropy.item())) * len(batch)
+            observations += len(batch)
             updates += 1
-    return {"updates": updates, "policy_loss": float(totals[0] / updates),
-            "value_loss": float(totals[1] / updates)}
+    means = totals / observations
+    return {"updates": updates, "policy_loss": float(means[0]), "value_loss": float(means[1]),
+            "target_entropy": float(means[2]), "policy_kl": float(max(0, means[0] - means[2])),
+            "observations": observations, "aggregation": "position-weighted across epochs"}
 
 
 def run_training(args, challenges) -> dict:
     from chess_app.mcts.validation import evaluate_mates
+
+    training_plots = getattr(args, "training_plots", False)
+    if training_plots:
+        from chess_app.mcts.reporting import plotting_available
+
+        plotting_available()
 
     inference_device = getattr(args, "inference_device", None) or args.device
     if any(device.startswith("cuda") for device in (args.device, inference_device)) and not torch.cuda.is_available():
@@ -232,6 +245,8 @@ def run_training(args, challenges) -> dict:
         if corpus_metadata["suite_sha256"] != suite_hash:
             raise ValueError("teacher corpus differs from checkpoint suite")
     value_evaluator = value_evaluator_name(model)
+    if getattr(args, "require_heuristic_values", False) and value_evaluator != "heuristic":
+        raise ValueError("this run requires fixed heuristic position values; resume the v4 policy-only parent")
     checkpoint_metadata = {"suite_sha256": suite_hash, "value_evaluator": value_evaluator,
                            "value_neural_weight": value_neural_weight(model)}
     if args.resume:
@@ -283,6 +298,16 @@ def run_training(args, challenges) -> dict:
                      "value_learning_enabled": value_evaluator != "heuristic",
                      "value_replay": value_replay_metadata,
                      "validation_role": "development validation; not an untouched final test"}
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                                  check=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        revision = None
+    configuration["code_revision"] = revision
+    configuration["loss_aggregation"] = "position-weighted across epochs; self-play and teacher replay combined"
+    if args.resume:
+        with args.resume.open("rb") as stream:
+            configuration["parent_checkpoint_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
     write_json(output / "configuration.json", configuration)
     print(f"Value evaluator: {value_evaluator}; value learning "
           f"{'enabled' if value_evaluator != 'heuristic' else 'disabled'}", flush=True)
@@ -357,20 +382,36 @@ def run_training(args, challenges) -> dict:
                           f"{name} {record['outcome']} ({len(record['moves'])} plies)", flush=True)
                 training_samples = replay + (rng.choices(teacher_samples, k=max(len(teacher_samples), len(replay) // 3))
                                              if teacher_samples else [])
+                optimization_started = perf_counter()
                 losses = optimize(model, optimizer, training_samples, epochs=args.epochs, batch_size=args.batch_size,
                                   device=args.device, rng=rng)
+                optimization_seconds = perf_counter() - optimization_started
                 validation = evaluate_mates(neural_evaluator(), suite.test)
                 record = {"iteration": iteration + 1, "source": "heuristic_mcts" if teacher else "neural_mcts",
                           "replay_samples": len(replay), "losses": losses, "episodes": episodes,
                           "teacher_replay_samples": len(training_samples) - len(replay),
+                          "phase_seconds": {"self_play": sum(episode["seconds"] for episode in episodes),
+                                            "optimization": optimization_seconds,
+                                            "mate_validation": validation["seconds"]},
                           "policy_only_validation": validation, "elapsed_seconds": perf_counter() - started}
                 iterations.append(record)
                 write_json(output / f"iteration-{iteration + 1:04d}.json", record)
                 save_checkpoint(output / f"iteration-{iteration + 1:04d}.pt", model, optimizer=optimizer,
                                 metadata={**checkpoint_metadata, "iteration": iteration + 1, "seed": args.seed})
+                if training_plots:
+                    from chess_app.mcts.reporting import export_report
+
+                    try:
+                        report_path = output / "plots" / f"iteration-{iteration + 1:04d}"
+                        export_report(output, report_path, individual=False)
+                        print(f"Training figures: {report_path / 'index.html'}", flush=True)
+                    except Exception as error:
+                        # A visualization failure must not lose a saved training checkpoint.
+                        print(f"Figure export failed (checkpoint saved): {error}", flush=True)
                 print(f"policy-only held-out mate accuracy: {validation['accuracy']:.1%}; "
                       f"updates {losses['updates']}", flush=True)
-                print(f"training policy loss: {losses['policy_loss']}; value loss: {losses['value_loss']}; "
+                value_label = "fixed heuristic value MSE" if value_evaluator == "heuristic" else "value loss"
+                print(f"training policy loss: {losses['policy_loss']}; {value_label}: {losses['value_loss']}; "
                       f"value evaluator: {value_evaluator}", flush=True)
     except KeyboardInterrupt:
         save_checkpoint(output / "interrupted.pt", model, optimizer=optimizer, metadata=checkpoint_metadata)
@@ -404,4 +445,9 @@ def run_training(args, challenges) -> dict:
                          "Inspect summary.json and use shorter terminal tasks or larger game limits.")
     save_checkpoint(output / "final.pt", model, optimizer=optimizer,
                     metadata={**checkpoint_metadata, "iterations": args.iterations, "seed": args.seed})
+    if training_plots:
+        try:
+            export_report(output, output / "plots" / "final")
+        except Exception as error:
+            print(f"Final figure export failed (final.pt saved): {error}", flush=True)
     return summary

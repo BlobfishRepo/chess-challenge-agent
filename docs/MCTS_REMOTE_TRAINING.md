@@ -1,5 +1,8 @@
 # Train MCTS on a remote Linux GPU server
 
+For extensive training of the existing heuristic-value parent with dashboards
+and paper figures, see [MCTS_TRAINING_VISUALS.md](MCTS_TRAINING_VISUALS.md).
+
 Branch: `mcts-remote-training`. Run commands from the repository root.
 This branch contains the MCTS code, tests and an approximately 8 MB bootstrap:
 the refined neural checkpoint, teacher replay, its position index, and the

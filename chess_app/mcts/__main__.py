@@ -33,6 +33,10 @@ def add_challenges(parser):
 
 
 def add_training(parser):
+    parser.add_argument("--training-plots", action="store_true",
+                        help="Export dashboard, CSV and publication figures after each iteration; requires plotting extras.")
+    parser.add_argument("--require-heuristic-values", action="store_true",
+                        help="Refuse a checkpoint with learned/blended position values; the neural policy still trains.")
     parser.add_argument("--learn-value", action="store_true",
                         help="Convert a v4 policy checkpoint to a full neural value evaluator; requires outcome warm-up on first conversion.")
     parser.add_argument("--value-replay", type=Path,

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCTS training diagnostics</title>
+<style>
+  :root{font:15px/1.5 system-ui,sans-serif;color:#1c2d3d;background:#f3f5f8}
+  body{max-width:1300px;margin:auto;padding:28px}h1{font-size:28px;margin:0}h2{font-size:16px;margin:0 0 12px}
+  .subtle{color:#53677a}.cards,.grid{display:grid;gap:16px;margin:22px 0}.cards{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.panel{background:white;border:1px solid #dbe2ea;border-radius:10px;padding:18px}
+  .card strong{display:block;font-size:25px}.panel svg{display:block;width:100%;height:auto;overflow:visible}
+  .legend{font-size:12px;display:flex;gap:18px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px}
+  table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:7px;border-bottom:1px solid #e3e8ee}
+  .scroll{overflow:auto}.notes{font-size:13px}button{padding:8px 14px;background:white;border:1px solid #ccd5df;border-radius:6px;cursor:pointer}
+  @media(max-width:800px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}body{padding:14px}}
+  @media print{body{padding:0;background:white}.panel,.card{break-inside:avoid}button{display:none}.grid{gap:12px}}
+</style>
+<header><h1 id="title">MCTS training diagnostics</h1><div class="subtle" id="subtitle"></div>
+<p class="subtle">Raw iteration summaries. Training fit and game completion do not establish playing strength.</p>
+<button onclick="window.print()">Print dashboard</button> <span class="subtle" id="status">Saved snapshot</span></header>
+<section class="cards" id="cards"></section>
+<section class="grid">
+  <article class="panel"><h2>Policy fit on training replay</h2><div id="policy"></div></article>
+  <article class="panel"><h2 id="value-title">Value prediction error</h2><div id="value"></div></article>
+  <article class="panel"><h2>Mate-in-one development diagnostic</h2><div id="mates"></div></article>
+  <article class="panel"><h2>Self-play completion</h2><div id="completion"></div></article>
+  <article class="panel"><h2>Self-play target balance</h2><div id="targets"></div></article>
+  <article class="panel"><h2>Measured phase time</h2><div id="runtime"></div></article>
+</section>
+<section class="panel"><h2>Training challenges</h2><p class="subtle">Completed episodes include reward-machine terminations. RM losses below count terminations against the challenged side.</p><div class="scroll" id="challenges"></div></section>
+<section class="grid"><article class="panel"><h2>Termination reasons</h2><div id="reasons"></div></article>
+<article class="panel"><h2>Scope and provenance</h2><ul class="notes" id="notes"></ul><div class="notes" id="provenance"></div></article></section>
+<script id="run-data" type="application/json">__TRAINING_DATA__</script>
+<script>
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const blue='#2166ac', orange='#df734d', green='#439676', gray='#929daa';
+  const finite = n => typeof n === 'number' && Number.isFinite(n);
+  const fmt = n => finite(n) ? n.toLocaleString(undefined,{maximumFractionDigits:3}) : '—';
+  function lineChart(id, rows, series, unit, bounds) {
+    const width=620,height=240,left=65,right=18,top=15,bottom=42;
+    const points=series.flatMap(s=>rows.map(r=>r[s.key]).filter(finite).map(v=>v*(s.scale||1)));
+    if (!points.length) {document.getElementById(id).textContent='Not recorded yet';return;}
+    const minX=Math.min(...rows.map(r=>r.iteration)),maxX=Math.max(...rows.map(r=>r.iteration));
+    const low=bounds?bounds[0]:Math.min(0,...points), high=bounds?bounds[1]:Math.max(...points)*1.08||1;
+    const x=v=>left+(v-minX)/(maxX-minX||1)*(width-left-right);
+    const y=v=>height-bottom-(v-low)/(high-low||1)*(height-top-bottom);
+    let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(unit)} by iteration">`;
+    for(let i=0;i<=4;i++) {const v=low+(high-low)*i/4;svg+=`<line x1="${left}" y1="${y(v)}" x2="${width-right}" y2="${y(v)}" stroke="#e3e8ee"/><text x="${left-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#53677a">${fmt(v)}</text>`;}
+    for(const s of series) {
+      let segment=[];
+      const flush=()=>{if(segment.length)svg+=`<polyline points="${segment.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2"/>`;segment=[];};
+      for(const r of rows) {if(!finite(r[s.key])){flush();continue;}const value=r[s.key]*(s.scale||1);segment.push(`${x(r.iteration)},${y(value)}`);}
+      flush();
+      for(const r of rows) if(finite(r[s.key])) {const value=r[s.key]*(s.scale||1);svg+=`<circle cx="${x(r.iteration)}" cy="${y(value)}" r="3" fill="${s.color}"><title>Iteration ${r.iteration}: ${esc(s.label)} ${fmt(value)}</title></circle>`;}
+    }
+    svg+=`<text x="${left}" y="${height-18}" font-size="11">${minX}</text><text x="${width-right}" y="${height-18}" text-anchor="end" font-size="11">${maxX}</text><text x="${width/2}" y="${height-3}" text-anchor="middle" font-size="12">Training iteration</text><text x="${left}" y="11" font-size="11">${esc(unit)}</text></svg>`;
+    svg+='<div class="legend">'+series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join('')+'</div>';
+    document.getElementById(id).innerHTML=svg;
+  }
+  function table(id, columns, rows) {
+    document.getElementById(id).innerHTML='<table><thead><tr>'+columns.map(c=>`<th>${esc(c[0])}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+columns.map(c=>`<td>${esc(typeof c[1]==='function'?c[1](r):r[c[1]])}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  function render(data) {
+    const rows=data.iterations, last=rows.at(-1)||{}, config=data.configuration, args=config.arguments||{};
+    document.getElementById('title').textContent=data.run;
+    document.getElementById('subtitle').textContent=`Evaluator: ${data.value_evaluator} · Training seed: ${args.seed??'not recorded'} · Neural search weight: ${config.value_neural_weight??'not applicable'}`;
+    const completed=rows.reduce((n,r)=>n+r.completed,0), attempts=last.cumulative_attempts||0;
+    document.getElementById('cards').innerHTML=[['Iterations',rows.length],['Optimizer updates',last.cumulative_updates||0],['Game attempts',attempts],['Completion',attempts?`${fmt(100*completed/attempts)}%`:'—']].map(([label,value])=>`<div class="card"><span class="subtle">${label}</span><strong>${esc(value)}</strong></div>`).join('');
+    document.getElementById('value-title').textContent=data.value_evaluator==='heuristic'?'Fixed heuristic value error — not trained':data.value_evaluator==='unknown'?'Value error — evaluator unknown':'Neural value prediction error';
+    lineChart('policy',rows,[{key:'policy_cross_entropy',label:'Cross-entropy',color:blue},{key:'policy_kl',label:'Target-to-policy KL',color:orange}],'Nats');
+    lineChart('value',rows,[{key:'value_mse',label:'Training target MSE',color:gray}],'Mean squared error');
+    const mates=[...(finite(data.initial_mate_accuracy)?[{iteration:0,mate_accuracy:data.initial_mate_accuracy}]:[]),...rows];
+    lineChart('mates',mates,[{key:'mate_accuracy',label:'Policy-only mate accuracy',color:blue,scale:100}],'Accuracy (%)',[0,105]);
+    lineChart('completion',rows,[{key:'completed',label:'Completed',color:blue},{key:'truncated',label:'Cutoff',color:orange}],'Game attempts');
+    lineChart('targets',rows,[{key:'target_win',label:'+1 positions',color:green},{key:'target_draw',label:'0 positions',color:gray},{key:'target_loss',label:'−1 positions',color:orange}],'Labelled positions');
+    lineChart('runtime',rows,[{key:'self_play_seconds',label:'Self-play',color:blue,scale:1/60},{key:'optimization_seconds',label:'Optimization',color:orange,scale:1/60},{key:'validation_seconds',label:'Mate diagnostic',color:green,scale:1/60}],'Minutes');
+    table('challenges',[['Challenge','challenge'],['Attempts','attempts'],['Completed','completed'],['Cutoffs','truncated'],['RM losses','rm_losses'],['Completion',r=>fmt(100*r.completion_rate)+'%']],data.challenges);
+    table('reasons',[['Reason','reason'],['Episodes','count']],Object.entries(data.termination_reasons).map(([reason,count])=>({reason,count})));
+    document.getElementById('notes').innerHTML=[...data.notes,...data.warnings].map(n=>`<li>${esc(n)}</li>`).join('');
+    document.getElementById('provenance').textContent=`Code revision: ${config.code_revision??'not recorded'} | Suite SHA256: ${config.suite_sha256??'not recorded'} | Loss aggregation: ${config.loss_aggregation??'legacy batch-mean aggregation'} | Updates appear after each completed training iteration.`;
+  }
+  render(JSON.parse(document.getElementById('run-data').textContent));
+  if(location.protocol.startsWith('http')) setInterval(async()=>{try{const response=await fetch('/data.json',{cache:'no-store'});if(response.ok){render(await response.json());document.getElementById('status').textContent='Live · refreshed '+new Date().toLocaleTimeString();}}catch{}},15000);
+</script>
+</html>
