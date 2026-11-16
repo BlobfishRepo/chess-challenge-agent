@@ -38,6 +38,9 @@ def add_training(parser):
     parser.add_argument("--value-replay", type=Path,
                         help="Existing training experience.jsonl; completed games calibrate the value head without changing the policy.")
     parser.add_argument("--value-warmup-epochs", type=int, default=5)
+    parser.add_argument("--value-neural-weight", type=float,
+                        help="Search blend in [0,1]: 0=heuristic values, 1=neural values. "
+                             "The value head always learns its full prediction; omitted preserves the checkpoint.")
     parser.add_argument("--knowledge-residual", action="store_true", help="Start with fixed heuristic scores and zero learned corrections.")
     parser.add_argument("--teacher-replay", type=Path, help="Retain training-only teacher corpus during self-play; inherited on resume.")
     parser.add_argument("--inference-device", default=None,
@@ -241,6 +244,8 @@ def main(argv=None) -> int:
                 print(json.dumps({"output": str(args.output), "optimizer_updates": summary["optimizer_updates"],
                                   "completed_games": summary["completed_games"], "truncated_games": summary["truncated_games"],
                                   "training_signal": summary["training_signal"],
+                                  "value_evaluator": summary["value_evaluator"],
+                                  "value_neural_weight": summary["value_neural_weight"],
                                   "initial_policy_only_mate_accuracy": summary["initial_policy_only"]["accuracy"],
                                   "final_policy_only_mate_accuracy": summary["final_policy_only"]["accuracy"],
                                   "playing_strength_validated": False}, indent=2))

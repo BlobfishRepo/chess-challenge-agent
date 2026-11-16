@@ -1,5 +1,8 @@
 # Train learned position values from an existing remote run
 
+For the gradual heuristic/neural blend, see [MCTS_VALUE_BLEND.md](MCTS_VALUE_BLEND.md).
+The v5 procedure below still defaults to entirely neural position values.
+
 The original v4 bootstrap has `value_scale=0`: its policy learns, but its value
 error cannot train the value head. Running that checkpoint longer does not
 enable value learning. The new opt-in v5 model retains the chess-informed policy

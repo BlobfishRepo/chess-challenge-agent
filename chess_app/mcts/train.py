@@ -21,7 +21,7 @@ from chess_app.mcts.io import suite_fingerprint, write_json
 from chess_app.mcts.network import (NeuralEvaluator, PolicyValueNet, load_checkpoint,
                                     save_checkpoint, tensor_batch, KnowledgePolicyValueNet, combine_knowledge,
                                     SpatialKnowledgePolicyValueNet, LearnedValuePolicyValueNet, enable_learned_value,
-                                    value_evaluator_name)
+                                    value_evaluator_name, value_neural_weight, with_value_blend)
 from chess_app.mcts.search import HeuristicEvaluator, MCTSAgent, SearchConfig
 from chess_app.mcts.state import terminal_value
 from chess_app.rl.encoding import ACTION_COUNT, encode_move
@@ -212,6 +212,8 @@ def run_training(args, challenges) -> dict:
         if activating_value and (not args.value_replay or args.value_warmup_epochs < 1):
             raise ValueError("enabling neural values requires --value-replay experience.jsonl and positive warm-up epochs")
         model = enable_learned_value(model)
+    if getattr(args, "value_neural_weight", None) is not None:
+        model = with_value_blend(model, args.value_neural_weight)
     value_examples, value_replay_metadata = [], None
     if getattr(args, "value_replay", None) and args.value_warmup_epochs > 0:
         from chess_app.mcts.value_learning import load_value_replay
@@ -230,7 +232,8 @@ def run_training(args, challenges) -> dict:
         if corpus_metadata["suite_sha256"] != suite_hash:
             raise ValueError("teacher corpus differs from checkpoint suite")
     value_evaluator = value_evaluator_name(model)
-    checkpoint_metadata = {"suite_sha256": suite_hash, "value_evaluator": value_evaluator}
+    checkpoint_metadata = {"suite_sha256": suite_hash, "value_evaluator": value_evaluator,
+                           "value_neural_weight": value_neural_weight(model)}
     if args.resume:
         checkpoint_metadata["parent_checkpoint"] = str(args.resume.resolve())
     if teacher_path:
@@ -273,12 +276,20 @@ def run_training(args, challenges) -> dict:
                      "teacher_replay_samples": len(teacher_samples),
                      "teacher_replay": str(teacher_path) if teacher_path else None,
                      "value_evaluator": value_evaluator,
+                     "value_neural_weight": value_neural_weight(model),
+                     "value_loss_prediction": ("unblended neural value" if isinstance(model, LearnedValuePolicyValueNet)
+                                               else "model value"),
+                     "blend_schedule": "fixed per run; change only after separate playing comparisons",
                      "value_learning_enabled": value_evaluator != "heuristic",
                      "value_replay": value_replay_metadata,
                      "validation_role": "development validation; not an untouched final test"}
     write_json(output / "configuration.json", configuration)
     print(f"Value evaluator: {value_evaluator}; value learning "
           f"{'enabled' if value_evaluator != 'heuristic' else 'disabled'}", flush=True)
+    if value_evaluator == "blended":
+        weight = value_neural_weight(model)
+        print(f"Search value: {1 - weight:.0%} heuristic + {weight:.0%} neural; "
+              "value loss trains the unblended neural prediction", flush=True)
     value_warmup = None
     if value_examples:
         from chess_app.mcts.value_learning import warmup_value
@@ -377,6 +388,7 @@ def run_training(args, challenges) -> dict:
                "final_policy_only": evaluate_mates(neural_evaluator(), suite.test),
                "iterations": len(iterations), "optimizer_updates": sum(row["losses"]["updates"] for row in iterations),
                "value_evaluator": value_evaluator, "value_learning_enabled": value_evaluator != "heuristic",
+               "value_neural_weight": value_neural_weight(model),
                "value_warmup_updates": value_warmup["updates"] if value_warmup else 0,
                "completed_games": sum(game["outcome"] == "completed" for row in iterations for game in row["episodes"]),
                "truncated_games": sum(game["outcome"] == "truncated" for row in iterations for game in row["episodes"]),

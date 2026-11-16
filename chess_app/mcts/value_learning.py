@@ -88,7 +88,7 @@ def load_value_replay(path: Path, *, forbidden_groups: set[str], max_samples: in
 def warmup_value(model, examples, *, epochs, batch_size, learning_rate, device, seed):
     """Update only the value head; preserve all learned policy/observation features."""
     if not isinstance(model, LearnedValuePolicyValueNet):
-        raise ValueError("value warm-up requires a v5 learned-value model")
+        raise ValueError("value warm-up requires a v5/v6 learned-value model")
     if not examples or min(epochs, batch_size) < 1 or not 0 < learning_rate < 1:
         raise ValueError("value warm-up requires examples, positive counts and a learning rate in (0, 1)")
     optimizer = torch.optim.AdamW(model.value.parameters(), lr=learning_rate, weight_decay=1e-4)

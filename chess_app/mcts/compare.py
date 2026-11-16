@@ -7,7 +7,8 @@ from pathlib import Path
 import torch
 
 from chess_app.mcts.io import suite_fingerprint, write_json
-from chess_app.mcts.network import NeuralEvaluator, load_checkpoint, value_evaluator_name
+from chess_app.mcts.network import (NeuralEvaluator, load_checkpoint, value_evaluator_name,
+                                    value_neural_weight, with_value_blend)
 from chess_app.mcts.search import MCTSAgent, SearchConfig
 from chess_app.mcts.validation import evaluate_matches
 from chess_app.rl.challenges import PRESETS, load_challenges
@@ -29,6 +30,8 @@ def main(argv=None):
     parser.add_argument("--seed", type=int, default=7301501)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--value-neural-weight", type=float,
+                        help="Override only the candidate's search blend in memory; never changes checkpoint files.")
     args = parser.parse_args(argv)
     if args.output.exists():
         raise ValueError("comparison output already exists; choose a new file")
@@ -48,6 +51,8 @@ def main(argv=None):
         if checkpoint.get("metadata", {}).get("suite_sha256") != expected:
             raise ValueError(f"{name} does not match the supplied original validation split")
         models[name] = model
+    if args.value_neural_weight is not None:
+        models["candidate"] = with_value_blend(models["candidate"], args.value_neural_weight)
     candidate = NeuralEvaluator(models["candidate"], device=args.device)
     parent = NeuralEvaluator(models["parent"], device=args.device)
     factory = lambda seed: MCTSAgent(config, candidate, seed=seed)
@@ -57,11 +62,14 @@ def main(argv=None):
     }
     report = {"candidate": str(args.candidate), "parent": str(args.parent),
               "value_evaluators": {name: value_evaluator_name(model) for name, model in models.items()},
+              "value_neural_weights": {name: value_neural_weight(model) for name, model in models.items()},
+              "candidate_blend_override": args.value_neural_weight,
               "simulations": args.simulations, "max_game_seconds": args.max_game_seconds,
               "seed": args.seed, "matches": {}, "playing_strength_validated": False,
               "scope": "Paired development comparisons; no automatic promotion or Elo claim."}
     for name, opponent in opponents.items():
-        print(f"Comparing candidate against {name}", flush=True)
+        print(f"Comparing candidate ({value_evaluator_name(models['candidate'])}, "
+              f"neural weight={value_neural_weight(models['candidate'])}) against {name}", flush=True)
         matches = evaluate_matches(factory, challenges, games=args.games, max_plies=args.max_plies,
                                    max_seconds=args.max_game_seconds, opening_plies=args.opening_plies,
                                    seed=args.seed, opponent=name, opponent_factory=opponent)

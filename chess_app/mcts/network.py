@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import math
 
 import chess
 import numpy as np
@@ -24,6 +25,8 @@ ENGINE_SCHEMA = {**SPATIAL_SCHEMA, "format": "reward-machine-mcts-residual-v4",
                  "policy_limit": 4.0, "value_limit": 1.0}
 LEARNED_VALUE_SCHEMA = {**ENGINE_SCHEMA, "format": "reward-machine-mcts-policy-value-v5",
                         "value_evaluator": "neural_tanh"}
+BLENDED_VALUE_SCHEMA = {**LEARNED_VALUE_SCHEMA, "format": "reward-machine-mcts-blended-value-v6",
+                        "value_evaluator": "convex_heuristic_neural", "value_training": "neural_tanh"}
 
 
 class PolicyValueNet(nn.Module):
@@ -123,6 +126,33 @@ class LearnedValuePolicyValueNet(EngineKnowledgePolicyValueNet):
         super().__init__(policy_scale=policy_scale, value_scale=value_scale)
 
 
+class BlendedValuePolicyValueNet(LearnedValuePolicyValueNet):
+    """Train the full neural value; independently control its influence on search."""
+
+    def __init__(self, policy_scale=1.0, value_scale=1.0, value_neural_weight=.25):
+        if not math.isfinite(value_neural_weight) or not 0 <= value_neural_weight <= 1:
+            raise ValueError("value-neural-weight must be finite and in [0, 1]")
+        super().__init__(policy_scale=policy_scale, value_scale=value_scale)
+        self.value_neural_weight = float(value_neural_weight)
+
+
+def with_value_blend(model, weight):
+    """Copy an already enabled value head without resetting weights or the source model."""
+    if not isinstance(model, LearnedValuePolicyValueNet):
+        raise ValueError("value blending needs a v5/v6 learned-value checkpoint; first enable and calibrate its value head")
+    converted = BlendedValuePolicyValueNet(policy_scale=model.policy_scale, value_neural_weight=weight)
+    converted = converted.to(next(model.parameters()).device)
+    converted.load_state_dict(model.state_dict())
+    converted.train(model.training)
+    return converted
+
+
+def value_neural_weight(model):
+    if isinstance(model, BlendedValuePolicyValueNet):
+        return model.value_neural_weight
+    return 1.0 if isinstance(model, LearnedValuePolicyValueNet) else None
+
+
 def enable_learned_value(model):
     """Copy a v4 policy into v5; the previously disabled value output starts neutral."""
     if isinstance(model, LearnedValuePolicyValueNet):
@@ -139,15 +169,21 @@ def enable_learned_value(model):
 
 
 def value_evaluator_name(model):
+    if isinstance(model, BlendedValuePolicyValueNet):
+        return "blended"
     if isinstance(model, LearnedValuePolicyValueNet) or not isinstance(model, KnowledgePolicyValueNet):
         return "neural"
     return "learned_residual" if model.value_scale else "heuristic"
 
 
-def combine_knowledge(model, corrections, value_correction, base_policy, base_value):
+def combine_knowledge(model, corrections, value_correction, base_policy, base_value, *, for_search=False):
+    """Training fits the full value head; only search mixes in the heuristic."""
     logits = base_policy.clamp_min(1e-30).log() + model.policy_limit * model.policy_scale * corrections.tanh()
     if isinstance(model, LearnedValuePolicyValueNet):
         value = value_correction.tanh()
+        if for_search and isinstance(model, BlendedValuePolicyValueNet):
+            weight = model.value_neural_weight
+            value = (1 - weight) * base_value + weight * value
     else:
         value = (base_value.clamp(-.999999, .999999).atanh()
                  + model.value_limit * model.value_scale * value_correction.tanh()).tanh()
@@ -190,7 +226,7 @@ class NeuralEvaluator:
                 return dict(zip(moves, base)), base_value
             logits, value = combine_knowledge(self.model, corrections, value_correction,
                                               torch.tensor([base], device=self.device),
-                                              torch.tensor([base_value], device=self.device))
+                                              torch.tensor([base_value], device=self.device), for_search=True)
             probabilities = logits[0].softmax(0).cpu().tolist() if self.model.policy_scale else base
             return dict(zip(moves, probabilities)), float(value.item()) if self.model.value_scale else base_value
         logits, value = self.model(tensor_batch([encode_game_observation(game)], self.device))
@@ -211,13 +247,16 @@ class NeuralEvaluator:
 
 
 def save_checkpoint(path: Path, model: PolicyValueNet, *, optimizer=None, metadata: dict | None = None):
-    schema = (LEARNED_VALUE_SCHEMA if isinstance(model, LearnedValuePolicyValueNet)
+    schema = (BLENDED_VALUE_SCHEMA if isinstance(model, BlendedValuePolicyValueNet)
+              else LEARNED_VALUE_SCHEMA if isinstance(model, LearnedValuePolicyValueNet)
               else ENGINE_SCHEMA if isinstance(model, EngineKnowledgePolicyValueNet)
               else SPATIAL_SCHEMA if isinstance(model, SpatialKnowledgePolicyValueNet)
               else KNOWLEDGE_SCHEMA if isinstance(model, KnowledgePolicyValueNet) else SCHEMA)
     document = {"schema": dict(schema), "state_dict": model.state_dict(), "metadata": metadata or {}}
     if isinstance(model, KnowledgePolicyValueNet):
         document["model_config"] = {"policy_scale": model.policy_scale, "value_scale": model.value_scale}
+    if isinstance(model, BlendedValuePolicyValueNet):
+        document["model_config"]["value_neural_weight"] = model.value_neural_weight
     if optimizer is not None:
         document["optimizer"] = optimizer.state_dict()
     with path.open("xb") as stream:
@@ -226,9 +265,11 @@ def save_checkpoint(path: Path, model: PolicyValueNet, *, optimizer=None, metada
 
 def load_checkpoint(path: Path, *, device: str = "cpu") -> tuple[PolicyValueNet, dict]:
     document = torch.load(path, map_location=device, weights_only=True)
-    if document.get("schema") not in (SCHEMA, KNOWLEDGE_SCHEMA, SPATIAL_SCHEMA, ENGINE_SCHEMA, LEARNED_VALUE_SCHEMA):
+    if document.get("schema") not in (SCHEMA, KNOWLEDGE_SCHEMA, SPATIAL_SCHEMA, ENGINE_SCHEMA,
+                                       LEARNED_VALUE_SCHEMA, BLENDED_VALUE_SCHEMA):
         raise ValueError("incompatible MCTS checkpoint schema (PPO checkpoints are separate)")
-    model_type = (LearnedValuePolicyValueNet if document["schema"] == LEARNED_VALUE_SCHEMA
+    model_type = (BlendedValuePolicyValueNet if document["schema"] == BLENDED_VALUE_SCHEMA
+                  else LearnedValuePolicyValueNet if document["schema"] == LEARNED_VALUE_SCHEMA
                   else EngineKnowledgePolicyValueNet if document["schema"] == ENGINE_SCHEMA
                   else SpatialKnowledgePolicyValueNet if document["schema"] == SPATIAL_SCHEMA
                   else KnowledgePolicyValueNet if document["schema"] == KNOWLEDGE_SCHEMA else PolicyValueNet)
