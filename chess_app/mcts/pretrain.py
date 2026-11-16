@@ -23,7 +23,8 @@ from chess_app.grammar.serializer import challenge_text
 from chess_app.mcts.io import suite_fingerprint, write_json
 from chess_app.mcts.knowledge import knowledge_inputs, observation_group
 from chess_app.mcts.network import (KnowledgePolicyValueNet, SpatialKnowledgePolicyValueNet,
-                                    EngineKnowledgePolicyValueNet, load_checkpoint, save_checkpoint)
+                                    EngineKnowledgePolicyValueNet, LearnedValuePolicyValueNet,
+                                    load_checkpoint, save_checkpoint)
 from chess_app.mcts.search import HeuristicEvaluator, MCTSAgent, SearchConfig
 from chess_app.mcts.train import Sample, optimize, sample_predictions
 from chess_app.rl.challenges import PRESETS
@@ -259,6 +260,8 @@ def main(argv=None):
         if requested is not None:
             if not 0 <= requested <= 1:
                 raise ValueError("correction scales must be in [0, 1]")
+            if key == "value_scale" and isinstance(model, LearnedValuePolicyValueNet) and requested != 1:
+                raise ValueError("v5 neural values require value-scale=1; use the original v4 checkpoint for heuristic values")
             setattr(model, key, requested)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=1e-4)
     checkpoint_metadata = {"suite_sha256": suite_fingerprint(suite), "teacher_replay": str(corpus.resolve()),

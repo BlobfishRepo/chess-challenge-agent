@@ -33,6 +33,11 @@ def add_challenges(parser):
 
 
 def add_training(parser):
+    parser.add_argument("--learn-value", action="store_true",
+                        help="Convert a v4 policy checkpoint to a full neural value evaluator; requires outcome warm-up on first conversion.")
+    parser.add_argument("--value-replay", type=Path,
+                        help="Existing training experience.jsonl; completed games calibrate the value head without changing the policy.")
+    parser.add_argument("--value-warmup-epochs", type=int, default=5)
     parser.add_argument("--knowledge-residual", action="store_true", help="Start with fixed heuristic scores and zero learned corrections.")
     parser.add_argument("--teacher-replay", type=Path, help="Retain training-only teacher corpus during self-play; inherited on resume.")
     parser.add_argument("--inference-device", default=None,
@@ -76,12 +81,13 @@ def make_factory(args):
         if args.model is None:
             raise ValueError("--model is required for neural/policy agents")
         import torch
-        from chess_app.mcts.network import NeuralEvaluator, load_checkpoint
+        from chess_app.mcts.network import NeuralEvaluator, load_checkpoint, value_evaluator_name
 
         torch.set_num_threads(args.threads)
         model, document = load_checkpoint(args.model, device=args.device)
         evaluator = NeuralEvaluator(model, device=args.device)
         evaluator.suite_sha256 = document.get("metadata", {}).get("suite_sha256")
+        evaluator.value_evaluator = value_evaluator_name(model)
         return lambda seed: evaluator if args.agent == "policy" else MCTSAgent(config, evaluator, seed=seed)
     if args.agent == "ppo":
         if args.model is None:
@@ -150,6 +156,8 @@ def validate(args, factory) -> dict:
         gate["passed"] = gate["ready_to_scale"] = False
         gate["reasons"].append("Challenge evaluation contains failures; inspect those games before scaling.")
     return {"agent": args.agent, "model": str(args.model) if args.model else None,
+            "value_evaluator": (evaluator.value_evaluator if args.agent in {"neural", "policy"}
+                                else "heuristic" if args.agent == "heuristic" else None),
             "policy_only_scope": ("heuristic foundation plus learned correction, without search"
                                   if args.agent == "neural" and getattr(factory(args.eval_seed).evaluator.model, "move_head", None) is not None
                                   else "network without search" if policy_only else None),
@@ -209,6 +217,10 @@ def main(argv=None) -> int:
                     raise ValueError(f"{key.replace('_', '-')} must be positive")
             if args.bootstrap_iterations < 0 or not 0 < args.learning_rate < 1:
                 raise ValueError("bootstrap-iterations must be nonnegative; learning-rate must be in (0, 1)")
+            if args.value_warmup_epochs < 0:
+                raise ValueError("value-warmup-epochs cannot be negative")
+            if args.value_replay is not None and not args.learn_value:
+                raise ValueError("--value-replay requires --learn-value")
         if args.command in {"evaluate", "validate", "pipeline"}:
             if args.games < 2 or args.games % 2 or args.max_plies < 1:
                 raise ValueError("games must be even and >=2; max-plies must be positive")

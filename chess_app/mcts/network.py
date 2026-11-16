@@ -22,6 +22,8 @@ SPATIAL_SCHEMA = {**KNOWLEDGE_SCHEMA, "format": "reward-machine-mcts-residual-v3
                   "spatial_channels": 16, "square_embedding": 8}
 ENGINE_SCHEMA = {**SPATIAL_SCHEMA, "format": "reward-machine-mcts-residual-v4",
                  "policy_limit": 4.0, "value_limit": 1.0}
+LEARNED_VALUE_SCHEMA = {**ENGINE_SCHEMA, "format": "reward-machine-mcts-policy-value-v5",
+                        "value_evaluator": "neural_tanh"}
 
 
 class PolicyValueNet(nn.Module):
@@ -112,10 +114,43 @@ class EngineKnowledgePolicyValueNet(SpatialKnowledgePolicyValueNet):
     value_limit = 1.0
 
 
+class LearnedValuePolicyValueNet(EngineKnowledgePolicyValueNet):
+    """Retain the chess-informed policy, but predict position values entirely with the NN."""
+
+    def __init__(self, policy_scale=1.0, value_scale=1.0):
+        if value_scale != 1.0:
+            raise ValueError("the learned value model requires value_scale=1")
+        super().__init__(policy_scale=policy_scale, value_scale=value_scale)
+
+
+def enable_learned_value(model):
+    """Copy a v4 policy into v5; the previously disabled value output starts neutral."""
+    if isinstance(model, LearnedValuePolicyValueNet):
+        return model
+    if not isinstance(model, EngineKnowledgePolicyValueNet):
+        raise ValueError("--learn-value conversion requires a v4 engine-knowledge checkpoint")
+    converted = LearnedValuePolicyValueNet(policy_scale=model.policy_scale).to(next(model.parameters()).device)
+    converted.load_state_dict(model.state_dict())
+    # A head trained under another evaluator, or disabled during policy training,
+    # is not calibrated to these policy features. Fit it before using its values.
+    nn.init.zeros_(converted.value[-1].weight)
+    nn.init.zeros_(converted.value[-1].bias)
+    return converted
+
+
+def value_evaluator_name(model):
+    if isinstance(model, LearnedValuePolicyValueNet) or not isinstance(model, KnowledgePolicyValueNet):
+        return "neural"
+    return "learned_residual" if model.value_scale else "heuristic"
+
+
 def combine_knowledge(model, corrections, value_correction, base_policy, base_value):
     logits = base_policy.clamp_min(1e-30).log() + model.policy_limit * model.policy_scale * corrections.tanh()
-    value = (base_value.clamp(-.999999, .999999).atanh()
-             + model.value_limit * model.value_scale * value_correction.tanh()).tanh()
+    if isinstance(model, LearnedValuePolicyValueNet):
+        value = value_correction.tanh()
+    else:
+        value = (base_value.clamp(-.999999, .999999).atanh()
+                 + model.value_limit * model.value_scale * value_correction.tanh()).tanh()
     return logits, value
 
 
@@ -149,7 +184,9 @@ class NeuralEvaluator:
                 inputs.append(torch.tensor([squares], device=self.device))
             corrections, value_correction = self.model(*inputs)
             # Exact parity (including tie breaking) before any learning.
-            if not torch.count_nonzero(corrections).item() and not torch.count_nonzero(value_correction).item():
+            if (not isinstance(self.model, LearnedValuePolicyValueNet)
+                    and not torch.count_nonzero(corrections).item()
+                    and not torch.count_nonzero(value_correction).item()):
                 return dict(zip(moves, base)), base_value
             logits, value = combine_knowledge(self.model, corrections, value_correction,
                                               torch.tensor([base], device=self.device),
@@ -174,7 +211,8 @@ class NeuralEvaluator:
 
 
 def save_checkpoint(path: Path, model: PolicyValueNet, *, optimizer=None, metadata: dict | None = None):
-    schema = (ENGINE_SCHEMA if isinstance(model, EngineKnowledgePolicyValueNet)
+    schema = (LEARNED_VALUE_SCHEMA if isinstance(model, LearnedValuePolicyValueNet)
+              else ENGINE_SCHEMA if isinstance(model, EngineKnowledgePolicyValueNet)
               else SPATIAL_SCHEMA if isinstance(model, SpatialKnowledgePolicyValueNet)
               else KNOWLEDGE_SCHEMA if isinstance(model, KnowledgePolicyValueNet) else SCHEMA)
     document = {"schema": dict(schema), "state_dict": model.state_dict(), "metadata": metadata or {}}
@@ -188,9 +226,10 @@ def save_checkpoint(path: Path, model: PolicyValueNet, *, optimizer=None, metada
 
 def load_checkpoint(path: Path, *, device: str = "cpu") -> tuple[PolicyValueNet, dict]:
     document = torch.load(path, map_location=device, weights_only=True)
-    if document.get("schema") not in (SCHEMA, KNOWLEDGE_SCHEMA, SPATIAL_SCHEMA, ENGINE_SCHEMA):
+    if document.get("schema") not in (SCHEMA, KNOWLEDGE_SCHEMA, SPATIAL_SCHEMA, ENGINE_SCHEMA, LEARNED_VALUE_SCHEMA):
         raise ValueError("incompatible MCTS checkpoint schema (PPO checkpoints are separate)")
-    model_type = (EngineKnowledgePolicyValueNet if document["schema"] == ENGINE_SCHEMA
+    model_type = (LearnedValuePolicyValueNet if document["schema"] == LEARNED_VALUE_SCHEMA
+                  else EngineKnowledgePolicyValueNet if document["schema"] == ENGINE_SCHEMA
                   else SpatialKnowledgePolicyValueNet if document["schema"] == SPATIAL_SCHEMA
                   else KnowledgePolicyValueNet if document["schema"] == KNOWLEDGE_SCHEMA else PolicyValueNet)
     model = model_type(**document.get("model_config", {})).to(device)

@@ -8,7 +8,9 @@ runtime/Stockfish executable are not required to continue training.
 
 The refined checkpoint is a research candidate. It uses learned move guidance
 and fixed heuristic position values (`policy_scale=0.5`, `value_scale=0`).
-Continuing it preserves that architecture. Reward-machine states are encoded
+Continuing it without `--learn-value` preserves that architecture. To train a
+full neural value head from an existing run, use the
+[policy-and-value instructions](MCTS_POLICY_VALUE_TRAINING.md). Reward-machine states are encoded
 for the policy, simulated exactly by MCTS, and adjudicated by the game controller.
 The source evaluation found promising direct results but incomplete full-game
 and challenge readiness; extensive training does not establish playing strength.
@@ -55,7 +57,7 @@ CUDA-enabled PyTorch can use that environment directly.
 Verify the checkout and transferred bootstrap before starting a long run:
 
 ```bash
-python -B -m pytest tests/test_mcts.py tests/test_mcts_knowledge.py tests/test_mcts_short_tasks.py tests/test_mcts_engine_teacher.py tests/test_mcts_remote.py -q -p no:cacheprovider --basetemp "$(mktemp -d)/pytest"
+python -B -m pytest tests/test_mcts.py tests/test_mcts_knowledge.py tests/test_mcts_short_tasks.py tests/test_mcts_engine_teacher.py tests/test_mcts_remote.py tests/test_mcts_value_learning.py -q -p no:cacheprovider --basetemp "$(mktemp -d)/pytest"
 bash scripts/train_mcts_remote.sh artifacts/mcts/remote-smoke \
   --iterations 1 --games-per-iteration 2 --curriculum mates \
   --simulations 8 --epochs 1 --max-plies 4 --max-game-seconds 30

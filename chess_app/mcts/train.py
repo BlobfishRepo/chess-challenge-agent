@@ -20,7 +20,8 @@ from chess_app.grammar.serializer import challenge_text
 from chess_app.mcts.io import suite_fingerprint, write_json
 from chess_app.mcts.network import (NeuralEvaluator, PolicyValueNet, load_checkpoint,
                                     save_checkpoint, tensor_batch, KnowledgePolicyValueNet, combine_knowledge,
-                                    SpatialKnowledgePolicyValueNet)
+                                    SpatialKnowledgePolicyValueNet, LearnedValuePolicyValueNet, enable_learned_value,
+                                    value_evaluator_name)
 from chess_app.mcts.search import HeuristicEvaluator, MCTSAgent, SearchConfig
 from chess_app.mcts.state import terminal_value
 from chess_app.rl.encoding import ACTION_COUNT, encode_move
@@ -205,6 +206,19 @@ def run_training(args, challenges) -> dict:
         model, checkpoint = model_type().to(args.device), {}
     if getattr(args, "knowledge_residual", False) and not isinstance(model, KnowledgePolicyValueNet):
         raise ValueError("knowledge-residual cannot reinterpret an existing plain neural checkpoint")
+    activating_value = False
+    if getattr(args, "learn_value", False):
+        activating_value = not isinstance(model, LearnedValuePolicyValueNet)
+        if activating_value and (not args.value_replay or args.value_warmup_epochs < 1):
+            raise ValueError("enabling neural values requires --value-replay experience.jsonl and positive warm-up epochs")
+        model = enable_learned_value(model)
+    value_examples, value_replay_metadata = [], None
+    if getattr(args, "value_replay", None) and args.value_warmup_epochs > 0:
+        from chess_app.mcts.value_learning import load_value_replay
+
+        value_examples, value_replay_metadata = load_value_replay(
+            args.value_replay, forbidden_groups={position.group for position in suite.test},
+            max_samples=args.replay_size)
     teacher_path = getattr(args, "teacher_replay", None) or checkpoint.get("metadata", {}).get("teacher_replay")
     teacher_samples = []
     if teacher_path:
@@ -215,7 +229,10 @@ def run_training(args, challenges) -> dict:
         teacher_samples, _, corpus_metadata = load_corpus(Path(teacher_path))
         if corpus_metadata["suite_sha256"] != suite_hash:
             raise ValueError("teacher corpus differs from checkpoint suite")
-    checkpoint_metadata = {"suite_sha256": suite_hash}
+    value_evaluator = value_evaluator_name(model)
+    checkpoint_metadata = {"suite_sha256": suite_hash, "value_evaluator": value_evaluator}
+    if args.resume:
+        checkpoint_metadata["parent_checkpoint"] = str(args.resume.resolve())
     if teacher_path:
         checkpoint_metadata["teacher_replay"] = str(Path(teacher_path).resolve())
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=1e-4)
@@ -255,8 +272,29 @@ def run_training(args, challenges) -> dict:
                      "devices": {"optimization": args.device, "inference": inference_device},
                      "teacher_replay_samples": len(teacher_samples),
                      "teacher_replay": str(teacher_path) if teacher_path else None,
+                     "value_evaluator": value_evaluator,
+                     "value_learning_enabled": value_evaluator != "heuristic",
+                     "value_replay": value_replay_metadata,
                      "validation_role": "development validation; not an untouched final test"}
     write_json(output / "configuration.json", configuration)
+    print(f"Value evaluator: {value_evaluator}; value learning "
+          f"{'enabled' if value_evaluator != 'heuristic' else 'disabled'}", flush=True)
+    value_warmup = None
+    if value_examples:
+        from chess_app.mcts.value_learning import warmup_value
+
+        value_warmup = warmup_value(model, value_examples, epochs=args.value_warmup_epochs,
+                                   batch_size=args.batch_size, learning_rate=args.learning_rate,
+                                   device=args.device, seed=args.seed)
+        value_warmup = {**value_warmup, "replay": value_replay_metadata}
+        write_json(output / "value-warmup.json", value_warmup)
+        checkpoint_metadata["value_warmup"] = value_warmup
+    if activating_value or value_warmup:
+        # Preserve policy optimizer history, but discard moments for the old or
+        # separately calibrated value head before joint policy/value learning.
+        for parameter in model.value.parameters():
+            optimizer.state.pop(parameter, None)
+    del value_examples
     save_checkpoint(output / "initial.pt", model, metadata=checkpoint_metadata)
     baseline = evaluate_mates(neural_evaluator(), suite.test)
     write_json(output / "initial_validation.json", baseline)
@@ -321,6 +359,8 @@ def run_training(args, challenges) -> dict:
                                 metadata={**checkpoint_metadata, "iteration": iteration + 1, "seed": args.seed})
                 print(f"policy-only held-out mate accuracy: {validation['accuracy']:.1%}; "
                       f"updates {losses['updates']}", flush=True)
+                print(f"training policy loss: {losses['policy_loss']}; value loss: {losses['value_loss']}; "
+                      f"value evaluator: {value_evaluator}", flush=True)
     except KeyboardInterrupt:
         save_checkpoint(output / "interrupted.pt", model, optimizer=optimizer, metadata=checkpoint_metadata)
         raise
@@ -336,6 +376,8 @@ def run_training(args, challenges) -> dict:
     summary = {"initial_policy_only": baseline,
                "final_policy_only": evaluate_mates(neural_evaluator(), suite.test),
                "iterations": len(iterations), "optimizer_updates": sum(row["losses"]["updates"] for row in iterations),
+               "value_evaluator": value_evaluator, "value_learning_enabled": value_evaluator != "heuristic",
+               "value_warmup_updates": value_warmup["updates"] if value_warmup else 0,
                "completed_games": sum(game["outcome"] == "completed" for row in iterations for game in row["episodes"]),
                "truncated_games": sum(game["outcome"] == "truncated" for row in iterations for game in row["episodes"]),
                "training_signal": {"completed_full_games": full_completed,
