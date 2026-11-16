@@ -20,6 +20,8 @@
 <button onclick="window.print()">Print dashboard</button> <span class="subtle" id="status">Saved snapshot</span></header>
 <section class="cards" id="cards"></section>
 <section class="grid">
+  <article class="panel"><h2>Fixed teacher-imitation fit</h2><div id="fixed-policy"></div><p class="subtle">Reserved development validation; not a blind final test.</p></article>
+  <article class="panel"><h2>Checkpoint matches against frozen opponents</h2><div id="strength"></div><p class="subtle">Score per attempt; cutoffs earn zero credit. Exported figures include pointwise bounds.</p></article>
   <article class="panel"><h2>Policy fit on training replay</h2><div id="policy"></div></article>
   <article class="panel"><h2 id="value-title">Value prediction error</h2><div id="value"></div></article>
   <article class="panel"><h2>Mate-in-one development diagnostic</h2><div id="mates"></div></article>
@@ -28,6 +30,7 @@
   <article class="panel"><h2>Measured phase time</h2><div id="runtime"></div></article>
 </section>
 <section class="panel"><h2>Training challenges</h2><p class="subtle">Completed episodes include reward-machine terminations. RM losses below count terminations against the challenged side.</p><div class="scroll" id="challenges"></div></section>
+<section class="panel"><h2>Latest checkpoint benchmark</h2><div class="scroll" id="benchmark-table"></div></section>
 <section class="grid"><article class="panel"><h2>Termination reasons</h2><div id="reasons"></div></article>
 <article class="panel"><h2>Scope and provenance</h2><ul class="notes" id="notes"></ul><div class="notes" id="provenance"></div></article></section>
 <script id="run-data" type="application/json">__TRAINING_DATA__</script>
@@ -68,6 +71,14 @@
     document.getElementById('cards').innerHTML=[['Iterations',rows.length],['Optimizer updates',last.cumulative_updates||0],['Game attempts',attempts],['Completion',attempts?`${fmt(100*completed/attempts)}%`:'—']].map(([label,value])=>`<div class="card"><span class="subtle">${label}</span><strong>${esc(value)}</strong></div>`).join('');
     document.getElementById('value-title').textContent=data.value_evaluator==='heuristic'?'Fixed heuristic value error — not trained':data.value_evaluator==='unknown'?'Value error — evaluator unknown':'Neural value prediction error';
     lineChart('policy',rows,[{key:'policy_cross_entropy',label:'Cross-entropy',color:blue},{key:'policy_kl',label:'Target-to-policy KL',color:orange}],'Nats');
+    const fixedRows=[...rows];
+    if(data.initial_policy_validation)fixedRows.unshift({iteration:0,fixed_train_ce:data.initial_policy_validation.training_reference.cross_entropy,fixed_validation_ce:data.initial_policy_validation.validation.cross_entropy});
+    lineChart('fixed-policy',fixedRows,[{key:'fixed_train_ce',label:'Fixed training reference',color:blue},{key:'fixed_validation_ce',label:'Fixed validation split',color:orange}],'Cross-entropy (nats)');
+    const scoreRows=new Map();
+    for(const r of data.strength||[])if(r.challenge==='all'&&r.benchmark.startsWith('standard-')){if(!scoreRows.has(r.iteration))scoreRows.set(r.iteration,{iteration:r.iteration});scoreRows.get(r.iteration)[r.benchmark]=r.score;}
+    lineChart('strength',[...scoreRows.values()].sort((a,b)=>a.iteration-b.iteration),[{key:'standard-parent',label:'Frozen parent',color:blue},{key:'standard-heuristic',label:'Heuristic MCTS',color:orange}],'Score / attempt',[0,1]);
+    const latest=Math.max(-1,...(data.strength||[]).map(r=>r.iteration));
+    table('benchmark-table',[['Benchmark','benchmark'],['Preset','challenge'],['Wins','wins'],['Draws','draws'],['Losses','losses'],['Cutoffs','truncated'],['Score',r=>fmt(r.score)],['Completion',r=>fmt(100*r.completion_rate)+'%'],['95% lower',r=>fmt(r.lower)],['95% upper',r=>fmt(r.upper)]],(data.strength||[]).filter(r=>r.iteration===latest));
     lineChart('value',rows,[{key:'value_mse',label:'Training target MSE',color:gray}],'Mean squared error');
     const mates=[...(finite(data.initial_mate_accuracy)?[{iteration:0,mate_accuracy:data.initial_mate_accuracy}]:[]),...rows];
     lineChart('mates',mates,[{key:'mate_accuracy',label:'Policy-only mate accuracy',color:blue,scale:100}],'Accuracy (%)',[0,105]);

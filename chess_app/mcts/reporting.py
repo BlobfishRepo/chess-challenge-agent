@@ -54,6 +54,7 @@ def load_run(run: Path, evaluations=()):
 
     config = read(run / "configuration.json") if (run / "configuration.json").is_file() else {}
     initial = read(run / "initial_validation.json") if (run / "initial_validation.json").is_file() else {}
+    initial_policy = read(run / "policy_validation_initial.json") if (run / "policy_validation_initial.json").is_file() else None
     mode = config.get("value_evaluator", "unknown")
     # Older runs recorded mode only indirectly through their parent configuration.
     if mode == "unknown" and (run / "summary.json").is_file():
@@ -76,6 +77,7 @@ def load_run(run: Path, evaluations=()):
         seen_iterations.add(iteration)
         games = record.get("episodes", [])
         losses, phase = record.get("losses", {}), record.get("phase_seconds", {})
+        policy_validation = record.get("policy_validation") or {}
         updates += losses.get("updates", 0)
         attempts += len(games)
         completed = sum(game.get("outcome") == "completed" for game in games)
@@ -97,7 +99,9 @@ def load_run(run: Path, evaluations=()):
             # Reconstruct only label COUNTS from verified episode summaries. No
             # fabricated targets for cutoffs; teacher estimates are excluded.
             count = game.get("samples", 0)
-            if outcome == "completed" and count:
+            if game.get("training_value_targets") is not None:
+                targets.update(game["training_value_targets"])
+            elif outcome == "completed" and count:
                 winner = game.get("winner")
                 if winner is None:
                     targets["draw"] += count
@@ -109,6 +113,8 @@ def load_run(run: Path, evaluations=()):
             episodes.append({"iteration": iteration, "game": index, "challenge": name,
                              "outcome": outcome, "termination": reason, "plies": n_plies,
                              "seconds": game.get("seconds"), "samples": count,
+                             "retained_training_samples": game.get("retained_training_samples", count),
+                             "reserved_training_exclusions": game.get("reserved_training_exclusions", 0),
                              "challenged_color": game.get("challenged_color"), "winner": game.get("winner")})
         game_seconds = phase.get("self_play", sum(game.get("seconds", 0) for game in games))
         accuracy = record.get("policy_only_validation", {}).get("accuracy")
@@ -129,6 +135,11 @@ def load_run(run: Path, evaluations=()):
                      "elapsed_seconds": _number(record.get("elapsed_seconds")),
                      "replay_samples": record.get("replay_samples"),
                      "teacher_samples": record.get("teacher_replay_samples"),
+                     "fixed_train_ce": _number(policy_validation.get("training_reference", {}).get("cross_entropy")),
+                     "fixed_validation_ce": _number(policy_validation.get("validation", {}).get("cross_entropy")),
+                     "fixed_train_kl": _number(policy_validation.get("training_reference", {}).get("policy_kl")),
+                     "fixed_validation_kl": _number(policy_validation.get("validation", {}).get("policy_kl")),
+                     "reserved_exclusions": record.get("reserved_self_play_exclusions", 0),
                      "target_win": targets["win"], "target_draw": targets["draw"], "target_loss": targets["loss"]})
     challenge_rows = [{"challenge": name, "attempts": counts["attempts"],
                        "completed": counts["completed"], "truncated": counts["truncated"],
@@ -136,6 +147,21 @@ def load_run(run: Path, evaluations=()):
                        "completion_rate": counts["completed"] / counts["attempts"]}
                       for name, counts in sorted(challenge_counts.items())]
     evaluation_rows = []
+    strength_rows = []
+    for path in sorted(run.glob("benchmarks/iteration-*/summary.json")):
+        try:
+            benchmark = read(path)
+        except json.JSONDecodeError:
+            sources.pop(str(path), None)
+            warnings.append(f"Skipped incomplete benchmark: {path.parent.name}")
+            continue
+        for name, match in benchmark["matches"].items():
+            for challenge, summary in [("all", match["summary"]), *match["by_challenge"].items()]:
+                interval = match.get("score_interval") if challenge == "all" else summary.get("score_interval")
+                strength_rows.append({"iteration": benchmark["iteration"], "benchmark": name, "challenge": challenge,
+                    "score": summary["score_all"], "completion_rate": summary["completion_rate"],
+                    "lower": interval["lower"] if interval else None, "upper": interval["upper"] if interval else None,
+                    **{key: summary.get(key, 0) for key in ("games", "wins", "draws", "losses", "truncated", "agent_errors")}})
     for evaluation in evaluations:
         evaluation = Path(evaluation).resolve()
         report = read(evaluation)
@@ -156,8 +182,13 @@ def load_run(run: Path, evaluations=()):
         notes.append("Legacy run does not identify its value evaluator. Do not assume its value head was trained.")
     if evaluations:
         notes.append("Evaluation outcomes include cutoffs separately; no Elo or uncomputed confidence bounds are implied.")
+    if initial_policy:
+        notes.append("Fixed train-reference/validation curves use a reserved teacher-imitation development split, not a new blind test.")
+    if strength_rows:
+        notes.append("Checkpoint score gives cutoffs zero credit. Error bars are conservative pointwise 95% color-pair Hoeffding intervals, not Elo or across-seed variability.")
     return {"run": run.name, "configuration": config, "value_evaluator": mode,
             "initial_mate_accuracy": _number(initial.get("accuracy")), "iterations": rows,
+            "initial_policy_validation": initial_policy, "strength": strength_rows,
             "episodes": episodes, "challenges": challenge_rows,
             "termination_reasons": dict(sorted(reasons.items())), "evaluations": evaluation_rows,
             "notes": notes, "warnings": warnings, "source_sha256": sources}
@@ -235,6 +266,36 @@ def _draw_panel(ax, name, data):
             line(key, label, color, scale=1 / 60)
         ax.set(title="Measured phase time", ylabel="Minutes")
         ax.legend(frameon=False, fontsize=8)
+    elif name == "fixed_policy":
+        initial = data.get("initial_policy_validation")
+        for key, label, color, split in (("fixed_train_ce", "Fixed training reference", colors[0], "training_reference"),
+                                         ("fixed_validation_ce", "Reserved development validation", colors[1], "validation")):
+            points = [(r["iteration"], r[key]) for r in rows if r.get(key) is not None]
+            if initial:
+                points.insert(0, (0, initial[split]["cross_entropy"]))
+            if points:
+                ax.plot(*zip(*points), marker="o", markersize=3, color=color, label=label)
+        ax.set(title="Fixed teacher-imitation fit", ylabel="Cross-entropy (nats)")
+        ax.legend(frameon=False, fontsize=8)
+    elif name == "strength":
+        for key, label, color in (("standard-parent", "Frozen parent", colors[0]),
+                                   ("standard-heuristic", "Heuristic MCTS", colors[1])):
+            points = [r for r in data.get("strength", []) if r["benchmark"] == key and r["challenge"] == "all"]
+            if points:
+                ax.errorbar([r["iteration"] for r in points], [r["score"] for r in points],
+                    yerr=([r["score"]-r["lower"] for r in points], [r["upper"]-r["score"] for r in points]),
+                    color=color, marker="o", capsize=3, label=label)
+        ax.axhline(.5, color="#888888", linestyle="--", linewidth=.8)
+        ax.set(title="Fixed standard-chess development matches", ylabel="Score / attempt (cutoffs = 0)", ylim=(-.03, 1.03))
+        ax.legend(frameon=False, fontsize=8)
+    elif name == "challenge_strength":
+        names = sorted({r["challenge"] for r in data.get("strength", [])
+                        if r["benchmark"] == "challenges-parent" and r["challenge"] != "all"})
+        for challenge in names:
+            points = [r for r in data["strength"] if r["benchmark"] == "challenges-parent" and r["challenge"] == challenge]
+            ax.plot([r["iteration"] for r in points], [r["score"] for r in points], marker="o", markersize=3, label=challenge)
+        ax.set(title="All-preset development matches vs frozen parent", ylabel="Score / attempt (cutoffs = 0)", ylim=(-.03, 1.03))
+        ax.legend(frameon=False, fontsize=6, ncol=2)
     elif name == "evaluation":
         labels, bottom = [], [0] * len(data["evaluations"])
         for row in data["evaluations"]:
@@ -259,7 +320,8 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     for name, rows in (("iterations", data["iterations"]), ("episodes", data["episodes"]),
-                       ("challenges", data["challenges"]), ("evaluations", data["evaluations"])):
+                       ("challenges", data["challenges"]), ("evaluations", data["evaluations"]),
+                       ("checkpoint_scores", data.get("strength", []))):
         if rows:
             with (output / f"{name}.csv").open("x", newline="", encoding="utf-8") as stream:
                 writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
@@ -286,9 +348,18 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
         figure.suptitle(f"{data['run']} | evaluator: {data['value_evaluator']}", fontsize=12)
         save(figure, "overview")
         if individual:
-            for name in names + ["runtime"] + (["evaluation"] if data["evaluations"] else []):
+            extra = (["fixed_policy"] if data.get("initial_policy_validation") else [])
+            extra += ["strength"] if data.get("strength") else []
+            extra += (["challenge_strength"] if any(r["benchmark"].startswith("challenges-")
+                       for r in data.get("strength", [])) else [])
+            for name in names + ["runtime"] + extra + (["evaluation"] if data["evaluations"] else []):
                 size = (7.2, max(3.4, .45 * len(data["evaluations"]))) if name == "evaluation" else (6.2, 4)
                 figure, ax = plt.subplots(figsize=size, layout="constrained")
+                _draw_panel(ax, name, data)
+                save(figure, name)
+        else:
+            for name in (["fixed_policy"] if data.get("initial_policy_validation") else []) + (["strength"] if data.get("strength") else []):
+                figure, ax = plt.subplots(figsize=(6.2, 4), layout="constrained")
                 _draw_panel(ax, name, data)
                 save(figure, name)
     manifest = {"generated_utc": datetime.now(timezone.utc).isoformat(),

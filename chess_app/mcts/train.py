@@ -181,6 +181,8 @@ def optimize(model, optimizer, samples: list[Sample], *, epochs: int, batch_size
 def run_training(args, challenges) -> dict:
     from chess_app.mcts.validation import evaluate_mates
 
+    run_started = perf_counter()
+
     training_plots = getattr(args, "training_plots", False)
     if training_plots:
         from chess_app.mcts.reporting import plotting_available
@@ -227,6 +229,24 @@ def run_training(args, challenges) -> dict:
         model = enable_learned_value(model)
     if getattr(args, "value_neural_weight", None) is not None:
         model = with_value_blend(model, args.value_neural_weight)
+    fixed_policy = None
+    if getattr(args, "policy_validation", None):
+        from chess_app.mcts.research import FixedPolicyValidation
+
+        if not isinstance(model, KnowledgePolicyValueNet):
+            raise ValueError("fixed teacher policy validation requires a knowledge-policy checkpoint")
+        if getattr(args, "value_replay", None) and args.value_warmup_epochs:
+            raise ValueError("fixed policy validation cannot audit value warm-up; omit warm-up for this research profile")
+        fixed_policy = FixedPolicyValidation(args.policy_validation, suite_hash)
+    eval_every = getattr(args, "checkpoint_eval_every", 0)
+    frozen_parent = None
+    if eval_every:
+        if args.resume is None:
+            raise ValueError("checkpoint benchmarks require --resume for a frozen parent")
+        if args.checkpoint_challenge_games and args.checkpoint_challenge_games < 2 * len(challenges):
+            raise ValueError("checkpoint-challenge-games needs at least one color pair per selected preset")
+        frozen_model, _ = load_checkpoint(args.resume, device=inference_device)
+        frozen_parent = NeuralEvaluator(frozen_model, device=inference_device)
     value_examples, value_replay_metadata = [], None
     if getattr(args, "value_replay", None) and args.value_warmup_epochs > 0:
         from chess_app.mcts.value_learning import load_value_replay
@@ -244,6 +264,8 @@ def run_training(args, challenges) -> dict:
         teacher_samples, _, corpus_metadata = load_corpus(Path(teacher_path))
         if corpus_metadata["suite_sha256"] != suite_hash:
             raise ValueError("teacher corpus differs from checkpoint suite")
+        if fixed_policy:
+            teacher_samples = fixed_policy.exclude_reserved(teacher_samples)
     value_evaluator = value_evaluator_name(model)
     if getattr(args, "require_heuristic_values", False) and value_evaluator != "heuristic":
         raise ValueError("this run requires fixed heuristic position values; resume the v4 policy-only parent")
@@ -298,6 +320,12 @@ def run_training(args, challenges) -> dict:
                      "value_learning_enabled": value_evaluator != "heuristic",
                      "value_replay": value_replay_metadata,
                      "validation_role": "development validation; not an untouched final test"}
+    configuration["fixed_policy_validation"] = fixed_policy.metadata if fixed_policy else None
+    configuration["checkpoint_benchmark"] = ({"every": eval_every, "games": args.checkpoint_eval_games,
+        "challenge_games": args.checkpoint_challenge_games, "seed": args.checkpoint_eval_seed,
+        "max_game_seconds": args.checkpoint_eval_seconds,
+        "opponents": ["frozen starting parent", "heuristic MCTS"],
+        "initial_and_final": True} if eval_every else None)
     try:
         revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                                   check=True, timeout=5).stdout.strip()
@@ -305,6 +333,9 @@ def run_training(args, challenges) -> dict:
         revision = None
     configuration["code_revision"] = revision
     configuration["loss_aggregation"] = "position-weighted across epochs; self-play and teacher replay combined"
+    if teacher_path:
+        with Path(teacher_path).open("rb") as stream:
+            configuration["teacher_replay_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
     if args.resume:
         with args.resume.open("rb") as stream:
             configuration["parent_checkpoint_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -334,17 +365,34 @@ def run_training(args, challenges) -> dict:
     save_checkpoint(output / "initial.pt", model, metadata=checkpoint_metadata)
     baseline = evaluate_mates(neural_evaluator(), suite.test)
     write_json(output / "initial_validation.json", baseline)
+    if fixed_policy:
+        write_json(output / "policy_validation_initial.json",
+                   fixed_policy.measure(model, device=args.device, batch_size=args.batch_size))
+
+    def benchmark_checkpoint(iteration):
+        from chess_app.mcts.research import checkpoint_benchmark
+
+        return checkpoint_benchmark(neural_evaluator(), frozen_parent, config, challenges,
+            output=output / "benchmarks" / f"iteration-{iteration:04d}", iteration=iteration,
+            games=args.checkpoint_eval_games, challenge_games=args.checkpoint_challenge_games,
+            seed=args.checkpoint_eval_seed, max_plies=args.max_plies,
+            max_seconds=args.checkpoint_eval_seconds)
+
+    if eval_every:
+        print("Running the initial frozen-opponent benchmark before self-play training", flush=True)
+        benchmark_checkpoint(0)
     replay: list[Sample] = []
     iterations = []
     full_games = 0
     targets = Counter()
-    started = perf_counter()
+    started = run_started
     try:
         with (output / "experience.jsonl").open("x", encoding="utf-8") as experience:
             for iteration in range(args.iterations):
                 teacher = iteration < args.bootstrap_iterations
                 evaluator = HeuristicEvaluator() if teacher else neural_evaluator()
                 episodes = []
+                reserved_exclusions = 0
                 for index in range(args.games_per_iteration):
                     game_seed = args.seed + iteration * args.games_per_iteration + index
                     agent = MCTSAgent(config, evaluator, seed=game_seed)
@@ -372,6 +420,15 @@ def run_training(args, challenges) -> dict:
                                   task_type=task_type,
                                   grammar=challenge_text(game.challenge),
                                   source="heuristic_mcts" if teacher else "neural_mcts")
+                    original_sample_count = len(samples)
+                    if fixed_policy:
+                        retained = fixed_policy.exclude_reserved(samples)
+                        reserved_exclusions += len(samples) - len(retained)
+                        samples = retained
+                    game_targets = Counter(sample.value for sample in samples)
+                    record["retained_training_samples"] = len(samples)
+                    record["reserved_training_exclusions"] = original_sample_count - len(samples)
+                    record["training_value_targets"] = {"win": game_targets[1.], "draw": game_targets[0.], "loss": game_targets[-1.]}
                     experience.write(json.dumps(record, allow_nan=False) + "\n")
                     experience.flush()
                     replay.extend(samples)
@@ -386,18 +443,29 @@ def run_training(args, challenges) -> dict:
                 losses = optimize(model, optimizer, training_samples, epochs=args.epochs, batch_size=args.batch_size,
                                   device=args.device, rng=rng)
                 optimization_seconds = perf_counter() - optimization_started
+                policy_validation = (fixed_policy.measure(model, device=args.device, batch_size=args.batch_size)
+                                     if fixed_policy else None)
                 validation = evaluate_mates(neural_evaluator(), suite.test)
                 record = {"iteration": iteration + 1, "source": "heuristic_mcts" if teacher else "neural_mcts",
                           "replay_samples": len(replay), "losses": losses, "episodes": episodes,
                           "teacher_replay_samples": len(training_samples) - len(replay),
+                          "policy_validation": policy_validation,
+                          "reserved_self_play_exclusions": reserved_exclusions,
                           "phase_seconds": {"self_play": sum(episode["seconds"] for episode in episodes),
                                             "optimization": optimization_seconds,
                                             "mate_validation": validation["seconds"]},
                           "policy_only_validation": validation, "elapsed_seconds": perf_counter() - started}
                 iterations.append(record)
-                write_json(output / f"iteration-{iteration + 1:04d}.json", record)
                 save_checkpoint(output / f"iteration-{iteration + 1:04d}.pt", model, optimizer=optimizer,
                                 metadata={**checkpoint_metadata, "iteration": iteration + 1, "seed": args.seed})
+                if eval_every and ((iteration + 1) % eval_every == 0 or iteration + 1 == args.iterations):
+                    benchmark_checkpoint(iteration + 1)
+                record["elapsed_seconds"] = perf_counter() - started
+                write_json(output / f"iteration-{iteration + 1:04d}.json", record)
+                if policy_validation:
+                    print(f"Fixed teacher policy CE: train-reference={policy_validation['training_reference']['cross_entropy']:.6f}; "
+                          f"development-validation={policy_validation['validation']['cross_entropy']:.6f}; "
+                          f"reserved self-play positions excluded={reserved_exclusions}", flush=True)
                 if training_plots:
                     from chess_app.mcts.reporting import export_report
 

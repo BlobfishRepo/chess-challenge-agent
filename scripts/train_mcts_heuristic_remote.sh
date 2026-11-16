@@ -36,6 +36,8 @@ exec "$mcts_python" -B -m chess_app.mcts train \
     --resume "$mcts_source/final.pt" --suite "$mcts_source/positions.json" \
     --teacher-replay artifacts/mcts/remote-bootstrap-v1/teacher.npz \
     --require-heuristic-values --training-plots \
+    --policy-validation artifacts/mcts/remote-bootstrap-v1/teacher.npz \
+    --checkpoint-eval-every 20 --checkpoint-eval-games 40 --checkpoint-challenge-games 22 \
     --output "$mcts_output" --device "$mcts_device" --inference-device "$mcts_inference_device" \
     --bootstrap-iterations 0 --curriculum games \
     --iterations 100 --games-per-iteration 22 --simulations 64 --search-depth 64 \

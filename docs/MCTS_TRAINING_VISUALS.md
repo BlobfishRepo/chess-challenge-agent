@@ -1,5 +1,9 @@
 # Extensive heuristic-value policy training and paper figures
 
+The launcher now also enables fixed policy validation and checkpoint matches.
+See [MCTS_RESEARCH_PROTOCOL.md](MCTS_RESEARCH_PROTOCOL.md) for the evaluation
+schedule, additional compute budget and three-seed experiment submission.
+
 Continue the original parent on the server:
 `artifacts/mcts/overnight-all-1284655/final.pt`. The neural move policy keeps
 learning; position values stay fully heuristic. The launcher refuses learned
@@ -37,7 +41,7 @@ The log must say `Value evaluator: heuristic; value learning disabled`. This
 refers to the position evaluator; the neural move policy still trains. Use the
 actual submitted job number to locate its `mcts-heuristic-<number>.log`.
 
-For a short GPU execution check instead, append `--iterations 1
+For a short GPU execution check instead, append `--checkpoint-eval-every 0 --iterations 1
 --games-per-iteration 2 --curriculum mates --simulations 8 --epochs 1
 --max-plies 4` inside the quoted command. This is not full-game strength validation.
 

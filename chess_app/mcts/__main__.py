@@ -33,6 +33,15 @@ def add_challenges(parser):
 
 
 def add_training(parser):
+    parser.add_argument("--policy-validation", type=Path,
+                        help="Fixed teacher NPZ validation split; exclude its board groups from new optimization.")
+    parser.add_argument("--checkpoint-eval-every", type=int, default=0,
+                        help="Benchmark the initial checkpoint, each Nth iteration, and final iteration; 0 disables.")
+    parser.add_argument("--checkpoint-eval-games", type=int, default=40, help="Standard games per frozen opponent.")
+    parser.add_argument("--checkpoint-challenge-games", type=int, default=22,
+                        help="Total challenge games per opponent; 0 skips challenge benchmarks.")
+    parser.add_argument("--checkpoint-eval-seed", type=int, default=8301601)
+    parser.add_argument("--checkpoint-eval-seconds", type=float, default=300)
     parser.add_argument("--training-plots", action="store_true",
                         help="Export dashboard, CSV and publication figures after each iteration; requires plotting extras.")
     parser.add_argument("--require-heuristic-values", action="store_true",
@@ -219,6 +228,13 @@ def main(argv=None) -> int:
         if getattr(args, "fen", None) and not chess.Board(args.fen).is_valid():
             raise ValueError("fen must describe a valid standard-chess position")
         if args.command in {"train", "pipeline"}:
+            if args.checkpoint_eval_every < 0:
+                raise ValueError("checkpoint-eval-every cannot be negative")
+            if (args.checkpoint_eval_games < 2 or args.checkpoint_eval_games % 2
+                    or args.checkpoint_challenge_games < 0 or args.checkpoint_challenge_games % 2):
+                raise ValueError("checkpoint evaluation needs even game counts (standard >=2; challenges >=0)")
+            if not math.isfinite(args.checkpoint_eval_seconds) or args.checkpoint_eval_seconds <= 0:
+                raise ValueError("checkpoint-eval-seconds must be finite and positive")
             for key in ("iterations", "games_per_iteration", "epochs", "batch_size", "replay_size", "max_plies"):
                 if getattr(args, key) < 1:
                     raise ValueError(f"{key.replace('_', '-')} must be positive")
