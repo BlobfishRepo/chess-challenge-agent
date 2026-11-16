@@ -41,28 +41,38 @@ also carry evaluator-backed legal-move fixtures.
 
 ## Commands
 
+The former `synthetic-demo-v4` outputs are preserved under
+`artifacts/nlp/.archive/`. Use a fresh directory for any new generated output:
+
 ```powershell
 .\.venv\Scripts\python.exe -m chess_app.nlp generate-synthetic `
   --count 150 --seed 2026 --paraphrases-per-target 3 `
-  --output artifacts\nlp\synthetic-demo-v4
+  --output artifacts\nlp\synthetic-generated-new
 
 .\.venv\Scripts\python.exe -m chess_app.nlp validate-dataset `
-  --input artifacts\nlp\synthetic-demo-v4
+  --input artifacts\nlp\synthetic-generated-new
 
 .\.venv\Scripts\python.exe -m chess_app.nlp dataset-report `
-  --input artifacts\nlp\synthetic-demo-v4
+  --input artifacts\nlp\synthetic-generated-new
 
 .\.venv\Scripts\python.exe -m chess_app.nlp inspect-dataset `
-  --input artifacts\nlp\synthetic-demo-v4 --limit 5
+  --input artifacts\nlp\synthetic-generated-new --limit 5
 
 .\.venv\Scripts\python.exe -m chess_app.nlp split-dataset `
-  --input artifacts\nlp\synthetic-demo-v4 --protocol unseen-structures `
-  --seed 2026 --output artifacts\nlp\synthetic-demo-v4-unseen-structures
+  --input artifacts\nlp\synthetic-generated-new --protocol unseen-structures `
+  --seed 2026 --output artifacts\nlp\synthetic-split-new
 ```
 
 Use `generate-synthetic --dry-run` for a no-write preview. `--config` accepts a
 JSON object matching `SyntheticConfig`; explicit CLI values override it.
 Outputs use exclusive creation and never overwrite existing datasets.
+
+For canonical use, open registry submenu option 11. Existing synthesizer rows
+are validated and ingested with their meanings, recipes, variants, run IDs,
+and ancestry. Human-seeded selection only reuses exact-grammar paraphrases or
+same-structure parameter variants already rendered by these recipes. Grammar
+structures without safe recipe output are reported as unsupported and are not
+approximated.
 
 ## Split protocols
 

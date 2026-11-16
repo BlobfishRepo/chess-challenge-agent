@@ -10,6 +10,10 @@ __pycache__/
 /artifacts/nlp/*/last/
 /artifacts/nlp/*/epoch-*.json
 /artifacts/nlp/*/model-cache/
+/artifacts/nlp/.archive/*/best/
+/artifacts/nlp/.archive/*/last/
+/artifacts/nlp/.archive/*/epoch-*.json
+/artifacts/nlp/.archive/*/model-cache/
 
 # Historical NLP experiments stay local; retain current data and result evidence.
 /artifacts/nlp/familiar-wording-v1-plan.json
@@ -30,6 +34,17 @@ __pycache__/
 !/artifacts/nlp/flan-familiar-native-v1/known-rule-results.json
 /artifacts/nlp/pilot-v1/*
 !/artifacts/nlp/pilot-v1/dataset/
+
+# Preserve the ignore behavior of experiments moved into the archive while
+# retaining their tracked evidence files as reviewable renames.
+/artifacts/nlp/.archive/flan-familiar-native-v1/*
+!/artifacts/nlp/.archive/flan-familiar-native-v1/train.json
+!/artifacts/nlp/.archive/flan-familiar-native-v1/validation.json
+!/artifacts/nlp/.archive/flan-familiar-native-v1/test.json
+!/artifacts/nlp/.archive/flan-familiar-native-v1/results.json
+!/artifacts/nlp/.archive/flan-familiar-native-v1/known-rule-results.json
+/artifacts/nlp/.archive/pilot-v1/*
+!/artifacts/nlp/.archive/pilot-v1/dataset/
 
 # Local Google Sheets configuration and service-account credentials
 data_collection/google_sheets.local.json

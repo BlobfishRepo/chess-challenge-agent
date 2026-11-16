@@ -15,9 +15,9 @@ def test_catalog_inventory_classifies_authoritative_and_derived_data():
     assert any(item["path"] == "annotations/realistic-v2/labels.json" and item["records"] == 159
                for item in report["annotations"])
     entries = {entry.path: entry for entry in discover_datasets()}
-    assert entries["artifacts/nlp/synthetic-demo-v4"].classification == "synthetic_generated"
-    assert entries["artifacts/nlp/realistic-dataset-v2"].classification == "prepared_dataset"
-    assert entries["artifacts/nlp/realistic-intent-v1"].lifecycle.startswith("historical")
+    assert entries["artifacts/nlp/.archive/synthetic-demo-v4"].classification == "synthetic_generated"
+    assert entries["artifacts/nlp/.archive/realistic-dataset-v2"].classification == "prepared_dataset"
+    assert entries["artifacts/nlp/.archive/realistic-intent-v1"].lifecycle.startswith("historical")
 
 
 def test_main_menu_matches_single_script_workflow_and_can_exit():
@@ -38,7 +38,7 @@ def test_invalid_menu_choice_returns_to_menu():
 
 
 def test_generic_coverage_reports_rule_families_and_operators():
-    rows = json.loads((__import__("pathlib").Path("artifacts/nlp/synthetic-demo-v4/examples.json")).read_text(encoding="utf-8"))
+    rows = json.loads((__import__("pathlib").Path("artifacts/nlp/.archive/synthetic-demo-v4/examples.json")).read_text(encoding="utf-8"))
     report = NLPDataManager._coverage(rows[:10])
     assert report["translated"] == 10
     assert report["rule_family_distribution"]
@@ -49,7 +49,7 @@ def test_manager_validates_historical_wording_protocol():
     from pathlib import Path
     commands = iter(["1"]); output = []
     manager = NLPDataManager(input_func=lambda _="": next(commands), output_func=output.append)
-    manager._choose_dataset = lambda: Path("artifacts/nlp/realistic-dataset-v2")
+    manager._choose_dataset = lambda: Path("artifacts/nlp/.archive/realistic-dataset-v2")
     manager.validate_or_inspect()
     report = json.loads(output[-1])
     assert report["manifest"]["protocol"] == "known_meaning_wording_v1"

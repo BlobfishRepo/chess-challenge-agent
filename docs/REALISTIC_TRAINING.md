@@ -35,7 +35,7 @@ of equivalence over every chess game.
 
 ## Frozen dataset and protocol
 
-`artifacts/nlp/realistic-dataset-v2/` contains:
+`artifacts/nlp/.archive/realistic-dataset-v2/` contains the historical materialized dataset:
 
 | Split | Examples | Translated | Unsupported | Ambiguous |
 | --- | ---: | ---: | ---: | ---: |
@@ -72,8 +72,8 @@ Reproduce into a **new** output directory:
 
 ```powershell
 .\scripts\train_nlp_local.ps1 -KnownRules `
-  -Dataset artifacts/nlp/realistic-dataset-v2 `
-  -Model artifacts/nlp/flan-familiar-native-v1/best `
+  -Dataset artifacts/nlp/.archive/realistic-dataset-v2 `
+  -Model artifacts/nlp/.archive/flan-familiar-native-v1/best `
   -Output artifacts/nlp/my-realistic-run `
   -Epochs 8 -BatchSize 8 -LearningRate 0.0003 -Threads 4 -EvalEveryEpochs 4 `
   -AllowAgentLabels -AllowSeedData
@@ -119,8 +119,8 @@ validation criterion; cross-model loss values were not compared.
 | Balanced move-behavior agreement | 70.55% | 86.81% |
 
 The locked model-selection record is
-`artifacts/nlp/realistic-model-selection-v1.json`. The source is
-`artifacts/nlp/realistic-intent-v1/best`. The reserved final wording check
+`artifacts/nlp/.archive/realistic-model-selection-v1.json`. The source is
+`artifacts/nlp/.archive/realistic-intent-v1/best`. The reserved final wording check
 then measured **23/37 exact matches**, **416/528 explicit move-fixture matches**,
 zero malformed grammar outputs, and **3/10 false acceptance** of rejected
 inputs. This remains an experimental model; valid syntax is not correct
@@ -136,7 +136,7 @@ actor confusion, not permission to alter the gold label or claim model safety.
 Training-source details are saved in `source-training-fit.json`.
 
 Full held-out predictions are in
-[`realistic-intent-v1/results.json`](../artifacts/nlp/realistic-intent-v1/results.json).
+[`realistic-intent-v1/results.json`](../artifacts/nlp/.archive/realistic-intent-v1/results.json).
 No retraining or tuning was performed on the test failures. They include actor
 scope, capture-only negation, some longer spatial rules, and rejection of
 history/random-parameter requests.
@@ -144,7 +144,7 @@ history/random-parameter requests.
 Run the new model explicitly:
 
 ```powershell
-.\scripts\try_nlp_model.ps1 -Checkpoint artifacts/nlp/realistic-intent-v1/best -Interactive
+.\scripts\try_nlp_model.ps1 -Checkpoint artifacts/nlp/.archive/realistic-intent-v1/best -Interactive
 ```
 
 The helper detects the saved encoder architecture. Its earlier starter-model
@@ -156,7 +156,7 @@ Reproduce the encoder run into a new directory:
 
 ```powershell
 .\scripts\train_nlp_local.ps1 -Intent `
-  -Dataset artifacts/nlp/realistic-dataset-v2 `
+  -Dataset artifacts/nlp/.archive/realistic-dataset-v2 `
   -Model artifacts/nlp/realistic-local-v2/best `
   -Output artifacts/nlp/my-realistic-intent-run `
   -Epochs 24 -BatchSize 8 -Threads 4 -AllowAgentLabels -AllowSeedData

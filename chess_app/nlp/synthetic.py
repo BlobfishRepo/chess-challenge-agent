@@ -281,6 +281,11 @@ def _features(challenge: Challenge) -> dict[str, Any]:
             "parameter_signature": "+".join(symbols + literals)}
 
 
+def grammar_features(grammar: str) -> dict[str, Any]:
+    """Return the synthesizer's public compatibility signatures for canonical grammar."""
+    return _features(validate_challenge(parse_challenge(grammar)))
+
+
 def _sanity_check(challenge: Challenge, canonical: str, config: SyntheticConfig) -> None:
     if len(canonical.encode("ascii")) > min(config.max_grammar_bytes, MAX_GRAMMAR_BYTES):
         raise ValueError("grammar length limit")

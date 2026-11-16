@@ -1,7 +1,7 @@
 <# Fine-tune our local translator into a NEW output directory. #>
 param(
     [Parameter(Mandatory = $true)][string]$Output,
-    [string]$Dataset = 'artifacts/nlp/pilot-v1/dataset',
+    [string]$Dataset = 'artifacts/nlp/.archive/pilot-v1/dataset',
     [string]$Model = '',
     [int]$Epochs = 20,
     [int]$BatchSize = 8,

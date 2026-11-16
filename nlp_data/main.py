@@ -14,18 +14,21 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from data_collection.terminal import error as error_text, heading, muted, primary, success, warning  # noqa: E402
-from chess_app.nlp.annotation_cli import filter_annotations, load_annotations, run_session  # noqa: E402
+from chess_app.nlp.annotation_cli import load_annotations  # noqa: E402
 from chess_app.nlp.contracts import GRAMMAR_VERSION, TranslationResult  # noqa: E402
 from chess_app.grammar import FunctionCall, Rule  # noqa: E402
 from chess_app.nlp.dataset import load_prepared, load_wording_prepared, prepare_dataset  # noqa: E402
 from chess_app.nlp.io import read_json  # noqa: E402
 from chess_app.nlp.export_examples import export_examples  # noqa: E402
-from chess_app.nlp.paths import (NLP_ARTIFACT_ROOT, NLP_STATE_DIR, ORIGINAL_CHALLENGES,  # noqa: E402
+from chess_app.nlp.paths import (NLP_ARTIFACT_ROOT, ORIGINAL_CHALLENGES,  # noqa: E402
                                  REALISTIC_ANNOTATIONS, discover_datasets, inventory,
                                  repository_path, resolve_repository_path)
 from chess_app.nlp.synthetic import (SyntheticConfig, coverage_report, generate_examples,  # noqa: E402
                                      validate_synthetic_rows, write_generated_dataset, write_splits)
 from chess_app.registry.menu import RegistryMenu  # noqa: E402
+from chess_app.registry.annotation_review import (  # noqa: E402
+    collected_review_items, filter_review_items, run_registry_review)
+from chess_app.registry.storage import load_registry  # noqa: E402
 
 Input = Callable[[str], str]
 
@@ -59,10 +62,10 @@ def format_main_menu(*, stream=None) -> str:
         + "2. Show NLP data inventory\n"
         + "3. Generate or preview synthetic examples\n"
         + "4. Validate or inspect a dataset\n"
-        + "5. Build a prepared dataset\n"
-        + "6. Create a controlled synthetic split\n"
+        + "5. Build a prepared dataset (legacy materialized workflow)\n"
+        + "6. Create a controlled synthetic split (legacy materialized workflow)\n"
         + "7. View dataset manifests and lifecycle\n"
-        + primary("8. Export challenge + grammar examples", stream=stream) + "\n"
+        + "8. Export challenge + grammar examples (legacy compatibility)\n"
         + "9. Show non-destructive cleanup candidates\n"
         + muted("10. Exit", stream=stream) + "\n"
         + primary("11. Central challenge registry and provenance", stream=stream)
@@ -99,29 +102,30 @@ class NLPDataManager:
             self.output(f"- {item['path']}: {item['classification']}, {item['lifecycle']}, {item['files']} files")
 
     def annotate(self) -> None:
-        rows = load_annotations(REALISTIC_ANNOTATIONS)
         reviewer = self.ask("Reviewer identifier")
         if not reviewer: raise ValueError("Reviewer identifier cannot be empty")
+        snapshot = load_registry(REPOSITORY_ROOT / "data" / "registry")
+        rows = collected_review_items(snapshot, ORIGINAL_CHALLENGES)
         self.output("Filter: 1 next unreviewed, 2 human-reviewed, 3 status, 4 unsupported/ambiguous priority, 5 ID, 6 text search, 7 all")
         choice = self.ask("Select filter", "1")
-        options = {}
-        if choice == "1": options["reviewed"] = False
-        elif choice == "2": options["reviewed"] = True
+        mode = ""
+        value = ""
+        if choice == "1": mode = "unreviewed"
+        elif choice == "2": mode = "reviewed"
         elif choice == "3":
-            status = self.ask("Status (translated/unsupported/ambiguous)")
-            if status not in {"translated", "unsupported", "ambiguous"}: raise ValueError("Unknown annotation status")
-            options["status"] = status
-        elif choice == "4":
-            indices = [i for i, row in enumerate(rows) if not row.get("human_reviewed") and row["target"]["status"] in {"unsupported", "ambiguous"}]
-        elif choice == "5": options["challenge_id"] = self.ask("Challenge ID")
-        elif choice == "6": options["search"] = self.ask("Description contains")
-        elif choice != "7": raise ValueError("Unknown annotation filter")
-        if choice != "4": indices = filter_annotations(rows, **options)
-        stats = Counter(rows[i]["target"]["status"] for i in indices)
-        self.output(f"Selected {len(indices)} records: {dict(stats)}")
-        run_session(REALISTIC_ANNOTATIONS, reviewer, indices,
-                    session_path=NLP_STATE_DIR / "realistic-v2-session.json",
-                    input_fn=self.input, output=self.output)
+            mode = "status"; value = self.ask("Status (translated/unsupported/ambiguous)")
+            if value not in {"translated", "unsupported", "ambiguous"}: raise ValueError("Unknown annotation status")
+        elif choice == "4": mode = "rejections"
+        elif choice == "5": mode = "id"; value = self.ask("Challenge ID")
+        elif choice == "6": mode = "search"; value = self.ask("Description contains")
+        elif choice == "7": mode = "all"
+        else: raise ValueError("Unknown annotation filter")
+        selected = filter_review_items(rows, mode=mode, value=value)
+        statuses = Counter(item.current.get("status") if item.current else "unannotated" for item in selected)
+        self.output(f"Selected {len(selected)} records: {dict(statuses)}")
+        report = run_registry_review(REPOSITORY_ROOT / "data" / "registry", ORIGINAL_CHALLENGES,
+                                     reviewer, items=selected, input_func=self.input, output=self.output)
+        self.output(json.dumps(report, indent=2))
 
     def synthetic(self) -> None:
         mode = self.ask("1 preview without writing, 2 generate to a new directory", "1")
@@ -221,7 +225,7 @@ class NLPDataManager:
                           "count": len(selected), "selection": annotation_mode}]
         if mode == "combined-grammar-synthetic":
             synthetic_path = resolve_repository_path(self.ask(
-                "Generated synthetic source directory", "artifacts/nlp/synthetic-demo-v4"))
+                "Generated synthetic source directory", "artifacts/nlp/.archive/synthetic-demo-v4"))
             synthetic_rows = self._dataset_rows(synthetic_path)
             validate_synthetic_rows(synthetic_rows)
             duplicate_ids = {row["example_id"] for row in selected} & {row["example_id"] for row in synthetic_rows}
@@ -231,7 +235,7 @@ class NLPDataManager:
                                   "count": len(synthetic_rows)})
         provenance = Counter(row["provenance"] for row in selected)
         status = Counter(row["target"]["status"] for row in selected)
-        default_output = ("artifacts/nlp/flan-combined-v1" if mode == "combined-grammar-synthetic"
+        default_output = ("artifacts/nlp/prepared-combined-new" if mode == "combined-grammar-synthetic"
                           else "artifacts/nlp/prepared-reviewed-v1")
         output = resolve_repository_path(self.ask("New prepared dataset directory", default_output))
         seed = int(self.ask("Split seed", "2026"))

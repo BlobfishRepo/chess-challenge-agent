@@ -7,10 +7,11 @@ from pathlib import Path
 from typing import Any
 
 from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
-from chess_app.nlp.contracts import GRAMMAR_VERSION, text_hash
+from chess_app.nlp.contracts import GRAMMAR_VERSION, TranslationResult, text_hash
 from .datasets import next_prefixed_id
 from .ids import ChallengeIdAllocator, challenge_id_parts
 from .storage import RegistryPaths, RegistrySnapshot, write_jsonl_atomic
+from .validation import validate_registry
 
 
 def _next_variant(snapshot: RegistrySnapshot) -> str: return next_prefixed_id(snapshot.text_variants, "text_variant_id", "TV")
@@ -53,17 +54,102 @@ def add_paraphrase(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
 
 
 def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_id: str, text_variant_id: str,
-                   grammar: str, *, provenance: str, reviewer: str | None = None,
-                   human_reviewed: bool = False, notes: str = "") -> dict:
+                   grammar: str | None = None, *, status: str = "translated", reason: str = "",
+                   assumptions: list[str] | None = None, provenance: str,
+                   reviewer: str | None = None, human_reviewed: bool = False, notes: str = "",
+                   supersedes_annotation_id: str | None = None,
+                   annotator: str | None = None, source_reference: dict[str, Any] | None = None,
+                   import_batch: str | None = None, persist: bool = True) -> dict:
+    """Create one annotation and its training-example link as a single operation."""
+    challenges = {row["challenge_id"]: row for row in snapshot.challenges}
+    if challenge_id not in challenges:
+        raise ValueError(f"Unknown challenge: {challenge_id}")
     variants = {row["text_variant_id"]: row for row in snapshot.text_variants}
     if text_variant_id not in variants or variants[text_variant_id]["challenge_id"] != challenge_id:
         raise ValueError("Text variant does not belong to challenge")
-    parsed = parse_challenge(grammar); validate_challenge(parsed); canonical = challenge_text(parsed)
+    assumptions = list(assumptions or [])
+    if status == "translated":
+        if not isinstance(grammar, str) or not grammar.strip():
+            raise ValueError("Translated annotations require grammar")
+        parsed = parse_challenge(grammar); validate_challenge(parsed); canonical = challenge_text(parsed)
+        target = TranslationResult("translated", (canonical,), assumptions=tuple(assumptions))
+    elif status in {"unsupported", "ambiguous"}:
+        if grammar not in {None, ""}:
+            raise ValueError(f"{status.capitalize()} annotations cannot contain grammar")
+        if assumptions:
+            raise ValueError(f"{status.capitalize()} annotations cannot contain assumptions")
+        target = TranslationResult(status, reason=reason)
+        canonical = None
+    else:
+        raise ValueError("Annotation status must be translated, unsupported, or ambiguous")
+    if human_reviewed and not reviewer:
+        raise ValueError("Human-reviewed annotations require a reviewer")
+
+    annotations = {row["annotation_id"]: row for row in snapshot.annotations}
+    prior = None
+    prior_state_marker: tuple[bool, Any] | None = None
+    revision = 1
+    if supersedes_annotation_id is not None:
+        prior = annotations.get(supersedes_annotation_id)
+        if prior is None:
+            raise ValueError(f"Unknown superseded annotation: {supersedes_annotation_id}")
+        if prior.get("challenge_id") != challenge_id or prior.get("text_variant_id") != text_variant_id:
+            raise ValueError("A revision must keep the same challenge and text variant")
+        if prior.get("annotation_state") == "superseded":
+            raise ValueError("Cannot revise an annotation that is already superseded")
+        revision = int(prior.get("revision_number") or 1) + 1
+    elif any(row.get("annotation_state") == "active" and row.get("challenge_id") == challenge_id
+             and row.get("text_variant_id") == text_variant_id for row in snapshot.annotations):
+        raise ValueError("An active annotation already exists; create an explicit revision")
+
     record = {"annotation_id": next_prefixed_id(snapshot.annotations, "annotation_id", "AN"),
               "challenge_id": challenge_id, "text_variant_id": text_variant_id, "grammar_version": GRAMMAR_VERSION,
-              "status": "translated", "grammar": canonical, "assumptions": [], "reason": "",
-              "review_status": "approved" if human_reviewed else "machine_checked",
+              "status": target.status, "grammar": canonical, "assumptions": assumptions,
+              "reason": target.reason, "annotation_state": "active",
+              "supersedes_annotation_id": supersedes_annotation_id, "revision_number": revision,
+              "review_status": ("approved" if human_reviewed else
+                                "needs_review" if provenance == "human_annotation" else "machine_checked"),
               "human_reviewed": human_reviewed, "reviewer": reviewer if human_reviewed else None,
-              "provenance": provenance, "annotator": None, "notes": notes, "legacy_example_id": None}
-    if human_reviewed and not reviewer: raise ValueError("Human-reviewed annotations require a reviewer")
-    snapshot.annotations.append(record); write_jsonl_atomic(paths.annotations, snapshot.annotations); return record
+              "provenance": provenance, "annotator": annotator, "notes": notes, "legacy_example_id": None,
+              "source_reference": source_reference, "import_batch": import_batch}
+    example = {"example_id": next_prefixed_id(snapshot.examples, "example_id", "EX"),
+               "challenge_id": challenge_id, "root_id": challenges[challenge_id]["root_id"],
+               "text_variant_id": text_variant_id, "annotation_id": record["annotation_id"],
+               "generation_method": "registry_annotation", "generation_run_id": None,
+               "legacy_example_id": None}
+    if prior is not None:
+        prior_state_marker = ("annotation_state" in prior, prior.get("annotation_state"))
+        prior["annotation_state"] = "superseded"
+    snapshot.annotations.append(record)
+    snapshot.examples.append(example)
+    integrity = validate_registry(snapshot)
+    if not integrity["valid"]:
+        snapshot.annotations.pop(); snapshot.examples.pop()
+        if prior is not None and prior_state_marker is not None:
+            existed, value = prior_state_marker
+            if existed: prior["annotation_state"] = value
+            else: prior.pop("annotation_state", None)
+        raise ValueError(f"Annotation would invalidate registry: {integrity['errors'][:3]}")
+    if persist:
+        write_jsonl_atomic(paths.annotations, snapshot.annotations)
+        write_jsonl_atomic(paths.examples, snapshot.examples)
+    return record
+
+
+def revise_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, annotation_id: str,
+                      grammar: str | None = None, *, status: str = "translated", reason: str = "",
+                      assumptions: list[str] | None = None, provenance: str,
+                      reviewer: str | None = None, human_reviewed: bool = False,
+                      notes: str = "", annotator: str | None = None,
+                      source_reference: dict[str, Any] | None = None,
+                      import_batch: str | None = None, persist: bool = True) -> dict:
+    """Append a revision while preserving the superseded annotation and examples."""
+    prior = next((row for row in snapshot.annotations if row["annotation_id"] == annotation_id), None)
+    if prior is None:
+        raise ValueError(f"Unknown annotation: {annotation_id}")
+    return add_annotation(
+        snapshot, paths, prior["challenge_id"], prior["text_variant_id"], grammar,
+        status=status, reason=reason, assumptions=assumptions, provenance=provenance,
+        reviewer=reviewer, human_reviewed=human_reviewed, notes=notes,
+        supersedes_annotation_id=annotation_id, annotator=annotator,
+        source_reference=source_reference, import_batch=import_batch, persist=persist)

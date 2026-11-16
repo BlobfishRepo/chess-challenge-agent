@@ -9,8 +9,8 @@ were preserved. The [realistic training report](REALISTIC_TRAINING.md) describes
 the 280/34/37 dataset and the external-data known-rule trainer, including
 explicit non-human provenance and a separate known-meaning evaluation protocol.
 Training is complete. The expanded encoder classifier is at
-`artifacts/nlp/realistic-intent-v1/best`; select it explicitly with
-`scripts/try_nlp_model.ps1 -Checkpoint artifacts/nlp/realistic-intent-v1/best -Interactive`.
+`artifacts/nlp/.archive/realistic-intent-v1/best`; select it explicitly with
+`scripts/try_nlp_model.ps1 -Checkpoint artifacts/nlp/.archive/realistic-intent-v1/best -Interactive`.
 It matched 23/37 fresh AI-authored wording tests and still has semantic errors.
 The earlier 15-rule checkpoint remains a separate experiment and default.
 
@@ -35,7 +35,7 @@ The local fine-tuned checkpoint is runnable now:
 .\scripts\try_nlp_model.ps1 -KnownRules -Interactive
 ```
 
-The helper loads `artifacts/nlp/flan-familiar-native-v1/best`. This developer
+The helper loads `artifacts/nlp/.archive/flan-familiar-native-v1/best`. This developer
 pilot was fine-tuned on all 49 starter examples and evaluated separately on
 new wording of known meanings. It is a local prototype with measured errors;
 review meaning before exporting. `-KnownRules` explicitly limits outputs to the
@@ -313,10 +313,10 @@ dataset/run directories are refused rather than overwritten:
   --output artifacts/nlp/my-validation-report.json
 ```
 
-The versioned starter dataset is under `artifacts/nlp/pilot-v1/dataset/`. Create
+The versioned starter dataset is under `artifacts/nlp/.archive/pilot-v1/dataset/`. Create
 a new review queue using the command above. Obsolete intermediate snapshots
 were removed during NLP cleanup. The latest realistic training data is under
-`artifacts/nlp/realistic-dataset-v2/`.
+`artifacts/nlp/.archive/realistic-dataset-v2/`.
 
 ## Annotating collected challenges
 
@@ -446,7 +446,7 @@ Pilot training, explicitly acknowledging developer seed data:
 
 ```powershell
 & $nlpPython -B -m chess_app.nlp train `
-  --dataset artifacts/nlp/pilot-v1/dataset `
+  --dataset artifacts/nlp/.archive/pilot-v1/dataset `
   --output artifacts/nlp/flan-pilot-v1 `
   --model google/flan-t5-small --epochs 10 --batch-size 4 `
   --seed 42 --device cpu --allow-seed-data
@@ -515,7 +515,7 @@ It does not read the original pilot's reserved test split.
   --backend seq2seq --checkpoint artifacts/nlp/flan-pilot-v1/best
 
 & $nlpPython -B -m chess_app.nlp evaluate `
-  --dataset artifacts/nlp/pilot-v1/dataset --split test `
+  --dataset artifacts/nlp/.archive/pilot-v1/dataset --split test `
   --backend seq2seq --checkpoint artifacts/nlp/flan-pilot-v1/best `
   --output artifacts/nlp/flan-pilot-v1-test.json
 ```

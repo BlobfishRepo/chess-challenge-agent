@@ -8,7 +8,8 @@ that layout authoritative instead of copying or moving records into a second tre
 | Class | Canonical location | Authority |
 | --- | --- | --- |
 | Original collection sources | `data/sources.json`, `data/raw_transcripts.json`, `data/challenges.json` | `data/challenges.json` is the reviewed Chess Simp challenge source |
-| Editable annotations | `annotations/realistic-v2/labels.json` | Current machine/human Grammar v1.1 annotation ledger; 159 records at audit time |
+| Legacy editable annotations | `annotations/realistic-v2/labels.json` | Preserved machine/human Grammar v1.1 migration input; 159 records at audit time |
+| Current annotation identity and revisions | `data/registry/annotations.jsonl`, `data/registry/training_examples.jsonl` | Primary append-only registry workflow |
 | Synthetic generated data | `artifacts/nlp/synthetic-*` | Reproducible derivatives identified by manifests and seeds |
 | Prepared datasets | Versioned directories under `artifacts/nlp/` containing split manifests | Derived, never edited as annotations |
 | Experiments/checkpoints/results | Versioned directories under `artifacts/nlp/` and local ignored `runs/` | Historical evidence; checkpoints may be ignored/local |
@@ -20,15 +21,16 @@ No source file was moved, copied, merged, or deleted. The migration is a logical
 mapping recorded in `data/nlp/catalog.json` and enforced by `chess_app.nlp.paths`:
 
 - `data/challenges.json` → original challenges (canonical source).
-- `annotations/realistic-v2/labels.json` → realistic annotations (canonical editable ledger).
-- `artifacts/nlp/realistic-dataset-v2/` → prepared dataset, active but requiring
+- `annotations/realistic-v2/labels.json` → legacy realistic annotation input, preserved for compatibility.
+- `data/registry/annotations.jsonl` and `training_examples.jsonl` → current annotation revisions and explicit example links.
+- `artifacts/nlp/.archive/realistic-dataset-v2/` → historical prepared dataset requiring
   Grammar v1.1 semantic re-review; 280/34/37 train/validation/test records.
-- `artifacts/nlp/synthetic-demo-v4/` → 150-example deterministic demonstration source.
-- `artifacts/nlp/synthetic-demo-v4-unseen-structures/` → controlled demonstration split.
-- `artifacts/nlp/pilot-v1/dataset/` → historical frozen starter dataset.
-- `artifacts/nlp/flan-familiar-native-v1/` → historical wording splits and baseline results.
-- `artifacts/nlp/realistic-intent-v1/` and
-  `artifacts/nlp/realistic-model-selection-v1.json` → historical experiment evidence.
+- `artifacts/nlp/.archive/synthetic-demo-v4/` → 150-example deterministic demonstration and recipe evidence.
+- `artifacts/nlp/.archive/synthetic-demo-v4-unseen-structures/` → historical controlled demonstration split.
+- `artifacts/nlp/.archive/pilot-v1/dataset/` → historical frozen starter dataset.
+- `artifacts/nlp/.archive/flan-familiar-native-v1/` → historical wording splits and baseline results.
+- `artifacts/nlp/.archive/realistic-intent-v1/` and
+  `artifacts/nlp/.archive/realistic-model-selection-v1.json` → historical experiment evidence.
   Its checkpoint contract predates pipeline version 2 and is not a current Grammar
   v1.1 checkpoint.
 - Ignored experiment directories named in `.gitignore` and ignored `runs/` remain
@@ -58,7 +60,7 @@ or all labels including rejection classifications. The manifest summary reports 
 chosen mode and provenance counts before confirmation.
 
 A fourth combined mode adds a validated generated synthetic source (default:
-`artifacts/nlp/synthetic-demo-v4`) to all training-ready annotation grammars. It does
+`artifacts/nlp/.archive/synthetic-demo-v4`) to all training-ready annotation grammars. It does
 not concatenate preexisting train/test partitions. Instead, it performs a fresh
 connected-group split over the combined records so identical text, canonical targets,
 families, and source groups cannot silently cross partitions. The manifest records

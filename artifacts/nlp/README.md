@@ -1,8 +1,10 @@
 # Versioned NLP data and results
 
 The authoritative classification and lifecycle catalog is
-[`data/nlp/catalog.json`](../../data/nlp/catalog.json). Physical paths remain in
-their established roots so historical manifests and commands stay reproducible.
+[`data/nlp/catalog.json`](../../data/nlp/catalog.json). Registry-backed releases
+contain only ID references and may be written to fresh directories at this
+root. All tracked self-contained datasets and superseded experiment evidence
+are preserved under [`.archive`](.archive/).
 
 The repository keeps the inputs and evidence needed to inspect the current
 translation work. Saved model checkpoints and historical experiment output
@@ -10,11 +12,14 @@ remain local and are excluded by the root `.gitignore`.
 
 | Path | Purpose |
 | --- | --- |
-| [realistic-dataset-v2](realistic-dataset-v2/) | Exact current training, validation, and test examples, hashes, and label lineage |
-| [realistic-intent-v1](realistic-intent-v1/) | Selected model configuration, full predictions, training summary, and verification |
-| [realistic-model-selection-v1.json](realistic-model-selection-v1.json) | Validation-based comparison and model-selection decision |
-| [flan-familiar-native-v1](flan-familiar-native-v1/) | Earlier wording splits used to check test-set reuse, plus earlier baseline results |
-| [pilot-v1/dataset](pilot-v1/dataset/) | Frozen starter dataset used by the generic training helper |
+| [.archive/realistic-dataset-v2](.archive/realistic-dataset-v2/) | Historical materialized training, validation, and test examples |
+| [.archive/flan-combined-v1](.archive/flan-combined-v1/) | Historical combined materialized dataset |
+| [.archive/synthetic-demo-v4](.archive/synthetic-demo-v4/) | Historical deterministic synthesizer output retained as recipe evidence |
+| [.archive/synthetic-demo-v4-unseen-structures](.archive/synthetic-demo-v4-unseen-structures/) | Historical controlled synthetic split |
+| [.archive/realistic-intent-v1](.archive/realistic-intent-v1/) | Historical model configuration, predictions, training summary, and verification |
+| [.archive/realistic-model-selection-v1.json](.archive/realistic-model-selection-v1.json) | Historical validation-based model-selection decision |
+| [.archive/flan-familiar-native-v1](.archive/flan-familiar-native-v1/) | Historical wording splits and baseline results |
+| [.archive/pilot-v1/dataset](.archive/pilot-v1/dataset/) | Historical frozen starter dataset |
 
 For readable challenge-to-grammar labels, open
 [TRANSLATIONS.md](../../annotations/realistic-v2/TRANSLATIONS.md). The

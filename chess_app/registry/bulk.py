@@ -5,6 +5,8 @@ from __future__ import annotations
 from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
+import json
+from collections import Counter
 from typing import Any
 
 from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
@@ -13,6 +15,146 @@ from .datasets import next_prefixed_id
 from .ids import ChallengeIdAllocator, challenge_id_parts
 from .storage import RegistryPaths, RegistrySnapshot, write_registry
 from .validation import validate_registry
+from .operations import add_annotation
+
+
+ANNOTATION_PROVENANCE = {
+    "human_annotation", "agent_annotation", "developer_seed",
+    "deterministic_synthetic", "external_paraphrase",
+}
+
+
+def load_annotation_batch(path: Path) -> list[dict[str, Any]]:
+    """Load a registry annotation batch from JSON or JSONL without mutating it."""
+    if path.suffix.casefold() == ".jsonl":
+        rows = []
+        with path.open(encoding="utf-8-sig") as stream:
+            for number, line in enumerate(stream, 1):
+                if not line.strip():
+                    continue
+                value = json.loads(line)
+                if not isinstance(value, dict):
+                    raise ValueError(f"{path}:{number} must contain an object")
+                rows.append(value)
+        return rows
+    value = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(value, list) or not all(isinstance(row, dict) for row in value):
+        raise ValueError("Annotation batch JSON must be an array of objects")
+    return value
+
+
+def _annotation_target(row: dict[str, Any]) -> tuple[Any, ...]:
+    grammar = _safe_canonical(row.get("grammar")) if row.get("grammar") else None
+    return (row.get("status"), grammar, tuple(row.get("assumptions") or []),
+            str(row.get("reason") or "").strip())
+
+
+def import_annotations(snapshot: RegistrySnapshot, rows: list[dict[str, Any]], *, batch_id: str,
+                       apply: bool = False, registry_root: Path | None = None) -> tuple[RegistrySnapshot, dict[str, Any]]:
+    """Validate and append registry-native annotation rows, including revisions.
+
+    Rows address existing challenge/text-variant IDs. Reimports with the same
+    batch/import ID and identical payload are no-ops; conflicting reuse is
+    rejected. No challenge identity is inferred or allocated here.
+    """
+    if not isinstance(batch_id, str) or not batch_id.strip():
+        raise ValueError("batch_id is required")
+    batch_id = batch_id.strip()
+    result = deepcopy(snapshot)
+    challenges = {row["challenge_id"]: row for row in result.challenges}
+    variants = {row["text_variant_id"]: row for row in result.text_variants}
+    import_ids = [row.get("import_id") for row in rows if isinstance(row.get("import_id"), str)]
+    duplicate_ids = {value for value, count in Counter(import_ids).items() if count > 1}
+    created: list[dict[str, str]] = []
+    reused: list[dict[str, str]] = []
+    invalid: list[dict[str, Any]] = []
+
+    for index, source in enumerate(rows, 1):
+        import_id = source.get("import_id")
+        if not isinstance(import_id, str) or not import_id.strip():
+            invalid.append({"row": index, "import_id": import_id, "error": "import_id is required"})
+            continue
+        import_id = import_id.strip()
+        if import_id in duplicate_ids:
+            invalid.append({"row": index, "import_id": import_id, "error": "duplicate import_id in batch"})
+            continue
+        cid, vid = source.get("challenge_id"), source.get("text_variant_id")
+        if cid not in challenges:
+            invalid.append({"row": index, "import_id": import_id, "error": f"unknown challenge_id: {cid}"})
+            continue
+        if vid not in variants or variants[vid].get("challenge_id") != cid:
+            invalid.append({"row": index, "import_id": import_id,
+                            "error": "text_variant_id is unknown or belongs to another challenge"})
+            continue
+        status = source.get("status")
+        if status not in {"translated", "unsupported", "ambiguous"}:
+            invalid.append({"row": index, "import_id": import_id, "error": "invalid annotation status"})
+            continue
+        provenance = source.get("provenance", "human_annotation")
+        if provenance not in ANNOTATION_PROVENANCE:
+            invalid.append({"row": index, "import_id": import_id, "error": "invalid provenance"})
+            continue
+        human_reviewed = source.get("human_reviewed", False)
+        if not isinstance(human_reviewed, bool):
+            invalid.append({"row": index, "import_id": import_id, "error": "human_reviewed must be boolean"})
+            continue
+        source_reference = {"batch_id": batch_id, "import_id": import_id}
+        previous = [row for row in result.annotations
+                    if row.get("source_reference") == source_reference]
+        supplied_target = (status,
+                           _safe_canonical(source.get("grammar")) if source.get("grammar") else None,
+                           tuple(source.get("assumptions") or []), str(source.get("reason") or "").strip())
+        if previous:
+            existing = previous[0]
+            if (existing.get("challenge_id"), existing.get("text_variant_id"), _annotation_target(existing)) == (cid, vid, supplied_target):
+                example = next(row for row in result.examples if row.get("annotation_id") == existing["annotation_id"])
+                reused.append({"import_id": import_id, "annotation_id": existing["annotation_id"],
+                               "example_id": example["example_id"]})
+            else:
+                invalid.append({"row": index, "import_id": import_id,
+                                "error": "batch/import ID already exists with different content"})
+            continue
+        supersedes = source.get("supersedes_annotation_id")
+        active = next((row for row in result.annotations
+                       if row.get("challenge_id") == cid and row.get("text_variant_id") == vid
+                       and row.get("annotation_state") == "active"), None)
+        if supersedes is None and active is not None:
+            if _annotation_target(active) == supplied_target:
+                example = next(row for row in result.examples if row.get("annotation_id") == active["annotation_id"])
+                reused.append({"import_id": import_id, "annotation_id": active["annotation_id"],
+                               "example_id": example["example_id"]})
+            else:
+                invalid.append({"row": index, "import_id": import_id,
+                                "error": f"active annotation {active['annotation_id']} exists; supersedes_annotation_id is required"})
+            continue
+        before = len(result.examples)
+        try:
+            annotation = add_annotation(
+                result, RegistryPaths(registry_root or Path(".")), cid, vid, source.get("grammar"),
+                status=status, reason=str(source.get("reason") or "").strip(),
+                assumptions=source.get("assumptions") or [], provenance=provenance,
+                reviewer=source.get("reviewer"), human_reviewed=human_reviewed,
+                notes=str(source.get("notes") or ""), supersedes_annotation_id=supersedes,
+                annotator=source.get("annotator"), source_reference=source_reference,
+                import_batch=batch_id, persist=False)
+        except (ValueError, TypeError) as error:
+            invalid.append({"row": index, "import_id": import_id, "error": str(error)})
+            continue
+        example = result.examples[before]
+        created.append({"import_id": import_id, "annotation_id": annotation["annotation_id"],
+                        "example_id": example["example_id"]})
+
+    integrity = validate_registry(result)
+    if not integrity["valid"]:
+        raise ValueError(f"Annotation import would invalidate registry: {integrity['errors'][:5]}")
+    report = {"batch_id": batch_id, "input_count": len(rows), "created_count": len(created),
+              "reused_count": len(reused), "invalid_count": len(invalid),
+              "created": created, "reused": reused, "invalid": invalid, "integrity": integrity}
+    if apply:
+        if registry_root is None:
+            raise ValueError("Applying import requires registry_root")
+        write_registry(registry_root, result)
+    return result, report
 
 
 def import_pairs(snapshot: RegistrySnapshot, rows: list[dict], *, apply: bool = False,

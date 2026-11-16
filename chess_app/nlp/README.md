@@ -14,7 +14,7 @@ The preferred route is our locally fine-tuned FLAN-T5-small checkpoint:
 .\scripts\try_nlp_model.ps1 -Interactive
 ```
 
-The helper defaults to `artifacts/nlp/flan-familiar-native-v1/best`, uses the
+The helper defaults to `artifacts/nlp/.archive/flan-familiar-native-v1/best`, uses the
 existing isolated model libraries, and requires no API key. `-KnownRules` selects
 an explicit finite catalogue mode: the learned model scores its training rule
 targets and returns the most likely complete candidate. It cannot construct new
@@ -28,7 +28,7 @@ The newer real-data labeling/training batch is documented in
 encoder classifier, explicitly select its checkpoint:
 
 ```powershell
-.\scripts\try_nlp_model.ps1 -Checkpoint artifacts/nlp/realistic-intent-v1/best -Interactive
+.\scripts\try_nlp_model.ps1 -Checkpoint artifacts/nlp/.archive/realistic-intent-v1/best -Interactive
 ```
 
 The helper detects the checkpoint's architecture. This broader 27-rule model

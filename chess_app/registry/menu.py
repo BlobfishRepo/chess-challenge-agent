@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Callable
 
-from chess_app.nlp.io import write_json
+from chess_app.nlp.io import read_json, write_json
 from data_collection.terminal import heading, muted, primary, warning
 from .datasets import create_dataset_release, register_dataset
 from .duplicates import duplicate_report
@@ -16,6 +16,9 @@ from .storage import RegistryPaths, load_registry
 from .validation import validate_registry
 from .viewer import export_viewer
 from .bridge import build_registry_prepared, collection_sync_plan, sync_collection_files
+from .releases import write_dataset_reference
+from .bulk import import_annotations, load_annotation_batch
+from .synthetic import ingest_synthetic_rows, plan_human_seeded_rows
 
 
 class RegistryMenu:
@@ -63,7 +66,14 @@ class RegistryMenu:
 
     def datasets(self) -> None:
         snapshot = self.snapshot()
-        operation = self.ask("1 register grouped release, 2 extend FLAN dataset while freezing test", "2")
+        operation = self.ask("1 register grouped release, 2 extend legacy FLAN dataset, 3 write ID-only trainer reference", "1")
+        if operation == "3":
+            dataset_id = self.ask("Registry dataset ID")
+            output = self.repository_root / self.ask("New reference directory", f"artifacts/nlp/registry-{dataset_id.lower()}")
+            manifest = write_dataset_reference(output, self.registry_root, dataset_id, self.repository_root)
+            self.output(json.dumps({"dataset_id": dataset_id, "output": str(output),
+                                    "registry_manifest_hash": manifest["registry_manifest_hash"]}, indent=2))
+            return
         if operation == "2":
             base_id = self.ask("Base registry dataset ID", "DS000001")
             base = next((row for row in snapshot.datasets if row["dataset_id"] == base_id), None)
@@ -116,21 +126,64 @@ class RegistryMenu:
         if self.confirm("Apply this incremental collection sync?"):
             self.output(json.dumps(sync_collection_files(self.repository_root), indent=2, ensure_ascii=False))
 
+    def import_annotation_batch(self) -> None:
+        relative = self.ask("Annotation batch JSON or JSONL")
+        path = Path(relative)
+        if not path.is_absolute():
+            path = self.repository_root / path
+        rows = load_annotation_batch(path)
+        batch_id = self.ask("Stable batch ID", path.stem)
+        _, report = import_annotations(self.snapshot(), rows, batch_id=batch_id)
+        self.output(json.dumps({"mode": "dry_run", **report}, indent=2, ensure_ascii=False))
+        if report["invalid_count"]:
+            self.output(warning("Invalid rows will not be imported."))
+        if report["created_count"] and self.confirm("Apply valid annotation rows to the registry?"):
+            _, applied = import_annotations(self.snapshot(), rows, batch_id=batch_id, apply=True,
+                                            registry_root=self.registry_root)
+            self.output(json.dumps({"mode": "applied", **applied}, indent=2, ensure_ascii=False))
+
+    def synthetic_ingestion(self) -> None:
+        operation = self.ask("1 ingest existing synthesizer output, 2 select from human-reviewed seeds", "1")
+        relative = self.ask("Synthetic examples JSON", "artifacts/nlp/.archive/synthetic-demo-v4/examples.json")
+        path = Path(relative)
+        if not path.is_absolute():
+            path = self.repository_root / path
+        rows = read_json(path)
+        if operation == "2":
+            annotation_ids = [value.strip().upper() for value in self.ask(
+                "Human-reviewed annotation IDs, comma-separated").split(",") if value.strip()]
+            selected, support = plan_human_seeded_rows(self.snapshot(), rows, annotation_ids)
+            self.output(json.dumps(support, indent=2, ensure_ascii=False))
+            rows = selected
+            if not rows:
+                return
+        elif operation != "1":
+            raise ValueError("Choose 1 or 2")
+        run_id = self.ask("Stable synthetic run ID", path.parent.name)
+        _, report = ingest_synthetic_rows(self.snapshot(), rows, run_id=run_id)
+        self.output(json.dumps({"mode": "dry_run", **report}, indent=2, ensure_ascii=False))
+        if report["created_count"] and self.confirm("Apply synthetic rows to the registry?"):
+            _, applied = ingest_synthetic_rows(self.snapshot(), rows, run_id=run_id, apply=True,
+                                               registry_root=self.registry_root)
+            self.output(json.dumps({"mode": "applied", **applied}, indent=2, ensure_ascii=False))
+
     def run(self) -> None:
         actions = {"1": self.browse, "2": self.add, "3": self.annotations, "4": self.datasets,
                    "5": self.usage, "6": self.export, "7": self.validate, "8": self.migrate,
-                   "9": self.sync_collection}
+                   "9": self.sync_collection, "10": self.import_annotation_batch,
+                   "11": self.synthetic_ingestion}
         while True:
             self.output("\n" + heading("Central Challenge Registry") + "\n\n" +
                         "1. Browse / search challenges\n2. Add challenge, modification, or paraphrase\n"
                         "3. Manage grammar annotations\n4. Create a grouped dataset release\n"
                         "5. Inspect dataset usage and artifacts\n" + primary("6. Export Centralized Viewer") + "\n"
                         "7. Validate registry integrity and duplicates\n8. Legacy migration dry-run / apply\n"
-                        "9. Synchronize data-collection changes\n" + muted("0. Back"))
+                        "9. Synchronize data-collection changes\n"
+                        "10. Import annotation batch\n11. Ingest existing synthetic data\n" + muted("0. Back"))
             choice = self.input("Select an option: ").strip()
             if choice == "0": return
             action = actions.get(choice)
-            if action is None: self.output(warning("Please enter a number from 0 to 9.")); continue
+            if action is None: self.output(warning("Please enter a number from 0 to 11.")); continue
             try: action()
             except (ValueError, OSError, KeyError, TypeError) as error: self.output(f"[ERROR] {error}")
             self.input("Press Enter to continue.")

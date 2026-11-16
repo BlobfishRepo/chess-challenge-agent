@@ -55,11 +55,52 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
         if cid not in challenges: errors.append(f"{aid}: missing challenge {cid}")
         if vid is not None and vid not in variants: errors.append(f"{aid}: missing text variant {vid}")
         elif vid is not None and variants[vid].get("challenge_id") != cid: errors.append(f"{aid}: variant challenge mismatch")
-        if row.get("status") == "translated":
+        status = row.get("status")
+        if status not in {"translated", "unsupported", "ambiguous"}:
+            errors.append(f"{aid}: invalid annotation status {status!r}")
+        if status == "translated":
             if not row.get("grammar"): errors.append(f"{aid}: translated annotation has no grammar")
             else:
                 try: validate_challenge(parse_challenge(row["grammar"]))
                 except (ValueError, TypeError) as error: warnings.append(f"{aid}: legacy grammar is not executable: {error}")
+            if row.get("reason"): errors.append(f"{aid}: translated annotation cannot have a rejection reason")
+        elif status in {"unsupported", "ambiguous"}:
+            if row.get("grammar"): errors.append(f"{aid}: {status} annotation cannot have grammar")
+            if not isinstance(row.get("reason"), str) or not row.get("reason", "").strip():
+                errors.append(f"{aid}: {status} annotation requires a reason")
+        state = row.get("annotation_state")
+        if state is not None and state not in {"active", "superseded"}:
+            errors.append(f"{aid}: invalid annotation_state {state!r}")
+        supersedes = row.get("supersedes_annotation_id")
+        if supersedes is not None:
+            prior = annotations.get(supersedes)
+            if prior is None: errors.append(f"{aid}: missing superseded annotation {supersedes}")
+            elif prior.get("challenge_id") != cid or prior.get("text_variant_id") != vid:
+                errors.append(f"{aid}: superseded annotation belongs to another challenge or variant")
+            elif prior.get("annotation_state") != "superseded":
+                errors.append(f"{aid}: prior annotation {supersedes} is not marked superseded")
+            if state != "active": errors.append(f"{aid}: a revision must be active")
+            if not isinstance(row.get("revision_number"), int) or row["revision_number"] < 2:
+                errors.append(f"{aid}: revision_number must be at least 2")
+            elif prior is not None and row["revision_number"] != int(prior.get("revision_number") or 1) + 1:
+                errors.append(f"{aid}: revision_number does not follow {supersedes}")
+        if row.get("human_reviewed") is True and not str(row.get("reviewer") or "").strip():
+            errors.append(f"{aid}: human-reviewed annotation requires a reviewer")
+    explicit_active: dict[tuple[Any, Any], list[str]] = defaultdict(list)
+    for row in snapshot.annotations:
+        if row.get("annotation_state") == "active":
+            explicit_active[(row.get("challenge_id"), row.get("text_variant_id"))].append(row.get("annotation_id"))
+    for key, ids in explicit_active.items():
+        if len(ids) > 1: errors.append(f"multiple active annotations for {key[0]} / {key[1]}: {sorted(ids)}")
+    for row in snapshot.annotations:
+        seen = set(); current = row
+        while current.get("supersedes_annotation_id") is not None:
+            aid = current.get("annotation_id")
+            if aid in seen:
+                errors.append(f"{row.get('annotation_id')}: annotation supersession cycle")
+                break
+            seen.add(aid)
+            current = annotations.get(current["supersedes_annotation_id"], {})
     for row in snapshot.examples:
         eid, cid, vid, aid = (row.get(k) for k in ("example_id", "challenge_id", "text_variant_id", "annotation_id"))
         if cid not in challenges: errors.append(f"{eid}: missing challenge {cid}")

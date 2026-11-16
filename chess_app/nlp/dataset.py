@@ -278,6 +278,9 @@ def prepare_dataset(rows: list[dict], output: Path, seed: int = 0, sources: Path
 
 def load_prepared(path: Path) -> tuple[dict, dict[str, list[dict]]]:
     manifest = read_json(path / "manifest.json")
+    if manifest.get("artifact") == "registry_dataset_reference_v1":
+        from chess_app.registry.releases import load_dataset_reference
+        return load_dataset_reference(path, manifest)
     if str(manifest.get("protocol", "")).startswith("synthetic_"):
         from chess_app.nlp.synthetic import load_synthetic_prepared
         return load_synthetic_prepared(path, manifest)

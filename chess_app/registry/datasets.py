@@ -24,7 +24,9 @@ def create_dataset_release(snapshot: RegistrySnapshot, *, seed: int, split_strat
                            example_ids: list[str] | None = None, grammar_version: str = "1.1.0",
                            generation_config: dict[str, Any] | None = None) -> dict[str, Any]:
     if split_strategy != "grouped_by_root_challenge": raise ValueError("Only grouped_by_root_challenge is leakage-safe by default")
-    by_id = {row["example_id"]: row for row in snapshot.examples}
+    annotations = {row["annotation_id"]: row for row in snapshot.annotations}
+    by_id = {row["example_id"]: row for row in snapshot.examples
+             if annotations.get(row.get("annotation_id"), {}).get("annotation_state") != "superseded"}
     selected = sorted(example_ids or by_id)
     missing = sorted(set(selected) - set(by_id))
     if missing: raise ValueError(f"Unknown training examples: {missing[:5]}")

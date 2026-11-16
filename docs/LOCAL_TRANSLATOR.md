@@ -23,7 +23,7 @@ reviewed. There is no template or API substitution during local model inference.
 .\scripts\try_nlp_model.ps1 -KnownRules -Interactive
 ```
 
-The helper defaults to `artifacts/nlp/flan-familiar-native-v1/best`. It loads the
+The helper defaults to `artifacts/nlp/.archive/flan-familiar-native-v1/best`. It loads the
 model once in interactive mode; a blank input exits. No API key or service is
 used. Add `-ShowRaw` to inspect model diagnostics, or `-Output` on a single
 translation to save a new candidate JSON file for review/export. Existing files
@@ -80,8 +80,8 @@ applying them to chess. This is a working local prototype, not an unattended
 general translator.
 
 Full predictions and move checks are preserved in
-[`results.json`](../artifacts/nlp/flan-familiar-native-v1/results.json) and
-[`known-rule-results.json`](../artifacts/nlp/flan-familiar-native-v1/known-rule-results.json).
+[`results.json`](../artifacts/nlp/.archive/flan-familiar-native-v1/results.json) and
+[`known-rule-results.json`](../artifacts/nlp/.archive/flan-familiar-native-v1/known-rule-results.json).
 
 ## October 24 local training pilot
 
@@ -138,7 +138,7 @@ than new-rule construction. It does not use or weaken the primary grouped
 splitter. The original pilot's held-out examples become training examples in
 this separate experiment and must not be reported as held-out evidence for it.
 
-The new run is `artifacts/nlp/flan-familiar-native-v1/`, initialized from the
+The new run is `artifacts/nlp/.archive/flan-familiar-native-v1/`, initialized from the
 first pilot's final checkpoint. It uses a learning rate of 0.0003 and four CPU
 threads. Evaluation and model selection use validation data only; final probe
 results are diagnostic and are not used to revise the same run.

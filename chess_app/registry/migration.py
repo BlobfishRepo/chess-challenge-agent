@@ -31,6 +31,18 @@ class MigrationPlan:
     report: dict[str, Any]
 
 
+def _artifact_directories(repository_root: Path) -> list[Path]:
+    """Return active and one-level archived artifact directories."""
+    artifact_root = repository_root / "artifacts" / "nlp"
+    if not artifact_root.is_dir():
+        return []
+    paths = [path for path in artifact_root.iterdir() if path.is_dir() and path.name not in {".archive", "exports"}]
+    archive_root = artifact_root / ".archive"
+    if archive_root.is_dir():
+        paths.extend(path for path in archive_root.iterdir() if path.is_dir())
+    return sorted(paths, key=lambda path: path.relative_to(artifact_root).as_posix())
+
+
 def _target(row: dict) -> tuple[str, str | None, list, str]:
     # Migration is lossless, including legacy annotations that no longer pass the
     # current validator. Integrity reports them through their review metadata;
@@ -54,7 +66,7 @@ def _artifact_rows(repository_root: Path, start: int = 1) -> list[dict]:
     rows = []
     artifact_root = repository_root / "artifacts" / "nlp"
     if not artifact_root.is_dir(): return rows
-    for path in sorted((p for p in artifact_root.iterdir() if p.is_dir()), key=lambda p: p.name):
+    for path in _artifact_directories(repository_root):
         manifest = path / "manifest.json"
         configuration = path / "configuration.json"
         kind = "cached_dataset" if manifest.is_file() else ("model_output" if configuration.is_file() else "historical_output")
@@ -72,7 +84,7 @@ def _historical_datasets(repository_root: Path, examples: list[dict]) -> tuple[l
     datasets, unresolved = [], []
     artifact_root = repository_root / "artifacts" / "nlp"
     if not artifact_root.is_dir(): return datasets, unresolved
-    candidates = [path for path in artifact_root.iterdir() if path.is_dir() and (path / "manifest.json").is_file()
+    candidates = [path for path in _artifact_directories(repository_root) if (path / "manifest.json").is_file()
                   and all((path / f"{split}.json").is_file() for split in ("train", "validation", "test"))]
     for path in sorted(candidates, key=lambda value: value.name):
         manifest = read_json(path / "manifest.json"); members = []; missing = []
@@ -105,7 +117,10 @@ def _historical_datasets(repository_root: Path, examples: list[dict]) -> tuple[l
 def _historical_runs(repository_root: Path, datasets: list[dict]) -> list[dict]:
     by_source_hash = {row.get("source_manifest_hash"): row for row in datasets}
     runs = []
-    for configuration_path in sorted((repository_root / "artifacts" / "nlp").glob("*/configuration.json")):
+    artifact_root = repository_root / "artifacts" / "nlp"
+    configuration_paths = list(artifact_root.glob("*/configuration.json"))
+    configuration_paths.extend((artifact_root / ".archive").glob("*/configuration.json"))
+    for configuration_path in sorted(configuration_paths):
         configuration = read_json(configuration_path)
         embedded = configuration.get("dataset_manifest")
         dataset = by_source_hash.get(text_hash(json.dumps(embedded, ensure_ascii=False, sort_keys=True))) if isinstance(embedded, dict) else None
@@ -123,7 +138,7 @@ def _historical_runs(repository_root: Path, datasets: list[dict]) -> list[dict]:
 def build_migration_plan(repository_root: Path, *, include_synthetic: bool = True) -> MigrationPlan:
     source_path = repository_root / "data" / "challenges.json"
     labels_path = repository_root / "annotations" / "realistic-v2" / "labels.json"
-    synthetic_path = repository_root / "artifacts" / "nlp" / "synthetic-demo-v4" / "examples.json"
+    synthetic_path = repository_root / "artifacts" / "nlp" / ".archive" / "synthetic-demo-v4" / "examples.json"
     source_rows = read_json(source_path); label_rows = read_json(labels_path)
     if not isinstance(source_rows, list) or not isinstance(label_rows, list): raise ValueError("Migration inputs must be arrays")
     challenges: list[dict] = []; variants: list[dict] = []; annotations: list[dict] = []; examples: list[dict] = []
@@ -236,7 +251,7 @@ def build_migration_plan(repository_root: Path, *, include_synthetic: bool = Tru
     # datasets. Strong parent/grammar/group evidence reuses identity; otherwise a
     # stable independent historical challenge is allocated and flagged.
     historical_only_allocations = []
-    prepared_dirs = sorted([path for path in (repository_root / "artifacts" / "nlp").iterdir()
+    prepared_dirs = sorted([path for path in _artifact_directories(repository_root)
                             if path.is_dir() and (path / "manifest.json").is_file()
                             and all((path / f"{split}.json").is_file() for split in ("train", "validation", "test"))],
                            key=lambda path: path.name)

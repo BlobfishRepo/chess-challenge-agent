@@ -6,7 +6,7 @@ param(
     [switch]$KnownRules,
     [switch]$ShowRaw,
     [Parameter(ParameterSetName = 'Single')][string]$Output = '',
-    [string]$Checkpoint = 'artifacts/nlp/flan-familiar-native-v1/best',
+    [string]$Checkpoint = 'artifacts/nlp/.archive/flan-familiar-native-v1/best',
     [string]$Dependencies = (Join-Path $env:LOCALAPPDATA 'chess-nlp-libraries/flan-pilot-v1'),
     [string]$Python = ''
 )
