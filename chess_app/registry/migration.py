@@ -342,7 +342,8 @@ def apply_migration(repository_root: Path, registry_root: Path, *, include_synth
     if previous_report_path.is_file():
         previous = read_json(previous_report_path)
         filenames = {"challenges": "challenges.jsonl", "text_variants": "text_variants.jsonl",
-                     "annotations": "annotations.jsonl", "training_examples": "training_examples.jsonl",
+                     "annotations": "annotations.jsonl", "annotation_reviews": "annotation_reviews.jsonl",
+                     "training_examples": "training_examples.jsonl",
                      "legacy_ids": "legacy_ids.jsonl", "datasets": "datasets.jsonl", "runs": "runs.jsonl",
                      "artifacts": "artifacts.jsonl"}
         changed = [name for name, expected in previous.get("registry_hashes", {}).items()

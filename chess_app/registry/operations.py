@@ -99,12 +99,14 @@ def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
              and row.get("text_variant_id") == text_variant_id for row in snapshot.annotations):
         raise ValueError("An active annotation already exists; create an explicit revision")
 
+    default_review_status = ("needs_review" if provenance == "human_annotation" else
+                             "reference" if provenance == "developer_seed" else "machine_checked")
     record = {"annotation_id": next_prefixed_id(snapshot.annotations, "annotation_id", "AN"),
               "challenge_id": challenge_id, "text_variant_id": text_variant_id, "grammar_version": GRAMMAR_VERSION,
               "status": target.status, "grammar": canonical, "assumptions": assumptions,
               "reason": target.reason, "annotation_state": "active",
               "supersedes_annotation_id": supersedes_annotation_id, "revision_number": revision,
-              "review_status": "validated", "human_reviewed": False, "reviewer": None,
+              "review_status": default_review_status, "human_reviewed": False, "reviewer": None,
               "provenance": provenance, "annotator": annotator, "notes": notes, "legacy_example_id": None,
               "source_reference": source_reference, "import_batch": import_batch}
     example = {"example_id": next_prefixed_id(snapshot.examples, "example_id", "EX"),

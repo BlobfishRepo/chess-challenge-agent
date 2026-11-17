@@ -3,6 +3,7 @@ import json
 import pytest
 
 from chess_app.registry.bulk import import_annotations, import_paraphrases, load_batch
+from chess_app.nlp.contracts import text_hash
 from chess_app.registry.storage import load_registry, write_registry
 from tests.test_registry import _snapshot
 
@@ -67,3 +68,39 @@ def test_load_batch_accepts_json_and_jsonl(tmp_path):
     array = tmp_path / "batch.json"; array.write_text(json.dumps(rows), encoding="utf-8")
     lines = tmp_path / "batch.jsonl"; lines.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
     assert load_batch(array) == rows and load_batch(lines) == rows
+
+
+def test_imports_are_unapproved_unless_complete_approval_is_explicit():
+    grammar = "CHALLENGE(FORBID(CAPTURE(T)))"
+    unapproved, report = import_annotations(_empty(), [{"import_id": "plain", "challenge_id": "CH000003",
+        "grammar": grammar}], batch_id="plain-batch")
+    assert report["invalid_count"] == 0
+    assert unapproved.annotations[0]["review_status"] == "machine_checked"
+    assert unapproved.annotations[0]["human_reviewed"] is False
+
+    approved_row = {"import_id": "reviewed", "challenge_id": "CH000003", "grammar": grammar,
+        "review_status": "approved", "human_reviewed": True, "reviewer": "mimhoff",
+        "approved_at": "2026-11-17T12:00:00-05:00", "approval_id": "approval-reviewed",
+        "text_sha256": text_hash("A"), "grammar_sha256": text_hash(grammar)}
+    approved, approved_report = import_annotations(_empty(), [approved_row], batch_id="reviewed-batch")
+    annotation = approved.annotations[0]
+    assert approved_report["invalid_count"] == 0
+    assert annotation["provenance"] == "agent_annotation"
+    assert annotation["human_reviewed"] is True and annotation["review_status"] == "approved"
+    assert annotation["reviewer"] == "mimhoff"
+    assert approved.annotation_reviews[0]["annotation_id"] == annotation["annotation_id"]
+    assert approved.examples[0]["annotation_id"] == annotation["annotation_id"]
+
+
+def test_approved_import_rejects_partial_or_mismatched_review_metadata():
+    grammar = "CHALLENGE(FORBID(CAPTURE(T)))"
+    partial = {"import_id": "partial", "challenge_id": "CH000003", "grammar": grammar,
+               "human_reviewed": True}
+    _, partial_report = import_annotations(_empty(), [partial], batch_id="reviewed")
+    assert partial_report["invalid_count"] == 1
+    mismatched = {"import_id": "stale", "challenge_id": "CH000003", "grammar": grammar,
+        "review_status": "approved", "human_reviewed": True, "reviewer": "mimhoff",
+        "approved_at": "2026-11-17T12:00:00-05:00", "approval_id": "approval-stale",
+        "text_sha256": "wrong", "grammar_sha256": text_hash(grammar)}
+    _, stale_report = import_annotations(_empty(), [mismatched], batch_id="reviewed")
+    assert stale_report["invalid_count"] == 1

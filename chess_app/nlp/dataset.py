@@ -97,8 +97,13 @@ def validate_example(row: Any) -> dict:
         if row.get("annotation_origin") not in {"collected", "user_attachment", "user_table"}:
             raise ValueError("Human annotations require preserved annotation origin")
     elif row["provenance"] == "agent_annotation":
-        if row["review_status"] not in {"machine_checked", "needs_review"} or row.get("human_reviewed") is not False:
-            raise ValueError("Agent labels must remain machine_checked/needs_review and not human reviewed")
+        if row["review_status"] == "approved":
+            if row.get("human_reviewed") is not True:
+                raise ValueError("Approved agent labels require explicit human review")
+            if not isinstance(row.get("reviewer"), str) or not row["reviewer"].strip():
+                raise ValueError("Approved agent labels require a named reviewer")
+        elif row["review_status"] not in {"machine_checked", "needs_review"} or row.get("human_reviewed") is not False:
+            raise ValueError("Unapproved agent labels must remain machine_checked/needs_review")
         if not isinstance(row.get("annotator"), str) or not row["annotator"].strip():
             raise ValueError("Agent labels require a named AI annotator")
         if row.get("annotation_origin") not in {"collected", "user_attachment", "user_table", "agent_paraphrase"}:
@@ -133,7 +138,9 @@ def validate_example(row: Any) -> dict:
     if target.status == "translated":
         synthetic = row["provenance"] in {"deterministic_synthetic", "external_paraphrase"}
         unverified_draft = row["provenance"] in {"human_annotation", "agent_annotation"} and row["review_status"] == "needs_review"
-        if not synthetic and row["provenance"] != "human_annotation" and not unverified_draft and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
+        if (not synthetic and row["provenance"] != "human_annotation" and not unverified_draft
+                and row.get("human_reviewed") is not True
+                and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}):
             raise ValueError("Translated labels require both violating and allowed fixtures")
         if (row["provenance"] == "human_annotation" or unverified_draft) and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
             raise ValueError("When draft/human annotations include fixtures, both violating and allowed cases are required")

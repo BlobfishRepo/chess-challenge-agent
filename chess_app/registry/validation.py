@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +22,7 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
     errors: list[str] = []; warnings: list[str] = []
     collections = ((snapshot.challenges, "challenge_id"), (snapshot.text_variants, "text_variant_id"),
                    (snapshot.annotations, "annotation_id"), (snapshot.examples, "example_id"),
+                   (snapshot.annotation_reviews, "review_id"),
                    (snapshot.datasets, "dataset_id"), (snapshot.runs, "run_id"),
                    (snapshot.artifacts, "artifact_id"))
     for rows, key in collections:
@@ -84,8 +86,13 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
                 errors.append(f"{aid}: revision_number must be at least 2")
             elif prior is not None and row["revision_number"] != int(prior.get("revision_number") or 1) + 1:
                 errors.append(f"{aid}: revision_number does not follow {supersedes}")
-        if row.get("human_reviewed") is True and not str(row.get("reviewer") or "").strip():
-            errors.append(f"{aid}: human-reviewed annotation requires a reviewer")
+        if row.get("human_reviewed") is True:
+            if row.get("review_status") != "approved":
+                errors.append(f"{aid}: human-reviewed annotation must be approved")
+            if not str(row.get("reviewer") or "").strip():
+                errors.append(f"{aid}: human-reviewed annotation requires a reviewer")
+        elif row.get("review_status") == "approved":
+            errors.append(f"{aid}: approved annotation must be human-reviewed")
     explicit_active: dict[tuple[Any, Any], list[str]] = defaultdict(list)
     for row in snapshot.annotations:
         if row.get("annotation_state") == "active":
@@ -101,6 +108,32 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
                 break
             seen.add(aid)
             current = annotations.get(current["supersedes_annotation_id"], {})
+    approval_ids: set[str] = set()
+    approved_annotations: set[str] = set()
+    for row in snapshot.annotation_reviews:
+        rid, approval_id, aid = (row.get(k) for k in ("review_id", "approval_id", "annotation_id"))
+        if not isinstance(approval_id, str) or not approval_id.strip():
+            errors.append(f"{rid}: approval_id is required")
+        elif approval_id in approval_ids: errors.append(f"duplicate approval_id: {approval_id}")
+        else: approval_ids.add(approval_id)
+        annotation = annotations.get(aid)
+        if annotation is None: errors.append(f"{rid}: missing annotation {aid}"); continue
+        if row.get("decision") != "approved": errors.append(f"{rid}: unsupported review decision")
+        if aid in approved_annotations: errors.append(f"{aid}: multiple approval records")
+        approved_annotations.add(aid)
+        if annotation.get("human_reviewed") is not True or annotation.get("review_status") != "approved":
+            errors.append(f"{rid}: annotation {aid} is not marked approved")
+        if annotation.get("reviewer") != row.get("reviewer") or not str(row.get("reviewer") or "").strip():
+            errors.append(f"{rid}: reviewer does not match annotation {aid}")
+        try:
+            timestamp = str(row.get("approved_at") or "").replace("Z", "+00:00")
+            if datetime.fromisoformat(timestamp).tzinfo is None: raise ValueError
+        except ValueError: errors.append(f"{rid}: approved_at must be a timezone-aware ISO timestamp")
+        variant = variants.get(annotation.get("text_variant_id"), {})
+        if row.get("text_sha256") != text_hash(variant.get("text", "")):
+            errors.append(f"{rid}: reviewed text hash mismatch")
+        if row.get("grammar_sha256") != text_hash(annotation.get("grammar", "")):
+            errors.append(f"{rid}: reviewed grammar hash mismatch")
     for row in snapshot.examples:
         eid, cid, vid, aid = (row.get(k) for k in ("example_id", "challenge_id", "text_variant_id", "annotation_id"))
         if cid not in challenges: errors.append(f"{eid}: missing challenge {cid}")
@@ -135,5 +168,6 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
             "counts": {"challenges": len(snapshot.challenges), "root_challenges": sum(r.get("parent_id") is None for r in snapshot.challenges),
                        "derived_challenges": sum(r.get("parent_id") is not None for r in snapshot.challenges),
                        "text_variants": len(snapshot.text_variants), "annotations": len(snapshot.annotations),
+                       "annotation_reviews": len(snapshot.annotation_reviews),
                        "training_examples": len(snapshot.examples), "datasets": len(snapshot.datasets),
                        "runs": len(snapshot.runs), "artifacts": len(snapshot.artifacts)}}

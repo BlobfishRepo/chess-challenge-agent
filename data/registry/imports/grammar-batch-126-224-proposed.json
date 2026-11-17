@@ -1,0 +1,406 @@
+[
+  {
+    "import_id": "grammar-batch-126-224-CH000129",
+    "challenge_id": "CH000129",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),CAPTURED_TYPE(T)))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval.",
+    "replaces": "AN000124"
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000134",
+    "challenge_id": "CH000134",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval.",
+    "replaces": "AN000129"
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000147",
+    "challenge_id": "CH000147",
+    "status": "unsupported",
+    "reason": "The source is descriptive episode narration, not an objective chess constraint."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000161",
+    "challenge_id": "CH000161",
+    "status": "ambiguous",
+    "reason": "A continuous post-move queen-adjacency invariant fails immediately from the standard position, while restricting only queen moves would silently weaken the source; no activation point is specified."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000162",
+    "challenge_id": "CH000162",
+    "status": "unsupported",
+    "reason": "Requires persistent piece identity and unlocking state tied to pawn captures and original files."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000163",
+    "challenge_id": "CH000163",
+    "grammar": "CHALLENGE()",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000164",
+    "challenge_id": "CH000164",
+    "status": "unsupported",
+    "reason": "Requires detecting qualifying legal moves and an obligation to remove a defense relationship."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000165",
+    "challenge_id": "CH000165",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),NEQ(TYPE(MAN(T)),CAPTURED_TYPE(T)))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000166",
+    "challenge_id": "CH000166",
+    "status": "unsupported",
+    "reason": "Requires player-color/orientation predicates to define each side of the halfway line."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000167",
+    "challenge_id": "CH000167",
+    "status": "unsupported",
+    "reason": "Requires legal-move enumeration."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000168",
+    "challenge_id": "CH000168",
+    "status": "unsupported",
+    "reason": "Requires external or subjective lying behavior."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000169",
+    "challenge_id": "CH000169",
+    "status": "unsupported",
+    "reason": "Requires piece ownership color predicates distinct from SELF/OPP."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000170",
+    "challenge_id": "CH000170",
+    "status": "unsupported",
+    "reason": "Requires persistent individual-piece identity and crossing history."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000171",
+    "challenge_id": "CH000171",
+    "status": "unsupported",
+    "reason": "Requires player-color orientation for upward/away-from-home-rank and block-local SELF-turn lift tracking."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000172",
+    "challenge_id": "CH000172",
+    "status": "unsupported",
+    "reason": "Requires external engine accuracy evaluation."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000173",
+    "challenge_id": "CH000173",
+    "status": "unsupported",
+    "reason": "Requires player-color/orientation predicates for opponent territory."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000174",
+    "challenge_id": "CH000174",
+    "status": "unsupported",
+    "reason": "Requires persistent individual-piece movement history."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000175",
+    "challenge_id": "CH000175",
+    "status": "unsupported",
+    "reason": "Cannot retrieve the most recent bishop move matching a predicate."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000176",
+    "challenge_id": "CH000176",
+    "status": "unsupported",
+    "reason": "Requires legal-move availability to determine whether a king move exists."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000177",
+    "challenge_id": "CH000177",
+    "status": "unsupported",
+    "reason": "The preferred top/bottom interpretation requires SELF home-side orientation and a starting half unavailable from the runtime."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000178",
+    "challenge_id": "CH000178",
+    "status": "unsupported",
+    "reason": "Pairwise rank/file checks are possible, but raw pairwise diagonal alignment is unavailable."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000179",
+    "challenge_id": "CH000179",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CHECK(T)))),NEQ(TYPE(MAN(T)),KING))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000180",
+    "challenge_id": "CH000180",
+    "status": "unsupported",
+    "reason": "Requires external engine move-quality evaluation."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000181",
+    "challenge_id": "CH000181",
+    "status": "unsupported",
+    "reason": "ATTACKED cannot identify a specific bishop-to-pawn attack relationship."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000182",
+    "challenge_id": "CH000182",
+    "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000183",
+    "challenge_id": "CH000183",
+    "status": "unsupported",
+    "reason": "Requires counting eight historical pawn-to-queen promotion events; a derived end-state variant is proposed separately."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000184",
+    "challenge_id": "CH000184",
+    "status": "unsupported",
+    "reason": "Subjective strategy/draw intent is not an objective runtime predicate."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000185",
+    "challenge_id": "CH000185",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),LT(DISTANCE(FROM(T),TO(T)),3))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000186",
+    "challenge_id": "CH000186",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),AND(NEQ(FILE(TO(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))),NEQ(RANK(TO(T)),RANK(TO(PREVIOUS_TURN(T,OPP))))))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000187",
+    "challenge_id": "CH000187",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),AT_END(EQ(COUNT_MANS(OPP,ALL),1)))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000188",
+    "challenge_id": "CH000188",
+    "status": "unsupported",
+    "reason": "Opening-principle compliance is subjective and external."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000189",
+    "challenge_id": "CH000189",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),GT(DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP))),3))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000190",
+    "challenge_id": "CH000190",
+    "status": "unsupported",
+    "reason": "The original geometric mirroring operation and axis are unavailable; explicit derived variants are handled separately."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000191",
+    "challenge_id": "CH000191",
+    "grammar": "CHALLENGE(FORBID(OR(NOT(EXISTS(k,MANS(SELF,KING),EXISTS(q,MANS(SELF,QUEEN),EQ(DISTANCE(SQUARE(k),SQUARE(q)),1)))),EXISTS(p,MANS(SELF,PAWN),NOT(EXISTS(o,MANS(SELF,PAWN),AND(NEQ(SQUARE(p),SQUARE(o)),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1))))))))",
+    "notes": "Validated under the settled interpretation: king and queen adjacent; every remaining SELF pawn has at least one distinct adjacent SELF pawn. Pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000192",
+    "challenge_id": "CH000192",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000193",
+    "challenge_id": "CH000193",
+    "status": "unsupported",
+    "reason": "Requires a nonstandard change of piece type."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000194",
+    "challenge_id": "CH000194",
+    "grammar": "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,PAWN),EXISTS(o,MANS(OPP,PAWN),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1)))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000195",
+    "challenge_id": "CH000195",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),1))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000196",
+    "challenge_id": "CH000196",
+    "status": "unsupported",
+    "reason": "Requires the captured target pre-move and its attack relationships or qualifying legal-move availability."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000197",
+    "challenge_id": "CH000197",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KING),EXISTS(k,MANS(SELF,KING),LTE(DISTANCE(TO(T),SQUARE(k)),DISTANCE(FROM(T),SQUARE(k)))))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000198",
+    "challenge_id": "CH000198",
+    "status": "unsupported",
+    "reason": "Requires selecting the most extended enemy unit from the current board."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000199",
+    "challenge_id": "CH000199",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(DELTA_FILE(T),0))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000200",
+    "challenge_id": "CH000200",
+    "grammar": "CHALLENGE(FORBID(EXISTS(n,MANS(SELF,KNIGHT),NOT(EXISTS(m,MANS(SELF,PIECE),AND(NEQ(SQUARE(n),SQUARE(m)),EQ(DISTANCE(SQUARE(n),SQUARE(m)),1)))))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000201",
+    "challenge_id": "CH000201",
+    "status": "unsupported",
+    "reason": "Requires attack relationship enumeration, material comparison, and qualifying legal-move availability."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000202",
+    "challenge_id": "CH000202",
+    "status": "unsupported",
+    "reason": "Requires material valuation and a lose-as-objective final state."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000203",
+    "challenge_id": "CH000203",
+    "status": "unsupported",
+    "reason": "Requires persistent identity history for every nonpawn piece."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000204",
+    "challenge_id": "CH000204",
+    "status": "unsupported",
+    "reason": "Requires blocker and legal-move relationship enumeration."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000205",
+    "challenge_id": "CH000205",
+    "status": "unsupported",
+    "reason": "Requires original-square attributes and a specific bishop line-of-sight relationship."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000206",
+    "challenge_id": "CH000206",
+    "status": "unsupported",
+    "reason": "Requires persistent capturer identity and return-to-origin history."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000207",
+    "challenge_id": "CH000207",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000208",
+    "challenge_id": "CH000208",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FILE(FROM(T)),FILE(FROM(PREVIOUS_TURN(T,SELF)))))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000209",
+    "challenge_id": "CH000209",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000210",
+    "challenge_id": "CH000210",
+    "status": "unsupported",
+    "reason": "Friendly attacks are represented as defense, not CHECK, and no challenge activation turn is specified."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000211",
+    "challenge_id": "CH000211",
+    "status": "unsupported",
+    "reason": "Requires legal-move availability and a player-relative behind relationship."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000212",
+    "challenge_id": "CH000212",
+    "status": "unsupported",
+    "reason": "The captured unit square is unavailable after capture; en passant differs from TO(T)."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000213",
+    "challenge_id": "CH000213",
+    "status": "unsupported",
+    "reason": "Requires persistent identity for the named original pawns and their history."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000214",
+    "challenge_id": "CH000214",
+    "status": "unsupported",
+    "reason": "Requires persistent identity for named original pawns."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000215",
+    "challenge_id": "CH000215",
+    "status": "unsupported",
+    "reason": "Raw pairwise diagonal alignment through blockers is unavailable."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000216",
+    "challenge_id": "CH000216",
+    "status": "unsupported",
+    "reason": "The captured unit pre-move square is unavailable for en passant."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000217",
+    "challenge_id": "CH000217",
+    "grammar": "CHALLENGE(AT_END(EQ(COUNT_MANS(SELF,PAWN),0)))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000218",
+    "challenge_id": "CH000218",
+    "status": "unsupported",
+    "reason": "Requires external quotation behavior."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000219",
+    "challenge_id": "CH000219",
+    "status": "unsupported",
+    "reason": "Requires persistent identity and historical holiness state."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000220",
+    "challenge_id": "CH000220",
+    "grammar": "CHALLENGE(FORBID(CAPTURE(T)))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000221",
+    "challenge_id": "CH000221",
+    "status": "unsupported",
+    "reason": "Requires target capture history and persistent identity."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000222",
+    "challenge_id": "CH000222",
+    "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),LT(DISTANCE(TO(T),TO(PREVIOUS_TURN(T,OPP))),DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP)))))))",
+    "notes": "Validated Grammar v1.1.0 candidate; pending human approval."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000223",
+    "challenge_id": "CH000223",
+    "status": "unsupported",
+    "reason": "Requires persistent individual-piece contact history."
+  },
+  {
+    "import_id": "grammar-batch-126-224-CH000224",
+    "challenge_id": "CH000224",
+    "status": "unsupported",
+    "reason": "Requires queued death-square obligations, persistent history, and a check counter."
+  }
+]

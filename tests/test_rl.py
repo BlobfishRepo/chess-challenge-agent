@@ -91,7 +91,8 @@ def test_reward_machine_progress_is_observed_and_rule_capacity_is_explicit():
     game.submit_move("e2e4")
     after = encode_observation(game.snapshot())
     assert not np.array_equal(before["reward_machine"], after["reward_machine"])
-    assert before["rm_global"][3] == 0 and after["reward_machine"][0, 13] == pytest.approx(.5)
+    assert before["rm_global"][3] == 1 and after["rm_global"][3] == 1
+    assert after["reward_machine"][0, 13] == pytest.approx(.5)
     rules = ",".join("FORBID(CAPTURE(T))" for _ in range(MAX_REWARD_MACHINE_RULES + 1))
     with pytest.raises(ValueError, match="at most"):
         ChallengeSpec("too_many", f"CHALLENGE({rules})")

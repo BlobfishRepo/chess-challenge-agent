@@ -50,6 +50,53 @@ python nlp_data/main.py import-translations path/to/batch.json --batch-id batch-
 Identical reimports are no-ops. A correction uses a new `import_id` and
 `"replaces":"AN000123"`; the previous annotation remains as superseded history.
 
+Imports remain unapproved by default (`machine_checked`, `human_reviewed:
+false`). An explicitly reviewed import may include the complete approval bundle
+shown below; partial review metadata is rejected. Agent-generated provenance is
+preserved even after human approval.
+
+## Human review exports and approvals
+
+Create a grouped, uploadable review artifact without changing the registry:
+
+```powershell
+python nlp_data/main.py export-review --output data/registry/exports/grammar-v1.1-human-review.json
+```
+
+After reviewing it, prepare a JSON or JSONL approval manifest containing only
+the annotation IDs actually approved. Hashes must be copied from each exported
+record's `review_hashes` object so stale text or grammar cannot be approved:
+
+```json
+[
+  {
+    "approval_id": "grammar-review-01-AN000123",
+    "annotation_id": "AN000123",
+    "reviewer": "mimhoff",
+    "approved_at": "2026-11-17T15:30:00-05:00",
+    "text_sha256": "...",
+    "grammar_sha256": "..."
+  }
+]
+```
+
+Always dry-run first. Application is atomic: one stale, superseded, invalid, or
+mismatched entry prevents the entire manifest from being written.
+
+```powershell
+python nlp_data/main.py approve-annotations approvals.json --batch-id grammar-review-01
+python nlp_data/main.py approve-annotations approvals.json --batch-id grammar-review-01 --apply
+```
+
+Applied approvals update review metadata in place and append an immutable audit
+row to `data/registry/annotation_reviews.jsonl`. They do not change annotation
+provenance, training-example links, or registered dataset releases.
+
+For a newly imported annotation, the same fields plus
+`"review_status":"approved"` and `"human_reviewed":true` may be supplied in its
+translation row. Approval is never inferred from parse success or from agent
+generation.
+
 ## External paraphrases
 
 Paraphrase batches contain `import_id`, `challenge_id`, and `text`. The importer

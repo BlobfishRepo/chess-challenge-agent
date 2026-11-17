@@ -23,6 +23,8 @@ class RegistryPaths:
     @property
     def annotations(self) -> Path: return self.root / "annotations.jsonl"
     @property
+    def annotation_reviews(self) -> Path: return self.root / "annotation_reviews.jsonl"
+    @property
     def examples(self) -> Path: return self.root / "training_examples.jsonl"
     @property
     def legacy_ids(self) -> Path: return self.root / "legacy_ids.jsonl"
@@ -46,6 +48,7 @@ class RegistrySnapshot:
     datasets: list[dict[str, Any]] = field(default_factory=list)
     runs: list[dict[str, Any]] = field(default_factory=list)
     artifacts: list[dict[str, Any]] = field(default_factory=list)
+    annotation_reviews: list[dict[str, Any]] = field(default_factory=list)
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -85,7 +88,8 @@ def load_registry(root: Path) -> RegistrySnapshot:
         challenges=read_jsonl(paths.challenges), text_variants=read_jsonl(paths.text_variants),
         annotations=read_jsonl(paths.annotations), examples=read_jsonl(paths.examples),
         legacy_ids=read_jsonl(paths.legacy_ids), datasets=read_jsonl(paths.datasets),
-        runs=read_jsonl(paths.runs), artifacts=read_jsonl(paths.artifacts))
+        runs=read_jsonl(paths.runs), artifacts=read_jsonl(paths.artifacts),
+        annotation_reviews=read_jsonl(paths.annotation_reviews))
 
 
 def write_registry(root: Path, snapshot: RegistrySnapshot) -> dict[str, str]:
@@ -94,6 +98,7 @@ def write_registry(root: Path, snapshot: RegistrySnapshot) -> dict[str, str]:
         "challenges": write_jsonl_atomic(paths.challenges, snapshot.challenges),
         "text_variants": write_jsonl_atomic(paths.text_variants, snapshot.text_variants),
         "annotations": write_jsonl_atomic(paths.annotations, snapshot.annotations),
+        "annotation_reviews": write_jsonl_atomic(paths.annotation_reviews, snapshot.annotation_reviews),
         "training_examples": write_jsonl_atomic(paths.examples, snapshot.examples),
         "legacy_ids": write_jsonl_atomic(paths.legacy_ids, snapshot.legacy_ids),
         "datasets": write_jsonl_atomic(paths.datasets, snapshot.datasets),

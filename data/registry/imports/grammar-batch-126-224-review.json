@@ -1,0 +1,683 @@
+{
+  "artifact": "grammar_batch_human_validation_v1",
+  "batch_id": "grammar-batch-126-224",
+  "registry_mutated": false,
+  "human_approval_applied": false,
+  "counts": {
+    "new_exact_ready": 23,
+    "retained_existing_approved": 7,
+    "derived_ready": 3,
+    "unsupported_or_ambiguous": 68,
+    "import_payload_rows": 67
+  },
+  "retained_existing_approved": [
+    "CH000127",
+    "CH000131",
+    "CH000133",
+    "CH000139",
+    "CH000140",
+    "CH000143",
+    "CH000156"
+  ],
+  "exact_translations_ready_for_approval": [
+    {
+      "challenge_id": "CH000129",
+      "original_text": "You and your opponent cannot capture a piece, or pawn, with the same kind of piece, or pawn.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),CAPTURED_TYPE(T)))))",
+      "material_assumptions": [
+        "Applies to both players; piece type is the mover pre-promotion type and captured type."
+      ]
+    },
+    {
+      "challenge_id": "CH000134",
+      "original_text": "Chess, but queens are always protected. You cannot take your opponent's queen, or lose your own queen.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "material_assumptions": [
+        "Queens always protected is enforced as no queen capture by either player."
+      ]
+    },
+    {
+      "challenge_id": "CH000163",
+      "original_text": "Chess, but it's normal chess.",
+      "grammar": "CHALLENGE()",
+      "material_assumptions": [
+        "No additional constraints."
+      ]
+    },
+    {
+      "challenge_id": "CH000165",
+      "original_text": "Chess, but you, and your opponent, can only kill a piece with that same exact piece. Pawns as well.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),NEQ(TYPE(MAN(T)),CAPTURED_TYPE(T)))))",
+      "material_assumptions": [
+        "Applies to both players; every capture must match mover and captured piece type."
+      ]
+    },
+    {
+      "challenge_id": "CH000179",
+      "original_text": "You move your king until you're put in check.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CHECK(T)))),NEQ(TYPE(MAN(T)),KING))))",
+      "material_assumptions": [
+        "An opponent CHECK event permanently ends the king-only phase."
+      ]
+    },
+    {
+      "challenge_id": "CH000182",
+      "original_text": "Chess, but you move your king every time your opponent moves his pawn.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))",
+      "material_assumptions": [
+        "WHEN applies the king-move obligation to SELF next turn."
+      ]
+    },
+    {
+      "challenge_id": "CH000185",
+      "original_text": "Chess, but you are Robin Hood. You can only take a piece, or pawn, if it is three tiles away, or further.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),LT(DISTANCE(FROM(T),TO(T)),3))))",
+      "material_assumptions": [
+        "Tile distance is Chebyshev distance."
+      ]
+    },
+    {
+      "challenge_id": "CH000186",
+      "original_text": "Every move you make must share a letter, or number, with the previous move.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),AND(NEQ(FILE(TO(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))),NEQ(RANK(TO(T)),RANK(TO(PREVIOUS_TURN(T,OPP))))))))",
+      "material_assumptions": [
+        "Letter/number means the destination file or rank shared with the immediately preceding OPP destination."
+      ]
+    },
+    {
+      "challenge_id": "CH000187",
+      "original_text": "Chess, but it's a decisive victory. You must not lose even a single piece, or pawn, and you must take every piece, and pawn, your opponent has.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),AT_END(EQ(COUNT_MANS(OPP,ALL),1)))",
+      "material_assumptions": [
+        "All opponent material means ALL units except the legally uncapturable king; any OPP capture violates SELF material preservation."
+      ]
+    },
+    {
+      "challenge_id": "CH000189",
+      "original_text": "Chess, but you have tunnel vision. You may only move the pieces, or pawns, that are currently within a 3 tile range from what your opponent just moved.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),GT(DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP))),3))))",
+      "material_assumptions": [
+        "Range is measured from the moving unit pre-move square to the last OPP destination."
+      ]
+    },
+    {
+      "challenge_id": "CH000191",
+      "original_text": "Chess, but the royal couple and peasants must stay together. The king and queen always have to be touching, and all the pawns also always have to be touching.",
+      "grammar": "CHALLENGE(FORBID(OR(NOT(EXISTS(k,MANS(SELF,KING),EXISTS(q,MANS(SELF,QUEEN),EQ(DISTANCE(SQUARE(k),SQUARE(q)),1)))),EXISTS(p,MANS(SELF,PAWN),NOT(EXISTS(o,MANS(SELF,PAWN),AND(NEQ(SQUARE(p),SQUARE(o)),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1))))))))",
+      "material_assumptions": [
+        "Continuous post-move invariant; each remaining SELF pawn needs at least one distinct adjacent SELF pawn."
+      ]
+    },
+    {
+      "challenge_id": "CH000192",
+      "original_text": "Chess, but you move to dark squares on odd moves, or move to light squares on even moves.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))",
+      "material_assumptions": [
+        "Odd/even counts SELF turns; square color is destination color."
+      ]
+    },
+    {
+      "challenge_id": "CH000194",
+      "original_text": "Chess, but your pawns are not allowed to touch any of your opponent's pawns.",
+      "grammar": "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,PAWN),EXISTS(o,MANS(OPP,PAWN),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1)))))",
+      "material_assumptions": [
+        "Continuous post-move invariant over current pawns."
+      ]
+    },
+    {
+      "challenge_id": "CH000195",
+      "original_text": "Chess, but you can only move pieces, and pawns, one square at a time.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "material_assumptions": [
+        "One square uses Chebyshev distance."
+      ]
+    },
+    {
+      "challenge_id": "CH000197",
+      "original_text": "Chess, but your king is stinky. You can only move your pieces, and pawns, further away from him.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KING),EXISTS(k,MANS(SELF,KING),LTE(DISTANCE(TO(T),SQUARE(k)),DISTANCE(FROM(T),SQUARE(k)))))))",
+      "material_assumptions": [
+        "The stinky king itself is exempt; other SELF units must strictly increase distance from the current king."
+      ]
+    },
+    {
+      "challenge_id": "CH000199",
+      "original_text": "Chess, but your pieces, and pawns, are always right. You cannot move them leftward.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(DELTA_FILE(T),0))))",
+      "material_assumptions": [
+        "Leftward uses absolute board coordinates, decreasing file."
+      ]
+    },
+    {
+      "challenge_id": "CH000200",
+      "original_text": "Chess, but you have wild horses. Another piece, not pawn, must always be touching your horses.",
+      "grammar": "CHALLENGE(FORBID(EXISTS(n,MANS(SELF,KNIGHT),NOT(EXISTS(m,MANS(SELF,PIECE),AND(NEQ(SQUARE(n),SQUARE(m)),EQ(DISTANCE(SQUARE(n),SQUARE(m)),1)))))))",
+      "material_assumptions": [
+        "Continuous post-move invariant; every remaining SELF knight needs a distinct adjacent SELF nonpawn."
+      ]
+    },
+    {
+      "challenge_id": "CH000207",
+      "original_text": "Chess, but your pieces need glasses. They can only capture if the target is right next to them.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "material_assumptions": [
+        "Adjacent means Chebyshev distance 1."
+      ]
+    },
+    {
+      "challenge_id": "CH000208",
+      "original_text": "Chess, but you must commit to a file for two turns. Only pieces and pawns that are currently inside that file can be moved.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FILE(FROM(T)),FILE(FROM(PREVIOUS_TURN(T,SELF)))))))",
+      "material_assumptions": [
+        "Pairs are SELF turns (1,2), (3,4), etc.; both moves originate from the selected file."
+      ]
+    },
+    {
+      "challenge_id": "CH000209",
+      "original_text": "Chess, but the only piece, or pawn, you can take is the piece, or pawn, your opponent just moved.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))",
+      "material_assumptions": [
+        "Ordinary captures match the last OPP destination; legal en passant is explicitly allowed because it captures the last-moved pawn off TO(T)."
+      ]
+    },
+    {
+      "challenge_id": "CH000217",
+      "original_text": "All of your pawns must die before the game ends.",
+      "grammar": "CHALLENGE(AT_END(EQ(COUNT_MANS(SELF,PAWN),0)))",
+      "material_assumptions": [
+        "AT_END is checked on a SELF win; promotions count as pawns gone."
+      ]
+    },
+    {
+      "challenge_id": "CH000220",
+      "original_text": "It's American Independence Day. No pieces or pawns can die on such a happy day.",
+      "grammar": "CHALLENGE(FORBID(CAPTURE(T)))",
+      "material_assumptions": [
+        "No captures by either player."
+      ]
+    },
+    {
+      "challenge_id": "CH000222",
+      "original_text": "Every time your opponent moves their queen, you move your king closer to their queen.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),LT(DISTANCE(TO(T),TO(PREVIOUS_TURN(T,OPP))),DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP)))))))",
+      "material_assumptions": [
+        "The next SELF turn must move the king strictly closer to the moved queen’s destination."
+      ]
+    }
+  ],
+  "derived_variants_ready_for_approval": [
+    {
+      "root_challenge_id": "CH000183",
+      "proposed_challenge_id": "CH000183-0001",
+      "original_text": "You need to promote all 8 pawns to queens before you can checkmate.",
+      "derived_text": "You must have at least eight queens remaining on the board when you win.",
+      "grammar": "CHALLENGE(AT_END(GTE(COUNT_MANS(SELF,QUEEN),8)))",
+      "reason": "The runtime can count surviving queens but cannot prove eight historical pawn promotions."
+    },
+    {
+      "root_challenge_id": "CH000177",
+      "proposed_challenge_id": "CH000177-0001",
+      "original_text": "You can only use half of the board, every 5 moves you switch to the other half.",
+      "derived_text": "On SELF turns 1 through 5, every move must start and end on files A through D. On SELF turns 6 through 10, every move must start and end on files E through H. Continue alternating these left and right halves every five SELF turns.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(LT(MOD(SUB(PLAYER_TURN_NUMBER(T),1),10),5),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H))),AND(GTE(MOD(SUB(PLAYER_TURN_NUMBER(T),1),10),5),OR(EQ(FILE(FROM(T)),A),EQ(FILE(FROM(T)),B),EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))))",
+      "reason": "The original top/bottom interpretation needs player orientation; this variant fixes absolute left/right halves and exact phase boundaries."
+    },
+    {
+      "root_challenge_id": "CH000190",
+      "proposed_challenge_id": "CH000190-0001",
+      "original_text": "You have to mirror your opponent, every 3 moves.",
+      "derived_text": "On every third SELF turn, move the same piece type that the opponent moved on the immediately preceding turn.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),3),0),DEFINED(PREVIOUS_TURN(T,OPP)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))))))",
+      "reason": "Geometric mirroring is unavailable, but an explicitly type-matching variant is enforceable."
+    }
+  ],
+  "unsupported_challenges": [
+    {
+      "challenge_id": "CH000126",
+      "original_text": "Chess, but your opponent's pawns caught covid. If a piece, or pawn, is next to a pawn, it can't move anymore.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires the pre-move board and adjacency to infectious OPP pawns."
+    },
+    {
+      "challenge_id": "CH000128",
+      "original_text": "You can't take the unprotected pieces and pawns.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires the target’s pre-capture defense state."
+    },
+    {
+      "challenge_id": "CH000130",
+      "original_text": "Your queen is blind: make sure she doesn't see any of your opponent's pieces, or pawns.",
+      "classification": "unsupported",
+      "technical_limitation": "Cannot identify attacks specifically made by a queen."
+    },
+    {
+      "challenge_id": "CH000132",
+      "original_text": "If your pawn can move, it has to.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires legal pawn-move enumeration."
+    },
+    {
+      "challenge_id": "CH000135",
+      "original_text": "Every third move has to be a blunder, according to Stockfish.",
+      "classification": "unsupported",
+      "technical_limitation": "No exact Grammar v1.1.0 representation was established."
+    },
+    {
+      "challenge_id": "CH000136",
+      "original_text": "If any piece or pawn is attacked from its back, you lose.",
+      "classification": "unsupported",
+      "technical_limitation": "Cannot identify attacker direction relative to the attacked piece color."
+    },
+    {
+      "challenge_id": "CH000137",
+      "original_text": "You blunder your queen every time your opponent blunders a piece, not pawn.",
+      "classification": "unsupported",
+      "technical_limitation": "No exact Grammar v1.1.0 representation was established."
+    },
+    {
+      "challenge_id": "CH000138",
+      "original_text": "If you can blunder a pawn, you have to.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires engine blunder classification and legal-move availability."
+    },
+    {
+      "challenge_id": "CH000141",
+      "original_text": "You cannot capture a piece, or pawn, unless it has captured a piece, or pawn, of yours.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent target identity and capture history."
+    },
+    {
+      "challenge_id": "CH000142",
+      "original_text": "Valentine chess, if you can feed your opponent's queen with a piece, or pawn, you have to. You cannot take your opponent's queen.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires qualifying legal-move availability."
+    },
+    {
+      "challenge_id": "CH000144",
+      "original_text": "Chess, but open files and half-open files paralyze any pieces, and pawns, on that same file.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires pre-move open/half-open file occupancy queries."
+    },
+    {
+      "challenge_id": "CH000145",
+      "original_text": "The enemy queen is an ice queen. All of your pieces, or pawns, in the line of sight of the queen cannot move.",
+      "classification": "unsupported",
+      "technical_limitation": "Cannot identify line of sight from the specific enemy queen."
+    },
+    {
+      "challenge_id": "CH000146",
+      "original_text": "Your king is a commander. You can only move something if your king can see it.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires a specific king-to-mover attack relationship and legal availability."
+    },
+    {
+      "challenge_id": "CH000147",
+      "original_text": "Men and women, my name is Detective Simp, and welcome to episode 2 of Fake the Elo. The rules are simple, I play against a discord member, he'll try his best to hide his elo, and I'll take a guess for his elo.",
+      "classification": "unsupported",
+      "technical_limitation": "The source is descriptive episode narration, not an objective chess constraint."
+    },
+    {
+      "challenge_id": "CH000148",
+      "original_text": "Your queen has to stay next to an opponent's piece. Not pawn. Mission starts on move 5.",
+      "classification": "unsupported",
+      "technical_limitation": "A continuous invariant can be activated at SELF move 5, but the original queen cannot be tracked through capture/promotion; move-only enforcement would weaken the source."
+    },
+    {
+      "challenge_id": "CH000149",
+      "original_text": "If a protected piece, not pawn, dies, all of its protectors also have to die, as soon as possible. Only applies to your own pieces.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent protector identity and future death obligations."
+    },
+    {
+      "challenge_id": "CH000151",
+      "original_text": "Chess, but if your queen gets forked, the video ends.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires counting attackers participating in a queen fork."
+    },
+    {
+      "challenge_id": "CH000152",
+      "original_text": "You do not let your opponent enter your half of the board.",
+      "classification": "unsupported",
+      "technical_limitation": "SELF half-board orientation is unavailable."
+    },
+    {
+      "challenge_id": "CH000153",
+      "original_text": "You must stat ein chat what your next move will be before taking your current move.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires external chat behavior."
+    },
+    {
+      "challenge_id": "CH000154",
+      "original_text": "If your opponent blunders a piece, not pawn, you have to undo your last move. Does not apply to the king.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires engine blunder classification and undoing history."
+    },
+    {
+      "challenge_id": "CH000155",
+      "original_text": "Any of your pieces, or pawns, who capture an enemy piece, or pawn, become heroes. If a hero dies, you lose.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent hero identity and capture history."
+    },
+    {
+      "challenge_id": "CH000157",
+      "original_text": "Bishops must never see the same square.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires comparing the attacked-square sets of bishops."
+    },
+    {
+      "challenge_id": "CH000158",
+      "original_text": "You haev to move your piece, not pawn, 3 times before moving another one, not pawn.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent individual-piece move counts."
+    },
+    {
+      "challenge_id": "CH000159",
+      "original_text": "You have to blunder every piece, not pawn, at least once, for the true 100-elo experience.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires engine blunder classification and identity coverage."
+    },
+    {
+      "challenge_id": "CH000160",
+      "original_text": "If you can blunder any checkmate, you have to. You must play the Hyper Bongcloud opening.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires engine evaluation and opening classification."
+    },
+    {
+      "challenge_id": "CH000161",
+      "original_text": "100 rated chess, but the queens are very shy. Make sure they don't touch any pieces, not pawns.",
+      "classification": "ambiguous",
+      "technical_limitation": "A continuous post-move queen-adjacency invariant fails immediately from the standard position, while restricting only queen moves would silently weaken the source; no activation point is specified."
+    },
+    {
+      "challenge_id": "CH000162",
+      "original_text": "Chess, but all of your pieces are frozen. Every time your pawn captures, you unlock the piece from his original file.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent piece identity and unlocking state tied to pawn captures and original files."
+    },
+    {
+      "challenge_id": "CH000164",
+      "original_text": "Chess, but if your piece, not pawn, gets attacked, you must undefend it. Kings are exempted.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires detecting qualifying legal moves and an obligation to remove a defense relationship."
+    },
+    {
+      "challenge_id": "CH000166",
+      "original_text": "Chess, but your pawns and pieces can't cross the halfway line.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires player-color/orientation predicates to define each side of the halfway line."
+    },
+    {
+      "challenge_id": "CH000167",
+      "original_text": "Chess, but if there are more than 40 possible moves you can make, you lose.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires legal-move enumeration."
+    },
+    {
+      "challenge_id": "CH000168",
+      "original_text": "It's April Fool's Day. Chess, but you lie to your opponent.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires external or subjective lying behavior."
+    },
+    {
+      "challenge_id": "CH000169",
+      "original_text": "White pieces cannot be taken on white squares, and black pieces cannot be taken on black squares. Not pawns.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires piece ownership color predicates distinct from SELF/OPP."
+    },
+    {
+      "challenge_id": "CH000170",
+      "original_text": "Once your piece, or pawn, crosses the halfway mark, it cannot come back to your half.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent individual-piece identity and crossing history."
+    },
+    {
+      "challenge_id": "CH000171",
+      "original_text": "Chess, but you have a rook lift every 3 moves.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires player-color orientation for upward/away-from-home-rank and block-local SELF-turn lift tracking."
+    },
+    {
+      "challenge_id": "CH000172",
+      "original_text": "Chess, but you have to win with lower accuracy than your opponent.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires external engine accuracy evaluation."
+    },
+    {
+      "challenge_id": "CH000173",
+      "original_text": "Chess, but your king always has to be in the opponent's territory (the other four ranks).",
+      "classification": "unsupported",
+      "technical_limitation": "Requires player-color/orientation predicates for opponent territory."
+    },
+    {
+      "challenge_id": "CH000174",
+      "original_text": "Chess, but you have a very high ping. Every piece move you make should be undone then done again.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent individual-piece movement history."
+    },
+    {
+      "challenge_id": "CH000175",
+      "original_text": "Chess, but you obey the church. Your pieces and pawns can only move to the same square color as the most recently moved bishop.",
+      "classification": "unsupported",
+      "technical_limitation": "Cannot retrieve the most recent bishop move matching a predicate."
+    },
+    {
+      "challenge_id": "CH000176",
+      "original_text": "Chess, but you have to move your king if you can.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires legal-move availability to determine whether a king move exists."
+    },
+    {
+      "challenge_id": "CH000177",
+      "original_text": "You can only use half of the board, every 5 moves you switch to the other half.",
+      "classification": "unsupported",
+      "technical_limitation": "The preferred top/bottom interpretation requires SELF home-side orientation and a starting half unavailable from the runtime."
+    },
+    {
+      "challenge_id": "CH000178",
+      "original_text": "Chess, but two queens, or more, cannot be on the same diagonal, file, and row. The women must not die.",
+      "classification": "unsupported",
+      "technical_limitation": "Pairwise rank/file checks are possible, but raw pairwise diagonal alignment is unavailable."
+    },
+    {
+      "challenge_id": "CH000180",
+      "original_text": "Your odd numbered moves must make Stockfish happy, and your even numbered moves must make Stockfish upset.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires external engine move-quality evaluation."
+    },
+    {
+      "challenge_id": "CH000181",
+      "original_text": "If a bishop sees a different-colored pawn, you lose.",
+      "classification": "unsupported",
+      "technical_limitation": "ATTACKED cannot identify a specific bishop-to-pawn attack relationship."
+    },
+    {
+      "challenge_id": "CH000183",
+      "original_text": "You need to promote all 8 pawns to queens before you can checkmate.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires counting eight historical pawn-to-queen promotion events; a derived end-state variant is proposed separately."
+    },
+    {
+      "challenge_id": "CH000184",
+      "original_text": "You are Anish Giri. You must always play for a draw, even if you have a winning position.",
+      "classification": "unsupported",
+      "technical_limitation": "Subjective strategy/draw intent is not an objective runtime predicate."
+    },
+    {
+      "challenge_id": "CH000188",
+      "original_text": "Chess, but you don't follow opening principles.",
+      "classification": "unsupported",
+      "technical_limitation": "Opening-principle compliance is subjective and external."
+    },
+    {
+      "challenge_id": "CH000190",
+      "original_text": "You have to mirror your opponent, every 3 moves.",
+      "classification": "unsupported",
+      "technical_limitation": "The original geometric mirroring operation and axis are unavailable; explicit derived variants are handled separately."
+    },
+    {
+      "challenge_id": "CH000193",
+      "original_text": "Chess, but Edward has to change gender. Edward is the e-pawn.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires a nonstandard change of piece type."
+    },
+    {
+      "challenge_id": "CH000196",
+      "original_text": "Chess, but there are self-defense laws. You can only take a piece, or pawn, that is attacking one of your pieces, or pawns.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires the captured target pre-move and its attack relationships or qualifying legal-move availability."
+    },
+    {
+      "challenge_id": "CH000198",
+      "original_text": "Chess, but you can only take their most extended piece or pawn.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires selecting the most extended enemy unit from the current board."
+    },
+    {
+      "challenge_id": "CH000201",
+      "original_text": "Chess, but you are very aggressive. If one of your pieces, or pawns, can attack an opponent's piece of greater value, it has to.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires attack relationship enumeration, material comparison, and qualifying legal-move availability."
+    },
+    {
+      "challenge_id": "CH000202",
+      "original_text": "Chess, but you have to lose while having a +10 material advantage.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires material valuation and a lose-as-objective final state."
+    },
+    {
+      "challenge_id": "CH000203",
+      "original_text": "Chess, but every piece, not pawn, must land on the H file at least once.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent identity history for every nonpawn piece."
+    },
+    {
+      "challenge_id": "CH000204",
+      "original_text": "Chess, but it's rush hour. You can only move pieces, or pawns, that block your own pieces, or pawns, from moving.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires blocker and legal-move relationship enumeration."
+    },
+    {
+      "challenge_id": "CH000205",
+      "original_text": "Chess, but if your bishop sees a piece, or pawn, that wasn't originally on that bishop's color square, you lose.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires original-square attributes and a specific bishop line-of-sight relationship."
+    },
+    {
+      "challenge_id": "CH000206",
+      "original_text": "Chess, but you're a penguin. Every time you kill a prey, you must bring the piece, not pawn, back to its original position in order to share the loot.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent capturer identity and return-to-origin history."
+    },
+    {
+      "challenge_id": "CH000210",
+      "original_text": "Chess, but your own pieces can attack your king. If you're checked, you lose.",
+      "classification": "unsupported",
+      "technical_limitation": "Friendly attacks are represented as defense, not CHECK, and no challenge activation turn is specified."
+    },
+    {
+      "challenge_id": "CH000211",
+      "original_text": "Chess, but if your piece, not pawn, can get behind an enemy piece, not pawn, it has to.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires legal-move availability and a player-relative behind relationship."
+    },
+    {
+      "challenge_id": "CH000212",
+      "original_text": "Chess, but it's Father's Day. Your pieces and pawns can only capture enemy pieces and pawns 3 squares near your king, like a child trying to impress his father.",
+      "classification": "unsupported",
+      "technical_limitation": "The captured unit square is unavailable after capture; en passant differs from TO(T)."
+    },
+    {
+      "challenge_id": "CH000213",
+      "original_text": "Chess, but Andy and Edward are in love. Connect these pawns before you win. If one of them dies, you lose.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent identity for the named original pawns and their history."
+    },
+    {
+      "challenge_id": "CH000214",
+      "original_text": "Chess, but your king is paranoid. He needs Edward, Frank, and the queen as his bodyguards. They all must always be within one square from the king.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent identity for named original pawns."
+    },
+    {
+      "challenge_id": "CH000215",
+      "original_text": "Chess, but you are loyal. Your king and the enemy queen must not see each other. They can see through other pieces, and you cannot capture the enemy queen.",
+      "classification": "unsupported",
+      "technical_limitation": "Raw pairwise diagonal alignment through blockers is unavailable."
+    },
+    {
+      "challenge_id": "CH000216",
+      "original_text": "Chess, but every piece or pawn that is on a prime number rank cannot die.",
+      "classification": "unsupported",
+      "technical_limitation": "The captured unit pre-move square is unavailable for en passant."
+    },
+    {
+      "challenge_id": "CH000218",
+      "original_text": "Chess, but you need to justify your moves with quotes from Sun Tzu's Art of War every 3 moves.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires external quotation behavior."
+    },
+    {
+      "challenge_id": "CH000219",
+      "original_text": "Chess, but the bishops can't die, and after round three, any pieces, not pawns, they touch become holy and can't kill anymore.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent identity and historical holiness state."
+    },
+    {
+      "challenge_id": "CH000221",
+      "original_text": "Chess, but you like fishing. You can only capture pieces, not pawns, that have captured your bait.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires target capture history and persistent identity."
+    },
+    {
+      "challenge_id": "CH000223",
+      "original_text": "Chess, but if an enemy piece touches your piece, yours can never move again. Not pawns.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires persistent individual-piece contact history."
+    },
+    {
+      "challenge_id": "CH000224",
+      "original_text": "If a piece, not pawn, dies, your king must go to the square where it died to pay respect before another piece dies on another square. If your king gets checked three times, the video ends.",
+      "classification": "unsupported",
+      "technical_limitation": "Requires queued death-square obligations, persistent history, and a check counter."
+    }
+  ],
+  "remaining_blockers": [
+    {
+      "challenge_id": "CH000161",
+      "original_text": "100 rated chess, but the queens are very shy. Make sure they don't touch any pieces, not pawns.",
+      "blocker": "Strict continuous enforcement is immediately impossible in the standard position; no activation point is specified, and queen-move-only enforcement is weaker."
+    }
+  ],
+  "corrected_candidates": [
+    {
+      "challenge_id": "CH000161",
+      "change": "Removed from exact candidates and classified ambiguous."
+    },
+    {
+      "challenge_id": "CH000191",
+      "change": "Added as exact under the authoritative adjacency interpretation."
+    },
+    {
+      "challenge_id": "CH000171",
+      "change": "Classified unsupported rather than ambiguous."
+    },
+    {
+      "challenge_id": "CH000177",
+      "change": "Original classified unsupported; explicit left/right derived variant added."
+    },
+    {
+      "challenge_id": "CH000190",
+      "change": "Original classified unsupported; same-piece-type derived variant added; geometric variant rejected."
+    },
+    {
+      "challenge_id": "CH000210",
+      "change": "Classified unsupported."
+    }
+  ],
+  "validation": {
+    "parse_and_type_check": "23/23 exact and 3/3 derived grammars passed",
+    "focused_runtime_tests": "8 passed",
+    "import_dry_run": "67 rows, 0 invalid",
+    "registry_validation": "passed"
+  }
+}

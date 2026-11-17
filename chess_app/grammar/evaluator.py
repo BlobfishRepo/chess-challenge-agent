@@ -96,7 +96,11 @@ def _evaluate_call(name: str, args: tuple[Any, ...], context: EvaluationContext)
                       "DELTA_FILE", "DELTA_RANK"}
     turn = _turn(args[0], name) if args and name in turn_functions else context
     if name == "ACTOR": return turn.actor
-    if name == "MAN": return turn.board.piece_at(turn.move.from_square)
+    if name == "MAN":
+        piece = turn.board.piece_at(turn.move.from_square)
+        if piece is None or turn.post_board.piece_at(turn.move.to_square) is None:
+            raise EvaluationError("MAN referenced a moving man that does not exist on the post-move board")
+        return ManRef(turn.move.to_square, piece)
     if name == "FROM": return turn.move.from_square
     if name == "TO": return turn.move.to_square
     if name == "CAPTURE": return turn.board.is_capture(turn.move)

@@ -41,7 +41,7 @@ class RewardMachine:
         self.reset()
 
     def reset(self) -> None:
-        safety = {"FORBID", "BEFORE", "SEQUENCE", "WHEN", "WITHIN_AFTER", "EACH_BLOCK"}
+        safety = {"FORBID", "BEFORE", "WHEN", "WITHIN_AFTER", "EACH_BLOCK"}
         self.failed = False
         self.satisfied = self.rule.kind in safety
         self.stage = 0
@@ -55,7 +55,7 @@ class RewardMachine:
 
     @property
     def initial_state(self) -> str:
-        return "pending" if self.rule.kind in {"ACHIEVE", "AT_END", "WITHIN"} else "active"
+        return "pending" if self.rule.kind in {"ACHIEVE", "AT_END", "WITHIN", "SEQUENCE"} else "active"
 
     @property
     def current_state(self) -> str:
@@ -65,7 +65,7 @@ class RewardMachine:
 
     @property
     def is_pending(self) -> bool:
-        return ((self.rule.kind in {"ACHIEVE", "AT_END", "WITHIN"} and not self.satisfied)
+        return ((self.rule.kind in {"ACHIEVE", "AT_END", "WITHIN", "SEQUENCE"} and not self.satisfied)
                 or bool(self.when_obligations or self.deadlines))
 
     def _state_key(self) -> tuple[Any, ...]:
@@ -98,6 +98,7 @@ class RewardMachine:
             elif self.stage < len(args) and hits[self.stage]:
                 self.stage += 1
                 self.completed = self.stage == len(args)
+                if self.completed: self.satisfied = True
         elif kind == "WHEN":
             # Existing obligations are consumed only by the first future SELF
             # event. B on the triggering event cannot satisfy the new instance.
@@ -149,7 +150,7 @@ class RewardMachine:
         if self.finalized: return
         self.finalized = True
         kind = self.rule.kind
-        if kind in {"ACHIEVE", "WITHIN"} and not self.satisfied:
+        if kind in {"ACHIEVE", "WITHIN", "SEQUENCE"} and not self.satisfied:
             self.failed = True
         elif kind == "AT_END":
             if event is not None and winner == event.self_color:

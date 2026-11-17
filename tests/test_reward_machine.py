@@ -3,7 +3,7 @@ import pytest
 
 from chess_app.core import ChessGame, TerminationReason
 from chess_app.grammar import (
-    EvaluationContext, ParseError, challenge_text, evaluate_expression,
+    EvaluationContext, EvaluationError, ParseError, challenge_text, evaluate_expression,
     parse_challenge, validate_challenge,
 )
 
@@ -71,7 +71,41 @@ def test_before_sequence_and_unrelated_events():
     sequence = game("CHALLENGE(SEQUENCE(EQ(TO(T),e4),EQ(TO(T),e5),EQ(TO(T),f3)))")
     play(sequence, "g1h3", "g8h6", "e2e4", "e7e5", "h3f4")
     assert sequence.snapshot().challenge_progress[0].progress == (("stage", 2), ("total", 3))
+    assert sequence.snapshot().challenge_progress[0].pending
     assert sequence.submit_move("h6f5").committed
+
+
+def test_sequence_repeated_earlier_stage_is_ignored():
+    current = game("CHALLENGE(SEQUENCE(EQ(ACTOR(T),SELF),EQ(TO(T),e5)))")
+    play(current, "e2e4", "a7a6", "g1f3")
+    progress = current.snapshot().challenge_progress[0]
+    assert not progress.failed and progress.pending
+    assert progress.progress == (("stage", 1), ("total", 2))
+
+
+def test_incomplete_sequence_rejects_self_win_at_finalization():
+    current = ChessGame(
+        "CHALLENGE(SEQUENCE(EQ(TO(T),e5),EQ(TO(T),e6)))",
+        chess.BLACK,
+    )
+    play(current, "f2f3", "e7e5", "g2g4")
+    outcome = current.submit_move("d8h4")
+    assert not outcome.committed
+    assert outcome.result.reason == TerminationReason.CHALLENGE_VIOLATION
+    assert outcome.result.winner == chess.WHITE
+
+
+def test_completed_sequence_allows_successful_self_win():
+    current = ChessGame(
+        "CHALLENGE(SEQUENCE(EQ(TO(T),e5),CHECKMATE(T)))",
+        chess.BLACK,
+    )
+    play(current, "f2f3", "e7e5", "g2g4")
+    outcome = current.submit_move("d8h4")
+    assert outcome.committed
+    assert outcome.result.reason == TerminationReason.CHECKMATE
+    progress = current.snapshot().challenge_progress[0]
+    assert progress.satisfied and not progress.pending and not progress.failed
 
 
 def test_when_next_self_turn_and_repeated_obligations():
@@ -142,6 +176,59 @@ def test_en_passant_promotion_castling_checkmate_and_quantifier_scope():
     assert isinstance(evaluate_expression(quantified,ctx),bool)
     with pytest.raises(Exception):
         validate_challenge(parse_challenge("CHALLENGE(FORBID(EXISTS(T,MANS(SELF,PAWN),DEFENDED(T))))"))
+
+
+@pytest.mark.parametrize("fen,uci", [
+    (chess.STARTING_FEN, "e2e4"),
+    ("4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1", "e4d5"),
+    ("4k3/P7/8/8/8/8/8/4K3 w - - 0 1", "a7a8q"),
+    ("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "e1g1"),
+])
+def test_man_turn_is_post_move_reference_for_all_move_kinds(fen,uci):
+    context = EvaluationContext(chess.Board(fen), chess.Move.from_uci(uci), chess.WHITE)
+    source = ("CHALLENGE(FORBID(AND(EQ(SQUARE(MAN(T)),TO(T)),"
+              "OR(ATTACKED(MAN(T)),NOT(ATTACKED(MAN(T)))),"
+              "OR(DEFENDED(MAN(T)),NOT(DEFENDED(MAN(T)))))))")
+    expression = validate_challenge(parse_challenge(source)).rules[0].expression
+    assert evaluate_expression(expression, context)
+
+
+def test_man_turn_preserves_pre_move_type_on_promotion():
+    board = chess.Board("4k3/P7/8/8/8/8/8/4K3 w - - 0 1")
+    context = EvaluationContext(board, chess.Move.from_uci("a7a8q"), chess.WHITE)
+    expression = parse_challenge(
+        "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),PAWN)))"
+    ).rules[0].expression
+    assert evaluate_expression(expression, context)
+
+
+def test_attacked_and_defended_accept_man_turn_runtime_reference():
+    attacked_board = chess.Board("4k3/8/8/8/4p3/8/8/4K1N1 w - - 0 1")
+    attacked = EvaluationContext(attacked_board, chess.Move.from_uci("g1f3"), chess.WHITE)
+    attacked_expr = parse_challenge(
+        "CHALLENGE(FORBID(ATTACKED(MAN(T))))"
+    ).rules[0].expression
+    assert evaluate_expression(attacked_expr, attacked)
+
+    defended = EvaluationContext(chess.Board(), chess.Move.from_uci("g1f3"), chess.WHITE)
+    defended_expr = parse_challenge(
+        "CHALLENGE(FORBID(DEFENDED(MAN(T))))"
+    ).rules[0].expression
+    assert evaluate_expression(defended_expr, defended)
+
+
+def test_man_turn_rejects_inconsistent_missing_post_move_man():
+    board = chess.Board()
+    move = chess.Move.from_uci("e2e4")
+    post = board.copy(stack=False)
+    post.push(move)
+    post.remove_piece_at(move.to_square)
+    context = EvaluationContext(board, move, chess.WHITE, post_board=post)
+    expression = parse_challenge(
+        "CHALLENGE(FORBID(ATTACKED(MAN(T))))"
+    ).rules[0].expression
+    with pytest.raises(EvaluationError, match="does not exist"):
+        evaluate_expression(expression, context)
 
 
 def test_extended_vocabulary_history_counts_board_counts_and_arithmetic():

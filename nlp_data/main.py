@@ -10,10 +10,12 @@ import sys
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from chess_app.nlp.io import read_json  # noqa: E402
+from chess_app.nlp.io import read_json, write_json  # noqa: E402
+from chess_app.registry.approvals import approve_annotations  # noqa: E402
 from chess_app.registry.bulk import import_annotations, import_paraphrases, load_batch  # noqa: E402
 from chess_app.registry.datasets import create_dataset_release, register_dataset  # noqa: E402
 from chess_app.registry.releases import write_dataset_reference  # noqa: E402
+from chess_app.registry.review_export import build_annotation_review_export  # noqa: E402
 from chess_app.registry.storage import RegistryPaths, load_registry  # noqa: E402
 from chess_app.registry.synthetic import ingest_synthetic_rows, plan_human_seeded_rows  # noqa: E402
 from chess_app.registry.validation import validate_registry  # noqa: E402
@@ -61,6 +63,11 @@ def main(argv: list[str] | None = None) -> int:
     release.add_argument("--seed", type=int, default=2026); release.add_argument("--output", type=Path)
     release.add_argument("--apply", action="store_true", help="Register release and write manifest-only reference")
     commands.add_parser("validate", help="Validate registry integrity")
+    export = commands.add_parser("export-review", help="Export active translations for human review")
+    export.add_argument("--output", type=Path, required=True)
+    approve = commands.add_parser("approve-annotations", help="Validate/apply an explicit approval manifest")
+    approve.add_argument("path", type=Path); approve.add_argument("--batch-id", required=True)
+    approve.add_argument("--apply", action="store_true", help="Write only when every approval is valid")
     args = parser.parse_args(argv)
     try:
         if args.command in {None, "interactive"}:
@@ -71,6 +78,21 @@ def main(argv: list[str] | None = None) -> int:
         snapshot = load_registry(REGISTRY_ROOT)
         if args.command == "validate":
             report = validate_registry(snapshot, REPOSITORY_ROOT); _print(report); return 0 if report["valid"] else 2
+        if args.command == "export-review":
+            output = _path(args.output)
+            if output.exists(): raise ValueError(f"Output already exists: {output}")
+            artifact = build_annotation_review_export(snapshot); write_json(output, artifact)
+            _print({"mode": "created", "output": str(output), **artifact["counts"]}); return 0
+        if args.command == "approve-annotations":
+            rows = load_batch(_path(args.path))
+            _, report = approve_annotations(snapshot, rows, batch_id=args.batch_id)
+            if args.apply and not report["invalid_count"]:
+                _, report = approve_annotations(snapshot, rows, batch_id=args.batch_id, apply=True,
+                                                  registry_root=REGISTRY_ROOT)
+            report["mode"] = "applied" if args.apply and not report["invalid_count"] else "dry_run"
+            if args.apply and report["invalid_count"]:
+                report["apply_error"] = "No approvals applied; fix all invalid rows and retry."
+            _print(report); return 2 if report["invalid_count"] else 0
         if args.command in {"ingest-synthetic", "seed-synthetic"}:
             rows = read_json(_path(args.path))
             support = None

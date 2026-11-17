@@ -9,6 +9,7 @@ from typing import Any
 
 from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
 from chess_app.nlp.contracts import normalize_text, text_hash
+from .approvals import annotation_review_hashes, record_approval
 from .datasets import next_prefixed_id
 from .operations import add_annotation
 from .storage import RegistryPaths, RegistrySnapshot, write_registry
@@ -102,6 +103,18 @@ def import_annotations(snapshot: RegistrySnapshot, rows: list[dict[str, Any]], *
             invalid.append({"row": number, "import_id": import_id, "error": str(error)}); continue
         grammar = source.get("grammar")
         status = source.get("status") or ("translated" if isinstance(grammar, str) and grammar.strip() else "unsupported")
+        review_fields = {"review_status", "human_reviewed", "reviewer", "approved_at",
+                         "approval_id", "text_sha256", "grammar_sha256"}
+        approval_requested = any(field in source for field in review_fields)
+        if approval_requested and not (
+            source.get("review_status") == "approved" and source.get("human_reviewed") is True
+            and str(source.get("reviewer") or "").strip() and source.get("approved_at")
+            and source.get("approval_id") and source.get("text_sha256") and source.get("grammar_sha256")
+        ):
+            invalid.append({"row": number, "import_id": import_id,
+                            "error": "approved imports require review_status=approved, human_reviewed=true, "
+                                     "reviewer, approved_at, approval_id, text_sha256, and grammar_sha256"})
+            continue
         reference = {"batch_id": batch_id, "import_id": import_id}
         previous = next((row for row in result.annotations if row.get("source_reference") == reference), None)
         if previous is not None:
@@ -111,6 +124,16 @@ def import_annotations(snapshot: RegistrySnapshot, rows: list[dict[str, Any]], *
             same = (previous.get("challenge_id") == cid and previous.get("text_variant_id") == variant["text_variant_id"]
                     and previous.get("status") == status and previous.get("grammar") == incoming_grammar
                     and str(previous.get("reason") or "").strip() == str(source.get("reason") or "").strip())
+            if same and approval_requested:
+                hashes = annotation_review_hashes(result, previous)
+                review = next((row for row in result.annotation_reviews
+                               if row.get("approval_id") == source.get("approval_id")), None)
+                same = (previous.get("human_reviewed") is True
+                        and previous.get("review_status") == "approved"
+                        and previous.get("reviewer") == str(source.get("reviewer")).strip()
+                        and hashes["text_sha256"] == source.get("text_sha256")
+                        and hashes["grammar_sha256"] == source.get("grammar_sha256")
+                        and review is not None and review.get("annotation_id") == previous["annotation_id"])
             if same: reused.append({"import_id": import_id, "annotation_id": previous["annotation_id"]})
             else: invalid.append({"row": number, "import_id": import_id,
                                   "error": "batch/import ID already exists with different content"})
@@ -123,13 +146,21 @@ def import_annotations(snapshot: RegistrySnapshot, rows: list[dict[str, Any]], *
             invalid.append({"row": number, "import_id": import_id,
                             "error": f"active annotation {active['annotation_id']} exists; set replaces to correct it"}); continue
         try:
+            candidate = deepcopy(result)
             annotation = add_annotation(
-                result, RegistryPaths(registry_root or Path(".")), cid, variant["text_variant_id"], grammar,
+                candidate, RegistryPaths(registry_root or Path(".")), cid, variant["text_variant_id"], grammar,
                 status=status, reason=str(source.get("reason") or "").strip(),
                 assumptions=source.get("assumptions") or [], provenance="agent_annotation",
                 annotator=str(source.get("annotator") or "ChatGPT"), notes=str(source.get("notes") or ""),
                 supersedes_annotation_id=replaces, source_reference=reference,
                 import_batch=batch_id, persist=False)
+            if approval_requested:
+                record_approval(
+                    candidate, annotation["annotation_id"], approval_id=source.get("approval_id"),
+                    reviewer=source.get("reviewer"), approved_at=source.get("approved_at"),
+                    text_sha256=source.get("text_sha256"), grammar_sha256=source.get("grammar_sha256"),
+                    batch_id=batch_id)
+            result = candidate
         except (TypeError, ValueError) as error:
             invalid.append({"row": number, "import_id": import_id, "error": str(error)}); continue
         example = next(row for row in result.examples if row["annotation_id"] == annotation["annotation_id"])

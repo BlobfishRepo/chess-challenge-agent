@@ -32,12 +32,19 @@ protect a later access.
 Literal zero is rejected as a `MOD` divisor during validation. A dynamically
 computed zero divisor raises `EvaluationError` at evaluation time.
 
+`MAN(T)` is a `Man` reference at the moving man's post-move destination while
+retaining its pre-move type. Thus `ATTACKED(MAN(T))` and `DEFENDED(MAN(T))`
+query the post-move attack map, while `TYPE(MAN(T))` remains `PAWN` on a
+promotion move. An inconsistent event whose moving man is absent from its
+post-move destination raises `EvaluationError`.
+
 ## Temporal boundaries
 
 - `BEFORE(A,B)` fails if B occurs before A. A and B on the same event do not
   satisfy “before.”
-- `SEQUENCE(A,B,...)` ignores unrelated events and fails if a later stage is
-  observed before the current stage.
+- `SEQUENCE(A,B,...)` ignores unrelated events, fails if a later stage is
+  observed before the current stage, and remains pending until every stage is
+  completed. An incomplete sequence fails at terminal finalization.
 - Every `WHEN(A,B)` trigger creates a distinct obligation. All obligations
   outstanding at a SELF event require B on that event; one B may satisfy all
   of them. Opponent events do not consume them. Existing obligations are
