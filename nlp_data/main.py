@@ -17,6 +17,7 @@ from chess_app.registry.releases import write_dataset_reference  # noqa: E402
 from chess_app.registry.storage import RegistryPaths, load_registry  # noqa: E402
 from chess_app.registry.synthetic import ingest_synthetic_rows, plan_human_seeded_rows  # noqa: E402
 from chess_app.registry.validation import validate_registry  # noqa: E402
+from nlp_data.interactive import run_interactive  # noqa: E402
 
 REGISTRY_ROOT = REPOSITORY_ROOT / "data" / "registry"
 
@@ -42,7 +43,8 @@ def _batch(command: str, path: Path, batch_id: str, apply: bool) -> tuple[dict, 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="command", required=True)
+    commands = parser.add_subparsers(dest="command")
+    commands.add_parser("interactive", help="Open the interactive NLP registry menu")
     for name, help_text in (("import-translations", "Validate/import ChatGPT grammar translations"),
                             ("import-paraphrases", "Validate/import external paraphrases")):
         command = commands.add_parser(name, help=help_text)
@@ -61,6 +63,9 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("validate", help="Validate registry integrity")
     args = parser.parse_args(argv)
     try:
+        if args.command in {None, "interactive"}:
+            return run_interactive(registry_root=REGISTRY_ROOT, repository_root=REPOSITORY_ROOT,
+                                   batch_operation=_batch)
         if args.command in {"import-translations", "import-paraphrases"}:
             report, code = _batch(args.command, args.path, args.batch_id, args.apply); _print(report); return code
         snapshot = load_registry(REGISTRY_ROOT)

@@ -5,6 +5,26 @@ identity, wording variants, grammar translations, provenance, training-example
 links, and immutable release membership. New releases store IDs only; training
 rows are resolved from the registry in memory.
 
+## Interactive registry menu
+
+Launch the lightweight interactive interface with either command:
+
+```powershell
+python nlp_data/main.py
+python nlp_data/main.py interactive
+```
+
+The menu can preview and explicitly apply translation/correction batches, run
+registry validation, inspect a challenge's canonical wording and annotation
+revision history, and summarize recent applied import batches. Imports always
+start as dry-runs and require typing `APPLY` before any registry files change.
+Invalid batches cannot be applied. Dry-run results are displayed but are not
+persisted; the import-history view uses provenance stored by successful imports.
+
+The menu never synchronizes or modifies the challenge collection and does not
+alter immutable dataset releases. Existing commands below remain available for
+scripting and automation.
+
 ## External translation batches
 
 Create JSON or JSONL with one record per challenge:
