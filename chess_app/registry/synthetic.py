@@ -49,10 +49,9 @@ def plan_human_seeded_rows(snapshot: RegistrySnapshot, candidates: list[dict[str
             reports.append({"annotation_id": annotation_id, "status": "unsupported", "reason": "unknown annotation"})
             continue
         if (annotation.get("status") != "translated" or not annotation.get("grammar")
-                or annotation.get("human_reviewed") is not True
                 or annotation.get("annotation_state") == "superseded"):
             reports.append({"annotation_id": annotation_id, "status": "unsupported",
-                            "reason": "seed must be active, human-reviewed, and translated"})
+                            "reason": "seed must be active, validated, and translated"})
             continue
         grammar = challenge_text(validate_challenge(parse_challenge(annotation["grammar"])))
         structure = _structure(grammar)
@@ -180,7 +179,7 @@ def ingest_synthetic_rows(snapshot: RegistrySnapshot, rows: list[dict[str, Any]]
             before = len(result.examples)
             annotation = add_annotation(
                 result, RegistryPaths(registry_root or Path(".")), cid, variant["text_variant_id"], _grammar(row),
-                provenance=row.get("provenance", "deterministic_synthetic"), human_reviewed=False,
+                provenance=row.get("provenance", "deterministic_synthetic"),
                 notes="Existing synthesizer output", annotator=row.get("annotator"),
                 source_reference={"synthetic_example_id": row["example_id"], "meaning_id": meaning,
                                   "recipe_id": row.get("generation", {}).get("recipe_id"), "run_id": run_id,

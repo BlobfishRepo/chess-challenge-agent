@@ -5,13 +5,11 @@ import json
 
 import pytest
 
-from chess_app.nlp.__main__ import approve_label, export_rules, main
+from chess_app.nlp.__main__ import main
 from chess_app.nlp.benchmark import seed_examples
 from chess_app.nlp.contracts import TranslationResult, meaning_key, model_target, parse_model_output
-from chess_app.nlp.dataset import (audit_sources, grouped_split, leakage_keys, load_prepared,
-                                   make_queue, prepare_dataset, validate_example)
+from chess_app.nlp.dataset import grouped_split, leakage_keys, load_prepared, prepare_dataset, validate_example
 from chess_app.nlp.evaluation import evaluate_examples
-from chess_app.nlp.io import write_json
 from chess_app.nlp.templates import TemplateTranslator
 
 
@@ -160,56 +158,6 @@ def test_dataset_tampering_is_rejected(tmp_path):
         load_prepared(tmp_path / "dataset")
 
 
-def _sources(tmp_path):
-    path = tmp_path / "sources.json"
-    write_json(path, [{"challengeId": "CH000001", "challengeText": "Your pawns cannot capture.",
-                      "reviewStatus": "included", "isValidated": True, "sourceVideoId": "video-one"},
-                     {"challengeId": "CH000002", "challengeText": "You cannot castle.",
-                      "reviewStatus": "included", "isValidated": True, "needsOversight": True},
-                     {"challengeId": "CH000003", "challengeText": "You cannot capture.",
-                      "reviewStatus": "excluded", "isValidated": True}])
-    return path
-
-
-def test_sources_remain_unchanged_and_candidates_are_not_labels(tmp_path):
-    source = _sources(tmp_path)
-    before = source.read_bytes()
-    audit = audit_sources(source)
-    queue = make_queue(source)
-    assert audit["eligible_reviewed_texts"] == 1
-    assert audit["records_with_grammar_fields"] == 0
-    assert queue[0]["target"] is None
-    assert queue[0]["review_status"] == "pending"
-    assert queue[0]["candidate"]["status"] == "translated"
-    with pytest.raises(ValueError):
-        prepare_dataset(queue, tmp_path / "bad", sources=source)
-    assert source.read_bytes() == before
-
-
-def test_approval_needs_fixtures_reviewer_and_current_text(tmp_path):
-    source = _sources(tmp_path)
-    queue = tmp_path / "queue.json"
-    write_json(queue, make_queue(source))
-    reference = seed_examples()[0]
-    result = tmp_path / "result.json"
-    write_json(result, reference["target"])
-    fixtures = tmp_path / "fixtures.json"
-    write_json(fixtures, reference["fixtures"])
-    kwargs = dict(queue=queue, example_id="CH000001", result_path=result, reviewer="Test Reviewer",
-                  group="pawn-restrictions", fixtures=fixtures, previous=None, sources=source)
-    approved = approve_label(**kwargs)
-    assert approved[0]["review_status"] == "approved"
-    with pytest.raises(ValueError):
-        approve_label(**{**kwargs, "fixtures": None})
-    with pytest.raises(ValueError):
-        approve_label(**{**kwargs, "reviewer": ""})
-    raw = json.loads(source.read_text(encoding="utf-8"))
-    raw[0]["challengeText"] = "Your opponent's pawns cannot capture."
-    source.write_text(json.dumps(raw), encoding="utf-8")
-    with pytest.raises(ValueError, match="Stale"):
-        approve_label(**kwargs)
-
-
 def test_fixture_labels_are_independent_checks():
     example = deepcopy(seed_examples()[0])
     example["fixtures"][0]["violated"] = True
@@ -221,22 +169,8 @@ def test_fixture_labels_are_independent_checks():
         validate_example(example)
 
 
-def test_export_is_exclusive_and_usable_by_game(tmp_path):
-    from chess_app.core import ChessGame
-    import chess
-    result = TemplateTranslator().translate("Your pawns cannot capture.")
-    path = tmp_path / "challenge.grammar"
-    export_rules(result, "Your pawns cannot capture.", "Reviewer", path)
-    game = ChessGame(path.read_text(), challenged_color=chess.WHITE)
-    assert "e2e4" in game.snapshot().compliant_moves
-    with pytest.raises(ValueError, match="overwrite"):
-        export_rules(result, "Your pawns cannot capture.", "Reviewer", path)
-    with pytest.raises(ValueError):
-        export_rules(TranslationResult("ambiguous", reason="unclear"), "unclear", "Reviewer", tmp_path / "bad")
-
-
 def test_cli_offline_workflow(tmp_path, capsys):
-    assert main(["prepare", "--include-seeds", "--output", str(tmp_path / "dataset")]) == 0
+    prepare_dataset(seed_examples(), tmp_path / "dataset")
     assert main(["evaluate", "--dataset", str(tmp_path / "dataset"), "--output", str(tmp_path / "report.json")]) == 0
     report = json.loads((tmp_path / "report.json").read_text())
     assert report["split"] == "validation"

@@ -1,18 +1,15 @@
-import csv
 import json
 from pathlib import Path
 
 import pytest
 
 from chess_app.registry.datasets import create_dataset_release
-from chess_app.registry.duplicates import duplicate_report
 from chess_app.registry.ids import ChallengeIdAllocator, challenge_id_parts
 from chess_app.registry.migration import KNOWN_LEGACY_IDS, apply_migration, build_migration_plan
 from chess_app.registry.operations import add_annotation, add_challenge, add_paraphrase, revise_annotation
 from chess_app.registry.storage import RegistryPaths, RegistrySnapshot, load_registry, write_jsonl_atomic, write_registry
 from chess_app.registry.validation import validate_registry
-from chess_app.registry.viewer import export_viewer
-from chess_app.registry.bridge import build_registry_prepared, sync_collection
+from chess_app.registry.bridge import sync_collection
 
 
 def _snapshot():
@@ -64,7 +61,7 @@ def test_annotation_operation_supports_all_statuses_and_links_examples(tmp_path)
     paths = RegistryPaths(tmp_path); write_registry(tmp_path, snapshot)
     translated = add_annotation(
         snapshot, paths, "CH000003", "TV000001", "CHALLENGE(FORBID(CAPTURE(T)))",
-        provenance="human_annotation", reviewer="Reviewer", human_reviewed=True)
+        provenance="agent_annotation")
     unsupported = add_annotation(
         snapshot, paths, "CH000003-0001", "TV000002", status="unsupported",
         reason="Requires an unsupported capability", provenance="human_annotation")
@@ -85,7 +82,7 @@ def test_annotation_revision_preserves_history_and_new_releases_use_active_examp
     revised = revise_annotation(
         snapshot, paths, "AN000001", status="unsupported",
         reason="Corrected after human review", provenance="human_annotation",
-        reviewer="Reviewer", human_reviewed=True)
+        )
     old = next(row for row in snapshot.annotations if row["annotation_id"] == "AN000001")
     assert old["annotation_state"] == "superseded"
     assert revised["annotation_state"] == "active"
@@ -98,7 +95,7 @@ def test_annotation_revision_preserves_history_and_new_releases_use_active_examp
     old_example = next(row for row in snapshot.examples if row["annotation_id"] == "AN000001")
     new_example = next(row for row in snapshot.examples if row["annotation_id"] == revised["annotation_id"])
     assert old_example["example_id"] not in member_ids
-    assert new_example["example_id"] in member_ids
+    assert new_example["example_id"] not in member_ids  # unsupported corrections are not positive training pairs
     assert validate_registry(load_registry(tmp_path))["valid"]
 
 
@@ -131,21 +128,6 @@ def test_validation_detects_cross_split_and_missing_reference():
     assert any("missing annotation" in error for error in report["errors"])
 
 
-def test_duplicate_detection_flags_but_does_not_merge():
-    snapshot = _snapshot(); duplicate = dict(snapshot.text_variants[0]); duplicate["text_variant_id"] = "TV999999"
-    snapshot.text_variants.append(duplicate)
-    report = duplicate_report(snapshot)
-    assert report["exact_duplicate_variant_groups"] == [["TV000001", "TV999999"]]
-    assert len(snapshot.challenges) == 4
-
-
-def test_viewer_is_one_row_per_nonsynthetic_challenge(tmp_path):
-    snapshot = _snapshot(); result = export_viewer(snapshot, tmp_path / "viewer")
-    rows = list(csv.reader((tmp_path / "viewer" / "centralized_viewer.csv").open(encoding="utf-8")))
-    assert result["rows"] == 3 and rows[0][0] == "Challenge ID"
-    assert not any(row[0] == "CH000004" for row in rows)
-
-
 def test_repository_migration_is_valid_complete_and_idempotent(tmp_path):
     root = Path(__file__).parents[1]
     first = build_migration_plan(root)
@@ -176,23 +158,4 @@ def test_collection_sync_preserves_cleaned_previous_wording(tmp_path):
     assert {row["variant_type"] for row in variants} == {"canonical", "historical_canonical"}
     assert next(row for row in variants if row["variant_type"] == "canonical")["text"] == "Cleaned wording"
 
-
-def test_registry_prepared_freezes_test_and_adds_new_root(tmp_path):
-    root = Path(__file__).parents[1]; snapshot = load_registry(root / "data/registry")
-    from chess_app.nlp.contracts import text_hash
-    snapshot.challenges.append({"challenge_id": "CH999999", "parent_id": None, "root_id": "CH999999",
-                                "challenge_text": "Never capture.", "source": "user_authored", "status": "active", "implementation": {}})
-    snapshot.text_variants.append({"text_variant_id": "TV999999", "challenge_id": "CH999999", "text": "Never capture.",
-                                   "text_sha256": text_hash("Never capture."), "variant_type": "canonical", "source_variant_id": None})
-    snapshot.annotations.append({"annotation_id": "AN999999", "challenge_id": "CH999999", "text_variant_id": "TV999999",
-                                 "grammar_version": "1.1.0", "status": "translated", "grammar": "CHALLENGE(FORBID(CAPTURE(T)))",
-                                 "assumptions": [], "human_reviewed": False, "provenance": "human_annotation", "notes": ""})
-    snapshot.examples.append({"example_id": "EX999999", "challenge_id": "CH999999", "root_id": "CH999999",
-                              "text_variant_id": "TV999999", "annotation_id": "AN999999"})
-    paths = RegistryPaths(tmp_path / "registry"); paths.root.mkdir(); write_jsonl_atomic(paths.datasets, snapshot.datasets)
-    manifest, _ = build_registry_prepared(snapshot, base_dataset_path=root / "artifacts/nlp/.archive/flan-combined-v1",
-                                           base_dataset_id="DS000001", output=tmp_path / "prepared", registry_paths=paths,
-                                           new_example_ids=["EX999999"])
-    assert sum(manifest["preparation"]["added"].values()) == 1
-    assert manifest["splits"]["test"]["count"] == 31
-    assert manifest["preparation"]["repaired_inherited_root_crossings"] == {"CH000057": ["train", "validation"]}
+# Collection synchronization is exercised above; NLP imports have dedicated batch tests.

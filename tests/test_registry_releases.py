@@ -44,3 +44,12 @@ def test_reference_detects_changed_registry_membership(tmp_path):
     try: load_prepared(output)
     except ValueError as error: assert "membership changed" in str(error)
     else: raise AssertionError("Changed membership must invalidate the reference")
+
+
+def test_new_release_contains_only_valid_positive_translations():
+    snapshot = _snapshot()
+    snapshot.annotations[1].update(status="unsupported", grammar=None, reason="Not representable")
+    release = create_dataset_release(snapshot, seed=2026)
+    ids = {row["example_id"] for row in release["examples"]}
+    assert "EX000002" not in ids
+    assert ids == {"EX000001", "EX000003", "EX000004"}

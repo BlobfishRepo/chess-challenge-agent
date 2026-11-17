@@ -11,6 +11,7 @@ import random
 from typing import Any
 
 from chess_app.nlp.contracts import text_hash
+from chess_app.grammar import parse_challenge, validate_challenge
 from .storage import RegistrySnapshot, write_jsonl_atomic
 
 
@@ -25,11 +26,19 @@ def create_dataset_release(snapshot: RegistrySnapshot, *, seed: int, split_strat
                            generation_config: dict[str, Any] | None = None) -> dict[str, Any]:
     if split_strategy != "grouped_by_root_challenge": raise ValueError("Only grouped_by_root_challenge is leakage-safe by default")
     annotations = {row["annotation_id"]: row for row in snapshot.annotations}
-    by_id = {row["example_id"]: row for row in snapshot.examples
-             if annotations.get(row.get("annotation_id"), {}).get("annotation_state") != "superseded"}
-    selected = sorted(example_ids or by_id)
+    def positive(example: dict) -> bool:
+        annotation = annotations.get(example.get("annotation_id"), {})
+        if (annotation.get("annotation_state") == "superseded" or annotation.get("status") != "translated"
+                or not annotation.get("grammar") or annotation.get("assumptions")):
+            return False
+        try: validate_challenge(parse_challenge(annotation["grammar"]))
+        except (TypeError, ValueError): return False
+        return True
+    by_id = {row["example_id"]: row for row in snapshot.examples if positive(row)}
+    selected = sorted(by_id if example_ids is None else example_ids)
     missing = sorted(set(selected) - set(by_id))
     if missing: raise ValueError(f"Unknown training examples: {missing[:5]}")
+    if not selected: raise ValueError("No validated translated examples are available for release")
     groups: dict[str, list[str]] = defaultdict(list)
     for eid in selected: groups[by_id[eid]["root_id"]].append(eid)
     roots = sorted(groups); random.Random(seed).shuffle(roots)

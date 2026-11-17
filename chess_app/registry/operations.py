@@ -56,7 +56,7 @@ def add_paraphrase(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
 def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_id: str, text_variant_id: str,
                    grammar: str | None = None, *, status: str = "translated", reason: str = "",
                    assumptions: list[str] | None = None, provenance: str,
-                   reviewer: str | None = None, human_reviewed: bool = False, notes: str = "",
+                   notes: str = "",
                    supersedes_annotation_id: str | None = None,
                    annotator: str | None = None, source_reference: dict[str, Any] | None = None,
                    import_batch: str | None = None, persist: bool = True) -> dict:
@@ -82,9 +82,6 @@ def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
         canonical = None
     else:
         raise ValueError("Annotation status must be translated, unsupported, or ambiguous")
-    if human_reviewed and not reviewer:
-        raise ValueError("Human-reviewed annotations require a reviewer")
-
     annotations = {row["annotation_id"]: row for row in snapshot.annotations}
     prior = None
     prior_state_marker: tuple[bool, Any] | None = None
@@ -107,9 +104,7 @@ def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
               "status": target.status, "grammar": canonical, "assumptions": assumptions,
               "reason": target.reason, "annotation_state": "active",
               "supersedes_annotation_id": supersedes_annotation_id, "revision_number": revision,
-              "review_status": ("approved" if human_reviewed else
-                                "needs_review" if provenance == "human_annotation" else "machine_checked"),
-              "human_reviewed": human_reviewed, "reviewer": reviewer if human_reviewed else None,
+              "review_status": "validated", "human_reviewed": False, "reviewer": None,
               "provenance": provenance, "annotator": annotator, "notes": notes, "legacy_example_id": None,
               "source_reference": source_reference, "import_batch": import_batch}
     example = {"example_id": next_prefixed_id(snapshot.examples, "example_id", "EX"),
@@ -139,7 +134,6 @@ def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
 def revise_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, annotation_id: str,
                       grammar: str | None = None, *, status: str = "translated", reason: str = "",
                       assumptions: list[str] | None = None, provenance: str,
-                      reviewer: str | None = None, human_reviewed: bool = False,
                       notes: str = "", annotator: str | None = None,
                       source_reference: dict[str, Any] | None = None,
                       import_batch: str | None = None, persist: bool = True) -> dict:
@@ -150,6 +144,6 @@ def revise_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, annotati
     return add_annotation(
         snapshot, paths, prior["challenge_id"], prior["text_variant_id"], grammar,
         status=status, reason=reason, assumptions=assumptions, provenance=provenance,
-        reviewer=reviewer, human_reviewed=human_reviewed, notes=notes,
+        notes=notes,
         supersedes_annotation_id=annotation_id, annotator=annotator,
         source_reference=source_reference, import_batch=import_batch, persist=persist)

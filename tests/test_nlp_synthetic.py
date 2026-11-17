@@ -113,10 +113,6 @@ def test_manifest_reproducibility_cli_and_no_overwrite(tmp_path, capsys):
     assert main(["validate-dataset", "--input", str(first)]) == 0
     assert main(["dataset-report", "--input", str(first)]) == 0
     assert main(["inspect-dataset", "--input", str(first), "--limit", "2"]) == 0
-    split = tmp_path / "cli-split"
-    assert main(["split-dataset", "--input", str(first), "--protocol", "unseen-wording",
-                 "--seed", "2", "--output", str(split)]) == 0
-    assert load_prepared(split)[0]["protocol"] == "synthetic_unseen_wording_v1"
 
 
 def test_validation_rejects_tampering():

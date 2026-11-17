@@ -58,9 +58,6 @@ The former `synthetic-demo-v4` outputs are preserved under
 .\.venv\Scripts\python.exe -m chess_app.nlp inspect-dataset `
   --input artifacts\nlp\synthetic-generated-new --limit 5
 
-.\.venv\Scripts\python.exe -m chess_app.nlp split-dataset `
-  --input artifacts\nlp\synthetic-generated-new --protocol unseen-structures `
-  --seed 2026 --output artifacts\nlp\synthetic-split-new
 ```
 
 Use `generate-synthetic --dry-run` for a no-write preview. `--config` accepts a

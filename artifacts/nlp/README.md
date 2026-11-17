@@ -21,17 +21,15 @@ remain local and are excluded by the root `.gitignore`.
 | [.archive/flan-familiar-native-v1](.archive/flan-familiar-native-v1/) | Historical wording splits and baseline results |
 | [.archive/pilot-v1/dataset](.archive/pilot-v1/dataset/) | Historical frozen starter dataset |
 
-For readable challenge-to-grammar labels, open
-[TRANSLATIONS.md](../../annotations/realistic-v2/TRANSLATIONS.md). The
-[training report](../../docs/REALISTIC_TRAINING.md) explains the current model's
-quality and evaluation limits. Labels and wording tests are AI-authored.
+For historical readable challenge-to-grammar labels, open
+[TRANSLATIONS.md](../../annotations/realistic-v2/TRANSLATIONS.md). Those labels
+and wording tests are AI-authored evidence, not the active annotation workflow.
 
 A fresh clone does not include trained weights or checkpoint tokenizers. Local
 inference commands require a separately supplied compatible checkpoint, and
 training can write a new checkpoint into a fresh local output directory.
 Historical reports referenced by older experiment guides may be available only
-on the machine that ran them. New annotation review queues can be created with
-`python -B -m chess_app.nlp queue --output path/to/new-review-queue.json`.
+on the machine that ran them.
 
 Grammar strings and tracked datasets were mechanically migrated to canonical
 v1.1.0 for repository consistency. The recorded metrics still describe models
