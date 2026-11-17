@@ -72,6 +72,11 @@ class SearchConfig:
     max_depth: int = 64
     dirichlet_alpha: float = .3
     noise_fraction: float = .25
+    rollout_policies: tuple[str, ...] = ()
+    rollout_depth: int = 6
+    rollout_candidates: int = 3
+    rollout_weight: float = 1.0
+    rm_progress_weight: float = 0.0
 
     def __post_init__(self):
         if self.simulations < 1 or self.max_depth < 1:
@@ -82,6 +87,22 @@ class SearchConfig:
             raise ValueError("dirichlet_alpha must be finite and positive")
         if not 0 <= self.noise_fraction <= 1:
             raise ValueError("noise_fraction must be in [0, 1]")
+        if (self.rollout_depth < 0 or self.rollout_candidates < 1
+                or len(set(self.rollout_policies)) != len(self.rollout_policies)
+                or any(p not in {"policy", "heuristic", "challenge"} for p in self.rollout_policies)):
+            raise ValueError("rollouts need unique supported policies, nonnegative depth and positive candidate count")
+        if (not math.isfinite(self.rollout_weight) or not 0 <= self.rollout_weight <= 8
+                or not math.isfinite(self.rm_progress_weight) or not 0 <= self.rm_progress_weight <= 1):
+            raise ValueError("rollout_weight must be in [0,8]; rm_progress_weight in [0,1]")
+
+
+def config_from_args(args):
+    return SearchConfig(simulations=args.simulations, max_depth=getattr(args, "search_depth", 64),
+                        rollout_policies=tuple(getattr(args, "rollout_policy", None) or ()),
+                        rollout_depth=getattr(args, "rollout_depth", 6),
+                        rollout_candidates=getattr(args, "rollout_candidates", 3),
+                        rollout_weight=getattr(args, "rollout_weight", 1.),
+                        rm_progress_weight=getattr(args, "rm_progress_weight", 0.))
 
 
 @dataclass
@@ -113,15 +134,19 @@ class SearchResult:
     value: float
     simulations: int
     seconds: float
+    diagnostics: dict = field(default_factory=dict)
 
 
 class MCTSAgent:
     def __init__(self, config: SearchConfig | None = None, evaluator: Evaluator | None = None,
-                 *, seed: int = 0):
+                 *, seed: int = 0, novelty=None, novelty_weight: float = 0.):
         self.config = config or SearchConfig()
         self.evaluator = evaluator or HeuristicEvaluator()
         self.rng = random.Random(seed)
         self.last_result: SearchResult | None = None
+        if not math.isfinite(novelty_weight) or not 0 <= novelty_weight <= .25:
+            raise ValueError("novelty_weight must be in [0,.25]")
+        self.novelty, self.novelty_weight = novelty, novelty_weight
 
     def choose_move(self, state: GameSnapshot) -> str:
         return self.search(from_snapshot(state)).move
@@ -162,6 +187,7 @@ class MCTSAgent:
         # Exact one-ply terminal scan is shared by heuristic and neural search.
         # Its cost is included in timing. Network-only evaluation omits this scan.
         wins = []
+        diagnostics = {"rollouts": 0, "rollout_plies": 0, "rollout_terminals": 0, "rollout_rm_failures": 0}
         probe_rules = bool(root.game.rules) and root.game.challenged_color != color
         probe_board = root.game.board
         for move, edge in root.edges.items():
@@ -179,6 +205,12 @@ class MCTSAgent:
             if child.is_over:
                 if terminal_value(child, color) == 1.0:
                     wins.append(move)
+        if not wins and self.config.rollout_weight and (
+                self.config.rollout_policies or self.config.rm_progress_weight
+                or (self.novelty is not None and self.novelty_weight)):
+            from chess_app.mcts.exploration import guide_root
+
+            diagnostics = guide_root(self, root)
         if add_noise and not wins:
             noise = [self.rng.gammavariate(self.config.dirichlet_alpha, 1.0) for _ in root.edges]
             total = sum(noise)
@@ -225,6 +257,6 @@ class MCTSAgent:
                        for count in visits.values()]
             move = self.rng.choices(list(visits), weights=weights)[0]
         value = sum(edge.value_sum for edge in root.edges.values()) / self.config.simulations
-        result = SearchResult(move, policy, visits, value, self.config.simulations, perf_counter() - started)
+        result = SearchResult(move, policy, visits, value, self.config.simulations, perf_counter() - started, diagnostics)
         self.last_result = result
         return result

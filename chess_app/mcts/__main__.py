@@ -11,12 +11,19 @@ from pathlib import Path
 import chess
 
 from chess_app.core import ChessGame
-from chess_app.mcts.search import MCTSAgent, SearchConfig
+from chess_app.mcts.search import MCTSAgent, SearchConfig, config_from_args
 
 
 def add_search(parser):
     parser.add_argument("--simulations", type=int, default=64)
     parser.add_argument("--search-depth", type=int, default=64)
+    parser.add_argument("--rollout-policy", choices=("policy", "heuristic", "challenge"), action="append",
+                        help="Optional root continuation policies; repeat for a multi-policy mean.")
+    parser.add_argument("--rollout-depth", type=int, default=6, help="Extra plies after each candidate root move.")
+    parser.add_argument("--rollout-candidates", type=int, default=3)
+    parser.add_argument("--rollout-weight", type=float, default=1.)
+    parser.add_argument("--rm-progress-weight", type=float, default=0.,
+                        help="Bounded root-rollout progress advice; exact game rewards remain unchanged.")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--device", default="cpu")
@@ -33,6 +40,8 @@ def add_challenges(parser):
 
 
 def add_training(parser):
+    parser.add_argument("--novelty-weight", type=float, default=0.,
+                        help="Training-only real-visit novelty in [0,.25], decayed linearly to zero.")
     parser.add_argument("--policy-validation", type=Path,
                         help="Fixed teacher NPZ validation split; exclude its board groups from new optimization.")
     parser.add_argument("--checkpoint-eval-every", type=int, default=0,
@@ -92,7 +101,7 @@ def add_evaluation(parser, *, pipeline=False):
 def make_factory(args):
     from chess_app.rl.opponents import make_opponent
 
-    config = SearchConfig(simulations=args.simulations, max_depth=args.search_depth)
+    config = config_from_args(args)
     if args.agent in {"neural", "policy"}:
         if args.model is None:
             raise ValueError("--model is required for neural/policy agents")
@@ -122,7 +131,7 @@ def make_factory(args):
 def benchmark(args) -> dict:
     from chess_app.rl.challenges import PRESETS
 
-    config = SearchConfig(simulations=args.simulations, max_depth=args.search_depth)
+    config = config_from_args(args)
     cases = [("standard", ChessGame()), ("no_queen", ChessGame(PRESETS["no_queen"], chess.WHITE)),
              ("temporal", ChessGame(PRESETS["capture_within_20"], chess.WHITE))]
     rows = []
@@ -220,7 +229,7 @@ def main(argv=None) -> int:
                 write_json(args.output, report)
             print(json.dumps(report, indent=2))
             return 0
-        SearchConfig(simulations=args.simulations, max_depth=args.search_depth)
+        config_from_args(args)
         if args.threads < 1:
             raise ValueError("threads must be positive")
         if not math.isfinite(args.max_game_seconds) or args.max_game_seconds <= 0:
@@ -228,6 +237,8 @@ def main(argv=None) -> int:
         if getattr(args, "fen", None) and not chess.Board(args.fen).is_valid():
             raise ValueError("fen must describe a valid standard-chess position")
         if args.command in {"train", "pipeline"}:
+            if not math.isfinite(args.novelty_weight) or not 0 <= args.novelty_weight <= .25:
+                raise ValueError("novelty-weight must be finite and in [0,.25]")
             if args.checkpoint_eval_every < 0:
                 raise ValueError("checkpoint-eval-every cannot be negative")
             if (args.checkpoint_eval_games < 2 or args.checkpoint_eval_games % 2

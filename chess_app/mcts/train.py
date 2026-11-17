@@ -24,7 +24,8 @@ from chess_app.mcts.network import (NeuralEvaluator, PolicyValueNet, load_checkp
                                     save_checkpoint, tensor_batch, KnowledgePolicyValueNet, combine_knowledge,
                                     SpatialKnowledgePolicyValueNet, LearnedValuePolicyValueNet, enable_learned_value,
                                     value_evaluator_name, value_neural_weight, with_value_blend)
-from chess_app.mcts.search import HeuristicEvaluator, MCTSAgent, SearchConfig
+from chess_app.mcts.search import HeuristicEvaluator, MCTSAgent, SearchConfig, config_from_args
+from chess_app.mcts.exploration import NoveltyMemory, rule_progress
 from chess_app.mcts.state import terminal_value
 from chess_app.rl.encoding import ACTION_COUNT, encode_move
 from chess_app.rl.mate_positions import generate_suite, load_suite, write_suite
@@ -53,6 +54,11 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
     pending = []
     moves = []
     trace = []
+    reward_trace = []
+    reward_color = game.challenged_color if game.challenged_color is not None else game.board.turn
+    rollout_totals = Counter()
+    if agent.novelty is not None:
+        agent.novelty.observe(game)
     started = perf_counter()
     cutoff = "ply_limit"
     for ply in range(max_plies):
@@ -66,6 +72,7 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
                 cutoff = "held_out_overlap"
                 break
         state = game.snapshot()
+        previous_progress = rule_progress(game)
         result = agent.search(game, temperature=1.0 if ply < exploration_plies else 0.0,
                               add_noise=ply < exploration_plies)
         actions = [encode_move(chess.Move.from_uci(move)) for move in result.policy]
@@ -77,10 +84,21 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
         pending.append((sample, state.turn))
         trace.append({"initial_fen": state.initial_fen, "history": list(state.history),
                       "turn": state.turn, "policy": result.policy, "search_seconds": result.seconds})
+        rollout_totals.update(result.diagnostics)
         outcome = game.submit_move(result.move)
         moves.append(result.move)
         if not outcome.committed:
             raise RuntimeError("search selected a masked move")
+        novelty = (agent.novelty.observe(game) if agent.novelty is not None else 0.)
+        novelty = novelty if state.turn == game.challenged_color else 0.
+        current_progress = rule_progress(game)
+        # Last RM transition rewards are monitor diagnostics, not extra terminal
+        # rewards. Log them explicitly instead of silently summing objectives.
+        reward_trace.append({"progress": current_progress,
+                             "progress_change": current_progress - previous_progress,
+                             "rm_transition_reward": sum(item.reward for item in game._monitor.progress),
+                             "novelty_bonus": agent.novelty_weight * novelty})
+        trace[-1]["reward_diagnostics"] = reward_trace[-1]
         if game.is_over:
             break
         if progress and (ply + 1) % 20 == 0:
@@ -92,6 +110,16 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
                 for sample, color in pending] if game.is_over else [])
     for row, sample in zip(trace, samples):
         row["value_target"] = sample.value
+    reward_diagnostics = {
+        "terminal_return": terminal_value(game, reward_color) if game.is_over else None,
+        "perspective": "challenged player, or starting player when no challenge owner",
+        "rm_transition_reward": sum(row["rm_transition_reward"] for row in reward_trace),
+        "progress_final": rule_progress(game),
+        "progress_gain": sum(max(0., row["progress_change"]) for row in reward_trace),
+        "novelty_bonus": sum(row["novelty_bonus"] for row in reward_trace),
+        "novelty_weight": agent.novelty_weight,
+        **dict(rollout_totals),
+    }
     return samples, {
         "seed": seed, "initial_fen": game.snapshot().initial_fen,
         "challenged_color": game.challenged_color, "moves": moves,
@@ -101,6 +129,7 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
         "reason": None if game.result is None else game.result.reason.value,
         "samples": len(samples), "discarded_samples": 0 if game.is_over else len(pending),
         "seconds": perf_counter() - started, "trace": trace,
+        "reward_diagnostics": reward_diagnostics,
     }
 
 
@@ -211,7 +240,11 @@ def run_training(args, challenges) -> dict:
         if args.max_plies < 4:
             raise ValueError("short curriculum requires max-plies >=4 to resolve its temporal objectives")
         short_tasks = generate_short_tasks(suite)
-    config = SearchConfig(simulations=args.simulations, max_depth=args.search_depth)
+    config = config_from_args(args)
+    novelty_weight = getattr(args, "novelty_weight", 0.)
+    if not np.isfinite(novelty_weight) or not 0 <= novelty_weight <= .25:
+        raise ValueError("novelty-weight must be finite and in [0,.25]")
+    novelty_memory = NoveltyMemory() if novelty_weight else None
     if args.resume:
         model, checkpoint = load_checkpoint(args.resume, device=args.device)
         if checkpoint.get("metadata", {}).get("suite_sha256") != suite_hash:
@@ -270,7 +303,7 @@ def run_training(args, challenges) -> dict:
     if getattr(args, "require_heuristic_values", False) and value_evaluator != "heuristic":
         raise ValueError("this run requires fixed heuristic position values; resume the v4 policy-only parent")
     checkpoint_metadata = {"suite_sha256": suite_hash, "value_evaluator": value_evaluator,
-                           "value_neural_weight": value_neural_weight(model)}
+                           "value_neural_weight": value_neural_weight(model), "search_advice": asdict(config)}
     if args.resume:
         checkpoint_metadata["parent_checkpoint"] = str(args.resume.resolve())
     if teacher_path:
@@ -305,7 +338,7 @@ def run_training(args, challenges) -> dict:
                      "short_task_count": len(short_tasks),
                      "short_task_grammars": sorted({task.grammar for task in short_tasks}),
                      "challenges": [{"name": item.name, "text": item.text} for item in challenges],
-                     "value_perspective": "side_to_move", "reward": "terminal outcome only; no shaping",
+                     "value_perspective": "side_to_move", "reward": "terminal outcome targets only; optional root search advice",
                      "supervision": "Self-play uses actual terminal results; retained teacher values are separately labelled search estimates.",
                      "truncation": "discard unfinished games; never label as draws",
                      "resume": "weights/optimizer restored; replay and RNG start fresh",
@@ -320,6 +353,16 @@ def run_training(args, challenges) -> dict:
                      "value_learning_enabled": value_evaluator != "heuristic",
                      "value_replay": value_replay_metadata,
                      "validation_role": "development validation; not an untouched final test"}
+    configuration["exploration"] = {
+        "novelty_weight": novelty_weight, "novelty_capacity": 50000,
+        "novelty_decay": "linear across training iterations; final iteration zero (single iteration keeps initial weight)",
+        "novelty_counts": "real training states only; clocks ignored; numeric rule literals abstracted; not restored on resume",
+        "evaluation": "novelty disabled; root rollouts/progress flags apply to both frozen opponents and candidate",
+        "reward_path": "rollout estimates/progress/novelty adjust root priors, then MCTS visits supervise policy",
+        "terminal_targets": "+1/0/-1 unchanged; cutoffs have no terminal target; no learned value head required",
+        "rm_rewards": "raw monitor transition rewards are logged, not added to outcomes",
+        "progress_advice": "bounded potential difference on nonterminal rollouts; no policy-invariance claim",
+    }
     configuration["fixed_policy_validation"] = fixed_policy.metadata if fixed_policy else None
     configuration["checkpoint_benchmark"] = ({"every": eval_every, "games": args.checkpoint_eval_games,
         "challenge_games": args.checkpoint_challenge_games, "seed": args.checkpoint_eval_seed,
@@ -395,7 +438,9 @@ def run_training(args, challenges) -> dict:
                 reserved_exclusions = 0
                 for index in range(args.games_per_iteration):
                     game_seed = args.seed + iteration * args.games_per_iteration + index
-                    agent = MCTSAgent(config, evaluator, seed=game_seed)
+                    decayed_novelty = novelty_weight * (1 - iteration / max(1, args.iterations - 1))
+                    agent = MCTSAgent(config, evaluator, seed=game_seed,
+                                      novelty=novelty_memory, novelty_weight=decayed_novelty)
                     use_mate = args.curriculum == "mates" or (args.curriculum == "mixed" and index % 4 != 3)
                     if short_tasks:
                         task = short_tasks[(iteration * args.games_per_iteration + index) % len(short_tasks)]

@@ -28,6 +28,10 @@
   <article class="panel"><h2>Self-play completion</h2><div id="completion"></div></article>
   <article class="panel"><h2>Self-play target balance</h2><div id="targets"></div></article>
   <article class="panel"><h2>Measured phase time</h2><div id="runtime"></div></article>
+  <article class="panel"><h2>Task return and training novelty</h2><div id="rewards"></div><p class="subtle">Separate signals. Terminal mean excludes cutoffs; novelty includes all training trajectories.</p></article>
+  <article class="panel"><h2>Reward-machine progress and failures</h2><div id="rm-rewards"></div></article>
+  <article class="panel"><h2>Raw RM transition rewards</h2><div id="rm-transitions"></div><p class="subtle">Monitor diagnostics; these are not directly optimized rewards.</p></article>
+  <article class="panel"><h2>Rollout computation</h2><div id="rollouts"></div></article>
 </section>
 <section class="panel"><h2>Training challenges</h2><p class="subtle">Completed episodes include reward-machine terminations. RM losses below count terminations against the challenged side.</p><div class="scroll" id="challenges"></div></section>
 <section class="panel"><h2>Latest checkpoint benchmark</h2><div class="scroll" id="benchmark-table"></div></section>
@@ -85,6 +89,10 @@
     lineChart('completion',rows,[{key:'completed',label:'Completed',color:blue},{key:'truncated',label:'Cutoff',color:orange}],'Game attempts');
     lineChart('targets',rows,[{key:'target_win',label:'+1 positions',color:green},{key:'target_draw',label:'0 positions',color:gray},{key:'target_loss',label:'−1 positions',color:orange}],'Labelled positions');
     lineChart('runtime',rows,[{key:'self_play_seconds',label:'Self-play',color:blue,scale:1/60},{key:'optimization_seconds',label:'Optimization',color:orange,scale:1/60},{key:'validation_seconds',label:'Mate diagnostic',color:green,scale:1/60}],'Minutes');
+    lineChart('rewards',rows,[{key:'terminal_return',label:'Terminal return (completed only)',color:blue},{key:'novelty_bonus',label:'Training novelty bonus',color:orange}],'Mean per episode');
+    lineChart('rm-rewards',rows,[{key:'progress_final',label:'Final structural progress',color:blue},{key:'rm_failure_rate',label:'RM failure / attempt',color:orange},{key:'progress_gain',label:'Positive progress changes',color:green}],'Episode mean / rate');
+    lineChart('rm-transitions',rows,[{key:'rm_transition_reward',label:'Raw monitor reward sum',color:blue}],'Mean per episode');
+    lineChart('rollouts',rows,[{key:'rollouts_per_decision',label:'Root continuations / decision',color:blue}],'Continuations per decision');
     table('challenges',[['Challenge','challenge'],['Attempts','attempts'],['Completed','completed'],['Cutoffs','truncated'],['RM losses','rm_losses'],['Completion',r=>fmt(100*r.completion_rate)+'%']],data.challenges);
     table('reasons',[['Reason','reason'],['Episodes','count']],Object.entries(data.termination_reasons).map(([reason,count])=>({reason,count})));
     document.getElementById('notes').innerHTML=[...data.notes,...data.warnings].map(n=>`<li>${esc(n)}</li>`).join('');

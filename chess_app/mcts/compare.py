@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 from pathlib import Path
 
 import torch
@@ -9,7 +10,8 @@ import torch
 from chess_app.mcts.io import suite_fingerprint, write_json
 from chess_app.mcts.network import (NeuralEvaluator, load_checkpoint, value_evaluator_name,
                                     value_neural_weight, with_value_blend)
-from chess_app.mcts.search import MCTSAgent, SearchConfig
+from chess_app.mcts.search import MCTSAgent, config_from_args
+from chess_app.mcts.__main__ import add_search
 from chess_app.mcts.validation import evaluate_matches
 from chess_app.rl.challenges import PRESETS, load_challenges
 from chess_app.rl.mate_positions import load_suite
@@ -23,13 +25,10 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--games", type=int, default=40, help="Total games per opponent, balanced by color.")
     parser.add_argument("--challenge", choices=sorted(PRESETS), action="append")
-    parser.add_argument("--simulations", type=int, default=64)
+    add_search(parser)
+    parser.set_defaults(max_game_seconds=300, seed=7301501)
     parser.add_argument("--max-plies", type=int, default=400)
-    parser.add_argument("--max-game-seconds", type=float, default=300)
     parser.add_argument("--opening-plies", type=int, default=4)
-    parser.add_argument("--seed", type=int, default=7301501)
-    parser.add_argument("--device", default="cpu")
-    parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--value-neural-weight", type=float,
                         help="Override only the candidate's search blend in memory; never changes checkpoint files.")
     args = parser.parse_args(argv)
@@ -42,7 +41,7 @@ def main(argv=None):
     challenges = load_challenges(args.challenge or ["standard"])
     if args.games < 2 * len(challenges):
         raise ValueError("need at least one paired-color game pair per challenge")
-    config = SearchConfig(simulations=args.simulations)
+    config = config_from_args(args)
     expected = suite_fingerprint(load_suite(args.suite))
     torch.set_num_threads(args.threads)
     models = {}
@@ -61,6 +60,7 @@ def main(argv=None):
         "heuristic": lambda seed: MCTSAgent(config, seed=seed),
     }
     report = {"candidate": str(args.candidate), "parent": str(args.parent),
+              "search": asdict(config), "novelty": "disabled for all evaluation games",
               "value_evaluators": {name: value_evaluator_name(model) for name, model in models.items()},
               "value_neural_weights": {name: value_neural_weight(model) for name, model in models.items()},
               "candidate_blend_override": args.value_neural_weight,

@@ -4,6 +4,10 @@ This is a separate chess-playing pipeline. It does not replace `chess_app.rl`
 (PPO), the web agent, or `scripts/train_nlp_local.ps1` (language-to-grammar
 training). Its checkpoints use a different, validated format.
 
+For the optional short multi-policy rollout, reward-audit and training-novelty
+experiment, see [MCTS_EXPLORATION_TRIAL.md](../../docs/MCTS_EXPLORATION_TRIAL.md).
+Use short trials while new data are pending; all new search advice is off by default.
+
 ## Setup
 
 For a Linux GPU server, see [the remote training guide](../../docs/MCTS_REMOTE_TRAINING.md).
