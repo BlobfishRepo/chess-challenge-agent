@@ -155,6 +155,22 @@ def test_extended_vocabulary_history_counts_board_counts_and_arithmetic():
     assert evaluate_expression(expression,event)
 
 
+def test_mans_and_count_mans_accept_documented_type_groups():
+    context=EvaluationContext(chess.Board(),chess.Move.from_uci("e2e4"),chess.WHITE)
+    source=("CHALLENGE(FORBID(AND(EQ(COUNT_MANS(SELF,PIECE),8),"
+            "EQ(COUNT_MANS(SELF,ALL),16),"
+            "EXISTS(man,MANS(SELF,PIECE),EQ(TYPE(man),KING)))))")
+    expression=parse_challenge(source).rules[0].expression
+    assert evaluate_expression(expression,context)
+
+
+def test_mans_group_supports_undefended_non_pawn_challenge():
+    source="CHALLENGE(FORBID(EXISTS(m,MANS(SELF,PIECE),NOT(DEFENDED(m)))))"
+    challenge=validate_challenge(parse_challenge(source))
+    context=EvaluationContext(chess.Board(),chess.Move.from_uci("e2e4"),chess.WHITE)
+    assert isinstance(evaluate_expression(challenge.rules[0].expression,context),bool)
+
+
 def test_claimed_draw_finalizes_pending_achievement():
     current=game("CHALLENGE(ACHIEVE(CAPTURE(T)))")
     cycle=("g1f3","g8f6","f3g1","f6g8")

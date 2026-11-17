@@ -148,8 +148,9 @@ def _evaluate_call(name: str, args: tuple[Any, ...], context: EvaluationContext)
         if right == 0: raise EvaluationError("MOD divisor cannot be zero")
         return left % right
     if name in {"MANS", "COUNT_MANS"}:
+        requested_types = args[1] if isinstance(args[1], frozenset) else frozenset((args[1],))
         men = tuple(ManRef(square, piece) for square, piece in context.post_board.piece_map().items()
-                    if piece.color == args[0] and piece.piece_type == args[1])
+                    if piece.color == args[0] and piece.piece_type in requested_types)
         return len(men) if name == "COUNT_MANS" else men
     if name == "SQUARE": return _require_defined(args[0], name).square
     if name in {"ATTACKED", "DEFENDED"}:
