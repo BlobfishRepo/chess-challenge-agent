@@ -118,10 +118,14 @@ def load_run(run: Path, evaluations=()):
                              "challenged_color": game.get("challenged_color"), "winner": game.get("winner"),
                              **{key: _number((game.get("reward_diagnostics") or {}).get(key)) for key in (
                                  "terminal_return", "novelty_bonus", "rm_transition_reward", "progress_final",
-                                 "progress_gain", "rollouts", "rollout_plies", "rollout_terminals", "rollout_rm_failures")}})
+                                 "progress_gain", "rollouts", "rollout_plies", "rollout_terminals", "rollout_rm_failures",
+                                 "shaping_return", "subgoals_completed", "subgoals_total", "subgoal_completion")}})
         game_seconds = phase.get("self_play", sum(game.get("seconds", 0) for game in games))
         accuracy = record.get("policy_only_validation", {}).get("accuracy")
         reward_rows = [game.get("reward_diagnostics") or {} for game in games]
+        returns = [_number(r.get("terminal_return")) for game, r in zip(games, reward_rows)
+                   if game.get("outcome") == "completed"]
+        returns = [value for value in returns if value is not None]
         rm_losses = sum(game.get("reason") in {"challenge_violation", "no_compliant_moves"}
                         and game.get("winner") is not None and game.get("winner") != game.get("challenged_color")
                         for game in games)
@@ -148,7 +152,14 @@ def load_run(run: Path, evaluations=()):
                      "fixed_validation_kl": _number(policy_validation.get("validation", {}).get("policy_kl")),
                      "reserved_exclusions": record.get("reserved_self_play_exclusions", 0),
                      "target_win": targets["win"], "target_draw": targets["draw"], "target_loss": targets["loss"],
-                     "terminal_return": _mean([_number(r.get("terminal_return")) for r in reward_rows]),
+                     "terminal_return": _mean(returns),
+                     "return_wins": sum(value > 0 for value in returns),
+                     "return_draws": sum(value == 0 for value in returns),
+                     "return_losses": sum(value < 0 for value in returns),
+                     "return_missing": completed - len(returns),
+                     "subgoal_completion": _mean([_number(r.get("subgoal_completion")) for r in reward_rows]),
+                     "subgoal_games": sum(_number(r.get("subgoal_completion")) is not None for r in reward_rows),
+                     "shaping_return": _mean([_number(r.get("shaping_return")) for r in reward_rows]),
                      "novelty_bonus": _mean([_number(r.get("novelty_bonus")) for r in reward_rows]),
                      "rm_transition_reward": _mean([_number(r.get("rm_transition_reward")) for r in reward_rows]),
                      "progress_final": _mean([_number(r.get("progress_final")) for r in reward_rows]),
@@ -161,6 +172,7 @@ def load_run(run: Path, evaluations=()):
     challenge_rows = [{"challenge": name, "attempts": counts["attempts"],
                        "completed": counts["completed"], "truncated": counts["truncated"],
                        "rm_losses": counts["rm_losses"],
+                       "rm_failure_rate": counts["rm_losses"] / counts["attempts"],
                        "completion_rate": counts["completed"] / counts["attempts"]}
                       for name, counts in sorted(challenge_counts.items())]
     evaluation_rows = []
@@ -199,6 +211,9 @@ def load_run(run: Path, evaluations=()):
             "Novelty, RM transition totals and progress are separate diagnostics, not additions to the plotted terminal return. Exploration diagnostics include cutoff trajectories.",
             "Rollout/progress/novelty advice changes root priors and hence policy targets; true terminal rewards and value targets remain unchanged.",
             "Novelty counts real training visits only; bonuses decay across iterations and are disabled during evaluation. Numeric-deadline similarity is heuristic.",
+            "Shaping return is a sum of selected-move mean rollout-score contributions on challenged-player turns, after score clipping and before prior normalization. It is search advice, not an extra terminal payoff or policy-invariant shaped return. Older uninstrumented runs remain missing.",
+            "Subgoal completion averages achieved sequence stages, prerequisites and one-time objectives / applicable total per episode, including partial cutoff trajectories. Safety-only tasks have no subgoal denominator and are excluded, not assigned zero. This does not establish challenge survival.",
+            "Challenge-failure rate uses all attempted games as its denominator. A cutoff is unresolved, not evidence of survival; consult the outcome/cutoff plot alongside this rate.",
         ])
     if mode == "heuristic":
         notes.append("Value MSE measures the fixed heuristic against training targets; the value head is disabled.")
@@ -264,6 +279,36 @@ def _draw_panel(ax, name, data):
         line("novelty_bonus", "Training novelty bonus", colors[1])
         ax.set(title="Separate task return and exploration bonus", ylabel="Mean per episode")
         ax.legend(frameon=False, fontsize=8)
+    elif name in {"terminal_return", "challenge_failure_rate", "subgoal_completion", "shaping_return", "novelty_bonus"}:
+        key, title, label, ylabel, bounds = {
+            "terminal_return": ("terminal_return", "Terminal return", "Completed games only", "Mean return (challenged player)", (-1.05, 1.05)),
+            "challenge_failure_rate": ("rm_failure_rate", "Challenge-failure rate", "RM failures / all attempts", "Failure rate", (0, 1.05)),
+            "subgoal_completion": ("subgoal_completion", "Structural subgoal completion", "Applicable episodes only", "Mean completed fraction", (0, 1.05)),
+            "shaping_return": ("shaping_return", "Shaping guidance along played moves", "Selected-move rollout advice", "Mean guidance sum / episode", None),
+            "novelty_bonus": ("novelty_bonus", "Training novelty bonus", "Real training trajectories", "Mean bonus sum / episode", None),
+        }[name]
+        if any(row.get(key) is not None for row in rows):
+            line(key, label)
+            ax.legend(frameon=False, fontsize=8)
+        else:
+            ax.text(.5, .5, "Not recorded / no applicable episodes", transform=ax.transAxes,
+                    ha="center", va="center", color="#666666", wrap=True)
+        ax.set(title=title, ylabel=ylabel)
+        if bounds:
+            ax.set_ylim(*bounds)
+    elif name == "terminal_outcomes":
+        bottom = [0] * len(rows)
+        for key, label, color in (("return_wins", "Wins", colors[2]), ("return_draws", "Draws", "#bbbbbb"),
+                                  ("return_losses", "Losses", colors[1]), ("truncated", "Cutoffs", "#9e85b8"),
+                                  ("return_missing", "Return not recorded", "#dddddd")):
+            values = [row[key] for row in rows]
+            if any(values):
+                ax.bar(x, values, bottom=bottom, color=color, label=label)
+                bottom = [a + b for a, b in zip(bottom, values)]
+        ax.set(title="Terminal outcomes and cutoffs", ylabel="Episodes (challenged player)")
+        ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+        if any(bottom):
+            ax.legend(frameon=False, fontsize=8)
     elif name == "rm_rewards":
         line("progress_final", "Final structural progress")
         line("rm_failure_rate", "RM failure / attempt", colors[1])
@@ -389,12 +434,21 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
             _draw_panel(ax, name, data)
         figure.suptitle(f"{data['run']} | evaluator: {data['value_evaluator']}", fontsize=12)
         save(figure, "overview")
+        signal_names = ["terminal_return", "challenge_failure_rate", "subgoal_completion",
+                        "shaping_return", "novelty_bonus", "terminal_outcomes"]
+        if individual and data["configuration"].get("exploration"):
+            figure, axes = plt.subplots(3, 2, figsize=(12, 11), layout="constrained")
+            for ax, name in zip(axes.flat, signal_names):
+                _draw_panel(ax, name, data)
+            figure.suptitle(f"{data['run']} | task outcomes and separate guidance signals", fontsize=12)
+            save(figure, "reward_overview")
         if individual:
             extra = (["fixed_policy"] if data.get("initial_policy_validation") else [])
             extra += ["strength"] if data.get("strength") else []
             extra += (["challenge_strength"] if any(r["benchmark"].startswith("challenges-")
                        for r in data.get("strength", [])) else [])
             extra += ["rewards", "rm_rewards", "rm_transition_rewards", "rollouts"] if data["configuration"].get("exploration") else []
+            extra += signal_names if data["configuration"].get("exploration") else []
             for name in names + ["runtime"] + extra + (["evaluation"] if data["evaluations"] else []):
                 size = (7.2, max(3.4, .45 * len(data["evaluations"]))) if name == "evaluation" else (6.2, 4)
                 figure, ax = plt.subplots(figsize=size, layout="constrained")

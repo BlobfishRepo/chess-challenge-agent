@@ -25,7 +25,7 @@ from chess_app.mcts.network import (NeuralEvaluator, PolicyValueNet, load_checkp
                                     SpatialKnowledgePolicyValueNet, LearnedValuePolicyValueNet, enable_learned_value,
                                     value_evaluator_name, value_neural_weight, with_value_blend)
 from chess_app.mcts.search import HeuristicEvaluator, MCTSAgent, SearchConfig, config_from_args
-from chess_app.mcts.exploration import NoveltyMemory, rule_progress
+from chess_app.mcts.exploration import NoveltyMemory, rule_progress, subgoal_status
 from chess_app.mcts.state import terminal_value
 from chess_app.rl.encoding import ACTION_COUNT, encode_move
 from chess_app.rl.mate_positions import generate_suite, load_suite, write_suite
@@ -84,7 +84,7 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
         pending.append((sample, state.turn))
         trace.append({"initial_fen": state.initial_fen, "history": list(state.history),
                       "turn": state.turn, "policy": result.policy, "search_seconds": result.seconds})
-        rollout_totals.update(result.diagnostics)
+        rollout_totals.update({key: value for key, value in result.diagnostics.items() if key != "selected_shaping"})
         outcome = game.submit_move(result.move)
         moves.append(result.move)
         if not outcome.committed:
@@ -97,7 +97,9 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
         reward_trace.append({"progress": current_progress,
                              "progress_change": current_progress - previous_progress,
                              "rm_transition_reward": sum(item.reward for item in game._monitor.progress),
-                             "novelty_bonus": agent.novelty_weight * novelty})
+                             "novelty_bonus": agent.novelty_weight * novelty,
+                             "shaping_advice": (result.diagnostics.get("selected_shaping", 0.)
+                                                if state.turn == reward_color else 0.)})
         trace[-1]["reward_diagnostics"] = reward_trace[-1]
         if game.is_over:
             break
@@ -118,6 +120,8 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
         "progress_gain": sum(max(0., row["progress_change"]) for row in reward_trace),
         "novelty_bonus": sum(row["novelty_bonus"] for row in reward_trace),
         "novelty_weight": agent.novelty_weight,
+        "shaping_return": sum(row["shaping_advice"] for row in reward_trace),
+        **subgoal_status(game),
         **dict(rollout_totals),
     }
     return samples, {
@@ -362,6 +366,8 @@ def run_training(args, challenges) -> dict:
         "terminal_targets": "+1/0/-1 unchanged; cutoffs have no terminal target; no learned value head required",
         "rm_rewards": "raw monitor transition rewards are logged, not added to outcomes",
         "progress_advice": "bounded potential difference on nonterminal rollouts; no policy-invariance claim",
+        "shaping_return": "sum of selected-move mean clipped-rollout-score shaping contributions on challenged-player turns; separate from task return",
+        "subgoal_completion": "achieved sequence stages, prerequisites and one-time objectives / applicable total; safety-only tasks have no denominator",
     }
     configuration["fixed_policy_validation"] = fixed_policy.metadata if fixed_policy else None
     configuration["checkpoint_benchmark"] = ({"every": eval_every, "games": args.checkpoint_eval_games,
@@ -528,6 +534,15 @@ def run_training(args, challenges) -> dict:
                       f"value evaluator: {value_evaluator}", flush=True)
     except KeyboardInterrupt:
         save_checkpoint(output / "interrupted.pt", model, optimizer=optimizer, metadata=checkpoint_metadata)
+        if training_plots and iterations:
+            from chess_app.mcts.reporting import export_report
+
+            try:
+                report_path = output / "plots" / "interrupted"
+                export_report(output, report_path)
+                print(f"Interrupted-run figures (completed reports only): {report_path / 'index.html'}", flush=True)
+            except Exception as error:
+                print(f"Interrupted figure export failed (checkpoint saved): {error}", flush=True)
         raise
     games = [game for row in iterations for game in row["episodes"]]
     full_completed = sum(game["outcome"] == "completed" and game["task_type"] == "full_game"

@@ -121,6 +121,45 @@ iteration. Task return is from the challenged player's perspective and excludes
 cutoffs. Other trajectory diagnostics include cutoffs. Legacy missing reward
 traces remain missing; the dashboard does not fabricate past rewards.
 
+End-of-training exports in `plots/final/` include **individual PNG, editable SVG
+and vector PDF figures for all five requested signals**, as well as a six-panel
+`reward_overview` and a wins/draws/losses/cutoffs plot:
+
+| Signal | File stem | Definition |
+| --- | --- | --- |
+| Terminal return | `terminal_return` | Mean exact return over completed games, challenged-player perspective |
+| Challenge-failure rate | `challenge_failure_rate` | RM losses divided by all game attempts; cutoffs are unresolved |
+| Subgoal completion | `subgoal_completion` | Mean completed structural subgoal fraction among applicable episodes |
+| Shaping return | `shaping_return` | Sum of selected-move mean rollout-score shaping contributions on challenged-player turns |
+| Novelty bonus | `novelty_bonus` | Mean accumulated real-trajectory training bonus per episode |
+
+The shaping measurement is the marginal contribution after clipping the rollout
+estimate and before normalizing root priors. Terminal rollouts, unprobed selected
+moves and disabled guidance contribute zero. It is search advice, not an added
+terminal payoff or a policy-invariant shaped return. Its definition does not
+include the scale factor used to exponentiate the complete rollout estimate.
+Pre-instrumentation runs cannot supply this signal and display **not recorded**.
+Raw monitor transition rewards remain separately labelled; they are not used as
+a substitute for shaping return.
+
+Structural subgoals count sequence stages, prerequisites and one-time objective
+satisfaction. Recurring obligations and pure safety rules are excluded from this
+denominator. Partial cutoff trajectories can have measured progress while their
+terminal outcome remains unknown. `episodes.csv` records both numerator and
+denominator. Flat shaping curves are legitimate: these bonuses are applied only
+to nonterminal continuations, and a sparse checkmate objective may have no
+intermediate progress to reward.
+
+Normal completion automatically produces `plots/final/`. With `--training-plots`,
+a handled interrupt after a completed iteration also exports
+`plots/interrupted/`, using completed reports only. Force-killing the process
+cannot guarantee an export. To export an already stopped run without changing
+its checkpoints or reports:
+
+```bash
+python -B -m chess_app.mcts.reporting --run RUN_DIRECTORY --output NEW_EXPORT_DIRECTORY
+```
+
 ## Before scaling
 
 Run controlled comparisons from the SAME checkpoint: baseline, rollouts only,
@@ -172,3 +211,13 @@ Local artifacts are `artifacts/mcts/exploration-short-20261117-v1/` (including
 `plots/final/index.html`) and `artifacts/mcts/exploration-control-20261117-v1/`.
 Artifacts stay local. No full-game strength, unseen-challenge generalization,
 novelty ablation benefit or readiness for extensive training has been established.
+
+A subsequent **eight-game visualization check** collected the new subgoal counts
+and selected-move shaping measurements in
+`artifacts/mcts/reward-signals-short-20261117-v1/`. Its `plots/final/` contains
+all five individual signal figures, `terminal_outcomes`, and `reward_overview`,
+each as PNG/SVG/PDF, plus the raw CSV/JSON data and captions. Shaping measured
+zero in these sparse mate tasks; it was not filled in from raw monitor rewards.
+Separate behavioral tests exercise nonzero shaping and verify that old missing
+measurements remain missing. These two-iteration figures are functional examples,
+not evidence of improvement or a sufficient experiment for a paper.

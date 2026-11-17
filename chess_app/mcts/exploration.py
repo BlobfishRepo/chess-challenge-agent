@@ -28,6 +28,28 @@ def rule_progress(game):
     return sum(values) / len(values) if values else 0.
 
 
+def subgoal_status(game):
+    """Count achieved structural subgoals; pure safety rules have no denominator.
+
+    Sequence stages count individually; prerequisites and one-time objectives
+    count once. These are accomplishments, not evidence of surviving all rules.
+    """
+    completed, total = 0, 0
+    for item in game._monitor.progress:
+        progress = dict(item.progress)
+        if item.rule.kind == "SEQUENCE":
+            total += progress.get("total", 0)
+            completed += progress.get("stage", 0)
+        elif item.rule.kind == "BEFORE":
+            total += 1
+            completed += int(progress.get("prerequisite_satisfied", False))
+        elif item.rule.kind in {"ACHIEVE", "WITHIN", "AT_END"}:
+            total += 1
+            completed += int(item.satisfied)
+    return {"subgoals_completed": completed, "subgoals_total": total,
+            "subgoal_completion": completed / total if total else None}
+
+
 def _concept(node):
     # Share counts across deadline variants, preserving predicates, actors and
     # sequence order. Numeric literals are deliberately abstracted, not strings
@@ -95,8 +117,10 @@ def guide_root(agent, root):
     statistics = {"rollouts": 0, "rollout_plies": 0, "rollout_terminals": 0, "rollout_rm_failures": 0}
     candidates = sorted(root.edges, key=lambda move: root.edges[move].prior, reverse=True)[:config.rollout_candidates]
     scores = {}
+    shaping_by_move = {}
     for first in candidates:
         values = []
+        shaping_values = []
         for policy in policies:
             branch = clone_game(game)
             branch.submit_move(first)
@@ -135,19 +159,24 @@ def guide_root(agent, root):
                 statistics["rollout_rm_failures"] += int(branch.result.reason.value in {
                     "challenge_violation", "no_compliant_moves"})
                 value = terminal_value(branch, color)
+                shaping = 0.
             else:
                 _, value = agent.evaluator.evaluate(branch, tuple(m.uci() for m in branch.compliant_moves()))
                 if branch.board.turn != color:
                     value = -value
-                value += config.rm_progress_weight * sign * (rule_progress(branch) - initial_progress)
-                value += novelty
-                value = max(-1., min(1., value))
+                guidance = config.rm_progress_weight * sign * (rule_progress(branch) - initial_progress)
+                unshaped = max(-1., min(1., value + novelty))
+                value = max(-1., min(1., value + novelty + guidance))
+                shaping = value - unshaped
             values.append(value)
+            shaping_values.append(shaping)
         scores[first] = sum(values) / len(values)
+        shaping_by_move[first] = sum(shaping_values) / len(shaping_values)
     # Keep all compliant moves available; the real MCTS visits remain the target.
     weights = {move: edge.prior * math.exp(config.rollout_weight * scores.get(move, 0.))
                for move, edge in root.edges.items()}
     total = sum(weights.values())
     for move, edge in root.edges.items():
         edge.prior = weights[move] / total
+    statistics["_shaping_by_move"] = shaping_by_move
     return statistics

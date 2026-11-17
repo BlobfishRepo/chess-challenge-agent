@@ -7,7 +7,7 @@ import chess
 import pytest
 
 from chess_app.core import ChessGame
-from chess_app.mcts.exploration import NoveltyMemory, guide_root, novelty_key, rule_progress
+from chess_app.mcts.exploration import NoveltyMemory, guide_root, novelty_key, rule_progress, subgoal_status
 from chess_app.mcts.search import MCTSAgent, Node, SearchConfig
 
 
@@ -79,6 +79,8 @@ def test_progress_advice_changes_real_search_targets_without_changing_outcomes()
     baseline = MCTSAgent(replace(config, rm_progress_weight=0), EqualEvaluator(), seed=9).search(game)
     advised = MCTSAgent(config, EqualEvaluator(), seed=9).search(game)
     assert advised.move == "e2e4" and advised.policy["e2e4"] == 1
+    assert advised.diagnostics["selected_shaping"] == 1.
+    assert baseline.diagnostics["selected_shaping"] == 0.
     assert baseline.move != advised.move
     assert not game.is_over and rule_progress(game) == 0
 
@@ -175,6 +177,81 @@ def test_cutoff_has_no_task_return_and_rm_rewards_do_not_change_terminal_targets
     assert row["outcome"] == "truncated"
 
 
+def test_subgoal_denominators_and_selected_shaping_are_real_measurements():
+    pytest.importorskip("torch")
+    from chess_app.mcts.train import collect_game
+
+    safety = ChessGame("CHALLENGE(FORBID(CASTLE(T)))", chess.WHITE)
+    assert subgoal_status(safety) == {"subgoals_completed": 0, "subgoals_total": 0, "subgoal_completion": None}
+    sequence = ChessGame("CHALLENGE(SEQUENCE(EQ(TO(T),e4),EQ(TO(T),e5)))", chess.WHITE)
+    sequence.submit_move("e2e4")
+    assert subgoal_status(sequence)["subgoal_completion"] == .5
+    sequence.submit_move("e7e5")
+    assert subgoal_status(sequence)["subgoal_completion"] == 1
+
+    class EqualEvaluator:
+        def evaluate(self, game, moves):
+            return dict.fromkeys(moves, 1 / len(moves)), 0.
+
+    agent = MCTSAgent(SearchConfig(simulations=1, rollout_candidates=32, rm_progress_weight=1), EqualEvaluator())
+    game = ChessGame("CHALLENGE(ACHIEVE(EQ(TO(T),e4)))", chess.WHITE)
+    samples, row = collect_game(game, agent, max_plies=1, seed=0, exploration_plies=0)
+    assert not samples  # External cutoff still supplies no optimization sample.
+    assert row["reward_diagnostics"]["terminal_return"] is None
+    assert row["reward_diagnostics"]["shaping_return"] == 1
+    assert row["reward_diagnostics"]["subgoal_completion"] == 1
+    assert row["trace"][0]["reward_diagnostics"]["shaping_advice"] == 1
+
+
+def test_legacy_signals_remain_missing_instead_of_becoming_zero(tmp_path):
+    from chess_app.mcts.reporting import load_run
+
+    run = tmp_path / "legacy"
+    run.mkdir()
+    (run / "iteration-0001.json").write_text(json.dumps({"iteration": 1, "episodes": [{
+        "outcome": "completed", "moves": ["e2e4"], "reward_diagnostics": {"terminal_return": 1}}]}))
+    row = load_run(run)["iterations"][0]
+    assert row["shaping_return"] is None and row["subgoal_completion"] is None
+    assert row["return_wins"] == 1 and row["return_missing"] == 0
+
+
+def test_handled_interrupt_exports_completed_reports_after_saving_checkpoint(tmp_path, monkeypatch):
+    pytest.importorskip("torch")
+    from chess_app.mcts.__main__ import main
+    import chess_app.mcts.train as trainer
+    import chess_app.mcts.reporting as reporting
+
+    calls, exports = [], []
+    original = trainer.collect_game
+
+    def interrupt_second_game(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 2:
+            raise KeyboardInterrupt
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(trainer, "collect_game", interrupt_second_game)
+    monkeypatch.setattr(reporting, "plotting_available", lambda: None)
+
+    def capture_export(run, output, **kwargs):
+        if output.name == "interrupted":
+            assert (run / "interrupted.pt").is_file()
+            assert (run / "iteration-0001.json").is_file()
+        exports.append(output.name)
+
+    monkeypatch.setattr(reporting, "export_report", capture_export)
+    bundle = Path(__file__).resolve().parents[1] / "artifacts/mcts/remote-bootstrap-v1"
+    output = tmp_path / "interrupted"
+    with pytest.raises(KeyboardInterrupt):
+        main(["train", "--resume", str(bundle / "final.pt"), "--suite", str(bundle / "positions.json"),
+              "--teacher-replay", str(bundle / "teacher.npz"), "--output", str(output),
+              "--training-plots", "--curriculum", "mates", "--iterations", "2", "--games-per-iteration", "1",
+              "--bootstrap-iterations", "0", "--simulations", "1", "--threads", "1", "--epochs", "1",
+              "--batch-size", "128", "--max-plies", "2"])
+    assert exports == ["iteration-0001", "interrupted"]
+    assert not (output / "final.pt").exists()
+
+
 def test_reward_exports_exclude_cutoffs_from_terminal_mean_and_preserve_sources(tmp_path):
     pytest.importorskip("matplotlib.pyplot")
     from chess_app.mcts.reporting import export_report
@@ -185,16 +262,22 @@ def test_reward_exports_exclude_cutoffs_from_terminal_mean_and_preserve_sources(
     (run / "iteration-0001.json").write_text(json.dumps({"iteration": 1, "episodes": [
         {"outcome": "completed", "moves": ["e2e4"], "reward_diagnostics": {
             "terminal_return": 1., "novelty_bonus": 0., "rm_transition_reward": 1., "progress_final": 1.,
-            "progress_gain": 1., "rollouts": 2, "rollout_plies": 3}},
+            "progress_gain": 1., "rollouts": 2, "rollout_plies": 3,
+            "shaping_return": .12, "subgoals_completed": 1, "subgoals_total": 2, "subgoal_completion": .5}},
         {"outcome": "truncated", "moves": ["d2d4"], "reward_diagnostics": {
-            "terminal_return": None, "novelty_bonus": .03, "rollouts": 2, "rollout_plies": 3}}]}))
+            "terminal_return": None, "novelty_bonus": .03, "rollouts": 2, "rollout_plies": 3,
+            "shaping_return": -.02, "subgoals_total": 0, "subgoal_completion": None}}]}))
     before = {path: path.read_bytes() for path in run.iterdir()}
     output = tmp_path / "plots"
     data = export_report(run, output)
     assert data["iterations"][0]["terminal_return"] == 1
     assert data["iterations"][0]["novelty_bonus"] == .015
     assert data["iterations"][0]["rollouts_per_decision"] == 2
-    for name in ("rewards", "rm_rewards", "rm_transition_rewards", "rollouts"):
+    assert data["iterations"][0]["shaping_return"] == pytest.approx(.05)
+    assert data["iterations"][0]["subgoal_completion"] == .5
+    for name in ("rewards", "rm_rewards", "rm_transition_rewards", "rollouts", "reward_overview",
+                 "terminal_return", "terminal_outcomes", "challenge_failure_rate", "subgoal_completion",
+                 "shaping_return", "novelty_bonus"):
         for extension in ("png", "svg", "pdf"):
             assert (output / f"{name}.{extension}").stat().st_size > 500
     assert "terminal_return" in (output / "episodes.csv").read_text()

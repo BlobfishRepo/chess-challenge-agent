@@ -257,6 +257,8 @@ class MCTSAgent:
                        for count in visits.values()]
             move = self.rng.choices(list(visits), weights=weights)[0]
         value = sum(edge.value_sum for edge in root.edges.values()) / self.config.simulations
+        shaping_by_move = diagnostics.pop("_shaping_by_move", {})
+        diagnostics["selected_shaping"] = shaping_by_move.get(move, 0.)
         result = SearchResult(move, policy, visits, value, self.config.simulations, perf_counter() - started, diagnostics)
         self.last_result = result
         return result
