@@ -1,0 +1,260 @@
+{
+  "best_epoch": 10,
+  "last_epoch": 10,
+  "validation_mode": "generation",
+  "selection": "validation macro balanced behavior times (1 - false acceptance), balanced behavior, status accuracy, canonical match, then lowest validation token loss",
+  "evaluation_interval_epochs": 1,
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.5016851781617367,
+      "validation_loss": 0.34030178333762345,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.564935064935065,
+        "canonical_match_rate": 0.16233766233766234,
+        "invalid_outputs": 67,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.564935064935065,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->invalid": 67,
+          "translated->translated": 87
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.15751678211309797,
+      "validation_loss": 0.26921198502183197,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.42857142857142855,
+        "canonical_match_rate": 0.24025974025974026,
+        "invalid_outputs": 88,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.42857142857142855,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->translated": 66,
+          "translated->invalid": 88
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.09667575140185453,
+      "validation_loss": 0.2574574981098581,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.6233766233766234,
+        "canonical_match_rate": 0.38311688311688313,
+        "invalid_outputs": 58,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.6233766233766234,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->translated": 96,
+          "translated->invalid": 58
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.0682474560643989,
+      "validation_loss": 0.29456359539974103,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.6038961038961039,
+        "canonical_match_rate": 0.37012987012987014,
+        "invalid_outputs": 61,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.6038961038961039,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->invalid": 61,
+          "translated->translated": 93
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.05852147573984248,
+      "validation_loss": 0.26578120274517436,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.6818181818181818,
+        "canonical_match_rate": 0.3246753246753247,
+        "invalid_outputs": 49,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.6818181818181818,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->translated": 105,
+          "translated->invalid": 49
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "training_loss": 0.0388240916329632,
+      "validation_loss": 0.26518226705134823,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.7272727272727273,
+        "canonical_match_rate": 0.37662337662337664,
+        "invalid_outputs": 42,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.7272727272727273,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->translated": 112,
+          "translated->invalid": 42
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "training_loss": 0.03681022184350751,
+      "validation_loss": 0.2801977323776991,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.6753246753246753,
+        "canonical_match_rate": 0.38311688311688313,
+        "invalid_outputs": 50,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.6753246753246753,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->invalid": 50,
+          "translated->translated": 104
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "training_loss": 0.03156077343857849,
+      "validation_loss": 0.25219600893561483,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.6493506493506493,
+        "canonical_match_rate": 0.37662337662337664,
+        "invalid_outputs": 54,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.6493506493506493,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->translated": 100,
+          "translated->invalid": 54
+        }
+      }
+    },
+    {
+      "epoch": 9,
+      "training_loss": 0.02631541805268721,
+      "validation_loss": 0.3112221025271423,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.7207792207792207,
+        "canonical_match_rate": 0.38311688311688313,
+        "invalid_outputs": 43,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.7207792207792207,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->invalid": 43,
+          "translated->translated": 111
+        }
+      }
+    },
+    {
+      "epoch": 10,
+      "training_loss": 0.02298356844338191,
+      "validation_loss": 0.2899605518878332,
+      "validation": {
+        "examples": 154,
+        "status_accuracy": 0.8571428571428571,
+        "canonical_match_rate": 0.474025974025974,
+        "invalid_outputs": 22,
+        "supported_examples": 154,
+        "rejected_examples": 0,
+        "executable_rate_on_supported": 0.8571428571428571,
+        "false_acceptance_rate": null,
+        "fixture_count": 0,
+        "fixture_accuracy": null,
+        "macro_behavior_accuracy": null,
+        "macro_balanced_behavior_accuracy": null,
+        "macro_forbidden_move_recall": null,
+        "macro_allowed_move_accuracy": null,
+        "status_confusion": {
+          "translated->translated": 132,
+          "translated->invalid": 22
+        }
+      }
+    }
+  ],
+  "test_evaluated": false
+}

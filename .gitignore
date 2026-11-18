@@ -10,6 +10,13 @@ __pycache__/
 /artifacts/nlp/*/last/
 /artifacts/nlp/*/epoch-*.json
 /artifacts/nlp/*/model-cache/
+# Experiment groups may add another directory level (for example,
+# artifacts/nlp/01_experiment/run-name/). Keep generated checkpoints,
+# downloaded model caches, and per-epoch logs local at any nesting depth.
+/artifacts/nlp/**/best/
+/artifacts/nlp/**/last/
+/artifacts/nlp/**/epoch-*.json
+/artifacts/nlp/**/model-cache/
 /artifacts/nlp/.archive/*/best/
 /artifacts/nlp/.archive/*/last/
 /artifacts/nlp/.archive/*/epoch-*.json
