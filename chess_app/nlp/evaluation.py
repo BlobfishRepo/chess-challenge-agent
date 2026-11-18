@@ -21,7 +21,11 @@ def evaluate_examples(rows: list[dict], translator: Translator) -> dict:
     details = []
     confusion: Counter[str] = Counter()
     for row in rows:
-        validate_example(row)
+        # Registry release resolution authenticates legacy rows against the
+        # canonical registry before adding this marker. Such retained rows may
+        # lack historical move fixtures; report behavior metrics as unavailable
+        # instead of rejecting otherwise valid labels during model evaluation.
+        validate_example(row, allow_registry_legacy=True)
         expected = TranslationResult.from_dict(row["target"])
         prediction = None
         error = None

@@ -67,7 +67,7 @@ def validate_fixture(case: Any) -> tuple[chess.Board, chess.Move, chess.Color]:
     return board, move, case["self_color"] == "white"
 
 
-def validate_example(row: Any) -> dict:
+def validate_example(row: Any, *, allow_registry_legacy: bool = False) -> dict:
     if not isinstance(row, dict):
         raise ValueError("Examples must be objects")
     for key in ("example_id", "group_id", "text", "text_sha256", "provenance", "review_status"):
@@ -144,8 +144,10 @@ def validate_example(row: Any) -> dict:
     if target.status == "translated":
         synthetic = row["provenance"] in {"deterministic_synthetic", "deterministic_proposal", "external_paraphrase"}
         unverified_draft = row["provenance"] in {"human_annotation", "agent_annotation"} and row["review_status"] == "needs_review"
+        registry_legacy = allow_registry_legacy and row.get("registry_legacy_compatibility") is True
         if (not synthetic and row["provenance"] != "human_annotation" and not unverified_draft
                 and row.get("human_reviewed") is not True
+                and not registry_legacy
                 and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}):
             raise ValueError("Translated labels require both violating and allowed fixtures")
         if (row["provenance"] == "human_annotation" or unverified_draft) and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:

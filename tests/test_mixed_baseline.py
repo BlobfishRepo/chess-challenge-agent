@@ -5,6 +5,7 @@ import pytest
 
 from chess_app.nlp.contracts import GRAMMAR_VERSION, PIPELINE_VERSION, TranslationResult, text_hash
 from chess_app.nlp.dataset import load_prepared
+from chess_app.nlp.evaluation import evaluate_examples
 from nlp_data.prepare_flan_baseline import suspicious
 
 
@@ -36,3 +37,24 @@ def test_mixed_baseline_loader_verifies_split_hashes_and_leakage(tmp_path):
     (output / "test.json").write_text("[]", encoding="utf-8")
     with pytest.raises(ValueError, match="Empty or invalid|hash mismatch"):
         load_prepared(output)
+
+
+def test_evaluation_accepts_only_explicit_registry_legacy_fixture_exception():
+    text = "Legacy registry wording"
+    row = {"example_id": "legacy", "group_id": "root:legacy", "root_id": "legacy",
+           "text": text, "text_sha256": text_hash(text), "provenance": "agent_annotation",
+           "review_status": "machine_checked", "human_reviewed": False, "reviewer": None,
+           "annotation_origin": "collected", "annotator": "Codex", "fixtures": [],
+           "registry_legacy_compatibility": True,
+           "target": TranslationResult("translated", ("CHALLENGE(FORBID(CAPTURE(T)))",)).to_dict()}
+
+    class Exact:
+        def translate(self, value):
+            assert value == text
+            return TranslationResult.from_dict(row["target"])
+
+    report = evaluate_examples([row], Exact())
+    assert report["metrics"]["canonical_match_rate"] == 1
+    without_marker = {key: value for key, value in row.items() if key != "registry_legacy_compatibility"}
+    with pytest.raises(ValueError, match="both violating and allowed fixtures"):
+        evaluate_examples([without_marker], Exact())
