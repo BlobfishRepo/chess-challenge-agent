@@ -1,0 +1,1456 @@
+{
+  "schema": "paraphrase-response-v1",
+  "batch_id": "a5be5239350d1043633ffe93bc0087a30b1781dd63522e5dbf3e16ebca0a768e",
+  "examples": [
+    {
+      "example_id": "det:1f11ad7ea4f8b8f43a3b5d6e",
+      "grammar_sha256": "a6170b52ca69910466df0de20bc981ae20cc8dd28102c7eaa897f403eb416e64",
+      "paraphrases": [
+        "You must not move any of your pawns.",
+        "Make all your moves without ever moving a pawn of yours.",
+        "Your pawns are off-limits; use your other pieces instead.",
+        "Your pawns have signed a sit-in agreement: they will not budge from their squares, even as the rest of your army carries on the game."
+      ]
+    },
+    {
+      "example_id": "det:0064d20c2055b39670bc9c97",
+      "grammar_sha256": "984e302909e944d9b0fcf2949310d21d5ade00d2276e995f4fe1d61db3236020",
+      "paraphrases": [
+        "Capturing a rook is prohibited for either side.",
+        "Throughout the game, every rook must remain uncaptured.",
+        "Neither player is allowed to take a rook.",
+        "The rooks are protected exhibits in a museum. Players may maneuver around them, but nobody is permitted to remove one from the board by capture."
+      ]
+    },
+    {
+      "example_id": "det:31c86e7d47d54585cbd56d4c",
+      "grammar_sha256": "5828d3cc2fc5de1e18ae678cbebce4a725b95ee42e143fcec3fac5a91a1df1fc",
+      "paraphrases": [
+        "Moves ending on the second rank are forbidden for both sides.",
+        "Neither player may land a piece or pawn on rank 2.",
+        "Any move to a square on the second rank is disallowed.",
+        "The entire second rank has been cordoned off for repairs. Regardless of who is moving, no piece or pawn may finish a move on one of those squares."
+      ]
+    },
+    {
+      "example_id": "det:8400773e8ec81fc5a98a575f",
+      "grammar_sha256": "3949037d5be5872786646bfd515cc505f1be3e95a295e5ac5fa5db82c796384a",
+      "paraphrases": [
+        "Your opponent is forbidden from moving onto the a-file.",
+        "None of your opponent's moves may end in file a.",
+        "Keep your opponent from landing any piece on the a-file; those moves are not allowed.",
+        "The a-file is a private lane reserved against your rival. They may travel elsewhere, but none of their moves may finish on that leftmost file."
+      ]
+    },
+    {
+      "example_id": "det:6d66be9f92f5d5dd9a83c810",
+      "grammar_sha256": "5ae147ce32fd67e39013b161242cb636061916c258d29b512f8b8de1b943fd62",
+      "paraphrases": [
+        "Neither player may finish a move on a dark square.",
+        "Moving a piece or pawn to any dark-colored square is forbidden.",
+        "Every move by either side must avoid dark destination squares.",
+        "Imagine the dark tiles are freshly painted and still wet. Everyone has agreed that no move may land on one, no matter which side makes it."
+      ]
+    },
+    {
+      "example_id": "det:f4b9caaa723c110822f1250d",
+      "grammar_sha256": "0e145c89730dd2b7b752497672c13c2cf29ad591f527b5475a726f4723facd06",
+      "paraphrases": [
+        "Your opponent's moves must have a rank-and-file distance of at most four, using the larger coordinate change.",
+        "Forbid any opponent move whose larger displacement in files or ranks exceeds four squares.",
+        "Your opponent may move only when both the file change and the rank change are no greater than four.",
+        "A tracking device limits your rival's travel. For every move they make, measure how many files and ranks they cross; if either change exceeds four, the move breaks the rule."
+      ]
+    },
+    {
+      "example_id": "det:1e94ac86ebe7f2d3090b59b0",
+      "grammar_sha256": "dc34f083347c456433652212d4b5ae3e0c68897db183bf9a0aa780bc0b255bfb",
+      "paraphrases": [
+        "Your opponent must capture something at least once during the game.",
+        "The game cannot end without at least one capture made by your opponent.",
+        "Require your opponent to take a piece or pawn on at least one move before the finish.",
+        "Your rival has been assigned one task before closing time: collect at least one opposing piece or pawn by capture. A game where they never do so fails the assignment."
+      ]
+    },
+    {
+      "example_id": "det:832574dcb47e2ac3b457b0eb",
+      "grammar_sha256": "318c2a2e8a15a08dae622dfd395c3d5f4c83a7144c2fc0df8f6dbbf823ae24d4",
+      "paraphrases": [
+        "Neither side is allowed to move a bishop or knight.",
+        "Moves made by minor pieces are forbidden for both players.",
+        "Keep all knights and bishops stationary throughout the game.",
+        "The knights and bishops have been cast as statues in a stage production. The rest of the cast can move, but these minor pieces must never take a step."
+      ]
+    },
+    {
+      "example_id": "det:f2b93472b087eb0d6c674826",
+      "grammar_sha256": "9a822d2fe6cf7cf8b3fac4041c4a07738ba3d2f9ed50f6f70793f6db0c7a712c",
+      "paraphrases": [
+        "Castling is forbidden for either player.",
+        "No one may castle during this game.",
+        "Both sides must play without making a castling move.",
+        "The tournament organizer has crossed castling off the list of permitted maneuvers. Neither player gets to use that shortcut, however tempting it looks."
+      ]
+    },
+    {
+      "example_id": "det:78f1cf78235f85dd69b2157b",
+      "grammar_sha256": "c1ae84dbc0f0c022cb89c722ccc7ddb29b0fa626c0f13fb544e9025428042cf5",
+      "paraphrases": [
+        "At the moment you win, your opponent must have at least five rooks on the board.",
+        "Your winning position must contain more than four rooks belonging to your opponent.",
+        "You may win only with your opponent still owning five or more rooks on the board.",
+        "The final inventory is bizarre: when you claim victory, the opposing side's warehouse must still be stocked with more than four rooks on the board."
+      ]
+    },
+    {
+      "example_id": "det:e2354082a84b03e810bf92e7",
+      "grammar_sha256": "67899a7ef5947def26883b59294963c209bc7bb22e7d6635a09ad257983fd4fd",
+      "paraphrases": [
+        "On each player's second, sixth, tenth, and subsequent fourth turns, pawn moves are forbidden.",
+        "Neither player may move a pawn on their own turns numbered 2 modulo 4.",
+        "For each side separately, prohibit pawn moves on turn 2 and every fourth personal turn thereafter.",
+        "Each player follows a repeating work rota. On their own second turn, and then every fourth turn after it, their pawns are on mandatory leave and cannot be moved."
+      ]
+    },
+    {
+      "example_id": "det:25774f3123d34a26d187a949",
+      "grammar_sha256": "c1639eaf618547b7fbce57f15d957aa0ad06db83f31d89b3cd654d3e33498aee",
+      "paraphrases": [
+        "By the time you win, there must have been no more than four captures by both sides combined.",
+        "Win with a total capture count of four or fewer across the entire game.",
+        "The two players together may have made at most four captures when you win.",
+        "The match is operating under a strict conservation budget: when you finally win, the combined number of captures made by both players must not exceed four."
+      ]
+    },
+    {
+      "example_id": "det:a22886b691b893bf8cfeabfb",
+      "grammar_sha256": "0471eee8465dba2ce320ddc96429be8a57e49a6fe4a1cbb2fb5a9ba3e781bc86",
+      "paraphrases": [
+        "At least one player must castle within the first two moves of the game, counting both sides' moves.",
+        "A castling move by either side must occur no later than the second move overall.",
+        "Among the first two individual moves, there must be at least one castle by either player.",
+        "The opening ceremony has a two-move deadline, counting White's and Black's moves together. Before that tiny window closes, someone must perform a castling move."
+      ]
+    },
+    {
+      "example_id": "det:d8f67c2327a58ed67a49b485",
+      "grammar_sha256": "ab1edd80ee8d834cc159e2155e2240515c5a2f803dc11d917fa90e4bb6c40d13",
+      "paraphrases": [
+        "If you ever give check, you must have captured something on an earlier move of yours; giving check is optional.",
+        "Your captures must precede any check you give, though you need not give check at all.",
+        "You may give check only after you've already made a capture on a previous move; no check is required.",
+        "A club's peculiar entry policy says you cannot announce check until you've already collected a capture on an earlier turn. You're free never to announce check at all."
+      ]
+    },
+    {
+      "example_id": "det:2bc0200b732ab6aad2cdb42f",
+      "grammar_sha256": "a031934026dd615ca3e8a67fb0dad08085aa8b3538114636e82a2331b5d8b748",
+      "paraphrases": [
+        "You must castle first and make a capture on a later move of yours; both must happen.",
+        "First perform a castling move, then capture something on a subsequent turn of yours.",
+        "Complete both steps in order: your castle, followed strictly later by your capture; other moves may intervene.",
+        "Your mission has two checkpoints: first, carry out a castle; only on a later move may you tick off the required capture. Both checkpoints must be completed, though other moves can happen between them."
+      ]
+    },
+    {
+      "example_id": "det:cf4324307b776d59e8cda37d",
+      "grammar_sha256": "2742a7657163e13062897d9e928384282efd41f3a5e36fc834e170de43dc2307",
+      "paraphrases": [
+        "Every time you castle, you must give check on your very next turn.",
+        "If you make a castling move, your next move must deliver check.",
+        "Each castle you perform triggers a requirement to give check on your next move, not on the castling move itself.",
+        "A superstitious coach insists on an immediate follow-up: whenever you castle, your very next turn must deliver check. The castle itself cannot satisfy the promise."
+      ]
+    },
+    {
+      "example_id": "det:adb89c0d1fde4410bfc9f54d",
+      "grammar_sha256": "bed9ce17bfa484e08a5250c727852dcc3e555def798d601bb02e965c36524994",
+      "paraphrases": [
+        "Each time you give check, you must give check again within the following eight moves overall.",
+        "After any check you deliver, another check by you must occur in the next eight individual moves by either side.",
+        "Every check you give starts an eight-move countdown for another check by you, excluding the triggering move.",
+        "Every time you sound the check alarm, an eight-move timer begins. Counting both players' moves after that alarm, you must sound it again before the timer runs out."
+      ]
+    },
+    {
+      "example_id": "det:2688d38fa048b7b24ebc7702",
+      "grammar_sha256": "e08da14c6ef2d7de9242b52ef6bae3eeee54cbc3080a3ad13661689135ec01dd",
+      "paraphrases": [
+        "In every completed block of four consecutive moves overall, at least one capture must occur.",
+        "Group both players' moves into fours from the beginning; each full group must contain a capture by either side.",
+        "Starting at move one, every complete four-move segment needs a capture; disregard any unfinished final segment.",
+        "A referee reviews the match in four-move reels, starting with the opening move and counting both sides. Every finished reel must show at least one capture; an unfinished reel at the end is excused."
+      ]
+    },
+    {
+      "example_id": "det:8a140b8d42143fdd4aa27eea",
+      "grammar_sha256": "b126b1451fd92ae7c3c338b1fb2572436ad254385eadd53b5b3e47685183f788",
+      "paraphrases": [
+        "When you win, all of your remaining pawns must be under attack, if any remain.",
+        "At victory, each pawn of yours on the board must be attacked; having none also satisfies the rule.",
+        "Win only when every pawn you still have is attacked, with zero pawns allowed.",
+        "The final safety inspection has an upside-down standard: at the moment you win, every pawn you still own must be threatened by an opposing attack. If you have no pawns left, the inspection passes automatically."
+      ]
+    },
+    {
+      "example_id": "det:37437e8aa811a31972303644",
+      "grammar_sha256": "1cf8df6b95fa59f572990dd2932335c67cd2c58b1c9fe0b653dadec2f96d6064",
+      "paraphrases": [
+        "You are forbidden from capturing any rook or queen.",
+        "Do not take a major piece with any of your moves.",
+        "Your captures may not target the opponent's major pieces.",
+        "A collector has declared the opposing rooks and queen untouchable artifacts. You may capture other material, but none of your own moves may take a major piece."
+      ]
+    },
+    {
+      "example_id": "det:9f7d43612cb15b5d4ae861a4",
+      "grammar_sha256": "eea885fb5aac9500d62d454b3d04abf5b0a16e9e3e0a8110b936de8c35891626",
+      "paraphrases": [
+        "You must win after your fifth personal turn, not on or before it.",
+        "Your winning turn number must be greater than five, counting only your turns.",
+        "Win on your sixth turn or later, using your own move count rather than the combined count.",
+        "The prize desk refuses to open early. Your victory must arrive on one of your own turns numbered six or higher; your opponent's turns do not advance that personal counter."
+      ]
+    },
+    {
+      "example_id": "det:a5c3683bdb9b4f27f6e8b46b",
+      "grammar_sha256": "d968c7c7011cb5c5c5ed1cbe40474416b679d423af2e7fdb573ae6483a367eca",
+      "paraphrases": [
+        "The rules prohibit move for either player.",
+        "Throughout the game, move is not permitted for either player.",
+        "A restriction applies to both sides: move is disallowed.",
+        "A movie director has placed a bright red DO NOT MOVE sticker on the relevant actors. The production memo reads: No rook can move. The rest of the cast can still perform."
+      ]
+    },
+    {
+      "example_id": "det:623c0028c2195944a61d2048",
+      "grammar_sha256": "a38ece0fa792403206fc193da71814b07372f4727b988ee89d26bf1e189d4553",
+      "paraphrases": [
+        "You must not capture a queen.",
+        "It is forbidden for you to capture a queen.",
+        "The restriction is that you may never capture a queen.",
+        "The art gallery has marked one category of sculptures as priceless and untouchable. The insurance policy for the match says: You cannot capture a queen."
+      ]
+    },
+    {
+      "example_id": "det:731e251357dcd4db9bba36f7",
+      "grammar_sha256": "60366f1a8d6c399faeaa8761e229bbd151c3c5fd63c54e6bf9775bd51716962d",
+      "paraphrases": [
+        "Your opponent must not move to rank 1.",
+        "It is forbidden for your opponent to move to rank 1.",
+        "The restriction is that your opponent may never move to rank 1.",
+        "The building inspector has closed off an entire horizontal corridor of the board. The safety notice says: Your opponent cannot move to rank 1."
+      ]
+    },
+    {
+      "example_id": "det:9b9574756727decf4f7b85f2",
+      "grammar_sha256": "569a2885d29636c1d4bb0787718d8867268b9646cb8d53cdb123806174a7072c",
+      "paraphrases": [
+        "You must not move to the d-file.",
+        "It is forbidden for you to move to the d-file.",
+        "The restriction is that you may never move to the d-file.",
+        "A train line running vertically through the board is closed for repairs. The station announcement reads: You cannot move to the d-file."
+      ]
+    },
+    {
+      "example_id": "det:9aa1808e9a135686ae9fb3d3",
+      "grammar_sha256": "a7586d7c56944345d2ee0fcff9f7cbbc2d8646646b4ac9aff7bb6575d87922aa",
+      "paraphrases": [
+        "Your opponent must not move to a dark square.",
+        "It is forbidden for your opponent to move to a dark square.",
+        "The restriction is that your opponent may never move to a dark square.",
+        "The floor is being repainted in alternating tiles, and half the paint is still tacky. The contractor’s notice is: Your opponent cannot move to a dark square."
+      ]
+    },
+    {
+      "example_id": "det:ebf1b38f746790a682d6dec7",
+      "grammar_sha256": "17b95f91890f8ff409d8a3353d0be36908f868f5566f795199905f2df9526bfe",
+      "paraphrases": [
+        "You may only make moves with a distance measured by the greater of the rank change and file change of at most 2 squares.",
+        "For every move by you, the larger of the horizontal and vertical changes must be no greater than 2.",
+        "No move by you may exceed 2 when distance is measured using the larger of its rank and file changes.",
+        "A delivery drone has a software limiter on how far each hop can reach. Its chessboard flight specification reads: You cannot move farther than 2 squares, measured by the larger change in rank or file."
+      ]
+    },
+    {
+      "example_id": "det:04402ffdaed816a3526b1caa",
+      "grammar_sha256": "0e62f4e2fff25f553cbc3c7e8d096b1a24e75b843c250fe5468de9f940c0ffe1",
+      "paraphrases": [
+        "Before the game finishes, you must make a capture at least once.",
+        "At least one occurrence is required: you must make a capture.",
+        "You can only satisfy this challenge if, at some point during play, you must make a capture.",
+        "A scavenger hunt has one mandatory achievement to stamp on the card before the game closes. The task is: You must make a capture at least once before the game ends."
+      ]
+    },
+    {
+      "example_id": "det:28c37cd34aa9dfb2c4b08bf8",
+      "grammar_sha256": "86e934651bd727b370036c29dca48359fcfa53200bfe79ab0b01aff32b6ecb30",
+      "paraphrases": [
+        "Your opponent must not move a major piece.",
+        "It is forbidden for your opponent to move a major piece.",
+        "The restriction is that your opponent may never move a major piece.",
+        "A casting director has declared an entire category of performers motionless for this scene. The blocking notes read: Your opponent cannot move a major piece."
+      ]
+    },
+    {
+      "example_id": "det:06f2478d32a1fa5694c6cc7a",
+      "grammar_sha256": "3736946291982a3529bc3fae59e219577fe8b6ec91078ce755f273653f074591",
+      "paraphrases": [
+        "Your opponent must not make a capture.",
+        "It is forbidden for your opponent to make a capture.",
+        "The restriction is that your opponent may never make a capture.",
+        "The tournament has an unusual prohibited-actions list posted beside the clocks. One line reads: Your opponent cannot make a capture."
+      ]
+    },
+    {
+      "example_id": "det:e58566ba9563be6a869793d6",
+      "grammar_sha256": "16927a5f5c4d903500c8fa6a0b1a77f8a752bb5832809eb5472b8c2b7e52a2a5",
+      "paraphrases": [
+        "At the moment you win, you must have at least 2 rooks remaining on the board.",
+        "Your victory must occur with at least 2 rooks belonging to you on the board.",
+        "To meet the challenge, finish with a win while you still have at least 2 rooks on the board.",
+        "An accountant checks the final inventory only when the victory bell rings. The required inventory condition is: When you win, you have at least 2 rooks on the board."
+      ]
+    },
+    {
+      "example_id": "det:33320f53a37a6bd769c73c61",
+      "grammar_sha256": "3ee14c0aaa88aca29b6f45868c59966d0f622c5c85616794e4dfc69c89dd3a8a",
+      "paraphrases": [
+        "You must not move a bishop on turn 1 and every 4 turns after that, counting only the moving player's own turns.",
+        "You cannot move a bishop on turn 1 and every 4 turns after that, using each player’s individual turn count.",
+        "The recurring turn restriction is as follows: you cannot move a bishop on turn 1 and every 4 turns after that, counting only the moving player's own turns.",
+        "A factory runs on a repeating shift schedule, and certain workers are barred from duty on designated shifts. The chessboard rota is: You cannot move a bishop on turn 1 and every 4 turns after that, counting only the moving player's own turns."
+      ]
+    },
+    {
+      "example_id": "det:e7addeddf120184b14a33889",
+      "grammar_sha256": "a749d4670989bdc7d7b34ea25edef7fbe80910c8521beba4db2c275e022c25c9",
+      "paraphrases": [
+        "By the time you win, your opponent must have made at most 1 castling move.",
+        "Win with the running total for your opponent amounting to at most 1 castling move.",
+        "The game must end in your victory after your opponent have accumulated at most 1 castling move.",
+        "A bookkeeper has been recording every qualifying action, and only the total at victory will be audited. The accounting rule is: When you win, your opponent has made at most 1 castling move in total."
+      ]
+    },
+    {
+      "example_id": "det:62c015beaa9f640b5dd21b7f",
+      "grammar_sha256": "5056b94f5a3f2a8cb1f665242b59466e1b256fa5f92f3640044abdf0ca584639",
+      "paraphrases": [
+        "At least once during the first 2 total moves, your opponent castles.",
+        "Counting moves from both sides together, your opponent castles before the first 2 moves have elapsed.",
+        "The opening 2 moves, shared between both players, must include an occasion when your opponent castles.",
+        "The opening act has a strict deadline, and the audience must see a particular stunt before the curtain reaches its mark. The stage direction is: Within the first 2 moves by either player combined, your opponent castles at least once."
+      ]
+    },
+    {
+      "example_id": "det:95a2009f5f74d375e45a3ee5",
+      "grammar_sha256": "18dcb282b511358f76771e0280017a3b920a4eb31266af4a838d3a35667f9795",
+      "paraphrases": [
+        "If your opponent makes a capture, then your opponent castles must already have happened on a previous move; your opponent makes a capture need not occur at all.",
+        "The event “your opponent castles” must precede any occurrence of “your opponent makes a capture”; there is no obligation to cause the later event.",
+        "Never allow your opponent makes a capture unless an earlier move has already satisfied this condition: your opponent castles. The later event is optional.",
+        "The nightclub has a prerequisite stamp policy: the later activity is optional, but anyone attempting it needs an earlier stamp. The exact policy is: Before your opponent makes a capture, your opponent castles on an earlier move. The later event is not required."
+      ]
+    },
+    {
+      "example_id": "det:9af89cbba2891bf4338b0852",
+      "grammar_sha256": "a43986b33b349c33ee71b32ea9368a2c6451a31f26fd238a8a4cfa40824a067e",
+      "paraphrases": [
+        "Both events must occur in order: first your opponent makes a capture, and only on a subsequent move your opponent castles.",
+        "Complete the sequence by having your opponent makes a capture before your opponent castles; the two events must happen on different moves.",
+        "The challenge requires your opponent makes a capture, followed later by your opponent castles. Neither event can be skipped, and the second must be strictly later.",
+        "A heist movie has two mandatory beats, and the editor refuses to swap their order. The storyboard says: First your opponent makes a capture, then your opponent castles on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored."
+      ]
+    },
+    {
+      "example_id": "det:01fbe8cec97e019244012e81",
+      "grammar_sha256": "b4e8398034474c1b5238af1c993ad9041818419950b842b3f3f15d0fa03deea4",
+      "paraphrases": [
+        "Each time either player makes a capture, your next turn must include this response: give check. The triggering move cannot satisfy the response.",
+        "After every occurrence where either player makes a capture, you are required to give check on your first subsequent turn.",
+        "Whenever the trigger occurs (either player makes a capture), respond by give check on your next own move, not on the trigger itself.",
+        "A fire drill has a standing response protocol: whenever the alarm condition occurs, the next shift must react. The protocol says: Whenever either player makes a capture, you must give check on your next turn; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:869e93262dc159dd890cbe73",
+      "grammar_sha256": "9b2f8f0ef4b69b14993682d3462de0c623c5dc19de9a2152078b53d5485970de",
+      "paraphrases": [
+        "After every time either player makes a capture, you must give check during the following 2 total moves, excluding the triggering move.",
+        "Each occurrence of “either player makes a capture” starts a 2-move window across both players; within that window, you must give check.",
+        "Whenever either player makes a capture, satisfy the response “give check” no later than 2 subsequent moves by either side combined.",
+        "A restaurant kitchen starts a short countdown whenever a ticket is called, and the required follow-up must occur before it expires. The timing rule is: Whenever either player makes a capture, you must give check within the next 2 moves by either player combined; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:f07575581254a04d967432fa",
+      "grammar_sha256": "c7cab364d65912080a3ab9e195ea8bda0a5ee276765a2ff4eb36247059ea1500",
+      "paraphrases": [
+        "In every full block of 4 consecutive moves by both sides, starting at move one, your opponent gives check at least once. Ignore an unfinished final block.",
+        "Partition the game’s moves into consecutive 4-move blocks. Each completed block must contain an occasion when your opponent gives check; a partial last block does not count.",
+        "Beginning with the opening move, every complete run of 4 moves must include your opponent gives check at least once, with no requirement for the last incomplete run.",
+        "An editor divides a long video into fixed-length reels and demands a particular scene in every completed reel. The editing requirement is: Starting from the first move, divide both players' moves into consecutive groups of 4. In each complete group, your opponent gives check at least once; an incomplete final group is exempt."
+      ]
+    },
+    {
+      "example_id": "det:62584922bf46c4ff38d32aee",
+      "grammar_sha256": "554fa3cd3a182571d46ddcc82261701491ac817491e72354367c6312bea9a8d5",
+      "paraphrases": [
+        "At the moment of victory, one or more of your opponent's kings must be under attack.",
+        "Your winning position must include at least one attacked king among your opponent's kings.",
+        "When you win, ensure an attack exists against at least one of your opponent's kings.",
+        "A safety inspector examines the winning position piece by piece, using an unusual checklist. The checklist states: When you win, at least one of your opponent's kings is attacked."
+      ]
+    },
+    {
+      "example_id": "det:2ddb7b64bbefea4180036a97",
+      "grammar_sha256": "66766d199c4a928f7cff958f9494ad740de5d67b0002d4dee13d8dfe4e8e0d5a",
+      "paraphrases": [
+        "Your opponent must not capture a piece or pawn.",
+        "It is forbidden for your opponent to capture a piece or pawn.",
+        "The restriction is that your opponent may never capture a piece or pawn.",
+        "A conservation society has placed a whole class of chess pieces under protection. The official rule is: Your opponent cannot capture a piece or pawn."
+      ]
+    },
+    {
+      "example_id": "det:7af31163d0ba4be08c9f2aa5",
+      "grammar_sha256": "79eb6c857f5709e6f61e722a44fe4bb989adee77e0265e9125d4e324d5aaaf5d",
+      "paraphrases": [
+        "Your winning move must fall on one of your own turns numbered at least 100.",
+        "Counting just the turns you take, win on a turn numbered at least 100.",
+        "Only your personal turn count matters: the turn on which you win must be numbered at least 100.",
+        "A game-show host checks only the number on your own turn counter when you win. The prize condition is: Win on a turn of yours numbered at least 100, counting only your own turns."
+      ]
+    },
+    {
+      "example_id": "det:56f9d1f620c3889b7ab86f3b",
+      "grammar_sha256": "611134f76b8e54353eaccc8b5b9df08de9d5b6c04580080ab53f4e2bbea57161",
+      "paraphrases": [
+        "Your opponent must not move a bishop.",
+        "It is forbidden for your opponent to move a bishop.",
+        "The restriction is that your opponent may never move a bishop.",
+        "At a tabletop convention, a mischievous judge has locked certain pieces in transparent display cases. The placard gives the exact restriction: Your opponent cannot move a bishop."
+      ]
+    },
+    {
+      "example_id": "det:cb68ee20aa44da4427571406",
+      "grammar_sha256": "9b516d3dcabf12926ec51dddbfe0dfb77caff2e5114d39e5300c63e4b9a312a7",
+      "paraphrases": [
+        "Your opponent must not capture a rook.",
+        "It is forbidden for your opponent to capture a rook.",
+        "The restriction is that your opponent may never capture a rook.",
+        "An eccentric wildlife sanctuary protects a particular species from being taken. The chess version of its conservation law is: Your opponent cannot capture a rook."
+      ]
+    },
+    {
+      "example_id": "det:c266875ace7352aa3b18abe9",
+      "grammar_sha256": "59657235d60b8aeef7cd94e20ca5cfec2ee22c35e0c895dc6e6b83da7415cee3",
+      "paraphrases": [
+        "You must not move to rank 4.",
+        "It is forbidden for you to move to rank 4.",
+        "The restriction is that you may never move to rank 4.",
+        "A movie set has one row covered in wet cement, and nobody may step onto it. The director translates that to: You cannot move to rank 4."
+      ]
+    },
+    {
+      "example_id": "det:5b6aed7824074949b4687f79",
+      "grammar_sha256": "4e4101935d18e6b511827c850baa2b18a09f5f3c38adb1bb4222f5fb325245a2",
+      "paraphrases": [
+        "The rules prohibit move to the c-file for either player.",
+        "Throughout the game, move to the c-file is not permitted for either player.",
+        "A restriction applies to both sides: move to the c-file is disallowed.",
+        "A city planner has reserved one north–south street for emergency vehicles. The traffic restriction is: No piece or pawn may move to the c-file."
+      ]
+    },
+    {
+      "example_id": "det:0f2855a5112b9816067aaa7f",
+      "grammar_sha256": "7d75aef49e4ceaaebf2451cdfc6c87b93ed02376dd8328c2641218ec75b6e230",
+      "paraphrases": [
+        "You must not move to a dark square.",
+        "It is forbidden for you to move to a dark square.",
+        "The restriction is that you may never move to a dark square.",
+        "A dance competition has marked one color of floor tile as off-limits. The choreographer explains: You cannot move to a dark square."
+      ]
+    },
+    {
+      "example_id": "det:8ed19bdfca1a209a49e84a23",
+      "grammar_sha256": "6dcf1d60eb1df39e75143e1c005f93c4b1c470e64096b1150991cca55c7c8ab1",
+      "paraphrases": [
+        "Either player may only make moves with a distance measured by the greater of the rank change and file change of at most 4 squares.",
+        "For every move by either player, the larger of the horizontal and vertical changes must be no greater than 4.",
+        "No move by either player may exceed 4 when distance is measured using the larger of its rank and file changes.",
+        "The explorers have only enough battery power for short jumps between checkpoints. The movement restriction is: No piece or pawn may move farther than 4 squares, measured by the larger change in rank or file."
+      ]
+    },
+    {
+      "example_id": "det:8be858f0d540296d49a7dd50",
+      "grammar_sha256": "d6f5a3c2f437e8e74537ad5ad13ffa03c723d9de4acc1f0f24d9215d07bae0d8",
+      "paraphrases": [
+        "Before the game finishes, you must castle at least once.",
+        "At least one occurrence is required: you must castle.",
+        "You can only satisfy this challenge if, at some point during play, you must castle.",
+        "The producers of a reality show need one particular moment on camera before the credits roll. Their requirement is: You must castle at least once before the game ends."
+      ]
+    },
+    {
+      "example_id": "det:a705bff877106ddef6941d0d",
+      "grammar_sha256": "5650a8916043be4adb9a2fa84fee03f2153c4a16950221500b4d1341a8af1348",
+      "paraphrases": [
+        "You must not move a major piece.",
+        "It is forbidden for you to move a major piece.",
+        "The restriction is that you may never move a major piece.",
+        "The railway authority has grounded a whole class of vehicles. The dispatch order is: You cannot move a major piece."
+      ]
+    },
+    {
+      "example_id": "det:caa96bc0a0d600ad82f1c8b5",
+      "grammar_sha256": "1d232c947fac632eb7aca92258b17a384395be6101a40e51243ed01bed3c0ab4",
+      "paraphrases": [
+        "You must not make a capture.",
+        "It is forbidden for you to make a capture.",
+        "The restriction is that you may never make a capture.",
+        "A director is shooting a scene where a particular maneuver must never appear. The script supervisor’s note says: You cannot make a capture."
+      ]
+    },
+    {
+      "example_id": "det:4f885fb9fb0a13a205f2bea3",
+      "grammar_sha256": "fd3f8e132493c5c14b1a7c7ba6e41fcd591f198e58856ece2a8a5e556f57d276",
+      "paraphrases": [
+        "At the moment you win, your opponent must have at least 8 rooks remaining on the board.",
+        "Your victory must occur with at least 8 rooks belonging to your opponent on the board.",
+        "To meet the challenge, finish with a win while your opponent still has at least 8 rooks on the board.",
+        "The museum’s closing inspection cares only about what remains in the display cases at the winning moment. The checklist says: When you win, your opponent has at least 8 rooks on the board."
+      ]
+    },
+    {
+      "example_id": "det:6944596c51c7b537d2aea763",
+      "grammar_sha256": "099aec5bdbaf95e130058892f97fbbc3189894188469e1e70cabb43b4384424c",
+      "paraphrases": [
+        "Your opponent must not move a queen on every 3rd turn, counting only the moving player's own turns.",
+        "Your opponent cannot move a queen on every 3rd turn, using each player’s individual turn count.",
+        "The recurring turn restriction is as follows: your opponent cannot move a queen on every 3rd turn, counting only the moving player's own turns.",
+        "A radio station schedules recurring silent periods for one instrument. The performance rule is: Your opponent cannot move a queen on every 3rd turn, counting only the moving player's own turns."
+      ]
+    },
+    {
+      "example_id": "det:c5926574c29eaa1b5f05bec2",
+      "grammar_sha256": "4bbb93b1d6b46ac2419ca7d868df7377fe7d766314b60760d4a298b8fcc484db",
+      "paraphrases": [
+        "By the time you win, you must have made fewer than 4 castling moves.",
+        "Win with the running total for you amounting to fewer than 4 castling moves.",
+        "The game must end in your victory after you have accumulated fewer than 4 castling moves.",
+        "A game show awards its prize according to the final tally on the scoreboard. The host announces: When you win, you have made fewer than 4 castling moves in total."
+      ]
+    },
+    {
+      "example_id": "det:9e5377bb72e35294d206f5bb",
+      "grammar_sha256": "60754c48f5da02ad023dbac7695767f9f9be0ecbcb722ef36031e15ba010f972",
+      "paraphrases": [
+        "At least once during the first 8 total moves, you make a capture.",
+        "Counting moves from both sides together, you make a capture before the first 8 moves have elapsed.",
+        "The opening 8 moves, shared between both players, must include an occasion when you make a capture.",
+        "A countdown starts with the first move of a televised challenge. The producer’s requirement is: Within the first 8 moves by either player combined, you make a capture at least once."
+      ]
+    },
+    {
+      "example_id": "det:668ea35c222a1bed4efde958",
+      "grammar_sha256": "52832ebe60b0570180d9e2d09027eceb97c2a61da97f48fdd71afd561d1a76c1",
+      "paraphrases": [
+        "If either player gives check, then either player makes a capture must already have happened on a previous move; either player gives check need not occur at all.",
+        "The event “either player makes a capture” must precede any occurrence of “either player gives check”; there is no obligation to cause the later event.",
+        "Never allow either player gives check unless an earlier move has already satisfied this condition: either player makes a capture. The later event is optional.",
+        "A film set requires one shot to be completed before another can be filmed, though the second shot may be cut entirely. The call sheet says: Before either player gives check, either player makes a capture on an earlier move. The later event is not required."
+      ]
+    },
+    {
+      "example_id": "det:d91b6364f8b864659773ea23",
+      "grammar_sha256": "81862b5ce73c40797acbd7d4acf23e7cb7387d7b49ece6b5d64206c495747639",
+      "paraphrases": [
+        "Both events must occur in order: first either player castles, and only on a subsequent move either player makes a capture.",
+        "Complete the sequence by having either player castles before either player makes a capture; the two events must happen on different moves.",
+        "The challenge requires either player castles, followed later by either player makes a capture. Neither event can be skipped, and the second must be strictly later.",
+        "A recipe calls for two essential steps in a fixed order, with other preparation allowed in between. The instruction is: First either player castles, then either player makes a capture on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored."
+      ]
+    },
+    {
+      "example_id": "det:4e3d2b4becfe6cbb12d62203",
+      "grammar_sha256": "8ad72b499eb1b96f3b1ca24370eba4d9b0ad8d306089421c84a6699eff2a83d1",
+      "paraphrases": [
+        "Each time your opponent castles, your next turn must include this response: castle. The triggering move cannot satisfy the response.",
+        "After every occurrence where your opponent castles, you are required to castle on your first subsequent turn.",
+        "Whenever the trigger occurs (your opponent castles), respond by castle on your next own move, not on the trigger itself.",
+        "A dance instructor has created a call-and-response routine, with the response on the next personal turn. The choreography reads: Whenever your opponent castles, you must castle on your next turn; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:54eba0470873beea77b91833",
+      "grammar_sha256": "d9febe9eb4e1b9818f762a26c87de239f2cc42529035870eabe6cd2d3db18170",
+      "paraphrases": [
+        "After every time your opponent gives check, you must make a capture during the following 2 total moves, excluding the triggering move.",
+        "Each occurrence of “your opponent gives check” starts a 2-move window across both players; within that window, you must make a capture.",
+        "Whenever your opponent gives check, satisfy the response “make a capture” no later than 2 subsequent moves by either side combined.",
+        "A spacecraft opens a response window after each alarm; the alarm itself does not use up a response slot. The protocol is: Whenever your opponent gives check, you must make a capture within the next 2 moves by either player combined; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:ece51dd63dc3261301485621",
+      "grammar_sha256": "e723f99afb4dc260352e8808cfd051ba3610a5343da854cced1fe3127461b54b",
+      "paraphrases": [
+        "In every full block of 20 consecutive moves by both sides, starting at move one, you make a capture at least once. Ignore an unfinished final block.",
+        "Partition the game’s moves into consecutive 20-move blocks. Each completed block must contain an occasion when you make a capture; a partial last block does not count.",
+        "Beginning with the opening move, every complete run of 20 moves must include you make a capture at least once, with no requirement for the last incomplete run.",
+        "A quality inspector checks every fully packed carton, while leaving the unfinished carton unchecked. The board-game rule is: Starting from the first move, divide both players' moves into consecutive groups of 20. In each complete group, you make a capture at least once; an incomplete final group is exempt."
+      ]
+    },
+    {
+      "example_id": "det:437c65d73fae90b4cfddae29",
+      "grammar_sha256": "6d5b91d9eb9527deb1eb1cac87d145000041896544c42f28d171cbd85738336d",
+      "paraphrases": [
+        "At victory, all bishop belonging to your side must be defended; if none exist, the condition holds automatically.",
+        "Win only when each of the bishop on your side is defended, with an empty set counting as satisfied.",
+        "Your final winning position must have every bishop of your side defended, or no such bishop at all.",
+        "A museum curator photographs the final display and checks every relevant exhibit. The final-position requirement is: When you win, every bishop belonging to your side is defended (also true if there are none)."
+      ]
+    },
+    {
+      "example_id": "det:6742932db9a14d9e20cab803",
+      "grammar_sha256": "79e69bae4ff26ce8114ebaadc946361805c40935c070c96df30ee433a9051cac",
+      "paraphrases": [
+        "The rules prohibit be captured for either player.",
+        "Throughout the game, be captured is not permitted for either player.",
+        "A restriction applies to both sides: be captured is disallowed.",
+        "A collector has declared an entire collection too valuable to remove from play. The insurance agreement says: No minor piece may be captured."
+      ]
+    },
+    {
+      "example_id": "det:5ced6a57831c70b3473b6902",
+      "grammar_sha256": "bbb2994b6fe14387ab3268a3fd01fbc2de6bebbbc8af8c1abfbd32b75fef4a36",
+      "paraphrases": [
+        "Your winning move must fall on one of your own turns numbered exactly 20.",
+        "Counting just the turns you take, win on a turn numbered exactly 20.",
+        "Only your personal turn count matters: the turn on which you win must be numbered exactly 20.",
+        "A rocket launch computer ignores the other operator’s shifts when numbering your turns. Its timing requirement is: Win on a turn of yours numbered exactly 20, counting only your own turns."
+      ]
+    },
+    {
+      "example_id": "det:043f8d7a8e103bb784f24d58",
+      "grammar_sha256": "9a5821a97b6b91d3354fc9a951fed4ee9a344f8a465c60c4df319a01aa8d965d",
+      "paraphrases": [
+        "You must not move a queen.",
+        "It is forbidden for you to move a queen.",
+        "The restriction is that you may never move a queen.",
+        "The orchestra has a strange arrangement: one section must sit perfectly still while everyone else plays. Translated to this board, the conductor’s instruction is: You cannot move a queen."
+      ]
+    },
+    {
+      "example_id": "det:21cdaad440269d0a83640665",
+      "grammar_sha256": "12a68a7250d57c0ecba5d54dffe59546b4c08e0457f2e98871a97e7e7528c697",
+      "paraphrases": [
+        "You must not capture a bishop.",
+        "It is forbidden for you to capture a bishop.",
+        "The restriction is that you may never capture a bishop.",
+        "The game is being filmed for a documentary, and the director refuses to let a particular prop be removed. The production rule is: You cannot capture a bishop."
+      ]
+    },
+    {
+      "example_id": "det:008ba5874a5f813a1b02f211",
+      "grammar_sha256": "6a8b456ce576218135c73e42ed271822710e08a9da994bbf6950fa342151a5dd",
+      "paraphrases": [
+        "The rules prohibit move to rank 3 for either player.",
+        "Throughout the game, move to rank 3 is not permitted for either player.",
+        "A restriction applies to both sides: move to rank 3 is disallowed.",
+        "The school custodian has just waxed a particular hallway. A sign across the board warns: No piece or pawn may move to rank 3."
+      ]
+    },
+    {
+      "example_id": "det:2f10110a7a72ed0a83948e21",
+      "grammar_sha256": "efafd80fe783e6908aecc042c5ab43d7982ec788f3672ed5c55244038c70f032",
+      "paraphrases": [
+        "Your opponent must not move to the g-file.",
+        "It is forbidden for your opponent to move to the g-file.",
+        "The restriction is that your opponent may never move to the g-file.",
+        "A greenhouse gardener has fenced off a long planting bed. The sign on the gate says: Your opponent cannot move to the g-file."
+      ]
+    },
+    {
+      "example_id": "det:29f64eee013ea517ec3b0496",
+      "grammar_sha256": "4477f6ed511469109b6e7a9bb59be810596e90abae8f6e4f515e91208fdc7bc2",
+      "paraphrases": [
+        "You must not move to a light square.",
+        "It is forbidden for you to move to a light square.",
+        "The restriction is that you may never move to a light square.",
+        "A science lab has wired half the checkerboard tiles to an alarm. The safety sheet reads: You cannot move to a light square."
+      ]
+    },
+    {
+      "example_id": "det:5ef0b0d4870b9f8b50ae58b9",
+      "grammar_sha256": "a11b359ba2a2d4e1b18648f8fc720629226755442f1451c2bbdaf33b839ff724",
+      "paraphrases": [
+        "You may only make moves with a distance measured by the greater of the rank change and file change of at most 1 squares.",
+        "For every move by you, the larger of the horizontal and vertical changes must be no greater than 1.",
+        "No move by you may exceed 1 when distance is measured using the larger of its rank and file changes.",
+        "A taxi meter has been replaced with a grid-based movement sensor. The rule for each trip is: You cannot move farther than 1 square, measured by the larger change in rank or file."
+      ]
+    },
+    {
+      "example_id": "det:e4d6306817365b1183849621",
+      "grammar_sha256": "d068eb399ff99118309ec44b279960c450c17b4e31e792538aa36accb7054c30",
+      "paraphrases": [
+        "Before the game finishes, your opponent must castle at least once.",
+        "At least one occurrence is required: your opponent must castle.",
+        "You can only satisfy this challenge if, at some point during play, your opponent must castle.",
+        "A flight crew has a checklist with a single item that cannot remain blank at landing. The item reads: Your opponent must castle at least once before the game ends."
+      ]
+    },
+    {
+      "example_id": "det:b182ce30e6ca901e74fa9462",
+      "grammar_sha256": "eadfa2a185a97e03a0ef9a390bc21f6b111aef698ca87a72a9cb6aac51952d18",
+      "paraphrases": [
+        "Your opponent must not move a piece or pawn.",
+        "It is forbidden for your opponent to move a piece or pawn.",
+        "The restriction is that your opponent may never move a piece or pawn.",
+        "A museum exhibition has put a whole collection behind glass. The exhibit rule is: Your opponent cannot move a piece or pawn."
+      ]
+    },
+    {
+      "example_id": "det:f2393ec806fa2f655404a30f",
+      "grammar_sha256": "c55bcd0b6cedd992ebefb76ff3d7a573324051fd5265ca403f093d85af15165e",
+      "paraphrases": [
+        "Your opponent must not castle.",
+        "It is forbidden for your opponent to castle.",
+        "The restriction is that your opponent may never castle.",
+        "The safety committee has outlawed a maneuver for the duration of the exercise. Its announcement is: Your opponent cannot castle."
+      ]
+    },
+    {
+      "example_id": "det:c78767ec7cf2cee661d46452",
+      "grammar_sha256": "71bc68c304dff9c85d3ab23af4ac49758542743bbb78bfc36e03ac9d27cd19f1",
+      "paraphrases": [
+        "At the moment you win, you must have fewer than 8 bishops remaining on the board.",
+        "Your victory must occur with fewer than 8 bishops belonging to you on the board.",
+        "To meet the challenge, finish with a win while you still have fewer than 8 bishops on the board.",
+        "A warehouse robot takes a snapshot of the shelves at the instant of victory. Its acceptance test is: When you win, you have fewer than 8 bishops on the board."
+      ]
+    },
+    {
+      "example_id": "det:5208de9f00fdf014d1f7babf",
+      "grammar_sha256": "0d123f69a315fcda6df4d5858a273fc87d025e556d0289c8b0c8d72843105bb5",
+      "paraphrases": [
+        "You must not move a pawn on every 2nd turn, counting only the moving player's own turns.",
+        "You cannot move a pawn on every 2nd turn, using each player’s individual turn count.",
+        "The recurring turn restriction is as follows: you cannot move a pawn on every 2nd turn, counting only the moving player's own turns.",
+        "The school has a rotating timetable that suspends a particular activity at regular intervals. Its schedule reads: You cannot move a pawn on every 2nd turn, counting only the moving player's own turns."
+      ]
+    },
+    {
+      "example_id": "det:04b6118d4fdb25644e04d433",
+      "grammar_sha256": "c8bf666ab1b12f7c56f445376e4cd6e575116c453c030719e3c5f87c8f8d5404",
+      "paraphrases": [
+        "By the time you win, both players together must have made more than 2 castling moves.",
+        "Win with the running total for both players together amounting to more than 2 castling moves.",
+        "The game must end in your victory after both players together have accumulated more than 2 castling moves.",
+        "An environmental inspector tracks a limited number of incidents across the match. The inspection threshold is: When you win, both players together have made more than 2 castling moves in total."
+      ]
+    },
+    {
+      "example_id": "det:42ce5712db8fb30ce63b3351",
+      "grammar_sha256": "b71ed8531efc0aa0977c174eb6fd2c2eb7664ffeb9e32c14df2633e51da9a653",
+      "paraphrases": [
+        "At least once during the first 2 total moves, your opponent gives check.",
+        "Counting moves from both sides together, your opponent gives check before the first 2 moves have elapsed.",
+        "The opening 2 moves, shared between both players, must include an occasion when your opponent gives check.",
+        "The space mission has a tiny launch window for its first mandatory maneuver. The flight plan reads: Within the first 2 moves by either player combined, your opponent gives check at least once."
+      ]
+    },
+    {
+      "example_id": "det:80c8f5dab723d1b5b7486ddd",
+      "grammar_sha256": "381535abb83e311d0d735b4183f843c63ce8acee506b8b69afdcd683dee9de3d",
+      "paraphrases": [
+        "If you give check, then you castle must already have happened on a previous move; you give check need not occur at all.",
+        "The event “you castle” must precede any occurrence of “you give check”; there is no obligation to cause the later event.",
+        "Never allow you give check unless an earlier move has already satisfied this condition: you castle. The later event is optional.",
+        "An airport security checkpoint requires a prior clearance before a certain action; skipping that action is allowed. The regulation is: Before you give check, you castle on an earlier move. The later event is not required."
+      ]
+    },
+    {
+      "example_id": "det:aa8e35bdc3d9def624829c8a",
+      "grammar_sha256": "d59993415458fbbfbee6e1828dfc05af3a545eeeeac750b90da2582dea98a3c1",
+      "paraphrases": [
+        "Both events must occur in order: first you make a capture, and only on a subsequent move you castle.",
+        "Complete the sequence by having you make a capture before you castle; the two events must happen on different moves.",
+        "The challenge requires you make a capture, followed later by you castle. Neither event can be skipped, and the second must be strictly later.",
+        "An escape-room team must collect one badge before completing a later checkpoint. The mission card reads: First you make a capture, then you castle on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored."
+      ]
+    },
+    {
+      "example_id": "det:1002999af20e411dcbcc854b",
+      "grammar_sha256": "bf85c912905888393b0652a90b197b688af5568b221f142c5a91b776fc635168",
+      "paraphrases": [
+        "Each time you give check, your next turn must include this response: castle. The triggering move cannot satisfy the response.",
+        "After every occurrence where you give check, you are required to castle on your first subsequent turn.",
+        "Whenever the trigger occurs (you give check), respond by castle on your next own move, not on the trigger itself.",
+        "The spaceship has an automated alert that demands a specific reaction from you on your next shift. Its rule is: Whenever you give check, you must castle on your next turn; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:c4d4ef532645632a188b215a",
+      "grammar_sha256": "aaa9fc52263bb0d176768eb71cceea9561dd54afc9c0b7d9d3a953e681935f2f",
+      "paraphrases": [
+        "After every time you castle, you must make a capture during the following 4 total moves, excluding the triggering move.",
+        "Each occurrence of “you castle” starts a 4-move window across both players; within that window, you must make a capture.",
+        "Whenever you castle, satisfy the response “make a capture” no later than 4 subsequent moves by either side combined.",
+        "A factory supervisor starts a fresh timer every time a trigger appears on the production line. The work order says: Whenever you castle, you must make a capture within the next 4 moves by either player combined; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:12698e502db2e08448425cc8",
+      "grammar_sha256": "bbc7572d06da0516c2d71973f6b270dc81397c0151aa674aa15dc9cc619ba5e6",
+      "paraphrases": [
+        "In every full block of 10 consecutive moves by both sides, starting at move one, your opponent castles at least once. Ignore an unfinished final block.",
+        "Partition the game’s moves into consecutive 10-move blocks. Each completed block must contain an occasion when your opponent castles; a partial last block does not count.",
+        "Beginning with the opening move, every complete run of 10 moves must include your opponent castles at least once, with no requirement for the last incomplete run.",
+        "A school teacher grades completed sets of exercises and exempts the final unfinished set. The grading criterion is: Starting from the first move, divide both players' moves into consecutive groups of 10. In each complete group, your opponent castles at least once; an incomplete final group is exempt."
+      ]
+    },
+    {
+      "example_id": "det:4fb77f1e6c99b808916d769f",
+      "grammar_sha256": "1f55deeca01bad5eeaa3e21cb8662d05ff6d8dfca0910dacf6d2d57a8e0d5046",
+      "paraphrases": [
+        "At victory, all pawn belonging to your opponent's side must be defended; if none exist, the condition holds automatically.",
+        "Win only when each of the pawn on your opponent's side is defended, with an empty set counting as satisfied.",
+        "Your final winning position must have every pawn of your opponent's side defended, or no such pawn at all.",
+        "A science lab runs an automated scan at the moment of victory, looking for a specific board condition. The scan passes if: When you win, every pawn belonging to your opponent's side is defended (also true if there are none)."
+      ]
+    },
+    {
+      "example_id": "det:88b63513bbd7aee5bbd6500d",
+      "grammar_sha256": "8afb8f22ec99a8a91235797e27b67f92bfabf719ac6ecbebf559efac39429453",
+      "paraphrases": [
+        "Your opponent must not capture a major piece.",
+        "It is forbidden for your opponent to capture a major piece.",
+        "The restriction is that your opponent may never capture a major piece.",
+        "A movie producer has banned the destruction of a category of props. The scene directions read: Your opponent cannot capture a major piece."
+      ]
+    },
+    {
+      "example_id": "det:4d0f39ec353050d02d058cca",
+      "grammar_sha256": "4f668c36841157532c0401ecb452fa224e9db9448a0f80b5b028a7fe8139fc53",
+      "paraphrases": [
+        "Your winning move must fall on one of your own turns numbered more than 10.",
+        "Counting just the turns you take, win on a turn numbered more than 10.",
+        "Only your personal turn count matters: the turn on which you win must be numbered more than 10.",
+        "The theater manager has scheduled the final curtain according to your personal cue count. The contract reads: Win on a turn of yours numbered more than 10, counting only your own turns."
+      ]
+    },
+    {
+      "example_id": "det:c6cda7ee16a28546db62c095",
+      "grammar_sha256": "8dd49d6a523a86352e04c9b6873fd5766680bb428a15e2ea7908a4c9cf699de9",
+      "paraphrases": [
+        "The rules prohibit move for either player.",
+        "Throughout the game, move is not permitted for either player.",
+        "A restriction applies to both sides: move is disallowed.",
+        "A spaceship crew has grounded part of its fleet for inspection. The flight manifest makes the restriction explicit: No bishop can move."
+      ]
+    },
+    {
+      "example_id": "det:d2fc39c2670df00da33b5d87",
+      "grammar_sha256": "60fc303af11031fe7a4e2b9c9068ed397f80613ae0ba922c0baa4695f60d8a59",
+      "paraphrases": [
+        "The rules prohibit be captured for either player.",
+        "Throughout the game, be captured is not permitted for either player.",
+        "A restriction applies to both sides: be captured is disallowed.",
+        "A collector has insured a set of pieces for an absurd sum. The fine print on the insurance certificate reads: No knight may be captured."
+      ]
+    },
+    {
+      "example_id": "det:8a091d0a122405c81fadc0b9",
+      "grammar_sha256": "86e1b4ac8b54d8aeb79f09768e1bd37f381610a3b7093e9a523ba590e1767f27",
+      "paraphrases": [
+        "Your opponent must not move to rank 5.",
+        "It is forbidden for your opponent to move to rank 5.",
+        "The restriction is that your opponent may never move to rank 5.",
+        "A flooded avenue cuts across the miniature city represented by the board. The emergency bulletin states: Your opponent cannot move to rank 5."
+      ]
+    },
+    {
+      "example_id": "det:98124efe6d60ffdb2304b190",
+      "grammar_sha256": "3b98d031e13b96d824771bc10ff8a9e7ce8cdaf4bcc6af6485cd309f0b40d33a",
+      "paraphrases": [
+        "You must not move to the a-file.",
+        "It is forbidden for you to move to the a-file.",
+        "The restriction is that you may never move to the a-file.",
+        "A theater crew is keeping a narrow vertical aisle clear for equipment. The backstage order is: You cannot move to the a-file."
+      ]
+    },
+    {
+      "example_id": "det:e67d36dae6b3b53b2a9bff0c",
+      "grammar_sha256": "6cc0849593bc129d6faa097c1dc2e11227d503a56ed65c1596b9b4419be3408d",
+      "paraphrases": [
+        "The rules prohibit move to a light square for either player.",
+        "Throughout the game, move to a light square is not permitted for either player.",
+        "A restriction applies to both sides: move to a light square is disallowed.",
+        "At a masquerade, guests may only step onto certain colored tiles. The event rule is: No piece or pawn may move to a light square."
+      ]
+    },
+    {
+      "example_id": "det:93450ae3f41585daccdaea95",
+      "grammar_sha256": "389439c75bcf6b94564a62e93b4a0d023043bd557e6ce3645553d500a993d930",
+      "paraphrases": [
+        "Your opponent may only make moves with a distance measured by the greater of the rank change and file change of at most 1 squares.",
+        "For every move by your opponent, the larger of the horizontal and vertical changes must be no greater than 1.",
+        "No move by your opponent may exceed 1 when distance is measured using the larger of its rank and file changes.",
+        "A robot’s safety controller compares horizontal and vertical travel on every step. The controller enforces: Your opponent cannot move farther than 1 square, measured by the larger change in rank or file."
+      ]
+    },
+    {
+      "example_id": "det:642d70b5ec26bc1feb7b2713",
+      "grammar_sha256": "1e11bf7b8bd03df1ede64bfc2b088934f1ce01153f5a10227ae6c53dce63d2b3",
+      "paraphrases": [
+        "Before the game finishes, you must give check at least once.",
+        "At least one occurrence is required: you must give check.",
+        "You can only satisfy this challenge if, at some point during play, you must give check.",
+        "At a school fair, the judges refuse to sign off until a required demonstration occurs. The criterion is: You must give check at least once before the game ends."
+      ]
+    },
+    {
+      "example_id": "det:d20a1bd128963cc0dcf125de",
+      "grammar_sha256": "88aeeda9a45f2b11feb18abfb9517bd82ae21471319bfc02e6fc7fcb4c754797",
+      "paraphrases": [
+        "The rules prohibit move for either player.",
+        "Throughout the game, move is not permitted for either player.",
+        "A restriction applies to both sides: move is disallowed.",
+        "A science-fiction quarantine freezes one category of units in place. The quarantine notice says: No major piece may move."
+      ]
+    },
+    {
+      "example_id": "det:2f838c76c09f60c3abda633d",
+      "grammar_sha256": "0470a112f63fdbea7bed9db186e9cf2741243c72da17227e280595b66f01b717",
+      "paraphrases": [
+        "You must not give check.",
+        "It is forbidden for you to give check.",
+        "The restriction is that you may never give check.",
+        "The school chess club has introduced a special rule for its annual carnival. The sign says: You cannot give check."
+      ]
+    },
+    {
+      "example_id": "det:aeea09c6e373dcc2332b4e64",
+      "grammar_sha256": "d80ccc62e27866102d942cb4d03caf3bb89c111e8426f9e986a27dd6116fb3c7",
+      "paraphrases": [
+        "At the moment you win, your opponent must have at most 8 pawns remaining on the board.",
+        "Your victory must occur with at most 8 pawns belonging to your opponent on the board.",
+        "To meet the challenge, finish with a win while your opponent still has at most 8 pawns on the board.",
+        "The game-show host unveils a bizarre final-stock requirement. To claim the prize, the contestant must satisfy: When you win, your opponent has at most 8 pawns on the board."
+      ]
+    },
+    {
+      "example_id": "det:c26f83a8e7ed7499bf9d6bbb",
+      "grammar_sha256": "2871c49048b057ffd6c6c8236aa1f9aac01e88bae137f6ecfd575e0446c31388",
+      "paraphrases": [
+        "Neither player may move a queen on turn 3 and every 4 turns after that, counting only the moving player's own turns.",
+        "No player may move a queen on turn 3 and every 4 turns after that, using each player’s individual turn count.",
+        "The recurring turn restriction is as follows: no player may move a queen on turn 3 and every 4 turns after that, counting only the moving player's own turns.",
+        "A spaceship’s maintenance cycle periodically grounds selected units. The operating manual says: No player may move a queen on turn 3 and every 4 turns after that, counting only the moving player's own turns."
+      ]
+    },
+    {
+      "example_id": "det:70f2047413a9cdbf13d92ef8",
+      "grammar_sha256": "704537c87fe43b407cfa79906b2cae0a58f8a93ad4384222f70b297f2bb07855",
+      "paraphrases": [
+        "By the time you win, you must have made exactly 4 captures.",
+        "Win with the running total for you amounting to exactly 4 captures.",
+        "The game must end in your victory after you have accumulated exactly 4 captures.",
+        "A space mission’s black box counts specific events until the winning signal. Its acceptance criterion is: When you win, you have made exactly 4 captures in total."
+      ]
+    },
+    {
+      "example_id": "det:2a74845b9f5e56c2ccde9531",
+      "grammar_sha256": "ba3dfecb10534341e91ace6252b1c9cd5c500e94334c8ab09513245c4bd752f7",
+      "paraphrases": [
+        "At least once during the first 2 total moves, either player makes a capture.",
+        "Counting moves from both sides together, either player makes a capture before the first 2 moves have elapsed.",
+        "The opening 2 moves, shared between both players, must include an occasion when either player makes a capture.",
+        "A scavenger hunt has a checkpoint that must be cleared almost immediately. The checkpoint card says: Within the first 2 moves by either player combined, either player makes a capture at least once."
+      ]
+    },
+    {
+      "example_id": "det:4d0e324f93918afe6323b235",
+      "grammar_sha256": "89a9e5cd517606945110cb8741040a021183e10a19f89802c1f1e8fff12f7449",
+      "paraphrases": [
+        "If either player castles, then either player makes a capture must already have happened on a previous move; either player castles need not occur at all.",
+        "The event “either player makes a capture” must precede any occurrence of “either player castles”; there is no obligation to cause the later event.",
+        "Never allow either player castles unless an earlier move has already satisfied this condition: either player makes a capture. The later event is optional.",
+        "The escape room has a door that may remain unopened, but opening it requires a prior achievement. The clue states: Before either player castles, either player makes a capture on an earlier move. The later event is not required."
+      ]
+    },
+    {
+      "example_id": "det:ad0d3f87432853e5f7c93886",
+      "grammar_sha256": "35b079b62e2009eb736fe9b640b5930d6e7852300efc3627a59a4c682539cfaa",
+      "paraphrases": [
+        "Both events must occur in order: first your opponent castles, and only on a subsequent move your opponent gives check.",
+        "Complete the sequence by having your opponent castles before your opponent gives check; the two events must happen on different moves.",
+        "The challenge requires your opponent castles, followed later by your opponent gives check. Neither event can be skipped, and the second must be strictly later.",
+        "A rocket launch has two compulsory milestones on separate steps. The flight director’s order is: First your opponent castles, then your opponent gives check on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored."
+      ]
+    },
+    {
+      "example_id": "det:b06b1ebfe6489b978291db74",
+      "grammar_sha256": "ce535ce157b6a58d0a418b1b77885036d5e3ebbd7db60b5e5f72e6522488de4d",
+      "paraphrases": [
+        "Each time your opponent gives check, your next turn must include this response: castle. The triggering move cannot satisfy the response.",
+        "After every occurrence where your opponent gives check, you are required to castle on your first subsequent turn.",
+        "Whenever the trigger occurs (your opponent gives check), respond by castle on your next own move, not on the trigger itself.",
+        "A sports coach watches for a trigger and demands an immediate follow-up on your next possession. The coaching note says: Whenever your opponent gives check, you must castle on your next turn; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:3cbeeaf1a22e39fc5f14264a",
+      "grammar_sha256": "1583ce931f3a0ec49292bbe0676a7c3a793154578a34bef5f23389521a27a78c",
+      "paraphrases": [
+        "After every time either player gives check, you must give check during the following 8 total moves, excluding the triggering move.",
+        "Each occurrence of “either player gives check” starts a 8-move window across both players; within that window, you must give check.",
+        "Whenever either player gives check, satisfy the response “give check” no later than 8 subsequent moves by either side combined.",
+        "A sports referee starts a new countdown after each qualifying play. The follow-up requirement is: Whenever either player gives check, you must give check within the next 8 moves by either player combined; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:9866dce7db678dc75faf6936",
+      "grammar_sha256": "d82851ef82d06af47f66425a1b51686708580bd4c6ab20a6a0c734024ebceb53",
+      "paraphrases": [
+        "In every full block of 2 consecutive moves by both sides, starting at move one, you make a capture at least once. Ignore an unfinished final block.",
+        "Partition the game’s moves into consecutive 2-move blocks. Each completed block must contain an occasion when you make a capture; a partial last block does not count.",
+        "Beginning with the opening move, every complete run of 2 moves must include you make a capture at least once, with no requirement for the last incomplete run.",
+        "A factory counts production in consecutive batches, each requiring one specific event. The shift instructions say: Starting from the first move, divide both players' moves into consecutive groups of 2. In each complete group, you make a capture at least once; an incomplete final group is exempt."
+      ]
+    },
+    {
+      "example_id": "det:46eaeaf96dccf9ae22688885",
+      "grammar_sha256": "4329d90762985d810ca5cfa83d0656af83c7e179f58889a34ffbec461f6fd223",
+      "paraphrases": [
+        "At the moment of victory, one or more of your kings must be under attack.",
+        "Your winning position must include at least one attacked king among your kings.",
+        "When you win, ensure an attack exists against at least one of your kings.",
+        "A detective reviews the final board as if it were a crime scene, checking the status of the relevant pieces. The case criterion is: When you win, at least one of your kings is attacked."
+      ]
+    },
+    {
+      "example_id": "det:bde17d9aba6c709a8ff88672",
+      "grammar_sha256": "17388691f98a8cd18f0c9b6a605d9d69ee100f427c59a1c2d6945df494d626e4",
+      "paraphrases": [
+        "The rules prohibit be captured for either player.",
+        "Throughout the game, be captured is not permitted for either player.",
+        "A restriction applies to both sides: be captured is disallowed.",
+        "A wildlife reserve protects a broad group of creatures rather than a single species. The matching chess restriction is: No piece or pawn may be captured."
+      ]
+    },
+    {
+      "example_id": "det:9db9a922831821b49f216efa",
+      "grammar_sha256": "8474e5027c2a35679b3e1e66d6169bea817ef34db7bb159789b116a1dca5a3cb",
+      "paraphrases": [
+        "Your winning move must fall on one of your own turns numbered more than 2.",
+        "Counting just the turns you take, win on a turn numbered more than 2.",
+        "Only your personal turn count matters: the turn on which you win must be numbered more than 2.",
+        "A runner’s lap counter ticks only when they take a lap, not when their rival does. The finish requirement is: Win on a turn of yours numbered more than 2, counting only your own turns."
+      ]
+    },
+    {
+      "example_id": "det:a2bdcd4f7f4a2b8ada9b6fb8",
+      "grammar_sha256": "04f483f4fe859bb8d903b04f0a07dab2bdfba47f708b4ea8928856e5bac92e06",
+      "paraphrases": [
+        "Your opponent must not move a queen.",
+        "It is forbidden for your opponent to move a queen.",
+        "The restriction is that your opponent may never move a queen.",
+        "During a school play, some performers are assigned to be living statues. The stage manager’s instruction for the match is: Your opponent cannot move a queen."
+      ]
+    },
+    {
+      "example_id": "det:661a35035dc72b92a9ce8ea9",
+      "grammar_sha256": "53f1b1a37e0a71ac3054e358dcb9f771e09a19388f50f3c53e73cd20f90d9d37",
+      "paraphrases": [
+        "Your opponent must not capture a queen.",
+        "It is forbidden for your opponent to capture a queen.",
+        "The restriction is that your opponent may never capture a queen.",
+        "In a courtroom-themed tournament, one type of piece has diplomatic immunity. The judge’s decree is: Your opponent cannot capture a queen."
+      ]
+    },
+    {
+      "example_id": "det:9fe1702810fca9c35f1cd2c2",
+      "grammar_sha256": "0621543b65c407790b535bbb51649caec911e4324bb56b081c8332f6fa9ef87c",
+      "paraphrases": [
+        "You must not move to rank 7.",
+        "It is forbidden for you to move to rank 7.",
+        "The restriction is that you may never move to rank 7.",
+        "A parade route is fenced off from end to end. For the players, the barricade means: You cannot move to rank 7."
+      ]
+    },
+    {
+      "example_id": "det:e9e607cd9fed15aeca92a848",
+      "grammar_sha256": "7cc88a2fbb5aca6739e431a59a740f3d246c3b8ff4f11e071f194eda4f38c743",
+      "paraphrases": [
+        "The rules prohibit move to the e-file for either player.",
+        "Throughout the game, move to the e-file is not permitted for either player.",
+        "A restriction applies to both sides: move to the e-file is disallowed.",
+        "A robotics competition has declared one column a no-entry zone. The referee announces: No piece or pawn may move to the e-file."
+      ]
+    },
+    {
+      "example_id": "det:688ec83a420f8f41a66cac83",
+      "grammar_sha256": "251af94309b8a0955cf1f8b9160676e36498fb28266500e7d1f3819f68adabb2",
+      "paraphrases": [
+        "Your opponent must not move to a light square.",
+        "It is forbidden for your opponent to move to a light square.",
+        "The restriction is that your opponent may never move to a light square.",
+        "A robot navigates a two-tone warehouse floor under a strict color restriction. Its programming brief says: Your opponent cannot move to a light square."
+      ]
+    },
+    {
+      "example_id": "det:92fc6a1eb165b720cfa06f9a",
+      "grammar_sha256": "8aa3a52f6bf287368d837e0c34f88c2f63a6109dc9632215bb98d47efd476123",
+      "paraphrases": [
+        "Either player may only make moves with a distance measured by the greater of the rank change and file change of at most 1 squares.",
+        "For every move by either player, the larger of the horizontal and vertical changes must be no greater than 1.",
+        "No move by either player may exceed 1 when distance is measured using the larger of its rank and file changes.",
+        "The hiking club has introduced a maximum stride for its grid-map challenge. The guidebook states: No piece or pawn may move farther than 1 square, measured by the larger change in rank or file."
+      ]
+    },
+    {
+      "example_id": "det:e1a802fb9464f98cdf4b6f4f",
+      "grammar_sha256": "4f76f970491f10f68986c4c465f3bf5e727fc692d03179c135037f93fdfccd0e",
+      "paraphrases": [
+        "Before the game finishes, your opponent must give check at least once.",
+        "At least one occurrence is required: your opponent must give check.",
+        "You can only satisfy this challenge if, at some point during play, your opponent must give check.",
+        "A sports commentator is waiting for one event that must happen before the final whistle. The broadcast brief says: Your opponent must give check at least once before the game ends."
+      ]
+    },
+    {
+      "example_id": "det:57a240950c788b0e37002f32",
+      "grammar_sha256": "26ef6cf292d85e3bfc011f1816f1f270462ab3094fb82b8dd0155e255af52e6f",
+      "paraphrases": [
+        "You must not move a non-pawn piece.",
+        "It is forbidden for you to move a non-pawn piece.",
+        "The restriction is that you may never move a non-pawn piece.",
+        "The puppet master has cut the strings for an entire group of figures. The stage directions say: You cannot move a non-pawn piece."
+      ]
+    },
+    {
+      "example_id": "det:70cbc7aa9691133abcefa3d4",
+      "grammar_sha256": "72986129d6ff4792efa843eb0da5087264da782acb04b58b9fe0555af8b24607",
+      "paraphrases": [
+        "The rules prohibit give check for both players.",
+        "Throughout the game, give check is not permitted for both players.",
+        "A restriction applies to both sides: give check is disallowed.",
+        "A reality-show producer has imposed a forbidden-action twist. The contestants receive this instruction: Neither player may give check."
+      ]
+    },
+    {
+      "example_id": "det:f63e5dda1cabc07d072dafeb",
+      "grammar_sha256": "fcb52417880982b70f83db6056f9925b98bbb1502a2a278623399a5e0d0353a4",
+      "paraphrases": [
+        "At the moment you win, you must have at most 1 pawn remaining on the board.",
+        "Your victory must occur with at most 1 pawn belonging to you on the board.",
+        "To meet the challenge, finish with a win while you still have at most 1 pawn on the board.",
+        "A space colony audits its surviving fleet after the winning signal. The audit criterion is: When you win, you have at most 1 pawn on the board."
+      ]
+    },
+    {
+      "example_id": "det:b0acc07fa1a48b68ed5cf38a",
+      "grammar_sha256": "d36e5196f39dfc524798621b1976829eab120230e55c4172a7e5c19817bdd242",
+      "paraphrases": [
+        "Your opponent must not move a pawn on turn 1 and every 2 turns after that, counting only the moving player's own turns.",
+        "Your opponent cannot move a pawn on turn 1 and every 2 turns after that, using each player’s individual turn count.",
+        "The recurring turn restriction is as follows: your opponent cannot move a pawn on turn 1 and every 2 turns after that, counting only the moving player's own turns.",
+        "A sports league uses a repeating suspension calendar, counted separately for each competitor. The policy is: Your opponent cannot move a pawn on turn 1 and every 2 turns after that, counting only the moving player's own turns."
+      ]
+    },
+    {
+      "example_id": "det:e471f5b5e69c71554cca98ec",
+      "grammar_sha256": "e6dcf8f0a505320093c52709ca3082fc4be1a6aee08cc013857e0f99945fec2e",
+      "paraphrases": [
+        "By the time you win, your opponent must have made at least 2 captures.",
+        "Win with the running total for your opponent amounting to at least 2 captures.",
+        "The game must end in your victory after your opponent have accumulated at least 2 captures.",
+        "The referee keeps a meticulous ledger of the relevant maneuvers. The ledger must satisfy: When you win, your opponent has made at least 2 captures in total."
+      ]
+    },
+    {
+      "example_id": "det:7fe1bb77230ee47831e3bafb",
+      "grammar_sha256": "ff957ad572f1f27619c5a1ebe8ca5d6328faf18dcc189db44023a851e2ab82ac",
+      "paraphrases": [
+        "At least once during the first 4 total moves, you give check.",
+        "Counting moves from both sides together, you give check before the first 4 moves have elapsed.",
+        "The opening 4 moves, shared between both players, must include an occasion when you give check.",
+        "The referee starts a stopwatch at the very first move and counts both competitors’ actions. The early milestone is: Within the first 4 moves by either player combined, you give check at least once."
+      ]
+    },
+    {
+      "example_id": "det:b7970d88e9291f1b7d7a9a03",
+      "grammar_sha256": "8a30e70112ae4bd6bfb27a6833184331856f4b3171db9c2ca82923656e04e8bb",
+      "paraphrases": [
+        "If your opponent castles, then your opponent gives check must already have happened on a previous move; your opponent castles need not occur at all.",
+        "The event “your opponent gives check” must precede any occurrence of “your opponent castles”; there is no obligation to cause the later event.",
+        "Never allow your opponent castles unless an earlier move has already satisfied this condition: your opponent gives check. The later event is optional.",
+        "A research lab requires an earlier authorization before an optional experiment. The protocol reads: Before your opponent castles, your opponent gives check on an earlier move. The later event is not required."
+      ]
+    },
+    {
+      "example_id": "det:33b745ad387b575f861e998c",
+      "grammar_sha256": "30b82714c8a4ebf04418b0fc8f3e2a70edfbc84facb2907f21372ce82905256d",
+      "paraphrases": [
+        "Both events must occur in order: first either player makes a capture, and only on a subsequent move either player gives check.",
+        "Complete the sequence by having either player makes a capture before either player gives check; the two events must happen on different moves.",
+        "The challenge requires either player makes a capture, followed later by either player gives check. Neither event can be skipped, and the second must be strictly later.",
+        "The theater’s stage cues have two required actions that cannot share a cue. The script says: First either player makes a capture, then either player gives check on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored."
+      ]
+    },
+    {
+      "example_id": "det:e3de09d1c97febcb5e355158",
+      "grammar_sha256": "0d8326015aae645db6d44efde951631b7fd95295b19fc3027e086cc4be8f731c",
+      "paraphrases": [
+        "Each time either player makes a capture, your next turn must include this response: castle. The triggering move cannot satisfy the response.",
+        "After every occurrence where either player makes a capture, you are required to castle on your first subsequent turn.",
+        "Whenever the trigger occurs (either player makes a capture), respond by castle on your next own move, not on the trigger itself.",
+        "The theater uses a cue-and-response system; the cue itself never counts as the response. The stage instruction is: Whenever either player makes a capture, you must castle on your next turn; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:b567601ac47427bbef64eea5",
+      "grammar_sha256": "aceecf76ad96abd2825921e8203a94002fb64fbfccc9270782d997588549e92a",
+      "paraphrases": [
+        "After every time your opponent castles, you must make a capture during the following 2 total moves, excluding the triggering move.",
+        "Each occurrence of “your opponent castles” starts a 2-move window across both players; within that window, you must make a capture.",
+        "Whenever your opponent castles, satisfy the response “make a capture” no later than 2 subsequent moves by either side combined.",
+        "An escape-room puzzle activates a limited-time task after every trigger. The instruction card reads: Whenever your opponent castles, you must make a capture within the next 2 moves by either player combined; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:d1e278b77b95e8a475537b45",
+      "grammar_sha256": "a9942ec4d17240ef85fac1ac7e637f4aa1c80802fb39ec51377e25093e4f3784",
+      "paraphrases": [
+        "In every full block of 4 consecutive moves by both sides, starting at move one, either player gives check at least once. Ignore an unfinished final block.",
+        "Partition the game’s moves into consecutive 4-move blocks. Each completed block must contain an occasion when either player gives check; a partial last block does not count.",
+        "Beginning with the opening move, every complete run of 4 moves must include either player gives check at least once, with no requirement for the last incomplete run.",
+        "A music producer splits a recording into equal-length sections and requires a recurring accent in each full section. The arrangement is: Starting from the first move, divide both players' moves into consecutive groups of 4. In each complete group, either player gives check at least once; an incomplete final group is exempt."
+      ]
+    },
+    {
+      "example_id": "det:beb8ea583bd77851c2f1b194",
+      "grammar_sha256": "75124efb188e3f046aa9fa352366f5a5d64443291584fe29888f77f9d59769f2",
+      "paraphrases": [
+        "At victory, all knight belonging to your opponent's side must be attacked; if none exist, the condition holds automatically.",
+        "Win only when each of the knight on your opponent's side is attacked, with an empty set counting as satisfied.",
+        "Your final winning position must have every knight of your opponent's side attacked, or no such knight at all.",
+        "A spaceship computer freezes the last frame and evaluates every matching unit. The computer’s condition is: When you win, every knight belonging to your opponent's side is attacked (also true if there are none)."
+      ]
+    },
+    {
+      "example_id": "det:5ce89ee16defbb6b52179c05",
+      "grammar_sha256": "4ef516805f99b8b03784bf4f1dd13aa219fc34ee3ad32c3715af1603166e3c36",
+      "paraphrases": [
+        "You must not capture a non-pawn piece.",
+        "It is forbidden for you to capture a non-pawn piece.",
+        "The restriction is that you may never capture a non-pawn piece.",
+        "A robotics tournament forbids collecting a particular class of opposing units. The competition rule is: You cannot capture a non-pawn piece."
+      ]
+    },
+    {
+      "example_id": "det:82eaf2d689776e1ec5cd9df3",
+      "grammar_sha256": "a4ca37d678b6f34a87ac0ce1ea2cf5d5daa3287f767da3c14fece1613a79ce0b",
+      "paraphrases": [
+        "Your winning move must fall on one of your own turns numbered less than 20.",
+        "Counting just the turns you take, win on a turn numbered less than 20.",
+        "Only your personal turn count matters: the turn on which you win must be numbered less than 20.",
+        "A detective must close the case on an approved numbered step of their own investigation. The rule is: Win on a turn of yours numbered less than 20, counting only your own turns."
+      ]
+    },
+    {
+      "example_id": "det:0a7c3082de21347a2a74bc84",
+      "grammar_sha256": "e450f2b3bd0421d1971001891ae0f7e3c9e5d93cf5d8614700670f1d9c913541",
+      "paraphrases": [
+        "Your opponent must not move a king.",
+        "It is forbidden for your opponent to move a king.",
+        "The restriction is that your opponent may never move a king.",
+        "The zoo keeper has posted a notice on one enclosure: absolutely no roaming today. On the chessboard, that order becomes: Your opponent cannot move a king."
+      ]
+    },
+    {
+      "example_id": "det:f4bb5fb5dfd6041725cf5d4c",
+      "grammar_sha256": "68a8e78e87e0b4d1c53f6d097fd01aa293feaa9c4079d3aaf272b5586879fc17",
+      "paraphrases": [
+        "You must not capture a knight.",
+        "It is forbidden for you to capture a knight.",
+        "The restriction is that you may never capture a knight.",
+        "A museum guard patrols the board with one instruction: certain exhibits must survive every attempted removal. The posted rule is: You cannot capture a knight."
+      ]
+    },
+    {
+      "example_id": "det:1d100a1e8ebc67e0ac1908a0",
+      "grammar_sha256": "c8f1d039f6bfe2af330e325a84eaedf24043a06ceed0c55c600f7aa20888b668",
+      "paraphrases": [
+        "The rules prohibit move to rank 5 for either player.",
+        "Throughout the game, move to rank 5 is not permitted for either player.",
+        "A restriction applies to both sides: move to rank 5 is disallowed.",
+        "A laser grid has made one horizontal strip a forbidden landing zone. The mission briefing is: No piece or pawn may move to rank 5."
+      ]
+    },
+    {
+      "example_id": "det:6e009969a1db2d7d91834aec",
+      "grammar_sha256": "d7c136be908aed06783d667cf3a4b73af2f4d71469b5a6b034bee7a62047ac7e",
+      "paraphrases": [
+        "Your opponent must not move to the b-file.",
+        "It is forbidden for your opponent to move to the b-file.",
+        "The restriction is that your opponent may never move to the b-file.",
+        "An airport has shut down a particular runway. In the board-game version, the restriction is: Your opponent cannot move to the b-file."
+      ]
+    },
+    {
+      "example_id": "det:ca3a8cf2c9111856b92fea72",
+      "grammar_sha256": "f0b535575bf16f0504147eb1d3a1602aba28ceae78331542f0a620cf3ef408fa",
+      "paraphrases": [
+        "Either player may only make moves with a distance measured by the greater of the rank change and file change of at most 2 squares.",
+        "For every move by either player, the larger of the horizontal and vertical changes must be no greater than 2.",
+        "No move by either player may exceed 2 when distance is measured using the larger of its rank and file changes.",
+        "A space station permits only tightly controlled teleports. The navigation manual specifies: No piece or pawn may move farther than 2 squares, measured by the larger change in rank or file."
+      ]
+    },
+    {
+      "example_id": "det:3345d63a2467bc09574ab836",
+      "grammar_sha256": "8edd672148b068098f18f4e18f20937594103a4f3c2eae6b06423af3bf17c0df",
+      "paraphrases": [
+        "The rules prohibit move for either player.",
+        "Throughout the game, move is not permitted for either player.",
+        "A restriction applies to both sides: move is disallowed.",
+        "A competition referee has disqualified a class of moves, not merely one named piece. The official ruling is: No piece or pawn may move."
+      ]
+    },
+    {
+      "example_id": "det:e957ae1b69b4ee53c43ead77",
+      "grammar_sha256": "c1a09aa18b235ec6c5151c81e50ba84fbbd9469a4e4440be386567a0f4ab077f",
+      "paraphrases": [
+        "The rules prohibit make a capture for both players.",
+        "Throughout the game, make a capture is not permitted for both players.",
+        "A restriction applies to both sides: make a capture is disallowed.",
+        "The referee keeps a red stamp for one disallowed action. The rulebook explains: No captures are allowed."
+      ]
+    },
+    {
+      "example_id": "det:efbb4f23284225183d0c8392",
+      "grammar_sha256": "b8e22afcb796656c1c2c492bc1df3222b0844b9a6cf2a45a5f72b4d6b71437fb",
+      "paraphrases": [
+        "At the moment you win, your opponent must have exactly 8 knights remaining on the board.",
+        "Your victory must occur with exactly 8 knights belonging to your opponent on the board.",
+        "To meet the challenge, finish with a win while your opponent still has exactly 8 knights on the board.",
+        "The theater manager counts the performers still on stage at the final curtain. The contract stipulates: When you win, your opponent has exactly 8 knights on the board."
+      ]
+    },
+    {
+      "example_id": "det:dff013e7efea82db50029fdc",
+      "grammar_sha256": "880936690eec07d33998a747b9a38397a61dfdbe8c0fef1e66190455848d34fc",
+      "paraphrases": [
+        "You must not move a pawn on turn 1 and every 2 turns after that, counting only the moving player's own turns.",
+        "You cannot move a pawn on turn 1 and every 2 turns after that, using each player’s individual turn count.",
+        "The recurring turn restriction is as follows: you cannot move a pawn on turn 1 and every 2 turns after that, counting only the moving player's own turns.",
+        "A bakery’s oven is unavailable at regularly spaced turns, forcing a recurring change of plans. The posted schedule is: You cannot move a pawn on turn 1 and every 2 turns after that, counting only the moving player's own turns."
+      ]
+    },
+    {
+      "example_id": "det:c347586a8a263b7d10028d65",
+      "grammar_sha256": "7cc1c87c52a3b8a8c9645bca54acab84f3f3fdafad57812d8b0b334336d93d3d",
+      "paraphrases": [
+        "By the time you win, both players together must have made at most 1 castling move.",
+        "Win with the running total for both players together amounting to at most 1 castling move.",
+        "The game must end in your victory after both players together have accumulated at most 1 castling move.",
+        "A museum curator tracks the number of times a particular action occurs before closing. The final-report requirement is: When you win, both players together have made at most 1 castling move in total."
+      ]
+    },
+    {
+      "example_id": "det:c77ac1d88490e5c237b25fcf",
+      "grammar_sha256": "c192623ac8fcc6a68671a17ebe9ce175829ef7ca003629defde7574a06ea238c",
+      "paraphrases": [
+        "At least once during the first 10 total moves, your opponent castles.",
+        "Counting moves from both sides together, your opponent castles before the first 10 moves have elapsed.",
+        "The opening 10 moves, shared between both players, must include an occasion when your opponent castles.",
+        "A rescue simulation allows only a limited opening sequence for a crucial event. The mission brief says: Within the first 10 moves by either player combined, your opponent castles at least once."
+      ]
+    },
+    {
+      "example_id": "det:145305ca1a8dd5acae02ad95",
+      "grammar_sha256": "33d9699e862795dd022743bd6fff4ddf4db00b22ab99832dcb1b6daab7de47ba",
+      "paraphrases": [
+        "If you make a capture, then you give check must already have happened on a previous move; you make a capture need not occur at all.",
+        "The event “you give check” must precede any occurrence of “you make a capture”; there is no obligation to cause the later event.",
+        "Never allow you make a capture unless an earlier move has already satisfied this condition: you give check. The later event is optional.",
+        "The festival has a conditional entry policy: a later event cannot happen without an earlier one, but nobody must attempt the later event. The posted condition is: Before you make a capture, you give check on an earlier move. The later event is not required."
+      ]
+    },
+    {
+      "example_id": "det:45ba0d37c79fb45082ee79db",
+      "grammar_sha256": "938e2248ef730af2e2a03bf1802fc90276fce7eb3ea8c88a06f5f3a5d02b829b",
+      "paraphrases": [
+        "Both events must occur in order: first you give check, and only on a subsequent move you castle.",
+        "Complete the sequence by having you give check before you castle; the two events must happen on different moves.",
+        "The challenge requires you give check, followed later by you castle. Neither event can be skipped, and the second must be strictly later.",
+        "A detective’s case board demands two pieces of evidence in a particular order. The investigation plan is: First you give check, then you castle on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored."
+      ]
+    },
+    {
+      "example_id": "det:7b7164f65e76e53fecbb2132",
+      "grammar_sha256": "c579be0f747b0aa2c4dc02c3754d74a0adf59fbbe8d30a6a37830635d8bb0860",
+      "paraphrases": [
+        "Each time you make a capture, your next turn must include this response: give check. The triggering move cannot satisfy the response.",
+        "After every occurrence where you make a capture, you are required to give check on your first subsequent turn.",
+        "Whenever the trigger occurs (you make a capture), respond by give check on your next own move, not on the trigger itself.",
+        "An office workflow automatically assigns you a task after each triggering event. The escalation policy states: Whenever you make a capture, you must give check on your next turn; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:d0cda9d8480adb67b1331966",
+      "grammar_sha256": "349584f65c36ae7e4aea95a58b48f1fb022cdae5eb6414408d37fa1441ecc37a",
+      "paraphrases": [
+        "After every time you give check, you must give check during the following 4 total moves, excluding the triggering move.",
+        "Each occurrence of “you give check” starts a 4-move window across both players; within that window, you must give check.",
+        "Whenever you give check, satisfy the response “give check” no later than 4 subsequent moves by either side combined.",
+        "A live television producer gives the crew only a few subsequent cues to complete a response. The broadcast protocol is: Whenever you give check, you must give check within the next 4 moves by either player combined; the triggering move does not count."
+      ]
+    },
+    {
+      "example_id": "det:593bb5fa35ebca45c5a16144",
+      "grammar_sha256": "c27ec43f46a2a8e9d081b47e3ed4466d81b0e26fa9cca9eecd746edf3006bf42",
+      "paraphrases": [
+        "In every full block of 4 consecutive moves by both sides, starting at move one, your opponent castles at least once. Ignore an unfinished final block.",
+        "Partition the game’s moves into consecutive 4-move blocks. Each completed block must contain an occasion when your opponent castles; a partial last block does not count.",
+        "Beginning with the opening move, every complete run of 4 moves must include your opponent castles at least once, with no requirement for the last incomplete run.",
+        "A referee reviews complete periods of play but ignores a partial period at the end. The period-by-period rule is: Starting from the first move, divide both players' moves into consecutive groups of 4. In each complete group, your opponent castles at least once; an incomplete final group is exempt."
+      ]
+    },
+    {
+      "example_id": "det:bbda58c3c543898d6102e191",
+      "grammar_sha256": "fb0511c74f37704c92ae7c07b5e72a8e3ab65e8c25bda16fe3c081c7d34de8a8",
+      "paraphrases": [
+        "At victory, all rook belonging to your side must be defended; if none exist, the condition holds automatically.",
+        "Win only when each of the rook on your side is defended, with an empty set counting as satisfied.",
+        "Your final winning position must have every rook of your side defended, or no such rook at all.",
+        "A game-show judge examines only the final tableau, not the moves that led there. The prize condition is: When you win, every rook belonging to your side is defended (also true if there are none)."
+      ]
+    },
+    {
+      "example_id": "det:b42568b87fcb1484cee343f0",
+      "grammar_sha256": "d611ade6aa9f7740f095dddc36d65a1d087856293cbf10fdae126017d225824e",
+      "paraphrases": [
+        "Your opponent must not capture a non-pawn piece.",
+        "It is forbidden for your opponent to capture a non-pawn piece.",
+        "The restriction is that your opponent may never capture a non-pawn piece.",
+        "A museum’s security system flags any attempt to take a piece from a protected category. The security policy is: Your opponent cannot capture a non-pawn piece."
+      ]
+    },
+    {
+      "example_id": "det:5820880d3f4cb674c8a14d2e",
+      "grammar_sha256": "12596a9983779562e0a6f684785c3ed19660868e5ae49a89ef44300aa4b8975b",
+      "paraphrases": [
+        "Your winning move must fall on one of your own turns numbered exactly 5.",
+        "Counting just the turns you take, win on a turn numbered exactly 5.",
+        "Only your personal turn count matters: the turn on which you win must be numbered exactly 5.",
+        "An arcade machine awards a bonus only for victories on certain personal turn numbers. The screen displays: Win on a turn of yours numbered exactly 5, counting only your own turns."
+      ]
+    }
+  ]
+}

@@ -55,6 +55,9 @@ def _training_row(snapshot: RegistrySnapshot, example: dict[str, Any]) -> dict[s
                    generation={"recipe_id": "legacy_registry_reference",
                                "seed": example.get("generation_run_id")},
                    validation={"level": "structural", "human_reviewed": False})
+    elif provenance == "deterministic_proposal":
+        row.update(generation=example.get("synthetic_generation", {}),
+                   parent_example_id=(example.get("synthetic_generation", {}).get("proposal", {}).get("parent_example_id")))
     elif provenance == "external_paraphrase":
         row.update(source_category="external_unverified_paraphrase",
                    parent_example_id=example.get("parent_example_id") or example.get("legacy_example_id"))

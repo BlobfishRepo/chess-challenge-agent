@@ -137,9 +137,9 @@ are excluded.
 ```powershell
 python nlp_data/main.py validate
 python nlp_data/main.py create-release --seed 2026
-python nlp_data/main.py create-release --seed 2026 --output artifacts/nlp/registry-release-v1 --apply
-python -m chess_app.nlp train --dataset artifacts/nlp/registry-release-v1 --output runs/nlp-v1
-python -m chess_app.nlp evaluate --dataset artifacts/nlp/registry-release-v1 --checkpoint runs/nlp-v1/best --backend seq2seq
+python nlp_data/main.py create-release --seed 2026 --output artifacts/datasets/registry-release-v1 --apply
+python -m chess_app.nlp train --dataset artifacts/datasets/registry-release-v1 --output artifacts/nlp/nlp-v1
+python -m chess_app.nlp evaluate --dataset artifacts/datasets/registry-release-v1 --checkpoint artifacts/nlp/nlp-v1/best --backend seq2seq
 ```
 
 The first release command is a non-writing preview. `--apply` registers an

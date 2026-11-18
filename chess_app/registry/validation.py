@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from chess_app.nlp.contracts import normalize_text, text_hash
-from chess_app.grammar import parse_challenge, validate_challenge
+from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
 from .ids import challenge_id_parts
 from .storage import RegistrySnapshot
 
@@ -143,16 +143,32 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
         if aid in annotations and annotations[aid].get("challenge_id") != cid: errors.append(f"{eid}: annotation challenge mismatch")
     for dataset in snapshot.datasets:
         split_roots: dict[str, set[str]] = defaultdict(set)
+        split_grammars: dict[str, set[str]] = defaultdict(set)
+        split_texts: dict[str, set[str]] = defaultdict(set)
         for member in dataset.get("examples", []):
             eid, split = member.get("example_id"), member.get("split")
             if eid not in examples: errors.append(f"{dataset.get('dataset_id')}: missing example {eid}"); continue
             if split not in {"train", "validation", "test", "unassigned", "excluded"}:
                 errors.append(f"{dataset.get('dataset_id')}: invalid split {split}"); continue
             split_roots[examples[eid]["root_id"]].add(split)
+            if dataset.get("split_strategy") == "grouped_by_root_and_grammar":
+                annotation = annotations.get(examples[eid].get("annotation_id"), {})
+                try:
+                    grammar = challenge_text(validate_challenge(parse_challenge(annotation.get("grammar"))))
+                    split_grammars[grammar].add(split)
+                    split_texts[normalize_text(variants[examples[eid]["text_variant_id"]]["text"])].add(split)
+                except (KeyError, TypeError, ValueError):
+                    errors.append(f"{dataset.get('dataset_id')}: invalid grammar for {eid}")
         if not dataset.get("allow_root_split_override"):
             for root, splits in split_roots.items():
                 active = splits & {"train", "validation", "test"}
                 if len(active) > 1: errors.append(f"{dataset.get('dataset_id')}: root {root} crosses {sorted(active)}")
+        for grammar, splits in split_grammars.items():
+            active = splits & {"train", "validation", "test"}
+            if len(active) > 1: errors.append(f"{dataset.get('dataset_id')}: grammar crosses {sorted(active)}: {grammar}")
+        for wording, splits in split_texts.items():
+            active = splits & {"train", "validation", "test"}
+            if len(active) > 1: errors.append(f"{dataset.get('dataset_id')}: text crosses {sorted(active)}: {wording}")
     for row in snapshot.runs:
         if row.get("dataset_id") is not None and row.get("dataset_id") not in {d.get("dataset_id") for d in snapshot.datasets}:
             errors.append(f"{row.get('run_id')}: missing dataset {row.get('dataset_id')}")

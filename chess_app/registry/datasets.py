@@ -10,8 +10,8 @@ from pathlib import Path
 import random
 from typing import Any
 
-from chess_app.nlp.contracts import text_hash
-from chess_app.grammar import parse_challenge, validate_challenge
+from chess_app.nlp.contracts import normalize_text, text_hash
+from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
 from .storage import RegistrySnapshot, write_jsonl_atomic
 
 
@@ -24,12 +24,18 @@ def next_prefixed_id(existing: list[dict], field: str, prefix: str) -> str:
 def create_dataset_release(snapshot: RegistrySnapshot, *, seed: int, split_strategy: str = "grouped_by_root_challenge",
                            example_ids: list[str] | None = None, grammar_version: str = "1.1.0",
                            generation_config: dict[str, Any] | None = None) -> dict[str, Any]:
-    if split_strategy != "grouped_by_root_challenge": raise ValueError("Only grouped_by_root_challenge is leakage-safe by default")
+    if split_strategy not in {"grouped_by_root_challenge", "grouped_by_root_and_grammar"}:
+        raise ValueError("Unknown split strategy")
     annotations = {row["annotation_id"]: row for row in snapshot.annotations}
     def positive(example: dict) -> bool:
         annotation = annotations.get(example.get("annotation_id"), {})
         if (annotation.get("annotation_state") == "superseded" or annotation.get("status") != "translated"
                 or not annotation.get("grammar") or annotation.get("assumptions")):
+            return False
+        # New deterministic proposals require explicit hash-bound human review.
+        # Preserve the historical eligibility policy for pre-existing records.
+        if (annotation.get("provenance") == "deterministic_proposal"
+                and annotation.get("review_status") != "approved"):
             return False
         try: validate_challenge(parse_challenge(annotation["grammar"]))
         except (TypeError, ValueError): return False
@@ -40,14 +46,31 @@ def create_dataset_release(snapshot: RegistrySnapshot, *, seed: int, split_strat
     if missing: raise ValueError(f"Unknown training examples: {missing[:5]}")
     if not selected: raise ValueError("No validated translated examples are available for release")
     groups: dict[str, list[str]] = defaultdict(list)
-    for eid in selected: groups[by_id[eid]["root_id"]].append(eid)
+    parent = {by_id[eid]["root_id"]: by_id[eid]["root_id"] for eid in selected}
+    def find(root):
+        while parent[root] != root:
+            parent[root] = parent[parent[root]]; root = parent[root]
+        return root
+    if split_strategy == "grouped_by_root_and_grammar":
+        grammar_roots, text_roots = {}, {}
+        variants = {row["text_variant_id"]: row for row in snapshot.text_variants}
+        for eid in selected:
+            root = by_id[eid]["root_id"]
+            grammar = challenge_text(validate_challenge(parse_challenge(annotations[by_id[eid]["annotation_id"]]["grammar"])))
+            wording = normalize_text(variants[by_id[eid]["text_variant_id"]]["text"])
+            for key, lookup in ((grammar, grammar_roots), (wording, text_roots)):
+                if key in lookup:
+                    left, right = find(root), find(lookup[key])
+                    if left != right: parent[max(left, right)] = min(left, right)
+                else: lookup[key] = root
+    for eid in selected: groups[find(by_id[eid]["root_id"])].append(eid)
     roots = sorted(groups); random.Random(seed).shuffle(roots)
     count = len(roots); test_count = max(1, round(count * .15)) if count >= 3 else 0
     validation_count = max(1, round(count * .15)) if count >= 3 else 0
     split_for_root = {root: ("test" if index < test_count else "validation" if index < test_count + validation_count else "train")
                       for index, root in enumerate(roots)}
     members = [{"example_id": eid, "challenge_id": by_id[eid]["challenge_id"],
-                "root_id": by_id[eid]["root_id"], "split": split_for_root[by_id[eid]["root_id"]]}
+                "root_id": by_id[eid]["root_id"], "split": split_for_root[find(by_id[eid]["root_id"])]}
                for eid in selected]
     content_hash = text_hash(json.dumps(members, ensure_ascii=False, sort_keys=True))
     return {"dataset_id": next_prefixed_id(snapshot.datasets, "dataset_id", "DS"),

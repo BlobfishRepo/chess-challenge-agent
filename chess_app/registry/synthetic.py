@@ -118,6 +118,18 @@ def ingest_synthetic_rows(snapshot: RegistrySnapshot, rows: list[dict[str, Any]]
         seed_annotation = annotation_lookup.get(seed_annotation_id) if seed_annotation_id else None
         if seed_annotation_id and seed_annotation is None:
             raise ValueError(f"Unknown registry seed annotation: {seed_annotation_id}")
+        if any(row.get("generation", {}).get("proposal") for row in group) and seed_annotation_id:
+            if (seed_annotation.get("review_status") != "approved"
+                    or seed_annotation.get("annotation_state") == "superseded"):
+                raise ValueError(f"Seed annotation is not active and approved: {seed_annotation_id}")
+            for row in group:
+                proposal_source = row.get("generation", {}).get("proposal", {}).get("source") or {}
+                cid = seed_annotation["challenge_id"]
+                if (proposal_source.get("challenge_id") != cid
+                        or proposal_source.get("root_id") != challenges[cid]["root_id"]
+                        or proposal_source.get("text_sha256") != text_hash(variants[seed_annotation["text_variant_id"]]["text"])
+                        or proposal_source.get("grammar_sha256") != text_hash(seed_annotation["grammar"])):
+                    raise ValueError("Proposal seed provenance does not match registry")
         known_cids = {annotations_by_source[row["example_id"]]["challenge_id"] for row in group
                       if row["example_id"] in annotations_by_source}
         if len(known_cids) > 1:
@@ -185,6 +197,9 @@ def ingest_synthetic_rows(snapshot: RegistrySnapshot, rows: list[dict[str, Any]]
                                   "recipe_id": row.get("generation", {}).get("recipe_id"), "run_id": run_id,
                                   "seed_annotation_id": seed_annotation_id, "mode": mode},
                 import_batch=run_id, persist=False)
+            if row.get("generation", {}).get("proposal"):
+                annotation["provenance"] = "deterministic_proposal"
+                annotation["review_status"] = "needs_review"
             example = result.examples[before]
             example.update(generation_method="synthetic_paraphrase" if index or mode == "paraphrase" else "synthetically_generated",
                            generation_run_id=run_id, synthetic_generation=deepcopy(row.get("generation", {})),

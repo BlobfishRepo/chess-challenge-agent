@@ -122,6 +122,12 @@ def validate_example(row: Any) -> dict:
         if not isinstance(validation, dict) or validation.get("level") not in {
                 "structural", "semantic_sanity", "evaluator_fixture", "human_reviewed"}:
             raise ValueError("Synthetic examples require an explicit validation level")
+    elif row["provenance"] == "deterministic_proposal":
+        if (row.get("review_status") != "approved" or row.get("human_reviewed") is not True
+                or not isinstance(row.get("reviewer"), str) or not row["reviewer"].strip()):
+            raise ValueError("Deterministic proposals require explicit human approval")
+        if not isinstance(row.get("generation"), dict) or not row["generation"].get("recipe_id"):
+            raise ValueError("Approved deterministic proposals require recipe provenance")
     elif row["provenance"] == "external_paraphrase":
         if row["review_status"] != "machine_checked" or row.get("human_reviewed") is not False:
             raise ValueError("External paraphrases must remain unreviewed")
@@ -136,7 +142,7 @@ def validate_example(row: Any) -> dict:
     if not isinstance(fixtures, list):
         raise ValueError("fixtures must be an array")
     if target.status == "translated":
-        synthetic = row["provenance"] in {"deterministic_synthetic", "external_paraphrase"}
+        synthetic = row["provenance"] in {"deterministic_synthetic", "deterministic_proposal", "external_paraphrase"}
         unverified_draft = row["provenance"] in {"human_annotation", "agent_annotation"} and row["review_status"] == "needs_review"
         if (not synthetic and row["provenance"] != "human_annotation" and not unverified_draft
                 and row.get("human_reviewed") is not True
@@ -285,6 +291,9 @@ def prepare_dataset(rows: list[dict], output: Path, seed: int = 0, sources: Path
 
 def load_prepared(path: Path) -> tuple[dict, dict[str, list[dict]]]:
     manifest = read_json(path / "manifest.json")
+    if manifest.get("artifact") == "mixed_registry_paraphrase_baseline_v1":
+        from chess_app.nlp.mixed_baseline import load_mixed_baseline
+        return load_mixed_baseline(path, manifest)
     if manifest.get("artifact") == "registry_dataset_reference_v1":
         from chess_app.registry.releases import load_dataset_reference
         return load_dataset_reference(path, manifest)

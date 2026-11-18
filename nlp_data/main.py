@@ -11,6 +11,8 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 if str(REPOSITORY_ROOT) not in sys.path: sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from chess_app.nlp.io import read_json, write_json  # noqa: E402
+from chess_app.nlp.deterministic import (FAMILIES, SCOPES, generate, validate_batch,
+                                        export_paraphrases, import_paraphrases as import_deterministic_paraphrases, registry_rows)  # noqa: E402
 from chess_app.registry.approvals import approve_annotations  # noqa: E402
 from chess_app.registry.bulk import import_annotations, import_paraphrases, load_batch  # noqa: E402
 from chess_app.registry.datasets import create_dataset_release, register_dataset  # noqa: E402
@@ -61,6 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     seeded.add_argument("--run-id", required=True); seeded.add_argument("--apply", action="store_true")
     release = commands.add_parser("create-release", help="Create a positive translated-only ID release")
     release.add_argument("--seed", type=int, default=2026); release.add_argument("--output", type=Path)
+    release.add_argument("--split-strategy", choices=("grouped_by_root_challenge", "grouped_by_root_and_grammar"), default="grouped_by_root_challenge")
     release.add_argument("--apply", action="store_true", help="Register release and write manifest-only reference")
     commands.add_parser("validate", help="Validate registry integrity")
     export = commands.add_parser("export-review", help="Export active translations for human review")
@@ -68,6 +71,27 @@ def main(argv: list[str] | None = None) -> int:
     approve = commands.add_parser("approve-annotations", help="Validate/apply an explicit approval manifest")
     approve.add_argument("path", type=Path); approve.add_argument("--batch-id", required=True)
     approve.add_argument("--apply", action="store_true", help="Write only when every approval is valid")
+    generate_cmd = commands.add_parser("generate-deterministic", help="Preview or save conservative deterministic proposals")
+    generate_cmd.add_argument("--count", type=int, default=100); generate_cmd.add_argument("--seed", type=int, default=2026)
+    generate_cmd.add_argument("--families", default=",".join(FAMILIES)); generate_cmd.add_argument("--scopes", default=",".join(SCOPES))
+    generate_cmd.add_argument("--per-family", type=int, default=100); generate_cmd.add_argument("--per-source", type=int, default=10)
+    generate_cmd.add_argument("--per-grammar", type=int, default=1); generate_cmd.add_argument("--variants", action="store_true")
+    generate_cmd.add_argument("--compose", action="store_true"); generate_cmd.add_argument("--output", type=Path)
+    generate_cmd.add_argument("--apply", action="store_true", help="Write the proposal batch to a new output file")
+    for name in ("validate-deterministic", "summarize-deterministic"):
+        command = commands.add_parser(name); command.add_argument("path", type=Path)
+    paraphrase_export = commands.add_parser("export-deterministic-paraphrases")
+    paraphrase_export.add_argument("path", type=Path); paraphrase_export.add_argument("--count", type=int, default=3)
+    paraphrase_export.add_argument("--output", type=Path); paraphrase_export.add_argument("--apply", action="store_true")
+    paraphrase_import = commands.add_parser("import-deterministic-paraphrases")
+    paraphrase_import.add_argument("path", type=Path); paraphrase_import.add_argument("export", type=Path)
+    paraphrase_import.add_argument("response", type=Path); paraphrase_import.add_argument("--output", type=Path)
+    paraphrase_import.add_argument("--apply", action="store_true")
+    stage = commands.add_parser("ingest-deterministic", help="Preview or import proposals for human review")
+    stage.add_argument("path", type=Path); stage.add_argument("--run-id", required=True); stage.add_argument("--apply", action="store_true")
+    merge = commands.add_parser("merge-deterministic", help="Combine source proposals and pending paraphrases")
+    merge.add_argument("path", type=Path); merge.add_argument("paraphrases", type=Path)
+    merge.add_argument("--output", type=Path); merge.add_argument("--apply", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command in {None, "interactive"}:
@@ -76,6 +100,48 @@ def main(argv: list[str] | None = None) -> int:
         if args.command in {"import-translations", "import-paraphrases"}:
             report, code = _batch(args.command, args.path, args.batch_id, args.apply); _print(report); return code
         snapshot = load_registry(REGISTRY_ROOT)
+        if args.command == "merge-deterministic":
+            source = read_json(_path(args.path)); additions = read_json(_path(args.paraphrases))
+            validate_batch(source); validate_batch(additions)
+            by_id = {row["example_id"]: row for row in source["examples"]}
+            for row in additions["examples"]:
+                parent = by_id.get(row.get("parent_example_id"))
+                if (not parent or row.get("grammar") != parent["grammar"]
+                        or row.get("source") != parent.get("source")):
+                    raise ValueError("Paraphrase does not match a source proposal")
+            merged = {"schema": "deterministic-batch-v1", "examples": source["examples"] + additions["examples"],
+                      "report": {"source_examples": len(source["examples"]), "paraphrases": len(additions["examples"])}}
+            validate_batch(merged)
+            if args.apply:
+                if args.output is None: raise ValueError("--output is required with --apply")
+                output = _path(args.output)
+                if output.exists(): raise ValueError(f"Output already exists: {output}")
+                write_json(output, merged)
+            _print(merged); return 0
+        if args.command == "ingest-deterministic":
+            rows = registry_rows(read_json(_path(args.path)))
+            _, report = ingest_synthetic_rows(snapshot, rows, run_id=args.run_id, apply=args.apply,
+                                              registry_root=REGISTRY_ROOT if args.apply else None)
+            _print({"mode": "applied" if args.apply else "dry_run", **report}); return 0
+        if args.command in {"generate-deterministic", "export-deterministic-paraphrases", "import-deterministic-paraphrases"}:
+            if args.command == "generate-deterministic":
+                result = generate(snapshot, count=args.count, seed=args.seed, families=tuple(args.families.split(",")),
+                                  scopes=tuple(args.scopes.split(",")), per_family=args.per_family, per_source=args.per_source,
+                                  per_grammar=args.per_grammar, variants=args.variants, compose=args.compose)
+            elif args.command == "export-deterministic-paraphrases":
+                result = export_paraphrases(read_json(_path(args.path)), args.count)
+            else:
+                result = import_deterministic_paraphrases(read_json(_path(args.path)), read_json(_path(args.export)), read_json(_path(args.response)), snapshot=snapshot)
+            if args.apply:
+                if args.output is None: raise ValueError("--output is required with --apply")
+                output = _path(args.output)
+                if output.exists(): raise ValueError(f"Output already exists: {output}")
+                write_json(output, result)
+            _print(result); return 0
+        if args.command in {"validate-deterministic", "summarize-deterministic"}:
+            batch = read_json(_path(args.path)); report = validate_batch(batch)
+            if args.command == "summarize-deterministic": report["coverage"] = batch.get("report", {})
+            _print(report); return 0
         if args.command == "validate":
             report = validate_registry(snapshot, REPOSITORY_ROOT); _print(report); return 0 if report["valid"] else 2
         if args.command == "export-review":
@@ -105,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
                                                   apply=True, registry_root=REGISTRY_ROOT)
             _print({"mode": "applied" if args.apply and rows else "dry_run", "support": support, **report})
             return 0
-        release = create_dataset_release(snapshot, seed=args.seed,
+        release = create_dataset_release(snapshot, seed=args.seed, split_strategy=args.split_strategy,
                                          generation_config={"source": "central_registry", "positive_only": True})
         report = {"mode": "dry_run", "dataset_id": release["dataset_id"],
                   "examples": len(release["examples"]), "manifest_hash": release["manifest_hash"]}

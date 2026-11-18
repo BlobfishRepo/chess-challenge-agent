@@ -1,0 +1,3766 @@
+[
+  {
+    "example_id": "EX000015",
+    "group_id": "root:CH000016",
+    "root_id": "CH000016",
+    "challenge_id": "CH000016",
+    "text_variant_id": "TV000016",
+    "annotation_id": "AN000015",
+    "text": "Chess, but you have to alternate between moving a pawn and a piece.",
+    "text_sha256": "90b9d06992dc03f478ed435379bcbaa457d2d1dabcbf4bf392b890b2509d5ab9",
+    "provenance": "agent_annotation",
+    "review_status": "needs_review",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(IN(TYPE(MAN(T)),PIECE),IN(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
+    "annotation_origin": "collected",
+    "annotator": "Codex"
+  },
+  {
+    "example_id": "EX000045",
+    "group_id": "root:CH000048",
+    "root_id": "CH000048",
+    "challenge_id": "CH000048",
+    "text_variant_id": "TV000047",
+    "annotation_id": "AN000045",
+    "text": "If a piece, not a pawn, changes its square color, you lose.",
+    "text_sha256": "0790cb9434d7da96c56f1a40e54fba3a12ab58c11c5830a7195fbaaca41fb33b",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "Only non-pawns, both actors. Queenside castling also changes the rook's square color (A->D), although the king keeps its color; that secondary movement is included. Kingside castling preserves both colors.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000059",
+    "group_id": "root:CH000062",
+    "root_id": "CH000062",
+    "challenge_id": "CH000062",
+    "text_variant_id": "TV000061",
+    "annotation_id": "AN000059",
+    "text": "If a piece, or pawn, lands on the G-file, you go to jail (you lose).",
+    "text_sha256": "9d0da9a802ba4224e82bce736680e61201801fff254b42746e0459523b973eea",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "The explicit '(you lose)' makes jail wording flavor: any unit of either actor landing on file G.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000062",
+    "group_id": "root:CH000065",
+    "root_id": "CH000065",
+    "challenge_id": "CH000065",
+    "text_variant_id": "TV000064",
+    "annotation_id": "AN000062",
+    "text": "If a player makes a move that undoes their previous move, the video ends.",
+    "text_sha256": "b6da8bd911b54ffeecada0e167fba45d3304ce7c9bca89323b3d4e0850dea182",
+    "provenance": "agent_annotation",
+    "review_status": "needs_review",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))),EQ(TO(T),FROM(PREVIOUS_TURN(T,ACTOR(T)))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
+    "annotation_origin": "collected",
+    "annotator": "Codex"
+  },
+  {
+    "example_id": "EX000097",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV000100",
+    "annotation_id": "AN000097",
+    "text": "Pacifist challenge: you cannot check or capture.",
+    "text_sha256": "4ac6011b61fe932a049a3086f5c1085e2d6ed9ff6b6e6c74cb33cd0265e3af5e",
+    "provenance": "agent_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "Exact turn-local restriction; actor scope follows the complete source text.",
+    "annotation_origin": "collected",
+    "annotator": "Codex"
+  },
+  {
+    "example_id": "EX000155",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV000973",
+    "annotation_id": "AN000155",
+    "text": "Pacifist: cannot check or capture.",
+    "text_sha256": "79348db45fbbecae0172363ac096ae82e2b2adaa990729a03bfeeb30218f23c4",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "User-provided semantics; AI checked. User's Pending flags were not converted into human approval.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000160",
+    "group_id": "root:CH000974",
+    "root_id": "CH000974",
+    "challenge_id": "CH000974",
+    "text_variant_id": "TV000978",
+    "annotation_id": "AN000160",
+    "text": "Within the first 8 individual plies, this condition must become true: your opponent moves farther than 1 square.",
+    "text_sha256": "b0cf2d83265c2384e2858c6999c6bd0c6c6cd753370c70271923157d519bcdba",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000161",
+    "group_id": "root:CH000974",
+    "root_id": "CH000974",
+    "challenge_id": "CH000974",
+    "text_variant_id": "TV000979",
+    "annotation_id": "AN000161",
+    "text": "Required: Within the first 8 individual plies, this condition must become true: your opponent moves farther than 1 square.",
+    "text_sha256": "f61dbb116b064534d434f7a8642ca3625e568893a1d0de7c06bc79d21d7b472b",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000162",
+    "group_id": "root:CH000974",
+    "root_id": "CH000974",
+    "challenge_id": "CH000974",
+    "text_variant_id": "TV000980",
+    "annotation_id": "AN000162",
+    "text": "Formal challenge requirement: Within the first 8 individual plies, this condition must become true: your opponent moves farther than 1 square.",
+    "text_sha256": "948bb61a601e04bf473b07cb2697fe74641c4010b9193f5a140fa3f5178ba63c",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000184",
+    "group_id": "root:CH000982",
+    "root_id": "CH000982",
+    "challenge_id": "CH000982",
+    "text_variant_id": "TV001002",
+    "annotation_id": "AN000184",
+    "text": "Before the game ends, this condition must become true at least once: your opponent has at least 1 queen after the turn.",
+    "text_sha256": "35c61b04614998c066c9f606a5fc97877cc780494e37276eb8cb1f1164a31cdd",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(GTE(COUNT_MANS(OPP,QUEEN),1)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000185",
+    "group_id": "root:CH000982",
+    "root_id": "CH000982",
+    "challenge_id": "CH000982",
+    "text_variant_id": "TV001003",
+    "annotation_id": "AN000185",
+    "text": "Required: Make this condition true at least once before the game ends: your opponent has at least 1 queen after the turn.",
+    "text_sha256": "7f2db4c47b7206f561fcae482fa353f3d5e62baa931c2f780d54343bfe197f9f",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(GTE(COUNT_MANS(OPP,QUEEN),1)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000186",
+    "group_id": "root:CH000982",
+    "root_id": "CH000982",
+    "challenge_id": "CH000982",
+    "text_variant_id": "TV001004",
+    "annotation_id": "AN000186",
+    "text": "Formal challenge requirement: Before the game ends, this condition must become true at least once: your opponent has at least 1 queen after the turn.",
+    "text_sha256": "3e7458a7866c9e2e1036f3756916da6d474d99d61cfef50507ee2337ef77fb48",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(GTE(COUNT_MANS(OPP,QUEEN),1)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000196",
+    "group_id": "root:CH000986",
+    "root_id": "CH000986",
+    "challenge_id": "CH000986",
+    "text_variant_id": "TV001014",
+    "annotation_id": "AN000196",
+    "text": "You must satisfy each independent rule: Whenever “you capture with a pawn” becomes true, “your opponent makes a move that does not give check” must become true within the following 4 individual plies, excluding the triggering ply. Also, Whenever “your opponent moves a minor piece” becomes true, “your opponent moves a non-pawn piece” must become true within the following 7 individual plies, excluding the triggering ply.",
+    "text_sha256": "09502e8000732a37c2e0478170199b659874ccef7890ac8754c33a7d95fd30f8",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))),WITHIN_AFTER(7,AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MINOR)),AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000197",
+    "group_id": "root:CH000986",
+    "root_id": "CH000986",
+    "challenge_id": "CH000986",
+    "text_variant_id": "TV001015",
+    "annotation_id": "AN000197",
+    "text": "Required: Follow all of these independent challenge rules: (1) Whenever “you capture with a pawn” becomes true, “your opponent makes a move that does not give check” must become true within the following 4 individual plies, excluding the triggering ply. (2) Whenever “your opponent moves a minor piece” becomes true, “your opponent moves a non-pawn piece” must become true within the following 7 individual plies, excluding the triggering ply.",
+    "text_sha256": "c622346685fdb3d7a13e65da25a8b6c2aa4d3712d504927cc76912d3d35c7b49",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))),WITHIN_AFTER(7,AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MINOR)),AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000198",
+    "group_id": "root:CH000986",
+    "root_id": "CH000986",
+    "challenge_id": "CH000986",
+    "text_variant_id": "TV001016",
+    "annotation_id": "AN000198",
+    "text": "Formal challenge requirement: You must satisfy each independent rule: Whenever “you capture with a pawn” becomes true, “your opponent makes a move that does not give check” must become true within the following 4 individual plies, excluding the triggering ply. Also, Whenever “your opponent moves a minor piece” becomes true, “your opponent moves a non-pawn piece” must become true within the following 7 individual plies, excluding the triggering ply.",
+    "text_sha256": "f70c326154ccf80fc38c97fcfbed1588c2afac3b6daed14f34093de0d01e72c8",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),OPP),NOT(CHECK(T)))),WITHIN_AFTER(7,AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MINOR)),AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000208",
+    "group_id": "root:CH000990",
+    "root_id": "CH000990",
+    "challenge_id": "CH000990",
+    "text_variant_id": "TV001026",
+    "annotation_id": "AN000208",
+    "text": "Within the first 3 individual plies, this condition must become true: you make a capture.",
+    "text_sha256": "f547f6a36a6399c508c7b4fbcbf100de0a8b550aee7e7b64a3a7c45d16808018",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(3,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000209",
+    "group_id": "root:CH000990",
+    "root_id": "CH000990",
+    "challenge_id": "CH000990",
+    "text_variant_id": "TV001027",
+    "annotation_id": "AN000209",
+    "text": "Required: Within the first 3 individual plies, this condition must become true: you make a capture.",
+    "text_sha256": "506d70abb343d3d77c7b415d53826d355fc9a4f5db22d83ba354532bfad76637",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(3,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000210",
+    "group_id": "root:CH000990",
+    "root_id": "CH000990",
+    "challenge_id": "CH000990",
+    "text_variant_id": "TV001028",
+    "annotation_id": "AN000210",
+    "text": "Formal challenge requirement: Within the first 3 individual plies, this condition must become true: you make a capture.",
+    "text_sha256": "be8f2851456458a094e0742add0740e397aeda06ad887694128ab8ba74ce2fc2",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(3,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000217",
+    "group_id": "root:CH000993",
+    "root_id": "CH000993",
+    "challenge_id": "CH000993",
+    "text_variant_id": "TV001035",
+    "annotation_id": "AN000217",
+    "text": "Before the game ends, this condition must become true at least once: you move a piece.",
+    "text_sha256": "1e1a0b89225e97db06405687be7ed9b82ab864607229a4c2562574e2176712a1",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000218",
+    "group_id": "root:CH000993",
+    "root_id": "CH000993",
+    "challenge_id": "CH000993",
+    "text_variant_id": "TV001036",
+    "annotation_id": "AN000218",
+    "text": "Required: Make this condition true at least once before the game ends: you move a piece.",
+    "text_sha256": "8c3a6f09b0218197872cc6e38f5c99f6061ae7f95275094d2dc5f820d3777ae6",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000219",
+    "group_id": "root:CH000993",
+    "root_id": "CH000993",
+    "challenge_id": "CH000993",
+    "text_variant_id": "TV001037",
+    "annotation_id": "AN000219",
+    "text": "Formal challenge requirement: Before the game ends, this condition must become true at least once: you move a piece.",
+    "text_sha256": "bc1262af3eb1e7edba08b786c9b456e193ec1fb46a583730be198669574e398b",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000223",
+    "group_id": "root:CH000995",
+    "root_id": "CH000995",
+    "challenge_id": "CH000995",
+    "text_variant_id": "TV001041",
+    "annotation_id": "AN000223",
+    "text": "Whenever “your opponent moves a queen” becomes true, “your opponent moves farther than 2 squares” must become true within the following 2 individual plies, excluding the triggering ply.",
+    "text_sha256": "1aad1a4f2368a87978e1263d672ee1e79375552756bae11972a6640bbe1f90a5",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000224",
+    "group_id": "root:CH000995",
+    "root_id": "CH000995",
+    "challenge_id": "CH000995",
+    "text_variant_id": "TV001042",
+    "annotation_id": "AN000224",
+    "text": "Required: Whenever “your opponent moves a queen” becomes true, “your opponent moves farther than 2 squares” must become true within the following 2 individual plies, excluding the triggering ply.",
+    "text_sha256": "0ae5c65c8284747519b2c6b0535c0325e82cc2b5095fe6e1d21731ed4dfb6ac3",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000225",
+    "group_id": "root:CH000995",
+    "root_id": "CH000995",
+    "challenge_id": "CH000995",
+    "text_variant_id": "TV001043",
+    "annotation_id": "AN000225",
+    "text": "Formal challenge requirement: Whenever “your opponent moves a queen” becomes true, “your opponent moves farther than 2 squares” must become true within the following 2 individual plies, excluding the triggering ply.",
+    "text_sha256": "3953410d11738adbc2d984c739f909e76571fd174d42cb934a7d1dc9b04d732b",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000226",
+    "group_id": "root:CH000996",
+    "root_id": "CH000996",
+    "challenge_id": "CH000996",
+    "text_variant_id": "TV001044",
+    "annotation_id": "AN000226",
+    "text": "When you win the chess game, your final individual turn must satisfy this condition: you give check.",
+    "text_sha256": "57278335804ae2496c3072611ca79e8da388fbda040425df299bfeb9d14b6f25",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000227",
+    "group_id": "root:CH000996",
+    "root_id": "CH000996",
+    "challenge_id": "CH000996",
+    "text_variant_id": "TV001045",
+    "annotation_id": "AN000227",
+    "text": "Required: When you win the chess game, your final individual turn must satisfy this condition: you give check.",
+    "text_sha256": "69f90dee9bc01cc7df1fe50296b8b21f9af694dded99e1b6f7a21e0a593fdbcf",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000228",
+    "group_id": "root:CH000996",
+    "root_id": "CH000996",
+    "challenge_id": "CH000996",
+    "text_variant_id": "TV001046",
+    "annotation_id": "AN000228",
+    "text": "Formal challenge requirement: When you win the chess game, your final individual turn must satisfy this condition: you give check.",
+    "text_sha256": "c38200a96c4ef95ae95beb97e0604d4555ae0fc5b3627445702fa95c2f7e4a51",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000280",
+    "group_id": "root:CH001014",
+    "root_id": "CH001014",
+    "challenge_id": "CH001014",
+    "text_variant_id": "TV001098",
+    "annotation_id": "AN000280",
+    "text": "The challenge fails whenever this is true: you move a piece.",
+    "text_sha256": "a3201adb87e55acfa1dc967160072d81716a051645138051e16747f9f2268c25",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000281",
+    "group_id": "root:CH001014",
+    "root_id": "CH001014",
+    "challenge_id": "CH001014",
+    "text_variant_id": "TV001099",
+    "annotation_id": "AN000281",
+    "text": "Required: The following event or state is forbidden: you move a piece.",
+    "text_sha256": "1e976228e9a64241440831348a9d0dbf9534799c9bc4d24706acaa3d94be80ee",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000282",
+    "group_id": "root:CH001014",
+    "root_id": "CH001014",
+    "challenge_id": "CH001014",
+    "text_variant_id": "TV001100",
+    "annotation_id": "AN000282",
+    "text": "Formal challenge requirement: The challenge fails whenever this is true: you move a piece.",
+    "text_sha256": "0b6d512e1d2103442a3250141e56a5d9f1b7a26e3ebe2d2ac69e1dc71f399700",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),ALL))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000295",
+    "group_id": "root:CH001019",
+    "root_id": "CH001019",
+    "challenge_id": "CH001019",
+    "text_variant_id": "TV001113",
+    "annotation_id": "AN000295",
+    "text": "The challenge fails whenever this is true: the global individual-turn number is even.",
+    "text_sha256": "665f39ed582bb6134462c233de6d8f5538e001134912d17d31c32d20631b611d",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000296",
+    "group_id": "root:CH001019",
+    "root_id": "CH001019",
+    "challenge_id": "CH001019",
+    "text_variant_id": "TV001114",
+    "annotation_id": "AN000296",
+    "text": "Required: The following event or state is forbidden: the global individual-turn number is even.",
+    "text_sha256": "39c59ae74193c5a13c8349fddccd1e637686b382841a19ea82802c13b02e61f5",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000297",
+    "group_id": "root:CH001019",
+    "root_id": "CH001019",
+    "challenge_id": "CH001019",
+    "text_variant_id": "TV001115",
+    "annotation_id": "AN000297",
+    "text": "Formal challenge requirement: The challenge fails whenever this is true: the global individual-turn number is even.",
+    "text_sha256": "80a9a76957b3bb87958db7099624aacb21835c8c5d48546c63b5816560489a76",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(MOD(TURN_NUMBER(T),2),0)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000307",
+    "group_id": "root:CH001023",
+    "root_id": "CH001023",
+    "challenge_id": "CH001023",
+    "text_variant_id": "TV001125",
+    "annotation_id": "AN000307",
+    "text": "Before the game ends, this condition must become true at least once: your opponent moves to f4.",
+    "text_sha256": "32d9a795deaabe2c4efabe7b6a888cb65dcaafd70de1ff422a78462f0a71038c",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000308",
+    "group_id": "root:CH001023",
+    "root_id": "CH001023",
+    "challenge_id": "CH001023",
+    "text_variant_id": "TV001126",
+    "annotation_id": "AN000308",
+    "text": "Required: Make this condition true at least once before the game ends: your opponent moves to f4.",
+    "text_sha256": "b3df749b2e1b273a7c7e8d6cc15e262c621a0ef8b1aacf34421f5fd7a87a3c67",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000309",
+    "group_id": "root:CH001023",
+    "root_id": "CH001023",
+    "challenge_id": "CH001023",
+    "text_variant_id": "TV001127",
+    "annotation_id": "AN000309",
+    "text": "Formal challenge requirement: Before the game ends, this condition must become true at least once: your opponent moves to f4.",
+    "text_sha256": "79c9ebc22f1f57850fcdf810ec4a2bf4f196c454768387fd0b6ea0cde55a43df",
+    "provenance": "deterministic_synthetic",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "source_category": "deterministic_synthetic",
+    "generation": {
+      "recipe_id": "legacy_registry_reference",
+      "seed": 2026
+    },
+    "validation": {
+      "level": "structural",
+      "human_reviewed": false
+    }
+  },
+  {
+    "example_id": "EX000331",
+    "group_id": "root:CH000062",
+    "root_id": "CH000062",
+    "challenge_id": "CH000062",
+    "text_variant_id": "TV001149",
+    "annotation_id": "AN000331",
+    "text": "No unit belonging to either side may land on file g.",
+    "text_sha256": "b7e5f208b2b9560d23135a88217116812a7780418f4f3d5d56d56f871516d5d6",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000332",
+    "group_id": "root:CH000062",
+    "root_id": "CH000062",
+    "challenge_id": "CH000062",
+    "text_variant_id": "TV001150",
+    "annotation_id": "AN000332",
+    "text": "Any pawn or piece arriving on column g causes a loss.",
+    "text_sha256": "46fe57554e4af209715b81b5073b78cf9feb9dfadd3b2adce68cbd8be083eb83",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000333",
+    "group_id": "root:CH000062",
+    "root_id": "CH000062",
+    "challenge_id": "CH000062",
+    "text_variant_id": "TV001151",
+    "annotation_id": "AN000333",
+    "text": "Column g is a forbidden destination for both players' units.",
+    "text_sha256": "395d5786729a45b39449a0e7bb8fba5356284d72a0b3d043688cd9c08a6d1970",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000337",
+    "group_id": "root:CH000048",
+    "root_id": "CH000048",
+    "challenge_id": "CH000048",
+    "text_variant_id": "TV001155",
+    "annotation_id": "AN000337",
+    "text": "A non-pawn unit of either side may not change square color when moving.",
+    "text_sha256": "93333b7d47b68891560771bb9d131382763c0838c1a1682256472e29e1416788",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000338",
+    "group_id": "root:CH000048",
+    "root_id": "CH000048",
+    "challenge_id": "CH000048",
+    "text_variant_id": "TV001156",
+    "annotation_id": "AN000338",
+    "text": "Either player's non-pawn movement must preserve square color, including castling rooks.",
+    "text_sha256": "4a1930e059d4f2c06d97ef17e0dcaa7499be0a1681461df26526df2fc688e270",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000339",
+    "group_id": "root:CH000048",
+    "root_id": "CH000048",
+    "challenge_id": "CH000048",
+    "text_variant_id": "TV001157",
+    "annotation_id": "AN000339",
+    "text": "Any non-pawn changing between light and dark loses for either actor, including a rook moved while castling.",
+    "text_sha256": "186822c8d4bd6f84227d06b51f17801b0282cff52f1e660684f2163f11de4479",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000349",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "challenge_id": "CH001024",
+    "text_variant_id": "TV001167",
+    "annotation_id": "AN000349",
+    "text": "Every turn of yours must be a non-capturing move.",
+    "text_sha256": "632298ec4fd639d5614719426e3af1c64fa43dbeec8ba2d6ba9ea251f15ef930",
+    "provenance": "agent_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "user_table",
+    "annotator": "Codex"
+  },
+  {
+    "example_id": "EX000350",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "challenge_id": "CH001024",
+    "text_variant_id": "TV001168",
+    "annotation_id": "AN000350",
+    "text": "Taking any enemy unit with any of your units is forbidden.",
+    "text_sha256": "6b6dd50e8084c52f367420fbe1ef6e085fa9150cd62a2d24a16b98a2bec70d8b",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "user_table",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000351",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "challenge_id": "CH001024",
+    "text_variant_id": "TV001169",
+    "annotation_id": "AN000351",
+    "text": "A capture on your turn immediately loses the challenge.",
+    "text_sha256": "2cd9af11c1bf580b313df46b41086937191e0b51b4ab1915b91387681dcb57eb",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "user_table",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000370",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV001188",
+    "annotation_id": "AN000370",
+    "text": "Your turns must neither take a unit nor deliver check.",
+    "text_sha256": "2ebd7af391b513cafec4c3cb125323b8423e9d77eca10b797fa0d889b34068c9",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000371",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV001189",
+    "annotation_id": "AN000371",
+    "text": "Giving check or capturing anything on your turn is forbidden.",
+    "text_sha256": "19ae1dd2cb11468e7b4d277b8da8513a67d7eabc5668ead6b61f10a61b321edb",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000372",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV001190",
+    "annotation_id": "AN000372",
+    "text": "You lose whenever your move checks the enemy king or takes an enemy unit.",
+    "text_sha256": "a2559a4b4a785c8aab2685382664d229e5c63d2943b3440acf44e98374574d60",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000401",
+    "group_id": "root:CH000062",
+    "root_id": "CH000062",
+    "challenge_id": "CH000062",
+    "text_variant_id": "TV001219",
+    "annotation_id": "AN000401",
+    "text": "An arrival anywhere on the g-file loses, whether White or Black moved.",
+    "text_sha256": "9904e8aa0b9a94363c649e28bab3a9d3159fca2c8a8926724c5c308ea26bfd6c",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000403",
+    "group_id": "root:CH000048",
+    "root_id": "CH000048",
+    "challenge_id": "CH000048",
+    "text_variant_id": "TV001221",
+    "annotation_id": "AN000403",
+    "text": "Any non-pawn of either player changing from light to dark or vice versa is losing, including castling's rook.",
+    "text_sha256": "1e4d4b2cb78409a547982cfcfec1d68c7cee5c454e9b257b5fb5c3130e7227df",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000407",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "challenge_id": "CH001024",
+    "text_variant_id": "TV001225",
+    "annotation_id": "AN000407",
+    "text": "Any of your captures, including en passant, is a losing move.",
+    "text_sha256": "65ac0a5ae8a181bef83bc683f1555e83c5f3c6ea8dd44d8c2f0c7089e9058bcb",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "user_table",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000414",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV001232",
+    "annotation_id": "AN000414",
+    "text": "On each of your turns, capturing and giving check are both losing actions.",
+    "text_sha256": "190152664dd7a4801e1a0564d5e536cb5f8001e57edefaee544fc505b4eb0a8a",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000435",
+    "group_id": "root:CH000062",
+    "root_id": "CH000062",
+    "challenge_id": "CH000062",
+    "text_variant_id": "TV001253",
+    "annotation_id": "AN000435",
+    "text": "The challenge fails on any turn whose destination file is g.",
+    "text_sha256": "ccc23d06a371143de7e940e7c80a5271a77b9bd1c7464c56a75736ce403597cd",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000437",
+    "group_id": "root:CH000048",
+    "root_id": "CH000048",
+    "challenge_id": "CH000048",
+    "text_variant_id": "TV001255",
+    "annotation_id": "AN000437",
+    "text": "You lose if any non-pawn changes square color, including a rook moved during castling.",
+    "text_sha256": "b4ae3b8256e4e90fe19c3870f3b577429801519b265189a437976a030a60c098",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000441",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "challenge_id": "CH001024",
+    "text_variant_id": "TV001259",
+    "annotation_id": "AN000441",
+    "text": "You must leave opposing units uncaptured by all of your moves.",
+    "text_sha256": "fa2aed41e25a153658e5649c24958fab59667e1f98f395c1beadfbb008381f63",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "user_table",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000448",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV001266",
+    "annotation_id": "AN000448",
+    "text": "No move of yours may be a capture or a checking move.",
+    "text_sha256": "5b89f7d42089f7a334ef91df0ae927aa0e829a7d4b5703a2f805feff71c53013",
+    "provenance": "agent_annotation",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+    "annotation_origin": "collected",
+    "annotator": "Codex",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000469",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "challenge_id": "CH001024",
+    "text_variant_id": "TV001287",
+    "annotation_id": "AN000469",
+    "text": "You cannot capture.",
+    "text_sha256": "68111c6a633490062b862059a26c2ea50d6a0a4d15a4efc5e0c501d2cc82cbd3",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000470",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "challenge_id": "CH001024",
+    "text_variant_id": "TV001288",
+    "annotation_id": "AN000470",
+    "text": "You may not capture.",
+    "text_sha256": "6002c93ff37b7c6f454f3d51c9c87ac55298ef65e635ac19099dd0b6db030090",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000471",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "challenge_id": "CH001024",
+    "text_variant_id": "TV001289",
+    "annotation_id": "AN000471",
+    "text": "You must not capture.",
+    "text_sha256": "43e58ed2c30f76440a6e01168c80674aa08e7b2996f6b529f4f8bd80aeec070d",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000486",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV001304",
+    "annotation_id": "AN000486",
+    "text": "Pacifist: you cannot check or capture.",
+    "text_sha256": "83dbb002906928011d8262405a7c3b223e192bc59e8d484553359e2760e4762f",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000487",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV001305",
+    "annotation_id": "AN000487",
+    "text": "You cannot capture or give check.",
+    "text_sha256": "1f78fe535d45bf4bcc90909f1845100aa201cf0883cd5dd712fbb75ab93010fd",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000488",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV001306",
+    "annotation_id": "AN000488",
+    "text": "You may not check or capture.",
+    "text_sha256": "a26649576f646193941ae2b84e7df321be9043daefe3bde0dff2be8629b68143",
+    "provenance": "developer_seed",
+    "review_status": "reference",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "registry_legacy_compatibility": true
+  },
+  {
+    "example_id": "EX000504",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV000973",
+    "annotation_id": "AN000097",
+    "text": "Pacifist: cannot check or capture.",
+    "text_sha256": "79348db45fbbecae0172363ac096ae82e2b2adaa990729a03bfeeb30218f23c4",
+    "provenance": "agent_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "Exact turn-local restriction; actor scope follows the complete source text.",
+    "annotation_origin": "collected",
+    "annotator": "Codex"
+  },
+  {
+    "example_id": "EX000516",
+    "group_id": "root:CH000060",
+    "root_id": "CH000060",
+    "challenge_id": "CH000060",
+    "text_variant_id": "TV000059",
+    "annotation_id": "AN000514",
+    "text": "If two consecutive moves of one player are of the same vector, you lose.",
+    "text_sha256": "75db69efd6a506090cec9ae5d9a06e8396b0b03fd65b43546de33c16376cbd6e",
+    "provenance": "human_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(DELTA_FILE(T),DELTA_FILE(PREVIOUS_TURN(T,ACTOR(T)))),EQ(DELTA_RANK(T),DELTA_RANK(PREVIOUS_TURN(T,ACTOR(T)))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "annotation_origin": "collected"
+  },
+  {
+    "example_id": "EX000523",
+    "group_id": "root:CH000098",
+    "root_id": "CH000098",
+    "challenge_id": "CH000098",
+    "text_variant_id": "TV000097",
+    "annotation_id": "AN000521",
+    "text": "You can only move your king. Challenge starts on move 2.",
+    "text_sha256": "d49ade0c598e410ecf6332d4462458632376392608336425604878131a2b78b2",
+    "provenance": "human_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2),NEQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "annotation_origin": "collected"
+  },
+  {
+    "example_id": "EX000529",
+    "group_id": "root:CH000101",
+    "root_id": "CH000101",
+    "challenge_id": "CH000101",
+    "text_variant_id": "TV000973",
+    "annotation_id": "AN000527",
+    "text": "Pacifist: cannot check or capture.",
+    "text_sha256": "79348db45fbbecae0172363ac096ae82e2b2adaa990729a03bfeeb30218f23c4",
+    "provenance": "human_annotation",
+    "review_status": "needs_review",
+    "human_reviewed": false,
+    "reviewer": null,
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "annotation_origin": "collected"
+  },
+  {
+    "example_id": "EX000533",
+    "group_id": "root:CH000016",
+    "root_id": "CH000016",
+    "challenge_id": "CH000016",
+    "text_variant_id": "TV000016",
+    "annotation_id": "AN000531",
+    "text": "Chess, but you have to alternate between moving a pawn and a piece.",
+    "text_sha256": "90b9d06992dc03f478ed435379bcbaa457d2d1dabcbf4bf392b890b2509d5ab9",
+    "provenance": "human_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(IN(TYPE(MAN(T)),PIECE),IN(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "annotation_origin": "collected"
+  },
+  {
+    "example_id": "EX000537",
+    "group_id": "root:CH000048",
+    "root_id": "CH000048",
+    "challenge_id": "CH000048",
+    "text_variant_id": "TV000047",
+    "annotation_id": "AN000535",
+    "text": "If a piece, not a pawn, changes its square color, you lose.",
+    "text_sha256": "0790cb9434d7da96c56f1a40e54fba3a12ab58c11c5830a7195fbaaca41fb33b",
+    "provenance": "human_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(NEQ(COLOR(FROM(T)),COLOR(TO(T))),AND(CASTLE(T),EQ(FILE(TO(T)),C))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "annotation_origin": "collected"
+  },
+  {
+    "example_id": "EX000542",
+    "group_id": "root:CH000062",
+    "root_id": "CH000062",
+    "challenge_id": "CH000062",
+    "text_variant_id": "TV000061",
+    "annotation_id": "AN000540",
+    "text": "If a piece, or pawn, lands on the G-file, you go to jail (you lose).",
+    "text_sha256": "9d0da9a802ba4224e82bce736680e61201801fff254b42746e0459523b973eea",
+    "provenance": "human_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(FILE(TO(T)),G)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "annotation_origin": "collected"
+  },
+  {
+    "example_id": "EX000543",
+    "group_id": "root:CH000065",
+    "root_id": "CH000065",
+    "challenge_id": "CH000065",
+    "text_variant_id": "TV000064",
+    "annotation_id": "AN000541",
+    "text": "If a player makes a move that undoes their previous move, the video ends.",
+    "text_sha256": "b6da8bd911b54ffeecada0e167fba45d3304ce7c9bca89323b3d4e0850dea182",
+    "provenance": "human_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))),EQ(TO(T),FROM(PREVIOUS_TURN(T,ACTOR(T)))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "",
+    "annotation_origin": "collected"
+  },
+  {
+    "example_id": "EX000587",
+    "group_id": "root:CH000179",
+    "root_id": "CH000179",
+    "challenge_id": "CH000179",
+    "text_variant_id": "TV001346",
+    "annotation_id": "AN000585",
+    "text": "You move your king until you're put in check.",
+    "text_sha256": "518cd1ce44b0f30ebb1a90eb853ace5aab37a5d06e2d64e80264f0635d9ae5ef",
+    "provenance": "agent_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CHECK(T)))),NEQ(TYPE(MAN(T)),KING))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "Validated Grammar v1.1.0 candidate; pending human approval.",
+    "annotation_origin": "collected",
+    "annotator": "ChatGPT"
+  },
+  {
+    "example_id": "EX000599",
+    "group_id": "root:CH000191",
+    "root_id": "CH000191",
+    "challenge_id": "CH000191",
+    "text_variant_id": "TV001358",
+    "annotation_id": "AN000597",
+    "text": "Chess, but the royal couple and peasants must stay together. The king and queen always have to be touching, and all the pawns also always have to be touching.",
+    "text_sha256": "85bf34cb112c9881b3f049cf5863a3ba9aa1abafeec21f72b3e4117205425e91",
+    "provenance": "agent_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(OR(NOT(EXISTS(k,MANS(SELF,KING),EXISTS(q,MANS(SELF,QUEEN),EQ(DISTANCE(SQUARE(k),SQUARE(q)),1)))),EXISTS(p,MANS(SELF,PAWN),NOT(EXISTS(o,MANS(SELF,PAWN),AND(NEQ(SQUARE(p),SQUARE(o)),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1))))))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "Validated under the settled interpretation: king and queen adjacent; every remaining SELF pawn has at least one distinct adjacent SELF pawn. Pending human approval.",
+    "annotation_origin": "collected",
+    "annotator": "ChatGPT"
+  },
+  {
+    "example_id": "EX000602",
+    "group_id": "root:CH000194",
+    "root_id": "CH000194",
+    "challenge_id": "CH000194",
+    "text_variant_id": "TV001361",
+    "annotation_id": "AN000600",
+    "text": "Chess, but your pawns are not allowed to touch any of your opponent's pawns.",
+    "text_sha256": "7fb69923be4b0d7234e13398cd1111c2d8c10d92335af8f5d9f413641a56a090",
+    "provenance": "agent_annotation",
+    "review_status": "approved",
+    "human_reviewed": true,
+    "reviewer": "mimhoff",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,PAWN),EXISTS(o,MANS(OPP,PAWN),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    },
+    "label_notes": "Validated Grammar v1.1.0 candidate; pending human approval.",
+    "annotation_origin": "collected",
+    "annotator": "ChatGPT"
+  },
+  {
+    "example_id": "det:03c952f6ec72996d0d15464a",
+    "group_id": "root:det:d1e278b77b95e8a475537b45",
+    "root_id": "det:d1e278b77b95e8a475537b45",
+    "text": "In every full block of 4 consecutive moves by both sides, starting at move one, either player gives check at least once. Ignore an unfinished final block.",
+    "text_sha256": "5c2fc30390850731144d0fc1beb5e270e086dc8d6e33026301ab088d0c577b73",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:d1e278b77b95e8a475537b45",
+    "source_reference": null,
+    "template_id": "each_block_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(4,ACHIEVE(CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:0aa551023882b70196a236f6",
+    "group_id": "root:det:b567601ac47427bbef64eea5",
+    "root_id": "det:b567601ac47427bbef64eea5",
+    "text": "After every time your opponent castles, you must make a capture during the following 2 total moves, excluding the triggering move.",
+    "text_sha256": "55059ae257d564bf4285394abe8d4e0f75d7eee7a1d3db2c9d24c3e8693c37d5",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b567601ac47427bbef64eea5",
+    "source_reference": null,
+    "template_id": "within_after_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:0e85a710b8722afce0b8c4c4",
+    "group_id": "root:det:7fe1bb77230ee47831e3bafb",
+    "root_id": "det:7fe1bb77230ee47831e3bafb",
+    "text": "By the 4th move (counting both players’ moves), you give check at least once",
+    "text_sha256": "05dbd10d3533e4dcc7ae74720c5d77d0075ea9b783b5ce2d7612cc84ae7ef9e3",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:7fe1bb77230ee47831e3bafb",
+    "source_reference": null,
+    "template_id": "within_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:125e4602999d5450bf3cb4de",
+    "group_id": "root:det:b7970d88e9291f1b7d7a9a03",
+    "root_id": "det:b7970d88e9291f1b7d7a9a03",
+    "text": "A research lab requires an earlier authorization before an optional experiment. The protocol reads: Before your opponent castles, your opponent gives check on an earlier move. The later event is not required.",
+    "text_sha256": "e2e3c502a1afaaf7cbadcb74332af98b66301ededf0fe2fe98063244f262a9c3",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b7970d88e9291f1b7d7a9a03",
+    "source_reference": null,
+    "template_id": "before_events",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:1497cba9440e9510a0850a50",
+    "group_id": "root:det:5ce89ee16defbb6b52179c05",
+    "root_id": "det:5ce89ee16defbb6b52179c05",
+    "text": "A robotics tournament forbids collecting a particular class of opposing units. The competition rule is: You cannot capture a non-pawn piece.",
+    "text_sha256": "7ec9dea5c2fd21e6e37d6ccfe11a7506e1c494709d9b1f099dfeda77a5f8940a",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:5ce89ee16defbb6b52179c05",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:15e00a3b1e85e50dec21ee61",
+    "group_id": "root:det:b42568b87fcb1484cee343f0",
+    "root_id": "det:b42568b87fcb1484cee343f0",
+    "text": "A museum’s security system flags any attempt to take a piece from a protected category. The security policy is: Your opponent cannot capture a non-pawn piece.",
+    "text_sha256": "86b87bc309f88d65e8a3614169533fd5e1377b0e6feeb864f5023ba2e3a9b752",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b42568b87fcb1484cee343f0",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:17a1500da8b361fc68f8da98",
+    "group_id": "root:det:d0cda9d8480adb67b1331966",
+    "root_id": "det:d0cda9d8480adb67b1331966",
+    "text": "After every time you give check, you must give check during the following 4 total moves, excluding the triggering move.",
+    "text_sha256": "df380d60603e0d1a842da735d2556eb38a6bcd96dc7a9142ac22e8510e5146fe",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:d0cda9d8480adb67b1331966",
+    "source_reference": null,
+    "template_id": "within_after_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:1a86f310047e7e9feffbd184",
+    "group_id": "root:det:b567601ac47427bbef64eea5",
+    "root_id": "det:b567601ac47427bbef64eea5",
+    "text": "Each occurrence of “your opponent castles” starts a 2-move window across both players; within that window, you must make a capture.",
+    "text_sha256": "8519c8d0f8f832b3458eacc8e01df44b8650de370736658d62bd73af6d767b20",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b567601ac47427bbef64eea5",
+    "source_reference": null,
+    "template_id": "within_after_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:219cfafa09de12c69ddfa59b",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "text": "Castling is forbidden for either player.",
+    "text_sha256": "937e5e44b7072b90a313d5a089dd18c95806bed15746db985c4dc91a5ebbcba1",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:f2b93472b087eb0d6c674826",
+    "source_reference": {
+      "annotation_id": "AN000349",
+      "challenge_id": "CH001024",
+      "root_id": "CH001024",
+      "text_sha256": "632298ec4fd639d5614719426e3af1c64fa43dbeec8ba2d6ba9ea251f15ef930",
+      "grammar_sha256": "1d232c947fac632eb7aca92258b17a384395be6101a40e51243ed01bed3c0ab4"
+    },
+    "template_id": "forbid_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:226392573c9f808e8d96d987",
+    "group_id": "root:det:caa96bc0a0d600ad82f1c8b5",
+    "root_id": "det:caa96bc0a0d600ad82f1c8b5",
+    "text": "The restriction is that you may never make a capture.",
+    "text_sha256": "198767901f2ea21b0e46e7771a6f3b6b312f1019ff8d40a0f0c0b9d9ddeb6726",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:caa96bc0a0d600ad82f1c8b5",
+    "source_reference": null,
+    "template_id": "forbid_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:2335fd1226b4eba73235e58b",
+    "group_id": "root:det:b7970d88e9291f1b7d7a9a03",
+    "root_id": "det:b7970d88e9291f1b7d7a9a03",
+    "text": "The event “your opponent gives check” must precede any occurrence of “your opponent castles”; there is no obligation to cause the later event.",
+    "text_sha256": "89c87daf7f3754bf9f8491a4bfa3e65084c8f8a85690c7128f2d8ac677595f17",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b7970d88e9291f1b7d7a9a03",
+    "source_reference": null,
+    "template_id": "before_events",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:252079face5e0ecce6d69af1",
+    "group_id": "root:det:b567601ac47427bbef64eea5",
+    "root_id": "det:b567601ac47427bbef64eea5",
+    "text": "Whenever your opponent castles, satisfy the response “make a capture” no later than 2 subsequent moves by either side combined.",
+    "text_sha256": "d281eab9f217e74cba2d8b770f3039a98263cb217a61f86773bbebfc7fa43d1d",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b567601ac47427bbef64eea5",
+    "source_reference": null,
+    "template_id": "within_after_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:25f893044798a559bb95205c",
+    "group_id": "root:det:b7970d88e9291f1b7d7a9a03",
+    "root_id": "det:b7970d88e9291f1b7d7a9a03",
+    "text": "If your opponent castles, then your opponent gives check must already have happened on a previous move; your opponent castles need not occur at all.",
+    "text_sha256": "290ef56777af7659c990ae197f31c0d22a5a33c5ffb87325dde3af8490a4c44c",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b7970d88e9291f1b7d7a9a03",
+    "source_reference": null,
+    "template_id": "before_events",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:2921e9c658cb73bd2062d7da",
+    "group_id": "root:det:d1e278b77b95e8a475537b45",
+    "root_id": "det:d1e278b77b95e8a475537b45",
+    "text": "Starting with the opening move, every completed block of 4 moves by both players combined must contain at least one instance where either player gives check. The final incomplete block is exempt.",
+    "text_sha256": "434137873d772547da844eda572b44022e322553db3a2903e18f0daa81877889",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:d1e278b77b95e8a475537b45",
+    "source_reference": null,
+    "template_id": "each_block_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(4,ACHIEVE(CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:2b433ca53a62fff833700386",
+    "group_id": "root:det:5820880d3f4cb674c8a14d2e",
+    "root_id": "det:5820880d3f4cb674c8a14d2e",
+    "text": "An arcade machine awards a bonus only for victories on certain personal turn numbers. The screen displays: Win on a turn of yours numbered exactly 5, counting only your own turns.",
+    "text_sha256": "9e5474b2dc1b38cb3926750827685a025611c37afe7a6743304407c9e54a8922",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:5820880d3f4cb674c8a14d2e",
+    "source_reference": null,
+    "template_id": "end_turn_number",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(EQ(PLAYER_TURN_NUMBER(T),5)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:351075cf8930bddeb729e216",
+    "group_id": "root:det:008ba5874a5f813a1b02f211",
+    "root_id": "det:008ba5874a5f813a1b02f211",
+    "text": "Neither player is allowed to move a piece or pawn to rank 3.",
+    "text_sha256": "598bb200130f2de29c83b46dcb781fbc6b1dec4135c23d6cde5447314d9e6b3b",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:008ba5874a5f813a1b02f211",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),3)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:37df5e2c10152c773cf77d62",
+    "group_id": "root:det:008ba5874a5f813a1b02f211",
+    "root_id": "det:008ba5874a5f813a1b02f211",
+    "text": "Throughout the game, move to rank 3 is not permitted for either player.",
+    "text_sha256": "4a712432cae43695b50b7ea876be2ce66567f807dc257fb1a5f2b3de2c991ed9",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:008ba5874a5f813a1b02f211",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),3)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:3944cf0e9a80120fec1432a0",
+    "group_id": "root:det:d1e278b77b95e8a475537b45",
+    "root_id": "det:d1e278b77b95e8a475537b45",
+    "text": "A music producer splits a recording into equal-length sections and requires a recurring accent in each full section. The arrangement is: Starting from the first move, divide both players' moves into consecutive groups of 4. In each complete group, either player gives check at least once; an incomplete final group is exempt.",
+    "text_sha256": "7a0ab8d8a0364141397f196149dcc18e852a06cfe43318a80f201aa3865a9842",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:d1e278b77b95e8a475537b45",
+    "source_reference": null,
+    "template_id": "each_block_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(4,ACHIEVE(CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:3baadf512471b8db9206e61f",
+    "group_id": "root:det:c5926574c29eaa1b5f05bec2",
+    "root_id": "det:c5926574c29eaa1b5f05bec2",
+    "text": "A game show awards its prize according to the final tally on the scoreboard. The host announces: When you win, you have made fewer than 4 castling moves in total.",
+    "text_sha256": "754cffbcd8bab783d06cf04888fc7c741c854d6a568a4ef5c8e598a1f3d01467",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:c5926574c29eaa1b5f05bec2",
+    "source_reference": null,
+    "template_id": "event_count",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(LT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CASTLE(T))),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:406f3e7f75510b7aad4a1cd9",
+    "group_id": "root:det:7af31163d0ba4be08c9f2aa5",
+    "root_id": "det:7af31163d0ba4be08c9f2aa5",
+    "text": "Your winning move must fall on one of your own turns numbered at least 100.",
+    "text_sha256": "3dbd940d6da8c60c0cfd402dcc4198d8ba1c45ac1b4d2c5d721275852eaa617c",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:7af31163d0ba4be08c9f2aa5",
+    "source_reference": null,
+    "template_id": "end_turn_number",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(GTE(PLAYER_TURN_NUMBER(T),100)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:47fe42f166b5061d3c417759",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "text": "Both sides must play without making a castling move.",
+    "text_sha256": "e32d1ae0597e3cba181890c23a7bd07c3206fcc8578edfb7228bf0b9ba4f8952",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:f2b93472b087eb0d6c674826",
+    "source_reference": {
+      "annotation_id": "AN000349",
+      "challenge_id": "CH001024",
+      "root_id": "CH001024",
+      "text_sha256": "632298ec4fd639d5614719426e3af1c64fa43dbeec8ba2d6ba9ea251f15ef930",
+      "grammar_sha256": "1d232c947fac632eb7aca92258b17a384395be6101a40e51243ed01bed3c0ab4"
+    },
+    "template_id": "forbid_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:4bc8431771d1eca5ee597df3",
+    "group_id": "root:det:c5926574c29eaa1b5f05bec2",
+    "root_id": "det:c5926574c29eaa1b5f05bec2",
+    "text": "By the time you win, you must have made fewer than 4 castling moves.",
+    "text_sha256": "22bb60a70f137491d3b36f74b8580363fc99fd9dc2ba8e08aed405408e419ffe",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:c5926574c29eaa1b5f05bec2",
+    "source_reference": null,
+    "template_id": "event_count",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(LT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CASTLE(T))),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:510964fc75ea7555bab4c7bd",
+    "group_id": "root:det:5ce89ee16defbb6b52179c05",
+    "root_id": "det:5ce89ee16defbb6b52179c05",
+    "text": "It is forbidden for you to capture a non-pawn piece.",
+    "text_sha256": "5b17a845a3d44a1cbb430a02d952ffdc33cb2b4522488e2d8a2ff174158b67e6",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:5ce89ee16defbb6b52179c05",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:524cb03694d3ac1951c11026",
+    "group_id": "root:det:d0cda9d8480adb67b1331966",
+    "root_id": "det:d0cda9d8480adb67b1331966",
+    "text": "A live television producer gives the crew only a few subsequent cues to complete a response. The broadcast protocol is: Whenever you give check, you must give check within the next 4 moves by either player combined; the triggering move does not count.",
+    "text_sha256": "e8bd1a74846ac240673104498a14eca9a1f822a1e822df051f34dde72746cee3",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:d0cda9d8480adb67b1331966",
+    "source_reference": null,
+    "template_id": "within_after_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:5943752a5efcbeb09e6ea85c",
+    "group_id": "root:det:31c86e7d47d54585cbd56d4c",
+    "root_id": "det:31c86e7d47d54585cbd56d4c",
+    "text": "Any move to a square on the second rank is disallowed.",
+    "text_sha256": "1310c678e2ba3c8f6392f4abd3016d8ab8aee3aaa92a863911f131254e8df1b8",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:31c86e7d47d54585cbd56d4c",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),2)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:5bc529013fa812408671aab1",
+    "group_id": "root:det:c5926574c29eaa1b5f05bec2",
+    "root_id": "det:c5926574c29eaa1b5f05bec2",
+    "text": "The game must end in your victory after you have accumulated fewer than 4 castling moves.",
+    "text_sha256": "4e0f0922aa0bcda79be10907c9b02ef9f1bfb33a7101ff8771ab84956f09dff6",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:c5926574c29eaa1b5f05bec2",
+    "source_reference": null,
+    "template_id": "event_count",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(LT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CASTLE(T))),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:61a256a9c09f632077a6199e",
+    "group_id": "root:det:ca3a8cf2c9111856b92fea72",
+    "root_id": "det:ca3a8cf2c9111856b92fea72",
+    "text": "A space station permits only tightly controlled teleports. The navigation manual specifies: No piece or pawn may move farther than 2 squares, measured by the larger change in rank or file.",
+    "text_sha256": "224f7e5cb1194b842a42a3af5693bcd835c38dd50843cc5f0beed87d56462afa",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:ca3a8cf2c9111856b92fea72",
+    "source_reference": null,
+    "template_id": "distance",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(GT(DISTANCE(FROM(T),TO(T)),2)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:61e62779da1fe5dbfa6b19f5",
+    "group_id": "root:det:7af31163d0ba4be08c9f2aa5",
+    "root_id": "det:7af31163d0ba4be08c9f2aa5",
+    "text": "A game-show host checks only the number on your own turn counter when you win. The prize condition is: Win on a turn of yours numbered at least 100, counting only your own turns.",
+    "text_sha256": "6db09c3e60b546fd8011f89e632c9b0dd41def898398a4c06d729acdd8788a45",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:7af31163d0ba4be08c9f2aa5",
+    "source_reference": null,
+    "template_id": "end_turn_number",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(GTE(PLAYER_TURN_NUMBER(T),100)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:629bfbddd67b82d8e0980f9a",
+    "group_id": "root:det:c5926574c29eaa1b5f05bec2",
+    "root_id": "det:c5926574c29eaa1b5f05bec2",
+    "text": "Win with the running total for you amounting to fewer than 4 castling moves.",
+    "text_sha256": "e19bcadf05e3ab143348258962aad25ae5fc8f3ba9e7eea2a24321a8b3dda0ab",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:c5926574c29eaa1b5f05bec2",
+    "source_reference": null,
+    "template_id": "event_count",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(LT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CASTLE(T))),4)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:6585764704bcef2e23c37e4b",
+    "group_id": "root:det:31c86e7d47d54585cbd56d4c",
+    "root_id": "det:31c86e7d47d54585cbd56d4c",
+    "text": "The entire second rank has been cordoned off for repairs. Regardless of who is moving, no piece or pawn may finish a move on one of those squares.",
+    "text_sha256": "b59fa45e63008bd5d4a207d426bc38a30a8c848ef0512e768c286aa8e66e7c98",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:31c86e7d47d54585cbd56d4c",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),2)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:68656dfdab4ba05520664b6c",
+    "group_id": "root:det:5ce89ee16defbb6b52179c05",
+    "root_id": "det:5ce89ee16defbb6b52179c05",
+    "text": "The restriction is that you may never capture a non-pawn piece.",
+    "text_sha256": "9918647414855eed1721f30bf37056f22ec8d737416140a2b75cff1e7084f1a2",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:5ce89ee16defbb6b52179c05",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:7045a02e20ea7baefbb9d3ae",
+    "group_id": "root:det:c77ac1d88490e5c237b25fcf",
+    "root_id": "det:c77ac1d88490e5c237b25fcf",
+    "text": "A rescue simulation allows only a limited opening sequence for a crucial event. The mission brief says: Within the first 10 moves by either player combined, your opponent castles at least once.",
+    "text_sha256": "38df9e63a5529f73caf8f1ab609dc3f3b0d88bdb407d4565d956f86a027fb9f4",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:c77ac1d88490e5c237b25fcf",
+    "source_reference": null,
+    "template_id": "within_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:71c36b87767dfca25b21a236",
+    "group_id": "root:det:b567601ac47427bbef64eea5",
+    "root_id": "det:b567601ac47427bbef64eea5",
+    "text": "An escape-room puzzle activates a limited-time task after every trigger. The instruction card reads: Whenever your opponent castles, you must make a capture within the next 2 moves by either player combined; the triggering move does not count.",
+    "text_sha256": "b7e3e23cc9ec07b4f5285e0579e01b45e66285d7b38349900384531e74c361d6",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b567601ac47427bbef64eea5",
+    "source_reference": null,
+    "template_id": "within_after_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:7342714bf5843a8414938fdf",
+    "group_id": "root:det:6742932db9a14d9e20cab803",
+    "root_id": "det:6742932db9a14d9e20cab803",
+    "text": "Neither player may capture a knight or bishop.",
+    "text_sha256": "c8acbfc472ee695bf8434aa2c835827ce2090f5d5e2eae4247a767c0a70e6036",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:6742932db9a14d9e20cab803",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),MINOR))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:77bdf5760f1249e22a2a44db",
+    "group_id": "root:det:008ba5874a5f813a1b02f211",
+    "root_id": "det:008ba5874a5f813a1b02f211",
+    "text": "A restriction applies to both sides: move to rank 3 is disallowed.",
+    "text_sha256": "ec657ddd281012927723732442cfc32e6d3387c125ebb29170ff9257be694cfc",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:008ba5874a5f813a1b02f211",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),3)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:7955dfa211ebbb2b058d92f4",
+    "group_id": "root:det:7af31163d0ba4be08c9f2aa5",
+    "root_id": "det:7af31163d0ba4be08c9f2aa5",
+    "text": "Counting just the turns you take, win on a turn numbered at least 100.",
+    "text_sha256": "32f3d1ec3d9fd80bd9667aa48a0f9d039a02c204a87e743ff4760a1f4d1f73a4",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:7af31163d0ba4be08c9f2aa5",
+    "source_reference": null,
+    "template_id": "end_turn_number",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(GTE(PLAYER_TURN_NUMBER(T),100)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:7cd0989988b4e0b92144fb91",
+    "group_id": "root:det:6742932db9a14d9e20cab803",
+    "root_id": "det:6742932db9a14d9e20cab803",
+    "text": "A collector has declared an entire collection too valuable to remove from play. The insurance agreement says: No minor piece may be captured.",
+    "text_sha256": "e8d6187054c5a2f50008ffd08aa406481320c93a6ee7862b17f10948280e09ba",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:6742932db9a14d9e20cab803",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),MINOR))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:7e44c9ab354edd05b588e7be",
+    "group_id": "root:det:7af31163d0ba4be08c9f2aa5",
+    "root_id": "det:7af31163d0ba4be08c9f2aa5",
+    "text": "Only your personal turn count matters: the turn on which you win must be numbered at least 100.",
+    "text_sha256": "da57388b9a85ad6bd83113540d7e98f6c773b442f6dd4452c350c81e1a1d1e55",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:7af31163d0ba4be08c9f2aa5",
+    "source_reference": null,
+    "template_id": "end_turn_number",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(AT_END(GTE(PLAYER_TURN_NUMBER(T),100)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:8fb687f255d47ee77c74bcf8",
+    "group_id": "root:det:31c86e7d47d54585cbd56d4c",
+    "root_id": "det:31c86e7d47d54585cbd56d4c",
+    "text": "Moves ending on the second rank are forbidden for both sides.",
+    "text_sha256": "c9e01d9c895ea5c4d7b876707ed965eb930b0147300b51926e4a894c0f0f58ae",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:31c86e7d47d54585cbd56d4c",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),2)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:997f5ce13ad3d3a669a1b467",
+    "group_id": "root:det:b42568b87fcb1484cee343f0",
+    "root_id": "det:b42568b87fcb1484cee343f0",
+    "text": "The restriction is that your opponent may never capture a non-pawn piece.",
+    "text_sha256": "7e4d86301006203866e108f56f4d5114d56787a982c5c173927c93a12a99c630",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b42568b87fcb1484cee343f0",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:9a0b87f632194d1364110e46",
+    "group_id": "root:det:c77ac1d88490e5c237b25fcf",
+    "root_id": "det:c77ac1d88490e5c237b25fcf",
+    "text": "By the 10th move (counting both players’ moves), your opponent castles at least once",
+    "text_sha256": "253f3629f7b5eec412715ee6c735475254ae349d662cb89532de7a87657eb0f0",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:c77ac1d88490e5c237b25fcf",
+    "source_reference": null,
+    "template_id": "within_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:a52bc4ce67328bf08a2b78d6",
+    "group_id": "root:det:008ba5874a5f813a1b02f211",
+    "root_id": "det:008ba5874a5f813a1b02f211",
+    "text": "The school custodian has just waxed a particular hallway. A sign across the board warns: No piece or pawn may move to rank 3.",
+    "text_sha256": "7f6df5528ee87885fe1ef31cb79d277314042e0c47e36f4bf20cdcd6c77343e4",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:008ba5874a5f813a1b02f211",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),3)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:a77b36fa30b2fd6a526167c9",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "text": "The tournament organizer has crossed castling off the list of permitted maneuvers. Neither player gets to use that shortcut, however tempting it looks.",
+    "text_sha256": "a8c76b8fc248ee8e74768dec748a00dc860afc4631494a1ee5fcec8dba36e46f",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:f2b93472b087eb0d6c674826",
+    "source_reference": {
+      "annotation_id": "AN000349",
+      "challenge_id": "CH001024",
+      "root_id": "CH001024",
+      "text_sha256": "632298ec4fd639d5614719426e3af1c64fa43dbeec8ba2d6ba9ea251f15ef930",
+      "grammar_sha256": "1d232c947fac632eb7aca92258b17a384395be6101a40e51243ed01bed3c0ab4"
+    },
+    "template_id": "forbid_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:b61467303e480da4679db96c",
+    "group_id": "root:det:31c86e7d47d54585cbd56d4c",
+    "root_id": "det:31c86e7d47d54585cbd56d4c",
+    "text": "Neither player may land a piece or pawn on rank 2.",
+    "text_sha256": "543bc9b21e6688c56b5f4379d906cb23560f043c85583e8c23d8081986c15878",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:31c86e7d47d54585cbd56d4c",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),2)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:b8824123610fdcc2bfc522f5",
+    "group_id": "root:det:5ce89ee16defbb6b52179c05",
+    "root_id": "det:5ce89ee16defbb6b52179c05",
+    "text": "You must not capture a non-pawn piece.",
+    "text_sha256": "7d6158d65a3439bb933333a0800be759f9c1c876c51f6b54efe39c68cc7a13ac",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:5ce89ee16defbb6b52179c05",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:ba7f66bb403a38abb05b0b19",
+    "group_id": "root:det:7fe1bb77230ee47831e3bafb",
+    "root_id": "det:7fe1bb77230ee47831e3bafb",
+    "text": "The opening 4 moves, shared between both players, must include an occasion when you give check.",
+    "text_sha256": "477f934840f8f0c49c130ba2f5cd2882a37d3edd5f46517f64eec6b081f4726b",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:7fe1bb77230ee47831e3bafb",
+    "source_reference": null,
+    "template_id": "within_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:bd607b72054ee302d9064d88",
+    "group_id": "root:det:7fe1bb77230ee47831e3bafb",
+    "root_id": "det:7fe1bb77230ee47831e3bafb",
+    "text": "The referee starts a stopwatch at the very first move and counts both competitors’ actions. The early milestone is: Within the first 4 moves by either player combined, you give check at least once.",
+    "text_sha256": "f9a81099344fc8050f77eb8df6af0decfb02cdfcf12fcc11ff7dac5e65a1e4d2",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:7fe1bb77230ee47831e3bafb",
+    "source_reference": null,
+    "template_id": "within_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:c2f5d3c3c798f75a695b25b0",
+    "group_id": "root:det:caa96bc0a0d600ad82f1c8b5",
+    "root_id": "det:caa96bc0a0d600ad82f1c8b5",
+    "text": "It is forbidden for you to make a capture.",
+    "text_sha256": "f458c94bb30a3741f011fc501fe91805d50157e7db87a87daf9858cfbe3eafff",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:caa96bc0a0d600ad82f1c8b5",
+    "source_reference": null,
+    "template_id": "forbid_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:c341971756236ef1f5db2a17",
+    "group_id": "root:det:6742932db9a14d9e20cab803",
+    "root_id": "det:6742932db9a14d9e20cab803",
+    "text": "Capturing any minor piece—a knight or a bishop—is forbidden for either side.",
+    "text_sha256": "f9f7d552caeff767f72df6d55c213d2f828afe758cb94f6231511441cd86b2f9",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:6742932db9a14d9e20cab803",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),MINOR))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:c4ea4bc97318f70440f13ef8",
+    "group_id": "root:det:6742932db9a14d9e20cab803",
+    "root_id": "det:6742932db9a14d9e20cab803",
+    "text": "Knights and bishops must remain uncaptured throughout the match.",
+    "text_sha256": "ea5a925dc17e2d5164add5822a4b46004cd961bff91c40c62364a9304c264e85",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:6742932db9a14d9e20cab803",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),MINOR))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:d273f8960615f8c2969e8819",
+    "group_id": "root:det:b42568b87fcb1484cee343f0",
+    "root_id": "det:b42568b87fcb1484cee343f0",
+    "text": "It is forbidden for your opponent to capture a non-pawn piece.",
+    "text_sha256": "b6a79d28273ed1375d99de9be253eb224ab5846fe76cd56c48104e4b5ad1014b",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b42568b87fcb1484cee343f0",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:d55b9f694ef7d0f8f1e2da2b",
+    "group_id": "root:det:caa96bc0a0d600ad82f1c8b5",
+    "root_id": "det:caa96bc0a0d600ad82f1c8b5",
+    "text": "You must not make a capture.",
+    "text_sha256": "cdfa94cf6b1d3b161ea33e933705fe70b063b44742a8ae1effb69b37c6dc5de7",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:caa96bc0a0d600ad82f1c8b5",
+    "source_reference": null,
+    "template_id": "forbid_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:d73c3c1e63d1feecc1b08d15",
+    "group_id": "root:det:7fe1bb77230ee47831e3bafb",
+    "root_id": "det:7fe1bb77230ee47831e3bafb",
+    "text": "At least once during the first 4 total moves, you give check.",
+    "text_sha256": "d724515f6738b75704be120d8b91eeb6b646df262b7ff4176898f7e2e418acc5",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:7fe1bb77230ee47831e3bafb",
+    "source_reference": null,
+    "template_id": "within_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:d752528c8ef60f9a10edc0e3",
+    "group_id": "root:det:b7970d88e9291f1b7d7a9a03",
+    "root_id": "det:b7970d88e9291f1b7d7a9a03",
+    "text": "Never allow your opponent castles unless an earlier move has already satisfied this condition: your opponent gives check. The later event is optional.",
+    "text_sha256": "1aa13d9a5e454b4eb86f2746db04c88332871e9b2c1866de5e9f182357e6becf",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b7970d88e9291f1b7d7a9a03",
+    "source_reference": null,
+    "template_id": "before_events",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:d7c6da6c9bde05afcf703a9c",
+    "group_id": "root:det:d0cda9d8480adb67b1331966",
+    "root_id": "det:d0cda9d8480adb67b1331966",
+    "text": "Each occurrence of “you give check” starts a 4-move window across both players; within that window, you must give check.",
+    "text_sha256": "6d3e06df1606c51f223a1e08116f38442bc8bcbe64c1a8a5bdd5732424724b29",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:d0cda9d8480adb67b1331966",
+    "source_reference": null,
+    "template_id": "within_after_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:e565811447ce6532680caa35",
+    "group_id": "root:det:d0cda9d8480adb67b1331966",
+    "root_id": "det:d0cda9d8480adb67b1331966",
+    "text": "Whenever you give check, satisfy the response “give check” no later than 4 subsequent moves by either side combined.",
+    "text_sha256": "b4068527890a46992768123c10beb42f20b12a8c1b7c2ef5af12f4fdf565f3c5",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:d0cda9d8480adb67b1331966",
+    "source_reference": null,
+    "template_id": "within_after_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:e7ca8acd2c08bd5503b4e23f",
+    "group_id": "root:CH001024",
+    "root_id": "CH001024",
+    "text": "No one may castle during this game.",
+    "text_sha256": "5fcae6a175a3af8984106a39378b4e87b7294f503380d8598566db2451018a2a",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:f2b93472b087eb0d6c674826",
+    "source_reference": {
+      "annotation_id": "AN000349",
+      "challenge_id": "CH001024",
+      "root_id": "CH001024",
+      "text_sha256": "632298ec4fd639d5614719426e3af1c64fa43dbeec8ba2d6ba9ea251f15ef930",
+      "grammar_sha256": "1d232c947fac632eb7aca92258b17a384395be6101a40e51243ed01bed3c0ab4"
+    },
+    "template_id": "forbid_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(CASTLE(T)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:ec5f6d1769dabacbc5c53942",
+    "group_id": "root:det:d1e278b77b95e8a475537b45",
+    "root_id": "det:d1e278b77b95e8a475537b45",
+    "text": "Partition the game’s moves into consecutive 4-move blocks. Each completed block must contain an occasion when either player gives check; a partial last block does not count.",
+    "text_sha256": "7ef0584f2d7d92c8713871b7b192e23cd53c37086e3baedd7f6ee9e42494476e",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:d1e278b77b95e8a475537b45",
+    "source_reference": null,
+    "template_id": "each_block_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(EACH_BLOCK(4,ACHIEVE(CHECK(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:f435a33066a1c70486d5fea8",
+    "group_id": "root:det:b42568b87fcb1484cee343f0",
+    "root_id": "det:b42568b87fcb1484cee343f0",
+    "text": "Your opponent must not capture a non-pawn piece.",
+    "text_sha256": "83b3033f360c336f855b9046748eaaac7b9d54f0da4ad3213f691ea2cd6359f0",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:b42568b87fcb1484cee343f0",
+    "source_reference": null,
+    "template_id": "capture_group",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:f6865d44b0d5c57384f7b0c5",
+    "group_id": "root:det:caa96bc0a0d600ad82f1c8b5",
+    "root_id": "det:caa96bc0a0d600ad82f1c8b5",
+    "text": "A director is shooting a scene where a particular maneuver must never appear. The script supervisor’s note says: You cannot make a capture.",
+    "text_sha256": "da08a93fb5a79d3e1d768f0e713a7bd3147f256c354bba1cd71a4184170892f2",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:caa96bc0a0d600ad82f1c8b5",
+    "source_reference": null,
+    "template_id": "forbid_event",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:f78f597ca3ae5d17bbcf7926",
+    "group_id": "root:det:1d100a1e8ebc67e0ac1908a0",
+    "root_id": "det:1d100a1e8ebc67e0ac1908a0",
+    "text": "A laser grid has made one horizontal strip a forbidden landing zone. The mission briefing is: No piece or pawn may move to rank 5.",
+    "text_sha256": "e784d90b715b83f599d4f9bc00b68d95632b7b30a1c294865214ccd659785b0d",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:1d100a1e8ebc67e0ac1908a0",
+    "source_reference": null,
+    "template_id": "destination_rank",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(EQ(RANK(TO(T)),5)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  },
+  {
+    "example_id": "det:f7b6d1368a0e0cf479b5b3dc",
+    "group_id": "root:det:92fc6a1eb165b720cfa06f9a",
+    "root_id": "det:92fc6a1eb165b720cfa06f9a",
+    "text": "The hiking club has introduced a maximum stride for its grid-map challenge. The guidebook states: No piece or pawn may move farther than 1 square, measured by the larger change in rank or file.",
+    "text_sha256": "6068f2b8d3895bae86be10f19be933efd740838b6299741d0726442482861a5e",
+    "provenance": "external_paraphrase",
+    "source_category": "external_unverified_paraphrase",
+    "review_status": "machine_checked",
+    "human_reviewed": false,
+    "reviewer": null,
+    "parent_example_id": "det:92fc6a1eb165b720cfa06f9a",
+    "source_reference": null,
+    "template_id": "distance",
+    "fixtures": [],
+    "target": {
+      "status": "translated",
+      "grammar_version": "1.1.0",
+      "rules": [
+        "CHALLENGE(FORBID(GT(DISTANCE(FROM(T),TO(T)),1)))"
+      ],
+      "assumptions": [],
+      "reason": ""
+    }
+  }
+]
