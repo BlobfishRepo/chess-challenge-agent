@@ -6,6 +6,11 @@ from pathlib import Path
 import statistics
 
 
+def step_reports(run):
+    paths = [path for path in Path(run).glob('step-*.json') if path.stem[5:].isdigit()]
+    return sorted(paths, key=lambda path: int(path.stem[5:]))
+
+
 def load_live_run(run):
     run = Path(run)
     sources, warnings = {}, []
@@ -47,7 +52,7 @@ def load_live_run(run):
     initial_q = optional('q-initial.json')
     if initial_q:
         q_values(initial_q, 0)
-    files = sorted(run.glob('step-[0-9][0-9][0-9][0-9].json'))
+    files = step_reports(run)
     last_step = 0
     for path in files:
         try:
@@ -82,6 +87,7 @@ def load_live_run(run):
         if 'q_probes' in record:
             q_values(record['q_probes'], step)
     summary = optional('summary.json')
+    status = optional('training_status.json')
     comparisons = []
     if summary:
         for label, key in [('Parent policy', 'parent_test_games'), ('Trained policy', 'final_test_games'),
@@ -93,9 +99,12 @@ def load_live_run(run):
             'initial_validation': initial, 'challenge_series': challenge_points, 'q_series': q_points,
             'challenges': protocol['challenges'], 'devices': protocol.get('devices', {}),
             'arguments': protocol['arguments'], 'comparisons': comparisons,
-            'finished': summary is not None, 'warnings': warnings, 'source_sha256': sources,
+            'finished': summary is not None, 'evaluation_complete': summary.get('evaluation_complete', True) if summary else False,
+            'training_status': status, 'stopped': bool(status and status.get('stop_reason', '').startswith('signal_')),
+            'warnings': warnings, 'source_sha256': sources,
             'notes': ['Graphs update after completed optimization rounds, not during individual plies or batches.',
                       'Development probabilities and agreement concern proven witnesses, not all winning moves or game win rates.',
                       'The value evaluator is fixed heuristic. Search Q is W/N, resets per search, and is not TD learning.',
                       'Terminal returns exclude cutoffs. Completion does not establish challenge success.',
-                      'Final parent comparisons appear after evaluation finishes. These are small synthetic endgames.']}
+                      'Final parent comparisons appear after evaluation finishes. These are small synthetic endgames.',
+                      protocol.get('benchmark_status', 'Original pilot benchmark.')]}

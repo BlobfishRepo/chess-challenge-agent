@@ -8,6 +8,7 @@ from pathlib import Path
 import statistics
 
 from chess_app.mcts.reporting import plotting_available
+from chess_app.mcts.five_challenge_live import step_reports
 
 
 def challenge_series(initial, rows):
@@ -32,8 +33,10 @@ def export(run, output):
     run, output = Path(run), Path(output)
     protocol = json.loads((run / 'protocol.json').read_text(encoding='utf-8'))
     initial = json.loads((run / 'initial_validation.json').read_text(encoding='utf-8'))
-    rows = [json.loads(p.read_text(encoding='utf-8')) for p in sorted(run.glob('step-[0-9][0-9][0-9][0-9].json'))]
+    rows = [json.loads(p.read_text(encoding='utf-8')) for p in step_reports(run)]
     summary = json.loads((run / 'summary.json').read_text(encoding='utf-8')) if (run / 'summary.json').exists() else None
+    from chess_app.mcts.reporting import load_run, dashboard_html
+    live = load_run(run)
     mcts = summary if summary and 'final_mcts_test_games' in summary else (
         json.loads((run/'mcts-comparison.json').read_text(encoding='utf-8')) if (run/'mcts-comparison.json').exists() else None)
     output.mkdir(parents=True, exist_ok=False)
@@ -64,6 +67,31 @@ def export(run, output):
     axes[1].set(xlabel='Optimization round', ylabel='Proven-line agreement', ylim=(0,1), title='Network only; no tree search')
     for ax in axes: ax.legend()
     save(fig,'policy_learning')
+    for metric, name, ylabel in [('witness_nll','fixed_policy_error','Proven-move NLL (nats)'),
+                                  ('witness_agreement','proven_move_agreement','Proven-move agreement')]:
+        fig, ax = plt.subplots(figsize=(7,4))
+        ax.plot(steps, [r['training_policy'][metric] for r in rows], label='Fixed training reference')
+        ax.plot([0]+steps, [initial[metric]]+[r['validation_policy'][metric] for r in rows], label='Development')
+        ax.set(xlabel='Optimization round', ylabel=ylabel, title='Network only; fixed position sets')
+        if metric == 'witness_agreement': ax.set_ylim(0,1)
+        ax.legend()
+        save(fig,name)
+    metrics = live['iterations']
+    fig, ax = plt.subplots(figsize=(7,4))
+    for key, label in [('completed','Completed'),('cutoffs','Cutoff')]:
+        ax.plot(steps, [r[key] for r in metrics], label=label)
+    ax.set(xlabel='Optimization round', ylabel='Game attempts', title='Self-play completion; cutoffs are unresolved')
+    ax.legend()
+    save(fig,'selfplay_completion')
+    fig, ax = plt.subplots(figsize=(7,4))
+    for key, label in [('selfplay_seconds','Self-play'),('optimization_seconds','Optimization'),('probe_seconds','Probes')]:
+        ax.plot(steps, [r[key] for r in metrics], label=label)
+    ax.set(xlabel='Optimization round', ylabel='Wall seconds', title='Measured phase time; missing legacy timings remain missing')
+    ax.legend()
+    save(fig,'phase_time')
+    if metrics:
+        with (output/'round_metrics.csv').open('x',newline='',encoding='utf-8') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(metrics[0]));writer.writeheader();writer.writerows(metrics)
     detail=challenge_series(initial,rows)
     fig,ax=plt.subplots(figsize=(9,4.8))
     from matplotlib.ticker import PercentFormatter
@@ -168,6 +196,10 @@ def export(run, output):
           'Search Q is a temporary average of backed-up returns (W/N), reset for each search. Increasing Q alone does not prove learning.','']
     text += ['The five-challenge learning curve shows probability assigned to one proven move on fixed development positions; it is not a game win-rate curve.',
              'Episode curves show training self-play and a trailing window of 10 attempts, with completed returns and completion rates reported separately.','']
+    if protocol.get('benchmark_status'):
+        text += [protocol['benchmark_status'], '']
+    if summary and not summary.get('evaluation_complete', True):
+        text += ['WARNING: Final evaluation was interrupted. Group game counts may differ; do not claim a strength improvement from these partial comparisons.', '']
     if summary:
         text += [f"Selected optimization round: {summary['selected_step']}; optimizer updates: {summary['optimizer_updates']}.",
             f"Development proven-move NLL: {initial['witness_nll']:.4f} → {summary['final_validation']['witness_nll']:.4f}.",
@@ -181,7 +213,8 @@ def export(run, output):
             for label,key in [('Parent MCTS','parent_mcts_test_games'),('Trained MCTS','final_mcts_test_games')]:
                 game=mcts[key];text.append(f"{label}: {game['wins']} wins, {game['losses']} losses, {game['draws']} draws, {game['cutoffs']} cutoffs / {game['games']} games.")
     else:
-        text += ['Run is in progress; final test has not been evaluated.']
+        text += ['Training stopped before final game evaluation; checkpoints and training curves were saved.'
+                 if live.get('stopped') else 'Run is in progress; final test has not been evaluated.']
     text += ['', 'These are small, selected endgame diagnostics. No Elo or general chess-strength claim. A single proven-line label may undercount other winning moves.','', '## Challenges','']
     text += [f"- {c['name']} ({c['annotation_id']}): {c['text']}" for c in protocol['challenges']]
     (output/'RESULTS.md').write_text('\n'.join(text)+'\n',encoding='utf-8')
@@ -191,6 +224,10 @@ def export(run, output):
     for figure in figures:
         html+=f'<h2>{figure.replace("_"," ")}</h2><img src="{figure}.png"><p><a href="{figure}.pdf">PDF</a> · <a href="{figure}.svg">SVG</a></p>'
     (output/'index.html').write_text(html,encoding='utf-8')
+    (output/'dashboard.html').write_text(dashboard_html(live),encoding='utf-8')
+    (output/'manifest.json').write_text(json.dumps({'source_sha256':live['source_sha256'],
+        'figures':figures, 'tasks_sha256':protocol['tasks_sha256'], 'parent_sha256':protocol['parent_sha256'],
+        'formats':['png','svg','pdf'], 'notes':live['notes']},indent=2)+'\n',encoding='utf-8')
     print(output/'index.html')
 
 
@@ -215,8 +252,11 @@ def aggregate(collection, output):
     curves=[]
     for path in sorted(collection.glob('seed-*/summary.json')):
         row=json.loads(path.read_text(encoding='utf-8'))
+        if not row.get('evaluation_complete', True):
+            print('Skipping incomplete final evaluation:', path.parent.name)
+            continue
         initial=json.loads((path.parent/'initial_validation.json').read_text(encoding='utf-8'))
-        steps=[json.loads(p.read_text(encoding='utf-8')) for p in sorted(path.parent.glob('step-[0-9][0-9][0-9][0-9].json'))]
+        steps=[json.loads(p.read_text(encoding='utf-8')) for p in step_reports(path.parent)]
         curves.extend({'seed':path.parent.name,**point} for point in challenge_series(initial,steps))
         records.append({'run':path.parent.name,'selected_step':row['selected_step'],
             'parent_test_agreement':row['parent_test']['witness_agreement'],
@@ -274,8 +314,8 @@ def aggregate(collection, output):
     changes=[r['trained_test_agreement']-r['parent_test_agreement'] for r in records]
     report=['# Five-challenge results across seeds','',
         f'Completed optimization seeds: {n}. Same fixed task splits in every run; all seeds reported.',
-        f'Mean test proven-line agreement change: {statistics.mean(changes):+.1%}.',
-        f'Across-seed sample standard deviation: {statistics.stdev(changes):.1%}.' if n>1 else 'Single-seed diagnostic only.','',
+        f'Mean test proven-line agreement change: {100*statistics.mean(changes):+.1f} percentage points.',
+        f'Across-seed sample standard deviation: {100*statistics.stdev(changes):.1f} percentage points.' if n>1 else 'Single-seed diagnostic only.','',
         '| Run | Parent agreement | Trained agreement | Policy parent / trained wins | MCTS parent / trained wins | Policy cutoffs |',
         '| --- | ---: | ---: | ---: | ---: | ---: |']
     report += [f"| {r['run']} | {r['parent_test_agreement']:.1%} | {r['trained_test_agreement']:.1%} | {r['parent_wins']} / {r['trained_wins']} of {r['test_games']} | {r['parent_mcts_wins']} / {r['trained_mcts_wins']} | {r['trained_cutoffs']} |" for r in records]

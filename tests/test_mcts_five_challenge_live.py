@@ -91,11 +91,15 @@ def test_live_five_challenge_server_skips_partial_then_reads_new_complete_round(
         load_run(run)
 
 
-def test_dashboard_javascript_renders_five_challenge_data(tmp_path):
+@pytest.mark.parametrize('timed', [False, True])
+def test_dashboard_javascript_renders_five_challenge_data(tmp_path, timed):
     node = shutil.which('node')
     if not node:
         pytest.skip('Node required to validate dashboard rendering')
-    html = dashboard_html(load_run(fixture_run(tmp_path)))
+    data = load_run(fixture_run(tmp_path))
+    if timed:
+        data['arguments'].update(epochs=0,selfplay_iterations=-1,train_seconds=79200)
+    html = dashboard_html(data)
     result = subprocess.run([node, '-e', r'''
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const html=fs.readFileSync(0,'utf8'),elements={};
@@ -103,8 +107,8 @@ const payload=html.match(/<script id="run-data" type="application\/json">([\s\S]
 const document={getElementById(id){return elements[id]??=(id==='run-data'?{textContent:payload}:{});}};
 vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],{document,location:{protocol:'file:'}});
 for(const id of ['loss','nll','challenge','agreement','q','completion','returns','runtime'])assert(elements[id].innerHTML.includes('<svg'));
-assert(elements.subtitle.textContent.includes('Final evaluation'));
-'''],
+assert(elements.subtitle.textContent.includes(process.argv[1]));
+''', 'Self-play' if timed else 'Final evaluation'],
         input=html, text=True, encoding='utf-8', capture_output=True)
     assert result.returncode == 0, result.stderr
 
@@ -121,3 +125,12 @@ def test_collection_viewer_follows_newly_started_seed(tmp_path):
     os.utime(protocol, ns=(newer, newer))
     current = load_run(tmp_path)
     assert current['run'] == 'seed-43' and not current['iterations']
+
+
+def test_long_runs_keep_numeric_round_order_after_four_digits(tmp_path):
+    run = fixture_run(tmp_path)
+    row = json.loads((run/'step-0002.json').read_text())
+    for step in (9999,10000,10001):
+        write(run/f'step-{step:04d}.json',{**row,'step':step})
+    data = load_run(run)
+    assert [r['iteration'] for r in data['iterations']] == [1,2,9999,10000,10001]

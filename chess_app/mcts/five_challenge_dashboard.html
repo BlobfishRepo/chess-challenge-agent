@@ -42,10 +42,10 @@ function chart(id,rows,series,unit,bounds=null,xkey='iteration'){
 }
 function table(id,columns,rows){document.getElementById(id).innerHTML=rows.length?'<table><thead><tr>'+columns.map(c=>`<th>${esc(c[0])}</th>`).join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+columns.map(c=>`<td>${esc(row[c[1]]??'—')}</td>`).join('')+'</tr>').join('')+'</tbody></table>':'Not recorded yet';}
 function render(data){
- const rows=data.iterations,last=rows.at(-1)||{},args=data.arguments,total=(args.epochs||0)+(args.selfplay_iterations||0);
- const stage=data.finished?'Finished':last.iteration>=total?'Final evaluation':({'proof_distillation':'Proof training','terminal_selfplay':'Self-play'}[last.stage]||'Preparing data');
+ const rows=data.iterations,last=rows.at(-1)||{},args=data.arguments,timed=args.selfplay_iterations===-1,total=timed?null:(args.epochs||0)+(args.selfplay_iterations||0);
+ const stage=data.finished?(data.evaluation_complete?'Finished':'Evaluation incomplete'):data.stopped?'Stopped; evaluation skipped':data.training_status||(!timed&&last.iteration>=total)?'Final evaluation':({'proof_distillation':'Proof training','terminal_selfplay':'Self-play'}[last.stage]||'Preparing data');
  document.getElementById('subtitle').textContent=`${data.run} · seed ${args.seed} · ${stage}`;
- document.getElementById('cards').innerHTML=[['Rounds saved',`${last.iteration||0} / ${total}`],['Optimizer updates',last.cumulative_updates||0],['Self-play attempts saved',last.cumulative_attempts||0],['Neural inference',data.devices.inference||'Not recorded']].map(([label,value])=>`<div class="card">${esc(label)}<strong>${esc(value)}</strong></div>`).join('');
+ document.getElementById('cards').innerHTML=[['Rounds saved',timed?`${last.iteration||0} (${fmt(args.train_seconds/3600)}h budget)`:`${last.iteration||0} / ${total}`],['Optimizer updates',last.cumulative_updates||0],['Self-play attempts saved',last.cumulative_attempts||0],['Neural inference',data.devices.inference||'Not recorded']].map(([label,value])=>`<div class="card">${esc(label)}<strong>${esc(value)}</strong></div>`).join('');
  const s=(key,label,i=0)=>({key,label,color:colors[i]});
  const fixed=[...(data.initial_validation?[{iteration:0,dev_nll:data.initial_validation.witness_nll,dev_agreement:data.initial_validation.witness_agreement}]:[]),...rows];
  chart('loss',rows,[s('policy_loss','Policy cross entropy')],'Cross entropy (nats)');

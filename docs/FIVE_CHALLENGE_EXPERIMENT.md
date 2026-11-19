@@ -1,6 +1,8 @@
 # Five-challenge results for Monday, November 23, 2026
 
 Target: run remotely before Thursday evening, November 19 (Eastern time).
+The completed pilot is reviewed in [FIVE_CHALLENGE_PILOT_RESULTS.md](FIVE_CHALLENGE_PILOT_RESULTS.md).
+For its time-budgeted follow-up, see [FIVE_CHALLENGE_DAY_RUN.md](FIVE_CHALLENGE_DAY_RUN.md).
 Use the updated `mcts-remote-training` branch, or extract a versioned ZIP in a
 new directory. Do not merge `main` into the MCTS branch: its newer data is
 already imported here, and `main` removes the MCTS implementation.
