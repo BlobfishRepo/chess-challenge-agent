@@ -64,9 +64,31 @@ Requires Python 3.11 or later. From the repository or extracted bundle directory
 ```bash
 python3 -m venv "$HOME/chess-five-20261118-env"
 source "$HOME/chess-five-20261118-env/bin/activate"
-python -m pip install -r chess_app/mcts/requirements.txt -r chess_app/mcts/requirements-plots.txt
+python -m pip install --no-cache-dir "torch==2.14.1+cpu" --index-url https://download.pytorch.org/whl/cpu
+python -m pip install --no-cache-dir -r chess_app/mcts/requirements.txt -r chess_app/mcts/requirements-plots.txt
 python -B -m pytest -p no:cacheprovider tests/test_mcts_five_challenge.py -q
 ```
+
+Install CPU PyTorch first. A plain Linux `pip install torch` can pull large
+NVIDIA runtime packages even though this launcher defaults to CPU. The explicit
+CPU build matches the local pilot and satisfies the general torch requirement,
+so the second install command does not need CUDA packages. `--no-cache-dir`
+avoids keeping a second download copy in the user's pip cache.
+
+If a prior install failed with `Disk quota exceeded` while downloading NVIDIA
+packages, keep the activated environment and clear pip's cache, then repeat the
+two install commands above:
+
+```bash
+python -m pip cache info
+python -m pip cache purge
+```
+
+The purge removes pip's cached downloads and wheels, not installed packages or
+project data. If the CPU installation still exceeds quota, inspect `quota -s`
+and the environment's filesystem allocation before moving the environment to a
+server-provided scratch path. Do not delete datasets, checkpoints or unrelated
+environments to make room.
 
 The current branch runs **three optimization seeds**, each with 24 proof-distillation
 rounds and 16 self-play rounds of 10 attempted games. This keeps 160 attempted
