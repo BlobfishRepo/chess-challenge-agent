@@ -145,11 +145,11 @@ bash scripts/setup_mcts_rutgers_python.sh "$HOME/chess-five-gpu-env-20261119"
 source "$HOME/chess-five-gpu-env-20261119/bin/activate"
 export PYTHON_BIN="$VIRTUAL_ENV/bin/python"
 
-srun -G 1 --cpus-per-task=2 --mem=4G --time=00:05:00 \
+srun -G 1 --mem=4G --time=00:05:00 \
   "$PYTHON_BIN" -B -c "import torch, chess, gymnasium, numpy, matplotlib; assert torch.cuda.is_available(); print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"
 
 # Run actual GPU inference/parity/optimizer checks on the allocated GPU.
-srun -G 1 --cpus-per-task=2 --mem=4G --time=00:05:00 \
+srun -G 1 --mem=4G --time=00:05:00 \
   "$PYTHON_BIN" -B -m pytest -p no:cacheprovider tests/test_mcts_five_challenge.py -q
 
 mkdir -p logs
@@ -165,6 +165,9 @@ disconnect. A queued job may not have a log yet. Defaults run three seeds in
 sequence on one GPU. For a first complete seed sooner, export
 `MCTS_SEEDS=2026111801` before submission; unset it for the three-seed run.
 The Slurm script requests 12 hours, not a guaranteed completion time or queue wait.
+The current Rutgers submission wrapper rejects explicit CPU counts, so omit
+`--cpus-per-task` and `-c` from both `srun` and `sbatch`. `MCTS_THREADS=2`
+controls the trainer's PyTorch thread count without requesting scheduler CPUs.
 After completion, results are at `$MCTS_OUTPUT/seed-2026111801/plots/final/`
 and `$MCTS_OUTPUT/combined-results/`, including PDFs and CSV data.
 The installed job can run without Internet access after setup and Git pull;
@@ -209,7 +212,7 @@ older v2 ZIP retains its original 8 × 20 schedule and earlier plots; use Git
 for the new curves. Small-network optimization
 and neural inference can use CUDA with `MCTS_DEVICE=cuda` if the environment has
 CUDA PyTorch; sequential tree/rule logic remains on CPU. CPU remains supported.
-Allocate 4 CPU cores and 8 GB RAM. The defaults conservatively allow about eight
+Request 8 GB RAM; omit CPU-count scheduler flags on Rutgers. The defaults conservatively allow about eight
 hours of game budgets across three seeds, plus search overruns, probes and
 optimization; reserve 12 hours. A local pilot is a timing diagnostic, not a
 server throughput guarantee.
@@ -220,7 +223,7 @@ For the intended GPU run, request a GPU as well as setting `MCTS_DEVICE=cuda`:
 
 ```bash
 mkdir -p logs
-sbatch --job-name=chess-five-gpu -G 1 --cpus-per-task=4 --mem=8G --time=12:00:00 \
+sbatch --job-name=chess-five-gpu -G 1 --mem=8G --time=12:00:00 \
   --chdir="$PWD" --output="logs/chess-five-gpu-%j.log" \
   --wrap="MCTS_DEVICE=cuda PYTHON_BIN='$PYTHON_BIN' bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-gpu-v1"
 ```
@@ -231,7 +234,7 @@ the compute node's GPU. The CPU-only alternative is:
 
 ```bash
 mkdir -p logs
-sbatch --job-name=chess-five --cpus-per-task=4 --mem=8G --time=12:00:00 \
+sbatch --job-name=chess-five --mem=8G --time=12:00:00 \
   --chdir="$PWD" --output="logs/chess-five-%j.log" \
   --wrap="PYTHON_BIN='$VIRTUAL_ENV/bin/python' bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-remote-v1"
 ```

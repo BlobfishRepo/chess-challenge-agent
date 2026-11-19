@@ -2,11 +2,11 @@
 # Submit from the repository root after creating logs/.
 #SBATCH --job-name=chess-five-gpu
 #SBATCH --gpus=1
-#SBATCH --cpus-per-task=4
 #SBATCH --mem=8G
 #SBATCH --time=12:00:00
 #SBATCH --output=logs/chess-five-gpu-%j.log
 set -euo pipefail
+# Rutgers' submission wrapper rejects explicit CPU-count requests.
 cd -- "${SLURM_SUBMIT_DIR:?Submit this script with sbatch from the repository root}"
 export PYTHON_BIN="${PYTHON_BIN:-/common/system/venv/python311/bin/python}"
 export MCTS_DEVICE=cuda
