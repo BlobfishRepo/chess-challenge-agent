@@ -23,7 +23,7 @@ def main():
     validate_task_splits(tasks['tasks'])
     raw=subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard','--','chess_app','data/registry','data/challenges.json'],cwd=root)
     paths={Path(p.decode('utf-8')) for p in raw.split(b'\0') if p}
-    paths.update(map(Path,['.gitattributes','scripts/train_mcts_five_challenges.sh','docs/FIVE_CHALLENGE_EXPERIMENT.md','tests/test_mcts_five_challenge.py']))
+    paths.update(map(Path,['.gitattributes','scripts/train_mcts_five_challenges.sh','scripts/train_mcts_five_challenges_gpu.slurm','scripts/setup_mcts_rutgers_python.sh','docs/FIVE_CHALLENGE_EXPERIMENT.md','tests/test_mcts_five_challenge.py']))
     entries={path.as_posix():root/path for path in paths if (root/path).is_file()}
     entries['experiment-data/tasks.json']=args.tasks.resolve()
     entries['bootstrap/parent.pt']=args.parent.resolve()

@@ -52,3 +52,74 @@ def test_man_reference_keeps_promotion_type_and_postmove_square():
     event = EvaluationContext(board, chess.Move.from_uci('a7a8q'), chess.WHITE)
     expression = parse_challenge('CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),EQ(SQUARE(MAN(T)),a8))))').rules[0].expression
     assert evaluate_expression(expression, event)
+
+
+def test_inference_reuses_training_model_on_its_device():
+    torch = pytest.importorskip('torch')
+    from chess_app.mcts.five_challenge import inference_evaluator
+    from chess_app.mcts.network import EngineKnowledgePolicyValueNet
+    model = EngineKnowledgePolicyValueNet(value_scale=0)
+    assert inference_evaluator(model).model is model
+    assert inference_evaluator(model, 'cpu').model is model
+    assert next(model.parameters()).device == torch.device('cpu')
+
+
+def test_cuda_request_fails_before_silent_cpu_fallback(monkeypatch):
+    torch = pytest.importorskip('torch')
+    from chess_app.mcts.five_challenge import runtime_devices
+    monkeypatch.setattr(torch.cuda, 'is_available', lambda: False)
+    for optimization, inference in [('cuda', None), ('cpu', 'cuda')]:
+        with pytest.raises(ValueError, match='GPU allocation'):
+            runtime_devices(optimization, inference)
+
+
+def test_cuda_search_probes_and_optimizer_use_cuda_with_cpu_parity():
+    torch = pytest.importorskip('torch')
+    if not torch.cuda.is_available():
+        pytest.skip('CUDA-enabled PyTorch and an available GPU required')
+    from copy import deepcopy
+    import random
+    from chess_app.mcts.five_challenge import (game_for, inference_evaluator, make_samples,
+                                               policy_probe, q_probe, runtime_devices, evaluate_games)
+    from chess_app.mcts.network import load_checkpoint
+    from chess_app.mcts.train import optimize
+    from types import SimpleNamespace
+    torch.set_num_threads(2)
+    document = json.loads(Path('artifacts/mcts/five-challenges-20261118-v1/data-v4/tasks.json').read_text())
+    # A real constrained task per challenge; different legal action counts/history.
+    tasks = [next(t for t in document['tasks'] if t['split']=='validation' and t['challenge']==c['name'])
+             for c in document['challenges']]
+    model, _ = load_checkpoint(Path('artifacts/mcts/remote-bootstrap-v1/final.pt'), device='cuda')
+    assert runtime_devices('cuda')['inference'] == 'cuda'
+    gpu = inference_evaluator(model)
+    cpu = inference_evaluator(model, 'cpu')
+    assert gpu.model is model and cpu.model is not model
+    assert next(model.parameters()).is_cuda
+    seen = []
+    hook = model.register_forward_pre_hook(lambda _model, inputs: seen.append(inputs[0]['board'].device.type))
+    try:
+        for task in tasks:
+            game = game_for(task, document['challenges'])
+            moves = tuple(m.uci() for m in game.compliant_moves())
+            actual, value = gpu.evaluate(game, moves)
+            expected, cpu_value = cpu.evaluate(game, moves)
+            # CPU/CUDA float32 convolution kernels can differ slightly.
+            assert actual == pytest.approx(expected, abs=1e-5, rel=5e-4)
+            assert value == pytest.approx(cpu_value, abs=2e-6)
+        policy_probe(model, tasks, document['challenges'])
+        q_probe(model, tasks, document['challenges'], 2)
+        evaluate_games(model, tasks[:1], document['challenges'],
+                       SimpleNamespace(device='cuda', simulations=2, max_plies=1, game_seconds=30), use_search=True)
+        before = deepcopy(model.state_dict())
+        optimizer = torch.optim.AdamW(model.parameters(), lr=.0003)
+        losses = optimize(model, optimizer, make_samples(tasks, document['challenges']),
+                          epochs=1, batch_size=64, device='cuda', rng=random.Random(1))
+        assert losses['updates'] > 0
+        assert any(not torch.equal(before[k], v) for k, v in model.state_dict().items())
+        assert model.training  # optimize restores train mode after inference
+        assert seen and set(seen) == {'cuda'}
+        assert all(p.is_cuda for p in model.parameters())
+        assert all(v.is_cuda for state in optimizer.state.values() for key, v in state.items()
+                   if torch.is_tensor(v) and key != 'step')
+    finally:
+        hook.remove()

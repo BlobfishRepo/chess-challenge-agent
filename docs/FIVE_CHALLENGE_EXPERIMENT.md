@@ -80,15 +80,23 @@ Once the GPU environment is installed and activated, verify it on that node:
 python -c "import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available(), 'CUDA is unavailable in this environment/allocation'; print(torch.cuda.get_device_name(0))"
 ```
 
-Then launch GPU optimization explicitly (the launcher otherwise defaults to CPU):
+Then launch GPU optimization and neural inference explicitly (the launcher otherwise defaults to CPU):
 
 ```bash
 MCTS_DEVICE=cuda bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-gpu-v1
 ```
 
-Only neural-network optimization runs on the GPU in this experiment. Chess move
-generation, reward-machine simulation, sequential MCTS and evaluation probes run
-on CPU. GPU utilization is therefore expected to vary across phases.
+With `MCTS_DEVICE=cuda`, optimization, neural-network calls inside MCTS,
+policy probes and final neural-policy evaluation all use CUDA. There are no
+forced CPU model copies in this runner. Chess move generation, exact reward
+machines, heuristic features/opponent and tree bookkeeping remain on CPU.
+Search is still sequential, with one neural position per call; this change does
+not implement parallel games or batched leaf inference, or establish a speedup.
+GPU utilization will vary across phases. `MCTS_INFERENCE_DEVICE=cpu` is an
+explicit optional override for benchmarking a split-device configuration.
+The log and `protocol.json` record devices, PyTorch/CUDA versions and GPU name;
+each step JSON includes self-play, optimization and probe wall times. CUDA is
+synchronized around optimization timing. Requested CUDA fails early if unavailable.
 
 On Rutgers iLab1-4/rLab servers, an ordinary shell may report no NVIDIA devices
 because GPU access requires Slurm. The documented short check is:
@@ -115,6 +123,52 @@ verified writable directory with sufficient space before retrying a large
 install. Both the final install destination and temporary directory need space.
 See the [Rutgers GPU scheduler instructions](https://resources.cs.rutgers.edu/docs/scheduler-for-gpu-jobs/)
 and [Rutgers Python/environment guidance](https://resources.cs.rutgers.edu/docs/using-python-on-cs-linux-machines/).
+
+### Complete Rutgers GPU commands
+
+After pulling the branch, reuse the preset CUDA installation through a **new**
+private environment. This avoids downloading another NVIDIA runtime. The setup
+script checks the preset Torch build before creating the environment, references
+its packages read-only through a `.pth` file, and installs missing training/plotting
+dependencies in the private environment. It refuses an existing destination.
+The shared environment can change when administrators update it; runtime versions
+are recorded for the experiment. This path still needs space for missing packages
+and output checkpoints. Do not install into the shared environment itself.
+
+```bash
+cd ~/chess-challenge-agent
+git fetch origin
+git switch mcts-remote-training
+git pull --ff-only origin mcts-remote-training
+
+bash scripts/setup_mcts_rutgers_python.sh "$HOME/chess-five-gpu-env-20261119"
+source "$HOME/chess-five-gpu-env-20261119/bin/activate"
+export PYTHON_BIN="$VIRTUAL_ENV/bin/python"
+
+srun -G 1 --cpus-per-task=2 --mem=4G --time=00:05:00 \
+  "$PYTHON_BIN" -B -c "import torch, chess, gymnasium, numpy, matplotlib; assert torch.cuda.is_available(); print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"
+
+# Run actual GPU inference/parity/optimizer checks on the allocated GPU.
+srun -G 1 --cpus-per-task=2 --mem=4G --time=00:05:00 \
+  "$PYTHON_BIN" -B -m pytest -p no:cacheprovider tests/test_mcts_five_challenge.py -q
+
+mkdir -p logs
+export MCTS_OUTPUT="artifacts/mcts/five-challenge-gpu-$(date -u +%Y%m%dT%H%M%SZ)"
+JOB_ID=$(sbatch --parsable scripts/train_mcts_five_challenges_gpu.slurm)
+printf 'Job: %s\nResults: %s\nLog: logs/chess-five-gpu-%s.log\n' "$JOB_ID" "$MCTS_OUTPUT" "$JOB_ID"
+squeue -u "$USER"
+tail -F "logs/chess-five-gpu-$JOB_ID.log"
+```
+
+`Ctrl+C` stops following the log; the batch job continues after terminal/SSH
+disconnect. A queued job may not have a log yet. Defaults run three seeds in
+sequence on one GPU. For a first complete seed sooner, export
+`MCTS_SEEDS=2026111801` before submission; unset it for the three-seed run.
+The Slurm script requests 12 hours, not a guaranteed completion time or queue wait.
+After completion, results are at `$MCTS_OUTPUT/seed-2026111801/plots/final/`
+and `$MCTS_OUTPUT/combined-results/`, including PDFs and CSV data.
+The installed job can run without Internet access after setup and Git pull;
+Slurm allocation and access to shared filesystem packages are still required.
 
 The following environment setup is the **CPU-only fallback** used by the local
 pilot. Skip its CPU torch install when preparing the GPU server environment:
@@ -153,8 +207,8 @@ rounds and 16 self-play rounds of 10 attempted games. This keeps 160 attempted
 self-play games per seed while recording more optimization checkpoints. The
 older v2 ZIP retains its original 8 × 20 schedule and earlier plots; use Git
 for the new curves. Small-network optimization
-can use CUDA with `MCTS_DEVICE=cuda` if the environment has CUDA PyTorch;
-sequential chess search remains on CPU. CPU is the default and is sufficient.
+and neural inference can use CUDA with `MCTS_DEVICE=cuda` if the environment has
+CUDA PyTorch; sequential tree/rule logic remains on CPU. CPU remains supported.
 Allocate 4 CPU cores and 8 GB RAM. The defaults conservatively allow about eight
 hours of game budgets across three seeds, plus search overruns, probes and
 optimization; reserve 12 hours. A local pilot is a timing diagnostic, not a
@@ -168,7 +222,7 @@ For the intended GPU run, request a GPU as well as setting `MCTS_DEVICE=cuda`:
 mkdir -p logs
 sbatch --job-name=chess-five-gpu -G 1 --cpus-per-task=4 --mem=8G --time=12:00:00 \
   --chdir="$PWD" --output="logs/chess-five-gpu-%j.log" \
-  --wrap="MCTS_DEVICE=cuda PYTHON_BIN='$VIRTUAL_ENV/bin/python' bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-gpu-v1"
+  --wrap="MCTS_DEVICE=cuda PYTHON_BIN='$PYTHON_BIN' bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-gpu-v1"
 ```
 
 Supply the server's GPU partition/account flags if its scheduler requires them.

@@ -216,9 +216,49 @@ def make_samples(tasks, challenges):
     return samples
 
 
-def policy_probe(model, tasks, challenges):
+def inference_evaluator(model, device=None):
+    """Reuse weights on their device; copy only for an explicit split-device run.
+
+    Training, probes and search are sequential, so sharing the model is safe.
+    optimize() restores train mode before each optimization round.
+    """
     from chess_app.mcts.network import NeuralEvaluator
-    evaluator = NeuralEvaluator(deepcopy(model).cpu())
+    import torch
+    source = next(model.parameters()).device
+    target = torch.device(device) if device is not None else source
+    # 'cuda' denotes the current CUDA device, just as Tensor.to('cuda') does.
+    if target.type == 'cuda' and target.index is None:
+        target = torch.device('cuda', torch.cuda.current_device())
+    inference_model = model if source == target else deepcopy(model).to(target)
+    return NeuralEvaluator(inference_model, device=str(target))
+
+
+def runtime_devices(device, inference_device=None):
+    import torch
+    inference_device = inference_device or device
+    for selected in (device, inference_device):
+        parsed = torch.device(selected)
+        if parsed.type == 'cuda':
+            if not torch.cuda.is_available():
+                raise ValueError('CUDA requested but unavailable. Run inside a GPU allocation with CUDA-enabled PyTorch.')
+            # Also validate an explicit CUDA index before creating output files.
+            torch.cuda.get_device_properties(parsed)
+    return {"optimization": device, "inference": inference_device,
+            "tree_and_rules": "cpu", "torch": str(torch.__version__),
+            "torch_cuda": torch.version.cuda,
+            "gpu_names": {selected: torch.cuda.get_device_name(torch.device(selected))
+                          for selected in {device, inference_device}
+                          if torch.device(selected).type == 'cuda'}}
+
+
+def synchronize_device(device):
+    import torch
+    if torch.device(device).type == 'cuda':
+        torch.cuda.synchronize(device)
+
+
+def policy_probe(model, tasks, challenges, *, device=None):
+    evaluator = inference_evaluator(model, device)
     rows = []
     for task in tasks:
         game = game_for(task, challenges)
@@ -234,11 +274,10 @@ def policy_probe(model, tasks, challenges):
             "cases": rows, "scope": "Network only, no search/terminal scan; agreement with one proven winning line, not all possible winners."}
 
 
-def q_probe(model, tasks, challenges, simulations):
-    from chess_app.mcts.network import NeuralEvaluator
+def q_probe(model, tasks, challenges, simulations, *, device=None):
     from chess_app.mcts.search import MCTSAgent, SearchConfig
     rows = []
-    evaluator = NeuralEvaluator(deepcopy(model).cpu())
+    evaluator = inference_evaluator(model, device)
     for i, task in enumerate(tasks):
         result = MCTSAgent(SearchConfig(simulations=simulations, max_depth=12), evaluator, seed=7100+i).search(game_for(task, challenges))
         rows.append({"task": task['name'], "challenge": task['challenge'], "move": result.move,
@@ -250,7 +289,7 @@ def q_probe(model, tasks, challenges, simulations):
 
 def train(args):
     import torch
-    from chess_app.mcts.network import load_checkpoint, save_checkpoint, value_evaluator_name, NeuralEvaluator
+    from chess_app.mcts.network import load_checkpoint, save_checkpoint, value_evaluator_name
     from chess_app.mcts.search import MCTSAgent, SearchConfig
     from chess_app.mcts.train import optimize, collect_game
     torch.set_num_threads(args.threads)
@@ -259,14 +298,15 @@ def train(args):
     challenges, tasks = document['challenges'], document['tasks']
     validate_task_splits(tasks)
     pools = {split: [t for t in tasks if t['split'] == split] for split in SPLITS}
-    if args.device.startswith('cuda') and not torch.cuda.is_available():
-        raise ValueError('CUDA requested but unavailable; select --device cpu')
+    devices = runtime_devices(args.device, getattr(args, 'inference_device', None))
+    inference_device = devices['inference']
+    print('Runtime devices:', json.dumps(devices), flush=True)
     model, parent_document = load_checkpoint(args.parent, device=args.device)
     if value_evaluator_name(model) != 'heuristic':
         raise ValueError('This controlled continuation requires the original fixed-value policy parent')
     args.output.mkdir(parents=True, exist_ok=False)
     write_json(args.output / 'protocol.json', {"arguments": {k: str(v) if isinstance(v, Path) else v for k,v in vars(args).items()},
-        "tasks_sha256": digest(args.tasks), "parent_sha256": digest(args.parent),
+        "tasks_sha256": digest(args.tasks), "parent_sha256": digest(args.parent), "devices": devices,
         "data_provenance": document['provenance'], "challenges": challenges,
         "training": "Exact short-plan distillation, then terminal-outcome self-play with training-proof replay, only these five grammars.",
         "value_evaluator": "fixed heuristic; neural value head disabled", "td_learning": False,
@@ -280,7 +320,7 @@ def train(args):
     rng = random.Random(args.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=1e-4)
     history = []
-    baseline = policy_probe(model, pools['validation'], challenges)
+    baseline = policy_probe(model, pools['validation'], challenges, device=inference_device)
     initial = deepcopy(model.state_dict())
     best, best_nll, best_step = deepcopy(initial), baseline['witness_nll'], 0
     metadata = {"experiment": "five-challenge-endgames-v1", "tasks_sha256": digest(args.tasks),
@@ -290,16 +330,17 @@ def train(args):
                 "value_evaluator": "heuristic", "teacher_replay": None}
     save_checkpoint(args.output / 'initial.pt', model, metadata=metadata)
     write_json(args.output / 'initial_validation.json', baseline)
-    first_q = q_probe(model, q_tasks, challenges, args.simulations)
+    first_q = q_probe(model, q_tasks, challenges, args.simulations, device=inference_device)
     write_json(args.output / 'q-initial.json', first_q)
     replay = []
     started = perf_counter()
     with (args.output / 'experience.jsonl').open('x', encoding='utf-8') as stream:
         for step in range(1, args.epochs + args.selfplay_iterations + 1):
+            step_started = perf_counter()
             episodes = []
             stage = 'proof_distillation' if step <= args.epochs else 'terminal_selfplay'
             if stage == 'terminal_selfplay':
-                evaluator = NeuralEvaluator(deepcopy(model).cpu())
+                evaluator = inference_evaluator(model, inference_device)
                 for index in range(args.games_per_iteration):
                     # Equal number of attempts per challenge, shuffled within its training pool.
                     name = challenges[index % 5]['name']
@@ -314,36 +355,45 @@ def train(args):
                     replay.extend(new)
                     replay = replay[-args.replay_size:]
                     print(f'step {step}: game {index+1}/{args.games_per_iteration} {name} {record["outcome"]} ({record["reason"] or record["cutoff"]})', flush=True)
+            selfplay_seconds = perf_counter() - step_started
+            synchronize_device(args.device)
+            optimization_started = perf_counter()
             losses = optimize(model, optimizer, samples + replay, epochs=1, batch_size=args.batch_size,
                               device=args.device, rng=rng)
-            train_probe = policy_probe(model, pools['train'], challenges)
-            validation = policy_probe(model, pools['validation'], challenges)
+            synchronize_device(args.device)
+            optimization_seconds = perf_counter() - optimization_started
+            probes_started = perf_counter()
+            train_probe = policy_probe(model, pools['train'], challenges, device=inference_device)
+            validation = policy_probe(model, pools['validation'], challenges, device=inference_device)
             if validation['witness_nll'] < best_nll:
                 best, best_nll, best_step = deepcopy(model.state_dict()), validation['witness_nll'], step
             row = {"step": step, "stage": stage, "losses": losses,
                    "training_policy": train_probe, "validation_policy": validation,
                    "episodes": episodes, "elapsed_seconds": perf_counter()-started}
             if step == 1 or step % args.q_every == 0 or step == args.epochs + args.selfplay_iterations:
-                row['q_probes'] = q_probe(model, q_tasks, challenges, args.simulations)
+                row['q_probes'] = q_probe(model, q_tasks, challenges, args.simulations, device=inference_device)
+            row['timing_seconds'] = {"selfplay": selfplay_seconds, "optimization": optimization_seconds,
+                                     "probes": perf_counter() - probes_started}
             history.append(row)
             write_json(args.output / f'step-{step:04d}.json', row)
             save_checkpoint(args.output / f'step-{step:04d}.pt', model, optimizer=optimizer, metadata=metadata)
             print(f'{step}: {stage}; policy loss={losses["policy_loss"]:.4f}; development witness NLL={validation["witness_nll"]:.4f}; agreement={validation["witness_agreement"]:.1%}', flush=True)
+            print('Phase seconds:', json.dumps(row['timing_seconds']), flush=True)
     save_checkpoint(args.output / 'last.pt', model, metadata=metadata)
     model.load_state_dict(best)
     save_checkpoint(args.output / 'final.pt', model, metadata={**metadata, 'selected_step': best_step})
-    final_validation = policy_probe(model, pools['validation'], challenges)
+    final_validation = policy_probe(model, pools['validation'], challenges, device=inference_device)
     # Selection has ended: now evaluate the final test once, and its frozen parent.
-    final_test = policy_probe(model, pools['test'], challenges)
+    final_test = policy_probe(model, pools['test'], challenges, device=inference_device)
     final_games = evaluate_games(model, pools['test'], challenges, args)
     final_mcts_games = evaluate_games(model, pools['test'], challenges, args, use_search=True)
     model.load_state_dict(initial)
-    parent_test = policy_probe(model, pools['test'], challenges)
+    parent_test = policy_probe(model, pools['test'], challenges, device=inference_device)
     parent_games = evaluate_games(model, pools['test'], challenges, args)
     parent_mcts_games = evaluate_games(model, pools['test'], challenges, args, use_search=True)
     model.load_state_dict(best)
     write_json(args.output / 'summary.json', {"selected_step": best_step, "steps": len(history),
-        "optimizer_updates": sum(r['losses']['updates'] for r in history),
+        "optimizer_updates": sum(r['losses']['updates'] for r in history), "devices": devices,
         "initial_validation": baseline, "final_validation": final_validation,
         "parent_test": parent_test, "final_test": final_test,
         "parent_test_games": parent_games, "final_test_games": final_games,
@@ -359,10 +409,9 @@ def train(args):
 
 def evaluate_games(model, tasks, challenges, args, *, use_search=False):
     """Same frozen heuristic opponent, seeds and tasks for parent and candidate."""
-    from chess_app.mcts.network import NeuralEvaluator
     from chess_app.mcts.search import MCTSAgent, SearchConfig
     outcomes = []
-    evaluator = NeuralEvaluator(deepcopy(model).cpu())
+    evaluator = inference_evaluator(model, getattr(args, 'inference_device', None) or args.device)
     for i, task in enumerate(tasks):
         game = game_for(task, challenges)
         candidate = (MCTSAgent(SearchConfig(simulations=args.simulations, max_depth=16), evaluator,
@@ -396,12 +445,14 @@ def evaluate(args):
     import torch
     from chess_app.mcts.network import load_checkpoint
     torch.set_num_threads(args.threads)
+    devices = runtime_devices(args.device, getattr(args, 'inference_device', None))
+    print('Runtime devices:', json.dumps(devices), flush=True)
     document=json.loads(args.tasks.read_text(encoding='utf-8'))
     validate_task_splits(document['tasks'])
     tasks=[t for t in document['tasks'] if t['split']=='test']
-    candidate,_=load_checkpoint(args.model)
-    parent,_=load_checkpoint(args.parent)
-    write_json(args.output, {'tasks_sha256':digest(args.tasks), 'model_sha256':digest(args.model),
+    candidate,_=load_checkpoint(args.model, device=devices['inference'])
+    parent,_=load_checkpoint(args.parent, device=devices['inference'])
+    write_json(args.output, {'tasks_sha256':digest(args.tasks), 'model_sha256':digest(args.model), 'devices':devices,
         'parent_sha256':digest(args.parent),
         'final_mcts_test_games':evaluate_games(candidate,tasks,document['challenges'],args,use_search=True),
         'parent_mcts_test_games':evaluate_games(parent,tasks,document['challenges'],args,use_search=True)})
@@ -433,7 +484,8 @@ def main():
     p.add_argument('--replay-size', type=int, default=5000)
     p.add_argument('--threads', type=int, default=2)
     p.add_argument('--q-every', type=int, default=4)
-    p.add_argument('--device', default='cpu', help='Optimization device; sequential search and probes use CPU.')
+    p.add_argument('--device', default='cpu', help='Device for optimization AND neural inference during search/probes (e.g. cuda).')
+    p.add_argument('--inference-device', default=None, help='Optional separate inference device; defaults to --device.')
     p = commands.add_parser('evaluate')
     p.add_argument('--tasks',type=Path,required=True)
     p.add_argument('--parent',type=Path,required=True)
@@ -443,6 +495,8 @@ def main():
     p.add_argument('--threads',type=int,default=2)
     p.add_argument('--max-plies',type=int,default=20)
     p.add_argument('--game-seconds',type=float,default=30)
+    p.add_argument('--device', default='cpu', help='Neural inference device for evaluation (e.g. cuda).')
+    p.add_argument('--inference-device', default=None, help='Optional inference device override.')
     args = parser.parse_args()
     if args.command == 'prepare':
         if args.positions < 20 or args.positions % 4 or min(args.per_challenge,args.minimum) < 1:
