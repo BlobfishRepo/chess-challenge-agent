@@ -31,6 +31,7 @@ DEFAULT_MANIFEST = Path("artifacts/mcts/full-games-20261119-v1/challenges.json")
 DEFAULT_AUXILIARY = Path("artifacts/mcts/five-challenges-day-20261119-v1/data/tasks.json")
 DEFAULT_AUXILIARY_SHA256 = "63f72203778ace24f66ab4243b6116b61325ab464547cd07a502c8037334b4bb"
 ROLLOUT_POLICIES = ("policy", "heuristic", "challenge")
+NOVELTY_CAPACITY = 50000
 
 
 def sha256(path):
@@ -77,11 +78,16 @@ def schedule(index, specs):
     return specs[(index // 2) % len(specs)], chess.WHITE if index % 2 == 0 else chess.BLACK
 
 
+def novelty_weight_at(initial, elapsed, seconds):
+    """Linear wall-time decay, sampled before each training game."""
+    return initial * max(0., min(1., 1 - elapsed / seconds))
+
+
 def search_config(args, inherited=None):
     """Evaluation inherits saved rollouts, including disabled legacy runs."""
     from chess_app.mcts.search import SearchConfig
 
-    defaults = {"rollout_policies": ROLLOUT_POLICIES, "rollout_depth": 4,
+    defaults = {"rollout_policies": (), "rollout_depth": 4,
                 "rollout_candidates": 2, "rollout_weight": .5}
     defaults.update(inherited or {})
     policies = tuple(args.rollout_policy) if args.rollout_policy is not None else tuple(defaults["rollout_policies"])
@@ -215,11 +221,18 @@ def train(args):
     from chess_app.mcts.network import KnowledgePolicyValueNet, load_checkpoint, save_checkpoint, value_evaluator_name
     from chess_app.mcts.five_challenge import inference_evaluator
     from chess_app.mcts.search import MCTSAgent
+    from chess_app.mcts.exploration import NoveltyMemory
     from chess_app.mcts.train import collect_game
     from chess_app.mcts.reporting import export_report, plotting_available
 
     document, specs = load_manifest(args.manifest)
     config = search_config(args)
+    novelty_memory = NoveltyMemory(capacity=NOVELTY_CAPACITY) if args.novelty_weight else None
+    exploration = {"novelty_weight": args.novelty_weight, "novelty_capacity": NOVELTY_CAPACITY,
+                   "novelty_decay": "linear over elapsed training-time budget; weight sampled before each game",
+                   "novelty_counts": "shared across real training games only; reset for a new run; rollouts and auxiliary replay never increment counts",
+                   "novelty_evaluation": "disabled for all candidate and opponent configurations",
+                   "rollout_policies": list(config.rollout_policies)}
     devices = runtime(args)
     if args.export_plots:
         plotting_available()
@@ -247,6 +260,7 @@ def train(args):
     metadata = {"profile": "full-starting-board-policy-v1", "parent_sha256": sha256(args.parent),
                 "manifest_sha256": sha256(args.manifest), "value_evaluator": "heuristic",
                 "search": asdict(config), "auxiliary_loss_fraction": args.auxiliary_fraction,
+                "exploration": exploration,
                 "auxiliary_sha256": auxiliary_metadata["sha256"] if auxiliary_metadata else None}
     write_json(output / "configuration.json", {
         "profile": metadata["profile"], "arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
@@ -255,7 +269,7 @@ def train(args):
         "manifest": document, "manifest_sha256": metadata["manifest_sha256"],
         "parent_checkpoint_sha256": metadata["parent_sha256"],
         "challenges": [{"name": spec.name, "grammar": spec.text} for spec in specs],
-        "search": asdict(config), "exploration": {"novelty_weight": 0, "rollout_policies": list(config.rollout_policies)},
+        "search": asdict(config), "exploration": exploration,
         "supervision": "MCTS visit distribution on played full games plus weighted training-only endgame proof replay; policy cross-entropy only",
         "auxiliary_replay": ({**auxiliary_metadata, "loss_fraction": args.auxiliary_fraction} if auxiliary_metadata else None),
         "truncation": "Retain search-policy targets; terminal outcomes remain missing. No fabricated draws or TD targets.",
@@ -272,6 +286,7 @@ def train(args):
     print("Runtime devices:", json.dumps(devices), flush=True)
     print("Rollout settings:", json.dumps({key: value for key, value in asdict(config).items() if key.startswith("rollout_")}), flush=True)
     print(f"Auxiliary proof loss fraction: {args.auxiliary_fraction:.1%}; full-game loss fraction: {1 - args.auxiliary_fraction:.1%}", flush=True)
+    print(f"Training novelty: initial weight={args.novelty_weight}; linear time decay; evaluation disabled", flush=True)
     with RunBudget(args.seconds) as budget, (output / "experience.jsonl").open("x", encoding="utf-8") as experience, \
             (output / "games.pgn").open("x", encoding="utf-8") as pgn:
         iteration = 0
@@ -284,7 +299,9 @@ def train(args):
                     break
                 spec, color = schedule(attempt, specs)
                 game_seed = args.seed + attempt
-                agent = MCTSAgent(config, evaluator, seed=game_seed)
+                novelty_weight = novelty_weight_at(args.novelty_weight, perf_counter() - budget.started, args.seconds)
+                agent = MCTSAgent(config, evaluator, seed=game_seed,
+                                  novelty=novelty_memory, novelty_weight=novelty_weight)
                 game = ChessGame(spec.challenge, color)
                 samples, record = collect_game(game, agent, max_plies=args.max_plies, seed=game_seed,
                     max_seconds=budget.remaining(args.game_seconds), progress=True, knowledge=True,
@@ -321,6 +338,7 @@ def train(args):
             record = {"iteration": iteration, "episodes": episodes, "losses": losses,
                       "replay_samples": len(replay), "teacher_replay_samples": 0,
                       "auxiliary_loss_fraction": args.auxiliary_fraction,
+                      "novelty_memory_entries": len(novelty_memory.counts) if novelty_memory is not None else 0,
                       "elapsed_seconds": perf_counter() - budget.started,
                       "phase_seconds": {"self_play": sum(g["seconds"] for g in episodes),
                                         "optimization": perf_counter() - started},
@@ -331,11 +349,14 @@ def train(args):
             iterations.append(record)
             if perf_counter() - last_checkpoint >= args.checkpoint_seconds:
                 save_checkpoint(output / f"iteration-{iteration:04d}.pt", model, optimizer=optimizer,
-                                metadata={**metadata, "iteration": iteration})
+                                metadata={**metadata, "iteration": iteration,
+                                          "novelty_memory_entries": record["novelty_memory_entries"]})
                 last_checkpoint = perf_counter()
             print(f"Round {iteration}: updates={losses['updates']}; policy loss={losses['policy_loss']}; "
                   f"weight change L2={record['parameter_change_l2']:.6f}", flush=True)
-        save_checkpoint(output / "final.pt", model, optimizer=optimizer, metadata={**metadata, "iteration": len(iterations)})
+        novelty_entries = len(novelty_memory.counts) if novelty_memory is not None else 0
+        save_checkpoint(output / "final.pt", model, optimizer=optimizer,
+                        metadata={**metadata, "iteration": len(iterations), "novelty_memory_entries": novelty_entries})
         summary = {"profile": metadata["profile"], "stop_reason": budget.reason,
                    "iterations": len(iterations), "attempts": attempt,
                    "optimizer_updates": sum(r["losses"]["updates"] for r in iterations),
@@ -344,6 +365,7 @@ def train(args):
                    "seconds": perf_counter() - budget.started, "devices": devices,
                    "value_evaluator": "heuristic", "value_learning_enabled": False,
                    "search": asdict(config), "auxiliary_loss_fraction": args.auxiliary_fraction,
+                   "exploration": exploration, "novelty_memory_entries": novelty_entries,
                    "auxiliary_observations": sum(r["losses"].get("auxiliary_observations", 0) for r in iterations),
                    "parameter_change_l2": iterations[-1]["parameter_change_l2"] if iterations else 0.,
                    "playing_strength_validated": False,
@@ -389,14 +411,14 @@ def evaluate(args):
                     break
                 name = f"{role}-{mode}"
                 factory = (lambda seed, ev=evaluator: ev) if mode == "policy" else \
-                    (lambda seed, ev=evaluator: MCTSAgent(config, ev, seed=seed))
+                    (lambda seed, ev=evaluator: MCTSAgent(config, ev, seed=seed, novelty=None, novelty_weight=0.))
                 rows = []
                 for index, spec in enumerate(specs):
                     if budget.training_done:
                         break
                     print(f"Final evaluation: {name}, {spec.name} ({args.games_per_challenge} games)", flush=True)
                     match = evaluate_matches(factory, (spec,), opponent="heuristic_mcts",
-                        opponent_factory=lambda seed: MCTSAgent(config, seed=seed),
+                        opponent_factory=lambda seed: MCTSAgent(config, seed=seed, novelty=None, novelty_weight=0.),
                         games=args.games_per_challenge, seed=args.seed + index * 10000,
                         opening_plies=0, max_plies=args.max_plies, max_seconds=args.game_seconds,
                         stop_requested=lambda: budget.training_done)
@@ -419,7 +441,8 @@ def evaluate(args):
                   "arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                   "initial_checkpoint_sha256": sha256(run / "initial.pt"), "final_checkpoint_sha256": sha256(run / "final.pt"),
                   "scope": "Standard starting-board games under six fixed rules plus standard chess; repeated seeded play, not unseen challenge generalization or Elo",
-                  "devices": devices, "search": asdict(config)}
+                  "devices": devices, "search": asdict(config),
+                  "exploration": {"novelty_weight": 0., "novelty_memory": None, "scope": "all evaluation players"}}
         write_json(output / "results.json", report)
         lines = ["# Full-game challenge results", "",
                  f"Evaluation complete: {complete}. Every game starts from the standard 32-piece board.", "",
@@ -456,6 +479,8 @@ def main(argv=None):
     training.add_argument("--replay-size", type=int, default=10000)
     training.add_argument("--checkpoint-seconds", type=float, default=3600)
     training.add_argument("--export-plots", action="store_true")
+    training.add_argument("--novelty-weight", type=float, default=0.,
+                          help="Initial training-only count-based novelty weight in [0,.25]; linearly decays by wall time; 0 disables")
     training.add_argument("--auxiliary-tasks", type=Path, default=DEFAULT_AUXILIARY)
     training.add_argument("--auxiliary-fraction", type=float, default=.2,
                           help="Fraction of policy loss assigned to audited training-only proof replay; 0 disables")
@@ -473,7 +498,7 @@ def main(argv=None):
         command.add_argument("--game-seconds", type=float, default=900 if command is training else 300)
         rollouts = command.add_mutually_exclusive_group()
         rollouts.add_argument("--rollout-policy", choices=ROLLOUT_POLICIES, action="append")
-        rollouts.add_argument("--no-rollouts", action="store_true", help="Explicit rollout ablation; evaluation otherwise inherits training settings")
+        rollouts.add_argument("--no-rollouts", action="store_true", help="Disable optional rollouts (training default); evaluation otherwise inherits training settings")
         command.add_argument("--rollout-depth", type=int)
         command.add_argument("--rollout-candidates", type=int)
         command.add_argument("--rollout-weight", type=float)
@@ -485,6 +510,8 @@ def main(argv=None):
         if not math.isfinite(getattr(args, key)) or getattr(args, key) <= 0:
             parser.error(f"--{key.replace('_', '-')} must be positive and finite")
     if args.command == "train":
+        if not math.isfinite(args.novelty_weight) or not 0 <= args.novelty_weight <= .25:
+            parser.error("--novelty-weight must be finite and in [0,.25]")
         if not math.isfinite(args.auxiliary_fraction) or not 0 <= args.auxiliary_fraction < 1:
             parser.error("--auxiliary-fraction must be finite and in [0,1)")
         if args.iterations != -1 and args.iterations < 1:

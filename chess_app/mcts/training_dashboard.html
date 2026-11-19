@@ -31,6 +31,7 @@
   <article class="panel"><h2>Self-play target balance</h2><div id="targets"></div></article>
   <article class="panel"><h2>Measured phase time</h2><div id="runtime"></div></article>
   <article class="panel"><h2>Task return and training novelty</h2><div id="rewards"></div><p class="subtle">Separate signals. Terminal mean excludes cutoffs; novelty includes all training trajectories.</p></article>
+  <article class="panel"><h2>Training novelty weight</h2><div id="novelty-weight"></div><p class="subtle">Mean per-game coefficient. Full-game training decays it by elapsed training time; evaluation uses zero.</p></article>
   <article class="panel"><h2>Reward-machine progress and failures</h2><div id="rm-rewards"></div></article>
   <article class="panel"><h2>Raw RM transition rewards</h2><div id="rm-transitions"></div><p class="subtle">Monitor diagnostics; these are not directly optimized rewards.</p></article>
   <article class="panel"><h2>Rollout computation</h2><div id="rollouts"></div></article>
@@ -75,7 +76,7 @@
   function render(data) {
     const rows=data.iterations, last=rows.at(-1)||{}, config=data.configuration, args=config.arguments||{};
     document.getElementById('title').textContent=data.run;
-    document.getElementById('subtitle').textContent=`Evaluator: ${data.value_evaluator} · Training seed: ${args.seed??'not recorded'} · Neural search weight: ${config.value_neural_weight??'not applicable'}`;
+    document.getElementById('subtitle').textContent=`Evaluator: ${data.value_evaluator} · Training seed: ${args.seed??'not recorded'} · Neural search weight: ${config.value_neural_weight??'not applicable'} · Initial novelty weight: ${config.exploration?.novelty_weight??'not recorded'}`;
     const completed=rows.reduce((n,r)=>n+r.completed,0), attempts=last.cumulative_attempts||0;
     document.getElementById('cards').innerHTML=[['Iterations',rows.length],['Optimizer updates',last.cumulative_updates||0],['Game attempts',attempts],['Completion',attempts?`${fmt(100*completed/attempts)}%`:'—']].map(([label,value])=>`<div class="card"><span class="subtle">${label}</span><strong>${esc(value)}</strong></div>`).join('');
     document.getElementById('value-title').textContent=data.value_evaluator==='heuristic'?'Fixed heuristic value error — not trained':data.value_evaluator==='unknown'?'Value error — evaluator unknown':'Neural value prediction error';
@@ -83,6 +84,9 @@
     lineChart('search-q',rows,[{key:'search_q_mean',label:'Mean selected-edge W/N',color:blue}],'Search Q',[-1,1]);
     lineChart('parameter-change',rows,[{key:'parameter_change_l2',label:'Distance from initial weights',color:blue}],'Parameter L2 distance');
     const fullGame=config.profile==='full-starting-board-policy-v1';
+    const noveltyEnabled=Number(config.exploration?.novelty_weight)>0;
+    document.getElementById('novelty-weight').closest('article').hidden=!noveltyEnabled;
+    lineChart('novelty-weight',rows,[{key:'novelty_weight',label:'Mean per-game novelty weight',color:orange}],'Search-advice coefficient');
     for(const id of ['fixed-policy','strength','value','mates','targets','rm-transitions','rollouts','subgoal-completion','shaping-return','benchmark-table'])document.getElementById(id).closest('article,section').hidden=fullGame;
     if(fullGame)document.getElementById('rollouts').closest('article').hidden=!(config.search?.rollout_policies?.length&&config.search.rollout_weight);
     for(const id of ['search-q','parameter-change'])document.getElementById(id).closest('article').hidden=!fullGame;
@@ -102,7 +106,7 @@
     lineChart('completion',rows,[{key:'completed',label:'Completed',color:blue},{key:'truncated',label:'Cutoff',color:orange}],'Game attempts');
     lineChart('targets',rows,[{key:'target_win',label:'+1 positions',color:green},{key:'target_draw',label:'0 positions',color:gray},{key:'target_loss',label:'−1 positions',color:orange}],'Labelled positions');
     lineChart('runtime',rows,[{key:'self_play_seconds',label:'Self-play',color:blue,scale:1/60},{key:'optimization_seconds',label:'Optimization',color:orange,scale:1/60},{key:'validation_seconds',label:'Mate diagnostic',color:green,scale:1/60}],'Minutes');
-    lineChart('rewards',rows,fullGame?[{key:'terminal_return',label:'Terminal return (completed only)',color:blue}]:[{key:'terminal_return',label:'Terminal return (completed only)',color:blue},{key:'novelty_bonus',label:'Training novelty bonus',color:orange}],'Mean per episode');
+    lineChart('rewards',rows,fullGame&&!noveltyEnabled?[{key:'terminal_return',label:'Terminal return (completed only)',color:blue}]:[{key:'terminal_return',label:'Terminal return (completed only)',color:blue},{key:'novelty_bonus',label:'Training novelty bonus',color:orange}],'Mean per episode');
     lineChart('rm-rewards',rows,fullGame?[{key:'rm_failure_rate',label:'RM failure / attempt',color:orange}]:[{key:'progress_final',label:'Final structural progress',color:blue},{key:'rm_failure_rate',label:'RM failure / attempt',color:orange},{key:'progress_gain',label:'Positive progress changes',color:green}],'Episode mean / rate');
     lineChart('rm-transitions',rows,[{key:'rm_transition_reward',label:'Raw monitor reward sum',color:blue}],'Mean per episode');
     lineChart('rollouts',rows,[{key:'rollouts_per_decision',label:'Root continuations / decision',color:blue}],'Continuations per decision');

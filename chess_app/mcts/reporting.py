@@ -146,6 +146,8 @@ def load_run(run: Path, evaluations=()):
                      "search_q_mean": (sum(g["search_q_mean"] * g.get("search_q_decisions", 1) for g in games
                         if _number(g.get("search_q_mean")) is not None) / q_decisions if q_decisions else None),
                      "parameter_change_l2": _number(record.get("parameter_change_l2")),
+                     "novelty_weight": _mean([_number(r.get("novelty_weight")) for r in reward_rows]),
+                     "novelty_memory_entries": record.get("novelty_memory_entries"),
                      "cumulative_updates": updates, "attempts": len(games), "cumulative_attempts": attempts,
                      "policy_cross_entropy": _number(losses.get("policy_loss")),
                      "full_game_policy_cross_entropy": _number(losses.get("full_game_policy_loss")),
@@ -254,7 +256,8 @@ def load_run(run: Path, evaluations=()):
         notes.append("Checkpoint score gives cutoffs zero credit. Error bars are conservative pointwise 95% color-pair Hoeffding intervals, not Elo or across-seed variability.")
     if config.get("profile") == "full-starting-board-policy-v1":
         notes = [note for note in notes if not any(text in note for text in
-                 ("Policy losses mix", "Mate accuracy reuses", "cutoffs provide no labels", "Value MSE measures"))]
+                 ("Policy losses mix", "Mate accuracy reuses", "cutoffs provide no labels", "Value MSE measures",
+                  "Novelty counts real training visits only"))]
         notes.extend([
             "Every trajectory starts with all 32 pieces on the standard board. Rules are active from the first ply; colors alternate in a balanced challenge cycle.",
             "MCTS visit targets from completed and unfinished games train the policy. Cutoffs have no terminal result or outcome target; the value head is disabled.",
@@ -267,6 +270,8 @@ def load_run(run: Path, evaluations=()):
             notes.append(f"Policy objective: {1-weight:.0%} full-game MCTS targets plus {weight:.0%} training-only endgame proofs. Source cross-entropies are reported separately; losses do not measure playing strength. Prior endgame development/test groups are excluded from new replay inputs.")
         if config.get("search", {}).get("rollout_policies") and config["search"].get("rollout_weight"):
             notes.append("Bounded root rollout continuations guide priors before real MCTS simulations. Rollout work is counted separately from visits and measured wall time; exact game outcomes are unchanged.")
+        if config.get("exploration", {}).get("novelty_weight"):
+            notes.append("Training-only count-based novelty guides root priors on the challenged side. Its initial weight decays linearly over the wall-time training budget, sampled before each game. Counts persist across real training games; rollouts and auxiliary replay never increment them. Evaluation uses no novelty memory or bonus. Logged visited-state bonuses remain separate from terminal return and can differ from clipped rollout advice.")
     return {"run": run.name, "configuration": config, "value_evaluator": mode,
             "initial_mate_accuracy": _number(initial.get("accuracy")), "iterations": rows,
             "initial_policy_validation": initial_policy, "strength": strength_rows,
@@ -322,6 +327,10 @@ def _draw_panel(ax, name, data):
     elif name == "parameter_change":
         line("parameter_change_l2", "Distance from initial weights")
         ax.set(title="Policy parameter changes", ylabel="L2 distance (not playing strength)")
+    elif name == "novelty_weight":
+        line("novelty_weight", "Mean per-game novelty weight")
+        ax.set(title="Training novelty weight (linear time decay)", ylabel="Search-advice coefficient")
+        ax.set_ylim(bottom=0)
     elif name == "mates":
         line("mate_accuracy", "Policy only", scale=100)
         if data["initial_mate_accuracy"] is not None:
@@ -491,12 +500,15 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
             _draw_panel(ax, name, data)
         figure.suptitle(f"{data['run']} | evaluator: {data['value_evaluator']}", fontsize=12)
         save(figure, "overview")
-        signal_names = (["terminal_return", "challenge_failure_rate", "terminal_outcomes"] if full_game else
+        novelty_enabled = bool(data["configuration"].get("exploration", {}).get("novelty_weight"))
+        signal_names = ((["terminal_return", "novelty_bonus", "challenge_failure_rate", "terminal_outcomes"] if novelty_enabled else
+                         ["terminal_return", "challenge_failure_rate", "terminal_outcomes"]) if full_game else
                         ["terminal_return", "challenge_failure_rate", "subgoal_completion",
                          "shaping_return", "novelty_bonus", "terminal_outcomes"])
         if individual and data["configuration"].get("exploration"):
-            figure, axes = plt.subplots(3 if not full_game else 1, 2 if not full_game else 3,
-                                       figsize=(12, 11 if not full_game else 4), layout="constrained")
+            plot_rows, plot_columns = ((2, 2) if novelty_enabled else (1, 3)) if full_game else (3, 2)
+            figure, axes = plt.subplots(plot_rows, plot_columns,
+                                       figsize=(12, 11 if not full_game else 8 if novelty_enabled else 4), layout="constrained")
             for ax, name in zip(axes.flat, signal_names):
                 _draw_panel(ax, name, data)
             figure.suptitle(f"{data['run']} | " + ("full-game outcomes" if full_game else "task outcomes and separate guidance signals"), fontsize=12)
@@ -509,6 +521,8 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
             extra += ["rewards", "rm_rewards", "rm_transition_rewards", "rollouts"] if data["configuration"].get("exploration") and not full_game else []
             if full_game and data["configuration"].get("search", {}).get("rollout_policies"):
                 extra += ["rollouts"]
+            if full_game and novelty_enabled:
+                extra += ["novelty_weight"]
             extra += signal_names if data["configuration"].get("exploration") else []
             for name in dict.fromkeys(names + ["runtime"] + extra + (["evaluation"] if data["evaluations"] else [])):
                 size = (7.2, max(3.4, .45 * len(data["evaluations"]))) if name == "evaluation" else (6.2, 4)

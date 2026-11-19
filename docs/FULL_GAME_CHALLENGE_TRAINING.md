@@ -5,6 +5,10 @@ chess play throughout games starting with all 32 pieces, under a subset of
 challenge rules. The older five-challenge pilot remains endgame evidence only.
 Do not use `train_mcts_five_challenges_day.slurm` for this objective.
 
+The main run uses the **simpler baseline: rollout-free PUCT, training root
+Dirichlet noise, and no novelty bonus**. Rollouts and novelty remain optional
+comparison features; neither is enabled by the commands in this guide.
+
 ## Rules and data
 
 `artifacts/mcts/full-games-20261119-v1/challenges.json` snapshots the exact approved
@@ -37,15 +41,14 @@ chess knowledge. Start a new optimizer/replay. MCTS visits on played full-game
 trajectories supervise the neural policy by cross-entropy. GPU performs neural
 inference and optimization; Python tree operations/rules remain on CPU.
 
-The current launcher enables three root rollout policies: neural policy,
-heuristic and challenge-aware. For each of the top two candidate moves, it
-plays one continuation per policy: up to six continuations, each comprising
-the candidate move followed by at most four further plies. Their mean scores
-adjust root priors with weight 0.5 before the 32 real MCTS simulations. Rollouts
-never count as extra tree visits. An immediately winning root move bypasses
-this advice. All continuations use isolated game/rule histories; terminal
-outcomes override heuristic advice. This adds computation; it is not a speedup
-or a demonstrated strength gain by itself.
+The launcher uses 32 PUCT simulations per move. The neural policy supplies move
+priors and the fixed chess heuristic evaluates search leaves. There are no
+extra root rollout continuations or novelty bonuses. During self-play, root
+Dirichlet noise and stochastic move selection for the first 20 plies provide
+exploration; subsequent moves are greedy. Both sides use the current network,
+which stays fixed during each two-game collection round. Evaluation is greedy
+and uses no training exploration noise. This is a policy-learning baseline
+with heuristic values, rather than a complete AlphaZero policy/value system.
 
 Earlier positions are mixed in as **auxiliary proof replay**, not replacement
 game starts. The source is the checksum-pinned expanded endgame dataset:
@@ -66,8 +69,10 @@ the full board. The 80/20 choice is a starting curriculum setting, not an
 established optimum. Source losses and auxiliary sample counts are reported
 separately; only full-game matches establish full-game performance changes.
 
-For explicit ablations, use `--auxiliary-fraction 0` and/or `--no-rollouts` with
-the Python trainer. The production Slurm launcher explicitly enables both.
+The Slurm launcher explicitly sets `--no-rollouts --novelty-weight 0` and
+`--auxiliary-fraction 0.2`. Python training defaults also disable rollouts and
+novelty. To compare without earlier endgame practice, use
+`--auxiliary-fraction 0` in a separate run.
 
 An unfinished trajectory retains its valid MCTS move targets, explicitly marked
 policy-only. It has **no terminal outcome/value target** and is never called a
@@ -77,6 +82,30 @@ the fixed heuristic; no learned value head or TD Q-learning is introduced.
 This trains better move choices inside exact compliance masks. The mask, rather
 than the neural policy, enforces the rules. Neither compliance nor weight changes
 alone demonstrate better chess.
+
+### Optional comparisons
+
+The Python trainer retains opt-in features for separate controlled comparisons.
+Use the same parent, data, seeds and evaluation procedure, changing one feature
+at a time. The main launch script does not enable these flags:
+
+- Rollouts: `--rollout-policy policy --rollout-policy heuristic
+  --rollout-policy challenge --rollout-depth 4 --rollout-candidates 2
+  --rollout-weight 0.5`. These add up to six guided root continuations, each
+  comprising a candidate move and at most four further plies. Their mean scores
+  adjust root priors; they never count as additional MCTS visits.
+- Novelty: `--novelty-weight 0.03`. This enables a shared, bounded 50,000-entry
+  count memory and a `1 / sqrt(1 + visit_count)` bonus on SELF root priors.
+  The coefficient decays linearly with elapsed training-budget time, sampled
+  before each game. Only real played positions increment counts. Terminal and
+  failed states earn no bonus; rollouts and proof replay never increment counts.
+  The board/rule key is a heuristic, not an exact complete-history equivalence
+  test. Counts reset for a new run. Game outcomes and policy-loss weights remain
+  unchanged. Evaluation always disables novelty for every player.
+
+These features have functional checks, but no demonstrated strength improvement
+in this full-game setting. Equal-time and equal-search-budget comparisons answer
+different questions because rollouts add computation.
 
 ## Training budget and outputs
 
@@ -95,9 +124,13 @@ An advance scheduler stop saves the final checkpoint cooperatively.
 
 Live dashboard and final PDF/SVG/PNG/CSV exports include policy loss/KL,
 selected search Q, weight changes, terminal outcomes/returns, completion,
-rule failures, per-challenge completion, actual rollout work and measured runtime.
+rule failures, per-challenge completion and measured runtime.
 The policy graph separates the full-game, auxiliary and weighted losses.
-`rollouts.pdf` counts actual continuations rather than MCTS simulations. Q averages
+Optional-feature graphs appear only when enabled: `novelty_bonus.pdf` separates
+the visited-state bonus from terminal return, `novelty_weight.pdf` shows the
+coefficient's time decay, and `rollouts.pdf` counts actual continuations rather
+than MCTS simulations. The simpler baseline omits these inactive panels.
+CSV/JSON still records the settings so the run is auditable. Q averages
 selected-edge W/N on changing positions from the player-to-move perspective;
 it is neither TD Q nor proof of increasing strength. Proven-move agreement is
 not applicable to these full starting-board games. The exporter omits the old
@@ -113,14 +146,14 @@ If GitHub authentication is still failing, copy the supplied bundle from the
 **local PC**:
 
 ```powershell
-scp "C:\Users\jelan\chess-challenge-agent\artifacts\mcts\full-games-20261119-v1\full-games-update-v2.bundle" jb2154@ilab4.cs.rutgers.edu:~/chess-full-games-rollouts-update.bundle
+scp "C:\Users\jelan\chess-challenge-agent\artifacts\mcts\full-games-20261119-v1\full-games-update-v3.bundle" jb2154@ilab4.cs.rutgers.edu:~/chess-full-games-baseline-update.bundle
 ```
 
 Then update on the **remote server** without GitHub authentication:
 
 ```bash
 cd ~/chess-challenge-agent
-git pull --ff-only "$HOME/chess-full-games-rollouts-update.bundle" mcts-remote-training
+git pull --ff-only "$HOME/chess-full-games-baseline-update.bundle" mcts-remote-training
 ```
 
 Submit training and its dependent evaluation:
@@ -190,6 +223,7 @@ MCTS evaluation inherits the training run's saved rollout settings for both
 parent and trained agents and the fixed heuristic opponent, rather than silently
 changing search when the model changes. Policy-only candidates remain free of
 tree search; their frozen defender has the same search settings in both matches.
+For the main baseline, every evaluation search therefore has rollouts disabled.
 All six challenges plus ordinary chess get six attempts per configuration,
 three with each color: **42 attempts per configuration, 168 total**, unless an
 external stop interrupts evaluation. Defaults are 32 simulations, depth 64,

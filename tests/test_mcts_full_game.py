@@ -35,12 +35,34 @@ def test_rollout_defaults_and_saved_evaluation_settings():
     args = SimpleNamespace(simulations=32, search_depth=64, rollout_policy=None, no_rollouts=False,
                            rollout_depth=None, rollout_candidates=None, rollout_weight=None)
     config = search_config(args)
-    assert config.rollout_policies == ("policy", "heuristic", "challenge")
+    assert config.rollout_policies == ()
     assert (config.rollout_depth, config.rollout_candidates, config.rollout_weight) == (4, 2, .5)
     assert search_config(args, asdict(config)) == config
     assert search_config(args, asdict(SearchConfig())).rollout_policies == ()
+    args.rollout_policy = ["policy", "heuristic", "challenge"]
+    enabled = search_config(args)
+    assert enabled.rollout_policies == ("policy", "heuristic", "challenge")
+    args.rollout_policy = None
+    assert search_config(args, asdict(enabled)) == enabled
     args.no_rollouts = True
-    assert not search_config(args).rollout_policies
+    assert not search_config(args, asdict(enabled)).rollout_policies
+
+
+def test_novelty_decay_tracks_elapsed_time_and_clamps_at_budget_end():
+    from chess_app.mcts.full_game import novelty_weight_at
+    assert novelty_weight_at(.03, 0, 100) == .03
+    assert novelty_weight_at(.03, 50, 100) == pytest.approx(.015)
+    assert novelty_weight_at(.03, 100, 100) == 0
+    assert novelty_weight_at(.03, 110, 100) == 0
+    assert novelty_weight_at(.03, -1, 100) == .03
+    assert novelty_weight_at(0, 50, 100) == 0
+
+
+@pytest.mark.parametrize("weight", ["-0.01", "0.26", "nan", "inf"])
+def test_invalid_novelty_weight_fails_before_training(weight):
+    from chess_app.mcts.full_game import main
+    with pytest.raises(SystemExit):
+        main(["train", "--parent", "unused", "--output", "unused", "--novelty-weight", weight])
 
 
 def test_auxiliary_replay_pins_source_and_keeps_all_reserved_positions_out(auxiliary_fixture):
@@ -116,13 +138,15 @@ class ScriptedGame:
 def test_full_initial_board_can_finish_and_pgn_replays_to_checkmate():
     pytest.importorskip("torch")
     from chess_app.mcts.train import collect_game
-
-    samples, record = collect_game(ChessGame("CHALLENGE()", chess.WHITE),
-        ScriptedGame(["f2f3", "e7e5", "g2g4", "d8h4"]), max_plies=400, seed=1,
+    from chess_app.mcts.exploration import NoveltyMemory
+    agent = ScriptedGame(["f2f3", "e7e5", "g2g4", "d8h4"])
+    agent.novelty, agent.novelty_weight = NoveltyMemory(), .03
+    samples, record = collect_game(ChessGame("CHALLENGE()", chess.WHITE), agent, max_plies=400, seed=1,
         max_seconds=60, keep_cutoff_policy=True)
     assert record["outcome"] == "completed" and record["winner"] == chess.BLACK
     assert record["initial_fen"] == chess.STARTING_FEN
     assert record["reward_diagnostics"]["terminal_return"] == -1
+    assert record["reward_diagnostics"]["novelty_bonus"] > 0
     assert [s.value for s in samples] == [-1., 1., -1., 1.]
     record.update(challenge="standard", grammar="CHALLENGE()")
     pgn = chess.pgn.read_game(StringIO(pgn_text(record, event="test")))
@@ -180,8 +204,12 @@ def test_short_real_training_run_has_standard_starts_actual_updates_and_honest_g
     run = tmp_path / "full-training"
     main(["train", "--parent", "artifacts/mcts/remote-bootstrap-v1/final.pt", "--output", str(run),
           "--device", "cpu", "--iterations", "1", "--games-per-iteration", "2", "--simulations", "2",
-          "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--no-rollouts", "--auxiliary-fraction", "0"])
+          "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--auxiliary-fraction", "0"])
     summary = json.loads((run / "summary.json").read_text())
+    config = json.loads((run / "configuration.json").read_text())
+    assert config["search"]["rollout_policies"] == []
+    assert config["exploration"]["novelty_weight"] == 0
+    assert summary["novelty_memory_entries"] == 0
     assert summary["attempts"] == 2 and summary["cutoffs"] == 2
     assert summary["optimizer_updates"] > 0 and summary["parameter_change_l2"] > 0
     assert not summary["playing_strength_validated"] and not summary["value_learning_enabled"]
@@ -196,34 +224,54 @@ def test_short_real_training_run_has_standard_starts_actual_updates_and_honest_g
     assert "Search Q during played games" in dashboard_html(data)
 
 
-def test_training_and_paired_frozen_evaluation_export_real_pdfs(tmp_path, auxiliary_fixture):
+@pytest.mark.parametrize("extras", [False, True], ids=["baseline", "optional-extras"])
+def test_training_and_paired_frozen_evaluation_export_real_pdfs(tmp_path, auxiliary_fixture, monkeypatch, extras):
     pytest.importorskip("torch")
     pytest.importorskip("matplotlib")
     from chess_app.mcts.full_game import main
     from chess_app.mcts.reporting import load_run
     run = tmp_path / "full-training-exports"
+    optional_flags = (["--rollout-policy", "policy", "--rollout-policy", "heuristic", "--rollout-policy", "challenge",
+                       "--novelty-weight", ".03"] if extras else [])
     main(["train", "--parent", "artifacts/mcts/remote-bootstrap-v1/final.pt", "--output", str(run),
           "--device", "cpu", "--iterations", "1", "--games-per-iteration", "2", "--simulations", "2",
           "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--export-plots",
-          "--auxiliary-tasks", str(auxiliary_fixture[0]), "--rollout-depth", "1", "--rollout-candidates", "1"])
+          "--auxiliary-tasks", str(auxiliary_fixture[0]), "--rollout-depth", "1", "--rollout-candidates", "1"] + optional_flags)
     config = json.loads((run / "configuration.json").read_text())
     assert config["auxiliary_replay"]["loss_fraction"] == .2
-    assert config["search"]["rollout_policies"] == ["policy", "heuristic", "challenge"]
+    assert config["search"]["rollout_policies"] == (["policy", "heuristic", "challenge"] if extras else [])
+    assert config["exploration"]["novelty_weight"] == (.03 if extras else 0)
     record = json.loads((run / "iteration-0001.json").read_text())
     losses = record["losses"]
     assert losses["auxiliary_observations"] > 0 and losses["full_game_observations"] > 0
     assert losses["policy_loss"] == pytest.approx(.8 * losses["full_game_policy_loss"] + .2 * losses["auxiliary_policy_loss"])
-    assert sum(g["reward_diagnostics"]["rollouts"] for g in record["episodes"]) > 0
-    for name in ("overview", "policy", "search_q", "parameter_change", "terminal_return", "terminal_outcomes", "runtime", "rollouts"):
+    assert bool(sum(g["reward_diagnostics"]["rollouts"] for g in record["episodes"])) == extras
+    assert bool(sum(g["reward_diagnostics"]["novelty_bonus"] for g in record["episodes"])) == extras
+    assert bool(record["novelty_memory_entries"]) == extras
+    row = load_run(run)["iterations"][0]
+    assert (0 < row["novelty_weight"] <= .03) if extras else row["novelty_weight"] == 0
+    assert bool(row["novelty_bonus"]) == extras and row["terminal_return"] is None
+    extra_figures = ("rollouts", "novelty_bonus", "novelty_weight")
+    figures = ("overview", "policy", "search_q", "parameter_change", "terminal_return", "terminal_outcomes", "runtime")
+    for name in figures + (extra_figures if extras else ()):
         for extension in ("pdf", "svg", "png"):
             assert (run / "plots" / "final" / (name + "." + extension)).stat().st_size > 1000
+    if not extras:
+        assert all(not (run / "plots" / "final" / (name + ".pdf")).exists() for name in extra_figures)
     assert not (run / "plots" / "final" / "mates.pdf").exists()
-    main(["evaluate", "--run", str(run), "--device", "cpu", "--games-per-challenge", "2",
-          "--simulations", "2", "--max-plies", "2", "--seconds", "240"])
+    def forbidden_novelty(*_args, **_kwargs):
+        raise AssertionError("Evaluation must not read or update training novelty")
+    with monkeypatch.context() as patch:
+        patch.setattr("chess_app.mcts.exploration.NoveltyMemory.peek", forbidden_novelty)
+        patch.setattr("chess_app.mcts.exploration.NoveltyMemory.observe", forbidden_novelty)
+        main(["evaluate", "--run", str(run), "--device", "cpu", "--games-per-challenge", "2",
+              "--simulations", "2", "--max-plies", "2", "--seconds", "240"])
     result = json.loads((run / "evaluation" / "results.json").read_text())
     assert result["evaluation_complete"]
     assert result["search"]["rollout_policies"] == config["search"]["rollout_policies"]
     assert result["search"]["rollout_depth"] == 1
+    assert result["exploration"]["novelty_weight"] == 0
+    assert result["exploration"]["novelty_memory"] is None
     assert set(result["matches"]) == {"parent-policy", "trained-policy", "parent-mcts", "trained-mcts"}
     reference = None
     for match in result["matches"].values():
@@ -250,21 +298,24 @@ def test_full_board_policy_optimization_uses_cuda_when_requested(auxiliary_fixtu
     from chess_app.mcts.train import collect_game
     from chess_app.mcts.five_challenge import inference_evaluator
     from chess_app.mcts.full_game import optimize_policy, load_auxiliary
+    from chess_app.mcts.exploration import NoveltyMemory
 
     torch.set_num_threads(2)
     model, _ = load_checkpoint(Path("artifacts/mcts/remote-bootstrap-v1/final.pt"), device="cuda")
     devices = []
     hook = model.register_forward_hook(lambda _, inputs, output: devices.append(output[0].device.type))
     pools, _, _ = load_auxiliary(auxiliary_fixture[0], load_manifest(DEFAULT_MANIFEST)[1])
-    samples, record = collect_game(ChessGame(), MCTSAgent(SearchConfig(simulations=2,
+    samples, record = collect_game(ChessGame("CHALLENGE()", chess.WHITE), MCTSAgent(SearchConfig(simulations=2,
         rollout_policies=("policy", "heuristic", "challenge"), rollout_depth=1, rollout_candidates=1),
-        inference_evaluator(model, "cuda"), seed=11), max_plies=2, seed=11, knowledge=True, keep_cutoff_policy=True)
+        inference_evaluator(model, "cuda"), seed=11, novelty=NoveltyMemory(), novelty_weight=.03),
+        max_plies=2, seed=11, knowledge=True, keep_cutoff_policy=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001)
     result = optimize_policy(model, optimizer, samples, epochs=1, batch_size=2, device="cuda", rng=random.Random(1),
                              auxiliary_pools=pools, auxiliary_fraction=.2)
     hook.remove()
     assert record["initial_fen"] == chess.STARTING_FEN and result["updates"] == 1
     assert record["reward_diagnostics"]["rollouts"] > 0 and result["auxiliary_observations"] > 0
+    assert record["reward_diagnostics"]["novelty_bonus"] > 0
     assert devices and set(devices) == {"cuda"}
     assert all(p.device.type == "cuda" for p in model.parameters())
     assert all(state["exp_avg"].device.type == "cuda" for state in optimizer.state.values() if "exp_avg" in state)
@@ -279,5 +330,22 @@ def test_training_refuses_to_call_unchanged_weights_a_trained_agent(tmp_path, mo
     with pytest.raises(ValueError, match="No policy weight update"):
         main(["train", "--parent", "artifacts/mcts/remote-bootstrap-v1/final.pt", "--output", str(run),
               "--device", "cpu", "--iterations", "1", "--games-per-iteration", "1", "--simulations", "2",
-              "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--no-rollouts", "--auxiliary-fraction", "0"])
+              "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--no-rollouts", "--auxiliary-fraction", "0", "--novelty-weight", "0"])
     assert (run / "final.pt").is_file() and (run / "summary.json").is_file()
+
+
+def test_novelty_memory_is_shared_across_full_game_rounds(tmp_path):
+    pytest.importorskip("torch")
+    from chess_app.mcts.full_game import main
+    run = tmp_path / "novelty-rounds"
+    main(["train", "--parent", "artifacts/mcts/remote-bootstrap-v1/final.pt", "--output", str(run),
+          "--device", "cpu", "--iterations", "2", "--games-per-iteration", "2", "--simulations", "2",
+          "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--auxiliary-fraction", "0",
+          "--rollout-depth", "1", "--rollout-candidates", "1",
+          "--rollout-policy", "policy", "--rollout-policy", "heuristic", "--rollout-policy", "challenge",
+          "--novelty-weight", ".03"])
+    first = json.loads((run / "iteration-0001.json").read_text())
+    second = json.loads((run / "iteration-0002.json").read_text())
+    assert 0 < first["novelty_memory_entries"] < second["novelty_memory_entries"]
+    weights = [g["reward_diagnostics"]["novelty_weight"] for r in (first, second) for g in r["episodes"]]
+    assert 0 < weights[-1] < weights[0] <= .03
