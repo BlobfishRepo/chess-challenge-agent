@@ -13,6 +13,65 @@ from chess_app.core import ChessGame
 from chess_app.mcts.full_game import DEFAULT_MANIFEST, ANNOTATION_IDS, load_manifest, pgn_text, schedule
 
 
+@pytest.fixture
+def auxiliary_fixture(tmp_path, monkeypatch):
+    from chess_app.mcts.full_game import DEFAULT_AUXILIARY, sha256
+    document = json.loads(DEFAULT_AUXILIARY.read_text())
+    selected = [next(t for t in document["tasks"] if t["split"] == "train" and t["challenge"] == c["name"])
+                for c in document["challenges"]]
+    document["tasks"] = selected + [t for t in document["tasks"] if t["split"] != "train"]
+    path = tmp_path / "auxiliary-fixture.json"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    # The fixture is a reduced, disjoint split. Production pins the full audited
+    # file; this override never changes any project data or production defaults.
+    monkeypatch.setattr("chess_app.mcts.full_game.DEFAULT_AUXILIARY_SHA256", sha256(path))
+    return path, document
+
+
+def test_rollout_defaults_and_saved_evaluation_settings():
+    from dataclasses import asdict
+    from chess_app.mcts.full_game import search_config
+    from chess_app.mcts.search import SearchConfig
+    args = SimpleNamespace(simulations=32, search_depth=64, rollout_policy=None, no_rollouts=False,
+                           rollout_depth=None, rollout_candidates=None, rollout_weight=None)
+    config = search_config(args)
+    assert config.rollout_policies == ("policy", "heuristic", "challenge")
+    assert (config.rollout_depth, config.rollout_candidates, config.rollout_weight) == (4, 2, .5)
+    assert search_config(args, asdict(config)) == config
+    assert search_config(args, asdict(SearchConfig())).rollout_policies == ()
+    args.no_rollouts = True
+    assert not search_config(args).rollout_policies
+
+
+def test_auxiliary_replay_pins_source_and_keeps_all_reserved_positions_out(auxiliary_fixture):
+    pytest.importorskip("torch")
+    from chess_app.mcts.full_game import load_auxiliary
+    path, document = auxiliary_fixture
+    _, specs = load_manifest(DEFAULT_MANIFEST)
+    pools, reserved, metadata = load_auxiliary(path, specs)
+    assert metadata["train_roots"] == 5 and len(pools) == 5
+    assert "CH001025" not in pools and "standard" not in pools
+    assert set(metadata["training_task_names"]) == {t["name"] for t in document["tasks"] if t["split"] == "train"}
+    assert reserved == {g for t in document["tasks"] if t["split"] != "train" for g in t["groups"]}
+    assert all(s.target_kind == "exact_three_ply_win_proof" for pool in pools.values() for s in pool)
+    with path.open("a") as stream:
+        stream.write(" ")
+    with pytest.raises(ValueError, match="audited"):
+        load_auxiliary(path, specs)
+
+
+def test_auxiliary_replay_rejects_heldout_overlap(auxiliary_fixture, monkeypatch):
+    from chess_app.mcts.full_game import load_auxiliary, sha256
+    path, document = auxiliary_fixture
+    train = next(t for t in document["tasks"] if t["split"] == "train")
+    heldout = next(t for t in document["tasks"] if t["split"] == "test")
+    train["groups"].append(heldout["groups"][0])
+    path.write_text(json.dumps(document))
+    monkeypatch.setattr("chess_app.mcts.full_game.DEFAULT_AUXILIARY_SHA256", sha256(path))
+    with pytest.raises(ValueError, match="overlap"):
+        load_auxiliary(path, load_manifest(DEFAULT_MANIFEST)[1])
+
+
 def test_manifest_matches_current_reviewed_registry_and_covers_both_colors():
     from chess_app.mcts.five_challenge import approved_challenges
 
@@ -121,7 +180,7 @@ def test_short_real_training_run_has_standard_starts_actual_updates_and_honest_g
     run = tmp_path / "full-training"
     main(["train", "--parent", "artifacts/mcts/remote-bootstrap-v1/final.pt", "--output", str(run),
           "--device", "cpu", "--iterations", "1", "--games-per-iteration", "2", "--simulations", "2",
-          "--max-plies", "2", "--epochs", "1", "--seconds", "120"])
+          "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--no-rollouts", "--auxiliary-fraction", "0"])
     summary = json.loads((run / "summary.json").read_text())
     assert summary["attempts"] == 2 and summary["cutoffs"] == 2
     assert summary["optimizer_updates"] > 0 and summary["parameter_change_l2"] > 0
@@ -137,7 +196,7 @@ def test_short_real_training_run_has_standard_starts_actual_updates_and_honest_g
     assert "Search Q during played games" in dashboard_html(data)
 
 
-def test_training_and_paired_frozen_evaluation_export_real_pdfs(tmp_path):
+def test_training_and_paired_frozen_evaluation_export_real_pdfs(tmp_path, auxiliary_fixture):
     pytest.importorskip("torch")
     pytest.importorskip("matplotlib")
     from chess_app.mcts.full_game import main
@@ -145,8 +204,17 @@ def test_training_and_paired_frozen_evaluation_export_real_pdfs(tmp_path):
     run = tmp_path / "full-training-exports"
     main(["train", "--parent", "artifacts/mcts/remote-bootstrap-v1/final.pt", "--output", str(run),
           "--device", "cpu", "--iterations", "1", "--games-per-iteration", "2", "--simulations", "2",
-          "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--export-plots"])
-    for name in ("overview", "policy", "search_q", "parameter_change", "terminal_return", "terminal_outcomes", "runtime"):
+          "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--export-plots",
+          "--auxiliary-tasks", str(auxiliary_fixture[0]), "--rollout-depth", "1", "--rollout-candidates", "1"])
+    config = json.loads((run / "configuration.json").read_text())
+    assert config["auxiliary_replay"]["loss_fraction"] == .2
+    assert config["search"]["rollout_policies"] == ["policy", "heuristic", "challenge"]
+    record = json.loads((run / "iteration-0001.json").read_text())
+    losses = record["losses"]
+    assert losses["auxiliary_observations"] > 0 and losses["full_game_observations"] > 0
+    assert losses["policy_loss"] == pytest.approx(.8 * losses["full_game_policy_loss"] + .2 * losses["auxiliary_policy_loss"])
+    assert sum(g["reward_diagnostics"]["rollouts"] for g in record["episodes"]) > 0
+    for name in ("overview", "policy", "search_q", "parameter_change", "terminal_return", "terminal_outcomes", "runtime", "rollouts"):
         for extension in ("pdf", "svg", "png"):
             assert (run / "plots" / "final" / (name + "." + extension)).stat().st_size > 1000
     assert not (run / "plots" / "final" / "mates.pdf").exists()
@@ -154,6 +222,8 @@ def test_training_and_paired_frozen_evaluation_export_real_pdfs(tmp_path):
           "--simulations", "2", "--max-plies", "2", "--seconds", "240"])
     result = json.loads((run / "evaluation" / "results.json").read_text())
     assert result["evaluation_complete"]
+    assert result["search"]["rollout_policies"] == config["search"]["rollout_policies"]
+    assert result["search"]["rollout_depth"] == 1
     assert set(result["matches"]) == {"parent-policy", "trained-policy", "parent-mcts", "trained-mcts"}
     reference = None
     for match in result["matches"].values():
@@ -171,7 +241,7 @@ def test_training_and_paired_frozen_evaluation_export_real_pdfs(tmp_path):
     assert (run / "evaluation" / "RESULTS.md").exists()
 
 
-def test_full_board_policy_optimization_uses_cuda_when_requested():
+def test_full_board_policy_optimization_uses_cuda_when_requested(auxiliary_fixture):
     torch = pytest.importorskip("torch")
     if not torch.cuda.is_available():
         pytest.skip("CUDA hardware/runtime unavailable")
@@ -179,18 +249,22 @@ def test_full_board_policy_optimization_uses_cuda_when_requested():
     from chess_app.mcts.search import MCTSAgent, SearchConfig
     from chess_app.mcts.train import collect_game
     from chess_app.mcts.five_challenge import inference_evaluator
-    from chess_app.mcts.full_game import optimize_policy
+    from chess_app.mcts.full_game import optimize_policy, load_auxiliary
 
     torch.set_num_threads(2)
     model, _ = load_checkpoint(Path("artifacts/mcts/remote-bootstrap-v1/final.pt"), device="cuda")
     devices = []
     hook = model.register_forward_hook(lambda _, inputs, output: devices.append(output[0].device.type))
-    samples, record = collect_game(ChessGame(), MCTSAgent(SearchConfig(simulations=2),
+    pools, _, _ = load_auxiliary(auxiliary_fixture[0], load_manifest(DEFAULT_MANIFEST)[1])
+    samples, record = collect_game(ChessGame(), MCTSAgent(SearchConfig(simulations=2,
+        rollout_policies=("policy", "heuristic", "challenge"), rollout_depth=1, rollout_candidates=1),
         inference_evaluator(model, "cuda"), seed=11), max_plies=2, seed=11, knowledge=True, keep_cutoff_policy=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001)
-    result = optimize_policy(model, optimizer, samples, epochs=1, batch_size=2, device="cuda", rng=random.Random(1))
+    result = optimize_policy(model, optimizer, samples, epochs=1, batch_size=2, device="cuda", rng=random.Random(1),
+                             auxiliary_pools=pools, auxiliary_fraction=.2)
     hook.remove()
     assert record["initial_fen"] == chess.STARTING_FEN and result["updates"] == 1
+    assert record["reward_diagnostics"]["rollouts"] > 0 and result["auxiliary_observations"] > 0
     assert devices and set(devices) == {"cuda"}
     assert all(p.device.type == "cuda" for p in model.parameters())
     assert all(state["exp_avg"].device.type == "cuda" for state in optimizer.state.values() if "exp_avg" in state)
@@ -205,5 +279,5 @@ def test_training_refuses_to_call_unchanged_weights_a_trained_agent(tmp_path, mo
     with pytest.raises(ValueError, match="No policy weight update"):
         main(["train", "--parent", "artifacts/mcts/remote-bootstrap-v1/final.pt", "--output", str(run),
               "--device", "cpu", "--iterations", "1", "--games-per-iteration", "1", "--simulations", "2",
-              "--max-plies", "2", "--epochs", "1", "--seconds", "120"])
+              "--max-plies", "2", "--epochs", "1", "--seconds", "120", "--no-rollouts", "--auxiliary-fraction", "0"])
     assert (run / "final.pt").is_file() and (run / "summary.json").is_file()

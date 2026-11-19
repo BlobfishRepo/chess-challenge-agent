@@ -148,6 +148,10 @@ def load_run(run: Path, evaluations=()):
                      "parameter_change_l2": _number(record.get("parameter_change_l2")),
                      "cumulative_updates": updates, "attempts": len(games), "cumulative_attempts": attempts,
                      "policy_cross_entropy": _number(losses.get("policy_loss")),
+                     "full_game_policy_cross_entropy": _number(losses.get("full_game_policy_loss")),
+                     "auxiliary_policy_cross_entropy": _number(losses.get("auxiliary_policy_loss")),
+                     "auxiliary_loss_fraction": _number(losses.get("auxiliary_loss_fraction")),
+                     "auxiliary_observations": losses.get("auxiliary_observations"),
                      "policy_kl": _number(losses.get("policy_kl")),
                      "target_entropy": _number(losses.get("target_entropy")),
                      "value_mse": _number(losses.get("value_loss")),
@@ -258,6 +262,11 @@ def load_run(run: Path, evaluations=()):
             "Weight-change L2 confirms parameter changes, not improved chess. Only frozen-opponent evaluation can demonstrate a performance change.",
             "No proof/witness agreement metric applies to full games. Blank mate and fixed-teacher panels are not measurements for this profile.",
         ])
+        if config.get("auxiliary_replay"):
+            weight = config["auxiliary_replay"]["loss_fraction"]
+            notes.append(f"Policy objective: {1-weight:.0%} full-game MCTS targets plus {weight:.0%} training-only endgame proofs. Source cross-entropies are reported separately; losses do not measure playing strength. Prior endgame development/test groups are excluded from new replay inputs.")
+        if config.get("search", {}).get("rollout_policies") and config["search"].get("rollout_weight"):
+            notes.append("Bounded root rollout continuations guide priors before real MCTS simulations. Rollout work is counted separately from visits and measured wall time; exact game outcomes are unchanged.")
     return {"run": run.name, "configuration": config, "value_evaluator": mode,
             "initial_mate_accuracy": _number(initial.get("accuracy")), "iterations": rows,
             "initial_policy_validation": initial_policy, "strength": strength_rows,
@@ -294,7 +303,11 @@ def _draw_panel(ax, name, data):
         ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     if name == "policy":
         line("policy_cross_entropy", "Cross-entropy")
-        line("policy_kl", "Target-to-policy KL", colors[1])
+        if data["configuration"].get("auxiliary_replay"):
+            line("full_game_policy_cross_entropy", "Full-game targets", colors[1])
+            line("auxiliary_policy_cross_entropy", "Auxiliary training proofs", colors[2])
+        else:
+            line("policy_kl", "Target-to-policy KL", colors[1])
         ax.set(title="Policy fit on training replay", ylabel="Nats")
         ax.legend(frameon=False, fontsize=8)
     elif name == "value":
@@ -494,6 +507,8 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
             extra += (["challenge_strength"] if any(r["benchmark"].startswith("challenges-")
                        for r in data.get("strength", [])) else [])
             extra += ["rewards", "rm_rewards", "rm_transition_rewards", "rollouts"] if data["configuration"].get("exploration") and not full_game else []
+            if full_game and data["configuration"].get("search", {}).get("rollout_policies"):
+                extra += ["rollouts"]
             extra += signal_names if data["configuration"].get("exploration") else []
             for name in dict.fromkeys(names + ["runtime"] + extra + (["evaluation"] if data["evaluations"] else [])):
                 size = (7.2, max(3.4, .45 * len(data["evaluations"]))) if name == "evaluation" else (6.2, 4)

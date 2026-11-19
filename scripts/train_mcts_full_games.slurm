@@ -20,5 +20,7 @@ exec "$PYTHON_BIN" -B -m chess_app.mcts.full_game train \
   --parent "$PARENT" --output "$OUTPUT" --device cuda --threads 2 \
   --seconds "${MCTS_FULL_SECONDS:-79200}" --iterations -1 --games-per-iteration 2 \
   --simulations 32 --search-depth 64 --max-plies 400 --game-seconds 900 \
+  --rollout-policy policy --rollout-policy heuristic --rollout-policy challenge \
+  --rollout-depth 4 --rollout-candidates 2 --rollout-weight 0.5 --auxiliary-fraction 0.2 \
   --epochs 2 --batch-size 128 --replay-size 10000 --learning-rate 0.0001 \
   --checkpoint-seconds 3600 --seed 2026111902 --export-plots

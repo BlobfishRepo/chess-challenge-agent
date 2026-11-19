@@ -79,11 +79,12 @@
     const completed=rows.reduce((n,r)=>n+r.completed,0), attempts=last.cumulative_attempts||0;
     document.getElementById('cards').innerHTML=[['Iterations',rows.length],['Optimizer updates',last.cumulative_updates||0],['Game attempts',attempts],['Completion',attempts?`${fmt(100*completed/attempts)}%`:'—']].map(([label,value])=>`<div class="card"><span class="subtle">${label}</span><strong>${esc(value)}</strong></div>`).join('');
     document.getElementById('value-title').textContent=data.value_evaluator==='heuristic'?'Fixed heuristic value error — not trained':data.value_evaluator==='unknown'?'Value error — evaluator unknown':'Neural value prediction error';
-    lineChart('policy',rows,[{key:'policy_cross_entropy',label:'Cross-entropy',color:blue},{key:'policy_kl',label:'Target-to-policy KL',color:orange}],'Nats');
+    lineChart('policy',rows,config.auxiliary_replay?[{key:'policy_cross_entropy',label:'Weighted objective',color:blue},{key:'full_game_policy_cross_entropy',label:'Full-game targets',color:orange},{key:'auxiliary_policy_cross_entropy',label:'Auxiliary training proofs',color:green}]:[{key:'policy_cross_entropy',label:'Cross-entropy',color:blue},{key:'policy_kl',label:'Target-to-policy KL',color:orange}],'Nats');
     lineChart('search-q',rows,[{key:'search_q_mean',label:'Mean selected-edge W/N',color:blue}],'Search Q',[-1,1]);
     lineChart('parameter-change',rows,[{key:'parameter_change_l2',label:'Distance from initial weights',color:blue}],'Parameter L2 distance');
     const fullGame=config.profile==='full-starting-board-policy-v1';
     for(const id of ['fixed-policy','strength','value','mates','targets','rm-transitions','rollouts','subgoal-completion','shaping-return','benchmark-table'])document.getElementById(id).closest('article,section').hidden=fullGame;
+    if(fullGame)document.getElementById('rollouts').closest('article').hidden=!(config.search?.rollout_policies?.length&&config.search.rollout_weight);
     for(const id of ['search-q','parameter-change'])document.getElementById(id).closest('article').hidden=!fullGame;
     table('final-evaluation',[['Configuration','opponent'],['Challenge','challenge'],['Games','games'],['Wins','wins'],['Draws','draws'],['Losses','losses'],['Cutoffs','truncated']],data.evaluations||[]);
     document.getElementById('final-evaluation').closest('section').hidden=!(data.evaluations||[]).length;
