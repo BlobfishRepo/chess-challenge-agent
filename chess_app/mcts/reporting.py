@@ -17,6 +17,8 @@ from pathlib import Path
 import statistics
 import tempfile
 
+FULL_GAME_PROFILES = {"full-starting-board-policy-v1", "full-starting-board-policy-value-v2"}
+
 
 def plotting_available():
     # A headless server needs no display; keep the font cache out of the checkout.
@@ -71,6 +73,7 @@ def load_run(run: Path, evaluations=()):
     if mode == "unknown" and (run / "summary.json").is_file():
         mode = read(run / "summary.json").get("value_evaluator", "unknown")
     rows, episodes, challenge_counts, reasons = [], [], defaultdict(Counter), Counter()
+    latest_value_validation = {}
     files = sorted((p for p in run.glob("iteration-*.json") if p.stem[10:].isdigit()),
                    key=lambda p: int(p.stem[10:]))
     updates, attempts, seen_iterations = 0, 0, set()
@@ -89,6 +92,8 @@ def load_run(run: Path, evaluations=()):
         seen_iterations.add(iteration)
         games = record.get("episodes", [])
         losses, phase = record.get("losses", {}), record.get("phase_seconds", {})
+        value_validation = record.get("value_validation") or {}
+        latest_value_validation = value_validation or latest_value_validation
         policy_validation = record.get("policy_validation") or {}
         updates += losses.get("updates", 0)
         attempts += len(games)
@@ -157,6 +162,14 @@ def load_run(run: Path, evaluations=()):
                      "policy_kl": _number(losses.get("policy_kl")),
                      "target_entropy": _number(losses.get("target_entropy")),
                      "value_mse": _number(losses.get("value_loss")),
+                     "value_observations": losses.get("value_observations"),
+                     "value_training_games": record.get("value_training_games"),
+                     "value_validation_neural_mse": _number(value_validation.get("neural_mse")),
+                     "value_validation_heuristic_mse": _number(value_validation.get("heuristic_mse")),
+                     "value_validation_zero_mse": _number(value_validation.get("zero_mse")),
+                     "value_validation_games": value_validation.get("games"),
+                     "value_search_weight": record.get("value_search_weight"),
+                     "value_gate_passed": value_validation.get("gate", {}).get("passed"),
                      "mate_accuracy": _number(accuracy), "completed": completed,
                      "truncated": sum(game.get("outcome") == "truncated" for game in games),
                      "completion_rate": completed / len(games) if games else None,
@@ -164,7 +177,7 @@ def load_run(run: Path, evaluations=()):
                      "self_play_seconds": game_seconds,
                      "self_play_seconds_per_ply": game_seconds / total_plies if total_plies else None,
                      "optimization_seconds": _number(phase.get("optimization")),
-                     "validation_seconds": _number(phase.get("mate_validation")),
+                     "validation_seconds": _number(phase.get("value_validation", phase.get("mate_validation"))),
                      "elapsed_seconds": _number(record.get("elapsed_seconds")),
                      "replay_samples": record.get("replay_samples"),
                      "teacher_samples": record.get("teacher_replay_samples"),
@@ -214,7 +227,7 @@ def load_run(run: Path, evaluations=()):
                     "lower": interval["lower"] if interval else None, "upper": interval["upper"] if interval else None,
                     **{key: summary.get(key, 0) for key in ("games", "wins", "draws", "losses", "truncated", "agent_errors")}})
     evaluations = list(evaluations)
-    if config.get("profile") == "full-starting-board-policy-v1":
+    if config.get("profile") in FULL_GAME_PROFILES:
         automatic = run / config["evaluation_path"]
         if automatic.is_file() and automatic.resolve() not in {Path(p).resolve() for p in evaluations}:
             evaluations.append(automatic)
@@ -254,13 +267,15 @@ def load_run(run: Path, evaluations=()):
         notes.append("Fixed train-reference/validation curves use a reserved teacher-imitation development split, not a new blind test.")
     if strength_rows:
         notes.append("Checkpoint score gives cutoffs zero credit. Error bars are conservative pointwise 95% color-pair Hoeffding intervals, not Elo or across-seed variability.")
-    if config.get("profile") == "full-starting-board-policy-v1":
+    if config.get("profile") in FULL_GAME_PROFILES:
         notes = [note for note in notes if not any(text in note for text in
                  ("Policy losses mix", "Mate accuracy reuses", "cutoffs provide no labels", "Value MSE measures",
                   "Novelty counts real training visits only"))]
         notes.extend([
             "Every trajectory starts with all 32 pieces on the standard board. Rules are active from the first ply; colors alternate in a balanced challenge cycle.",
-            "MCTS visit targets from completed and unfinished games train the policy. Cutoffs have no terminal result or outcome target; the value head is disabled.",
+            ("MCTS visits train policy on all trajectories; only completed training games train neural values. Held-out reference games and auxiliary proofs never enter value replay. Search starts at zero neural weight and uses a development-gated blend. No TD learning."
+             if config.get("value_learning_enabled") else
+             "MCTS visit targets from completed and unfinished games train the policy. Cutoffs have no terminal result or outcome target; the value head is disabled."),
             "Search Q is mean selected-edge W/N from the player-to-move perspective on changing played positions. It is not TD Q-learning or a fixed-position strength test.",
             "Weight-change L2 confirms parameter changes, not improved chess. Only frozen-opponent evaluation can demonstrate a performance change.",
             "No proof/witness agreement metric applies to full games. Blank mate and fixed-teacher panels are not measurements for this profile.",
@@ -268,6 +283,8 @@ def load_run(run: Path, evaluations=()):
         if config.get("auxiliary_replay"):
             weight = config["auxiliary_replay"]["loss_fraction"]
             notes.append(f"Policy objective: {1-weight:.0%} full-game MCTS targets plus {weight:.0%} training-only endgame proofs. Source cross-entropies are reported separately; losses do not measure playing strength. Prior endgame development/test groups are excluded from new replay inputs.")
+        if config.get("value_learning_enabled"):
+            notes.append("Value development games are held out by trajectory and seed, not by board; common opening positions overlap. MSE averages games within conditions, then conditions. Labels describe frozen-reference play, not optimal winning probabilities. Repeated gate checks are development selection, not an independent final strength test.")
         if config.get("search", {}).get("rollout_policies") and config["search"].get("rollout_weight"):
             notes.append("Bounded root rollout continuations guide priors before real MCTS simulations. Rollout work is counted separately from visits and measured wall time; exact game outcomes are unchanged.")
         if config.get("exploration", {}).get("novelty_weight"):
@@ -275,6 +292,7 @@ def load_run(run: Path, evaluations=()):
     return {"run": run.name, "configuration": config, "value_evaluator": mode,
             "initial_mate_accuracy": _number(initial.get("accuracy")), "iterations": rows,
             "initial_policy_validation": initial_policy, "strength": strength_rows,
+            "value_validation": latest_value_validation,
             "episodes": episodes, "challenges": challenge_rows,
             "termination_reasons": dict(sorted(reasons.items())), "evaluations": evaluation_rows,
             "notes": notes, "warnings": warnings, "source_sha256": sources}
@@ -326,7 +344,26 @@ def _draw_panel(ax, name, data):
         ax.set(title="Search Q during full-game training (no TD learning)", ylabel="Mean search Q", ylim=(-1.05, 1.05))
     elif name == "parameter_change":
         line("parameter_change_l2", "Distance from initial weights")
-        ax.set(title="Policy parameter changes", ylabel="L2 distance (not playing strength)")
+        ax.set(title="Model parameter changes", ylabel="L2 distance (not playing strength)")
+    elif name == "value_validation":
+        line("value_validation_neural_mse", "Neural value")
+        line("value_validation_heuristic_mse", "Fixed heuristic", colors[1])
+        line("value_validation_zero_mse", "Always zero", colors[2])
+        ax.set(title="Held-out reference-game value error", ylabel="Game/condition-balanced MSE")
+        ax.legend(frameon=False, fontsize=8)
+    elif name == "value_blend":
+        line("value_search_weight", "Gated neural search share", scale=100)
+        ax.set(title="Neural share of search evaluation", ylabel="Percent", ylim=(0, 100))
+    elif name == "value_calibration":
+        bins = data.get("value_validation", {}).get("calibration", [])
+        ax.plot([-1, 1], [-1, 1], color="#999999", linestyle="--")
+        if bins:
+            ax.scatter([b["prediction"] for b in bins], [b["outcome"] for b in bins],
+                       s=[min(180, 15 + b["count"]) for b in bins], color=colors[0])
+        else:
+            ax.text(0, 0, "No completed development outcomes", ha="center")
+        ax.set(title="Held-out value calibration (reference outcomes)", xlabel="Mean predicted outcome utility",
+               ylabel="Mean observed outcome utility", xlim=(-1.05, 1.05), ylim=(-1.05, 1.05))
     elif name == "novelty_weight":
         line("novelty_weight", "Mean per-game novelty weight")
         ax.set(title="Training novelty weight (linear time decay)", ylabel="Search-advice coefficient")
@@ -411,7 +448,7 @@ def _draw_panel(ax, name, data):
         ax.tick_params(axis="y", labelsize=8)
     elif name == "runtime":
         for key, label, color in zip(("self_play_seconds", "optimization_seconds", "validation_seconds"),
-                                      ("Self-play", "Optimization", "Mate diagnostic"), colors):
+                                      ("Self-play", "Optimization", "Value development check" if data["configuration"].get("value_learning_enabled") else "Mate diagnostic"), colors):
             line(key, label, color, scale=1 / 60)
         ax.set(title="Measured phase time", ylabel="Minutes")
         ax.legend(frameon=False, fontsize=8)
@@ -482,7 +519,7 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
         stream.write(dashboard_html(data))
     with (output / "metrics.json").open("x", encoding="utf-8") as stream:
         json.dump(data, stream, indent=2, allow_nan=False)
-    full_game = data["configuration"].get("profile") == "full-starting-board-policy-v1"
+    full_game = data["configuration"].get("profile") in FULL_GAME_PROFILES
     names = (["policy", "search_q", "parameter_change", "completion", "terminal_outcomes", "challenges"]
              if full_game else ["policy", "value", "mates", "completion", "targets", "challenges"])
     with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 9, "svg.fonttype": "none",
@@ -523,6 +560,8 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
                 extra += ["rollouts"]
             if full_game and novelty_enabled:
                 extra += ["novelty_weight"]
+            if data["configuration"].get("value_learning_enabled"):
+                extra += ["value", "value_validation", "value_blend", "value_calibration"]
             extra += signal_names if data["configuration"].get("exploration") else []
             for name in dict.fromkeys(names + ["runtime"] + extra + (["evaluation"] if data["evaluations"] else [])):
                 size = (7.2, max(3.4, .45 * len(data["evaluations"]))) if name == "evaluation" else (6.2, 4)

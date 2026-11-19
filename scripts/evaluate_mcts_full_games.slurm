@@ -12,4 +12,4 @@ PYTHON_BIN="${PYTHON_BIN:-$HOME/chess-five-gpu-env-20261119/bin/python}"
 exec "$PYTHON_BIN" -B -m chess_app.mcts.full_game evaluate \
   --run "${MCTS_FULL_RUN:?Set MCTS_FULL_RUN to the training output}" \
   --device cuda --threads 2 --seconds 79200 --games-per-challenge 6 \
-  --simulations 32 --search-depth 64 --max-plies 400 --game-seconds 300 --seed 2026112901
+  --simulations 32 --search-depth 64 --max-plies 400 --game-seconds 300

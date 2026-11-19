@@ -1,252 +1,265 @@
-# Full games under six reviewed dataset challenges
+# Full-game policy and value training
 
-This replaces the endgame day-run plan for the user's actual objective: improve
-chess play throughout games starting with all 32 pieces, under a subset of
-challenge rules. The older five-challenge pilot remains endgame evidence only.
-Do not use `train_mcts_five_challenges_day.slurm` for this objective.
+The current launcher trains **both policy and value**. It supersedes the earlier
+policy-only baseline. Existing `full-games-1331755` checkpoints, games, plots and
+its dependent evaluation are preserved; this update does not cancel remote jobs.
 
-The main run uses the **simpler baseline: rollout-free PUCT, training root
-Dirichlet noise, and no novelty bonus**. Rollouts and novelty remain optional
-comparison features; neither is enabled by the commands in this guide.
+## What the agent learns
 
-## Rules and data
+Every played training, development and evaluation game starts with all 32 pieces
+on the standard chess board. Rules are active from ply 0. The five reviewed
+challenges plus an ordinary-chess control are:
 
-`artifacts/mcts/full-games-20261119-v1/challenges.json` snapshots the exact approved
-grammars, text, annotation/review IDs and registry hashes. No canonical data is
-rewritten. The six challenges are:
-
-| ID | Rule |
+| Challenge | Rule |
 | --- | --- |
 | CH000050 | SELF cannot move its king, except castling. |
 | CH000003-0001 | SELF's non-pawn pieces cannot land on the a-file. |
-| CH000064 | Every second SELF move must use the piece moved on the previous SELF move. |
-| CH000060 | Neither player may repeat its previous movement vector on consecutive moves of that player. |
+| CH000064 | Every second SELF move must move the same piece/pawn as the previous SELF move. |
 | CH000199 | SELF cannot move leftward in its own orientation. |
-| CH001025 | SELF cannot move a queen. Reviewed annotation AN000358 / RV000056. |
+| CH001025 | SELF cannot move its queen. |
+| standard | Ordinary chess. |
 
-Ordinary chess is a seventh training/evaluation condition. Each block of 14
-training games covers every condition with SELF as White and Black. All games
-begin at `chess.STARTING_FEN`; no short endgame, mate puzzle, custom FEN, or
-preplayed opening is substituted. The rules engine preserves history from ply 0.
+The exact reviewed grammars, review IDs, registry hashes and exclusion reason
+are in `artifacts/mcts/full-games-value-20261119-v1/challenges.json`. No canonical
+registry or older manifest is rewritten. **CH000060 is excluded**: its reviewed
+rule makes SELF lose if either player repeats a move vector, allowing an
+adversarial opponent to trigger a loss deliberately after only 3-4 plies.
+Custom rook rules remain excluded, as requested.
 
-The exact standalone SELF-only no-rook and pawn-before-rook rules were not found
-among reviewed registry annotations. CH000039 forbids **both pawns and rooks**;
-that is a different rule. The user chose dataset challenges only, so no custom
-rook rules or substitute CH000039 are included.
+Each 12-game cycle covers the six conditions with SELF as both colors. Both
+sides use the current network, held fixed during each two-game collection round.
+Self-play has root Dirichlet noise and sampled moves for the first 20 plies,
+then greedy play. Rollouts and novelty remain off. Exact masks enforce rule
+compliance; learning good moves inside the mask is distinct from learning rules.
+A rule loss is a terminal outcome, so "completed" does not mean a successful game.
 
-## What learns
+The GPU performs network inference and gradient updates. Tree operations,
+legal-move generation and rule evaluation remain on CPU.
 
-Continue the predeclared pilot seed-1 policy checkpoint, retaining its existing
-chess knowledge. Start a new optimizer/replay. MCTS visits on played full-game
-trajectories supervise the neural policy by cross-entropy. GPU performs neural
-inference and optimization; Python tree operations/rules remain on CPU.
+## Policy loss and outcome value loss
 
-The launcher uses 32 PUCT simulations per move. The neural policy supplies move
-priors and the fixed chess heuristic evaluates search leaves. There are no
-extra root rollout continuations or novelty bonuses. During self-play, root
-Dirichlet noise and stochastic move selection for the first 20 plies provide
-exploration; subsequent moves are greedy. Both sides use the current network,
-which stays fixed during each two-game collection round. Evaluation is greedy
-and uses no training exploration noise. This is a policy-learning baseline
-with heuristic values, rather than a complete AlphaZero policy/value system.
+The initial policy comes from the same predeclared pilot seed-1 checkpoint as
+the policy-only baseline. The new optimizer and replay start fresh. The existing
+value head is converted to a full outcome predictor with a neutral initial
+output. **Its initial influence on search is zero.**
 
-Earlier positions are mixed in as **auxiliary proof replay**, not replacement
-game starts. The source is the checksum-pinned expanded endgame dataset:
-`artifacts/mcts/five-challenges-day-20261119-v1/data/tasks.json`. Only its 600
-training roots (120 per original challenge) and their proven reply decisions
-enter replay. Its 40 development and 40 test roots remain excluded, along with
-their proof-tree board symmetry groups and source families. A new full-game
-trajectory reaching a reserved board group is cut off before that input enters
-replay. Source files are read-only; mismatched bytes or overlapping splits fail
-before training. CH001025 and ordinary chess currently have no auxiliary proofs.
+The loss is:
 
-The initial policy objective is **0.8 x full-game cross-entropy + 0.2 x auxiliary
-proof cross-entropy**, normalized separately in each minibatch. These are loss
-weights, not percentages of games, compute time or exact sampled-position counts.
-Auxiliary draws choose one of the original five challenges uniformly, then a
-training proof decision uniformly within it. All played games still begin on
-the full board. The 80/20 choice is a starting curriculum setting, not an
-established optimum. Source losses and auxiliary sample counts are reported
-separately; only full-game matches establish full-game performance changes.
+`0.8 * full_game_policy_CE + 0.2 * auxiliary_policy_CE + 1.0 * value_MSE`
 
-The Slurm launcher explicitly sets `--no-rollouts --novelty-weight 0` and
-`--auxiliary-fraction 0.2`. Python training defaults also disable rollouts and
-novelty. To compare without earlier endgame practice, use
-`--auxiliary-fraction 0` in a separate run.
+- Full-game policy targets are MCTS visit distributions. Valid targets from
+  unfinished games are retained for policy learning.
+- Auxiliary policy targets are proven decisions from the checksum-pinned earlier
+  endgame training split. After excluding CH000060, this is **480 roots across
+  four original challenges**. Existing development/test proof families and board
+  groups remain reserved. Queen/ordinary-chess conditions have no auxiliary proofs.
+- Value targets come **only from actually completed training games**, with +1 for
+  a win, 0 for a draw and -1 for a loss from each position's player-to-move
+  perspective. This includes genuine rule-based wins/losses.
+- **Cutoffs have no outcome label.** Auxiliary proofs and held-out development
+  games never supply value-training targets.
 
-An unfinished trajectory retains its valid MCTS move targets, explicitly marked
-policy-only. It has **no terminal outcome/value target** and is never called a
-draw. Actual completed games record terminal returns. Position values remain
-the fixed heuristic; no learned value head or TD Q-learning is introduced.
+Policy source losses are normalized separately; 80/20 describes loss weights,
+not proportions of full games. Value replay samples a condition uniformly, then
+one of its completed games uniformly, then a position uniformly. Each condition
+retains at most 128 games with at most 32 evenly spaced positions per game.
+Policy replay retains at most 10,000 positions.
 
-This trains better move choices inside exact compliance masks. The mask, rather
-than the neural policy, enforces the rules. Neither compliance nor weight changes
-alone demonstrate better chess.
+No completed games means no value update. The trainer saves its evidence and
+fails rather than reporting a cutoff-only run as successful value training.
+This is Monte Carlo outcome regression, **not TD Q-learning**. The policy/value
+loss pattern follows the [AlphaZero paper](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphazero-shedding-new-light-on-chess-shogi-and-go/alphazero_preprint.pdf);
+our small network, fixed knowledge foundation, constrained tasks and development
+gate differ substantially from AlphaZero's training system and scale.
 
-### Optional comparisons
+## Held-out value checks and controlled search blend
 
-The Python trainer retains opt-in features for separate controlled comparisons.
-Use the same parent, data, seeds and evaluation procedure, changing one feature
-at a time. The main launch script does not enable these flags:
+Before optimization, a frozen copy of the initial policy with heuristic-only
+search generates **24 development attempts**: four per condition, balanced by
+color, using a reserved seed range. Each has a 120-second/400-ply limit; cohort
+collection has a one-hour soft cap and counts inside the 22-hour run budget.
+Completed games provide fixed development labels. Cutoffs are recorded but
+receive no labels. All cohort PGNs, traces and counts are saved separately.
 
-- Rollouts: `--rollout-policy policy --rollout-policy heuristic
-  --rollout-policy challenge --rollout-depth 4 --rollout-candidates 2
-  --rollout-weight 0.5`. These add up to six guided root continuations, each
-  comprising a candidate move and at most four further plies. Their mean scores
-  adjust root priors; they never count as additional MCTS visits.
-- Novelty: `--novelty-weight 0.03`. This enables a shared, bounded 50,000-entry
-  count memory and a `1 / sqrt(1 + visit_count)` bonus on SELF root priors.
-  The coefficient decays linearly with elapsed training-budget time, sampled
-  before each game. Only real played positions increment counts. Terminal and
-  failed states earn no bonus; rollouts and proof replay never increment counts.
-  The board/rule key is a heuristic, not an exact complete-history equivalence
-  test. Counts reset for a new run. Game outcomes and policy-loss weights remain
-  unchanged. Evaluation always disables novelty for every player.
+These are **game-held-out, frozen-reference outcomes**. Standard opening boards
+necessarily overlap training; we do not claim board-disjoint validation or
+optimal winning probabilities. Development samples never enter either optimizer
+replay. Duplicate completed development trajectories count once; a training game
+matching any held-out trajectory is excluded from both replay buffers. Shared
+opening prefixes still overlap. Seeds are disjoint from training and final
+evaluation (default final seed 2029112901), and overlap checks fail explicitly.
+These checks are
+not a blind final playing-strength test.
 
-These features have functional checks, but no demonstrated strength improvement
-in this full-game setting. Equal-time and equal-search-budget comparisons answer
-different questions because rollouts add computation.
+After every optimization round, evaluate raw neural values, the fixed heuristic,
+an always-zero predictor, and a proposed neural/heuristic blend on that same
+cohort. MSE averages positions within each game, then games within each condition,
+then conditions equally. Calibration bins report predicted versus observed
+outcome utility (-1 to +1), not a binary win probability.
 
-## Training budget and outputs
+The development gate requires:
 
-The Slurm training allocation is 24 hours; its loop has a 22-hour soft budget.
-Defaults: 32 simulations/move, search depth 64, 400 plies and 900 seconds per
-game, two games/round, two replay epochs, learning rate 0.0001, replay cap 10,000.
-There is no fixed round count. Limits are checked between searches; an ongoing
-search/update/save may overrun slightly. Incomplete games remain cutoffs.
+- At least 24 completed training games and 12 completed development games.
+- Both colors represented in every condition, and at least four decisive
+  development games in total.
+- Neural MSE beating both heuristic and always-zero MSE by more than 0.01.
+- No condition's neural MSE exceeding its heuristic MSE by more than 0.05.
+- Proposed blended MSE no worse than the heuristic's MSE.
 
-The network stays fixed while a round collects both colors. Each completed
-round saves metrics; numbered checkpoints are at most hourly. The final
-checkpoint is the preset training-time endpoint, not chosen using final-test
-performance. `initial.pt`, `final.pt`, `games.pgn`, `experience.jsonl`,
-`configuration.json`, per-round JSON, and `summary.json` preserve the evidence.
-An advance scheduler stop saves the final checkpoint cooperatively.
+A passing check raises neural search share by **5 percentage points**, up to
+**25%**: `search_value = (1 - weight) * heuristic + weight * neural`.
+A failed check resets the share to zero. The head continues learning while the
+gate is closed. All thresholds and reasons are logged. These starting thresholds
+are engineering choices, not statistically proven strength guarantees. Repeated
+checks adapt to this development cohort; the independent final matches assess
+playing performance. If cohort coverage is insufficient or predictions are poor,
+the run may finish with a trained value head and **zero neural search share**.
 
-Live dashboard and final PDF/SVG/PNG/CSV exports include policy loss/KL,
-selected search Q, weight changes, terminal outcomes/returns, completion,
-rule failures, per-challenge completion and measured runtime.
-The policy graph separates the full-game, auxiliary and weighted losses.
-Optional-feature graphs appear only when enabled: `novelty_bonus.pdf` separates
-the visited-state bonus from terminal return, `novelty_weight.pdf` shows the
-coefficient's time decay, and `rollouts.pdf` counts actual continuations rather
-than MCTS simulations. The simpler baseline omits these inactive panels.
-CSV/JSON still records the settings so the run is auditable. Q averages
-selected-edge W/N on changing positions from the player-to-move perspective;
-it is neither TD Q nor proof of increasing strength. Proven-move agreement is
-not applicable to these full starting-board games. The exporter omits the old
-endgame witness and mate-accuracy figures for this profile.
+## Time budget, outputs and graphs
 
-## Run on Rutgers
+The allocation is 24 hours; the run has a 22-hour soft budget, including cohort
+collection and recurring checks. Data/model loading occurs before that loop.
+Defaults: 32 simulations per move, depth limit 64, at most 400 plies or 900 seconds
+per training game, two games per round, two replay epochs, batch size 128,
+learning rate 0.0001. Limits are checked between searches; final update/save/
+figure export can add overhead. The final checkpoint is the fixed training-time
+endpoint, never selected using final-test results.
 
-Update the repository to the commit containing this document through Git or the
-provided Git bundle. Use the existing GPU Python environment; no dependency
-reinstallation or CUDA downloads are needed. From the remote repository root:
+Outputs include `configuration.json`, `initial.pt`, numbered checkpoints at most
+hourly, `final.pt`, per-round JSON, `summary.json`, `experience.jsonl`, `games.pgn`
+and the `value-validation/` cohort evidence. Checkpoints preserve the actual
+neural blend weight. Original parent bytes are not modified.
 
-If GitHub authentication is still failing, copy the supplied bundle from the
-**local PC**:
+The live dashboard and final **PDF, PNG, SVG, CSV and HTML** exports include:
 
-```powershell
-scp "C:\Users\jelan\chess-challenge-agent\artifacts\mcts\full-games-20261119-v1\full-games-update-v3.bundle" jb2154@ilab4.cs.rutgers.edu:~/chess-full-games-baseline-update.bundle
+- Policy loss, full-game/auxiliary source losses, selected search Q, model changes.
+- **Training value MSE**, held-out neural/heuristic/zero MSE, gated neural search
+  share, and a final **value calibration figure** (PDF/PNG/SVG).
+- Game completions, cutoffs, terminal returns, challenge failures and phase times.
+- Final per-condition frozen comparisons after evaluation finishes.
+
+Training PDFs are in `plots/final/`; final evaluation-inclusive PDFs are in
+`plots/evaluated/`. Search Q remains selected-edge W/N on changing positions,
+not a learned TD Q curve. Weight changes and development MSE do not prove chess
+strength. The dashboard refreshes after each round; initial cohort generation
+can delay the first training point. Follow the Slurm log during that phase.
+
+## Update and run on Rutgers
+
+First allow the old baseline to save gracefully if job 1331755 is still running:
+
+```bash
+scancel --signal=USR1 --batch 1331755
+tail -F ~/chess-challenge-agent/logs/chess-full-games-1331755.log
 ```
 
-Then update on the **remote server** without GitHub authentication:
+Send the signal once. Wait for `Saved full-game training`; Ctrl+C then exits the
+log viewer. The existing dependent baseline evaluation 1331759 can run afterward.
+Do not overwrite its run directory or reuse its job ID for the new run.
+
+On the **local PC**, transfer the supplied bundle to avoid GitHub password issues:
+
+```powershell
+scp "C:\Users\jelan\chess-challenge-agent\artifacts\mcts\full-games-value-20261119-v1\full-games-value-update-v1.bundle" jb2154@ilab4.cs.rutgers.edu:~/chess-full-games-value-update.bundle
+ssh jb2154@ilab4.cs.rutgers.edu
+```
+
+On the **remote server**, update and activate the existing environment:
 
 ```bash
 cd ~/chess-challenge-agent
-git pull --ff-only "$HOME/chess-full-games-baseline-update.bundle" mcts-remote-training
-```
-
-Submit training and its dependent evaluation:
-
-```bash
+git switch mcts-remote-training
+git pull --ff-only "$HOME/chess-full-games-value-update.bundle" mcts-remote-training
 source "$HOME/chess-five-gpu-env-20261119/bin/activate"
 export PYTHON_BIN="$VIRTUAL_ENV/bin/python"
 mkdir -p logs
 
-# Functional check, including a scripted starting-board game ending in mate.
 srun --account=root --partition=unlimited -G 1 -- \
-  "$PYTHON_BIN" -B -m pytest -p no:cacheprovider tests/test_mcts_full_game.py -q
+  "$PYTHON_BIN" -u -B -m pytest -p no:cacheprovider \
+  tests/test_mcts_full_game_value.py -vv -s
+```
 
-# Submission returns immediately. The job continues after logout.
-unset MCTS_FULL_RUN
-FULL_JOB_ID=$(sbatch --parsable --account=root --partition=unlimited \
-  scripts/train_mcts_full_games.slurm)
-export MCTS_FULL_RUN="artifacts/mcts/full-games-$FULL_JOB_ID"
-printf 'Training job: %s\nRun: %s\n' "$FULL_JOB_ID" "$MCTS_FULL_RUN"
+The checks cover outcome signs, cutoff exclusion, actual value-head updates,
+held-out isolation, gate failure/ramping, checkpoint restore, frozen comparisons,
+PDF exports and CUDA when available. Some tests generate graphs and take minutes.
+Use the existing environment; no new CUDA downloads are required. Rutgers rejects
+CPU-count requests, so none are included.
 
-# Queue final evaluation after successful training. This is a separate GPU job,
-# with its own queue delay and up to 22-hour evaluation budget.
-EVAL_JOB_ID=$(sbatch --parsable --account=root --partition=unlimited \
-  --dependency="afterok:$FULL_JOB_ID" \
-  --export=ALL,MCTS_FULL_RUN="$MCTS_FULL_RUN" \
-  scripts/evaluate_mcts_full_games.slurm)
-printf 'Evaluation job: %s\n' "$EVAL_JOB_ID"
+After successful checks, submit training and dependent evaluation in the same
+terminal. The default parent is the original pilot seed-1 checkpoint, making
+policy-only versus policy/value runs comparable from the same initialization:
+
+```bash
+unset MCTS_FULL_RUN MCTS_FULL_SECONDS MCTS_FULL_PARENT
+ls -lh artifacts/mcts/five-challenge-gpu-20261119T051703Z/seed-2026111801/final.pt
+
+if FULL_JOB_ID=$(sbatch --parsable --account=root --partition=unlimited \
+  scripts/train_mcts_full_games.slurm); then
+  export MCTS_FULL_RUN="artifacts/mcts/full-games-value-$FULL_JOB_ID"
+  EVAL_JOB_ID=$(sbatch --parsable --account=root --partition=unlimited \
+    --dependency="afterok:$FULL_JOB_ID" \
+    --export=ALL,MCTS_FULL_RUN="$MCTS_FULL_RUN" \
+    scripts/evaluate_mcts_full_games.slurm)
+  printf 'Training: %s\nEvaluation: %s\nRun: %s\n' \
+    "$FULL_JOB_ID" "$EVAL_JOB_ID" "$MCTS_FULL_RUN"
+fi
+
 tail -F "logs/chess-full-games-$FULL_JOB_ID.log"
 ```
 
-These are independent job IDs, not the older endgame job. No job is canceled
-automatically. If an older endgame day job was submitted, inspect `squeue -u
-"$USER"` and decide whether to cancel that specific job before consuming another
-GPU allocation.
+These jobs continue after logout. Keep the printed IDs. For a shorter rehearsal,
+set `MCTS_FULL_SECONDS=3600` after the unset command, with awareness that cohort
+collection consumes part of that time. New runs are create-only.
 
-The default parent is
-`artifacts/mcts/five-challenge-gpu-20261119T051703Z/seed-2026111801/final.pt`.
-Override `MCTS_FULL_PARENT` only deliberately. To shorten a calibration run,
-set `MCTS_FULL_SECONDS=1800` before submission and use a distinct output path.
+## Dashboard and final evaluation
 
-Dashboard in another **remote** terminal (replace JOB_ID with the printed
-training job ID if this shell does not have MCTS_FULL_RUN):
+In another **remote** terminal, replace JOB_ID with the new training job ID:
 
 ```bash
+cd ~/chess-challenge-agent
 source "$HOME/chess-five-gpu-env-20261119/bin/activate"
 python -B -m chess_app.mcts.reporting \
-  --run artifacts/mcts/full-games-JOB_ID --serve --port 8767
+  --run artifacts/mcts/full-games-value-JOB_ID --serve --port 8768
 ```
 
-On the **local PC**, forward that port:
+In a **local PC** terminal:
 
 ```powershell
-ssh -N -L 8767:127.0.0.1:8767 jb2154@ilab4.cs.rutgers.edu
+ssh -N -L 8768:127.0.0.1:8768 jb2154@ilab4.cs.rutgers.edu
 ```
 
-Open `http://localhost:8767`. Metrics refresh after a completed round, which can
-take up to roughly two game timeouts plus search/update overhead. Game logs and
-flushed PGNs provide progress during a round. Closing the dashboard does not
-stop Slurm training.
+Open http://localhost:8768. This port keeps the old baseline viewer separate.
+Closing the dashboard does not stop the Slurm jobs.
 
-## Playing evaluation and interpretation
+The independent final evaluation freezes initial and final checkpoints and uses
+new seeds, balanced colors, no root noise/novelty, the same frozen heuristic-MCTS
+opponent and equal search budgets. It runs five configurations: parent/trained
+policy-only, parent/trained MCTS, and **trained MCTS with neural value share forced
+to zero**. That extra ablation helps distinguish a value-search effect from a
+policy change. The fixed defender always uses heuristic values. The trained
+agent's ordinary MCTS configuration preserves the saved gated blend weight.
+The new training mix also excludes CH000060, so comparison with the older run
+does not isolate the value-loss change alone. The same-policy heuristic-only
+evaluation isolates the effect of neural values during search.
 
-The separate evaluation job freezes both `initial.pt` and `final.pt`. Each plays
-the same frozen heuristic-MCTS opponent, with the same seeds and search budgets,
-both with policy alone and with MCTS. Every game starts on the standard board.
-MCTS evaluation inherits the training run's saved rollout settings for both
-parent and trained agents and the fixed heuristic opponent, rather than silently
-changing search when the model changes. Policy-only candidates remain free of
-tree search; their frozen defender has the same search settings in both matches.
-For the main baseline, every evaluation search therefore has rollouts disabled.
-All six challenges plus ordinary chess get six attempts per configuration,
-three with each color: **42 attempts per configuration, 168 total**, unless an
-external stop interrupts evaluation. Defaults are 32 simulations, depth 64,
-400 plies and 300 seconds per game. This has up to 14 hours of per-game timeout
-budgets plus overhead, **not an ETA**. Game endings may be much faster.
+Six conditions x six attempts x five configurations = **180 attempts**. This is
+a preliminary screen, not a precise strength estimate. Each game has a 300-second/
+400-ply limit; evaluation has its own 22-hour soft budget and queue delay. It can
+take additional hours after training. There is no promise of a result within a
+single day including both jobs.
 
-`evaluation/results.json`, `evaluation/RESULTS.md`, per-condition JSON and
-`evaluation/games.pgn` report wins/draws/losses/cutoffs separately. If evaluation
-stops early, it reports incomplete coverage; unattempted games are not fabricated.
-The dashboard adds the final comparison when its results file appears. Training
-PDFs are in `plots/final/`; evaluation-inclusive PDFs are in `plots/evaluated/`.
+`evaluation/RESULTS.md`, `results.json`, per-condition JSON and `games.pgn` report
+wins, draws, chess losses, rule losses and cutoffs separately. Interrupted coverage
+is explicit. All games begin on the standard board; this has limited opening and
+opponent coverage. Neither one training seed, small match counts, development
+fit nor enforced compliance establishes Elo, strong general chess, or unseen-rule
+generalization. Compare scores per condition against the frozen parent and
+inspect uncertainty before claiming improvement. Older policy-only runs retain
+their original six-challenge manifest and four-configuration evaluation.
 
-More self-play can improve or worsen performance. Compare frozen parent versus
-trained agent separately for every challenge and standard chess, including
-completion and chess-vs-rule termination reasons. Six attempts per condition is
-a preliminary screen, not a precise strength estimate. This is one training
-seed on known rules, not unseen-rule generalization, an Elo rating, or proof of
-strong human/engine chess. More games/seeds and stronger frozen opponents would
-be needed for that claim.
-
-Copy the run back to view the PDFs locally:
+Copy the new run back to view the PDFs locally:
 
 ```powershell
 cd C:\Users\jelan\chess-challenge-agent
-scp -r jb2154@ilab4.cs.rutgers.edu:~/chess-challenge-agent/artifacts/mcts/full-games-JOB_ID artifacts/mcts/
+scp -r jb2154@ilab4.cs.rutgers.edu:~/chess-challenge-agent/artifacts/mcts/full-games-value-JOB_ID artifacts/mcts/
 ```
