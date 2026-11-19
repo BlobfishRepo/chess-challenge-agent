@@ -45,6 +45,17 @@ def load_run(run: Path, evaluations=()):
     run = Path(run).resolve()
     if not run.is_dir():
         raise ValueError(f"Training run not found: {run}")
+    if not (run / "protocol.json").is_file() and not (run / "configuration.json").is_file():
+        seeds = list(run.glob("seed-*/protocol.json"))
+        if seeds:
+            # Collection viewers follow the most recently started seed, not
+            # the best-performing seed. Resolve again on every refresh.
+            return load_run(max(seeds, key=lambda path: path.stat().st_mtime_ns).parent, evaluations)
+    if (run / "protocol.json").is_file() and not (run / "configuration.json").is_file():
+        if evaluations:
+            raise ValueError("Use five_challenge_report for five-challenge evaluation exports")
+        from chess_app.mcts.five_challenge_live import load_live_run
+        return load_live_run(run)
     sources, warnings = {}, []
 
     def read(path):
@@ -234,7 +245,8 @@ def load_run(run: Path, evaluations=()):
 
 
 def dashboard_html(data):
-    template = Path(__file__).with_name("training_dashboard.html").read_text(encoding="utf-8")
+    name = "five_challenge_dashboard.html" if data.get("run_type") == "five_challenge" else "training_dashboard.html"
+    template = Path(__file__).with_name(name).read_text(encoding="utf-8")
     payload = json.dumps(data, allow_nan=False).replace("<", "\\u003c")
     return template.replace("__TRAINING_DATA__", payload)
 
@@ -398,10 +410,12 @@ def _draw_panel(ax, name, data):
 
 
 def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
+    data = load_run(run, evaluations)
+    if data.get("run_type") == "five_challenge":
+        raise ValueError("Export these figures with python -m chess_app.mcts.five_challenge_report --run RUN --output NEW_DIRECTORY")
     matplotlib = plotting_available()
     import matplotlib.pyplot as plt
 
-    data = load_run(run, evaluations)
     if not data["iterations"]:
         raise ValueError("No completed iteration reports available yet")
     output = Path(output)

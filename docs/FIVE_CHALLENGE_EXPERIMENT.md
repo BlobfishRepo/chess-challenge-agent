@@ -259,6 +259,45 @@ layouts are discovered automatically.
 
 ## Watch progress and retrieve results
 
+### Live dashboard on your PC
+
+The reporting server supports the five-challenge `protocol.json` / `step-NNNN.json`
+format. Pulling this viewer update does not require restarting the training job.
+In a **second remote terminal on the host you will forward** (for example ilab4):
+
+```bash
+cd ~/chess-challenge-agent
+git pull --ff-only origin mcts-remote-training
+source "$HOME/chess-five-gpu-env-20261119/bin/activate"
+
+# Pick the newest GPU run; verify the printed path is your current job.
+RUN_DIR=$(ls -td artifacts/mcts/five-challenge-gpu-* | head -n 1)
+printf 'Watching: %s\n' "$RUN_DIR"
+python -B -m chess_app.mcts.reporting --run "$RUN_DIR" --serve --port 8765
+```
+
+Pass the collection directory to follow the most recently started seed
+automatically. Pass its `seed-2026111801` subdirectory to pin that seed instead.
+The viewer needs no GPU allocation, Torch or plotting libraries; it only reads
+small JSON reports. Newest partially written reports are retried on refresh.
+Graphs poll every 15 seconds and advance after each completed optimization round.
+During a ten-game self-play round the curves wait for its round report; the job
+log still shows each game as it finishes. Final comparisons appear after evaluation.
+
+Forward remote port 8765 in VS Code's Ports panel, or run this in a separate
+terminal **on your PC**, using your normal SSH connection options:
+
+```bash
+ssh -N -L 8765:127.0.0.1:8765 jb2154@ilab4.cs.rutgers.edu
+```
+
+Open `http://localhost:8765` on your PC. The viewer binds only to server loopback.
+Ctrl+C stops the viewer or tunnel without stopping the independent Slurm job.
+The live page includes policy loss, fixed training/development witness error,
+five challenge probability curves, witness agreement, search Q, game completion,
+terminal return, phase times and final parent comparisons. Value learning remains
+disabled, and missing returns/Q values are never replaced with zero.
+
 Each optimization round writes a new `step-NNNN.json` and checkpoint. Self-play
 episodes are flushed to `experience.jsonl`. After each seed, final plots are
 exported automatically as PNG, SVG and PDF with CSV data and a readable report:

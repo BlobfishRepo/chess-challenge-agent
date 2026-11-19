@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five-challenge live training</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;color:#203248;background:#f3f5f8;max-width:1250px;margin:auto;padding:25px}h1{margin:0}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0;color:#526579}.grid,.cards{display:grid;gap:16px;margin:20px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(4,1fr)}article,.card{background:white;padding:18px;border:1px solid #dbe2ea;border-radius:10px}.card strong{display:block;font-size:23px}.legend{font-size:12px;display:flex;gap:12px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px}svg{width:100%;height:auto;display:block}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:8px;border-bottom:1px solid #e3e8ee}.scroll{overflow:auto}#status{font-size:13px}li{margin:5px 0}@media(max-width:800px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}body{padding:12px}}
+</style>
+<h1>Five-challenge live training</h1><p id="subtitle"></p><p id="status">Saved snapshot</p>
+<div class="cards" id="cards"></div>
+<div class="grid">
+<article><h2>Policy training loss</h2><div id="loss"></div><p>Cross entropy on proof and completed self-play replay.</p></article>
+<article><h2>Fixed-set policy error</h2><div id="nll"></div><p>Negative log probability of a proven winning move; lower is better.</p></article>
+<article><h2>Learning by challenge</h2><div id="challenge"></div><p>Mean probability assigned to a proven move on the same development positions; this is not win rate.</p></article>
+<article><h2>Proven-move agreement</h2><div id="agreement"></div><p>Top move matches one known winning witness. Other winning moves may exist.</p></article>
+<article><h2>Search Q on fixed development positions</h2><div id="q"></div><p>Selected edge W/N from the root player's perspective. Unvisited edges remain missing; no TD Q-learning.</p></article>
+<article><h2>Self-play completion</h2><div id="completion"></div><p>Attempts per round. Cutoffs are unresolved outcomes.</p></article>
+<article><h2>Self-play terminal returns</h2><div id="returns"></div><p>Round mean for completed games only, from the challenged player's perspective.</p></article>
+<article><h2>Measured phase time</h2><div id="runtime"></div><p>Wall seconds per round; this is not GPU utilization.</p></article>
+</div>
+<article><h2>Final parent comparison</h2><p>Appears after checkpoint selection and final evaluation finish.</p><div id="comparison" class="scroll"></div></article>
+<article style="margin-top:20px"><h2>Five training challenges</h2><div id="rules" class="scroll"></div><ul id="notes"></ul><p id="devices"></p></article>
+<script id="run-data" type="application/json">__TRAINING_DATA__</script>
+<script>
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+const fmt=v=>finite(v)?v.toLocaleString(undefined,{maximumFractionDigits:3}):'—';
+const colors=['#2166ac','#d46a20','#19845e','#8450af','#178c9d'];
+function chart(id,rows,series,unit,bounds=null,xkey='iteration'){
+  const values=series.flatMap(s=>rows.map(r=>r[s.key]).filter(finite));
+  const target=document.getElementById(id);
+  if(!values.length){target.textContent='Not recorded yet';return;}
+  const w=600,h=245,l=62,r=15,t=20,b=45;
+  const xs=rows.map(v=>v[xkey]),xmin=Math.min(...xs),xmax=Math.max(...xs);
+  const ymin=bounds?bounds[0]:Math.min(0,...values),ymax=bounds?bounds[1]:Math.max(...values)*1.08||1;
+  const x=v=>l+(v-xmin)/(xmax-xmin||1)*(w-l-r),y=v=>h-b-(v-ymin)/(ymax-ymin||1)*(h-t-b);
+  let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(unit)}">`;
+  for(let i=0;i<5;i++){const v=ymin+(ymax-ymin)*i/4;svg+=`<line x1="${l}" y1="${y(v)}" x2="${w-r}" y2="${y(v)}" stroke="#e4eaf0"/><text x="${l-7}" y="${y(v)+4}" text-anchor="end" font-size="11">${fmt(v)}</text>`;}
+  for(let i=0;i<4;i++){const v=xmin+(xmax-xmin)*i/3;svg+=`<text x="${x(v)}" y="${h-b+20}" text-anchor="middle" font-size="11">${fmt(v)}</text>`;}
+  for(const s of series){let open=false,path='';for(const row of rows){if(!finite(row[s.key])){open=false;continue;}path+=`${open?'L':'M'}${x(row[xkey])},${y(row[s.key])} `;open=true;svg+=`<circle cx="${x(row[xkey])}" cy="${y(row[s.key])}" r="2.2" fill="${s.color}"/>`;}svg+=`<path d="${path}" fill="none" stroke="${s.color}" stroke-width="2"/>`;}
+  svg+=`<text x="${l}" y="12" font-size="11">${esc(unit)}</text><text x="${w/2}" y="${h-3}" text-anchor="middle" font-size="11">${xkey==='updates'?'Cumulative optimizer updates':'Optimization round'}</text></svg>`;
+  target.innerHTML=svg+'<div class="legend">'+series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join('')+'</div>';
+}
+function table(id,columns,rows){document.getElementById(id).innerHTML=rows.length?'<table><thead><tr>'+columns.map(c=>`<th>${esc(c[0])}</th>`).join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+columns.map(c=>`<td>${esc(row[c[1]]??'—')}</td>`).join('')+'</tr>').join('')+'</tbody></table>':'Not recorded yet';}
+function render(data){
+ const rows=data.iterations,last=rows.at(-1)||{},args=data.arguments,total=(args.epochs||0)+(args.selfplay_iterations||0);
+ const stage=data.finished?'Finished':last.iteration>=total?'Final evaluation':({'proof_distillation':'Proof training','terminal_selfplay':'Self-play'}[last.stage]||'Preparing data');
+ document.getElementById('subtitle').textContent=`${data.run} · seed ${args.seed} · ${stage}`;
+ document.getElementById('cards').innerHTML=[['Rounds saved',`${last.iteration||0} / ${total}`],['Optimizer updates',last.cumulative_updates||0],['Self-play attempts saved',last.cumulative_attempts||0],['Neural inference',data.devices.inference||'Not recorded']].map(([label,value])=>`<div class="card">${esc(label)}<strong>${esc(value)}</strong></div>`).join('');
+ const s=(key,label,i=0)=>({key,label,color:colors[i]});
+ const fixed=[...(data.initial_validation?[{iteration:0,dev_nll:data.initial_validation.witness_nll,dev_agreement:data.initial_validation.witness_agreement}]:[]),...rows];
+ chart('loss',rows,[s('policy_loss','Policy cross entropy')],'Cross entropy (nats)');
+ chart('nll',fixed,[s('train_nll','Training'),s('dev_nll','Development',1)],'Proven-move NLL (nats)');
+ const challenges=data.challenges.map((c,i)=>s(c.name,c.name,i%colors.length));
+ chart('challenge',data.challenge_series,challenges,'Proven-move probability',null,'updates');
+ chart('agreement',fixed,[s('train_agreement','Training'),s('dev_agreement','Development',1)],'Agreement fraction',[0,1]);
+ chart('q',data.q_series,challenges,'Search Q',[-1,1]);
+ chart('completion',rows,[s('completed','Completed'),s('cutoffs','Cutoff',1)],'Game attempts');
+ chart('returns',rows,[s('terminal_return','Completed-game return')],'Mean terminal return',[-1,1]);
+ chart('runtime',rows,[s('selfplay_seconds','Self-play'),s('optimization_seconds','Optimization',1),s('probe_seconds','Probes',2)],'Seconds');
+ table('comparison',[['Policy','policy'],['Games','games'],['Wins','wins'],['Draws','draws'],['Losses','losses'],['Cutoffs','cutoffs']],data.comparisons);
+ table('rules',[['Challenge','name'],['Rule','text']],data.challenges);
+ document.getElementById('notes').innerHTML=[...data.notes,...data.warnings].map(n=>`<li>${esc(n)}</li>`).join('');
+ document.getElementById('devices').textContent=`Optimization: ${data.devices.optimization||args.device}; inference: ${data.devices.inference||'Not recorded'}; tree/rules: CPU; PyTorch: ${data.devices.torch||'Not recorded'}; GPU: ${Object.values(data.devices.gpu_names||{}).join(', ')||'Not recorded'}`;
+}
+render(JSON.parse(document.getElementById('run-data').textContent));
+if(location.protocol.startsWith('http')){document.getElementById('status').textContent='Live · refreshes every 15 seconds';setInterval(async()=>{try{const response=await fetch('/data.json',{cache:'no-store'});if(!response.ok)throw Error();render(await response.json());document.getElementById('status').textContent='Live · refreshed '+new Date().toLocaleTimeString();}catch{document.getElementById('status').textContent='Waiting for complete reports; keeping last display';}},15000);}
+</script>
+</html>
