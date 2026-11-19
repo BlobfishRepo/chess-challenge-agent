@@ -4,7 +4,9 @@ scripts/train_mcts_policy_value_remote.sh text eol=lf
 scripts/train_mcts_heuristic_remote.sh text eol=lf
 scripts/train_mcts_research.sbatch text eol=lf
 scripts/train_mcts_exploration_short.sh text eol=lf
+scripts/train_mcts_five_challenges.sh text eol=lf
 # Preserve checksum-verified bootstrap bytes across Windows/Linux checkouts.
 artifacts/mcts/remote-bootstrap-v1/* -text
+artifacts/mcts/five-challenges-20261118-v1/data-v4/tasks.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # JSON may retain CRLF in the byte-preserved bundle; retain all other checks.
 artifacts/mcts/remote-bootstrap-v1/*.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

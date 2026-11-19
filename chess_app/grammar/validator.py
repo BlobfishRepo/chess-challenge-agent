@@ -59,6 +59,15 @@ def validate_expression(expression: Expression, bindings: dict[str, ValueType] |
     except KeyError as error:
         raise ValidationError(f"unknown function {expression.name!r}") from error
     actual = tuple(validate_expression(argument, bindings) for argument in expression.args)
+    if expression.name in {"MANS", "COUNT_MANS"}:
+        if len(actual) != 2:
+            raise ValidationError(f"{expression.name} expects exactly 2 arguments, got {len(actual)}")
+        if actual[0] != ValueType.PLAYER:
+            raise ValidationError(f"{expression.name} argument 1 expects Player, got {actual[0].value}")
+        if actual[1] not in {ValueType.MAN_TYPE, ValueType.MAN_TYPE_GROUP}:
+            raise ValidationError(
+                f"{expression.name} argument 2 expects ManType or ManTypeGroup, got {actual[1].value}")
+        return spec.return_type
     if (expression.name == "MOD" and len(expression.args) == 2
             and isinstance(expression.args[1], Literal) and expression.args[1].value == 0):
         raise ValidationError("MOD divisor cannot be the literal zero")

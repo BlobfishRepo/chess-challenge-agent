@@ -1,0 +1,3263 @@
+{
+  "schema": "paraphrase-export-v2",
+  "batch_id": "a5be5239350d1043633ffe93bc0087a30b1781dd63522e5dbf3e16ebca0a768e",
+  "examples": [
+    {
+      "example_id": "det:1f11ad7ea4f8b8f43a3b5d6e",
+      "text": "You cannot move a pawn.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))))",
+      "grammar_sha256": "a6170b52ca69910466df0de20bc981ae20cc8dd28102c7eaa897f403eb416e64",
+      "requested_count": 4,
+      "text_sha256": "1479866de83ecc84338679558b970b835f8bf02db0baaa8da59437b65ea00f3f",
+      "template_id": "move_piece",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "PAWN"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000358",
+        "challenge_id": "CH001025",
+        "root_id": "CH001025",
+        "text_sha256": "7d5b907807b8ea5aff89787d9f4f043849a7a078de26172339834e7b20ab9106",
+        "grammar_sha256": "9a5821a97b6b91d3354fc9a951fed4ee9a344f8a465c60c4df319a01aa8d965d"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:0064d20c2055b39670bc9c97",
+      "text": "No rook may be captured.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))",
+      "grammar_sha256": "984e302909e944d9b0fcf2949310d21d5ade00d2276e995f4fe1d61db3236020",
+      "requested_count": 4,
+      "text_sha256": "c0c044fa8ba31459247aa9e98fe0d56219cae861f0ef1085c6aff2496c09d6be",
+      "template_id": "capture_piece",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "ROOK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000565",
+        "challenge_id": "CH000134",
+        "root_id": "CH000134",
+        "text_sha256": "9940d54120b3dc8584f4760d5827d4b70fcf1c2e960f45952dabdda488aca734",
+        "grammar_sha256": "69b4d7801277cd38ea536d80d393b67b22b9721b776070bf3e3b71e66025368e"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:31c86e7d47d54585cbd56d4c",
+      "text": "No piece or pawn may move to rank 2.",
+      "grammar": "CHALLENGE(FORBID(EQ(RANK(TO(T)),2)))",
+      "grammar_sha256": "5828d3cc2fc5de1e18ae678cbebce4a725b95ee42e143fcec3fac5a91a1df1fc",
+      "requested_count": 4,
+      "text_sha256": "817da27d456661a84067d5ce545609179124ea87e201a7e69b451e57b6a5c055",
+      "template_id": "destination_rank",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 2
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:8400773e8ec81fc5a98a575f",
+      "text": "Your opponent cannot move to the a-file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(FILE(TO(T)),A))))",
+      "grammar_sha256": "3949037d5be5872786646bfd515cc505f1be3e95a295e5ac5fa5db82c796384a",
+      "requested_count": 4,
+      "text_sha256": "78ff4fc8315f6903c8cf0215b94510f4bd1bd1d7666032d722e08e50e7db3f5a",
+      "template_id": "destination_file",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "A"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:6d66be9f92f5d5dd9a83c810",
+      "text": "No piece or pawn may move to a dark square.",
+      "grammar": "CHALLENGE(FORBID(EQ(COLOR(TO(T)),DARK)))",
+      "grammar_sha256": "5ae147ce32fd67e39013b161242cb636061916c258d29b512f8b8de1b943fd62",
+      "requested_count": 4,
+      "text_sha256": "50b95e0ca9569985fbffae439f7a28c14081c43d9de6077365c2dee2daf185ab",
+      "template_id": "destination_color",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "DARK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:f4b9caaa723c110822f1250d",
+      "text": "Your opponent cannot move farther than 4 squares, measured by the larger change in rank or file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),4))))",
+      "grammar_sha256": "0e145c89730dd2b7b752497672c13c2cf29ad591f527b5475a726f4723facd06",
+      "requested_count": 4,
+      "text_sha256": "c1e908bf84b0413088cbbac528b6f57d3a65b9f4c7d75c09cb86155de3b56775",
+      "template_id": "distance",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 4
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000601",
+        "challenge_id": "CH000195",
+        "root_id": "CH000195",
+        "text_sha256": "2d0652a178ca0c1db818d31593e27a33feca3edefe65bf1ced97888175749c13",
+        "grammar_sha256": "a11b359ba2a2d4e1b18648f8fc720629226755442f1451c2bbdaf33b839ff724"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:1e94ac86ebe7f2d3090b59b0",
+      "text": "Your opponent must make a capture at least once before the game ends.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T))))",
+      "grammar_sha256": "dc34f083347c456433652212d4b5ae3e0c68897db183bf9a0aa780bc0b255bfb",
+      "requested_count": 4,
+      "text_sha256": "29b6d927a326fbc036cd16b9c12c787498477315859be8f665afb3c946f4fae9",
+      "template_id": "required_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CAPTURE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:832574dcb47e2ac3b457b0eb",
+      "text": "No minor piece may move.",
+      "grammar": "CHALLENGE(FORBID(IN(TYPE(MAN(T)),MINOR)))",
+      "grammar_sha256": "318c2a2e8a15a08dae622dfd395c3d5f4c83a7144c2fc0df8f6dbbf823ae24d4",
+      "requested_count": 4,
+      "text_sha256": "2ffb049835897c4287d1506f022aacdfd09b3499a807703620317c83fa1fea13",
+      "template_id": "move_group",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "MINOR"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:f2b93472b087eb0d6c674826",
+      "text": "Neither player may castle.",
+      "grammar": "CHALLENGE(FORBID(CASTLE(T)))",
+      "grammar_sha256": "9a822d2fe6cf7cf8b3fac4041c4a07738ba3d2f9ed50f6f70793f6db0c7a712c",
+      "requested_count": 4,
+      "text_sha256": "f46a8d9c1d165d91881a753782cc978f444547d30ac2b28d795b7a1ca17736da",
+      "template_id": "forbid_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CASTLE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000349",
+        "challenge_id": "CH001024",
+        "root_id": "CH001024",
+        "text_sha256": "632298ec4fd639d5614719426e3af1c64fa43dbeec8ba2d6ba9ea251f15ef930",
+        "grammar_sha256": "1d232c947fac632eb7aca92258b17a384395be6101a40e51243ed01bed3c0ab4"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:78f1cf78235f85dd69b2157b",
+      "text": "When you win, your opponent has more than 4 rooks on the board.",
+      "grammar": "CHALLENGE(AT_END(GT(COUNT_MANS(OPP,ROOK),4)))",
+      "grammar_sha256": "c1ae84dbc0f0c022cb89c722ccc7ddb29b0fa626c0f13fb544e9025428042cf5",
+      "requested_count": 4,
+      "text_sha256": "dd11bb898b295eaf69e0335d4f11320fab8f636dd898bd3d1e546c34057d4919",
+      "template_id": "end_piece_count",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "ROOK",
+          "GT",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000623",
+        "challenge_id": "CH000217",
+        "root_id": "CH000217",
+        "text_sha256": "0edbc4b981cdc909f4cedc37a7b0b219e59071a55f30a2a189e81b1b6b954bcc",
+        "grammar_sha256": "2a947b2004dae5e6b73d2abd1bab640f3369095c7513363207913b3e7eb6a4be"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e2354082a84b03e810bf92e7",
+      "text": "No player may move a pawn on turn 2 and every 4 turns after that, counting only the moving player's own turns.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),4),2),EQ(TYPE(MAN(T)),PAWN))))",
+      "grammar_sha256": "67899a7ef5947def26883b59294963c209bc7bb22e7d6635a09ad257983fd4fd",
+      "requested_count": 4,
+      "text_sha256": "b0c081dea5fe2dfc7f52637117342bcc511e65a15ed0df79946f0c1cad34badf",
+      "template_id": "periodic_move",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "PAWN",
+          4,
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:25774f3123d34a26d187a949",
+      "text": "When you win, both players together have made at most 4 captures in total.",
+      "grammar": "CHALLENGE(AT_END(LTE(COUNT_EVENTS(CAPTURE(T)),4)))",
+      "grammar_sha256": "c1639eaf618547b7fbce57f15d957aa0ad06db83f31d89b3cd654d3e33498aee",
+      "requested_count": 4,
+      "text_sha256": "632a2d8786574d8a4cf563245c59efc1924cebb9841821ed9f2758bc67a7642d",
+      "template_id": "event_count",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "LTE",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:a22886b691b893bf8cfeabfb",
+      "text": "Within the first 2 moves by either player combined, either player castles at least once.",
+      "grammar": "CHALLENGE(WITHIN(2,CASTLE(T)))",
+      "grammar_sha256": "0471eee8465dba2ce320ddc96429be8a57e49a6fe4a1cbb2fb5a9ba3e781bc86",
+      "requested_count": 4,
+      "text_sha256": "970dc6b5c07c409557ebca6d09a9be33da73afa6badaa23f72ca11f055e39d23",
+      "template_id": "within_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:d8f67c2327a58ed67a49b485",
+      "text": "Before you give check, you make a capture on an earlier move. The later event is not required.",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "ab1edd80ee8d834cc159e2155e2240515c5a2f803dc11d917fa90e4bb6c40d13",
+      "requested_count": 4,
+      "text_sha256": "21c2e579f4f0ef9e70f93e7fd4c4dba9ed7626e2f20f965bf86c1d44c75f3bcd",
+      "template_id": "before_events",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CHECK"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:2bc0200b732ab6aad2cdb42f",
+      "text": "First you castle, then you make a capture on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "a031934026dd615ca3e8a67fb0dad08085aa8b3538114636e82a2331b5d8b748",
+      "requested_count": 4,
+      "text_sha256": "a8a4fe0dffcbe04755a4052234a45e96c761241b29edda3a6e6b5d19d0200773",
+      "template_id": "sequence_events",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CAPTURE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:cf4324307b776d59e8cda37d",
+      "text": "Whenever you castle, you must give check on your next turn; the triggering move does not count.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "2742a7657163e13062897d9e928384282efd41f3a5e36fc834e170de43dc2307",
+      "requested_count": 4,
+      "text_sha256": "ef940d8622a3ec592d4ef40dc77da609057574bbc400b6ca6280fbb0f134cf2c",
+      "template_id": "when_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CHECK",
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000507",
+        "challenge_id": "CH001035",
+        "root_id": "CH001035",
+        "text_sha256": "b340b72ef3377d7df0b9b489dda377504430ef32c2151d7af840a8484a72b2d9",
+        "grammar_sha256": "fa22ea4377ba02eb5322f015fc25c2b88a01524f43f1efbf802fdceecf11088a"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:adb89c0d1fde4410bfc9f54d",
+      "text": "Whenever you give check, you must give check within the next 8 moves by either player combined; the triggering move does not count.",
+      "grammar": "CHALLENGE(WITHIN_AFTER(8,AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "bed9ce17bfa484e08a5250c727852dcc3e555def798d601bb02e965c36524994",
+      "requested_count": 4,
+      "text_sha256": "19ed001071dcdf8466e6a1f53025ad1c3d13da87c92dc56ca454337e91df2119",
+      "template_id": "within_after_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CHECK",
+          8
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:2688d38fa048b7b24ebc7702",
+      "text": "Starting from the first move, divide both players' moves into consecutive groups of 4. In each complete group, either player makes a capture at least once; an incomplete final group is exempt.",
+      "grammar": "CHALLENGE(EACH_BLOCK(4,ACHIEVE(CAPTURE(T))))",
+      "grammar_sha256": "e08da14c6ef2d7de9242b52ef6bae3eeee54cbc3080a3ad13661689135ec01dd",
+      "requested_count": 4,
+      "text_sha256": "ac2388dc3567097bffa1bbc2c27a4676d02eb47f83bce75a00c3a84c8f1f035e",
+      "template_id": "each_block_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:8a140b8d42143fdd4aa27eea",
+      "text": "When you win, every pawn belonging to your side is attacked (also true if there are none).",
+      "grammar": "CHALLENGE(AT_END(FORALL(m,MANS(SELF,PAWN),ATTACKED(m))))",
+      "grammar_sha256": "b126b1451fd92ae7c3c338b1fb2572436ad254385eadd53b5b3e47685183f788",
+      "requested_count": 4,
+      "text_sha256": "d4040f394079b23981d648d4b1ce123e0b181f49f60256ee35944834fe60c9bf",
+      "template_id": "quantified_board",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "PAWN",
+          "FORALL",
+          "ATTACKED"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:37437e8aa811a31972303644",
+      "text": "You cannot capture a major piece.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),MAJOR)))))",
+      "grammar_sha256": "1cf8df6b95fa59f572990dd2932335c67cd2c58b1c9fe0b653dadec2f96d6064",
+      "requested_count": 4,
+      "text_sha256": "a23137e64f63f317b3b3ee4195d7a671a1c93c2ff39ce0f37ffe2dcc138765fc",
+      "template_id": "capture_group",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "MAJOR"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000519",
+        "challenge_id": "CH000091",
+        "root_id": "CH000091",
+        "text_sha256": "8b94f77a83d602e3d5b14dfda1cf1957e58b38e8edb6373d30725f96387df748",
+        "grammar_sha256": "298430f0fc027346b8670aac90746d3fe9ad9d7bba101dacac839ae03028b939"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:9f7d43612cb15b5d4ae861a4",
+      "text": "Win on a turn of yours numbered more than 5, counting only your own turns.",
+      "grammar": "CHALLENGE(AT_END(GT(PLAYER_TURN_NUMBER(T),5)))",
+      "grammar_sha256": "eea885fb5aac9500d62d454b3d04abf5b0a16e9e3e0a8110b936de8c35891626",
+      "requested_count": 4,
+      "text_sha256": "3b79180d311a61da5ef00687f42a8681920b3630184112ffe3615ccdd6776f08",
+      "template_id": "end_turn_number",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "GT",
+          5
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:a5c3683bdb9b4f27f6e8b46b",
+      "text": "No rook can move.",
+      "grammar": "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),ROOK)))",
+      "grammar_sha256": "d968c7c7011cb5c5c5ed1cbe40474416b679d423af2e7fdb573ae6483a367eca",
+      "requested_count": 4,
+      "text_sha256": "2026e9af2f05233778097aba9e03de78d3258b4f94a42eb3214f7c38f4f6d8c2",
+      "template_id": "move_piece",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "ROOK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000546",
+        "challenge_id": "CH000094",
+        "root_id": "CH000094",
+        "text_sha256": "e43d7067eb439da9a90da642edf66ba36a049e387f24cfa8b23b7c6bc4023c7b",
+        "grammar_sha256": "8dd49d6a523a86352e04c9b6873fd5766680bb428a15e2ea7908a4c9cf699de9"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:623c0028c2195944a61d2048",
+      "text": "You cannot capture a queen.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "grammar_sha256": "a38ece0fa792403206fc193da71814b07372f4727b988ee89d26bf1e189d4553",
+      "requested_count": 4,
+      "text_sha256": "e9307e46ad8cfcab308e0d2a0d6b124185a075e72cb3306f45258fc7760219cf",
+      "template_id": "capture_piece",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "QUEEN"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000545",
+        "challenge_id": "CH000089",
+        "root_id": "CH000089",
+        "text_sha256": "2688bbd9bfcbd703a628e32b17c365a77b244014563181243f48c4c25a764361",
+        "grammar_sha256": "ec67348812070782b1ce5f32016cca9b3b53c670eea2af0b0b22a6c6d4790a06"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:731e251357dcd4db9bba36f7",
+      "text": "Your opponent cannot move to rank 1.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),1))))",
+      "grammar_sha256": "60366f1a8d6c399faeaa8761e229bbd151c3c5fd63c54e6bf9775bd51716962d",
+      "requested_count": 4,
+      "text_sha256": "1b5e0c788cffaec835d397f9385e8223f3fa49a925e5c8cdd17cab6d9e939982",
+      "template_id": "destination_rank",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 1
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:9b9574756727decf4f7b85f2",
+      "text": "You cannot move to the d-file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(FILE(TO(T)),D))))",
+      "grammar_sha256": "569a2885d29636c1d4bb0787718d8867268b9646cb8d53cdb123806174a7072c",
+      "requested_count": 4,
+      "text_sha256": "bbb73461c3df4b24319e30732e1eb3975156e63c325ebf81ca8135ca76af2d00",
+      "template_id": "destination_file",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "D"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:9aa1808e9a135686ae9fb3d3",
+      "text": "Your opponent cannot move to a dark square.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(COLOR(TO(T)),DARK))))",
+      "grammar_sha256": "a7586d7c56944345d2ee0fcff9f7cbbc2d8646646b4ac9aff7bb6575d87922aa",
+      "requested_count": 4,
+      "text_sha256": "3264f702bdf630dd9f7e4e904299b691b3cf9e076644fd0beb1d20963ec1b378",
+      "template_id": "destination_color",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "DARK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:ebf1b38f746790a682d6dec7",
+      "text": "You cannot move farther than 2 squares, measured by the larger change in rank or file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),2))))",
+      "grammar_sha256": "17b95f91890f8ff409d8a3353d0be36908f868f5566f795199905f2df9526bfe",
+      "requested_count": 4,
+      "text_sha256": "4f7f98b8c93f2f68ab6939229d6cfc1084c68b96118ccbf419dc6ef762d70287",
+      "template_id": "distance",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 2
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000601",
+        "challenge_id": "CH000195",
+        "root_id": "CH000195",
+        "text_sha256": "2d0652a178ca0c1db818d31593e27a33feca3edefe65bf1ced97888175749c13",
+        "grammar_sha256": "a11b359ba2a2d4e1b18648f8fc720629226755442f1451c2bbdaf33b839ff724"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:04402ffdaed816a3526b1caa",
+      "text": "You must make a capture at least once before the game ends.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "0e62f4e2fff25f553cbc3c7e8d096b1a24e75b843c250fe5468de9f940c0ffe1",
+      "requested_count": 4,
+      "text_sha256": "6eb89ffabc68359c2b17905dcbf6b4097147d4150039c0a2325a576c0092c0dc",
+      "template_id": "required_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CAPTURE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:28c37cd34aa9dfb2c4b08bf8",
+      "text": "Your opponent cannot move a major piece.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MAJOR))))",
+      "grammar_sha256": "86e934651bd727b370036c29dca48359fcfa53200bfe79ab0b01aff32b6ecb30",
+      "requested_count": 4,
+      "text_sha256": "b9e79fe91f97a8394187cbdbe94b5b1d020b239c5dde6267b3d06374a110ebf7",
+      "template_id": "move_group",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "MAJOR"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:06f2478d32a1fa5694c6cc7a",
+      "text": "Your opponent cannot make a capture.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T))))",
+      "grammar_sha256": "3736946291982a3529bc3fae59e219577fe8b6ec91078ce755f273653f074591",
+      "requested_count": 4,
+      "text_sha256": "f65e9b8798dcdbeee6f5c1eb31fa8315aed5038a82cce86a3ffa6bb5cfc2e554",
+      "template_id": "forbid_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CAPTURE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000364",
+        "challenge_id": "CH001026",
+        "root_id": "CH001026",
+        "text_sha256": "a7c71e4e7b7352f0cd07cae8692ba2e23e39240e31609122946580831d198cce",
+        "grammar_sha256": "61e1cd408101ccb915c67f5421acc0025c5d07bd1e53dd77e690a83b1ecb7e68"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e58566ba9563be6a869793d6",
+      "text": "When you win, you have at least 2 rooks on the board.",
+      "grammar": "CHALLENGE(AT_END(GTE(COUNT_MANS(SELF,ROOK),2)))",
+      "grammar_sha256": "16927a5f5c4d903500c8fa6a0b1a77f8a752bb5832809eb5472b8c2b7e52a2a5",
+      "requested_count": 4,
+      "text_sha256": "55e1333c8c5218b370570396073c7021a712b5ba4b8688bb130d2bdd3f54bc6e",
+      "template_id": "end_piece_count",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "ROOK",
+          "GTE",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000631",
+        "challenge_id": "CH000183-0001",
+        "root_id": "CH000183",
+        "text_sha256": "f389f0bdb6a3b8899c1ba5a233f69f780d005f450fc2eabb14064d33c1b20932",
+        "grammar_sha256": "8a7592225c850adc33d11654f32ff32b2a4f96b7110824bf1c4feb60a4003c86"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:33320f53a37a6bd769c73c61",
+      "text": "You cannot move a bishop on turn 1 and every 4 turns after that, counting only the moving player's own turns.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),4),1),EQ(TYPE(MAN(T)),BISHOP)))))",
+      "grammar_sha256": "3ee14c0aaa88aca29b6f45868c59966d0f622c5c85616794e4dfc69c89dd3a8a",
+      "requested_count": 4,
+      "text_sha256": "9b289a4e6ec65f56c4d3a220254aa5dc4f50eed53ed4599949a7deec1a916422",
+      "template_id": "periodic_move",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "BISHOP",
+          4,
+          1
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e7addeddf120184b14a33889",
+      "text": "When you win, your opponent has made at most 1 castling move in total.",
+      "grammar": "CHALLENGE(AT_END(LTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CASTLE(T))),1)))",
+      "grammar_sha256": "a749d4670989bdc7d7b34ea25edef7fbe80910c8521beba4db2c275e022c25c9",
+      "requested_count": 4,
+      "text_sha256": "fdecbb08fd4e8ad0a404731d26b0fd29d69d300e72d594205af6a8279fdbb229",
+      "template_id": "event_count",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "LTE",
+          1
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:62c015beaa9f640b5dd21b7f",
+      "text": "Within the first 2 moves by either player combined, your opponent castles at least once.",
+      "grammar": "CHALLENGE(WITHIN(2,AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "grammar_sha256": "5056b94f5a3f2a8cb1f665242b59466e1b256fa5f92f3640044abdf0ca584639",
+      "requested_count": 4,
+      "text_sha256": "43c4b0f77776d68e78cd0df2672dd714920ef4626902a9283e42b8fbaa30a1b9",
+      "template_id": "within_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:95a2009f5f74d375e45a3ee5",
+      "text": "Before your opponent makes a capture, your opponent castles on an earlier move. The later event is not required.",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CAPTURE(T))))",
+      "grammar_sha256": "18dcb282b511358f76771e0280017a3b920a4eb31266af4a838d3a35667f9795",
+      "requested_count": 4,
+      "text_sha256": "932137aab92d872c46bd7164dc590b7611bfaf301759da05904d5606cd011032",
+      "template_id": "before_events",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CAPTURE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:9af89cbba2891bf4338b0852",
+      "text": "First your opponent makes a capture, then your opponent castles on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CAPTURE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "grammar_sha256": "a43986b33b349c33ee71b32ea9368a2c6451a31f26fd238a8a4cfa40824a067e",
+      "requested_count": 4,
+      "text_sha256": "97de19978b2fe4d1e980ed373e70aa7a9b0ba2f6b28cc2ecbd87ea221b7f582e",
+      "template_id": "sequence_events",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CASTLE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:01fbe8cec97e019244012e81",
+      "text": "Whenever either player makes a capture, you must give check on your next turn; the triggering move does not count.",
+      "grammar": "CHALLENGE(WHEN(CAPTURE(T),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "b4e8398034474c1b5238af1c993ad9041818419950b842b3f3f15d0fa03deea4",
+      "requested_count": 4,
+      "text_sha256": "cc0d2890f81a3655555382a7b059890efad137f5b35ed6466d49e6423260f92f",
+      "template_id": "when_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CHECK",
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000507",
+        "challenge_id": "CH001035",
+        "root_id": "CH001035",
+        "text_sha256": "b340b72ef3377d7df0b9b489dda377504430ef32c2151d7af840a8484a72b2d9",
+        "grammar_sha256": "fa22ea4377ba02eb5322f015fc25c2b88a01524f43f1efbf802fdceecf11088a"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:869e93262dc159dd890cbe73",
+      "text": "Whenever either player makes a capture, you must give check within the next 2 moves by either player combined; the triggering move does not count.",
+      "grammar": "CHALLENGE(WITHIN_AFTER(2,CAPTURE(T),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "9b2f8f0ef4b69b14993682d3462de0c623c5dc19de9a2152078b53d5485970de",
+      "requested_count": 4,
+      "text_sha256": "6e619b013702250f2be57b935869edf9d8002e777c7efc7076b6da6754f66a7e",
+      "template_id": "within_after_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CHECK",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:f07575581254a04d967432fa",
+      "text": "Starting from the first move, divide both players' moves into consecutive groups of 4. In each complete group, your opponent gives check at least once; an incomplete final group is exempt.",
+      "grammar": "CHALLENGE(EACH_BLOCK(4,ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T)))))",
+      "grammar_sha256": "c7cab364d65912080a3ab9e195ea8bda0a5ee276765a2ff4eb36247059ea1500",
+      "requested_count": 4,
+      "text_sha256": "0e2f4f02934b0080878dafdcdc052eefc2e66fbcf5573cfa8a3bb371c55e571e",
+      "template_id": "each_block_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:62584922bf46c4ff38d32aee",
+      "text": "When you win, at least one of your opponent's kings is attacked.",
+      "grammar": "CHALLENGE(AT_END(EXISTS(m,MANS(OPP,KING),ATTACKED(m))))",
+      "grammar_sha256": "554fa3cd3a182571d46ddcc82261701491ac817491e72354367c6312bea9a8d5",
+      "requested_count": 4,
+      "text_sha256": "4895f5cff74c126470a81de3b2a32ffb192dbf2c2a75af115ec1998d65569bc0",
+      "template_id": "quantified_board",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "KING",
+          "EXISTS",
+          "ATTACKED"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:2ddb7b64bbefea4180036a97",
+      "text": "Your opponent cannot capture a piece or pawn.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),ALL)))))",
+      "grammar_sha256": "66766d199c4a928f7cff958f9494ad740de5d67b0002d4dee13d8dfe4e8e0d5a",
+      "requested_count": 4,
+      "text_sha256": "44ce00cea297e380e26e5e5f1ae20f37d190fea79c3b368313e43e2d1c65d530",
+      "template_id": "capture_group",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "ALL"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "approved_variant",
+      "source": {
+        "annotation_id": "AN000519",
+        "challenge_id": "CH000091",
+        "root_id": "CH000091",
+        "text_sha256": "8b94f77a83d602e3d5b14dfda1cf1957e58b38e8edb6373d30725f96387df748",
+        "grammar_sha256": "298430f0fc027346b8670aac90746d3fe9ad9d7bba101dacac839ae03028b939"
+      },
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:7af31163d0ba4be08c9f2aa5",
+      "text": "Win on a turn of yours numbered at least 100, counting only your own turns.",
+      "grammar": "CHALLENGE(AT_END(GTE(PLAYER_TURN_NUMBER(T),100)))",
+      "grammar_sha256": "79eb6c857f5709e6f61e722a44fe4bb989adee77e0265e9125d4e324d5aaaf5d",
+      "requested_count": 4,
+      "text_sha256": "4b9b43435de39d0a4666ef917becf8e2b1e81eba5bcba06079a3fd57312403f7",
+      "template_id": "end_turn_number",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "GTE",
+          100
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:56f9d1f620c3889b7ab86f3b",
+      "text": "Your opponent cannot move a bishop.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))",
+      "grammar_sha256": "611134f76b8e54353eaccc8b5b9df08de9d5b6c04580080ab53f4e2bbea57161",
+      "requested_count": 4,
+      "text_sha256": "286e7546a37cbd8bf7d2632a76c36aa0d2e01afa7c9f4d775883657f90a209ec",
+      "template_id": "move_piece",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "BISHOP"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:cb68ee20aa44da4427571406",
+      "text": "Your opponent cannot capture a rook.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "grammar_sha256": "9b516d3dcabf12926ec51dddbfe0dfb77caff2e5114d39e5300c63e4b9a312a7",
+      "requested_count": 4,
+      "text_sha256": "ff300754d0e0b3e5c577e440dfa5644f651e0740ca7fca512bd2983b3a6eab94",
+      "template_id": "capture_piece",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "ROOK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:c266875ace7352aa3b18abe9",
+      "text": "You cannot move to rank 4.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),4))))",
+      "grammar_sha256": "59657235d60b8aeef7cd94e20ca5cfec2ee22c35e0c895dc6e6b83da7415cee3",
+      "requested_count": 4,
+      "text_sha256": "e99bbbffae5659a51b9b51a33311d44dcfbe9b15c0f4f3efe06d163c78a54581",
+      "template_id": "destination_rank",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 4
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:5b6aed7824074949b4687f79",
+      "text": "No piece or pawn may move to the c-file.",
+      "grammar": "CHALLENGE(FORBID(EQ(FILE(TO(T)),C)))",
+      "grammar_sha256": "4e4101935d18e6b511827c850baa2b18a09f5f3c38adb1bb4222f5fb325245a2",
+      "requested_count": 4,
+      "text_sha256": "634d6bdf60e26dee5f1609c2801ee9bdda5fcb4a5c38903ce6ed24c77d67ae7c",
+      "template_id": "destination_file",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "C"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:0f2855a5112b9816067aaa7f",
+      "text": "You cannot move to a dark square.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(TO(T)),DARK))))",
+      "grammar_sha256": "7d75aef49e4ceaaebf2451cdfc6c87b93ed02376dd8328c2641218ec75b6e230",
+      "requested_count": 4,
+      "text_sha256": "96941d9d6b0a495f81b277a7ee9e6dab4254e8cc9ad424e99370a58880baa1cc",
+      "template_id": "destination_color",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "DARK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:8ed19bdfca1a209a49e84a23",
+      "text": "No piece or pawn may move farther than 4 squares, measured by the larger change in rank or file.",
+      "grammar": "CHALLENGE(FORBID(GT(DISTANCE(FROM(T),TO(T)),4)))",
+      "grammar_sha256": "6dcf1d60eb1df39e75143e1c005f93c4b1c470e64096b1150991cca55c7c8ab1",
+      "requested_count": 4,
+      "text_sha256": "8f93cf3ac56f619f4ca5b53adc6e8b067a7db377ec9301d199400c32431b8fb0",
+      "template_id": "distance",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 4
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:8be858f0d540296d49a7dd50",
+      "text": "You must castle at least once before the game ends.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "grammar_sha256": "d6f5a3c2f437e8e74537ad5ad13ffa03c723d9de4acc1f0f24d9215d07bae0d8",
+      "requested_count": 4,
+      "text_sha256": "4a47f83e209f2b01cdf5aa29fcb811135c70d3ecc115c73c32addd8b19ab57e2",
+      "template_id": "required_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CASTLE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:a705bff877106ddef6941d0d",
+      "text": "You cannot move a major piece.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),MAJOR))))",
+      "grammar_sha256": "5650a8916043be4adb9a2fa84fee03f2153c4a16950221500b4d1341a8af1348",
+      "requested_count": 4,
+      "text_sha256": "bff47d94be7fdb4f34d893f204fa54f90ddfb2caea4ac39f9c3cee00bfe42d8c",
+      "template_id": "move_group",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "MAJOR"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:caa96bc0a0d600ad82f1c8b5",
+      "text": "You cannot make a capture.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "1d232c947fac632eb7aca92258b17a384395be6101a40e51243ed01bed3c0ab4",
+      "requested_count": 4,
+      "text_sha256": "397a8d0adf3fed43292fc0580fc16bb8fc24a7451dc394b805780be4591f2c09",
+      "template_id": "forbid_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CAPTURE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:4f885fb9fb0a13a205f2bea3",
+      "text": "When you win, your opponent has at least 8 rooks on the board.",
+      "grammar": "CHALLENGE(AT_END(GTE(COUNT_MANS(OPP,ROOK),8)))",
+      "grammar_sha256": "fd3f8e132493c5c14b1a7c7ba6e41fcd591f198e58856ece2a8a5e556f57d276",
+      "requested_count": 4,
+      "text_sha256": "d9f7ee39b765278341bdc04c6006d589872abae373a862c7a15695e61c145ee3",
+      "template_id": "end_piece_count",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "ROOK",
+          "GTE",
+          8
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:6944596c51c7b537d2aea763",
+      "text": "Your opponent cannot move a queen on every 3rd turn, counting only the moving player's own turns.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),3),0),EQ(TYPE(MAN(T)),QUEEN)))))",
+      "grammar_sha256": "099aec5bdbaf95e130058892f97fbbc3189894188469e1e70cabb43b4384424c",
+      "requested_count": 4,
+      "text_sha256": "dbd526573d924885625caddc41381fb6fe9e0ec2844334db1a58e044d89b8b25",
+      "template_id": "periodic_move",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "QUEEN",
+          3,
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:c5926574c29eaa1b5f05bec2",
+      "text": "When you win, you have made fewer than 4 castling moves in total.",
+      "grammar": "CHALLENGE(AT_END(LT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CASTLE(T))),4)))",
+      "grammar_sha256": "4bbb93b1d6b46ac2419ca7d868df7377fe7d766314b60760d4a298b8fcc484db",
+      "requested_count": 4,
+      "text_sha256": "a94e926f1ed98ef8c8111e60e64cb01b71002dc8f37dca61ec6bf114415d20e1",
+      "template_id": "event_count",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "LT",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:9e5377bb72e35294d206f5bb",
+      "text": "Within the first 8 moves by either player combined, you make a capture at least once.",
+      "grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "60754c48f5da02ad023dbac7695767f9f9be0ecbcb722ef36031e15ba010f972",
+      "requested_count": 4,
+      "text_sha256": "4a789dbe7404c1fee7d318b8d5f570f07b78687f308d952cec75b0379ed0e359",
+      "template_id": "within_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          8
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:668ea35c222a1bed4efde958",
+      "text": "Before either player gives check, either player makes a capture on an earlier move. The later event is not required.",
+      "grammar": "CHALLENGE(BEFORE(CAPTURE(T),CHECK(T)))",
+      "grammar_sha256": "52832ebe60b0570180d9e2d09027eceb97c2a61da97f48fdd71afd561d1a76c1",
+      "requested_count": 4,
+      "text_sha256": "f5e41f4c643b0448effe74b130e175bc465925d32ab0bd6b27e9d23645bdbafd",
+      "template_id": "before_events",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CHECK"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:d91b6364f8b864659773ea23",
+      "text": "First either player castles, then either player makes a capture on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored.",
+      "grammar": "CHALLENGE(SEQUENCE(CASTLE(T),CAPTURE(T)))",
+      "grammar_sha256": "81862b5ce73c40797acbd7d4acf23e7cb7387d7b49ece6b5d64206c495747639",
+      "requested_count": 4,
+      "text_sha256": "351ac59870274c44374a51802c581c677b9ffdd3acbc98f31ed6ff53cb8ce2e8",
+      "template_id": "sequence_events",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CAPTURE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:4e3d2b4becfe6cbb12d62203",
+      "text": "Whenever your opponent castles, you must castle on your next turn; the triggering move does not count.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "grammar_sha256": "8ad72b499eb1b96f3b1ca24370eba4d9b0ad8d306089421c84a6699eff2a83d1",
+      "requested_count": 4,
+      "text_sha256": "12e84f35bbeb44f0c9ebeb3b1cdb55b6ee9f7ced36b35b5bac50886c9ffa35ef",
+      "template_id": "when_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CASTLE",
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:54eba0470873beea77b91833",
+      "text": "Whenever your opponent gives check, you must make a capture within the next 2 moves by either player combined; the triggering move does not count.",
+      "grammar": "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "d9febe9eb4e1b9818f762a26c87de239f2cc42529035870eabe6cd2d3db18170",
+      "requested_count": 4,
+      "text_sha256": "6b4e5bf363bc3b2f96745c504e258d67c125d9644e3f51adf90fef74fc026fdc",
+      "template_id": "within_after_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CAPTURE",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:ece51dd63dc3261301485621",
+      "text": "Starting from the first move, divide both players' moves into consecutive groups of 20. In each complete group, you make a capture at least once; an incomplete final group is exempt.",
+      "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))",
+      "grammar_sha256": "e723f99afb4dc260352e8808cfd051ba3610a5343da854cced1fe3127461b54b",
+      "requested_count": 4,
+      "text_sha256": "fc4d69feacedb8be09dc79d503ac1c888b2ad547cefc6fd40b9eeb3bf7641531",
+      "template_id": "each_block_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          20
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:437c65d73fae90b4cfddae29",
+      "text": "When you win, every bishop belonging to your side is defended (also true if there are none).",
+      "grammar": "CHALLENGE(AT_END(FORALL(m,MANS(SELF,BISHOP),DEFENDED(m))))",
+      "grammar_sha256": "6d5b91d9eb9527deb1eb1cac87d145000041896544c42f28d171cbd85738336d",
+      "requested_count": 4,
+      "text_sha256": "371b0070c1946ea3ea349f7b0cbfbeff5a4aa4212b09ac94a4223301e73ab03e",
+      "template_id": "quantified_board",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "BISHOP",
+          "FORALL",
+          "DEFENDED"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:6742932db9a14d9e20cab803",
+      "text": "No minor piece may be captured.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),MINOR))))",
+      "grammar_sha256": "79e69bae4ff26ce8114ebaadc946361805c40935c070c96df30ee433a9051cac",
+      "requested_count": 4,
+      "text_sha256": "99027f2fa0ebf4aab8dfef1b4492919ac138b5daa073151f0146ee83935f2d3e",
+      "template_id": "capture_group",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "MINOR"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:5ced6a57831c70b3473b6902",
+      "text": "Win on a turn of yours numbered exactly 20, counting only your own turns.",
+      "grammar": "CHALLENGE(AT_END(EQ(PLAYER_TURN_NUMBER(T),20)))",
+      "grammar_sha256": "bbb2994b6fe14387ab3268a3fd01fbc2de6bebbbc8af8c1abfbd32b75fef4a36",
+      "requested_count": 4,
+      "text_sha256": "8db4e9f286f7b7cb6ec86e08f5e404d74d152433f15373b0d3a8630f849546ea",
+      "template_id": "end_turn_number",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "EQ",
+          20
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:043f8d7a8e103bb784f24d58",
+      "text": "You cannot move a queen.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+      "grammar_sha256": "9a5821a97b6b91d3354fc9a951fed4ee9a344f8a465c60c4df319a01aa8d965d",
+      "requested_count": 4,
+      "text_sha256": "4a66b13b2a0c70ac69fec037e8fff307efa702cd08d7d2c2618386885f142be3",
+      "template_id": "move_piece",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "QUEEN"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:21cdaad440269d0a83640665",
+      "text": "You cannot capture a bishop.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "grammar_sha256": "12a68a7250d57c0ecba5d54dffe59546b4c08e0457f2e98871a97e7e7528c697",
+      "requested_count": 4,
+      "text_sha256": "a179312b7265e33660dd496041a3a345657e52e4f406474cce9ccbb53393194b",
+      "template_id": "capture_piece",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "BISHOP"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:008ba5874a5f813a1b02f211",
+      "text": "No piece or pawn may move to rank 3.",
+      "grammar": "CHALLENGE(FORBID(EQ(RANK(TO(T)),3)))",
+      "grammar_sha256": "6a8b456ce576218135c73e42ed271822710e08a9da994bbf6950fa342151a5dd",
+      "requested_count": 4,
+      "text_sha256": "ebe271f7363743b5768f29478e549efc9a51713d31aecfd760b3cf90a6daf372",
+      "template_id": "destination_rank",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 3
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:2f10110a7a72ed0a83948e21",
+      "text": "Your opponent cannot move to the g-file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(FILE(TO(T)),G))))",
+      "grammar_sha256": "efafd80fe783e6908aecc042c5ab43d7982ec788f3672ed5c55244038c70f032",
+      "requested_count": 4,
+      "text_sha256": "01360009eb367bacf558fcd35fa695e0b9d29d2222048377d09f079d9b14ef57",
+      "template_id": "destination_file",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "G"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:29f64eee013ea517ec3b0496",
+      "text": "You cannot move to a light square.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(TO(T)),LIGHT))))",
+      "grammar_sha256": "4477f6ed511469109b6e7a9bb59be810596e90abae8f6e4f515e91208fdc7bc2",
+      "requested_count": 4,
+      "text_sha256": "a36c0275ea33732763414dd82fc4e4549ec63ffcf5152bab348f350d6312431c",
+      "template_id": "destination_color",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "LIGHT"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:5ef0b0d4870b9f8b50ae58b9",
+      "text": "You cannot move farther than 1 square, measured by the larger change in rank or file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "grammar_sha256": "a11b359ba2a2d4e1b18648f8fc720629226755442f1451c2bbdaf33b839ff724",
+      "requested_count": 4,
+      "text_sha256": "c51bdbfedc078f4a97a874f309909101ce3a73deda0f9ee928606249d97c27df",
+      "template_id": "distance",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 1
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e4d6306817365b1183849621",
+      "text": "Your opponent must castle at least once before the game ends.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "grammar_sha256": "d068eb399ff99118309ec44b279960c450c17b4e31e792538aa36accb7054c30",
+      "requested_count": 4,
+      "text_sha256": "2948ad7cbdb4c1c213265f9fef080d267da964029b48709cfb77032d4486755f",
+      "template_id": "required_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CASTLE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:b182ce30e6ca901e74fa9462",
+      "text": "Your opponent cannot move a piece or pawn.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),ALL))))",
+      "grammar_sha256": "eadfa2a185a97e03a0ef9a390bc21f6b111aef698ca87a72a9cb6aac51952d18",
+      "requested_count": 4,
+      "text_sha256": "673585e61fa8f5223c993156f0c6f5775d18b6c872d7a9ac16ab64224e278683",
+      "template_id": "move_group",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "ALL"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:f2393ec806fa2f655404a30f",
+      "text": "Your opponent cannot castle.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "grammar_sha256": "c55bcd0b6cedd992ebefb76ff3d7a573324051fd5265ca403f093d85af15165e",
+      "requested_count": 4,
+      "text_sha256": "177d2e69a2a64aaa95e1a2d0af8a0290c3c4bea3c4cba784c7748f5b58e49829",
+      "template_id": "forbid_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CASTLE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:c78767ec7cf2cee661d46452",
+      "text": "When you win, you have fewer than 8 bishops on the board.",
+      "grammar": "CHALLENGE(AT_END(LT(COUNT_MANS(SELF,BISHOP),8)))",
+      "grammar_sha256": "71bc68c304dff9c85d3ab23af4ac49758542743bbb78bfc36e03ac9d27cd19f1",
+      "requested_count": 4,
+      "text_sha256": "23479780fc889de8d2158a13cc6490b1b5341b63b88606f5b744b905ace57c99",
+      "template_id": "end_piece_count",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "BISHOP",
+          "LT",
+          8
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:5208de9f00fdf014d1f7babf",
+      "text": "You cannot move a pawn on every 2nd turn, counting only the moving player's own turns.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),EQ(TYPE(MAN(T)),PAWN)))))",
+      "grammar_sha256": "0d123f69a315fcda6df4d5858a273fc87d025e556d0289c8b0c8d72843105bb5",
+      "requested_count": 4,
+      "text_sha256": "ed99c53d3203edaa1cc3661afaa32132b0be9a32196b053f500b895c4d0311c0",
+      "template_id": "periodic_move",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "PAWN",
+          2,
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:04b6118d4fdb25644e04d433",
+      "text": "When you win, both players together have made more than 2 castling moves in total.",
+      "grammar": "CHALLENGE(AT_END(GT(COUNT_EVENTS(CASTLE(T)),2)))",
+      "grammar_sha256": "c8bf666ab1b12f7c56f445376e4cd6e575116c453c030719e3c5f87c8f8d5404",
+      "requested_count": 4,
+      "text_sha256": "5c61a3548f0e08679e7bcb83b554d9617b8d4978e9b05a6065b44f2ffe5d86f3",
+      "template_id": "event_count",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "GT",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:42ce5712db8fb30ce63b3351",
+      "text": "Within the first 2 moves by either player combined, your opponent gives check at least once.",
+      "grammar": "CHALLENGE(WITHIN(2,AND(EQ(ACTOR(T),OPP),CHECK(T))))",
+      "grammar_sha256": "b71ed8531efc0aa0977c174eb6fd2c2eb7664ffeb9e32c14df2633e51da9a653",
+      "requested_count": 4,
+      "text_sha256": "e08febfa6567f466b92d8cddd9f35806ca3ca34e5ad1f24f6d372bab1877b1f2",
+      "template_id": "within_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:80c8f5dab723d1b5b7486ddd",
+      "text": "Before you give check, you castle on an earlier move. The later event is not required.",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "381535abb83e311d0d735b4183f843c63ce8acee506b8b69afdcd683dee9de3d",
+      "requested_count": 4,
+      "text_sha256": "33389cc7480e9aec917e64800cbaa953bf2301009ad53d80f326232af8c84447",
+      "template_id": "before_events",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CHECK"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:aa8e35bdc3d9def624829c8a",
+      "text": "First you make a capture, then you castle on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "grammar_sha256": "d59993415458fbbfbee6e1828dfc05af3a545eeeeac750b90da2582dea98a3c1",
+      "requested_count": 4,
+      "text_sha256": "ed8daad167faf14ff952eeee97edd19ede9a3bad0dba7c812009e07aed53dcad",
+      "template_id": "sequence_events",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CASTLE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:1002999af20e411dcbcc854b",
+      "text": "Whenever you give check, you must castle on your next turn; the triggering move does not count.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "grammar_sha256": "bf85c912905888393b0652a90b197b688af5568b221f142c5a91b776fc635168",
+      "requested_count": 4,
+      "text_sha256": "b937e7ce52bc696de85d8f949e15e2884c4d4c2fd511191b7d9b6d2a1875c48d",
+      "template_id": "when_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CASTLE",
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:c4d4ef532645632a188b215a",
+      "text": "Whenever you castle, you must make a capture within the next 4 moves by either player combined; the triggering move does not count.",
+      "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "aaa9fc52263bb0d176768eb71cceea9561dd54afc9c0b7d9d3a953e681935f2f",
+      "requested_count": 4,
+      "text_sha256": "7be067ec63d3a7f00066e507c53cbb0e9430f9430232112da1bb9e8af4aa0dfe",
+      "template_id": "within_after_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CAPTURE",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:12698e502db2e08448425cc8",
+      "text": "Starting from the first move, divide both players' moves into consecutive groups of 10. In each complete group, your opponent castles at least once; an incomplete final group is exempt.",
+      "grammar": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))",
+      "grammar_sha256": "bbc7572d06da0516c2d71973f6b270dc81397c0151aa674aa15dc9cc619ba5e6",
+      "requested_count": 4,
+      "text_sha256": "952c4a51a81edd87468d92547554342a9ba1ae83af85d1a25dadb65d7badf659",
+      "template_id": "each_block_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          10
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:4fb77f1e6c99b808916d769f",
+      "text": "When you win, every pawn belonging to your opponent's side is defended (also true if there are none).",
+      "grammar": "CHALLENGE(AT_END(FORALL(m,MANS(OPP,PAWN),DEFENDED(m))))",
+      "grammar_sha256": "1f55deeca01bad5eeaa3e21cb8662d05ff6d8dfca0910dacf6d2d57a8e0d5046",
+      "requested_count": 4,
+      "text_sha256": "86867be516479f4ff66fb486a4c8503e2ac534a4c24b3eddc14136b2dc5b771f",
+      "template_id": "quantified_board",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "PAWN",
+          "FORALL",
+          "DEFENDED"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:88b63513bbd7aee5bbd6500d",
+      "text": "Your opponent cannot capture a major piece.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),MAJOR)))))",
+      "grammar_sha256": "8afb8f22ec99a8a91235797e27b67f92bfabf719ac6ecbebf559efac39429453",
+      "requested_count": 4,
+      "text_sha256": "169720a78f9f3c243ea3d2b6762cd679946bb16b6d6171a6ca4fde5f7d2b42f6",
+      "template_id": "capture_group",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "MAJOR"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:4d0f39ec353050d02d058cca",
+      "text": "Win on a turn of yours numbered more than 10, counting only your own turns.",
+      "grammar": "CHALLENGE(AT_END(GT(PLAYER_TURN_NUMBER(T),10)))",
+      "grammar_sha256": "4f668c36841157532c0401ecb452fa224e9db9448a0f80b5b028a7fe8139fc53",
+      "requested_count": 4,
+      "text_sha256": "0316cfa419273b8afd2807b457961215f4651f02636517a6d3c36c9ba986c8f8",
+      "template_id": "end_turn_number",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "GT",
+          10
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:c6cda7ee16a28546db62c095",
+      "text": "No bishop can move.",
+      "grammar": "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))",
+      "grammar_sha256": "8dd49d6a523a86352e04c9b6873fd5766680bb428a15e2ea7908a4c9cf699de9",
+      "requested_count": 4,
+      "text_sha256": "3797f7c0314596c6449b87f93ec3910cbec968c7a65d770a0377b028a3c3b030",
+      "template_id": "move_piece",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "BISHOP"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:d2fc39c2670df00da33b5d87",
+      "text": "No knight may be captured.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))",
+      "grammar_sha256": "60fc303af11031fe7a4e2b9c9068ed397f80613ae0ba922c0baa4695f60d8a59",
+      "requested_count": 4,
+      "text_sha256": "ee775ae242754344a46533c0e1e2485f7fab1c92526ac0975e678a6587a3840c",
+      "template_id": "capture_piece",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "KNIGHT"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:8a091d0a122405c81fadc0b9",
+      "text": "Your opponent cannot move to rank 5.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),5))))",
+      "grammar_sha256": "86e1b4ac8b54d8aeb79f09768e1bd37f381610a3b7093e9a523ba590e1767f27",
+      "requested_count": 4,
+      "text_sha256": "03b48feb148a0f59f5de46e1a27f0a973d66af05e3d1451f88a611f5aedcf1dd",
+      "template_id": "destination_rank",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 5
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:98124efe6d60ffdb2304b190",
+      "text": "You cannot move to the a-file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(FILE(TO(T)),A))))",
+      "grammar_sha256": "3b98d031e13b96d824771bc10ff8a9e7ce8cdaf4bcc6af6485cd309f0b40d33a",
+      "requested_count": 4,
+      "text_sha256": "8b96959d722b31fae04cc2008342a668aa9cfa7af1e74075770873eb8fb1899f",
+      "template_id": "destination_file",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "A"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e67d36dae6b3b53b2a9bff0c",
+      "text": "No piece or pawn may move to a light square.",
+      "grammar": "CHALLENGE(FORBID(EQ(COLOR(TO(T)),LIGHT)))",
+      "grammar_sha256": "6cc0849593bc129d6faa097c1dc2e11227d503a56ed65c1596b9b4419be3408d",
+      "requested_count": 4,
+      "text_sha256": "064684234353f79ebd2911e924825459ba8e8eef7782a3061fe0c282ad1d4587",
+      "template_id": "destination_color",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "LIGHT"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:93450ae3f41585daccdaea95",
+      "text": "Your opponent cannot move farther than 1 square, measured by the larger change in rank or file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "grammar_sha256": "389439c75bcf6b94564a62e93b4a0d023043bd557e6ce3645553d500a993d930",
+      "requested_count": 4,
+      "text_sha256": "1d62e586e8e683fd1bcc534a7d5b251178df376d9f019db3b4cf84812e33bf52",
+      "template_id": "distance",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 1
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:642d70b5ec26bc1feb7b2713",
+      "text": "You must give check at least once before the game ends.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "1e11bf7b8bd03df1ede64bfc2b088934f1ce01153f5a10227ae6c53dce63d2b3",
+      "requested_count": 4,
+      "text_sha256": "f454df8858c59f53584c3c27428f40b65335cfbc2e3697ce03477c32c3364848",
+      "template_id": "required_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CHECK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:d20a1bd128963cc0dcf125de",
+      "text": "No major piece may move.",
+      "grammar": "CHALLENGE(FORBID(IN(TYPE(MAN(T)),MAJOR)))",
+      "grammar_sha256": "88aeeda9a45f2b11feb18abfb9517bd82ae21471319bfc02e6fc7fcb4c754797",
+      "requested_count": 4,
+      "text_sha256": "bdbcabecf0798671ecc9f0c8093cb4d510f2f4801e491906443be285c1379c98",
+      "template_id": "move_group",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "MAJOR"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:2f838c76c09f60c3abda633d",
+      "text": "You cannot give check.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "0470a112f63fdbea7bed9db186e9cf2741243c72da17227e280595b66f01b717",
+      "requested_count": 4,
+      "text_sha256": "fb633c6a188f95ce048f89f3e9bc2467a00901b8e403cbc01d19001a3c664c40",
+      "template_id": "forbid_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CHECK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:aeea09c6e373dcc2332b4e64",
+      "text": "When you win, your opponent has at most 8 pawns on the board.",
+      "grammar": "CHALLENGE(AT_END(LTE(COUNT_MANS(OPP,PAWN),8)))",
+      "grammar_sha256": "d80ccc62e27866102d942cb4d03caf3bb89c111e8426f9e986a27dd6116fb3c7",
+      "requested_count": 4,
+      "text_sha256": "90db3f61626e6258d83b5537817c97338965f8051e9b00d2c0e09f1bb23401f1",
+      "template_id": "end_piece_count",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "PAWN",
+          "LTE",
+          8
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:c26f83a8e7ed7499bf9d6bbb",
+      "text": "No player may move a queen on turn 3 and every 4 turns after that, counting only the moving player's own turns.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),4),3),EQ(TYPE(MAN(T)),QUEEN))))",
+      "grammar_sha256": "2871c49048b057ffd6c6c8236aa1f9aac01e88bae137f6ecfd575e0446c31388",
+      "requested_count": 4,
+      "text_sha256": "8f64e7cc0ffa2fa30e6ccf73e9b8c2cd0227ea67866803bb1d7a25fb5a66cf19",
+      "template_id": "periodic_move",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "QUEEN",
+          4,
+          3
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:70f2047413a9cdbf13d92ef8",
+      "text": "When you win, you have made exactly 4 captures in total.",
+      "grammar": "CHALLENGE(AT_END(EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T))),4)))",
+      "grammar_sha256": "704537c87fe43b407cfa79906b2cae0a58f8a93ad4384222f70b297f2bb07855",
+      "requested_count": 4,
+      "text_sha256": "2d886aac72162c4448b692ac9ebddf7330b429cedca51c2784482b9352d298d4",
+      "template_id": "event_count",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "EQ",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:2a74845b9f5e56c2ccde9531",
+      "text": "Within the first 2 moves by either player combined, either player makes a capture at least once.",
+      "grammar": "CHALLENGE(WITHIN(2,CAPTURE(T)))",
+      "grammar_sha256": "ba3dfecb10534341e91ace6252b1c9cd5c500e94334c8ab09513245c4bd752f7",
+      "requested_count": 4,
+      "text_sha256": "6630dcd6c5c4b41463c212065e2f48cc607bd5326614ec515e9c9ce5df538d37",
+      "template_id": "within_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:4d0e324f93918afe6323b235",
+      "text": "Before either player castles, either player makes a capture on an earlier move. The later event is not required.",
+      "grammar": "CHALLENGE(BEFORE(CAPTURE(T),CASTLE(T)))",
+      "grammar_sha256": "89a9e5cd517606945110cb8741040a021183e10a19f89802c1f1e8fff12f7449",
+      "requested_count": 4,
+      "text_sha256": "03ef246526e24f60d78f530be30f26821dd60c1b3df76fbbc5526433970b404a",
+      "template_id": "before_events",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CASTLE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:ad0d3f87432853e5f7c93886",
+      "text": "First your opponent castles, then your opponent gives check on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CHECK(T))))",
+      "grammar_sha256": "35b079b62e2009eb736fe9b640b5930d6e7852300efc3627a59a4c682539cfaa",
+      "requested_count": 4,
+      "text_sha256": "35d9284db8ed1eabf02e4dfa3f314b5cbe4ff7da36c3b512051673d56ed2456c",
+      "template_id": "sequence_events",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CHECK"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:b06b1ebfe6489b978291db74",
+      "text": "Whenever your opponent gives check, you must castle on your next turn; the triggering move does not count.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "grammar_sha256": "ce535ce157b6a58d0a418b1b77885036d5e3ebbd7db60b5e5f72e6522488de4d",
+      "requested_count": 4,
+      "text_sha256": "e6eac7c120c7cead834eb1e2d9590f044a06af7a295157b5e77d4daff67f277b",
+      "template_id": "when_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CASTLE",
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:3cbeeaf1a22e39fc5f14264a",
+      "text": "Whenever either player gives check, you must give check within the next 8 moves by either player combined; the triggering move does not count.",
+      "grammar": "CHALLENGE(WITHIN_AFTER(8,CHECK(T),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "1583ce931f3a0ec49292bbe0676a7c3a793154578a34bef5f23389521a27a78c",
+      "requested_count": 4,
+      "text_sha256": "43fdec97ad17df52a174e13e0e15cff5788e0dbe05477bc0b3902c56dfbbb96f",
+      "template_id": "within_after_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CHECK",
+          8
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:9866dce7db678dc75faf6936",
+      "text": "Starting from the first move, divide both players' moves into consecutive groups of 2. In each complete group, you make a capture at least once; an incomplete final group is exempt.",
+      "grammar": "CHALLENGE(EACH_BLOCK(2,ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))",
+      "grammar_sha256": "d82851ef82d06af47f66425a1b51686708580bd4c6ab20a6a0c734024ebceb53",
+      "requested_count": 4,
+      "text_sha256": "50aabfe222ddbce1e7f9ef73dbafbedcef305e91611f04c8b7da3258e3b439c9",
+      "template_id": "each_block_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:46eaeaf96dccf9ae22688885",
+      "text": "When you win, at least one of your kings is attacked.",
+      "grammar": "CHALLENGE(AT_END(EXISTS(m,MANS(SELF,KING),ATTACKED(m))))",
+      "grammar_sha256": "4329d90762985d810ca5cfa83d0656af83c7e179f58889a34ffbec461f6fd223",
+      "requested_count": 4,
+      "text_sha256": "519bdd10cfabbec9fcaf0637e9c9de36bb2a1c6877f51f32d58a2eda9237e893",
+      "template_id": "quantified_board",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "KING",
+          "EXISTS",
+          "ATTACKED"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:bde17d9aba6c709a8ff88672",
+      "text": "No piece or pawn may be captured.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),ALL))))",
+      "grammar_sha256": "17388691f98a8cd18f0c9b6a605d9d69ee100f427c59a1c2d6945df494d626e4",
+      "requested_count": 4,
+      "text_sha256": "4ec86a4d314ab5d8145c430e6864cd1b4a6171920ad7a419c05efc254a7851b2",
+      "template_id": "capture_group",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "ALL"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:9db9a922831821b49f216efa",
+      "text": "Win on a turn of yours numbered more than 2, counting only your own turns.",
+      "grammar": "CHALLENGE(AT_END(GT(PLAYER_TURN_NUMBER(T),2)))",
+      "grammar_sha256": "8474e5027c2a35679b3e1e66d6169bea817ef34db7bb159789b116a1dca5a3cb",
+      "requested_count": 4,
+      "text_sha256": "ff9b1f05b30cd8cee43df4f09170ed6446a864716f3d844c88064dc3fcb05661",
+      "template_id": "end_turn_number",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "GT",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:a2bdcd4f7f4a2b8ada9b6fb8",
+      "text": "Your opponent cannot move a queen.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN))))",
+      "grammar_sha256": "04f483f4fe859bb8d903b04f0a07dab2bdfba47f708b4ea8928856e5bac92e06",
+      "requested_count": 4,
+      "text_sha256": "eaf4a16e7c95a1aefa299cae309e54b7ce4c4304f0054b9f905dfea5c76b1795",
+      "template_id": "move_piece",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "QUEEN"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:661a35035dc72b92a9ce8ea9",
+      "text": "Your opponent cannot capture a queen.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "grammar_sha256": "53f1b1a37e0a71ac3054e358dcb9f771e09a19388f50f3c53e73cd20f90d9d37",
+      "requested_count": 4,
+      "text_sha256": "68a99fe1e329c9e4f9079b2f571d7274a54b4c009e95d0276f3abbf688ab1080",
+      "template_id": "capture_piece",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "QUEEN"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:9fe1702810fca9c35f1cd2c2",
+      "text": "You cannot move to rank 7.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),7))))",
+      "grammar_sha256": "0621543b65c407790b535bbb51649caec911e4324bb56b081c8332f6fa9ef87c",
+      "requested_count": 4,
+      "text_sha256": "172ad12516dc2ba661b36665b8b6b7c1ffc7ee3d6c52503e816c7cc93df4e498",
+      "template_id": "destination_rank",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 7
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e9e607cd9fed15aeca92a848",
+      "text": "No piece or pawn may move to the e-file.",
+      "grammar": "CHALLENGE(FORBID(EQ(FILE(TO(T)),E)))",
+      "grammar_sha256": "7cc88a2fbb5aca6739e431a59a740f3d246c3b8ff4f11e071f194eda4f38c743",
+      "requested_count": 4,
+      "text_sha256": "5170ea6ca6593688a7016bed72a4efee52bf8b601cfb44bf9b33391c1791b6a2",
+      "template_id": "destination_file",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "E"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:688ec83a420f8f41a66cac83",
+      "text": "Your opponent cannot move to a light square.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(COLOR(TO(T)),LIGHT))))",
+      "grammar_sha256": "251af94309b8a0955cf1f8b9160676e36498fb28266500e7d1f3819f68adabb2",
+      "requested_count": 4,
+      "text_sha256": "d4652bb26017c40191871b880472a0223308cf2bf0a294a60acf5c053311750c",
+      "template_id": "destination_color",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "LIGHT"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:92fc6a1eb165b720cfa06f9a",
+      "text": "No piece or pawn may move farther than 1 square, measured by the larger change in rank or file.",
+      "grammar": "CHALLENGE(FORBID(GT(DISTANCE(FROM(T),TO(T)),1)))",
+      "grammar_sha256": "8aa3a52f6bf287368d837e0c34f88c2f63a6109dc9632215bb98d47efd476123",
+      "requested_count": 4,
+      "text_sha256": "3d2761a1e1c107ccb0bd18ca1e4547fc75d0a82a99869aa57e04837f4a57e878",
+      "template_id": "distance",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 1
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e1a802fb9464f98cdf4b6f4f",
+      "text": "Your opponent must give check at least once before the game ends.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))",
+      "grammar_sha256": "4f76f970491f10f68986c4c465f3bf5e727fc692d03179c135037f93fdfccd0e",
+      "requested_count": 4,
+      "text_sha256": "d7b30dfcb0589939155e97065011ec29b3cc3893c8fa31649acd414ccb031e74",
+      "template_id": "required_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CHECK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:57a240950c788b0e37002f32",
+      "text": "You cannot move a non-pawn piece.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))))",
+      "grammar_sha256": "26ef6cf292d85e3bfc011f1816f1f270462ab3094fb82b8dd0155e255af52e6f",
+      "requested_count": 4,
+      "text_sha256": "099ad7a78ae5d3ad2e7cd000a2be3d127000b1b7aeca84e84987c3576009840a",
+      "template_id": "move_group",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "PIECE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:70cbc7aa9691133abcefa3d4",
+      "text": "Neither player may give check.",
+      "grammar": "CHALLENGE(FORBID(CHECK(T)))",
+      "grammar_sha256": "72986129d6ff4792efa843eb0da5087264da782acb04b58b9fe0555af8b24607",
+      "requested_count": 4,
+      "text_sha256": "ee1f1b813c3bb444034eb470189fefe7575d661864aa79a0c993aacb01d0b3e6",
+      "template_id": "forbid_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CHECK"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:f63e5dda1cabc07d072dafeb",
+      "text": "When you win, you have at most 1 pawn on the board.",
+      "grammar": "CHALLENGE(AT_END(LTE(COUNT_MANS(SELF,PAWN),1)))",
+      "grammar_sha256": "fcb52417880982b70f83db6056f9925b98bbb1502a2a278623399a5e0d0353a4",
+      "requested_count": 4,
+      "text_sha256": "b74fe7bdf8742bcc97f9adce0e9ea2837d514e422d72f2f93cd528513eca592d",
+      "template_id": "end_piece_count",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "PAWN",
+          "LTE",
+          1
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:b0acc07fa1a48b68ed5cf38a",
+      "text": "Your opponent cannot move a pawn on turn 1 and every 2 turns after that, counting only the moving player's own turns.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),EQ(TYPE(MAN(T)),PAWN)))))",
+      "grammar_sha256": "d36e5196f39dfc524798621b1976829eab120230e55c4172a7e5c19817bdd242",
+      "requested_count": 4,
+      "text_sha256": "65a8f4fb684fdd2b0e64a7fbd0795f0b167bbad4a91acd61ed8c3289f00fb24a",
+      "template_id": "periodic_move",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "PAWN",
+          2,
+          1
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e471f5b5e69c71554cca98ec",
+      "text": "When you win, your opponent has made at least 2 captures in total.",
+      "grammar": "CHALLENGE(AT_END(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),2)))",
+      "grammar_sha256": "e6dcf8f0a505320093c52709ca3082fc4be1a6aee08cc013857e0f99945fec2e",
+      "requested_count": 4,
+      "text_sha256": "7870a3101b16494a6a8fddf4b77e1aa9391b3a9fbf802d2a446e9dd72a7cfc0e",
+      "template_id": "event_count",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "GTE",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:7fe1bb77230ee47831e3bafb",
+      "text": "Within the first 4 moves by either player combined, you give check at least once.",
+      "grammar": "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "ff957ad572f1f27619c5a1ebe8ca5d6328faf18dcc189db44023a851e2ab82ac",
+      "requested_count": 4,
+      "text_sha256": "289ed9110388ea913d7a51e8370ddff31af49074788236f3d5400a320a38d25e",
+      "template_id": "within_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:b7970d88e9291f1b7d7a9a03",
+      "text": "Before your opponent castles, your opponent gives check on an earlier move. The later event is not required.",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "grammar_sha256": "8a30e70112ae4bd6bfb27a6833184331856f4b3171db9c2ca82923656e04e8bb",
+      "requested_count": 4,
+      "text_sha256": "5f0a94bb0191e261e76f0d830e2d43cb1efdd08e5771f7a473be70fc49c23bf3",
+      "template_id": "before_events",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CASTLE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:33b745ad387b575f861e998c",
+      "text": "First either player makes a capture, then either player gives check on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored.",
+      "grammar": "CHALLENGE(SEQUENCE(CAPTURE(T),CHECK(T)))",
+      "grammar_sha256": "30b82714c8a4ebf04418b0fc8f3e2a70edfbc84facb2907f21372ce82905256d",
+      "requested_count": 4,
+      "text_sha256": "b21c0a5d70958a2674eb08d4c30ac87391864aea491b69b61227a337c0aef32b",
+      "template_id": "sequence_events",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CHECK"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e3de09d1c97febcb5e355158",
+      "text": "Whenever either player makes a capture, you must castle on your next turn; the triggering move does not count.",
+      "grammar": "CHALLENGE(WHEN(CAPTURE(T),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "grammar_sha256": "0d8326015aae645db6d44efde951631b7fd95295b19fc3027e086cc4be8f731c",
+      "requested_count": 4,
+      "text_sha256": "1b83a41a5d22f30b3ea7d8f41c2e3f4c1e169d47ce7f482013f989f15fb828f0",
+      "template_id": "when_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CASTLE",
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:b567601ac47427bbef64eea5",
+      "text": "Whenever your opponent castles, you must make a capture within the next 2 moves by either player combined; the triggering move does not count.",
+      "grammar": "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "aceecf76ad96abd2825921e8203a94002fb64fbfccc9270782d997588549e92a",
+      "requested_count": 4,
+      "text_sha256": "b264823e1d0b7abfde93c6bdbefcee00fff5f8c50e2d43fb131525b6e9ea9a6d",
+      "template_id": "within_after_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "CAPTURE",
+          2
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:d1e278b77b95e8a475537b45",
+      "text": "Starting from the first move, divide both players' moves into consecutive groups of 4. In each complete group, either player gives check at least once; an incomplete final group is exempt.",
+      "grammar": "CHALLENGE(EACH_BLOCK(4,ACHIEVE(CHECK(T))))",
+      "grammar_sha256": "a9942ec4d17240ef85fac1ac7e637f4aa1c80802fb39ec51377e25093e4f3784",
+      "requested_count": 4,
+      "text_sha256": "c52100d2da10ac7bc691a43b004b223ea6b9045525addecfb02fcbe1b5c3fecf",
+      "template_id": "each_block_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:beb8ea583bd77851c2f1b194",
+      "text": "When you win, every knight belonging to your opponent's side is attacked (also true if there are none).",
+      "grammar": "CHALLENGE(AT_END(FORALL(m,MANS(OPP,KNIGHT),ATTACKED(m))))",
+      "grammar_sha256": "75124efb188e3f046aa9fa352366f5a5d64443291584fe29888f77f9d59769f2",
+      "requested_count": 4,
+      "text_sha256": "2c35abad60a6b9ba7c1dc9be448f5f1ba43b604483aea261f9f08badcd68600e",
+      "template_id": "quantified_board",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "KNIGHT",
+          "FORALL",
+          "ATTACKED"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:5ce89ee16defbb6b52179c05",
+      "text": "You cannot capture a non-pawn piece.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))",
+      "grammar_sha256": "4ef516805f99b8b03784bf4f1dd13aa219fc34ee3ad32c3715af1603166e3c36",
+      "requested_count": 4,
+      "text_sha256": "80f4572f805399403e359e4ce893bc8d430898f7239b28bd73829dc67a58548f",
+      "template_id": "capture_group",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "PIECE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:82eaf2d689776e1ec5cd9df3",
+      "text": "Win on a turn of yours numbered less than 20, counting only your own turns.",
+      "grammar": "CHALLENGE(AT_END(LT(PLAYER_TURN_NUMBER(T),20)))",
+      "grammar_sha256": "a4ca37d678b6f34a87ac0ce1ea2cf5d5daa3287f767da3c14fece1613a79ce0b",
+      "requested_count": 4,
+      "text_sha256": "37ff575cb25afc367b8e00f049838fd805ab540ac60088302937034d65e77490",
+      "template_id": "end_turn_number",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "LT",
+          20
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:0a7c3082de21347a2a74bc84",
+      "text": "Your opponent cannot move a king.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))))",
+      "grammar_sha256": "e450f2b3bd0421d1971001891ae0f7e3c9e5d93cf5d8614700670f1d9c913541",
+      "requested_count": 4,
+      "text_sha256": "adf0bad0797cd90ea204dbca566e185aea2bb1e9534aa0960ce82b4783a89f97",
+      "template_id": "move_piece",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "KING"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:f4bb5fb5dfd6041725cf5d4c",
+      "text": "You cannot capture a knight.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "grammar_sha256": "68a8e78e87e0b4d1c53f6d097fd01aa293feaa9c4079d3aaf272b5586879fc17",
+      "requested_count": 4,
+      "text_sha256": "ba55a31500c163300e1d4f7ef6e60d6f4e7c6ce41b1962f51ae01ff8496c0dbe",
+      "template_id": "capture_piece",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "KNIGHT"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:1d100a1e8ebc67e0ac1908a0",
+      "text": "No piece or pawn may move to rank 5.",
+      "grammar": "CHALLENGE(FORBID(EQ(RANK(TO(T)),5)))",
+      "grammar_sha256": "c8f1d039f6bfe2af330e325a84eaedf24043a06ceed0c55c600f7aa20888b668",
+      "requested_count": 4,
+      "text_sha256": "0594035a8fc4b35d8ea692652bee086718d782267bbf0a8851198a4ad1764bd5",
+      "template_id": "destination_rank",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 5
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:6e009969a1db2d7d91834aec",
+      "text": "Your opponent cannot move to the b-file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(FILE(TO(T)),B))))",
+      "grammar_sha256": "d7c136be908aed06783d667cf3a4b73af2f4d71469b5a6b034bee7a62047ac7e",
+      "requested_count": 4,
+      "text_sha256": "8732ec7877c030bc21d5ae81aee1d0f1dc3d8a7f5e6d9e2c4bd1ee69e5b5f056",
+      "template_id": "destination_file",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "B"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:ca3a8cf2c9111856b92fea72",
+      "text": "No piece or pawn may move farther than 2 squares, measured by the larger change in rank or file.",
+      "grammar": "CHALLENGE(FORBID(GT(DISTANCE(FROM(T),TO(T)),2)))",
+      "grammar_sha256": "f0b535575bf16f0504147eb1d3a1602aba28ceae78331542f0a620cf3ef408fa",
+      "requested_count": 4,
+      "text_sha256": "6d6cdfd627569762ffd9e056067b1e33334af9db086e28a804bc80be13bc73f1",
+      "template_id": "distance",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": 2
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:3345d63a2467bc09574ab836",
+      "text": "No piece or pawn may move.",
+      "grammar": "CHALLENGE(FORBID(IN(TYPE(MAN(T)),ALL)))",
+      "grammar_sha256": "8edd672148b068098f18f4e18f20937594103a4f3c2eae6b06423af3bf17c0df",
+      "requested_count": 4,
+      "text_sha256": "0b8ec748c9dabea420e93ad01764bf47705037ce5abd707ca9151a5be8a0a2e7",
+      "template_id": "move_group",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "ALL"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:e957ae1b69b4ee53c43ead77",
+      "text": "No captures are allowed.",
+      "grammar": "CHALLENGE(FORBID(CAPTURE(T)))",
+      "grammar_sha256": "c1a09aa18b235ec6c5151c81e50ba84fbbd9469a4e4440be386567a0f4ab077f",
+      "requested_count": 4,
+      "text_sha256": "5ae41edf0404059f924b9a3a0aaad6e943129fea71a712cad9400a7beeb6b2b3",
+      "template_id": "forbid_event",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "CAPTURE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:efbb4f23284225183d0c8392",
+      "text": "When you win, your opponent has exactly 8 knights on the board.",
+      "grammar": "CHALLENGE(AT_END(EQ(COUNT_MANS(OPP,KNIGHT),8)))",
+      "grammar_sha256": "b8e22afcb796656c1c2c492bc1df3222b0844b9a6cf2a45a5f72b4d6b71437fb",
+      "requested_count": 4,
+      "text_sha256": "7310207da57682141c5412f2343b83894ad5950389d9c2481f37f5984ed6b49d",
+      "template_id": "end_piece_count",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "KNIGHT",
+          "EQ",
+          8
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:dff013e7efea82db50029fdc",
+      "text": "You cannot move a pawn on turn 1 and every 2 turns after that, counting only the moving player's own turns.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),EQ(TYPE(MAN(T)),PAWN)))))",
+      "grammar_sha256": "880936690eec07d33998a747b9a38397a61dfdbe8c0fef1e66190455848d34fc",
+      "requested_count": 4,
+      "text_sha256": "337682e61a2a80de3468b653da5b1952fdb8ba09a332285fc9269e7641adccc3",
+      "template_id": "periodic_move",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "PAWN",
+          2,
+          1
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:c347586a8a263b7d10028d65",
+      "text": "When you win, both players together have made at most 1 castling move in total.",
+      "grammar": "CHALLENGE(AT_END(LTE(COUNT_EVENTS(CASTLE(T)),1)))",
+      "grammar_sha256": "7cc1c87c52a3b8a8c9645bca54acab84f3f3fdafad57812d8b0b334336d93d3d",
+      "requested_count": 4,
+      "text_sha256": "e09958811c7923c31dff69ced4f5a137fdb237cbfdd164c3be5c9c20bd20ff35",
+      "template_id": "event_count",
+      "scope": "BOTH",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          "LTE",
+          1
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:c77ac1d88490e5c237b25fcf",
+      "text": "Within the first 10 moves by either player combined, your opponent castles at least once.",
+      "grammar": "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "grammar_sha256": "c192623ac8fcc6a68671a17ebe9ce175829ef7ca003629defde7574a06ea238c",
+      "requested_count": 4,
+      "text_sha256": "9c68918a46ff575597e955db692855c14ce4bbf7f85521d947f27ccb08426d89",
+      "template_id": "within_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          10
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:145305ca1a8dd5acae02ad95",
+      "text": "Before you make a capture, you give check on an earlier move. The later event is not required.",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "33d9699e862795dd022743bd6fff4ddf4db00b22ab99832dcb1b6daab7de47ba",
+      "requested_count": 4,
+      "text_sha256": "55a112938b6bdfce6512997314435fa0f1e521a0fcdeba0d2e432a32a22d0df9",
+      "template_id": "before_events",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CAPTURE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:45ba0d37c79fb45082ee79db",
+      "text": "First you give check, then you castle on a later move. The second event cannot occur before or on the first event's move. Both events are required; other moves are ignored.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "grammar_sha256": "938e2248ef730af2e2a03bf1802fc90276fce7eb3ea8c88a06f5f3a5d02b829b",
+      "requested_count": 4,
+      "text_sha256": "2a29c60adf9c0353bc51ed1a88f75b0444bf4500dde4209212d6d4c9bc8cae67",
+      "template_id": "sequence_events",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CASTLE"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:7b7164f65e76e53fecbb2132",
+      "text": "Whenever you make a capture, you must give check on your next turn; the triggering move does not count.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "c579be0f747b0aa2c4dc02c3754d74a0adf59fbbe8d30a6a37830635d8bb0860",
+      "requested_count": 4,
+      "text_sha256": "ba637322262da5b3d55076ffeb98f9dac7d7775f19c38fcbeea4100d9776cb37",
+      "template_id": "when_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CAPTURE",
+          "CHECK",
+          0
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:d0cda9d8480adb67b1331966",
+      "text": "Whenever you give check, you must give check within the next 4 moves by either player combined; the triggering move does not count.",
+      "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "349584f65c36ae7e4aea95a58b48f1fb022cdae5eb6414408d37fa1441ecc37a",
+      "requested_count": 4,
+      "text_sha256": "a055db952cce9419c5953bbe9f50dcd169c958fec4063e0e698a47fb1d71b82e",
+      "template_id": "within_after_event",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CHECK",
+          "CHECK",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:593bb5fa35ebca45c5a16144",
+      "text": "Starting from the first move, divide both players' moves into consecutive groups of 4. In each complete group, your opponent castles at least once; an incomplete final group is exempt.",
+      "grammar": "CHALLENGE(EACH_BLOCK(4,ACHIEVE(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))",
+      "grammar_sha256": "c27ec43f46a2a8e9d081b47e3ed4466d81b0e26fa9cca9eecd746edf3006bf42",
+      "requested_count": 4,
+      "text_sha256": "c5ef1474005afc0f2a354d23c7a36397e596f0b026fde21766df514ac013f176",
+      "template_id": "each_block_event",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "CASTLE",
+          4
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:bbda58c3c543898d6102e191",
+      "text": "When you win, every rook belonging to your side is defended (also true if there are none).",
+      "grammar": "CHALLENGE(AT_END(FORALL(m,MANS(SELF,ROOK),DEFENDED(m))))",
+      "grammar_sha256": "fb0511c74f37704c92ae7c07b5e72a8e3ab65e8c25bda16fe3c081c7d34de8a8",
+      "requested_count": 4,
+      "text_sha256": "b981149567ceffad65e0da4213cec6a2d9d5f57fec2f39a43bf3a7e779c33613",
+      "template_id": "quantified_board",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "ROOK",
+          "FORALL",
+          "DEFENDED"
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:b42568b87fcb1484cee343f0",
+      "text": "Your opponent cannot capture a non-pawn piece.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE)))))",
+      "grammar_sha256": "d611ade6aa9f7740f095dddc36d65a1d087856293cbf10fdae126017d225824e",
+      "requested_count": 4,
+      "text_sha256": "60f7ae20116bdb04e760f8c38f6a929fe7b01a620564213a16dd7e988dc549c7",
+      "template_id": "capture_group",
+      "scope": "OPP",
+      "template_version": "1.0",
+      "parameters": {
+        "value": "PIECE"
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    },
+    {
+      "example_id": "det:5820880d3f4cb674c8a14d2e",
+      "text": "Win on a turn of yours numbered exactly 5, counting only your own turns.",
+      "grammar": "CHALLENGE(AT_END(EQ(PLAYER_TURN_NUMBER(T),5)))",
+      "grammar_sha256": "12596a9983779562e0a6f684785c3ed19660868e5ae49a89ef44300aa4b8975b",
+      "requested_count": 4,
+      "text_sha256": "cff29fb5e9ddf2ac48f20a0089f1de40e878aca3cf91eea7f1947aaf25495931",
+      "template_id": "end_turn_number",
+      "scope": "SELF",
+      "template_version": "1.0",
+      "parameters": {
+        "value": [
+          "EQ",
+          5
+        ]
+      },
+      "seed": 2026,
+      "generator_version": "1.0",
+      "generation_method": "synthetic_template",
+      "source": null,
+      "parent_example_id": null,
+      "semantic_notes": "Preserve the precise scope and rule; do not change the grammar."
+    }
+  ]
+}

@@ -83,7 +83,9 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
             sample.base_policy, sample.base_value, sample.move_features = knowledge_inputs(game, tuple(result.policy))
         pending.append((sample, state.turn))
         trace.append({"initial_fen": state.initial_fen, "history": list(state.history),
-                      "turn": state.turn, "policy": result.policy, "search_seconds": result.seconds})
+                      "turn": state.turn, "policy": result.policy, "search_seconds": result.seconds,
+                      "root_search_value": result.value,
+                      "selected_search_q": result.diagnostics.get("selected_q")})
         rollout_totals.update({key: value for key, value in result.diagnostics.items() if key != "selected_shaping"})
         outcome = game.submit_move(result.move)
         moves.append(result.move)

@@ -96,7 +96,11 @@ def _evaluate_call(name: str, args: tuple[Any, ...], context: EvaluationContext)
                       "DELTA_FILE", "DELTA_RANK"}
     turn = _turn(args[0], name) if args and name in turn_functions else context
     if name == "ACTOR": return turn.actor
-    if name == "MAN": return turn.board.piece_at(turn.move.from_square)
+    if name == "MAN":
+        piece = turn.board.piece_at(turn.move.from_square)
+        if piece is None or turn.post_board.piece_at(turn.move.to_square) is None:
+            raise EvaluationError("MAN referenced a moving man that does not exist on the post-move board")
+        return ManRef(turn.move.to_square, piece)
     if name == "FROM": return turn.move.from_square
     if name == "TO": return turn.move.to_square
     if name == "CAPTURE": return turn.board.is_capture(turn.move)
@@ -148,8 +152,9 @@ def _evaluate_call(name: str, args: tuple[Any, ...], context: EvaluationContext)
         if right == 0: raise EvaluationError("MOD divisor cannot be zero")
         return left % right
     if name in {"MANS", "COUNT_MANS"}:
+        requested_types = args[1] if isinstance(args[1], frozenset) else frozenset((args[1],))
         men = tuple(ManRef(square, piece) for square, piece in context.post_board.piece_map().items()
-                    if piece.color == args[0] and piece.piece_type == args[1])
+                    if piece.color == args[0] and piece.piece_type in requested_types)
         return len(men) if name == "COUNT_MANS" else men
     if name == "SQUARE": return _require_defined(args[0], name).square
     if name in {"ATTACKED", "DEFENDED"}:

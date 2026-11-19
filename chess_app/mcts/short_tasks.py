@@ -24,7 +24,7 @@ class ShortTask:
         return ChessGame(self.grammar, self.attacker, self.fen)
 
 
-def generate_short_tasks(suite: PositionSuite) -> tuple[ShortTask, ...]:
+def generate_short_tasks(suite: PositionSuite, *, extra_defender: bool = False) -> tuple[ShortTask, ...]:
     """Two-ply forced losses and three-ply mate plans with a four-ply deadline.
 
     Reverse legal king/major-piece moves from training mate positions. Verify
@@ -41,7 +41,7 @@ def generate_short_tasks(suite: PositionSuite) -> tuple[ShortTask, ...]:
         attacker, defender = base.turn, not base.turn
         majors = [square for square, piece in base.piece_map().items()
                   if piece.color == attacker and piece.piece_type in (chess.QUEEN, chess.ROOK)]
-        if len(base.piece_map()) != 3 or len(majors) != 1:
+        if len(base.piece_map()) not in ((3, 4) if extra_defender else (3,)) or len(majors) != 1:
             continue
         destination = base.king(defender)
         for origin in chess.scan_forward(chess.BB_KING_ATTACKS[destination]):

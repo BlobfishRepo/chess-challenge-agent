@@ -135,6 +135,7 @@ class SearchResult:
     simulations: int
     seconds: float
     diagnostics: dict = field(default_factory=dict)
+    action_values: dict[str, float | None] = field(default_factory=dict)
 
 
 class MCTSAgent:
@@ -259,6 +260,10 @@ class MCTSAgent:
         value = sum(edge.value_sum for edge in root.edges.values()) / self.config.simulations
         shaping_by_move = diagnostics.pop("_shaping_by_move", {})
         diagnostics["selected_shaping"] = shaping_by_move.get(move, 0.)
-        result = SearchResult(move, policy, visits, value, self.config.simulations, perf_counter() - started, diagnostics)
+        diagnostics["selected_q"] = root.edges[move].q
+        action_values = {action: edge.q if edge.visits else None
+                         for action, edge in root.edges.items()}
+        result = SearchResult(move, policy, visits, value, self.config.simulations,
+                              perf_counter() - started, diagnostics, action_values)
         self.last_result = result
         return result

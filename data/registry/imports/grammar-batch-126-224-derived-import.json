@@ -1,0 +1,23 @@
+[
+  {
+    "import_id": "grammar-batch-126-224-derived-01",
+    "challenge_id": "CH000183-0001",
+    "text_variant_id": "TV001776",
+    "grammar": "CHALLENGE(AT_END(GTE(COUNT_MANS(SELF,QUEEN),8)))",
+    "notes": "The runtime can count surviving queens but cannot prove eight historical pawn promotions. Explicitly authorized derived interpretation."
+  },
+  {
+    "import_id": "grammar-batch-126-224-derived-02",
+    "challenge_id": "CH000177-0001",
+    "text_variant_id": "TV001777",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(LT(MOD(SUB(PLAYER_TURN_NUMBER(T),1),10),5),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H))),AND(GTE(MOD(SUB(PLAYER_TURN_NUMBER(T),1),10),5),OR(EQ(FILE(FROM(T)),A),EQ(FILE(FROM(T)),B),EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))))",
+    "notes": "The original top/bottom interpretation needs player orientation; this variant fixes absolute left/right halves and exact phase boundaries. Explicitly authorized derived interpretation."
+  },
+  {
+    "import_id": "grammar-batch-126-224-derived-03",
+    "challenge_id": "CH000190-0001",
+    "text_variant_id": "TV001778",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),3),0),DEFINED(PREVIOUS_TURN(T,OPP)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))))))",
+    "notes": "Geometric mirroring is unavailable, but an explicitly type-matching variant is enforceable. Explicitly authorized derived interpretation."
+  }
+]

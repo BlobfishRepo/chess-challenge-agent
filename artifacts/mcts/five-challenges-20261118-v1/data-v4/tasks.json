@@ -1,0 +1,7102 @@
+{
+  "challenges": [
+    {
+      "name": "CH000050",
+      "annotation_id": "AN000503",
+      "text": "If a king moves, you lose. Castling doesn't count.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))",
+      "review_id": "RV000021",
+      "source_reference": {
+        "rough_text_sha256": "db0cfd8494ad0ce61ddd64278376aece3933bb5ddce6fc71ddd7ce97eac91f07",
+        "url": "https://www.youtube.com/watch?v=3_AGsjT_dVI",
+        "video_id": "3_AGsjT_dVI"
+      }
+    },
+    {
+      "name": "CH000003-0001",
+      "annotation_id": "AN000553",
+      "text": "Your pieces cannot land on the a-file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+      "review_id": "RV000003",
+      "source_reference": {
+        "legacy_id": "MO000001"
+      }
+    },
+    {
+      "name": "CH000064",
+      "annotation_id": "AN000515",
+      "text": "On every second move, you must move the same piece, or pawn, you moved on the previous move.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))",
+      "review_id": "RV000029",
+      "source_reference": {
+        "rough_text_sha256": "935aff03ebe1a40ee3d7158867132e3b724c5679dbfd894f1ddf30799b199bc8",
+        "url": "https://www.youtube.com/watch?v=KHQnN7evmgE",
+        "video_id": "KHQnN7evmgE"
+      }
+    },
+    {
+      "name": "CH000060",
+      "annotation_id": "AN000514",
+      "text": "If two consecutive moves of one player are of the same vector, you lose.",
+      "grammar": "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(DELTA_FILE(T),DELTA_FILE(PREVIOUS_TURN(T,ACTOR(T)))),EQ(DELTA_RANK(T),DELTA_RANK(PREVIOUS_TURN(T,ACTOR(T)))))))",
+      "review_id": "RV000026",
+      "source_reference": {
+        "rough_text_sha256": "cb7dab8a0bcaed695150d33f9581a31c7b2e37af3a669ca0b0d7b4a81826d69c",
+        "url": "https://www.youtube.com/watch?v=RUw100VmUh0",
+        "video_id": "RUw100VmUh0"
+      }
+    },
+    {
+      "name": "CH000199",
+      "annotation_id": "AN000605",
+      "text": "Chess, but your pieces, and pawns, are always right. You cannot move them leftward.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(DELTA_FILE(T),0))))",
+      "review_id": "RV000080",
+      "source_reference": {
+        "rough_text_sha256": "844aeb20ee584282b151868660ccfd67e87ffb9ed96eb72caeb467974863876a",
+        "url": "https://www.youtube.com/watch?v=uc4gT029pNA",
+        "video_id": "uc4gT029pNA"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "name": "CH000050-M0054-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/k1K5/8/5nQ1/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/8/8/8/2n5/8/5K2/7k",
+      "split": "train",
+      "winning_move": "g5g1",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "g1a1"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "g1b6"
+          ]
+        },
+        {
+          "reply": "f5d4",
+          "wins": [
+            "g1a1"
+          ]
+        },
+        {
+          "reply": "f5e3",
+          "wins": [
+            "g1a1"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/3N4/7q/8",
+        "1Q6/8/3n4/8/8/8/5K1k/8",
+        "1Q6/8/8/4n3/8/8/5K1k/8",
+        "1Q6/8/8/8/2n5/7k/5K2/8",
+        "1Q6/8/8/8/2n5/8/5K2/7k",
+        "1k6/8/1K6/8/8/3n4/3Q4/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0054-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/k1K5/8/5nQ1/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/8/8/8/2n5/8/5K2/7k",
+      "split": "train",
+      "winning_move": "g5g1",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "g1a1"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "g1b6"
+          ]
+        },
+        {
+          "reply": "f5d4",
+          "wins": [
+            "g1a1"
+          ]
+        },
+        {
+          "reply": "f5e3",
+          "wins": [
+            "g1a1"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/3N4/7q/8",
+        "1Q6/8/3n4/8/8/8/5K1k/8",
+        "1Q6/8/8/4n3/8/8/5K1k/8",
+        "1Q6/8/8/8/2n5/7k/5K2/8",
+        "1Q6/8/8/8/2n5/8/5K2/7k",
+        "1k6/8/1K6/8/8/3n4/3Q4/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0054-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/k1K5/8/5nQ1/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/8/8/8/2n5/8/5K2/7k",
+      "split": "train",
+      "winning_move": "g5g1",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "g1a1"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "g1b6"
+          ]
+        },
+        {
+          "reply": "f5d4",
+          "wins": [
+            "g1a1"
+          ]
+        },
+        {
+          "reply": "f5e3",
+          "wins": [
+            "g1a1"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/3N4/7q/8",
+        "1Q6/8/3n4/8/8/8/5K1k/8",
+        "1Q6/8/8/4n3/8/8/5K1k/8",
+        "1Q6/8/8/8/2n5/7k/5K2/8",
+        "1Q6/8/8/8/2n5/8/5K2/7k",
+        "1k6/8/1K6/8/8/3n4/3Q4/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0298-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "1k6/8/1K6/Q7/8/b7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q3b2/2K5/k7/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a5a7",
+      "proof": [
+        {
+          "reply": "b8c8",
+          "wins": [
+            "a7c7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/B7/8/8",
+        "1Q3b2/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/b7/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0298-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "1k6/8/1K6/Q7/8/b7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q3b2/2K5/k7/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a5a7",
+      "proof": [
+        {
+          "reply": "b8c8",
+          "wins": [
+            "a7c7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/B7/8/8",
+        "1Q3b2/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/b7/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0298-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "1k6/8/1K6/Q7/8/b7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q3b2/2K5/k7/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a5a7",
+      "proof": [
+        {
+          "reply": "b8c8",
+          "wins": [
+            "a7c7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/B7/8/8",
+        "1Q3b2/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/b7/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0298-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "1k6/8/1K6/Q7/8/b7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q3b2/2K5/k7/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a5a7",
+      "proof": [
+        {
+          "reply": "b8c8",
+          "wins": [
+            "a7c7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/B7/8/8",
+        "1Q3b2/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/b7/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M1184-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/8/8/8/K7/2kNq3 b - - 0 1",
+      "attacker": false,
+      "source_group": "4nK1k/8/8/6Q1/8/8/8/8",
+      "split": "train",
+      "winning_move": "e1b4",
+      "proof": [
+        {
+          "reply": "a2a1",
+          "wins": [
+            "b4a5",
+            "b4a4",
+            "b4a3",
+            "b4b1"
+          ]
+        },
+        {
+          "reply": "d1e3",
+          "wins": [
+            "b4a4",
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1c3",
+          "wins": [
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1f2",
+          "wins": [
+            "b4a4",
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1b2",
+          "wins": [
+            "b4b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/3q4/k7/N7/8/8/8/8",
+        "1k6/1n1Q4/K7/8/8/8/8/8",
+        "1k6/3Q4/K1n5/8/8/8/8/8",
+        "1k6/3Q4/K7/8/2n5/8/8/8",
+        "1k6/3Q4/K7/8/8/1n6/8/8",
+        "1k6/8/K7/n7/Q7/8/8/8",
+        "4nK1k/8/8/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1184-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/8/8/K7/2kNq3 b - - 0 1",
+      "attacker": false,
+      "source_group": "4nK1k/8/8/6Q1/8/8/8/8",
+      "split": "train",
+      "winning_move": "e1b4",
+      "proof": [
+        {
+          "reply": "a2a1",
+          "wins": [
+            "b4b1"
+          ]
+        },
+        {
+          "reply": "d1e3",
+          "wins": [
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1c3",
+          "wins": [
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1f2",
+          "wins": [
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1b2",
+          "wins": [
+            "b4b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/3q4/k7/N7/8/8/8/8",
+        "1k6/1n1Q4/K7/8/8/8/8/8",
+        "1k6/3Q4/K1n5/8/8/8/8/8",
+        "1k6/3Q4/K7/8/2n5/8/8/8",
+        "1k6/3Q4/K7/8/8/1n6/8/8",
+        "1k6/8/K7/n7/Q7/8/8/8",
+        "4nK1k/8/8/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M1184-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/8/8/8/K7/2kNq3 b - - 0 1",
+      "attacker": false,
+      "source_group": "4nK1k/8/8/6Q1/8/8/8/8",
+      "split": "train",
+      "winning_move": "e1b4",
+      "proof": [
+        {
+          "reply": "a2a1",
+          "wins": [
+            "b4a5",
+            "b4a4",
+            "b4a3",
+            "b4b1"
+          ]
+        },
+        {
+          "reply": "d1e3",
+          "wins": [
+            "b4a4",
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1c3",
+          "wins": [
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1f2",
+          "wins": [
+            "b4a4",
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1b2",
+          "wins": [
+            "b4b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/3q4/k7/N7/8/8/8/8",
+        "1k6/1n1Q4/K7/8/8/8/8/8",
+        "1k6/3Q4/K1n5/8/8/8/8/8",
+        "1k6/3Q4/K7/8/2n5/8/8/8",
+        "1k6/3Q4/K7/8/8/1n6/8/8",
+        "1k6/8/K7/n7/Q7/8/8/8",
+        "4nK1k/8/8/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M1184-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/8/8/8/K7/2kNq3 b - - 0 1",
+      "attacker": false,
+      "source_group": "4nK1k/8/8/6Q1/8/8/8/8",
+      "split": "train",
+      "winning_move": "e1b4",
+      "proof": [
+        {
+          "reply": "a2a1",
+          "wins": [
+            "b4a5",
+            "b4a4",
+            "b4a3",
+            "b4b1"
+          ]
+        },
+        {
+          "reply": "d1e3",
+          "wins": [
+            "b4a4",
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1c3",
+          "wins": [
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1f2",
+          "wins": [
+            "b4a4",
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1b2",
+          "wins": [
+            "b4b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/3q4/k7/N7/8/8/8/8",
+        "1k6/1n1Q4/K7/8/8/8/8/8",
+        "1k6/3Q4/K1n5/8/8/8/8/8",
+        "1k6/3Q4/K7/8/2n5/8/8/8",
+        "1k6/3Q4/K7/8/8/1n6/8/8",
+        "1k6/8/K7/n7/Q7/8/8/8",
+        "4nK1k/8/8/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M1184-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/8/8/8/K7/2kNq3 b - - 0 1",
+      "attacker": false,
+      "source_group": "4nK1k/8/8/6Q1/8/8/8/8",
+      "split": "train",
+      "winning_move": "e1b4",
+      "proof": [
+        {
+          "reply": "a2a1",
+          "wins": [
+            "b4a5",
+            "b4a4",
+            "b4a3",
+            "b4b1"
+          ]
+        },
+        {
+          "reply": "d1e3",
+          "wins": [
+            "b4a4",
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1c3",
+          "wins": [
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1f2",
+          "wins": [
+            "b4a4",
+            "b4b2"
+          ]
+        },
+        {
+          "reply": "d1b2",
+          "wins": [
+            "b4b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/3q4/k7/N7/8/8/8/8",
+        "1k6/1n1Q4/K7/8/8/8/8/8",
+        "1k6/3Q4/K1n5/8/8/8/8/8",
+        "1k6/3Q4/K7/8/2n5/8/8/8",
+        "1k6/3Q4/K7/8/8/1n6/8/8",
+        "1k6/8/K7/n7/Q7/8/8/8",
+        "4nK1k/8/8/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0314-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "3Q4/k4n2/2K5/8/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/2n5/5KQ1/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "d8b6",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "b6b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/2k5/8/8/1N6/8/8",
+        "1k6/8/2K5/Q7/8/1n6/8/8",
+        "7k/2n5/5KQ1/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0314-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "3Q4/k4n2/2K5/8/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/2n5/5KQ1/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "d8b6",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "b6b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/2k5/8/8/1N6/8/8",
+        "1k6/8/2K5/Q7/8/1n6/8/8",
+        "7k/2n5/5KQ1/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0314-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "3Q4/k4n2/2K5/8/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/2n5/5KQ1/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "d8b6",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "b6b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/2k5/8/8/1N6/8/8",
+        "1k6/8/2K5/Q7/8/1n6/8/8",
+        "7k/2n5/5KQ1/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0314-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "3Q4/k4n2/2K5/8/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/2n5/5KQ1/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "d8b6",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "b6b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/2k5/8/8/1N6/8/8",
+        "1k6/8/2K5/Q7/8/1n6/8/8",
+        "7k/2n5/5KQ1/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0053-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/1b6/3Q4/k1K5/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Qb2/3K4/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "d5b5",
+      "proof": [
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b5b3"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Qb2/3K4/8/8/8/8/8",
+        "3K4/4qB2/3k4/8/8/8/8/8",
+        "3k4/5b2/3K4/4Q3/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0053-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/1b6/3Q4/k1K5/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Qb2/3K4/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "d5b5",
+      "proof": [
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b5b3"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Qb2/3K4/8/8/8/8/8",
+        "3K4/4qB2/3k4/8/8/8/8/8",
+        "3k4/5b2/3K4/4Q3/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0053-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/1b6/3Q4/k1K5/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Qb2/3K4/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "d5b5",
+      "proof": [
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b5b3"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Qb2/3K4/8/8/8/8/8",
+        "3K4/4qB2/3k4/8/8/8/8/8",
+        "3k4/5b2/3K4/4Q3/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0053-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/1b6/3Q4/k1K5/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Qb2/3K4/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "d5b5",
+      "proof": [
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b5b3"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Qb2/3K4/8/8/8/8/8",
+        "3K4/4qB2/3k4/8/8/8/8/8",
+        "3k4/5b2/3K4/4Q3/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M1045-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "3q3B/K1k5/8/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q5b/2K5/k7/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "d8b8",
+      "proof": [
+        {
+          "reply": "a7a6",
+          "wins": [
+            "b8b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/8/8/B7",
+        "1Q5b/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/8/8/b7"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1045-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "3q3B/K1k5/8/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q5b/2K5/k7/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "d8b8",
+      "proof": [
+        {
+          "reply": "a7a6",
+          "wins": [
+            "b8b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/8/8/B7",
+        "1Q5b/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/8/8/b7"
+      ]
+    },
+    {
+      "name": "CH000064-M1045-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "3q3B/K1k5/8/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q5b/2K5/k7/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "d8b8",
+      "proof": [
+        {
+          "reply": "a7a6",
+          "wins": [
+            "b8b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/8/8/B7",
+        "1Q5b/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/8/8/b7"
+      ]
+    },
+    {
+      "name": "CH000060-M1045-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "3q3B/K1k5/8/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q5b/2K5/k7/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "d8b8",
+      "proof": [
+        {
+          "reply": "a7a6",
+          "wins": [
+            "b8b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/8/8/B7",
+        "1Q5b/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/8/8/b7"
+      ]
+    },
+    {
+      "name": "CH000199-M1045-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "3q3B/K1k5/8/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q5b/2K5/k7/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "d8b8",
+      "proof": [
+        {
+          "reply": "a7a6",
+          "wins": [
+            "b8b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/8/8/B7",
+        "1Q5b/2K5/k7/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/8/8/b7"
+      ]
+    },
+    {
+      "name": "CH000050-M0143-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/5K1k/6n1/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/2n5/1K1Q4/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "b1f5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "f5h5"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "f5g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2N5/1k1q4/8/8/8/8/8",
+        "1Q6/8/8/8/8/6n1/5K1k/8",
+        "2k5/2n5/1K1Q4/8/8/8/8/8",
+        "7k/5K2/6n1/5Q2/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0143-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/5K1k/6n1/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/2n5/1K1Q4/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "b1f5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "f5h5"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "f5g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2N5/1k1q4/8/8/8/8/8",
+        "1Q6/8/8/8/8/6n1/5K1k/8",
+        "2k5/2n5/1K1Q4/8/8/8/8/8",
+        "7k/5K2/6n1/5Q2/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0143-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/5K1k/6n1/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/2n5/1K1Q4/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "b1f5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "f5h5"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "f5g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2N5/1k1q4/8/8/8/8/8",
+        "1Q6/8/8/8/8/6n1/5K1k/8",
+        "2k5/2n5/1K1Q4/8/8/8/8/8",
+        "7k/5K2/6n1/5Q2/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0143-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/5K1k/6n1/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/2n5/1K1Q4/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "b1f5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "f5h5"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "f5g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2N5/1k1q4/8/8/8/8/8",
+        "1Q6/8/8/8/8/6n1/5K1k/8",
+        "2k5/2n5/1K1Q4/8/8/8/8/8",
+        "7k/5K2/6n1/5Q2/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0143-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/5K1k/6n1/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/2n5/1K1Q4/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "b1f5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "f5h5"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "f5g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2N5/1k1q4/8/8/8/8/8",
+        "1Q6/8/8/8/8/6n1/5K1k/8",
+        "2k5/2n5/1K1Q4/8/8/8/8/8",
+        "7k/5K2/6n1/5Q2/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0161-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/5n2/8/8/8/8/2K4Q/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/1K6/8/8/3Q2n1/8/8",
+      "split": "train",
+      "winning_move": "h2f4",
+      "proof": [
+        {
+          "reply": "f7h8",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7d8",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7h6",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7d6",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7g5",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7e5",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "a1a2",
+          "wins": [
+            "f4a4"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/6n1/8/8/1K6/8/k7",
+        "1k6/8/1K6/8/8/3Q2n1/8/8",
+        "2n5/8/4Q3/8/8/6K1/8/7k",
+        "3n4/8/8/8/5Q2/8/2K5/k7",
+        "7K/5k2/8/2q5/8/8/2N5/8",
+        "7k/5K2/8/2Q5/1n6/8/8/8",
+        "7k/5K2/8/2Q5/3n4/8/8/8",
+        "7k/5K2/8/2Q5/8/4n3/8/8",
+        "7k/5K2/8/2Q5/8/8/8/n7"
+      ]
+    },
+    {
+      "name": "CH000064-M0161-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/5n2/8/8/8/8/2K4Q/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/1K6/8/8/3Q2n1/8/8",
+      "split": "train",
+      "winning_move": "h2f4",
+      "proof": [
+        {
+          "reply": "f7h8",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7d8",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7h6",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7d6",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7g5",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7e5",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "a1a2",
+          "wins": [
+            "f4a4"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/6n1/8/8/1K6/8/k7",
+        "1k6/8/1K6/8/8/3Q2n1/8/8",
+        "2n5/8/4Q3/8/8/6K1/8/7k",
+        "3n4/8/8/8/5Q2/8/2K5/k7",
+        "7K/5k2/8/2q5/8/8/2N5/8",
+        "7k/5K2/8/2Q5/1n6/8/8/8",
+        "7k/5K2/8/2Q5/3n4/8/8/8",
+        "7k/5K2/8/2Q5/8/4n3/8/8",
+        "7k/5K2/8/2Q5/8/8/8/n7"
+      ]
+    },
+    {
+      "name": "CH000060-M0161-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/5n2/8/8/8/8/2K4Q/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/1K6/8/8/3Q2n1/8/8",
+      "split": "train",
+      "winning_move": "h2f4",
+      "proof": [
+        {
+          "reply": "f7h8",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7d8",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7h6",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7d6",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7g5",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "f7e5",
+          "wins": [
+            "f4a4"
+          ]
+        },
+        {
+          "reply": "a1a2",
+          "wins": [
+            "f4a4"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/6n1/8/8/1K6/8/k7",
+        "1k6/8/1K6/8/8/3Q2n1/8/8",
+        "2n5/8/4Q3/8/8/6K1/8/7k",
+        "3n4/8/8/8/5Q2/8/2K5/k7",
+        "7K/5k2/8/2q5/8/8/2N5/8",
+        "7k/5K2/8/2Q5/1n6/8/8/8",
+        "7k/5K2/8/2Q5/3n4/8/8/8",
+        "7k/5K2/8/2Q5/8/4n3/8/8",
+        "7k/5K2/8/2Q5/8/8/8/n7"
+      ]
+    },
+    {
+      "name": "CH000050-M0320-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/5b2/4Q3/8/3K4/8/3k4 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Q3/3K4/8/8/5b2/8/8",
+      "split": "validation",
+      "winning_move": "e5e2",
+      "proof": [
+        {
+          "reply": "d1c1",
+          "wins": [
+            "e2c2"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Q3/3K4/8/8/5b2/8/8",
+        "3K4/4q3/3k4/8/8/5B2/8/8",
+        "3k4/8/3K4/8/4Q3/5b2/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0320-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/5b2/4Q3/8/3K4/8/3k4 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Q3/3K4/8/8/5b2/8/8",
+      "split": "validation",
+      "winning_move": "e5e2",
+      "proof": [
+        {
+          "reply": "d1c1",
+          "wins": [
+            "e2c2"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Q3/3K4/8/8/5b2/8/8",
+        "3K4/4q3/3k4/8/8/5B2/8/8",
+        "3k4/8/3K4/8/4Q3/5b2/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0320-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/5b2/4Q3/8/3K4/8/3k4 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Q3/3K4/8/8/5b2/8/8",
+      "split": "validation",
+      "winning_move": "e5e2",
+      "proof": [
+        {
+          "reply": "d1c1",
+          "wins": [
+            "e2c2"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Q3/3K4/8/8/5b2/8/8",
+        "3K4/4q3/3k4/8/8/5B2/8/8",
+        "3k4/8/3K4/8/4Q3/5b2/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0320-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/5b2/4Q3/8/3K4/8/3k4 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Q3/3K4/8/8/5b2/8/8",
+      "split": "validation",
+      "winning_move": "e5e2",
+      "proof": [
+        {
+          "reply": "d1c1",
+          "wins": [
+            "e2c2"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Q3/3K4/8/8/5b2/8/8",
+        "3K4/4q3/3k4/8/8/5B2/8/8",
+        "3k4/8/3K4/8/4Q3/5b2/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0820-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/6N1/8/8/8/K1k5/3q4 b - - 0 1",
+      "attacker": false,
+      "source_group": "3Q4/8/6n1/8/8/8/2K5/k7",
+      "split": "train",
+      "winning_move": "d1d8",
+      "proof": [
+        {
+          "reply": "g6h8",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6f8",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6e7",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6e5",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6h4",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6f4",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "a2a3",
+          "wins": [
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "a2a1",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/7q/8/8/5N2/8",
+        "1k6/8/1K6/7Q/4n3/8/8/8",
+        "1k6/8/1K6/7Q/6n1/8/8/8",
+        "1k6/8/1K6/7Q/8/3n4/8/8",
+        "1k6/8/1K6/7Q/8/7n/8/8",
+        "1k6/8/1K6/7Q/8/8/8/3n4",
+        "1k6/8/1K6/7Q/8/8/8/7n",
+        "1k6/8/1K6/Q7/8/8/5n2/8",
+        "2k5/8/1K6/7Q/8/8/5n2/8",
+        "3Q4/8/6n1/8/8/8/2K5/k7"
+      ]
+    },
+    {
+      "name": "CH000064-M0820-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/6N1/8/8/8/K1k5/3q4 b - - 0 1",
+      "attacker": false,
+      "source_group": "3Q4/8/6n1/8/8/8/2K5/k7",
+      "split": "train",
+      "winning_move": "d1d8",
+      "proof": [
+        {
+          "reply": "g6h8",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6f8",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6e7",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6e5",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6h4",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6f4",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "a2a3",
+          "wins": [
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "a2a1",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/7q/8/8/5N2/8",
+        "1k6/8/1K6/7Q/4n3/8/8/8",
+        "1k6/8/1K6/7Q/6n1/8/8/8",
+        "1k6/8/1K6/7Q/8/3n4/8/8",
+        "1k6/8/1K6/7Q/8/7n/8/8",
+        "1k6/8/1K6/7Q/8/8/8/3n4",
+        "1k6/8/1K6/7Q/8/8/8/7n",
+        "1k6/8/1K6/Q7/8/8/5n2/8",
+        "2k5/8/1K6/7Q/8/8/5n2/8",
+        "3Q4/8/6n1/8/8/8/2K5/k7"
+      ]
+    },
+    {
+      "name": "CH000060-M0820-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/6N1/8/8/8/K1k5/3q4 b - - 0 1",
+      "attacker": false,
+      "source_group": "3Q4/8/6n1/8/8/8/2K5/k7",
+      "split": "train",
+      "winning_move": "d1d8",
+      "proof": [
+        {
+          "reply": "g6h8",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6f8",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6e7",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6e5",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6h4",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6f4",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "a2a3",
+          "wins": [
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "a2a1",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/7q/8/8/5N2/8",
+        "1k6/8/1K6/7Q/4n3/8/8/8",
+        "1k6/8/1K6/7Q/6n1/8/8/8",
+        "1k6/8/1K6/7Q/8/3n4/8/8",
+        "1k6/8/1K6/7Q/8/7n/8/8",
+        "1k6/8/1K6/7Q/8/8/8/3n4",
+        "1k6/8/1K6/7Q/8/8/8/7n",
+        "1k6/8/1K6/Q7/8/8/5n2/8",
+        "2k5/8/1K6/7Q/8/8/5n2/8",
+        "3Q4/8/6n1/8/8/8/2K5/k7"
+      ]
+    },
+    {
+      "name": "CH000199-M0820-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/6N1/8/8/8/K1k5/3q4 b - - 0 1",
+      "attacker": false,
+      "source_group": "3Q4/8/6n1/8/8/8/2K5/k7",
+      "split": "train",
+      "winning_move": "d1d8",
+      "proof": [
+        {
+          "reply": "g6h8",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6f8",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6e7",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6e5",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6h4",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "g6f4",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "a2a3",
+          "wins": [
+            "d8a5"
+          ]
+        },
+        {
+          "reply": "a2a1",
+          "wins": [
+            "d8a8",
+            "d8a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/7q/8/8/5N2/8",
+        "1k6/8/1K6/7Q/4n3/8/8/8",
+        "1k6/8/1K6/7Q/6n1/8/8/8",
+        "1k6/8/1K6/7Q/8/3n4/8/8",
+        "1k6/8/1K6/7Q/8/7n/8/8",
+        "1k6/8/1K6/7Q/8/8/8/3n4",
+        "1k6/8/1K6/7Q/8/8/8/7n",
+        "1k6/8/1K6/Q7/8/8/5n2/8",
+        "2k5/8/1K6/7Q/8/8/5n2/8",
+        "3Q4/8/6n1/8/8/8/2K5/k7"
+      ]
+    },
+    {
+      "name": "CH000050-M0364-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "4k3/n7/4K3/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/8/8/2K5/k7/8/8/1n6",
+      "split": "test",
+      "winning_move": "b1h7",
+      "proof": [
+        {
+          "reply": "e8f8",
+          "wins": [
+            "h7h8",
+            "h7f7"
+          ]
+        },
+        {
+          "reply": "e8d8",
+          "wins": [
+            "h7d7"
+          ]
+        },
+        {
+          "reply": "a7c8",
+          "wins": [
+            "h7h8",
+            "h7g8"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "h7h8",
+            "h7g8"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "h7h8",
+            "h7g8",
+            "h7e7"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/K1k5/8/8/1q6",
+        "1Q6/8/8/2K5/k7/8/8/1n6",
+        "1Q6/8/8/8/8/4K3/n7/4k3",
+        "1Q6/8/8/k1K5/8/2n5/8/8",
+        "1Q6/8/8/k1K5/8/8/3n4/8",
+        "1Q6/8/8/k1K5/8/n7/8/8",
+        "1Q6/8/k7/2K5/8/8/8/1n6"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0364-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "4k3/n7/4K3/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/8/8/2K5/k7/8/8/1n6",
+      "split": "test",
+      "winning_move": "b1h7",
+      "proof": [
+        {
+          "reply": "e8f8",
+          "wins": [
+            "h7h8",
+            "h7f7"
+          ]
+        },
+        {
+          "reply": "e8d8",
+          "wins": [
+            "h7d7"
+          ]
+        },
+        {
+          "reply": "a7c8",
+          "wins": [
+            "h7h8",
+            "h7g8"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "h7h8",
+            "h7g8"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "h7h8",
+            "h7g8",
+            "h7e7"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/K1k5/8/8/1q6",
+        "1Q6/8/8/2K5/k7/8/8/1n6",
+        "1Q6/8/8/8/8/4K3/n7/4k3",
+        "1Q6/8/8/k1K5/8/2n5/8/8",
+        "1Q6/8/8/k1K5/8/8/3n4/8",
+        "1Q6/8/8/k1K5/8/n7/8/8",
+        "1Q6/8/k7/2K5/8/8/8/1n6"
+      ]
+    },
+    {
+      "name": "CH000064-M0364-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "4k3/n7/4K3/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/8/8/2K5/k7/8/8/1n6",
+      "split": "test",
+      "winning_move": "b1h7",
+      "proof": [
+        {
+          "reply": "e8f8",
+          "wins": [
+            "h7h8",
+            "h7f7"
+          ]
+        },
+        {
+          "reply": "e8d8",
+          "wins": [
+            "h7d7"
+          ]
+        },
+        {
+          "reply": "a7c8",
+          "wins": [
+            "h7h8",
+            "h7g8"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "h7h8",
+            "h7g8"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "h7h8",
+            "h7g8",
+            "h7e7"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/K1k5/8/8/1q6",
+        "1Q6/8/8/2K5/k7/8/8/1n6",
+        "1Q6/8/8/8/8/4K3/n7/4k3",
+        "1Q6/8/8/k1K5/8/2n5/8/8",
+        "1Q6/8/8/k1K5/8/8/3n4/8",
+        "1Q6/8/8/k1K5/8/n7/8/8",
+        "1Q6/8/k7/2K5/8/8/8/1n6"
+      ]
+    },
+    {
+      "name": "CH000060-M0364-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "4k3/n7/4K3/8/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/8/8/2K5/k7/8/8/1n6",
+      "split": "test",
+      "winning_move": "b1h7",
+      "proof": [
+        {
+          "reply": "e8f8",
+          "wins": [
+            "h7h8",
+            "h7f7"
+          ]
+        },
+        {
+          "reply": "e8d8",
+          "wins": [
+            "h7d7"
+          ]
+        },
+        {
+          "reply": "a7c8",
+          "wins": [
+            "h7h8",
+            "h7g8"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "h7h8",
+            "h7g8"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "h7h8",
+            "h7g8",
+            "h7e7"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/K1k5/8/8/1q6",
+        "1Q6/8/8/2K5/k7/8/8/1n6",
+        "1Q6/8/8/8/8/4K3/n7/4k3",
+        "1Q6/8/8/k1K5/8/2n5/8/8",
+        "1Q6/8/8/k1K5/8/8/3n4/8",
+        "1Q6/8/8/k1K5/8/n7/8/8",
+        "1Q6/8/k7/2K5/8/8/8/1n6"
+      ]
+    },
+    {
+      "name": "CH000050-M0304-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "k7/8/1K6/5n2/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/5K1k/8/8/8/4n3/8/8",
+      "split": "train",
+      "winning_move": "b1a2",
+      "proof": [
+        {
+          "reply": "a8b8",
+          "wins": [
+            "a2g8"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/5K1k/8/8/8/4n3/8/8",
+        "1Q6/8/8/8/5n2/1K6/8/k7",
+        "1q5K/5k2/8/8/8/4N3/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0304-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "k7/8/1K6/5n2/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/5K1k/8/8/8/4n3/8/8",
+      "split": "train",
+      "winning_move": "b1a2",
+      "proof": [
+        {
+          "reply": "a8b8",
+          "wins": [
+            "a2g8"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/5K1k/8/8/8/4n3/8/8",
+        "1Q6/8/8/8/5n2/1K6/8/k7",
+        "1q5K/5k2/8/8/8/4N3/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0304-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "k7/8/1K6/5n2/8/8/8/1Q6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/5K1k/8/8/8/4n3/8/8",
+      "split": "train",
+      "winning_move": "b1a2",
+      "proof": [
+        {
+          "reply": "a8b8",
+          "wins": [
+            "a2g8"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/5K1k/8/8/8/4n3/8/8",
+        "1Q6/8/8/8/5n2/1K6/8/k7",
+        "1q5K/5k2/8/8/8/4N3/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M1194-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "B7/8/8/8/8/1q6/5k1K/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/8/8/7Q/7b",
+      "split": "validation",
+      "winning_move": "b3b8",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "b8g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "b8h8"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/8/7q/7B",
+        "1k6/8/1K6/8/8/8/2Q5/7b",
+        "2k5/8/1K6/8/8/8/7Q/7b",
+        "6Qb/8/8/8/8/8/2K5/k7"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1194-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "B7/8/8/8/8/1q6/5k1K/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/8/8/7Q/7b",
+      "split": "validation",
+      "winning_move": "b3b8",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "b8g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "b8h8"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/8/7q/7B",
+        "1k6/8/1K6/8/8/8/2Q5/7b",
+        "2k5/8/1K6/8/8/8/7Q/7b",
+        "6Qb/8/8/8/8/8/2K5/k7"
+      ]
+    },
+    {
+      "name": "CH000064-M1194-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "B7/8/8/8/8/1q6/5k1K/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/8/8/7Q/7b",
+      "split": "validation",
+      "winning_move": "b3b8",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "b8g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "b8h8"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/8/7q/7B",
+        "1k6/8/1K6/8/8/8/2Q5/7b",
+        "2k5/8/1K6/8/8/8/7Q/7b",
+        "6Qb/8/8/8/8/8/2K5/k7"
+      ]
+    },
+    {
+      "name": "CH000060-M1194-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "B7/8/8/8/8/1q6/5k1K/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/8/8/7Q/7b",
+      "split": "validation",
+      "winning_move": "b3b8",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "b8g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "b8h8"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/8/7q/7B",
+        "1k6/8/1K6/8/8/8/2Q5/7b",
+        "2k5/8/1K6/8/8/8/7Q/7b",
+        "6Qb/8/8/8/8/8/2K5/k7"
+      ]
+    },
+    {
+      "name": "CH000050-M0149-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/2b5/8/8/8/8/k1K1Q3 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/K4b2/8/4Q3/8/8/8",
+      "split": "train",
+      "winning_move": "e1e5",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K4b2/8/4Q3/8/8/8",
+        "3Q1K1k/8/8/8/8/5b2/8/8",
+        "5k1K/8/8/8/3q4/5B2/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0149-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/2b5/8/8/8/8/k1K1Q3 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/K4b2/8/4Q3/8/8/8",
+      "split": "train",
+      "winning_move": "e1e5",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K4b2/8/4Q3/8/8/8",
+        "3Q1K1k/8/8/8/8/5b2/8/8",
+        "5k1K/8/8/8/3q4/5B2/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0149-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/2b5/8/8/8/8/k1K1Q3 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/K4b2/8/4Q3/8/8/8",
+      "split": "train",
+      "winning_move": "e1e5",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K4b2/8/4Q3/8/8/8",
+        "3Q1K1k/8/8/8/8/5b2/8/8",
+        "5k1K/8/8/8/3q4/5B2/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0149-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/2b5/8/8/8/8/k1K1Q3 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/K4b2/8/4Q3/8/8/8",
+      "split": "train",
+      "winning_move": "e1e5",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K4b2/8/4Q3/8/8/8",
+        "3Q1K1k/8/8/8/8/5b2/8/8",
+        "5k1K/8/8/8/3q4/5B2/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M1013-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/K7/2k5/8/6B1/8/7q/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/5Q2/5K2/8/1b6/8/8/8",
+      "split": "validation",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/8/8/8/4B3/8",
+        "1Q6/3b4/8/8/8/5K2/8/6k1",
+        "2k5/8/1QK5/8/8/8/4b3/8",
+        "7k/5Q2/5K2/8/1b6/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1013-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/K7/2k5/8/6B1/8/7q/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/5Q2/5K2/8/1b6/8/8/8",
+      "split": "validation",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/8/8/8/4B3/8",
+        "1Q6/3b4/8/8/8/5K2/8/6k1",
+        "2k5/8/1QK5/8/8/8/4b3/8",
+        "7k/5Q2/5K2/8/1b6/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M1013-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/K7/2k5/8/6B1/8/7q/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/5Q2/5K2/8/1b6/8/8/8",
+      "split": "validation",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/8/8/8/4B3/8",
+        "1Q6/3b4/8/8/8/5K2/8/6k1",
+        "2k5/8/1QK5/8/8/8/4b3/8",
+        "7k/5Q2/5K2/8/1b6/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M1013-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/K7/2k5/8/6B1/8/7q/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/5Q2/5K2/8/1b6/8/8/8",
+      "split": "validation",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/8/8/8/4B3/8",
+        "1Q6/3b4/8/8/8/5K2/8/6k1",
+        "2k5/8/1QK5/8/8/8/4b3/8",
+        "7k/5Q2/5K2/8/1b6/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M1013-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/K7/2k5/8/6B1/8/7q/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/5Q2/5K2/8/1b6/8/8/8",
+      "split": "validation",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/8/8/8/4B3/8",
+        "1Q6/3b4/8/8/8/5K2/8/6k1",
+        "2k5/8/1QK5/8/8/8/4b3/8",
+        "7k/5Q2/5K2/8/1b6/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0865-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "4N3/8/8/K1k2q2/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q6/8/8/8/2K5/k7/8/4n3",
+      "split": "train",
+      "winning_move": "f5b1",
+      "proof": [
+        {
+          "reply": "e8g7",
+          "wins": [
+            "b1b5",
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8c7",
+          "wins": [
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8f6",
+          "wins": [
+            "b1b5",
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8d6",
+          "wins": [
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "a5a6",
+          "wins": [
+            "b1b6"
+          ]
+        },
+        {
+          "reply": "a5a4",
+          "wins": [
+            "b1b4",
+            "b1a2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/2K5/k7/8/4n3",
+        "1Q6/8/8/8/k1K5/3n4/8/8",
+        "1Q6/8/8/8/k1K5/5n2/8/8",
+        "1Q6/8/8/8/k1K5/8/2n5/8",
+        "1Q6/8/8/8/k1K5/8/6n1/8",
+        "1Q6/8/8/k7/2K5/8/8/4n3",
+        "1q6/8/8/8/K1k5/8/8/4N3",
+        "3k4/8/3K4/8/n7/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0865-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "4N3/8/8/K1k2q2/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q6/8/8/8/2K5/k7/8/4n3",
+      "split": "train",
+      "winning_move": "f5b1",
+      "proof": [
+        {
+          "reply": "e8g7",
+          "wins": [
+            "b1b5",
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8c7",
+          "wins": [
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8f6",
+          "wins": [
+            "b1b5",
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8d6",
+          "wins": [
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "a5a6",
+          "wins": [
+            "b1b6"
+          ]
+        },
+        {
+          "reply": "a5a4",
+          "wins": [
+            "b1b4",
+            "b1a2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/2K5/k7/8/4n3",
+        "1Q6/8/8/8/k1K5/3n4/8/8",
+        "1Q6/8/8/8/k1K5/5n2/8/8",
+        "1Q6/8/8/8/k1K5/8/2n5/8",
+        "1Q6/8/8/8/k1K5/8/6n1/8",
+        "1Q6/8/8/k7/2K5/8/8/4n3",
+        "1q6/8/8/8/K1k5/8/8/4N3",
+        "3k4/8/3K4/8/n7/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0865-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "4N3/8/8/K1k2q2/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q6/8/8/8/2K5/k7/8/4n3",
+      "split": "train",
+      "winning_move": "f5b1",
+      "proof": [
+        {
+          "reply": "e8g7",
+          "wins": [
+            "b1b5",
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8c7",
+          "wins": [
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8f6",
+          "wins": [
+            "b1b5",
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8d6",
+          "wins": [
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "a5a6",
+          "wins": [
+            "b1b6"
+          ]
+        },
+        {
+          "reply": "a5a4",
+          "wins": [
+            "b1b4",
+            "b1a2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/2K5/k7/8/4n3",
+        "1Q6/8/8/8/k1K5/3n4/8/8",
+        "1Q6/8/8/8/k1K5/5n2/8/8",
+        "1Q6/8/8/8/k1K5/8/2n5/8",
+        "1Q6/8/8/8/k1K5/8/6n1/8",
+        "1Q6/8/8/k7/2K5/8/8/4n3",
+        "1q6/8/8/8/K1k5/8/8/4N3",
+        "3k4/8/3K4/8/n7/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0865-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "4N3/8/8/K1k2q2/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q6/8/8/8/2K5/k7/8/4n3",
+      "split": "train",
+      "winning_move": "f5b1",
+      "proof": [
+        {
+          "reply": "e8g7",
+          "wins": [
+            "b1b5",
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8c7",
+          "wins": [
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8f6",
+          "wins": [
+            "b1b5",
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "e8d6",
+          "wins": [
+            "b1a2",
+            "b1a1"
+          ]
+        },
+        {
+          "reply": "a5a6",
+          "wins": [
+            "b1b6"
+          ]
+        },
+        {
+          "reply": "a5a4",
+          "wins": [
+            "b1b4",
+            "b1a2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/2K5/k7/8/4n3",
+        "1Q6/8/8/8/k1K5/3n4/8/8",
+        "1Q6/8/8/8/k1K5/5n2/8/8",
+        "1Q6/8/8/8/k1K5/8/2n5/8",
+        "1Q6/8/8/8/k1K5/8/6n1/8",
+        "1Q6/8/8/k7/2K5/8/8/4n3",
+        "1q6/8/8/8/K1k5/8/8/4N3",
+        "3k4/8/3K4/8/n7/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0151-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/7b/8/Q7/5K1k/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b3k2/3Q4/4K3/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a5g5",
+      "proof": [
+        {
+          "reply": "h4h3",
+          "wins": [
+            "g5g3"
+          ]
+        }
+      ],
+      "groups": [
+        "1B2K3/3q4/4k3/8/8/8/8/8",
+        "1b2k3/8/4K3/8/8/8/8/3Q4",
+        "1b3k2/3Q4/4K3/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0151-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/7b/8/Q7/5K1k/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b3k2/3Q4/4K3/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a5g5",
+      "proof": [
+        {
+          "reply": "h4h3",
+          "wins": [
+            "g5g3"
+          ]
+        }
+      ],
+      "groups": [
+        "1B2K3/3q4/4k3/8/8/8/8/8",
+        "1b2k3/8/4K3/8/8/8/8/3Q4",
+        "1b3k2/3Q4/4K3/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0151-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/7b/8/Q7/5K1k/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b3k2/3Q4/4K3/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a5g5",
+      "proof": [
+        {
+          "reply": "h4h3",
+          "wins": [
+            "g5g3"
+          ]
+        }
+      ],
+      "groups": [
+        "1B2K3/3q4/4k3/8/8/8/8/8",
+        "1b2k3/8/4K3/8/8/8/8/3Q4",
+        "1b3k2/3Q4/4K3/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0151-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/7b/8/Q7/5K1k/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b3k2/3Q4/4K3/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a5g5",
+      "proof": [
+        {
+          "reply": "h4h3",
+          "wins": [
+            "g5g3"
+          ]
+        }
+      ],
+      "groups": [
+        "1B2K3/3q4/4k3/8/8/8/8/8",
+        "1b2k3/8/4K3/8/8/8/8/3Q4",
+        "1b3k2/3Q4/4K3/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0151-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/7b/8/Q7/5K1k/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b3k2/3Q4/4K3/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a5g5",
+      "proof": [
+        {
+          "reply": "h4h3",
+          "wins": [
+            "g5g3"
+          ]
+        }
+      ],
+      "groups": [
+        "1B2K3/3q4/4k3/8/8/8/8/8",
+        "1b2k3/8/4K3/8/8/8/8/3Q4",
+        "1b3k2/3Q4/4K3/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0223-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/n4K2/7k/8/8/8/8/3Q4 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/4Q3/1K6/8/8/8/8/1n6",
+      "split": "test",
+      "winning_move": "d1g4",
+      "proof": [
+        {
+          "reply": "a7c8",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "h6h7",
+          "wins": [
+            "g4g7",
+            "g4h5",
+            "g4h4",
+            "g4h3"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/8/1k6/4q3/2K5",
+        "1k6/4Q3/1K6/8/8/8/8/1n6",
+        "1n6/8/8/7Q/8/1K6/8/2k5",
+        "2k5/4Q3/1K6/8/8/2n5/8/8",
+        "2k5/4Q3/1K6/8/8/8/3n4/8",
+        "2k5/4Q3/1K6/8/8/n7/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0223-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/n4K2/7k/8/8/8/8/3Q4 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/4Q3/1K6/8/8/8/8/1n6",
+      "split": "test",
+      "winning_move": "d1g4",
+      "proof": [
+        {
+          "reply": "a7c8",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "h6h7",
+          "wins": [
+            "g4g7",
+            "g4h5",
+            "g4h4",
+            "g4h3"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/8/1k6/4q3/2K5",
+        "1k6/4Q3/1K6/8/8/8/8/1n6",
+        "1n6/8/8/7Q/8/1K6/8/2k5",
+        "2k5/4Q3/1K6/8/8/2n5/8/8",
+        "2k5/4Q3/1K6/8/8/8/3n4/8",
+        "2k5/4Q3/1K6/8/8/n7/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0223-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/n4K2/7k/8/8/8/8/3Q4 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/4Q3/1K6/8/8/8/8/1n6",
+      "split": "test",
+      "winning_move": "d1g4",
+      "proof": [
+        {
+          "reply": "a7c8",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "h6h7",
+          "wins": [
+            "g4g7",
+            "g4h5",
+            "g4h4",
+            "g4h3"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/8/1k6/4q3/2K5",
+        "1k6/4Q3/1K6/8/8/8/8/1n6",
+        "1n6/8/8/7Q/8/1K6/8/2k5",
+        "2k5/4Q3/1K6/8/8/2n5/8/8",
+        "2k5/4Q3/1K6/8/8/8/3n4/8",
+        "2k5/4Q3/1K6/8/8/n7/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0223-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/n4K2/7k/8/8/8/8/3Q4 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/4Q3/1K6/8/8/8/8/1n6",
+      "split": "test",
+      "winning_move": "d1g4",
+      "proof": [
+        {
+          "reply": "a7c8",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "h6h7",
+          "wins": [
+            "g4g7",
+            "g4h5",
+            "g4h4",
+            "g4h3"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/8/1k6/4q3/2K5",
+        "1k6/4Q3/1K6/8/8/8/8/1n6",
+        "1n6/8/8/7Q/8/1K6/8/2k5",
+        "2k5/4Q3/1K6/8/8/2n5/8/8",
+        "2k5/4Q3/1K6/8/8/8/3n4/8",
+        "2k5/4Q3/1K6/8/8/n7/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0223-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/n4K2/7k/8/8/8/8/3Q4 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/4Q3/1K6/8/8/8/8/1n6",
+      "split": "test",
+      "winning_move": "d1g4",
+      "proof": [
+        {
+          "reply": "a7c8",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7c6",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "a7b5",
+          "wins": [
+            "g4g6",
+            "g4h4"
+          ]
+        },
+        {
+          "reply": "h6h7",
+          "wins": [
+            "g4g7",
+            "g4h5",
+            "g4h4",
+            "g4h3"
+          ]
+        }
+      ],
+      "groups": [
+        "1N6/8/8/8/8/1k6/4q3/2K5",
+        "1k6/4Q3/1K6/8/8/8/8/1n6",
+        "1n6/8/8/7Q/8/1K6/8/2k5",
+        "2k5/4Q3/1K6/8/8/2n5/8/8",
+        "2k5/4Q3/1K6/8/8/8/3n4/8",
+        "2k5/4Q3/1K6/8/8/n7/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0107-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "6b1/8/8/8/8/2K3Q1/8/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/7b/8/8/8/2K5/k7/8",
+      "split": "train",
+      "winning_move": "g3h2",
+      "proof": [
+        {
+          "reply": "g8h7",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8f7",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8e6",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8d5",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8c4",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8b3",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8a2",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "a1b1",
+          "wins": [
+            "h2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/5k2/q7/7K",
+        "1Q4b1/8/8/8/8/2K5/8/k7",
+        "1Q6/7b/8/8/8/2K5/k7/8",
+        "1Q6/8/6b1/8/8/2K5/8/k7",
+        "1Q6/8/8/5b2/8/2K5/8/k7",
+        "1Q6/8/8/8/4b3/2K5/8/k7",
+        "1Q6/8/8/8/8/2K5/2b5/k7",
+        "1Q6/8/8/8/8/2K5/8/kb6",
+        "1Q6/8/8/8/8/2Kb4/8/k7",
+        "1b6/8/8/8/8/1Q3K2/8/7k"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0107-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "6b1/8/8/8/8/2K3Q1/8/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/7b/8/8/8/2K5/k7/8",
+      "split": "train",
+      "winning_move": "g3h2",
+      "proof": [
+        {
+          "reply": "g8h7",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8f7",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8e6",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8d5",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8c4",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8b3",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8a2",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "a1b1",
+          "wins": [
+            "h2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/5k2/q7/7K",
+        "1Q4b1/8/8/8/8/2K5/8/k7",
+        "1Q6/7b/8/8/8/2K5/k7/8",
+        "1Q6/8/6b1/8/8/2K5/8/k7",
+        "1Q6/8/8/5b2/8/2K5/8/k7",
+        "1Q6/8/8/8/4b3/2K5/8/k7",
+        "1Q6/8/8/8/8/2K5/2b5/k7",
+        "1Q6/8/8/8/8/2K5/8/kb6",
+        "1Q6/8/8/8/8/2Kb4/8/k7",
+        "1b6/8/8/8/8/1Q3K2/8/7k"
+      ]
+    },
+    {
+      "name": "CH000064-M0107-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "6b1/8/8/8/8/2K3Q1/8/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/7b/8/8/8/2K5/k7/8",
+      "split": "train",
+      "winning_move": "g3h2",
+      "proof": [
+        {
+          "reply": "g8h7",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8f7",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8e6",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8d5",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8c4",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8b3",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8a2",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "a1b1",
+          "wins": [
+            "h2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/5k2/q7/7K",
+        "1Q4b1/8/8/8/8/2K5/8/k7",
+        "1Q6/7b/8/8/8/2K5/k7/8",
+        "1Q6/8/6b1/8/8/2K5/8/k7",
+        "1Q6/8/8/5b2/8/2K5/8/k7",
+        "1Q6/8/8/8/4b3/2K5/8/k7",
+        "1Q6/8/8/8/8/2K5/2b5/k7",
+        "1Q6/8/8/8/8/2K5/8/kb6",
+        "1Q6/8/8/8/8/2Kb4/8/k7",
+        "1b6/8/8/8/8/1Q3K2/8/7k"
+      ]
+    },
+    {
+      "name": "CH000060-M0107-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "6b1/8/8/8/8/2K3Q1/8/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/7b/8/8/8/2K5/k7/8",
+      "split": "train",
+      "winning_move": "g3h2",
+      "proof": [
+        {
+          "reply": "g8h7",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8f7",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8e6",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8d5",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8c4",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8b3",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "g8a2",
+          "wins": [
+            "h2b2"
+          ]
+        },
+        {
+          "reply": "a1b1",
+          "wins": [
+            "h2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/5k2/q7/7K",
+        "1Q4b1/8/8/8/8/2K5/8/k7",
+        "1Q6/7b/8/8/8/2K5/k7/8",
+        "1Q6/8/6b1/8/8/2K5/8/k7",
+        "1Q6/8/8/5b2/8/2K5/8/k7",
+        "1Q6/8/8/8/4b3/2K5/8/k7",
+        "1Q6/8/8/8/8/2K5/2b5/k7",
+        "1Q6/8/8/8/8/2K5/8/kb6",
+        "1Q6/8/8/8/8/2Kb4/8/k7",
+        "1b6/8/8/8/8/1Q3K2/8/7k"
+      ]
+    },
+    {
+      "name": "CH000050-M1134-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/8/8/4kB2/q7/4K3 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/4Kb2/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a2f2",
+      "proof": [
+        {
+          "reply": "e1d1",
+          "wins": [
+            "f2d2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/k1K5/2b5/8/8",
+        "3K4/2q5/2Bk4/8/8/8/8/8",
+        "3k4/5Q2/4Kb2/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1134-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/8/4kB2/q7/4K3 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/4Kb2/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a2f2",
+      "proof": [
+        {
+          "reply": "e1d1",
+          "wins": [
+            "f2d2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/k1K5/2b5/8/8",
+        "3K4/2q5/2Bk4/8/8/8/8/8",
+        "3k4/5Q2/4Kb2/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M1134-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/8/8/4kB2/q7/4K3 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/4Kb2/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a2f2",
+      "proof": [
+        {
+          "reply": "e1d1",
+          "wins": [
+            "f2d2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/k1K5/2b5/8/8",
+        "3K4/2q5/2Bk4/8/8/8/8/8",
+        "3k4/5Q2/4Kb2/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M1134-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/8/8/4kB2/q7/4K3 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/4Kb2/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a2f2",
+      "proof": [
+        {
+          "reply": "e1d1",
+          "wins": [
+            "f2d2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/k1K5/2b5/8/8",
+        "3K4/2q5/2Bk4/8/8/8/8/8",
+        "3k4/5Q2/4Kb2/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0391-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/b7/8/8/5K1k/Q7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b6/8/8/8/8/4K3/5Q2/3k4",
+      "split": "train",
+      "winning_move": "a3g3",
+      "proof": [
+        {
+          "reply": "h4h5",
+          "wins": [
+            "g3g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/4k3/5q2/4K3",
+        "1b3Q2/8/8/8/8/4K3/8/4k3",
+        "1b6/8/8/8/8/4K3/5Q2/3k4"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0391-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/b7/8/8/5K1k/Q7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b6/8/8/8/8/4K3/5Q2/3k4",
+      "split": "train",
+      "winning_move": "a3g3",
+      "proof": [
+        {
+          "reply": "h4h5",
+          "wins": [
+            "g3g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/4k3/5q2/4K3",
+        "1b3Q2/8/8/8/8/4K3/8/4k3",
+        "1b6/8/8/8/8/4K3/5Q2/3k4"
+      ]
+    },
+    {
+      "name": "CH000064-M0391-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/b7/8/8/5K1k/Q7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b6/8/8/8/8/4K3/5Q2/3k4",
+      "split": "train",
+      "winning_move": "a3g3",
+      "proof": [
+        {
+          "reply": "h4h5",
+          "wins": [
+            "g3g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/4k3/5q2/4K3",
+        "1b3Q2/8/8/8/8/4K3/8/4k3",
+        "1b6/8/8/8/8/4K3/5Q2/3k4"
+      ]
+    },
+    {
+      "name": "CH000060-M0391-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/b7/8/8/5K1k/Q7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b6/8/8/8/8/4K3/5Q2/3k4",
+      "split": "train",
+      "winning_move": "a3g3",
+      "proof": [
+        {
+          "reply": "h4h5",
+          "wins": [
+            "g3g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/4k3/5q2/4K3",
+        "1b3Q2/8/8/8/8/4K3/8/4k3",
+        "1b6/8/8/8/8/4K3/5Q2/3k4"
+      ]
+    },
+    {
+      "name": "CH000199-M0391-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/b7/8/8/5K1k/Q7/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b6/8/8/8/8/4K3/5Q2/3k4",
+      "split": "train",
+      "winning_move": "a3g3",
+      "proof": [
+        {
+          "reply": "h4h5",
+          "wins": [
+            "g3g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/8/8/4k3/5q2/4K3",
+        "1b3Q2/8/8/8/8/4K3/8/4k3",
+        "1b6/8/8/8/8/4K3/5Q2/3k4"
+      ]
+    },
+    {
+      "name": "CH000050-M0192-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/8/Q7/2K5/1n6/1k6 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5Qn1/5K2/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a4c2",
+      "proof": [
+        {
+          "reply": "b1a2",
+          "wins": [
+            "c2b2"
+          ]
+        },
+        {
+          "reply": "b1a1",
+          "wins": [
+            "c2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/1Nq5/2k5/8/8/8/8/8",
+        "1k6/1n6/1QK5/8/8/8/8/8",
+        "1k6/1n6/2K5/Q7/8/8/8/8",
+        "7k/5Qn1/5K2/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0192-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/Q7/2K5/1n6/1k6 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5Qn1/5K2/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a4c2",
+      "proof": [
+        {
+          "reply": "b1a2",
+          "wins": [
+            "c2b2"
+          ]
+        },
+        {
+          "reply": "b1a1",
+          "wins": [
+            "c2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/1Nq5/2k5/8/8/8/8/8",
+        "1k6/1n6/1QK5/8/8/8/8/8",
+        "1k6/1n6/2K5/Q7/8/8/8/8",
+        "7k/5Qn1/5K2/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0192-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/8/Q7/2K5/1n6/1k6 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5Qn1/5K2/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a4c2",
+      "proof": [
+        {
+          "reply": "b1a2",
+          "wins": [
+            "c2b2"
+          ]
+        },
+        {
+          "reply": "b1a1",
+          "wins": [
+            "c2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/1Nq5/2k5/8/8/8/8/8",
+        "1k6/1n6/1QK5/8/8/8/8/8",
+        "1k6/1n6/2K5/Q7/8/8/8/8",
+        "7k/5Qn1/5K2/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0192-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/8/Q7/2K5/1n6/1k6 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5Qn1/5K2/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "a4c2",
+      "proof": [
+        {
+          "reply": "b1a2",
+          "wins": [
+            "c2b2"
+          ]
+        },
+        {
+          "reply": "b1a1",
+          "wins": [
+            "c2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/1Nq5/2k5/8/8/8/8/8",
+        "1k6/1n6/1QK5/8/8/8/8/8",
+        "1k6/1n6/2K5/Q7/8/8/8/8",
+        "7k/5Qn1/5K2/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0826-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/3q3N/8/8/3k4/8/3K4 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q3n2/8/8/8/2K5/k7/8/8",
+      "split": "validation",
+      "winning_move": "d6h2",
+      "proof": [
+        {
+          "reply": "h6g8",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6f7",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6f5",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6g4",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "d1e1",
+          "wins": [
+            "h2e2",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "d1c1",
+          "wins": [
+            "h2c2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q3n2/8/8/8/2K5/k7/8/8",
+        "1Q3n2/8/8/k7/2K5/8/8/8",
+        "1Q6/3n4/8/8/k1K5/8/8/8",
+        "1Q6/7n/8/8/k1K5/8/8/8",
+        "1Q6/8/4n3/8/k1K5/8/8/8",
+        "1Q6/8/6n1/8/k1K5/8/8/8",
+        "1q3N2/8/8/8/K1k5/8/8/8",
+        "2n5/8/8/8/2Q2K1k/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0826-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/3q3N/8/8/3k4/8/3K4 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q3n2/8/8/8/2K5/k7/8/8",
+      "split": "validation",
+      "winning_move": "d6h2",
+      "proof": [
+        {
+          "reply": "h6g8",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6f7",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6f5",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6g4",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "d1e1",
+          "wins": [
+            "h2e2",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "d1c1",
+          "wins": [
+            "h2c2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q3n2/8/8/8/2K5/k7/8/8",
+        "1Q3n2/8/8/k7/2K5/8/8/8",
+        "1Q6/3n4/8/8/k1K5/8/8/8",
+        "1Q6/7n/8/8/k1K5/8/8/8",
+        "1Q6/8/4n3/8/k1K5/8/8/8",
+        "1Q6/8/6n1/8/k1K5/8/8/8",
+        "1q3N2/8/8/8/K1k5/8/8/8",
+        "2n5/8/8/8/2Q2K1k/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0826-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/3q3N/8/8/3k4/8/3K4 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q3n2/8/8/8/2K5/k7/8/8",
+      "split": "validation",
+      "winning_move": "d6h2",
+      "proof": [
+        {
+          "reply": "h6g8",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6f7",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6f5",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6g4",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "d1e1",
+          "wins": [
+            "h2e2",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "d1c1",
+          "wins": [
+            "h2c2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q3n2/8/8/8/2K5/k7/8/8",
+        "1Q3n2/8/8/k7/2K5/8/8/8",
+        "1Q6/3n4/8/8/k1K5/8/8/8",
+        "1Q6/7n/8/8/k1K5/8/8/8",
+        "1Q6/8/4n3/8/k1K5/8/8/8",
+        "1Q6/8/6n1/8/k1K5/8/8/8",
+        "1q3N2/8/8/8/K1k5/8/8/8",
+        "2n5/8/8/8/2Q2K1k/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0826-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/3q3N/8/8/3k4/8/3K4 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q3n2/8/8/8/2K5/k7/8/8",
+      "split": "validation",
+      "winning_move": "d6h2",
+      "proof": [
+        {
+          "reply": "h6g8",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6f7",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6f5",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "h6g4",
+          "wins": [
+            "h2d2",
+            "h2h1",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "d1e1",
+          "wins": [
+            "h2e2",
+            "h2g1"
+          ]
+        },
+        {
+          "reply": "d1c1",
+          "wins": [
+            "h2c2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q3n2/8/8/8/2K5/k7/8/8",
+        "1Q3n2/8/8/k7/2K5/8/8/8",
+        "1Q6/3n4/8/8/k1K5/8/8/8",
+        "1Q6/7n/8/8/k1K5/8/8/8",
+        "1Q6/8/4n3/8/k1K5/8/8/8",
+        "1Q6/8/6n1/8/k1K5/8/8/8",
+        "1q3N2/8/8/8/K1k5/8/8/8",
+        "2n5/8/8/8/2Q2K1k/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0090-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "2Q5/2b5/8/8/8/K7/8/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/K7/8/8/8/2b5/7Q",
+      "split": "test",
+      "winning_move": "c8h8",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "h8b2"
+          ]
+        },
+        {
+          "reply": "c7e5",
+          "wins": [
+            "h8h1"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K7/8/8/8/2b5/7Q",
+        "2Q5/2b5/8/8/8/K7/8/k7",
+        "5K1k/8/8/8/3b4/8/8/Q7",
+        "5k1K/8/1B6/8/8/8/8/q7"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0090-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "2Q5/2b5/8/8/8/K7/8/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/K7/8/8/8/2b5/7Q",
+      "split": "test",
+      "winning_move": "c8h8",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "h8b2"
+          ]
+        },
+        {
+          "reply": "c7e5",
+          "wins": [
+            "h8h1"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K7/8/8/8/2b5/7Q",
+        "2Q5/2b5/8/8/8/K7/8/k7",
+        "5K1k/8/8/8/3b4/8/8/Q7",
+        "5k1K/8/1B6/8/8/8/8/q7"
+      ]
+    },
+    {
+      "name": "CH000064-M0090-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "2Q5/2b5/8/8/8/K7/8/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/K7/8/8/8/2b5/7Q",
+      "split": "test",
+      "winning_move": "c8h8",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "h8b2"
+          ]
+        },
+        {
+          "reply": "c7e5",
+          "wins": [
+            "h8h1"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K7/8/8/8/2b5/7Q",
+        "2Q5/2b5/8/8/8/K7/8/k7",
+        "5K1k/8/8/8/3b4/8/8/Q7",
+        "5k1K/8/1B6/8/8/8/8/q7"
+      ]
+    },
+    {
+      "name": "CH000060-M0090-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "2Q5/2b5/8/8/8/K7/8/k7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/K7/8/8/8/2b5/7Q",
+      "split": "test",
+      "winning_move": "c8h8",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "h8b2"
+          ]
+        },
+        {
+          "reply": "c7e5",
+          "wins": [
+            "h8h1"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K7/8/8/8/2b5/7Q",
+        "2Q5/2b5/8/8/8/K7/8/k7",
+        "5K1k/8/8/8/3b4/8/8/Q7",
+        "5k1K/8/1B6/8/8/8/8/q7"
+      ]
+    },
+    {
+      "name": "CH000050-M0209-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/k1K5/6Q1/8/8/8/8/b7 w - - 0 1",
+      "attacker": true,
+      "source_group": "7b/8/8/8/8/6Q1/5K2/7k",
+      "split": "train",
+      "winning_move": "g6b6",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "b6b8",
+            "b6b7",
+            "b6a6",
+            "b6a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K5B/2q5/1k6/8/8/8/8/8",
+        "1k5b/8/1K6/8/8/8/2Q5/8",
+        "7b/8/8/8/8/6Q1/5K2/7k"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0209-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/k1K5/6Q1/8/8/8/8/b7 w - - 0 1",
+      "attacker": true,
+      "source_group": "7b/8/8/8/8/6Q1/5K2/7k",
+      "split": "train",
+      "winning_move": "g6b6",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "b6b8",
+            "b6b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K5B/2q5/1k6/8/8/8/8/8",
+        "1k5b/8/1K6/8/8/8/2Q5/8",
+        "7b/8/8/8/8/6Q1/5K2/7k"
+      ]
+    },
+    {
+      "name": "CH000064-M0209-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/k1K5/6Q1/8/8/8/8/b7 w - - 0 1",
+      "attacker": true,
+      "source_group": "7b/8/8/8/8/6Q1/5K2/7k",
+      "split": "train",
+      "winning_move": "g6b6",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "b6b8",
+            "b6b7",
+            "b6a6",
+            "b6a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K5B/2q5/1k6/8/8/8/8/8",
+        "1k5b/8/1K6/8/8/8/2Q5/8",
+        "7b/8/8/8/8/6Q1/5K2/7k"
+      ]
+    },
+    {
+      "name": "CH000060-M0209-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/k1K5/6Q1/8/8/8/8/b7 w - - 0 1",
+      "attacker": true,
+      "source_group": "7b/8/8/8/8/6Q1/5K2/7k",
+      "split": "train",
+      "winning_move": "g6b6",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "b6b8",
+            "b6b7",
+            "b6a6",
+            "b6a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K5B/2q5/1k6/8/8/8/8/8",
+        "1k5b/8/1K6/8/8/8/2Q5/8",
+        "7b/8/8/8/8/6Q1/5K2/7k"
+      ]
+    },
+    {
+      "name": "CH000050-M0841-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/K1k5/5q2/5B2/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/3Q4/2K5/8/8/4b3/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a6a7",
+          "wins": [
+            "b5b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/3Q4/2K5/8/8/4b3/8/8",
+        "2K5/3q4/2k5/8/8/4B3/8/8",
+        "2k5/8/2K5/8/8/3Qb3/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0841-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/K1k5/5q2/5B2/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/3Q4/2K5/8/8/4b3/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a6a7",
+          "wins": [
+            "b5b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/3Q4/2K5/8/8/4b3/8/8",
+        "2K5/3q4/2k5/8/8/4B3/8/8",
+        "2k5/8/2K5/8/8/3Qb3/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0841-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/K1k5/5q2/5B2/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/3Q4/2K5/8/8/4b3/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a6a7",
+          "wins": [
+            "b5b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/3Q4/2K5/8/8/4b3/8/8",
+        "2K5/3q4/2k5/8/8/4B3/8/8",
+        "2k5/8/2K5/8/8/3Qb3/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0841-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/K1k5/5q2/5B2/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/3Q4/2K5/8/8/4b3/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a6a7",
+          "wins": [
+            "b5b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/3Q4/2K5/8/8/4b3/8/8",
+        "2K5/3q4/2k5/8/8/4B3/8/8",
+        "2k5/8/2K5/8/8/3Qb3/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0841-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/K1k5/5q2/5B2/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/3Q4/2K5/8/8/4b3/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a6a7",
+          "wins": [
+            "b5b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/3Q4/2K5/8/8/4b3/8/8",
+        "2K5/3q4/2k5/8/8/4B3/8/8",
+        "2k5/8/2K5/8/8/3Qb3/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0866-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/8/8/k7/6Bq/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/6b1/K7/8/4Q3/8/8/8",
+      "split": "validation",
+      "winning_move": "h2e5",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/1b6/8/8/8/8/8/k1K5",
+        "1k6/6b1/K7/8/4Q3/8/8/8",
+        "5k1K/8/8/8/3q4/8/6B1/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0866-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/8/k7/6Bq/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/6b1/K7/8/4Q3/8/8/8",
+      "split": "validation",
+      "winning_move": "h2e5",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/1b6/8/8/8/8/8/k1K5",
+        "1k6/6b1/K7/8/4Q3/8/8/8",
+        "5k1K/8/8/8/3q4/8/6B1/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0866-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/8/8/k7/6Bq/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/6b1/K7/8/4Q3/8/8/8",
+      "split": "validation",
+      "winning_move": "h2e5",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/1b6/8/8/8/8/8/k1K5",
+        "1k6/6b1/K7/8/4Q3/8/8/8",
+        "5k1K/8/8/8/3q4/8/6B1/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0866-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/8/8/k7/6Bq/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/6b1/K7/8/4Q3/8/8/8",
+      "split": "validation",
+      "winning_move": "h2e5",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/1b6/8/8/8/8/8/k1K5",
+        "1k6/6b1/K7/8/4Q3/8/8/8",
+        "5k1K/8/8/8/3q4/8/6B1/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0866-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/8/8/k7/6Bq/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/6b1/K7/8/4Q3/8/8/8",
+      "split": "validation",
+      "winning_move": "h2e5",
+      "proof": [
+        {
+          "reply": "a1b1",
+          "wins": [
+            "e5b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/1b6/8/8/8/8/8/k1K5",
+        "1k6/6b1/K7/8/4Q3/8/8/8",
+        "5k1K/8/8/8/3q4/8/6B1/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0941-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "6B1/8/5k1K/2q5/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1b6/8/2K5/k7/8/8/8/5Q2",
+      "split": "train",
+      "winning_move": "c5c1",
+      "proof": [
+        {
+          "reply": "h6h7",
+          "wins": [
+            "c1h1"
+          ]
+        },
+        {
+          "reply": "h6h5",
+          "wins": [
+            "c1g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/K1k5/8/8/8/8/5q2",
+        "1b6/8/2K5/k7/8/8/8/5Q2",
+        "1b6/8/k1K5/5Q2/8/8/8/8",
+        "1b6/k7/2K5/8/8/8/8/5Q2"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0941-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "6B1/8/5k1K/2q5/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1b6/8/2K5/k7/8/8/8/5Q2",
+      "split": "train",
+      "winning_move": "c5c1",
+      "proof": [
+        {
+          "reply": "h6h7",
+          "wins": [
+            "c1h1"
+          ]
+        },
+        {
+          "reply": "h6h5",
+          "wins": [
+            "c1g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/K1k5/8/8/8/8/5q2",
+        "1b6/8/2K5/k7/8/8/8/5Q2",
+        "1b6/8/k1K5/5Q2/8/8/8/8",
+        "1b6/k7/2K5/8/8/8/8/5Q2"
+      ]
+    },
+    {
+      "name": "CH000064-M0941-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "6B1/8/5k1K/2q5/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1b6/8/2K5/k7/8/8/8/5Q2",
+      "split": "train",
+      "winning_move": "c5c1",
+      "proof": [
+        {
+          "reply": "h6h7",
+          "wins": [
+            "c1h1"
+          ]
+        },
+        {
+          "reply": "h6h5",
+          "wins": [
+            "c1g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/K1k5/8/8/8/8/5q2",
+        "1b6/8/2K5/k7/8/8/8/5Q2",
+        "1b6/8/k1K5/5Q2/8/8/8/8",
+        "1b6/k7/2K5/8/8/8/8/5Q2"
+      ]
+    },
+    {
+      "name": "CH000060-M0941-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "6B1/8/5k1K/2q5/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1b6/8/2K5/k7/8/8/8/5Q2",
+      "split": "train",
+      "winning_move": "c5c1",
+      "proof": [
+        {
+          "reply": "h6h7",
+          "wins": [
+            "c1h1"
+          ]
+        },
+        {
+          "reply": "h6h5",
+          "wins": [
+            "c1g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/K1k5/8/8/8/8/5q2",
+        "1b6/8/2K5/k7/8/8/8/5Q2",
+        "1b6/8/k1K5/5Q2/8/8/8/8",
+        "1b6/k7/2K5/8/8/8/8/5Q2"
+      ]
+    },
+    {
+      "name": "CH000050-M1057-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/3N1k1K/q7/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/1n3Q2/8/8/8",
+      "split": "train",
+      "winning_move": "a6d3",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "d3h3"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "d3g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/1N3q2/8/8/8",
+        "1k6/8/1K6/8/1n6/8/8/2Q5",
+        "2k5/8/1K6/8/1n3Q2/8/8/8",
+        "7k/3n1K2/8/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1057-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/3N1k1K/q7/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/1n3Q2/8/8/8",
+      "split": "train",
+      "winning_move": "a6d3",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "d3h3"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "d3g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/1N3q2/8/8/8",
+        "1k6/8/1K6/8/1n6/8/8/2Q5",
+        "2k5/8/1K6/8/1n3Q2/8/8/8",
+        "7k/3n1K2/8/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M1057-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/3N1k1K/q7/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/1n3Q2/8/8/8",
+      "split": "train",
+      "winning_move": "a6d3",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "d3h3"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "d3g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/1N3q2/8/8/8",
+        "1k6/8/1K6/8/1n6/8/8/2Q5",
+        "2k5/8/1K6/8/1n3Q2/8/8/8",
+        "7k/3n1K2/8/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M1057-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/3N1k1K/q7/8/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/1n3Q2/8/8/8",
+      "split": "train",
+      "winning_move": "a6d3",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "d3h3"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "d3g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/1N3q2/8/8/8",
+        "1k6/8/1K6/8/1n6/8/8/2Q5",
+        "2k5/8/1K6/8/1n3Q2/8/8/8",
+        "7k/3n1K2/8/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M1165-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/1B6/8/8/2kq4/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/4b3/1KQ5/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "d2c3",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "c3b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/4b3/1KQ5/8/8/8/8/8",
+        "7K/3B4/5qk1/8/8/8/8/8",
+        "7k/3b4/6K1/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1165-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/1B6/8/8/2kq4/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/4b3/1KQ5/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "d2c3",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "c3b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/4b3/1KQ5/8/8/8/8/8",
+        "7K/3B4/5qk1/8/8/8/8/8",
+        "7k/3b4/6K1/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M1165-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/1B6/8/8/2kq4/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/4b3/1KQ5/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "d2c3",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "c3b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/4b3/1KQ5/8/8/8/8/8",
+        "7K/3B4/5qk1/8/8/8/8/8",
+        "7k/3b4/6K1/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M1165-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/1B6/8/8/2kq4/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/4b3/1KQ5/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "d2c3",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "c3b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/4b3/1KQ5/8/8/8/8/8",
+        "7K/3B4/5qk1/8/8/8/8/8",
+        "7k/3b4/6K1/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M1165-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/1B6/8/8/2kq4/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/4b3/1KQ5/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "d2c3",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "c3b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/4b3/1KQ5/8/8/8/8/8",
+        "7K/3B4/5qk1/8/8/8/8/8",
+        "7k/3b4/6K1/6Q1/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M1041-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/q7/5k1K/3B4/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/4K3/8/3b4/8/8/8",
+      "split": "train",
+      "winning_move": "a6g6",
+      "proof": [
+        {
+          "reply": "h5h4",
+          "wins": [
+            "g6g4"
+          ]
+        }
+      ],
+      "groups": [
+        "2Q5/8/8/4b3/8/3K4/8/3k4",
+        "3K4/2q5/3k4/8/4B3/8/8/8",
+        "3k4/5Q2/4K3/8/3b4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1041-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/q7/5k1K/3B4/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/4K3/8/3b4/8/8/8",
+      "split": "train",
+      "winning_move": "a6g6",
+      "proof": [
+        {
+          "reply": "h5h4",
+          "wins": [
+            "g6g4"
+          ]
+        }
+      ],
+      "groups": [
+        "2Q5/8/8/4b3/8/3K4/8/3k4",
+        "3K4/2q5/3k4/8/4B3/8/8/8",
+        "3k4/5Q2/4K3/8/3b4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M1041-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/q7/5k1K/3B4/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/4K3/8/3b4/8/8/8",
+      "split": "train",
+      "winning_move": "a6g6",
+      "proof": [
+        {
+          "reply": "h5h4",
+          "wins": [
+            "g6g4"
+          ]
+        }
+      ],
+      "groups": [
+        "2Q5/8/8/4b3/8/3K4/8/3k4",
+        "3K4/2q5/3k4/8/4B3/8/8/8",
+        "3k4/5Q2/4K3/8/3b4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M1041-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/q7/5k1K/3B4/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/4K3/8/3b4/8/8/8",
+      "split": "train",
+      "winning_move": "a6g6",
+      "proof": [
+        {
+          "reply": "h5h4",
+          "wins": [
+            "g6g4"
+          ]
+        }
+      ],
+      "groups": [
+        "2Q5/8/8/4b3/8/3K4/8/3k4",
+        "3K4/2q5/3k4/8/4B3/8/8/8",
+        "3k4/5Q2/4K3/8/3b4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0186-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/5Q2/k1K2b2/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Q3/3K4/8/8/3b4/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b5b3"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Q3/3K4/8/8/3b4/8/8",
+        "3K4/4q3/3k4/8/8/3B4/8/8",
+        "3k4/8/3K4/8/8/3bQ3/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0186-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/5Q2/k1K2b2/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Q3/3K4/8/8/3b4/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b5b3"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Q3/3K4/8/8/3b4/8/8",
+        "3K4/4q3/3k4/8/8/3B4/8/8",
+        "3k4/8/3K4/8/8/3bQ3/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0186-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/5Q2/k1K2b2/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Q3/3K4/8/8/3b4/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b5b3"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Q3/3K4/8/8/3b4/8/8",
+        "3K4/4q3/3k4/8/8/3B4/8/8",
+        "3k4/8/3K4/8/8/3bQ3/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0186-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/5Q2/k1K2b2/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/4Q3/3K4/8/8/3b4/8/8",
+      "split": "train",
+      "winning_move": "f5b5",
+      "proof": [
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b5b3"
+          ]
+        }
+      ],
+      "groups": [
+        "2k5/4Q3/3K4/8/8/3b4/8/8",
+        "3K4/4q3/3k4/8/8/3B4/8/8",
+        "3k4/8/3K4/8/8/3bQ3/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M1108-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "5k2/7K/8/8/8/7B/8/2q5 b - - 0 1",
+      "attacker": false,
+      "source_group": "2b4k/4Q3/7K/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "c1g5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "g5g8",
+            "g5g7",
+            "g5h6",
+            "g5h5",
+            "g5h4"
+          ]
+        },
+        {
+          "reply": "h3c8",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3d7",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3e6",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3f5",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3g4",
+          "wins": [
+            "g5g7"
+          ]
+        },
+        {
+          "reply": "h3g2",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3f1",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K3B2/3q4/k7/8/8/8/8/8",
+        "1k3b2/8/K7/8/8/7Q/8/8",
+        "1k6/3Q2b1/K7/8/8/8/8/8",
+        "1k6/3Q4/K2b4/8/8/8/8/8",
+        "1k6/3Q4/K6b/8/8/8/8/8",
+        "1k6/3Q4/K7/2b5/8/8/8/8",
+        "1k6/3Q4/K7/8/1b6/8/8/8",
+        "1k6/3Q4/K7/8/8/b7/8/8",
+        "1k6/3Qb3/K7/8/8/8/8/8",
+        "2b4k/4Q3/7K/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1108-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "5k2/7K/8/8/8/7B/8/2q5 b - - 0 1",
+      "attacker": false,
+      "source_group": "2b4k/4Q3/7K/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "c1g5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "g5g8",
+            "g5g7",
+            "g5h6",
+            "g5h5",
+            "g5h4"
+          ]
+        },
+        {
+          "reply": "h3c8",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3d7",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3e6",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3f5",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3g4",
+          "wins": [
+            "g5g7"
+          ]
+        },
+        {
+          "reply": "h3g2",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3f1",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K3B2/3q4/k7/8/8/8/8/8",
+        "1k3b2/8/K7/8/8/7Q/8/8",
+        "1k6/3Q2b1/K7/8/8/8/8/8",
+        "1k6/3Q4/K2b4/8/8/8/8/8",
+        "1k6/3Q4/K6b/8/8/8/8/8",
+        "1k6/3Q4/K7/2b5/8/8/8/8",
+        "1k6/3Q4/K7/8/1b6/8/8/8",
+        "1k6/3Q4/K7/8/8/b7/8/8",
+        "1k6/3Qb3/K7/8/8/8/8/8",
+        "2b4k/4Q3/7K/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M1108-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "5k2/7K/8/8/8/7B/8/2q5 b - - 0 1",
+      "attacker": false,
+      "source_group": "2b4k/4Q3/7K/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "c1g5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "g5g8",
+            "g5g7",
+            "g5h6",
+            "g5h5",
+            "g5h4"
+          ]
+        },
+        {
+          "reply": "h3c8",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3d7",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3e6",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3f5",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3g4",
+          "wins": [
+            "g5g7"
+          ]
+        },
+        {
+          "reply": "h3g2",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3f1",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K3B2/3q4/k7/8/8/8/8/8",
+        "1k3b2/8/K7/8/8/7Q/8/8",
+        "1k6/3Q2b1/K7/8/8/8/8/8",
+        "1k6/3Q4/K2b4/8/8/8/8/8",
+        "1k6/3Q4/K6b/8/8/8/8/8",
+        "1k6/3Q4/K7/2b5/8/8/8/8",
+        "1k6/3Q4/K7/8/1b6/8/8/8",
+        "1k6/3Q4/K7/8/8/b7/8/8",
+        "1k6/3Qb3/K7/8/8/8/8/8",
+        "2b4k/4Q3/7K/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M1108-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "5k2/7K/8/8/8/7B/8/2q5 b - - 0 1",
+      "attacker": false,
+      "source_group": "2b4k/4Q3/7K/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "c1g5",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "g5g8",
+            "g5g7",
+            "g5h6",
+            "g5h5",
+            "g5h4"
+          ]
+        },
+        {
+          "reply": "h3c8",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3d7",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3e6",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3f5",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3g4",
+          "wins": [
+            "g5g7"
+          ]
+        },
+        {
+          "reply": "h3g2",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        },
+        {
+          "reply": "h3f1",
+          "wins": [
+            "g5g7",
+            "g5h5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K3B2/3q4/k7/8/8/8/8/8",
+        "1k3b2/8/K7/8/8/7Q/8/8",
+        "1k6/3Q2b1/K7/8/8/8/8/8",
+        "1k6/3Q4/K2b4/8/8/8/8/8",
+        "1k6/3Q4/K6b/8/8/8/8/8",
+        "1k6/3Q4/K7/2b5/8/8/8/8",
+        "1k6/3Q4/K7/8/1b6/8/8/8",
+        "1k6/3Q4/K7/8/8/b7/8/8",
+        "1k6/3Qb3/K7/8/8/8/8/8",
+        "2b4k/4Q3/7K/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0106-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "7b/k7/2K5/8/8/8/8/4Q3 w - - 0 1",
+      "attacker": true,
+      "source_group": "7b/8/8/6Q1/8/5K2/8/7k",
+      "split": "test",
+      "winning_move": "e1e7",
+      "proof": [
+        {
+          "reply": "a7b8",
+          "wins": [
+            "e7b7"
+          ]
+        },
+        {
+          "reply": "a7a8",
+          "wins": [
+            "e7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "e7a3"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/2k5/8/1q6/8/8/B7",
+        "1k5b/4Q3/2K5/8/8/8/8/8",
+        "1k6/8/2K5/8/7Q/8/8/b7",
+        "2k5/8/2K5/8/1Q6/8/8/b7",
+        "7b/8/8/6Q1/8/5K2/8/7k"
+      ]
+    },
+    {
+      "name": "CH000064-M0106-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "7b/k7/2K5/8/8/8/8/4Q3 w - - 0 1",
+      "attacker": true,
+      "source_group": "7b/8/8/6Q1/8/5K2/8/7k",
+      "split": "test",
+      "winning_move": "e1e7",
+      "proof": [
+        {
+          "reply": "a7b8",
+          "wins": [
+            "e7b7"
+          ]
+        },
+        {
+          "reply": "a7a8",
+          "wins": [
+            "e7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "e7a3"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/2k5/8/1q6/8/8/B7",
+        "1k5b/4Q3/2K5/8/8/8/8/8",
+        "1k6/8/2K5/8/7Q/8/8/b7",
+        "2k5/8/2K5/8/1Q6/8/8/b7",
+        "7b/8/8/6Q1/8/5K2/8/7k"
+      ]
+    },
+    {
+      "name": "CH000060-M0106-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "7b/k7/2K5/8/8/8/8/4Q3 w - - 0 1",
+      "attacker": true,
+      "source_group": "7b/8/8/6Q1/8/5K2/8/7k",
+      "split": "test",
+      "winning_move": "e1e7",
+      "proof": [
+        {
+          "reply": "a7b8",
+          "wins": [
+            "e7b7"
+          ]
+        },
+        {
+          "reply": "a7a8",
+          "wins": [
+            "e7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "e7a3"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/2k5/8/1q6/8/8/B7",
+        "1k5b/4Q3/2K5/8/8/8/8/8",
+        "1k6/8/2K5/8/7Q/8/8/b7",
+        "2k5/8/2K5/8/1Q6/8/8/b7",
+        "7b/8/8/6Q1/8/5K2/8/7k"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1074-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "K7/8/1k6/8/8/8/1q6/B7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/8/1K6/8/8/8/6Q1/b7",
+      "split": "validation",
+      "winning_move": "b2g2",
+      "proof": [
+        {
+          "reply": "a8b8",
+          "wins": [
+            "g2g8",
+            "g2b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/1K6/8/8/8/6Q1/b7",
+        "7B/1q6/8/8/8/6k1/8/7K",
+        "7b/6Q1/8/8/8/6K1/8/7k"
+      ]
+    },
+    {
+      "name": "CH000050-M0326-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/8/8/Q7/5K1k/1n6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1n5k/5K2/8/8/8/3Q4/8/8",
+      "split": "train",
+      "winning_move": "a3d6",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "d6g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "d6h6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/5q2/8/N7/8",
+        "1k6/8/1K6/8/8/8/n7/2Q5",
+        "1n5k/5K2/8/8/8/3Q4/8/8",
+        "1n6/5K2/7k/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0326-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/8/Q7/5K1k/1n6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1n5k/5K2/8/8/8/3Q4/8/8",
+      "split": "train",
+      "winning_move": "a3d6",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "d6g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "d6h6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/5q2/8/N7/8",
+        "1k6/8/1K6/8/8/8/n7/2Q5",
+        "1n5k/5K2/8/8/8/3Q4/8/8",
+        "1n6/5K2/7k/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0326-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/8/8/Q7/5K1k/1n6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1n5k/5K2/8/8/8/3Q4/8/8",
+      "split": "train",
+      "winning_move": "a3d6",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "d6g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "d6h6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/5q2/8/N7/8",
+        "1k6/8/1K6/8/8/8/n7/2Q5",
+        "1n5k/5K2/8/8/8/3Q4/8/8",
+        "1n6/5K2/7k/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0326-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/8/8/Q7/5K1k/1n6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1n5k/5K2/8/8/8/3Q4/8/8",
+      "split": "train",
+      "winning_move": "a3d6",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "d6g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "d6h6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/5q2/8/N7/8",
+        "1k6/8/1K6/8/8/8/n7/2Q5",
+        "1n5k/5K2/8/8/8/3Q4/8/8",
+        "1n6/5K2/7k/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0326-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/8/8/Q7/5K1k/1n6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1n5k/5K2/8/8/8/3Q4/8/8",
+      "split": "train",
+      "winning_move": "a3d6",
+      "proof": [
+        {
+          "reply": "h2h3",
+          "wins": [
+            "d6g3"
+          ]
+        },
+        {
+          "reply": "h2h1",
+          "wins": [
+            "d6h6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/5q2/8/N7/8",
+        "1k6/8/1K6/8/8/8/n7/2Q5",
+        "1n5k/5K2/8/8/8/3Q4/8/8",
+        "1n6/5K2/7k/8/8/3Q4/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0109-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/k7/2K5/8/8/8/3n3Q/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5Q2/5K2/8/8/8/4n3/8",
+      "split": "train",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/6N1/8/8/8/8",
+        "1Q6/8/8/8/1n6/5K2/8/6k1",
+        "2k5/8/1QK5/6n1/8/8/8/8",
+        "7k/5Q2/5K2/8/8/8/4n3/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0109-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/k7/2K5/8/8/8/3n3Q/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5Q2/5K2/8/8/8/4n3/8",
+      "split": "train",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/6N1/8/8/8/8",
+        "1Q6/8/8/8/1n6/5K2/8/6k1",
+        "2k5/8/1QK5/6n1/8/8/8/8",
+        "7k/5Q2/5K2/8/8/8/4n3/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0109-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/k7/2K5/8/8/8/3n3Q/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5Q2/5K2/8/8/8/4n3/8",
+      "split": "train",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/6N1/8/8/8/8",
+        "1Q6/8/8/8/1n6/5K2/8/6k1",
+        "2k5/8/1QK5/6n1/8/8/8/8",
+        "7k/5Q2/5K2/8/8/8/4n3/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0109-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/k7/2K5/8/8/8/3n3Q/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5Q2/5K2/8/8/8/4n3/8",
+      "split": "train",
+      "winning_move": "h2c7",
+      "proof": [
+        {
+          "reply": "a7a8",
+          "wins": [
+            "c7b7"
+          ]
+        },
+        {
+          "reply": "a7a6",
+          "wins": [
+            "c7b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1qk5/6N1/8/8/8/8",
+        "1Q6/8/8/8/1n6/5K2/8/6k1",
+        "2k5/8/1QK5/6n1/8/8/8/8",
+        "7k/5Q2/5K2/8/8/8/4n3/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0393-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "k7/8/2K5/8/8/7Q/8/b7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k5b/8/Q1K5/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "h3c8",
+      "proof": [
+        {
+          "reply": "a8a7",
+          "wins": [
+            "c8b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k5b/8/Q1K5/8/8/8/8/8",
+        "2Q5/8/8/8/8/5K2/8/b6k",
+        "5q1K/8/5k2/8/8/8/8/7B"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0393-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "k7/8/2K5/8/8/7Q/8/b7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k5b/8/Q1K5/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "h3c8",
+      "proof": [
+        {
+          "reply": "a8a7",
+          "wins": [
+            "c8b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k5b/8/Q1K5/8/8/8/8/8",
+        "2Q5/8/8/8/8/5K2/8/b6k",
+        "5q1K/8/5k2/8/8/8/8/7B"
+      ]
+    },
+    {
+      "name": "CH000064-M0393-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "k7/8/2K5/8/8/7Q/8/b7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k5b/8/Q1K5/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "h3c8",
+      "proof": [
+        {
+          "reply": "a8a7",
+          "wins": [
+            "c8b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k5b/8/Q1K5/8/8/8/8/8",
+        "2Q5/8/8/8/8/5K2/8/b6k",
+        "5q1K/8/5k2/8/8/8/8/7B"
+      ]
+    },
+    {
+      "name": "CH000060-M0393-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "k7/8/2K5/8/8/7Q/8/b7 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k5b/8/Q1K5/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "h3c8",
+      "proof": [
+        {
+          "reply": "a8a7",
+          "wins": [
+            "c8b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k5b/8/Q1K5/8/8/8/8/8",
+        "2Q5/8/8/8/8/5K2/8/b6k",
+        "5q1K/8/5k2/8/8/8/8/7B"
+      ]
+    },
+    {
+      "name": "CH000199-M1174-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "1N6/8/8/8/8/8/K1k5/3q4 b - - 0 1",
+      "attacker": false,
+      "source_group": "1n6/8/8/3Q4/8/8/2K5/k7",
+      "split": "validation",
+      "winning_move": "d1d5",
+      "proof": [
+        {
+          "reply": "a2a3",
+          "wins": [
+            "d5a5",
+            "d5b3"
+          ]
+        },
+        {
+          "reply": "a2a1",
+          "wins": [
+            "d5a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/7N/1k6/4q3/8/8/8/8",
+        "1k6/7n/1K6/Q7/8/8/8/8",
+        "1n6/8/8/3Q4/8/8/2K5/k7",
+        "1n6/8/8/3Q4/8/k7/2K5/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0967-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/8/B6q/5k2/8/6K1 b - - 0 1",
+      "attacker": false,
+      "source_group": "3b4/8/8/8/8/1QK5/8/k7",
+      "split": "train",
+      "winning_move": "h4f2",
+      "proof": [
+        {
+          "reply": "g1h1",
+          "wins": [
+            "f2g2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/2k5/7B/8/8/8/8",
+        "1k6/8/2K5/Q6b/8/8/8/8",
+        "3b4/8/8/8/8/1QK5/8/k7"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0967-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/B6q/5k2/8/6K1 b - - 0 1",
+      "attacker": false,
+      "source_group": "3b4/8/8/8/8/1QK5/8/k7",
+      "split": "train",
+      "winning_move": "h4f2",
+      "proof": [
+        {
+          "reply": "g1h1",
+          "wins": [
+            "f2g2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/2k5/7B/8/8/8/8",
+        "1k6/8/2K5/Q6b/8/8/8/8",
+        "3b4/8/8/8/8/1QK5/8/k7"
+      ]
+    },
+    {
+      "name": "CH000064-M0967-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/8/B6q/5k2/8/6K1 b - - 0 1",
+      "attacker": false,
+      "source_group": "3b4/8/8/8/8/1QK5/8/k7",
+      "split": "train",
+      "winning_move": "h4f2",
+      "proof": [
+        {
+          "reply": "g1h1",
+          "wins": [
+            "f2g2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/2k5/7B/8/8/8/8",
+        "1k6/8/2K5/Q6b/8/8/8/8",
+        "3b4/8/8/8/8/1QK5/8/k7"
+      ]
+    },
+    {
+      "name": "CH000060-M0967-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/8/B6q/5k2/8/6K1 b - - 0 1",
+      "attacker": false,
+      "source_group": "3b4/8/8/8/8/1QK5/8/k7",
+      "split": "train",
+      "winning_move": "h4f2",
+      "proof": [
+        {
+          "reply": "g1h1",
+          "wins": [
+            "f2g2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/2k5/7B/8/8/8/8",
+        "1k6/8/2K5/Q6b/8/8/8/8",
+        "3b4/8/8/8/8/1QK5/8/k7"
+      ]
+    },
+    {
+      "name": "CH000050-M0875-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/5N2/8/8/2k5/K7/5q2 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/1Q6/5K2/8/8/2n5/8/8",
+      "split": "train",
+      "winning_move": "f1g2",
+      "proof": [
+        {
+          "reply": "a2a3",
+          "wins": [
+            "g2a8"
+          ]
+        },
+        {
+          "reply": "a2b1",
+          "wins": [
+            "g2b2"
+          ]
+        },
+        {
+          "reply": "a2a1",
+          "wins": [
+            "g2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/2k5/8/8/5N2/1q6/8",
+        "1k6/6Q1/2K5/8/8/5n2/8/8",
+        "1k6/8/2K5/8/8/Q4n2/8/8",
+        "2k5/8/2K5/8/8/5n2/1Q6/8",
+        "7k/1Q6/5K2/8/8/2n5/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0875-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/5N2/8/8/2k5/K7/5q2 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/1Q6/5K2/8/8/2n5/8/8",
+      "split": "train",
+      "winning_move": "f1g2",
+      "proof": [
+        {
+          "reply": "a2a3",
+          "wins": [
+            "g2a8"
+          ]
+        },
+        {
+          "reply": "a2b1",
+          "wins": [
+            "g2b2"
+          ]
+        },
+        {
+          "reply": "a2a1",
+          "wins": [
+            "g2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/2k5/8/8/5N2/1q6/8",
+        "1k6/6Q1/2K5/8/8/5n2/8/8",
+        "1k6/8/2K5/8/8/Q4n2/8/8",
+        "2k5/8/2K5/8/8/5n2/1Q6/8",
+        "7k/1Q6/5K2/8/8/2n5/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0875-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/5N2/8/8/2k5/K7/5q2 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/1Q6/5K2/8/8/2n5/8/8",
+      "split": "train",
+      "winning_move": "f1g2",
+      "proof": [
+        {
+          "reply": "a2a3",
+          "wins": [
+            "g2a8"
+          ]
+        },
+        {
+          "reply": "a2b1",
+          "wins": [
+            "g2b2"
+          ]
+        },
+        {
+          "reply": "a2a1",
+          "wins": [
+            "g2b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/2k5/8/8/5N2/1q6/8",
+        "1k6/6Q1/2K5/8/8/5n2/8/8",
+        "1k6/8/2K5/8/8/Q4n2/8/8",
+        "2k5/8/2K5/8/8/5n2/1Q6/8",
+        "7k/1Q6/5K2/8/8/2n5/8/8"
+      ]
+    },
+    {
+      "name": "CH000050-M0063-mate_within_four",
+      "challenge": "CH000050",
+      "fen": "8/8/8/3n4/8/8/Q4K2/7k w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/5K1k/8/8/3n4/8/8/8",
+      "split": "train",
+      "winning_move": "a2b1",
+      "proof": [
+        {
+          "reply": "h1h2",
+          "wins": [
+            "b1h7"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/5K1k/8/8/3n4/8/8/8",
+        "1Q6/8/8/4n3/8/1K6/8/k7",
+        "1q5K/5k2/8/8/3N4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0063-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/3n4/8/8/Q4K2/7k w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/5K1k/8/8/3n4/8/8/8",
+      "split": "train",
+      "winning_move": "a2b1",
+      "proof": [
+        {
+          "reply": "h1h2",
+          "wins": [
+            "b1h7"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/5K1k/8/8/3n4/8/8/8",
+        "1Q6/8/8/4n3/8/1K6/8/k7",
+        "1q5K/5k2/8/8/3N4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000064-M0063-mate_within_four",
+      "challenge": "CH000064",
+      "fen": "8/8/8/3n4/8/8/Q4K2/7k w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/5K1k/8/8/3n4/8/8/8",
+      "split": "train",
+      "winning_move": "a2b1",
+      "proof": [
+        {
+          "reply": "h1h2",
+          "wins": [
+            "b1h7"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/5K1k/8/8/3n4/8/8/8",
+        "1Q6/8/8/4n3/8/1K6/8/k7",
+        "1q5K/5k2/8/8/3N4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000060-M0063-mate_within_four",
+      "challenge": "CH000060",
+      "fen": "8/8/8/3n4/8/8/Q4K2/7k w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/5K1k/8/8/3n4/8/8/8",
+      "split": "train",
+      "winning_move": "a2b1",
+      "proof": [
+        {
+          "reply": "h1h2",
+          "wins": [
+            "b1h7"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/5K1k/8/8/3n4/8/8/8",
+        "1Q6/8/8/4n3/8/1K6/8/k7",
+        "1q5K/5k2/8/8/3N4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0063-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/3n4/8/8/Q4K2/7k w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/5K1k/8/8/3n4/8/8/8",
+      "split": "train",
+      "winning_move": "a2b1",
+      "proof": [
+        {
+          "reply": "h1h2",
+          "wins": [
+            "b1h7"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/5K1k/8/8/3n4/8/8/8",
+        "1Q6/8/8/4n3/8/1K6/8/k7",
+        "1q5K/5k2/8/8/3N4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0874-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "K7/8/1k6/8/7N/8/8/1q6 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/8/1K6/8/7n/8/8/3Q4",
+      "split": "test",
+      "winning_move": "b1d1",
+      "proof": [
+        {
+          "reply": "a8b8",
+          "wins": [
+            "d1d8"
+          ]
+        },
+        {
+          "reply": "h4g6",
+          "wins": [
+            "d1d8"
+          ]
+        },
+        {
+          "reply": "h4f5",
+          "wins": [
+            "d1d8"
+          ]
+        },
+        {
+          "reply": "h4f3",
+          "wins": [
+            "d1d8"
+          ]
+        },
+        {
+          "reply": "h4g2",
+          "wins": [
+            "d1d8"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/7n/8/1K6/8/k7",
+        "1k6/8/1K6/8/7n/8/8/3Q4",
+        "3N4/8/8/8/q7/8/5k2/7K",
+        "3Q4/6n1/8/8/8/1K6/8/k7",
+        "3Q4/8/5n2/8/8/1K6/8/k7",
+        "3Q4/8/8/8/5n2/1K6/8/k7",
+        "3Q4/8/8/8/8/1K4n1/8/k7"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1037-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/7N/K1k5/6q1/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q6/8/8/7n/2K5/k7/8/8",
+      "split": "train",
+      "winning_move": "g3b8",
+      "proof": [
+        {
+          "reply": "h5g7",
+          "wins": [
+            "b8b4"
+          ]
+        },
+        {
+          "reply": "h5f6",
+          "wins": [
+            "b8b4"
+          ]
+        },
+        {
+          "reply": "h5f4",
+          "wins": [
+            "b8b4"
+          ]
+        },
+        {
+          "reply": "h5g3",
+          "wins": [
+            "b8b4"
+          ]
+        },
+        {
+          "reply": "a4a5",
+          "wins": [
+            "b8b5"
+          ]
+        },
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b8b3"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/6n1/8/8/k1K5/8/8/8",
+        "1Q6/8/5n2/8/k1K5/8/8/8",
+        "1Q6/8/8/7n/2K5/k7/8/8",
+        "1Q6/8/8/8/k1K2n2/8/8/8",
+        "1Q6/8/8/8/k1K5/6n1/8/8",
+        "1Q6/8/8/k6n/2K5/8/8/8",
+        "1q6/8/8/7N/K1k5/8/8/8",
+        "3k4/8/3K4/8/8/8/2Q5/4n3"
+      ]
+    },
+    {
+      "name": "CH000199-M1037-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/7N/K1k5/6q1/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q6/8/8/7n/2K5/k7/8/8",
+      "split": "train",
+      "winning_move": "g3b8",
+      "proof": [
+        {
+          "reply": "h5g7",
+          "wins": [
+            "b8a8",
+            "b8a7",
+            "b8b4"
+          ]
+        },
+        {
+          "reply": "h5f6",
+          "wins": [
+            "b8a8",
+            "b8a7",
+            "b8b4"
+          ]
+        },
+        {
+          "reply": "h5f4",
+          "wins": [
+            "b8a8",
+            "b8a7",
+            "b8b4"
+          ]
+        },
+        {
+          "reply": "h5g3",
+          "wins": [
+            "b8a8",
+            "b8a7",
+            "b8b4"
+          ]
+        },
+        {
+          "reply": "a4a5",
+          "wins": [
+            "b8a7",
+            "b8b5"
+          ]
+        },
+        {
+          "reply": "a4a3",
+          "wins": [
+            "b8b3"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/6n1/8/8/k1K5/8/8/8",
+        "1Q6/8/5n2/8/k1K5/8/8/8",
+        "1Q6/8/8/7n/2K5/k7/8/8",
+        "1Q6/8/8/8/k1K2n2/8/8/8",
+        "1Q6/8/8/8/k1K5/6n1/8/8",
+        "1Q6/8/8/k6n/2K5/8/8/8",
+        "1q6/8/8/7N/K1k5/8/8/8",
+        "3k4/8/3K4/8/8/8/2Q5/4n3"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0080-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/3b4/3Q1K2/8/6k1 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/5Q2/2K5/8/3b4/8/8/8",
+      "split": "train",
+      "winning_move": "d3g6",
+      "proof": [
+        {
+          "reply": "g1h2",
+          "wins": [
+            "g6g2"
+          ]
+        },
+        {
+          "reply": "g1h1",
+          "wins": [
+            "g6g2"
+          ]
+        },
+        {
+          "reply": "g1f1",
+          "wins": [
+            "g6b1"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/2k5/4B3/8/1q6/8/8",
+        "1k6/5Q2/2K5/8/3b4/8/8/8",
+        "1k6/8/2K1Q3/4b3/8/8/8/8",
+        "2k5/8/2K5/4b3/8/1Q6/8/8",
+        "7k/2Q5/5K2/8/4b3/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M1137-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/8/8/q4kB1/7K b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q6/8/8/8/8/8/kbK5/8",
+      "split": "train",
+      "winning_move": "a2g8",
+      "proof": [
+        {
+          "reply": "g2a8",
+          "wins": [
+            "g8h8",
+            "g8h7",
+            "g8g1"
+          ]
+        },
+        {
+          "reply": "g2b7",
+          "wins": [
+            "g8h8",
+            "g8h7",
+            "g8g1"
+          ]
+        },
+        {
+          "reply": "g2c6",
+          "wins": [
+            "g8h8",
+            "g8h7",
+            "g8g1"
+          ]
+        },
+        {
+          "reply": "g2d5",
+          "wins": [
+            "g8h8",
+            "g8h7",
+            "g8g1"
+          ]
+        },
+        {
+          "reply": "g2e4",
+          "wins": [
+            "g8g1"
+          ]
+        },
+        {
+          "reply": "g2h3",
+          "wins": [
+            "g8g1"
+          ]
+        },
+        {
+          "reply": "g2f3",
+          "wins": [
+            "g8g1"
+          ]
+        },
+        {
+          "reply": "g2f1",
+          "wins": [
+            "g8g1"
+          ]
+        },
+        {
+          "reply": "h1h2",
+          "wins": [
+            "g8g2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q5b/8/8/8/8/8/2K5/k7",
+        "1Q6/6b1/8/8/8/8/2K5/k7",
+        "1Q6/8/5b2/8/8/8/2K5/k7",
+        "1Q6/8/8/4b3/8/8/2K5/k7",
+        "1Q6/8/8/8/3b4/8/2K5/k7",
+        "1Q6/8/8/8/8/1K6/1b6/k7",
+        "1Q6/8/8/8/8/2b5/2K5/k7",
+        "1Q6/8/8/8/8/8/2K5/k1b5",
+        "1Q6/8/8/8/8/8/kbK5/8",
+        "1Q6/8/8/8/8/b7/2K5/k7",
+        "1q6/8/8/8/8/8/1Bk5/K7"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0994-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "8/8/8/8/8/1q6/8/5kNK b - - 0 1",
+      "attacker": false,
+      "source_group": "1Q6/8/8/8/8/8/k7/1nK5",
+      "split": "train",
+      "winning_move": "b3g8",
+      "proof": [
+        {
+          "reply": "h1h2",
+          "wins": [
+            "g8g2"
+          ]
+        },
+        {
+          "reply": "g1h3",
+          "wins": [
+            "g8g2"
+          ]
+        },
+        {
+          "reply": "g1f3",
+          "wins": [
+            "g8g2"
+          ]
+        },
+        {
+          "reply": "g1e2",
+          "wins": [
+            "g8h8",
+            "g8h7",
+            "g8g2"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/8/8/8/8/2n5/8/k1K5",
+        "1Q6/8/8/8/8/8/3n4/k1K5",
+        "1Q6/8/8/8/8/8/k7/1nK5",
+        "1Q6/8/8/8/8/n7/8/k1K5",
+        "1q6/8/8/8/8/8/8/KNk5",
+        "5Knk/8/1Q6/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0163-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/Q4K1k/8/8/3n4/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "2k5/8/3K4/8/Q5n1/8/8/8",
+      "split": "test",
+      "winning_move": "a5d8",
+      "proof": [
+        {
+          "reply": "h5h6",
+          "wins": [
+            "d8h8"
+          ]
+        },
+        {
+          "reply": "d2e4",
+          "wins": [
+            "d8h8"
+          ]
+        },
+        {
+          "reply": "d2c4",
+          "wins": [
+            "d8h8",
+            "d8g5"
+          ]
+        },
+        {
+          "reply": "d2f3",
+          "wins": [
+            "d8h8"
+          ]
+        },
+        {
+          "reply": "d2b3",
+          "wins": [
+            "d8h8",
+            "d8g5"
+          ]
+        },
+        {
+          "reply": "d2f1",
+          "wins": [
+            "d8h8",
+            "d8g5"
+          ]
+        },
+        {
+          "reply": "d2b1",
+          "wins": [
+            "d8h8",
+            "d8g5"
+          ]
+        }
+      ],
+      "groups": [
+        "1n6/8/8/8/5K1k/8/8/3Q4",
+        "2k5/8/3K4/8/Q5n1/8/8/8",
+        "2n5/8/8/8/k1K5/8/8/4Q3",
+        "3K4/8/3k4/8/q5N1/8/8/8",
+        "3Q4/8/8/5K1k/2n5/8/8/8",
+        "3Q4/8/8/5K1k/4n3/8/8/8",
+        "3Q4/8/8/5K1k/8/1n6/8/8",
+        "3Q4/8/8/5K1k/8/5n2/8/8",
+        "3Q4/8/8/6n1/8/3K4/8/3k4"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0115-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "2Q5/3n1K1k/8/8/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/3n1K2/8/8/8/8/2Q5/8",
+      "split": "train",
+      "winning_move": "c8c2",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "c2h2"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "c2g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/1N6/6q1/8/8",
+        "1k6/8/1K6/8/1n6/Q7/8/8",
+        "2k5/8/1K6/8/1n6/6Q1/8/8",
+        "7k/3n1K2/8/8/8/8/2Q5/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0115-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "2Q5/3n1K1k/8/8/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/3n1K2/8/8/8/8/2Q5/8",
+      "split": "train",
+      "winning_move": "c8c2",
+      "proof": [
+        {
+          "reply": "h7h8",
+          "wins": [
+            "c2h2"
+          ]
+        },
+        {
+          "reply": "h7h6",
+          "wins": [
+            "c2g6"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/1N6/6q1/8/8",
+        "1k6/8/1K6/8/1n6/Q7/8/8",
+        "2k5/8/1K6/8/1n6/6Q1/8/8",
+        "7k/3n1K2/8/8/8/8/2Q5/8"
+      ]
+    },
+    {
+      "name": "CH000003-0001-M0034-mate_within_four",
+      "challenge": "CH000003-0001",
+      "fen": "6b1/8/8/8/8/7k/5K2/2Q5 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b6/8/8/1Q6/8/8/k1K5/8",
+      "split": "train",
+      "winning_move": "c1g5",
+      "proof": [
+        {
+          "reply": "g8h7",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8f7",
+          "wins": [
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8e6",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8d5",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8c4",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8b3",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8a2",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "h3h2",
+          "wins": [
+            "g5h6",
+            "g5h5",
+            "g5h4",
+            "g5g2"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/1q6/8/K7/2k5/8",
+        "1b3k2/3Q4/6K1/8/8/8/8/8",
+        "1b6/8/8/1Q6/8/8/k1K5/8",
+        "1b6/8/8/8/8/1K6/4Q3/2k5",
+        "1b6/8/8/8/8/k7/2K5/5Q2",
+        "2k5/4Q3/1K4b1/8/8/8/8/8",
+        "2k5/4Q3/1K6/5b2/8/8/8/8",
+        "2k5/4Q3/1K6/8/4b3/8/8/8",
+        "2k5/4Q3/1K6/8/8/3b4/8/8",
+        "2k5/4Q3/1K6/8/8/8/2b5/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0034-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "6b1/8/8/8/8/7k/5K2/2Q5 w - - 0 1",
+      "attacker": true,
+      "source_group": "1b6/8/8/1Q6/8/8/k1K5/8",
+      "split": "train",
+      "winning_move": "c1g5",
+      "proof": [
+        {
+          "reply": "g8h7",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8f7",
+          "wins": [
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8e6",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8d5",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8c4",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8b3",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "g8a2",
+          "wins": [
+            "g5h5",
+            "g5g3"
+          ]
+        },
+        {
+          "reply": "h3h2",
+          "wins": [
+            "g5h6",
+            "g5h5",
+            "g5h4",
+            "g5g2"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/1q6/8/K7/2k5/8",
+        "1b3k2/3Q4/6K1/8/8/8/8/8",
+        "1b6/8/8/1Q6/8/8/k1K5/8",
+        "1b6/8/8/8/8/1K6/4Q3/2k5",
+        "1b6/8/8/8/8/k7/2K5/5Q2",
+        "2k5/4Q3/1K4b1/8/8/8/8/8",
+        "2k5/4Q3/1K6/5b2/8/8/8/8",
+        "2k5/4Q3/1K6/8/4b3/8/8/8",
+        "2k5/4Q3/1K6/8/8/3b4/8/8",
+        "2k5/4Q3/1K6/8/8/8/2b5/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0360-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/2Q5/6n1/8/8/1K6/8/1k6 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/5K2/6Q1/8/8/8/2n5/8",
+      "split": "validation",
+      "winning_move": "c7c2",
+      "proof": [
+        {
+          "reply": "b1a1",
+          "wins": [
+            "c2d1",
+            "c2c1"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/1k6/8/8/6N1/8/8",
+        "1k6/8/1K6/8/8/6n1/2Q5/8",
+        "7k/5K2/6Q1/8/8/8/2n5/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0379-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "7k/1b6/Q5K1/8/8/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/6b1/1KQ5/8/8/8/8/8",
+      "split": "validation",
+      "winning_move": "a6f6",
+      "proof": [
+        {
+          "reply": "h8g8",
+          "wins": [
+            "f6g7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/6b1/1KQ5/8/8/8/8/8",
+        "2Q5/1b6/8/8/8/8/2K5/k7",
+        "7K/1B6/5qk1/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0290-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/6b1/5Q2/6K1/8/6k1 w - - 0 1",
+      "attacker": true,
+      "source_group": "7k/3b1K2/6Q1/8/8/8/8/8",
+      "split": "test",
+      "winning_move": "f4f2",
+      "proof": [
+        {
+          "reply": "g1h1",
+          "wins": [
+            "f2h2",
+            "f2g2",
+            "f2f1"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/1k6/8/1B6/8/8/8",
+        "1k6/8/1K6/2Q5/1b6/8/8/8",
+        "7k/3b1K2/6Q1/8/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M1003-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/K1k5/3q4/8/8/1B6 b - - 0 1",
+      "attacker": false,
+      "source_group": "1b6/8/8/1Q6/2K5/k7/8/8",
+      "split": "test",
+      "winning_move": "d4b4",
+      "proof": [
+        {
+          "reply": "a5a6",
+          "wins": [
+            "b4b6"
+          ]
+        }
+      ],
+      "groups": [
+        "1B6/8/8/1q6/K1k5/8/8/8",
+        "1b6/8/8/1Q6/2K5/k7/8/8",
+        "1b6/8/8/3Q4/k1K5/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0896-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/2N5/8/K1k5/3q4/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "3k4/5Q2/2n1K3/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "d3b3",
+      "proof": [
+        {
+          "reply": "a4a5",
+          "wins": [
+            "b3b5"
+          ]
+        }
+      ],
+      "groups": [
+        "3K4/2q5/3k1N2/8/8/8/8/8",
+        "3k4/5Q2/2n1K3/8/8/8/8/8",
+        "3k4/8/3K1n2/2Q5/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0076-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "1k6/8/1K6/8/8/8/8/2Q4b w - - 0 1",
+      "attacker": true,
+      "source_group": "7b/8/8/8/8/1K6/2Q5/k7",
+      "split": "train",
+      "winning_move": "c1c7",
+      "proof": [
+        {
+          "reply": "b8a8",
+          "wins": [
+            "c7d8",
+            "c7c8"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/1k6/8/8/8/8/7B",
+        "1k6/8/1K6/8/8/8/8/2Q4b",
+        "7b/8/8/8/8/1K6/2Q5/k7"
+      ]
+    },
+    {
+      "name": "CH000199-M0067-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "7k/8/5K2/8/8/Q7/6b1/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/6b1/Q1K5/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "a3f8",
+      "proof": [
+        {
+          "reply": "h8h7",
+          "wins": [
+            "f8g7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/6b1/Q1K5/8/8/8/8/8",
+        "2Q5/8/8/8/8/5K2/1b6/7k",
+        "5q1K/8/5k2/8/8/8/6B1/8"
+      ]
+    },
+    {
+      "name": "CH000199-M1000-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/K1kB4/3q4/8/8/8/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/3Q4/2K5/2b5/8/8/8/8",
+      "split": "train",
+      "winning_move": "d5b5",
+      "proof": [
+        {
+          "reply": "a6a7",
+          "wins": [
+            "b5b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/3Q4/2K5/2b5/8/8/8/8",
+        "2K5/3q4/2k5/2B5/8/8/8/8",
+        "2k5/8/2K5/2bQ4/8/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0831-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/4B3/8/8/8/3q4/K1k5/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "7k/5K2/6Q1/8/8/8/3b4/8",
+      "split": "train",
+      "winning_move": "d3b3",
+      "proof": [
+        {
+          "reply": "a2a1",
+          "wins": [
+            "b3b2",
+            "b3b1"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/2q5/1k6/8/6B1/8/8/8",
+        "1k6/8/1K6/2Q5/6b1/8/8/8",
+        "7k/5K2/6Q1/8/8/8/3b4/8"
+      ]
+    },
+    {
+      "name": "CH000199-M1128-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "5N2/8/8/8/8/8/K1k4q/8 b - - 0 1",
+      "attacker": false,
+      "source_group": "2k5/8/1K6/8/4Q3/7n/8/8",
+      "split": "train",
+      "winning_move": "h2e5",
+      "proof": [
+        {
+          "reply": "f8h7",
+          "wins": [
+            "e5a5",
+            "e5b2"
+          ]
+        },
+        {
+          "reply": "f8d7",
+          "wins": [
+            "e5a5",
+            "e5b2"
+          ]
+        },
+        {
+          "reply": "f8g6",
+          "wins": [
+            "e5a5",
+            "e5b2"
+          ]
+        },
+        {
+          "reply": "f8e6",
+          "wins": [
+            "e5a5",
+            "e5b2"
+          ]
+        },
+        {
+          "reply": "a2a3",
+          "wins": [
+            "e5a5"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/4q3/7N/8/8",
+        "1Q6/8/7n/8/8/1K6/8/1k6",
+        "1k6/8/1K6/6n1/4Q3/8/8/8",
+        "1k6/8/1K6/8/4Q3/8/5n2/8",
+        "1k6/8/1K6/8/4Q3/8/8/6n1",
+        "1k6/8/1K6/8/4Qn2/8/8/8",
+        "2k5/8/1K6/8/4Q3/7n/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M1136-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "6q1/4B3/8/8/8/6k1/8/7K b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/8/1K6/8/4Q3/8/3b4/8",
+      "split": "test",
+      "winning_move": "g8d5",
+      "proof": [
+        {
+          "reply": "h1g1",
+          "wins": [
+            "d5d1"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/3b4/8/8/8/1K6/8/k7",
+        "1k6/8/1K6/8/4Q3/8/3b4/8",
+        "7K/5k2/8/1B6/3q4/8/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0077-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "1k6/8/1K6/8/8/8/2Q5/1n6 w - - 0 1",
+      "attacker": true,
+      "source_group": "1n6/4Q3/8/8/8/1K6/8/k7",
+      "split": "train",
+      "winning_move": "c2e2",
+      "proof": [
+        {
+          "reply": "b8c8",
+          "wins": [
+            "e2e8"
+          ]
+        },
+        {
+          "reply": "b8a8",
+          "wins": [
+            "e2e8"
+          ]
+        },
+        {
+          "reply": "b1c3",
+          "wins": [
+            "e2e8"
+          ]
+        },
+        {
+          "reply": "b1a3",
+          "wins": [
+            "e2e8"
+          ]
+        },
+        {
+          "reply": "b1d2",
+          "wins": [
+            "e2e8"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/8/4q3/1N6",
+        "1k6/8/1K6/8/8/2n5/4Q3/8",
+        "1k6/8/1K6/8/8/8/2Q5/1n6",
+        "1k6/8/1K6/8/8/8/3nQ3/8",
+        "1k6/8/1K6/8/8/n7/4Q3/8",
+        "1n6/4Q3/8/8/8/1K6/8/2k5",
+        "1n6/4Q3/8/8/8/1K6/8/k7"
+      ]
+    },
+    {
+      "name": "CH000199-M0827-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/2B5/8/8/8/2kq4/K7 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/8/1K3b2/3Q4/8/8/8/8",
+      "split": "train",
+      "winning_move": "d2d4",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "d4b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/1K3b2/3Q4/8/8/8/8",
+        "7K/5k2/8/4q3/8/5B2/8/8",
+        "7k/4QK2/8/8/8/5b2/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0250-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/2b2K1k/1Q6/8/8/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/8/8/2b2K2/7k/8/8/8",
+      "split": "train",
+      "winning_move": "b4b8",
+      "proof": [
+        {
+          "reply": "h5h6",
+          "wins": [
+            "b8h8"
+          ]
+        },
+        {
+          "reply": "h5h4",
+          "wins": [
+            "b8h2"
+          ]
+        },
+        {
+          "reply": "c5f8",
+          "wins": [
+            "b8h2"
+          ]
+        },
+        {
+          "reply": "c5e7",
+          "wins": [
+            "b8h8"
+          ]
+        },
+        {
+          "reply": "c5a7",
+          "wins": [
+            "b8h8",
+            "b8h2"
+          ]
+        },
+        {
+          "reply": "c5d6",
+          "wins": [
+            "b8h8"
+          ]
+        },
+        {
+          "reply": "c5b6",
+          "wins": [
+            "b8h8",
+            "b8h2"
+          ]
+        },
+        {
+          "reply": "c5d4",
+          "wins": [
+            "b8h2"
+          ]
+        },
+        {
+          "reply": "c5b4",
+          "wins": [
+            "b8h8",
+            "b8h2"
+          ]
+        },
+        {
+          "reply": "c5e3",
+          "wins": [
+            "b8h2"
+          ]
+        },
+        {
+          "reply": "c5a3",
+          "wins": [
+            "b8h8",
+            "b8h2"
+          ]
+        },
+        {
+          "reply": "c5f2",
+          "wins": [
+            "b8h8"
+          ]
+        },
+        {
+          "reply": "c5g1",
+          "wins": [
+            "b8h8"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q3b2/8/8/5K1k/8/8/8/8",
+        "1Q6/4b3/8/5K1k/8/8/8/8",
+        "1Q6/8/1b6/5K1k/8/8/8/8",
+        "1Q6/8/3b4/5K1k/8/8/8/8",
+        "1Q6/8/7k/2b2K2/8/8/8/8",
+        "1Q6/8/8/2b2K2/7k/8/8/8",
+        "1Q6/8/8/5K1k/1b6/8/8/8",
+        "1Q6/8/8/5K1k/3b4/8/8/8",
+        "1Q6/8/8/5K1k/8/4b3/8/8",
+        "1Q6/8/8/5K1k/8/8/5b2/8",
+        "1Q6/8/8/5K1k/8/8/8/6b1",
+        "1Q6/8/8/5K1k/8/b7/8/8",
+        "1Q6/b7/8/5K1k/8/8/8/8",
+        "1q6/8/8/2B2k1K/8/8/8/8",
+        "3k4/8/3K4/8/8/3b4/4Q3/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0309-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "1k6/8/1K6/Q7/8/8/2b5/8 w - - 0 1",
+      "attacker": true,
+      "source_group": "1Q6/2K5/k5b1/8/8/8/8/8",
+      "split": "train",
+      "winning_move": "a5a7",
+      "proof": [
+        {
+          "reply": "b8c8",
+          "wins": [
+            "a7c7"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/q7/1k6/8/8/8/2B5/8",
+        "1Q6/2K5/k5b1/8/8/8/8/8",
+        "1k6/8/1K6/Q7/8/8/2b5/8"
+      ]
+    },
+    {
+      "name": "CH000199-M0087-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/1n6/8/8/8/8/Q4K2/7k w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/1K6/8/8/1Q6/6n1/8",
+      "split": "train",
+      "winning_move": "a2c2",
+      "proof": [
+        {
+          "reply": "b7d8",
+          "wins": [
+            "c2h7"
+          ]
+        },
+        {
+          "reply": "b7d6",
+          "wins": [
+            "c2h7"
+          ]
+        },
+        {
+          "reply": "b7c5",
+          "wins": [
+            "c2h7"
+          ]
+        },
+        {
+          "reply": "b7a5",
+          "wins": [
+            "c2h7"
+          ]
+        },
+        {
+          "reply": "h1h2",
+          "wins": [
+            "c2h7"
+          ]
+        }
+      ],
+      "groups": [
+        "1Q6/6n1/8/8/8/1K6/8/k7",
+        "1k6/8/1K6/8/8/1Q6/6n1/8",
+        "3n4/8/6Q1/8/8/6K1/8/7k",
+        "3n4/8/8/8/8/8/2Q2K2/7k",
+        "7K/2q2k2/8/8/8/8/1N6/8",
+        "7k/2Q2K2/8/8/2n5/8/8/8",
+        "7k/2Q2K2/8/8/8/3n4/8/8"
+      ]
+    },
+    {
+      "name": "CH000199-M1095-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "3N4/5q2/8/8/8/6k1/8/6K1 b - - 0 1",
+      "attacker": false,
+      "source_group": "3n4/3Q4/8/8/8/6K1/8/7k",
+      "split": "train",
+      "winning_move": "f7d7",
+      "proof": [
+        {
+          "reply": "d8f7",
+          "wins": [
+            "d7d1"
+          ]
+        },
+        {
+          "reply": "d8b7",
+          "wins": [
+            "d7d1"
+          ]
+        },
+        {
+          "reply": "d8e6",
+          "wins": [
+            "d7d1"
+          ]
+        },
+        {
+          "reply": "d8c6",
+          "wins": [
+            "d7d1"
+          ]
+        },
+        {
+          "reply": "g1h1",
+          "wins": [
+            "d7d1"
+          ]
+        },
+        {
+          "reply": "g1f1",
+          "wins": [
+            "d7d1"
+          ]
+        }
+      ],
+      "groups": [
+        "1K6/8/1k6/8/8/8/4q3/4N3",
+        "1k6/8/1K6/8/8/3n4/4Q3/8",
+        "1k6/8/1K6/8/8/5n2/4Q3/8",
+        "1k6/8/1K6/8/8/8/2Q5/4n3",
+        "1k6/8/1K6/8/8/8/2n1Q3/8",
+        "1k6/8/1K6/8/8/8/4Q1n1/8",
+        "2k5/8/1K6/8/8/8/4Q3/4n3",
+        "3n4/3Q4/8/8/8/6K1/8/7k"
+      ]
+    },
+    {
+      "name": "CH000199-M0950-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "8/8/8/6Nq/8/8/8/K1k5 b - - 0 1",
+      "attacker": false,
+      "source_group": "1k6/8/K7/8/8/8/4n3/7Q",
+      "split": "test",
+      "winning_move": "h5h8",
+      "proof": [
+        {
+          "reply": "a1a2",
+          "wins": [
+            "h8b2"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/K7/8/8/8/4n3/7Q",
+        "3Q4/3n4/8/8/8/7K/8/7k",
+        "5k1K/8/8/8/1N6/8/8/q7"
+      ]
+    },
+    {
+      "name": "CH000199-M0381-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "7k/2Q2K2/8/8/8/8/8/5b2 w - - 0 1",
+      "attacker": true,
+      "source_group": "1k6/8/1K5b/3Q4/8/8/8/8",
+      "split": "test",
+      "winning_move": "c7e5",
+      "proof": [
+        {
+          "reply": "h8h7",
+          "wins": [
+            "e5g7",
+            "e5h5"
+          ]
+        }
+      ],
+      "groups": [
+        "1k6/8/1K5b/3Q4/8/8/8/8",
+        "2B5/8/8/8/3q4/8/2k5/K7",
+        "2b5/8/8/8/8/8/2K2Q2/k7"
+      ]
+    },
+    {
+      "name": "CH000199-M1149-mate_within_four",
+      "challenge": "CH000199",
+      "fen": "K1k5/8/N7/8/8/8/8/4q3 b - - 0 1",
+      "attacker": false,
+      "source_group": "1kn5/8/K7/8/4Q3/8/8/8",
+      "split": "validation",
+      "winning_move": "e1e4",
+      "proof": [
+        {
+          "reply": "a8a7",
+          "wins": [
+            "e4b7"
+          ]
+        }
+      ],
+      "groups": [
+        "1kn5/8/K7/8/4Q3/8/8/8",
+        "3Q4/8/8/8/8/7n/8/5K1k",
+        "5N1K/8/7k/8/3q4/8/8/8"
+      ]
+    }
+  ],
+  "split_board_groups": {
+    "train": 227,
+    "validation": 47,
+    "test": 66
+  },
+  "seed": 20261118,
+  "counts": {
+    "train": {
+      "CH000050": 24,
+      "CH000064": 24,
+      "CH000060": 24,
+      "CH000003-0001": 24,
+      "CH000199": 24
+    },
+    "validation": {
+      "CH000050": 8,
+      "CH000064": 8,
+      "CH000060": 8,
+      "CH000199": 8,
+      "CH000003-0001": 8
+    },
+    "test": {
+      "CH000050": 8,
+      "CH000003-0001": 8,
+      "CH000064": 8,
+      "CH000060": 8,
+      "CH000199": 8
+    }
+  },
+  "scope": "Synthetic four-piece constrained mate-in-two tasks. Five approved grammars; not source-video game positions.",
+  "labels": "One proven winning first move per task, checked against every defender reply. Other winning moves may exist.",
+  "provenance": {
+    "data_commit": "b983d77a3a78d78ba7935ee89401158b2deba777",
+    "registry_hashes": {
+      "annotations.jsonl": "e367a59c5ac910f82fdeaacd88a7b1122bcc1f16ecf3eba0927abd27d79567e6",
+      "annotation_reviews.jsonl": "a106e1d2d03e243057123abc70afd8048aeb74ef1237baee49ea59995bad2a9d",
+      "artifacts.jsonl": "036cf7b58965d89fa2b3f4e883f7995f482c4a20ffbfd2bc2b0984914634813c",
+      "challenges.jsonl": "85e431271ee1f3687022249c1405f3cd982560385158dcf6e3de6f57a69845b1",
+      "datasets.jsonl": "960d96d9f5c7b0c6bf74db197407c38b8d61d400168e22096bd5b49db5520fc4",
+      "legacy_ids.jsonl": "f017d18d4be62946db38c6e064b1f02832b0ffb8edd2e90e3c99524c78850039",
+      "runs.jsonl": "5356450ae99da14a7aeff2bf3f3b6e58e2723be00d0e10c5cea60230c06df032",
+      "text_variants.jsonl": "a7aad4b8e8848921b56730f54d650e6945da4a45dcd6ad6fe1a59223b5687d7a",
+      "training_examples.jsonl": "05e5f312a99616962e959eb26a864b01646eb72c1cedb3c3edeab6e5c736e903"
+    }
+  }
+}

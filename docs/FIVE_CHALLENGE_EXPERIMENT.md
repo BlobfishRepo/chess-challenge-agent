@@ -1,0 +1,222 @@
+# Five-challenge results for Monday, November 23, 2026
+
+Target: run remotely before Thursday evening, November 19 (Eastern time).
+Use the updated `mcts-remote-training` branch, or extract a versioned ZIP in a
+new directory. Do not merge `main` into the MCTS branch: its newer data is
+already imported here, and `main` removes the MCTS implementation.
+
+## Push locally, then pull on the server
+
+The branch must include the experiment code, approval records and fixed task
+file. When publishing an update, committing only tracked modifications can
+omit newly added files. Stage the explicit code/data paths below, inspect the
+staged diff, then commit and push. Existing experiment directories, ZIP bundles,
+local environments and credentials are outside this staging list.
+
+From the local repository:
+
+```bash
+git status --short --branch
+git add -- .gitattributes chess_app/grammar/evaluator.py chess_app/grammar/validator.py
+git add -- chess_app/mcts/search.py chess_app/mcts/short_tasks.py chess_app/mcts/train.py
+git add -- chess_app/mcts/five_challenge.py chess_app/mcts/five_challenge_report.py
+git add -- scripts/train_mcts_five_challenges.sh scripts/package_mcts_five_challenges.py
+git add -- tests/test_mcts_five_challenge.py docs/FIVE_CHALLENGE_EXPERIMENT.md
+git add -- data artifacts/datasets
+git add -- artifacts/mcts/five-challenges-20261118-v1/data-v4/tasks.json
+git diff --cached --stat
+git commit -m "Train five approved MCTS challenges with learning diagnostics"
+git push origin mcts-remote-training
+```
+
+On the server, from its repository checkout:
+
+```bash
+git fetch origin
+git switch mcts-remote-training
+git pull --ff-only origin mcts-remote-training
+```
+
+The parent checkpoint is already tracked at
+`artifacts/mcts/remote-bootstrap-v1/final.pt`. The launcher now discovers the
+repository's fixed tasks and parent automatically; there is no need to recreate
+the ZIP layout. It also accepts explicit `TASKS` and `PARENT` overrides.
+The ZIP is an alternative transport, not a requirement when using Git.
+
+The existing v2 bundle combines its MCTS code snapshot, GitHub data commit
+`b983d77a3a78d78ba7935ee89401158b2deba777`, five approved grammar labels,
+fixed synthetic task splits, and the preserved `remote-bootstrap-v1` parent.
+It includes no credentials or local Python environment. The manifest hashes
+every bundled file. Work in a fresh extraction directory.
+
+## Start on a Linux server
+
+When using Git, skip extraction. For the earlier standalone bundle, transfer
+`remote-bundle-v2.zip` to the server, then extract it to a new directory:
+
+```bash
+unzip remote-bundle-v2.zip -d chess-five-20261118
+cd chess-five-20261118
+```
+
+Requires Python 3.11 or later. From the repository or extracted bundle directory:
+
+```bash
+python3 -m venv "$HOME/chess-five-20261118-env"
+source "$HOME/chess-five-20261118-env/bin/activate"
+python -m pip install -r chess_app/mcts/requirements.txt -r chess_app/mcts/requirements-plots.txt
+python -B -m pytest -p no:cacheprovider tests/test_mcts_five_challenge.py -q
+```
+
+The current branch runs **three optimization seeds**, each with 24 proof-distillation
+rounds and 16 self-play rounds of 10 attempted games. This keeps 160 attempted
+self-play games per seed while recording more optimization checkpoints. The
+older v2 ZIP retains its original 8 × 20 schedule and earlier plots; use Git
+for the new curves. Small-network optimization
+can use CUDA with `MCTS_DEVICE=cuda` if the environment has CUDA PyTorch;
+sequential chess search remains on CPU. CPU is the default and is sufficient.
+Allocate 4 CPU cores and 8 GB RAM. The defaults conservatively allow about eight
+hours of game budgets across three seeds, plus search overruns, probes and
+optimization; reserve 12 hours. A local pilot is a timing diagnostic, not a
+server throughput guarantee.
+
+On Slurm, after activating the environment:
+
+```bash
+mkdir -p logs
+sbatch --job-name=chess-five --cpus-per-task=4 --mem=8G --time=12:00:00 \
+  --chdir="$PWD" --output="logs/chess-five-%j.log" \
+  --wrap="PYTHON_BIN='$VIRTUAL_ENV/bin/python' bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-remote-v1"
+```
+
+Or run detached without Slurm:
+
+```bash
+mkdir -p logs
+nohup bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-remote-v1 \
+  > "logs/chess-five-$(date -u +%Y%m%dT%H%M%SZ).log" 2>&1 < /dev/null &
+```
+
+Every output directory must be new. Repeat runs need another output name.
+For an initial single-seed run, prefix the launcher with
+`MCTS_SEEDS=2026111801`. To reduce the budget, set `MCTS_ITERATIONS=4` and
+`MCTS_GAMES=10`. Do not compare different budgets as equivalent experiments.
+
+On Windows, use Git Bash with the appropriate `PYTHON_BIN`. If plotting is
+installed in a separate Python environment, `PLOT_PYTHON_BIN` can select it;
+otherwise plotting uses the training interpreter. Both repository and ZIP
+layouts are discovered automatically.
+
+## Watch progress and retrieve results
+
+Each optimization round writes a new `step-NNNN.json` and checkpoint. Self-play
+episodes are flushed to `experience.jsonl`. After each seed, final plots are
+exported automatically as PNG, SVG and PDF with CSV data and a readable report:
+
+```text
+artifacts/mcts/five-challenge-remote-v1/
+  seed-2026111801/summary.json
+  seed-2026111801/plots/final/index.html
+  seed-2026111801/plots/final/RESULTS.md
+  seed-2026111801/plots/final/training_loss.pdf
+  seed-2026111801/plots/final/policy_learning.pdf
+  seed-2026111801/plots/final/challenge_learning.pdf
+  seed-2026111801/plots/final/episode_learning.pdf
+  seed-2026111801/plots/final/selfplay_returns.pdf
+  seed-2026111801/plots/final/search_q.pdf
+  seed-2026111801/plots/final/parent_vs_trained.pdf
+  seed-2026111801/plots/final/mcts_parent_vs_trained.pdf
+  combined-results/RESULTS.md
+  combined-results/learning_across_seeds.pdf
+  combined-results/challenge_learning_across_seeds.pdf
+```
+
+View curves during an active run by exporting to another **new** directory:
+
+```bash
+python -B -m chess_app.mcts.five_challenge_report \
+  --run artifacts/mcts/five-challenge-remote-v1/seed-2026111801 \
+  --output artifacts/mcts/five-challenge-remote-v1/progress-export-01
+```
+
+If interrupted, completed round checkpoints and reports survive. The launcher
+does not silently resume or overwrite a run. A completed seed remains usable
+even if a later seed fails. Copy the complete output directory back, including
+JSON evidence, to interpret the figures correctly.
+
+`challenge_learning` plots the network's probability assigned to a proven
+winning first move for each challenge, on the same development positions after
+every optimization round. Its horizontal axis counts actual optimizer updates.
+This is a smoother measurement than top-move accuracy, but it is **not a win
+rate**. `episode_learning` shows individual completed-game returns and a trailing
+window over 10 attempts, with completion fraction shown separately. Cutoffs have
+no invented return. Combined challenge curves show means and across-seed
+standard deviations, not confidence intervals. More varied curves are useful
+only when they reflect recorded measurements; flat or worsening curves remain
+valid results.
+
+## What is being learned
+
+The policy continues from the preserved refined policy checkpoint. First it
+learns exact three-ply winning plans, verified against **every** defender reply
+using the authoritative challenge controller. It then learns MCTS visit policies
+from completed self-play games while retaining only these five challenges'
+training-proof replay. No old standard-chess teacher corpus enters this run.
+Unfinished games supply no fabricated outcomes or policy targets.
+
+The five human-approved challenges are:
+
+| Challenge | Annotation | Rule |
+| --- | --- | --- |
+| CH000050 | AN000503 | No king moves except castling |
+| CH000003-0001 | AN000553 | Pieces cannot land on the a-file |
+| CH000064 | AN000515 | Every second SELF move uses the previously moved piece |
+| CH000060 | AN000514 | A player's consecutive moves cannot repeat the same vector |
+| CH000199 | AN000605 | SELF cannot move leftward in its own board orientation |
+
+The frozen dataset contains 24 training, 8 development and 8 final-test tasks
+per challenge: **120 / 40 / 40** task roots (42 / 13 / 15 source families).
+All roots require multi-turn plans;
+none has an immediate legal challenge-winning move. Four-piece source positions
+and their witnessed continuation boards are separated by symmetry/source family
+across splits. New self-play episodes entering a reserved board group are
+discarded. Colors are unbalanced: train 64 white / 56 black, development
+10 white / 30 black, test 36 white / 4 black. Both policies use the same task
+colors; broad color-independent conclusions are unsupported. These are generated
+endgame positions, not games recovered from the source videos.
+
+Checkpoint selection uses fixed development proven-move negative log likelihood.
+The final test is opened only after that selection. The frozen initial parent
+and selected policy play the same test tasks against the same fixed
+heuristic-MCTS defender, first with no candidate search and then with MCTS
+enabled at matching simulation budgets. The comparisons are reported separately.
+Report every optimization
+seed; do not choose a seed using final-test results.
+
+The known first move is a **proven witness**, not an exhaustive list of all
+winning alternatives. Agreement can therefore undercount winning play. The
+separate actual-game outcomes are necessary alongside the imitation metrics.
+Exact action masks enforce compliance for both initial and trained policies;
+zero violations alone does not mean the neural network learned the rules.
+
+## Q values and TD learning
+
+There is **no TD Q-learning update** in this experiment. The inherited checkpoint
+has `value_scale=0`, so position evaluation remains a fixed heuristic. The policy
+head is updated by gradient descent; a falling displayed value MSE would not
+establish neural value learning here.
+
+MCTS updates search-edge `Q(s,a) = W(s,a) / N(s,a)` as simulations back up leaf
+evaluations or exact terminal returns, alternating signs between players. Those
+statistics reset at every search. The Q plot uses the same five development
+positions, seeds, simulation budgets and root-player perspective at each
+checkpoint. Unvisited actions have missing Q, not a fabricated zero estimate.
+This is a **search-Q diagnostic**, not a learned Q network or a Bellman/TD loss.
+
+Evidence of learning requires lower fixed-set policy error and better held-out
+decisions or completed-game performance relative to the frozen parent. A rising
+Q curve, falling training loss, or an MCTS mate scan by itself is insufficient.
+If those checks do not improve, report that result; do not call the agent stronger.
+
+These results cover a small constrained-endgame pilot, not full starting-position
+chess, all collected challenges, Elo, or reliable broad challenge mastery.
