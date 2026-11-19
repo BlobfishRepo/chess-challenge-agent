@@ -61,6 +61,64 @@ cd chess-five-20261118
 
 Requires Python 3.11 or later. From the repository or extracted bundle directory:
 
+**For the GPU server run, use CUDA-enabled PyTorch, not the CPU-only fallback
+commands below.** The earlier quota failure concerns disk space, not GPU memory.
+Prefer an existing server-provided GPU Python environment, or create a new
+environment on the server's documented scratch/project filesystem if the home
+quota is too small. Use `--no-cache-dir` for installs. Select the PyTorch CUDA
+wheel using the actual GPU and driver information rather than downloading an
+arbitrary newest CUDA runtime. Inspect these on the allocated GPU node:
+
+```bash
+nvidia-smi
+printf 'SCRATCH=%s\n' "$SCRATCH"
+```
+
+Once the GPU environment is installed and activated, verify it on that node:
+
+```bash
+python -c "import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available(), 'CUDA is unavailable in this environment/allocation'; print(torch.cuda.get_device_name(0))"
+```
+
+Then launch GPU optimization explicitly (the launcher otherwise defaults to CPU):
+
+```bash
+MCTS_DEVICE=cuda bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-gpu-v1
+```
+
+Only neural-network optimization runs on the GPU in this experiment. Chess move
+generation, reward-machine simulation, sequential MCTS and evaluation probes run
+on CPU. GPU utilization is therefore expected to vary across phases.
+
+On Rutgers iLab1-4/rLab servers, an ordinary shell may report no NVIDIA devices
+because GPU access requires Slurm. The documented short check is:
+
+```bash
+srun -G 1 nvidia-smi
+```
+
+An unset `SCRATCH` variable does not establish which shared storage is available.
+Rutgers also provides `/common/system/venv/python311/bin/python` (and other
+supported Python versions) with preinstalled packages. Inspect the existing
+environment before downloading a separate CUDA stack:
+
+```bash
+/common/system/venv/python311/bin/python -c "import torch; print(torch.__version__, torch.version.cuda)"
+```
+
+Do not install packages into that shared environment. If it contains all required
+dependencies, use its Python via `PYTHON_BIN`; otherwise choose a separate
+environment or dependency directory on verified available storage. Rutgers
+documents a 3 GB `/tmp` limit: a quota failure can therefore concern temporary
+downloads rather than the environment's home directory. Set `TMPDIR` to a new,
+verified writable directory with sufficient space before retrying a large
+install. Both the final install destination and temporary directory need space.
+See the [Rutgers GPU scheduler instructions](https://resources.cs.rutgers.edu/docs/scheduler-for-gpu-jobs/)
+and [Rutgers Python/environment guidance](https://resources.cs.rutgers.edu/docs/using-python-on-cs-linux-machines/).
+
+The following environment setup is the **CPU-only fallback** used by the local
+pilot. Skip its CPU torch install when preparing the GPU server environment:
+
 ```bash
 python3 -m venv "$HOME/chess-five-20261118-env"
 source "$HOME/chess-five-20261118-env/bin/activate"
@@ -85,7 +143,7 @@ python -m pip cache purge
 ```
 
 The purge removes pip's cached downloads and wheels, not installed packages or
-project data. If the CPU installation still exceeds quota, inspect `quota -s`
+project data. If installation still exceeds quota, inspect `quota -s`
 and the environment's filesystem allocation before moving the environment to a
 server-provided scratch path. Do not delete datasets, checkpoints or unrelated
 environments to make room.
@@ -103,6 +161,19 @@ optimization; reserve 12 hours. A local pilot is a timing diagnostic, not a
 server throughput guarantee.
 
 On Slurm, after activating the environment:
+
+For the intended GPU run, request a GPU as well as setting `MCTS_DEVICE=cuda`:
+
+```bash
+mkdir -p logs
+sbatch --job-name=chess-five-gpu -G 1 --cpus-per-task=4 --mem=8G --time=12:00:00 \
+  --chdir="$PWD" --output="logs/chess-five-gpu-%j.log" \
+  --wrap="MCTS_DEVICE=cuda PYTHON_BIN='$VIRTUAL_ENV/bin/python' bash scripts/train_mcts_five_challenges.sh artifacts/mcts/five-challenge-gpu-v1"
+```
+
+Supply the server's GPU partition/account flags if its scheduler requires them.
+Run the CUDA verification inside the GPU allocation; a login node may not expose
+the compute node's GPU. The CPU-only alternative is:
 
 ```bash
 mkdir -p logs
