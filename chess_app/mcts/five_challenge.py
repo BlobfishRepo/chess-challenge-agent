@@ -38,13 +38,13 @@ def jsonl(path):
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8-sig").splitlines() if line.strip()]
 
 
-def approved_challenges(root):
+def approved_challenges(root, annotation_ids=ANNOTATIONS):
     annotations = {row["annotation_id"]: row for row in jsonl(root / "annotations.jsonl")}
     identities = {row["challenge_id"]: row for row in jsonl(root / "challenges.jsonl")}
     variants = {row["text_variant_id"]: row for row in jsonl(root / "text_variants.jsonl")}
     reviews = jsonl(root / "annotation_reviews.jsonl")
     selected = []
-    for annotation_id in ANNOTATIONS:
+    for annotation_id in annotation_ids:
         annotation = annotations[annotation_id]
         grammar = annotation["grammar"]
         grammar_hash = hashlib.sha256(grammar.encode()).hexdigest()
@@ -62,8 +62,8 @@ def approved_challenges(root):
                          "text": text, "grammar": grammar,
                          "review_id": matching[-1]["review_id"],
                          "source_reference": identity.get("source_reference")})
-    if len({row["name"] for row in selected}) != 5:
-        raise ValueError("Five distinct challenge identities required")
+    if len({row["name"] for row in selected}) != len(annotation_ids):
+        raise ValueError("Distinct challenge identities required")
     return selected
 
 

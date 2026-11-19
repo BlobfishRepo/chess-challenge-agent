@@ -23,6 +23,8 @@
   <article class="panel"><h2>Fixed teacher-imitation fit</h2><div id="fixed-policy"></div><p class="subtle">Reserved development validation; not a blind final test.</p></article>
   <article class="panel"><h2>Checkpoint matches against frozen opponents</h2><div id="strength"></div><p class="subtle">Score per attempt; cutoffs earn zero credit. Exported figures include pointwise bounds.</p></article>
   <article class="panel"><h2>Policy fit on training replay</h2><div id="policy"></div></article>
+  <article class="panel"><h2>Search Q during played games</h2><div id="search-q"></div><p class="subtle">Selected-edge W/N on changing positions, from the player to move. No TD Q-learning.</p></article>
+  <article class="panel"><h2>Policy parameter changes</h2><div id="parameter-change"></div><p class="subtle">Distance from initial weights confirms updates, not playing strength.</p></article>
   <article class="panel"><h2 id="value-title">Value prediction error</h2><div id="value"></div></article>
   <article class="panel"><h2>Mate-in-one development diagnostic</h2><div id="mates"></div></article>
   <article class="panel"><h2>Self-play completion</h2><div id="completion"></div></article>
@@ -37,6 +39,7 @@
 </section>
 <section class="panel"><h2>Training challenges</h2><p class="subtle">Completed episodes include reward-machine terminations. RM losses below count terminations against the challenged side.</p><div class="scroll" id="challenges"></div></section>
 <section class="panel"><h2>Latest checkpoint benchmark</h2><div class="scroll" id="benchmark-table"></div></section>
+<section class="panel"><h2>Final frozen-opponent evaluation</h2><div class="scroll" id="final-evaluation"></div></section>
 <section class="grid"><article class="panel"><h2>Termination reasons</h2><div id="reasons"></div></article>
 <article class="panel"><h2>Scope and provenance</h2><ul class="notes" id="notes"></ul><div class="notes" id="provenance"></div></article></section>
 <script id="run-data" type="application/json">__TRAINING_DATA__</script>
@@ -77,6 +80,13 @@
     document.getElementById('cards').innerHTML=[['Iterations',rows.length],['Optimizer updates',last.cumulative_updates||0],['Game attempts',attempts],['Completion',attempts?`${fmt(100*completed/attempts)}%`:'—']].map(([label,value])=>`<div class="card"><span class="subtle">${label}</span><strong>${esc(value)}</strong></div>`).join('');
     document.getElementById('value-title').textContent=data.value_evaluator==='heuristic'?'Fixed heuristic value error — not trained':data.value_evaluator==='unknown'?'Value error — evaluator unknown':'Neural value prediction error';
     lineChart('policy',rows,[{key:'policy_cross_entropy',label:'Cross-entropy',color:blue},{key:'policy_kl',label:'Target-to-policy KL',color:orange}],'Nats');
+    lineChart('search-q',rows,[{key:'search_q_mean',label:'Mean selected-edge W/N',color:blue}],'Search Q',[-1,1]);
+    lineChart('parameter-change',rows,[{key:'parameter_change_l2',label:'Distance from initial weights',color:blue}],'Parameter L2 distance');
+    const fullGame=config.profile==='full-starting-board-policy-v1';
+    for(const id of ['fixed-policy','strength','value','mates','targets','rm-transitions','rollouts','subgoal-completion','shaping-return','benchmark-table'])document.getElementById(id).closest('article,section').hidden=fullGame;
+    for(const id of ['search-q','parameter-change'])document.getElementById(id).closest('article').hidden=!fullGame;
+    table('final-evaluation',[['Configuration','opponent'],['Challenge','challenge'],['Games','games'],['Wins','wins'],['Draws','draws'],['Losses','losses'],['Cutoffs','truncated']],data.evaluations||[]);
+    document.getElementById('final-evaluation').closest('section').hidden=!(data.evaluations||[]).length;
     const fixedRows=[...rows];
     if(data.initial_policy_validation)fixedRows.unshift({iteration:0,fixed_train_ce:data.initial_policy_validation.training_reference.cross_entropy,fixed_validation_ce:data.initial_policy_validation.validation.cross_entropy});
     lineChart('fixed-policy',fixedRows,[{key:'fixed_train_ce',label:'Fixed training reference',color:blue},{key:'fixed_validation_ce',label:'Fixed validation split',color:orange}],'Cross-entropy (nats)');
@@ -91,8 +101,8 @@
     lineChart('completion',rows,[{key:'completed',label:'Completed',color:blue},{key:'truncated',label:'Cutoff',color:orange}],'Game attempts');
     lineChart('targets',rows,[{key:'target_win',label:'+1 positions',color:green},{key:'target_draw',label:'0 positions',color:gray},{key:'target_loss',label:'−1 positions',color:orange}],'Labelled positions');
     lineChart('runtime',rows,[{key:'self_play_seconds',label:'Self-play',color:blue,scale:1/60},{key:'optimization_seconds',label:'Optimization',color:orange,scale:1/60},{key:'validation_seconds',label:'Mate diagnostic',color:green,scale:1/60}],'Minutes');
-    lineChart('rewards',rows,[{key:'terminal_return',label:'Terminal return (completed only)',color:blue},{key:'novelty_bonus',label:'Training novelty bonus',color:orange}],'Mean per episode');
-    lineChart('rm-rewards',rows,[{key:'progress_final',label:'Final structural progress',color:blue},{key:'rm_failure_rate',label:'RM failure / attempt',color:orange},{key:'progress_gain',label:'Positive progress changes',color:green}],'Episode mean / rate');
+    lineChart('rewards',rows,fullGame?[{key:'terminal_return',label:'Terminal return (completed only)',color:blue}]:[{key:'terminal_return',label:'Terminal return (completed only)',color:blue},{key:'novelty_bonus',label:'Training novelty bonus',color:orange}],'Mean per episode');
+    lineChart('rm-rewards',rows,fullGame?[{key:'rm_failure_rate',label:'RM failure / attempt',color:orange}]:[{key:'progress_final',label:'Final structural progress',color:blue},{key:'rm_failure_rate',label:'RM failure / attempt',color:orange},{key:'progress_gain',label:'Positive progress changes',color:green}],'Episode mean / rate');
     lineChart('rm-transitions',rows,[{key:'rm_transition_reward',label:'Raw monitor reward sum',color:blue}],'Mean per episode');
     lineChart('rollouts',rows,[{key:'rollouts_per_decision',label:'Root continuations / decision',color:blue}],'Continuations per decision');
     lineChart('subgoal-completion',rows,[{key:'subgoal_completion',label:'Completed fraction (applicable tasks)',color:blue}],'Mean completed fraction',[0,1]);
@@ -100,7 +110,7 @@
     table('challenges',[['Challenge','challenge'],['Attempts','attempts'],['Completed','completed'],['Cutoffs','truncated'],['RM losses','rm_losses'],['Completion',r=>fmt(100*r.completion_rate)+'%']],data.challenges);
     table('reasons',[['Reason','reason'],['Episodes','count']],Object.entries(data.termination_reasons).map(([reason,count])=>({reason,count})));
     document.getElementById('notes').innerHTML=[...data.notes,...data.warnings].map(n=>`<li>${esc(n)}</li>`).join('');
-    document.getElementById('provenance').textContent=`Code revision: ${config.code_revision??'not recorded'} | Suite SHA256: ${config.suite_sha256??'not recorded'} | Loss aggregation: ${config.loss_aggregation??'legacy batch-mean aggregation'} | Updates appear after each completed training iteration.`;
+    document.getElementById('provenance').textContent=`Code revision: ${config.code_revision??'not recorded'} | ${fullGame?'Manifest':'Suite'} SHA256: ${config.manifest_sha256??config.suite_sha256??'not recorded'} | Loss aggregation: ${config.loss_aggregation??'legacy batch-mean aggregation'} | Updates appear after each completed training iteration.`;
   }
   render(JSON.parse(document.getElementById('run-data').textContent));
   if(location.protocol.startsWith('http')) setInterval(async()=>{try{const response=await fetch('/data.json',{cache:'no-store'});if(response.ok){render(await response.json());document.getElementById('status').textContent='Live · refreshed '+new Date().toLocaleTimeString();}}catch{}},15000);

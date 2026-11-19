@@ -37,7 +37,7 @@ class Sample:
     observation: dict[str, np.ndarray]
     actions: list[int]
     probabilities: list[float]
-    value: float
+    value: float | None
     base_policy: list[float] | None = None
     base_value: float = 0.0
     move_features: np.ndarray | None = None
@@ -48,7 +48,8 @@ class Sample:
 def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int,
                  exploration_plies: int = 20, max_seconds: float = 60.0,
                  progress: bool = False, forbidden_groups: set[str] | None = None,
-                 knowledge: bool = False) -> tuple[list[Sample], dict]:
+                 knowledge: bool = False, keep_cutoff_policy: bool = False,
+                 stop_requested=None) -> tuple[list[Sample], dict]:
     if game.is_over:
         raise ValueError("training position is already terminal")
     pending = []
@@ -62,6 +63,9 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
     started = perf_counter()
     cutoff = "ply_limit"
     for ply in range(max_plies):
+        if stop_requested is not None and stop_requested():
+            cutoff = "run_stop_requested"
+            break
         if perf_counter() - started >= max_seconds:
             cutoff = "wall_time_limit"
             break
@@ -108,12 +112,17 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
         if progress and (ply + 1) % 20 == 0:
             print(f"  {ply + 1} plies; {perf_counter() - started:.1f}s; "
                   f"last search {result.seconds:.2f}s", flush=True)
-    # A cutoff is not a draw or loss. Do not invent value targets or finalize
-    # pending temporal objectives at an external limit. Discard these samples.
+    # A cutoff is not a draw or loss. The optional policy-only path keeps MCTS
+    # visit targets, with no outcome target, for the full-game policy trainer.
+    # The generic joint policy/value trainer retains its discard default.
     samples = ([replace(sample, value=terminal_value(game, color))
                 for sample, color in pending] if game.is_over else [])
+    if not game.is_over and keep_cutoff_policy:
+        samples = [replace(sample, value=None, target_kind="search_policy_only")
+                   for sample, _ in pending]
     for row, sample in zip(trace, samples):
-        row["value_target"] = sample.value
+        if sample.value is not None:
+            row["value_target"] = sample.value
     reward_diagnostics = {
         "terminal_return": terminal_value(game, reward_color) if game.is_over else None,
         "perspective": "challenged player, or starting player when no challenge owner",
@@ -133,7 +142,8 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
         "cutoff": None if game.is_over else cutoff,
         "winner": None if game.result is None else game.result.winner,
         "reason": None if game.result is None else game.result.reason.value,
-        "samples": len(samples), "discarded_samples": 0 if game.is_over else len(pending),
+        "samples": len(samples), "discarded_samples": len(pending) - len(samples),
+        "policy_only_samples": sum(sample.target_kind == "search_policy_only" for sample in samples),
         "seconds": perf_counter() - started, "trace": trace,
         "reward_diagnostics": reward_diagnostics,
     }
@@ -183,6 +193,8 @@ def optimize(model, optimizer, samples: list[Sample], *, epochs: int, batch_size
              device: str, rng: random.Random) -> dict:
     if not samples:
         return {"updates": 0, "policy_loss": None, "value_loss": None}
+    if any(sample.value is None for sample in samples):
+        raise ValueError("Joint policy/value optimization requires outcome targets; use the policy-only trainer for cutoffs")
     totals = np.zeros(3, dtype=np.float64)
     updates = 0
     observations = 0

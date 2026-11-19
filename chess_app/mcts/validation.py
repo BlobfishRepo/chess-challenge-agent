@@ -86,13 +86,15 @@ def summarize_games(records: list[dict]) -> dict:
 def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material", games: int = 40,
                      max_plies: int = 200, seed: int = 100000, opening_plies: int = 4,
                      fen: str | None = None, verbose: bool = True, max_seconds: float = 60.0,
-                     opponent_factory=None) -> dict:
+                     opponent_factory=None, stop_requested=None) -> dict:
     if games < 2 or games % 2:
         raise ValueError("games must be even and at least two for paired colors")
     if max_plies < 1 or opening_plies < 0 or not math.isfinite(max_seconds) or max_seconds <= 0:
         raise ValueError("max_plies must be positive; opening_plies must be nonnegative")
     records = []
     for episode in range(games):
+        if stop_requested is not None and stop_requested():
+            break
         pair = episode // 2
         challenge = challenges[pair % len(challenges)]
         color = chess.WHITE if episode % 2 == 0 else chess.BLACK
@@ -120,6 +122,9 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
         started = perf_counter()
         cutoff = "time_limit"
         for _ in range(max_plies):
+            if stop_requested is not None and stop_requested():
+                cutoff = "run_stop_requested"
+                break
             if game.is_over:
                 break
             if perf_counter() - started >= max_seconds:
@@ -159,6 +164,8 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
             print(f"vs {opponent} {episode + 1}/{games} {record['color']} {challenge.name}: "
                   f"{outcome} ({len(moves)} plies, {record['seconds']:.1f}s)", flush=True)
     return {"opponent": opponent, "summary": summarize_games(records), "episodes": records,
+            "planned_games": games, "evaluation_complete": len(records) == games and
+                not any(row["reason"] == "run_stop_requested" for row in records),
             "by_challenge": {challenge.name: summarize_games([row for row in records if row["challenge"] == challenge.name])
                              for challenge in challenges}}
 

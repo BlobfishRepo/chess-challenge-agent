@@ -1,5 +1,10 @@
 # A time-budgeted day of five-challenge training
 
+**Scope correction:** this profile trains synthetic endgames. For the user's
+full starting-board game objective, use [FULL_GAME_CHALLENGE_TRAINING.md](FULL_GAME_CHALLENGE_TRAINING.md)
+and `scripts/train_mcts_full_games.slurm` instead. The old profile is preserved
+for reproducing the endgame benchmark.
+
 The pilot improved policy-only wins on the same 40 test positions in all three
 seeds (10 to 18, 17, 18), and MCTS wins from 18 to 20 in every seed. This is
 consistent preliminary evidence within a small synthetic endgame benchmark.

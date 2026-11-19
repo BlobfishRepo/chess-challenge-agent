@@ -71,7 +71,8 @@ def load_run(run: Path, evaluations=()):
     if mode == "unknown" and (run / "summary.json").is_file():
         mode = read(run / "summary.json").get("value_evaluator", "unknown")
     rows, episodes, challenge_counts, reasons = [], [], defaultdict(Counter), Counter()
-    files = sorted(run.glob("iteration-[0-9][0-9][0-9][0-9].json"))
+    files = sorted((p for p in run.glob("iteration-*.json") if p.stem[10:].isdigit()),
+                   key=lambda p: int(p.stem[10:]))
     updates, attempts, seen_iterations = 0, 0, set()
     for path in files:
         try:
@@ -140,7 +141,11 @@ def load_run(run: Path, evaluations=()):
         rm_losses = sum(game.get("reason") in {"challenge_violation", "no_compliant_moves"}
                         and game.get("winner") is not None and game.get("winner") != game.get("challenged_color")
                         for game in games)
+        q_decisions = sum(g.get("search_q_decisions", 1) for g in games if _number(g.get("search_q_mean")) is not None)
         rows.append({"iteration": iteration, "optimizer_updates": losses.get("updates", 0),
+                     "search_q_mean": (sum(g["search_q_mean"] * g.get("search_q_decisions", 1) for g in games
+                        if _number(g.get("search_q_mean")) is not None) / q_decisions if q_decisions else None),
+                     "parameter_change_l2": _number(record.get("parameter_change_l2")),
                      "cumulative_updates": updates, "attempts": len(games), "cumulative_attempts": attempts,
                      "policy_cross_entropy": _number(losses.get("policy_loss")),
                      "policy_kl": _number(losses.get("policy_kl")),
@@ -202,9 +207,16 @@ def load_run(run: Path, evaluations=()):
                     "score": summary["score_all"], "completion_rate": summary["completion_rate"],
                     "lower": interval["lower"] if interval else None, "upper": interval["upper"] if interval else None,
                     **{key: summary.get(key, 0) for key in ("games", "wins", "draws", "losses", "truncated", "agent_errors")}})
+    evaluations = list(evaluations)
+    if config.get("profile") == "full-starting-board-policy-v1":
+        automatic = run / config["evaluation_path"]
+        if automatic.is_file() and automatic.resolve() not in {Path(p).resolve() for p in evaluations}:
+            evaluations.append(automatic)
     for evaluation in evaluations:
         evaluation = Path(evaluation).resolve()
         report = read(evaluation)
+        if report.get("evaluation_complete") is False:
+            warnings.append("Final full-game evaluation is incomplete; configurations may have unequal coverage")
         for opponent, match in report.get("matches", {}).items():
             for challenge, summary in match.get("by_challenge", {"all": match["summary"]}).items():
                 evaluation_rows.append({"report": evaluation.name, "opponent": opponent, "challenge": challenge,
@@ -236,6 +248,16 @@ def load_run(run: Path, evaluations=()):
         notes.append("Fixed train-reference/validation curves use a reserved teacher-imitation development split, not a new blind test.")
     if strength_rows:
         notes.append("Checkpoint score gives cutoffs zero credit. Error bars are conservative pointwise 95% color-pair Hoeffding intervals, not Elo or across-seed variability.")
+    if config.get("profile") == "full-starting-board-policy-v1":
+        notes = [note for note in notes if not any(text in note for text in
+                 ("Policy losses mix", "Mate accuracy reuses", "cutoffs provide no labels", "Value MSE measures"))]
+        notes.extend([
+            "Every trajectory starts with all 32 pieces on the standard board. Rules are active from the first ply; colors alternate in a balanced challenge cycle.",
+            "MCTS visit targets from completed and unfinished games train the policy. Cutoffs have no terminal result or outcome target; the value head is disabled.",
+            "Search Q is mean selected-edge W/N from the player-to-move perspective on changing played positions. It is not TD Q-learning or a fixed-position strength test.",
+            "Weight-change L2 confirms parameter changes, not improved chess. Only frozen-opponent evaluation can demonstrate a performance change.",
+            "No proof/witness agreement metric applies to full games. Blank mate and fixed-teacher panels are not measurements for this profile.",
+        ])
     return {"run": run.name, "configuration": config, "value_evaluator": mode,
             "initial_mate_accuracy": _number(initial.get("accuracy")), "iterations": rows,
             "initial_policy_validation": initial_policy, "strength": strength_rows,
@@ -281,6 +303,12 @@ def _draw_panel(ax, name, data):
         if data["value_evaluator"] == "unknown":
             label = "Value error (legacy evaluator unknown)"
         ax.set(title=label, ylabel="Training mean squared error")
+    elif name == "search_q":
+        line("search_q_mean", "Selected edge W/N (changing played positions)")
+        ax.set(title="Search Q during full-game training (no TD learning)", ylabel="Mean search Q", ylim=(-1.05, 1.05))
+    elif name == "parameter_change":
+        line("parameter_change_l2", "Distance from initial weights")
+        ax.set(title="Policy parameter changes", ylabel="L2 distance (not playing strength)")
     elif name == "mates":
         line("mate_accuracy", "Policy only", scale=100)
         if data["initial_mate_accuracy"] is not None:
@@ -432,7 +460,9 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
         stream.write(dashboard_html(data))
     with (output / "metrics.json").open("x", encoding="utf-8") as stream:
         json.dump(data, stream, indent=2, allow_nan=False)
-    names = ["policy", "value", "mates", "completion", "targets", "challenges"]
+    full_game = data["configuration"].get("profile") == "full-starting-board-policy-v1"
+    names = (["policy", "search_q", "parameter_change", "completion", "terminal_outcomes", "challenges"]
+             if full_game else ["policy", "value", "mates", "completion", "targets", "challenges"])
     with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 9, "svg.fonttype": "none",
                          "pdf.fonttype": 42, "axes.titlesize": 10}):
         def save(figure, name):
@@ -448,22 +478,24 @@ def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
             _draw_panel(ax, name, data)
         figure.suptitle(f"{data['run']} | evaluator: {data['value_evaluator']}", fontsize=12)
         save(figure, "overview")
-        signal_names = ["terminal_return", "challenge_failure_rate", "subgoal_completion",
-                        "shaping_return", "novelty_bonus", "terminal_outcomes"]
+        signal_names = (["terminal_return", "challenge_failure_rate", "terminal_outcomes"] if full_game else
+                        ["terminal_return", "challenge_failure_rate", "subgoal_completion",
+                         "shaping_return", "novelty_bonus", "terminal_outcomes"])
         if individual and data["configuration"].get("exploration"):
-            figure, axes = plt.subplots(3, 2, figsize=(12, 11), layout="constrained")
+            figure, axes = plt.subplots(3 if not full_game else 1, 2 if not full_game else 3,
+                                       figsize=(12, 11 if not full_game else 4), layout="constrained")
             for ax, name in zip(axes.flat, signal_names):
                 _draw_panel(ax, name, data)
-            figure.suptitle(f"{data['run']} | task outcomes and separate guidance signals", fontsize=12)
+            figure.suptitle(f"{data['run']} | " + ("full-game outcomes" if full_game else "task outcomes and separate guidance signals"), fontsize=12)
             save(figure, "reward_overview")
         if individual:
             extra = (["fixed_policy"] if data.get("initial_policy_validation") else [])
             extra += ["strength"] if data.get("strength") else []
             extra += (["challenge_strength"] if any(r["benchmark"].startswith("challenges-")
                        for r in data.get("strength", [])) else [])
-            extra += ["rewards", "rm_rewards", "rm_transition_rewards", "rollouts"] if data["configuration"].get("exploration") else []
+            extra += ["rewards", "rm_rewards", "rm_transition_rewards", "rollouts"] if data["configuration"].get("exploration") and not full_game else []
             extra += signal_names if data["configuration"].get("exploration") else []
-            for name in names + ["runtime"] + extra + (["evaluation"] if data["evaluations"] else []):
+            for name in dict.fromkeys(names + ["runtime"] + extra + (["evaluation"] if data["evaluations"] else [])):
                 size = (7.2, max(3.4, .45 * len(data["evaluations"]))) if name == "evaluation" else (6.2, 4)
                 figure, ax = plt.subplots(figsize=size, layout="constrained")
                 _draw_panel(ax, name, data)
