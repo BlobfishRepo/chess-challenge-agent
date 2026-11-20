@@ -86,11 +86,14 @@ def summarize_games(records: list[dict]) -> dict:
 def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material", games: int = 40,
                      max_plies: int = 200, seed: int = 100000, opening_plies: int = 4,
                      fen: str | None = None, verbose: bool = True, max_seconds: float = 60.0,
-                     opponent_factory=None, stop_requested=None) -> dict:
+                     opponent_factory=None, stop_requested=None, opening_sequences=None) -> dict:
     if games < 2 or games % 2:
         raise ValueError("games must be even and at least two for paired colors")
     if max_plies < 1 or opening_plies < 0 or not math.isfinite(max_seconds) or max_seconds <= 0:
         raise ValueError("max_plies must be positive; opening_plies must be nonnegative")
+    if opening_sequences is not None:
+        if not opening_sequences or any(challenge.challenge.rules for challenge in challenges):
+            raise ValueError("Explicit opening sequences require ordinary chess and a nonempty opening suite")
     records = []
     for episode in range(games):
         if stop_requested is not None and stop_requested():
@@ -106,10 +109,13 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
         opening = []
         if not challenge.challenge.rules:
             rng = random.Random(seed + pair)
-            for _ in range(opening_plies):
+            sequence = opening_sequences[pair % len(opening_sequences)] if opening_sequences is not None else None
+            for index in range(len(sequence) if sequence is not None else opening_plies):
                 if game.is_over:
                     raise ValueError("evaluation opening reached a terminal game")
-                move = rng.choice(sorted(game.legal_moves(), key=lambda item: item.uci()))
+                move = chess.Move.from_uci(sequence[index]) if sequence is not None else rng.choice(sorted(game.legal_moves(), key=lambda item: item.uci()))
+                if move not in game.legal_moves():
+                    raise ValueError("Illegal move in evaluation opening sequence")
                 game.submit_move(move)
                 opening.append(move.uci())
             if game.is_over:

@@ -306,3 +306,64 @@ The initial/final checkpoint bytes and endpoint results remain unchanged.
 Rankings by development MSE identify value-prediction candidates, not proven
 strongest chess players. This is still only six attempts per condition; use
 fresh confirmation matches before making a strength claim about a selected model.
+
+## Ordinary-chess ladder
+
+`chess_app.mcts.ladder` benchmarks ordinary chess without challenge handicaps.
+The parent, checkpoint 727 and final model each play 20 games against random
+legal moves, the frozen heuristic MCTS and Stockfish at Skill Level 0. The
+heuristic MCTS additionally plays random and Stockfish, calibrating that baseline.
+There are **220 attempts** across eleven matchups. All model/heuristic MCTS agents
+use 32 simulations, depth cap 64, no novelty and no root noise. Each model retains
+its saved neural blend. Ten named six-ply openings are paired with both colors;
+the schedule interleaves matchups within each opening pair. No training occurs.
+
+The external rung uses one Stockfish CPU thread, 16 MiB hash, Skill Level 0,
+`UCI_LimitStrength=false`, and 5,000 nodes per move. These limits are fixed across
+candidates, not equal work to MCTS and not a human Elo rating. Stockfish skill
+weakening uses internal randomization without an exposed reproducible seed.
+The executable identity, hash and settings are recorded.
+
+The setup helper downloads the official, pinned
+[Stockfish 18 generic Linux x86-64 archive](https://github.com/official-stockfish/Stockfish/releases/tag/sf_18).
+It verifies the published SHA256, streams the archive without retaining a second
+copy, extracts only the executable/license to a new directory, and verifies an
+existing installation before reuse. It does not touch the older ignored teacher
+engine or install Python packages. A failed setup directory is retained; choose
+a new `--output` rather than overwriting it. The engine needs about 110 MB.
+
+After updating the remote repository, run on the login host:
+
+```bash
+cd "$HOME/chess-challenge-agent"
+export PYTHON_BIN="$HOME/chess-five-gpu-env-20261119/bin/python"
+"$PYTHON_BIN" -B -m chess_app.mcts.ladder setup-stockfish
+
+export MCTS_FULL_RUN="artifacts/mcts/full-games-value-1342078"
+unset MCTS_LADDER_OUTPUT
+export MCTS_LADDER_STOCKFISH="$PWD/artifacts/mcts/stockfish-ladder-18-linux-v1/stockfish"
+if LADDER_JOB_ID=$(sbatch --parsable --account=root --partition=unlimited \
+  scripts/evaluate_mcts_ladder.slurm); then
+  printf 'Job: %s\nResults: artifacts/mcts/chess-ladder-%s\n' "$LADDER_JOB_ID" "$LADDER_JOB_ID"
+  tail -F "logs/chess-ladder-$LADDER_JOB_ID.log"
+fi
+```
+
+The job has a six-hour cooperative evaluation budget and an eight-hour Slurm
+allocation. Games have a 300-second wall limit and up to 400 additional plies
+after the opening. Queue delay and game lengths vary. Partial completion is
+explicit and all attempted games remain recorded; no synthetic games are added.
+This is a 20-game-per-matchup screen, not a precise strength estimate.
+
+Outputs under `artifacts/mcts/chess-ladder-JOB_ID/`:
+
+- `configuration.json`: fixed suite, checkpoint hashes/blends, engine and budgets.
+- `games.jsonl`, `games.pgn`, `pairs/*.json`: flushed after each color pair.
+- `results.json`, `RESULTS.md`, `scores.csv`: outcomes, errors, completion and scores.
+- `plots/ladder_scores.{pdf,png,svg}` and `plots/ladder_outcomes.{pdf,png,svg}`.
+
+Cutoffs remain unresolved; score ranges bound the result if each cutoff becomes
+a win or loss. These are **not confidence intervals**. Equal starts, colors and
+budgets support controlled comparisons but do not make ten opening pairs an
+independent large sample. Standard-chess strength does not establish challenge
+competence. The ladder cannot overwrite training or previous evaluation outputs.
