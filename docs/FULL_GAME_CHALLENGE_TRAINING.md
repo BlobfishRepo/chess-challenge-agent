@@ -263,3 +263,46 @@ Copy the new run back to view the PDFs locally:
 cd C:\Users\jelan\chess-challenge-agent
 scp -r jb2154@ilab4.cs.rutgers.edu:~/chess-challenge-agent/artifacts/mcts/full-games-value-JOB_ID artifacts/mcts/
 ```
+
+## Evaluate an earlier saved checkpoint
+
+The evaluator also accepts `--checkpoint`, relative to the training run or an
+absolute path, plus `--output NEW_DIRECTORY`. It never replaces `final.pt` or
+the original `evaluation/` directory. Alternate-checkpoint evaluation requires
+an explicit seed and rejects overlap with training, value development and the
+original endpoint evaluation. These are exploratory comparisons after inspecting
+the endpoint results, not an untouched final test.
+
+For checkpoint 727, after updating the repository, run from the remote login
+terminal:
+
+```bash
+cd "$HOME/chess-challenge-agent"
+export PYTHON_BIN="$HOME/chess-five-gpu-env-20261119/bin/python"
+export MCTS_FULL_RUN="artifacts/mcts/full-games-value-1342078"
+export MCTS_EVAL_CHECKPOINT="iteration-0727.pt"
+export MCTS_EVAL_OUTPUT="$MCTS_FULL_RUN/evaluation-0727-fresh-$(date -u +%Y%m%dT%H%M%SZ)"
+export MCTS_EVAL_SEED=2030112001
+ls -lh "$MCTS_FULL_RUN/$MCTS_EVAL_CHECKPOINT"
+
+CHECKPOINT_JOB_ID=$(sbatch --parsable --account=root --partition=unlimited \
+  scripts/evaluate_mcts_checkpoint.slurm)
+printf 'Evaluation job: %s\nResults: %s\n' "$CHECKPOINT_JOB_ID" "$MCTS_EVAL_OUTPUT"
+tail -F "logs/chess-checkpoint-eval-$CHECKPOINT_JOB_ID.log"
+```
+
+This schedules evaluation only, with the same six conditions, five configurations,
+six attempts per condition, 32 simulations and 300-second/400-ply limits as the
+endpoint comparison. Parent and candidate share the new seeds and colors. The
+candidate uses its own saved neural blend; the heuristic-only ablation forces
+that share to zero. No retraining or forced blend change occurs.
+
+When finished, read `$MCTS_EVAL_OUTPUT/RESULTS.md`; PDF/PNG/SVG exports are in
+`$MCTS_EVAL_OUTPUT/plots/`. `results.json` records the candidate path, hash,
+actual search weights, seeds and coverage. Plot exports include only this
+evaluation's match results, alongside the original training diagnostics.
+The initial/final checkpoint bytes and endpoint results remain unchanged.
+
+Rankings by development MSE identify value-prediction candidates, not proven
+strongest chess players. This is still only six attempts per condition; use
+fresh confirmation matches before making a strength claim about a selected model.

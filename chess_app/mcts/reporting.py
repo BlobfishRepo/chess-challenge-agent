@@ -42,7 +42,7 @@ def _mean(values):
     return statistics.mean(values) if values else None
 
 
-def load_run(run: Path, evaluations=()):
+def load_run(run: Path, evaluations=(), *, include_default_evaluation=True):
     """Read small iteration reports, never checkpoints or the large experience trace."""
     run = Path(run).resolve()
     if not run.is_dir():
@@ -52,7 +52,8 @@ def load_run(run: Path, evaluations=()):
         if seeds:
             # Collection viewers follow the most recently started seed, not
             # the best-performing seed. Resolve again on every refresh.
-            return load_run(max(seeds, key=lambda path: path.stat().st_mtime_ns).parent, evaluations)
+            return load_run(max(seeds, key=lambda path: path.stat().st_mtime_ns).parent, evaluations,
+                            include_default_evaluation=include_default_evaluation)
     if (run / "protocol.json").is_file() and not (run / "configuration.json").is_file():
         if evaluations:
             raise ValueError("Use five_challenge_report for five-challenge evaluation exports")
@@ -227,7 +228,7 @@ def load_run(run: Path, evaluations=()):
                     "lower": interval["lower"] if interval else None, "upper": interval["upper"] if interval else None,
                     **{key: summary.get(key, 0) for key in ("games", "wins", "draws", "losses", "truncated", "agent_errors")}})
     evaluations = list(evaluations)
-    if config.get("profile") in FULL_GAME_PROFILES:
+    if include_default_evaluation and config.get("profile") in FULL_GAME_PROFILES:
         automatic = run / config["evaluation_path"]
         if automatic.is_file() and automatic.resolve() not in {Path(p).resolve() for p in evaluations}:
             evaluations.append(automatic)
@@ -496,8 +497,8 @@ def _draw_panel(ax, name, data):
         ax.legend(frameon=False, fontsize=8, ncol=4)
 
 
-def export_report(run: Path, output: Path, *, individual=True, evaluations=()):
-    data = load_run(run, evaluations)
+def export_report(run: Path, output: Path, *, individual=True, evaluations=(), include_default_evaluation=True):
+    data = load_run(run, evaluations, include_default_evaluation=include_default_evaluation)
     if data.get("run_type") == "five_challenge":
         raise ValueError("Export these figures with python -m chess_app.mcts.five_challenge_report --run RUN --output NEW_DIRECTORY")
     matplotlib = plotting_available()

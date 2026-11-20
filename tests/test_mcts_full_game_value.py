@@ -210,6 +210,39 @@ def test_real_value_training_heldout_isolation_checkpoint_and_exports(tmp_path, 
     assert all(m["summary"]["games"] == 12 and m["summary"]["agent_errors"] == 0 for m in result["matches"].values())
     assert len(load_run(run)["evaluations"]) == 30
 
+    # Alternate evaluation must use the requested snapshot (including its saved
+    # blend), isolate figures from the endpoint results, and preserve old files.
+    from chess_app.mcts.network import save_checkpoint, with_value_blend
+    from chess_app.mcts.full_game import sha256
+    candidate = run / "iteration-0727.pt"
+    save_checkpoint(candidate, with_value_blend(model, .1), metadata={"iteration": 727})
+    initial_hash = sha256(run / "initial.pt")
+    final_hash = sha256(run / "final.pt")
+    endpoint_hash = sha256(run / "evaluation/results.json")
+    output = run / "evaluation-0727"
+    command = ["evaluate", "--run", str(run), "--checkpoint", candidate.name,
+               "--output", str(output), "--seed", "2030112001", "--device", "cpu",
+               "--games-per-challenge", "2", "--simulations", "1", "--max-plies", "2", "--seconds", "300"]
+    main(command)
+    alternate = json.loads((output / "results.json").read_text())
+    assert alternate["evaluation_complete"]
+    assert alternate["candidate_checkpoint_sha256"] == sha256(candidate) != final_hash
+    assert alternate["value_search_weights"]["trained-mcts"] == .1
+    assert alternate["value_search_weights"]["trained-mcts-heuristic"] == 0
+    assert "exploratory" in alternate["evaluation_role"]
+    assert "iteration-0727.pt" in (output / "RESULTS.md").read_text()
+    assert sha256(run / "initial.pt") == initial_hash
+    assert sha256(run / "final.pt") == final_hash
+    assert sha256(run / "evaluation/results.json") == endpoint_hash
+    assert len(load_run(run)["evaluations"]) == 30
+    isolated = load_run(run, [output / "results.json"], include_default_evaluation=False)
+    assert len(isolated["evaluations"]) == 30
+    exported = json.loads((output / "plots/metrics.json").read_text())
+    assert len(exported["evaluations"]) == 30
+    assert (output / "plots/evaluation.pdf").stat().st_size > 1000
+    with pytest.raises(FileExistsError, match="never overwritten"):
+        main(command)
+
 
 def test_cutoff_only_run_saves_but_does_not_claim_value_training(tmp_path):
     pytest.importorskip("torch")
@@ -236,4 +269,23 @@ def test_final_evaluation_rejects_training_or_development_seed_overlap(tmp_path,
     (tmp_path / "summary.json").write_text(json.dumps({"attempts": 3}))
     with pytest.raises(ValueError, match="seeds overlap"):
         main(["evaluate", "--run", str(tmp_path), "--seed", str(seed)])
+    assert not (tmp_path / "evaluation").exists()
+
+
+@pytest.mark.parametrize("extra, message", [
+    (["--checkpoint", "iteration-0727.pt"], "requires --output"),
+    (["--checkpoint", "iteration-0727.pt", "--output", "unused", "--seed", "50"],
+     "overlap the original endpoint"),
+])
+def test_alternate_evaluation_requires_isolation_and_fresh_seeds(tmp_path, extra, message):
+    from chess_app.mcts.full_game import main
+    (tmp_path / "configuration.json").write_text(json.dumps({
+        "profile": "full-starting-board-policy-value-v2",
+        "manifest": {"challenges": [], "include_standard_chess": True},
+        "value_learning_enabled": True, "arguments": {"seed": 10},
+        "value_protocol": {"validation_seed": 20, "validation_games_per_condition": 2,
+                           "evaluation_seed": 50}}))
+    (tmp_path / "summary.json").write_text(json.dumps({"attempts": 3}))
+    with pytest.raises(ValueError, match=message):
+        main(["evaluate", "--run", str(tmp_path), *extra])
     assert not (tmp_path / "evaluation").exists()

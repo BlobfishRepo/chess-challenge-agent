@@ -479,6 +479,17 @@ def evaluate(args):
     training = json.loads((run / "configuration.json").read_text(encoding="utf-8"))
     if training.get("profile") not in {"full-starting-board-policy-v1", "full-starting-board-policy-value-v2"}:
         raise ValueError("Expected a full-game training run")
+    checkpoint = args.checkpoint or Path("final.pt")
+    if not checkpoint.is_absolute():
+        checkpoint = run / checkpoint
+    checkpoint = checkpoint.resolve()
+    alternate = checkpoint != (run / "final.pt").resolve()
+    if alternate and (args.output is None or args.seed is None):
+        raise ValueError("Alternate-checkpoint evaluation requires --output NEW_DIRECTORY and an explicit --seed for fresh exploratory matches")
+    output = args.output or run / "evaluation"
+    plot_output = output / "plots" if args.output is not None else run / "plots" / "evaluated"
+    if output.exists() or plot_output.exists():
+        raise FileExistsError("Evaluation and plot output directories must be new; existing results are never overwritten")
     if args.seed is None:
         args.seed = (training.get("value_protocol") or {}).get("evaluation_seed", 2026112901)
     manifest = training["manifest"]
@@ -494,14 +505,31 @@ def evaluate(args):
                for start, count in ranges for index in range(len(specs))
                for offset in range(args.games_per_challenge)):
             raise ValueError("Final evaluation seeds overlap training or value development")
+    if alternate:
+        # The endpoint results have already been inspected. Reject reuse of
+        # their seeds rather than silently treating this as a blind final test.
+        original_seed = (training.get("value_protocol") or {}).get("evaluation_seed", 2026112901)
+        original_count = args.games_per_challenge
+        previous = run / "evaluation" / "results.json"
+        if previous.is_file():
+            previous_args = json.loads(previous.read_text(encoding="utf-8"))["arguments"]
+            original_seed = previous_args.get("seed", original_seed)
+            original_count = previous_args.get("games_per_challenge", original_count)
+        prior = [(original_seed + index*10000, original_count) for index in range(len(specs))]
+        if any(start <= args.seed + index*10000 + offset < start+count
+               for start, count in prior for index in range(len(specs))
+               for offset in range(args.games_per_challenge)):
+            raise ValueError("Alternate-checkpoint seeds overlap the original endpoint evaluation; choose fresh seeds")
+    if not checkpoint.is_file():
+        raise FileNotFoundError(f"Candidate checkpoint not found: {checkpoint}")
     devices = runtime(args)
     config = search_config(args, training.get("search", {}))
     parent, _ = load_checkpoint(run / "initial.pt", device=args.device)
-    trained, _ = load_checkpoint(run / "final.pt", device=args.device)
+    trained, _ = load_checkpoint(checkpoint, device=args.device)
+    print(f"Evaluation candidate: {checkpoint}; SHA256={sha256(checkpoint)}", flush=True)
     evaluators = {"parent": inference_evaluator(parent, args.device), "trained": inference_evaluator(trained, args.device)}
     learned_values = training.get("value_learning_enabled", False)
-    output = run / "evaluation"
-    output.mkdir(exist_ok=False)
+    output.mkdir(parents=True, exist_ok=False)
     matches = {}
     with RunBudget(args.seconds) as budget, (output / "games.pgn").open("x", encoding="utf-8") as pgn:
         # Evaluate both policies under the same opponent/seed/budgets. Match index
@@ -546,6 +574,8 @@ def evaluate(args):
         report = {"matches": matches, "evaluation_complete": complete, "planned_games_per_configuration": planned,
                   "arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                   "initial_checkpoint_sha256": sha256(run / "initial.pt"), "final_checkpoint_sha256": sha256(run / "final.pt"),
+                  "candidate_checkpoint": str(checkpoint), "candidate_checkpoint_sha256": sha256(checkpoint),
+                  "evaluation_role": "exploratory saved-checkpoint comparison" if alternate else "predeclared endpoint evaluation",
                   "scope": "Standard starting-board games under the saved reviewed rules plus standard chess; repeated seeded play, not unseen challenge generalization or Elo",
                   "value_search_weights": ({"parent-mcts": parent.value_neural_weight,
                       "trained-mcts": trained.value_neural_weight, "trained-mcts-heuristic": 0.} if learned_values else None),
@@ -553,6 +583,10 @@ def evaluate(args):
                   "exploration": {"novelty_weight": 0., "novelty_memory": None, "scope": "all evaluation players"}}
         write_json(output / "results.json", report)
         lines = ["# Full-game challenge results", "",
+                 f"Candidate checkpoint: `{checkpoint.name}` (SHA256 `{sha256(checkpoint)}`).",
+                 "Rows labeled trained refer to this candidate; parent rows use initial.pt.",
+                 "Exploratory checkpoint comparison on fresh seeds; candidate was selected using development metrics." if alternate else
+                 "Predeclared endpoint comparison.", "",
                  f"Evaluation complete: {complete}. Every game starts from the standard 32-piece board.", "",
                  "All configurations face the same frozen heuristic-MCTS opponent with matched seeds and budgets.",
                  "Cutoffs are unresolved attempts. Rule masks enforce compliance; these results measure playing choices within the masks.", "",
@@ -564,7 +598,7 @@ def evaluate(args):
         lines += ["", "This is one training seed on fixed challenges plus standard chess. It is not an Elo estimate or evidence of general challenge understanding.",
                   "Compare policy-only and MCTS performance separately; neither lower training loss nor larger search Q establishes improved chess strength."]
         (output / "RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    export_report(run, run / "plots" / "evaluated")
+    export_report(run, plot_output, evaluations=(output / "results.json",), include_default_evaluation=False)
     print("Saved full-game evaluation:", output / "results.json", flush=True)
     return report
 
@@ -604,6 +638,8 @@ def main(argv=None):
                           help="Fraction of policy loss assigned to audited training-only proof replay; 0 disables")
     evaluation = sub.add_parser("evaluate")
     evaluation.add_argument("--run", type=Path, required=True)
+    evaluation.add_argument("--checkpoint", type=Path, help="Candidate checkpoint, relative to --run or absolute; default final.pt")
+    evaluation.add_argument("--output", type=Path, help="New evaluation directory; required for alternate checkpoints; plots saved inside it")
     evaluation.add_argument("--games-per-challenge", type=int, default=6)
     for command in (training, evaluation):
         command.add_argument("--device", default="cuda")
