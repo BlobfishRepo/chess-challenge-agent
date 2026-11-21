@@ -1,0 +1,211 @@
+from __future__ import annotations
+
+from collections import defaultdict
+from pathlib import Path
+import re
+from typing import Any, Iterable
+
+from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
+from chess_app.registry.ids import challenge_id_parts
+from chess_app.registry.storage import RegistrySnapshot, load_registry
+
+
+_NUMERIC_QUERY = re.compile(r"^(?:CH)?0*(\d{1,6})(?:-0*(\d{1,4}))?$", re.IGNORECASE)
+
+
+def normalize_challenge_search(value: str) -> tuple[str, str | None] | None:
+    match = _NUMERIC_QUERY.fullmatch(value.strip())
+    if not match:
+        return None
+    root = f"CH{int(match.group(1)):06d}"
+    suffix = f"{int(match.group(2)):04d}" if match.group(2) is not None else None
+    return root, suffix
+
+
+def coverage_for(annotations: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    rows = [row for row in annotations if row.get("annotation_state") != "superseded"]
+    translated = []
+    rejected = []
+    for row in rows:
+        if row.get("status") == "translated" and row.get("grammar"):
+            try:
+                validate_challenge(parse_challenge(row["grammar"]))
+                translated.append(row)
+            except (TypeError, ValueError):
+                pass
+        elif row.get("status") in {"ambiguous", "unsupported"}:
+            rejected.append(row)
+    reviewed = any(row.get("human_reviewed") is True and row.get("review_status") == "approved" for row in rows)
+    if translated:
+        status = "translated"
+    elif rejected:
+        status = "ambiguous_or_unsupported"
+    else:
+        status = "missing"
+    return {"coverage_status": status, "has_valid_translation": bool(translated),
+            "has_rejected_annotation": bool(rejected), "human_reviewed": reviewed,
+            "unreviewed": any(row.get("human_reviewed") is not True for row in rows),
+            "active_annotation_count": len(rows)}
+
+
+class RegistryService:
+    """Read model for registry data; future writes can remain behind this boundary."""
+    def __init__(self, registry_root: Path):
+        self.registry_root = registry_root
+        self.reload()
+
+    def reload(self) -> None:
+        self.snapshot: RegistrySnapshot = load_registry(self.registry_root)
+        self.challenges = {row["challenge_id"]: row for row in self.snapshot.challenges}
+        self.variants: dict[str, list[dict]] = defaultdict(list)
+        self.annotations_by_challenge: dict[str, list[dict]] = defaultdict(list)
+        self.annotations_by_variant: dict[str, list[dict]] = defaultdict(list)
+        self.examples_by_challenge: dict[str, list[dict]] = defaultdict(list)
+        self.example_memberships: dict[str, list[dict]] = defaultdict(list)
+        self.memberships_by_challenge: dict[str, list[dict]] = defaultdict(list)
+        for row in self.snapshot.text_variants:
+            self.variants[row["challenge_id"]].append(row)
+        for row in self.snapshot.annotations:
+            self.annotations_by_challenge[row["challenge_id"]].append(row)
+            self.annotations_by_variant[row["text_variant_id"]].append(row)
+        examples = {row["example_id"]: row for row in self.snapshot.examples}
+        for row in self.snapshot.examples:
+            self.examples_by_challenge[row["challenge_id"]].append(row)
+        for dataset in self.snapshot.datasets:
+            for member in dataset.get("examples", []):
+                membership = {"dataset_id": dataset["dataset_id"], "split": member.get("split"),
+                              "example_id": member.get("example_id"),
+                              "split_strategy": dataset.get("split_strategy")}
+                self.example_memberships[member.get("example_id")].append(membership)
+                example = examples.get(member.get("example_id"))
+                if example:
+                    self.memberships_by_challenge[example["challenge_id"]].append(membership)
+
+    def datasets(self) -> list[dict[str, Any]]:
+        return [{"dataset_id": row["dataset_id"], "created_at": row.get("created_at"),
+                 "grammar_version": row.get("grammar_version"), "split_strategy": row.get("split_strategy"),
+                 "count": len(row.get("examples", []))} for row in self.snapshot.datasets]
+
+    def _row(self, challenge: dict[str, Any]) -> dict[str, Any]:
+        cid = challenge["challenge_id"]
+        root, suffix = challenge_id_parts(cid)
+        variants = self.variants[cid]
+        memberships = self.memberships_by_challenge[cid]
+        coverage = coverage_for(self.annotations_by_challenge[cid])
+        return {"challenge_id": cid, "root_id": challenge["root_id"], "parent_id": challenge.get("parent_id"),
+                "root_number": int(root[2:]), "derived_suffix": suffix, "is_derived": suffix is not None,
+                "description": challenge.get("challenge_text", ""), "source": challenge.get("source"),
+                "status": challenge.get("status"), "generation_method": challenge.get("generation_method"),
+                "variant_count": len(variants),
+                "paraphrase_count": sum(row.get("variant_type") == "paraphrase" for row in variants),
+                "example_count": len(self.examples_by_challenge[cid]),
+                "dataset_count": len({row["dataset_id"] for row in memberships}),
+                "memberships": memberships, **coverage}
+
+    def list_challenges(self, *, search: str = "", dataset_id: str | None = None,
+                        split: str | None = None, coverage: str | None = None,
+                        review: str | None = None, membership: str | None = None,
+                        performance: str | None = None, performance_keys: set[str] | None = None,
+                        performance_statuses: dict[str, str] | None = None) -> list[dict[str, Any]]:
+        rows = [self._row(row) for row in self.snapshot.challenges]
+        if performance_statuses is not None:
+            for row in rows:
+                row["performance_status"] = performance_statuses.get(row["challenge_id"])
+        query = search.strip()
+        normalized = normalize_challenge_search(query) if query else None
+        if query:
+            folded = query.casefold()
+            def matches(row: dict) -> bool:
+                if normalized:
+                    root, suffix = normalized
+                    return row["root_id"] == root and (suffix is None or row["challenge_id"] == f"{root}-{suffix}")
+                if folded in row["challenge_id"].casefold() or folded in row["description"].casefold():
+                    return True
+                return any(folded in variant.get("text", "").casefold() for variant in self.variants[row["challenge_id"]])
+            rows = [row for row in rows if matches(row)]
+        if dataset_id:
+            rows = [row for row in rows if any(item["dataset_id"] == dataset_id for item in row["memberships"])]
+        if split:
+            rows = [row for row in rows if any(item["split"] == split and (not dataset_id or item["dataset_id"] == dataset_id)
+                                              for item in row["memberships"])]
+        if coverage:
+            rows = [row for row in rows if row["coverage_status"] == coverage]
+        if review == "reviewed": rows = [row for row in rows if row["human_reviewed"]]
+        if review == "unreviewed": rows = [row for row in rows if row["unreviewed"]]
+        if membership == "included": rows = [row for row in rows if row["dataset_count"] > 0]
+        if membership == "excluded": rows = [row for row in rows if row["dataset_count"] == 0]
+        if performance and performance_keys is not None:
+            rows = [row for row in rows if f"{row['challenge_id']}:{performance}" in performance_keys]
+        return sorted(rows, key=lambda row: (row["root_number"], row["derived_suffix"] or 0))
+
+    def detail(self, challenge_id: str) -> dict[str, Any]:
+        if challenge_id not in self.challenges:
+            raise KeyError(challenge_id)
+        challenge = self.challenges[challenge_id]
+        family_ids = sorted(row["challenge_id"] for row in self.snapshot.challenges
+                            if row["root_id"] == challenge["root_id"])
+        variants = []
+        for variant in self.variants[challenge_id]:
+            annotations = []
+            for annotation in self.annotations_by_variant[variant["text_variant_id"]]:
+                annotations.append({**annotation,
+                    "reward_machine": visualize_annotation(annotation)})
+            variants.append({**variant, "annotations": annotations})
+        examples = [{**row, "memberships": self.example_memberships[row["example_id"]]}
+                    for row in self.examples_by_challenge[challenge_id]]
+        annotation_ids = {row["annotation_id"] for row in self.annotations_by_challenge[challenge_id]}
+        reviews = [row for row in self.snapshot.annotation_reviews if row.get("annotation_id") in annotation_ids]
+        grammar_groups: dict[str, dict[str, Any]] = {}
+        canonical_variant_ids = {row["text_variant_id"] for row in variants if row.get("variant_type") == "canonical"}
+        for annotation in self.annotations_by_challenge[challenge_id]:
+            if (annotation.get("annotation_state") == "superseded" or annotation.get("status") != "translated"
+                    or not annotation.get("grammar")):
+                continue
+            try:
+                canonical = challenge_text(validate_challenge(parse_challenge(annotation["grammar"])))
+            except (TypeError, ValueError):
+                continue
+            group = grammar_groups.setdefault(canonical, {"grammar": canonical, "annotations": [],
+                "reward_machine": visualize_annotation({**annotation, "grammar": canonical})})
+            group["annotations"].append({key: annotation.get(key) for key in (
+                "annotation_id", "text_variant_id", "review_status", "human_reviewed", "reviewer",
+                "provenance", "annotator", "annotation_state", "revision_number")})
+        grammars = list(grammar_groups.values())
+        for group in grammars:
+            group["annotations"].sort(key=lambda row: (
+                row.get("review_status") != "approved",
+                row.get("text_variant_id") not in canonical_variant_ids,
+                row.get("annotation_id") or ""))
+        grammars.sort(key=lambda group: (
+            not any(row.get("review_status") == "approved" for row in group["annotations"]),
+            not any(row.get("text_variant_id") in canonical_variant_ids for row in group["annotations"]),
+            group["grammar"]))
+        grammar_summary = {"primary": grammars[0] if grammars else None, "alternatives": grammars[1:],
+                           "distinct_count": len(grammars), "disagreement": len(grammars) > 1}
+        return {"challenge": {**challenge, **self._row(challenge)}, "family_ids": family_ids,
+                "variants": variants, "examples": examples,
+                "memberships": self.memberships_by_challenge[challenge_id], "reviews": reviews,
+                "grammar_summary": grammar_summary}
+
+    def inference_input(self, challenge_id: str, text_variant_id: str | None = None) -> tuple[str, dict | None]:
+        detail = self.detail(challenge_id)
+        variants = detail["variants"]
+        if text_variant_id:
+            variant = next((row for row in variants if row["text_variant_id"] == text_variant_id), None)
+            if variant is None: raise ValueError("Text variant does not belong to the challenge")
+            text = variant["text"]
+        else:
+            variant = next((row for row in variants if row.get("variant_type") == "canonical"), None)
+            text = detail["challenge"]["challenge_text"]
+        ground = None
+        if variant:
+            ground = next((row for row in variant["annotations"]
+                           if row.get("annotation_state") != "superseded" and row.get("status") == "translated"
+                           and row.get("grammar")), None)
+        return text, ground
+
+
+def visualize_annotation(annotation: dict[str, Any]) -> dict[str, Any] | None:
+    if annotation.get("status") != "translated": return None
+    from dataset_viewer.backend.reward_adapter import visualize_grammar
+    return visualize_grammar(annotation.get("grammar"))

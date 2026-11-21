@@ -1,0 +1,93 @@
+from dataset_viewer.backend.inference_service import InferenceService
+from dataset_viewer.backend.checkpoints import CheckpointService
+import threading
+import time
+from types import SimpleNamespace
+
+
+def test_inference_comparison_distinguishes_missing_ground_truth():
+    diagnostic = {"translation": {"status": "translated", "rules": ["CHALLENGE(FORBID(CAPTURE(T)))"]}}
+    assert InferenceService._compare(diagnostic, None) == (True, None, "CHALLENGE(FORBID(CAPTURE(T)))")
+
+
+def test_inference_comparison_exact_and_invalid():
+    grammar = "CHALLENGE(FORBID(CAPTURE(T)))"
+    diagnostic = {"translation": {"status": "translated", "rules": [grammar]}}
+    assert InferenceService._compare(diagnostic, {"grammar": grammar}) == (True, True, grammar)
+    assert InferenceService._compare({"translation": None}, {"grammar": grammar}) == (False, False, None)
+
+
+def test_runtime_capability_defaults_to_available_device(monkeypatch):
+    class Cuda:
+        @staticmethod
+        def is_available(): return True
+        @staticmethod
+        def get_device_name(index): return "Test GPU"
+    class Torch: cuda = Cuda()
+    monkeypatch.setattr("chess_app.nlp.model.ml_dependencies", lambda: (Torch(), object, object))
+    assert CheckpointService.runtime_capabilities() == {
+        "cuda_available": True, "cuda_device_name": "Test GPU", "default_device": "cuda",
+        "ml_dependencies_available": True}
+
+
+def test_runtime_capability_falls_back_to_cpu(monkeypatch):
+    class Cuda:
+        @staticmethod
+        def is_available(): return False
+    class Torch: cuda = Cuda()
+    monkeypatch.setattr("chess_app.nlp.model.ml_dependencies", lambda: (Torch(), object, object))
+    assert CheckpointService.runtime_capabilities()["default_device"] == "cpu"
+
+
+def test_new_batch_cancels_running_batch_and_stop_cancels_queued(tmp_path):
+    entered = threading.Event()
+    release = threading.Event()
+    stop_entered = threading.Event()
+    stop_release = threading.Event()
+
+    class Registry:
+        def detail(self, challenge_id):
+            return {"challenge": {"challenge_text": challenge_id}, "variants": [{
+                "variant_type": "canonical", "text_variant_id": f"TV-{challenge_id}",
+                "text": challenge_id, "annotations": []}]}
+
+    class Checkpoints:
+        calls = 0
+        def resolve(self, checkpoint_id): return SimpleNamespace(name=checkpoint_id)
+        def inspect(self, checkpoint_id, text, device):
+            self.calls += 1
+            if self.calls == 1:
+                entered.set()
+                assert release.wait(2)
+            if text == "CH000003":
+                stop_entered.set()
+                assert stop_release.wait(2)
+            return {"translation": None, "validation_error": "test"}, SimpleNamespace(name=checkpoint_id)
+
+    service = InferenceService(Registry(), Checkpoints(), tmp_path)
+    try:
+        first = service.start_batch("model", ["CH000001"], "cpu", "canonical")
+        assert entered.wait(2)
+        second = service.start_batch("model", ["CH000002"], "cpu", "canonical")
+        assert service.get_job(first)["status"] == "cancelling"
+        assert service.get_job(second)["status"] == "queued"
+        release.set()
+        deadline = time.monotonic() + 2
+        while service.get_job(second)["status"] not in {"complete", "failed"} and time.monotonic() < deadline:
+            time.sleep(.01)
+        assert service.get_job(first)["status"] == "cancelled"
+        assert service.get_job(second)["status"] == "complete"
+
+        queued = service.start_batch("model", ["CH000003"], "cpu", "canonical")
+        assert stop_entered.wait(2)
+        service.cancel_batch(queued)
+        assert service.get_job(queued)["status"] == "cancelling"
+        stop_release.set()
+        deadline = time.monotonic() + 2
+        while service.get_job(queued)["status"] != "cancelled" and time.monotonic() < deadline:
+            time.sleep(.01)
+        assert service.get_job(queued)["status"] == "cancelled"
+    finally:
+        release.set()
+        stop_release.set()
+        service._executor.shutdown(wait=True, cancel_futures=True)
