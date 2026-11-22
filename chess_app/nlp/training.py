@@ -166,25 +166,42 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
     _save_checkpoint(output / "best", model, tokenizer, configuration, best_epoch, "best")
     summary = {"best_epoch": best_epoch, "last_epoch": epoch,
                "validation_mode": validation_mode,
+               "dataset_composition": deepcopy(configuration.get("dataset_composition")),
                "selection": "validation macro balanced behavior times (1 - false acceptance), balanced behavior, status accuracy, canonical match, then lowest validation token loss",
                "evaluation_interval_epochs": eval_every_epochs, "history": history, "test_evaluated": False}
     write_json(output / "training_summary.json", summary)
     return summary
 
 
-def train(dataset: Path, output: Path, *, model_name: str = "google/flan-t5-small", revision: str = "main",
+def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = "google/flan-t5-small", revision: str = "main",
           epochs: int = 10, batch_size: int = 4, learning_rate: float = 3e-4, seed: int = 0,
           device: str = "cpu", max_input_tokens: int = 256, max_output_tokens: int = 384,
           allow_seed_data: bool = False, local_files_only: bool = False, torch_threads: int = 1,
           tokenizer_mode: str = "native", eval_every_epochs: int = 1,
-          allow_agent_labels: bool = False) -> dict:
+          allow_agent_labels: bool = False, validation_datasets: list[Path] | None = None,
+          dataset_ids: list[str] | None = None, validation_dataset_ids: list[str] | None = None,
+          registry_root: Path = Path("data/registry")) -> dict:
     if tokenizer_mode not in {"native", "grammar"}:
         raise ValueError("tokenizer_mode must be native or grammar")
     if min(epochs, batch_size, max_input_tokens, max_output_tokens, torch_threads, eval_every_epochs) < 1 or not math.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training sizes must be positive and learning rate must be finite and positive")
     if output.exists():
         raise ValueError("Training output directory already exists; select a new path")
-    manifest, splits = load_prepared(dataset)
+    dataset_paths = [] if dataset is None else ([dataset] if isinstance(dataset, Path) else [Path(path) for path in dataset])
+    if dataset_ids:
+        if dataset_paths: raise ValueError("Choose prepared dataset paths or registry dataset IDs, not both")
+        from chess_app.nlp.composition import compose_registry_datasets
+        composition, splits = compose_registry_datasets(registry_root, dataset_ids, validation_dataset_ids)
+        manifest = composition
+    elif len(dataset_paths) == 1 and not validation_datasets:
+        manifest, splits = load_prepared(dataset_paths[0])
+        composition = None
+    elif dataset_paths:
+        from chess_app.nlp.composition import compose_training_datasets
+        composition, splits = compose_training_datasets(dataset_paths, validation_datasets)
+        manifest = composition
+    else:
+        raise ValueError("At least one dataset path or dataset ID is required")
     has_seeds = any(row["provenance"] == "developer_seed" for rows in splits.values() for row in rows)
     has_agent_labels = any(row["provenance"] == "agent_annotation"
                            or (row["provenance"] == "human_annotation" and row.get("human_reviewed") is not True)
@@ -221,7 +238,8 @@ def train(dataset: Path, output: Path, *, model_name: str = "google/flan-t5-smal
                      "tokenizer_mode": tokenizer_mode, "added_tokens": added_tokens,
                      "eval_every_epochs": eval_every_epochs,
                      "python": platform.python_version(), "packages": {name: version(name) for name in ("torch", "transformers", "tokenizers")},
-                     "dataset_manifest": deepcopy(manifest)}
+                     "dataset_manifest": deepcopy(manifest),
+                     "dataset_composition": deepcopy(composition)}
     write_json(output / "configuration.json", configuration)
     return fit_model(model, tokenizer, splits["train"], splits["validation"], output=output, epochs=epochs,
                      batch_size=batch_size, learning_rate=learning_rate, seed=seed, device=device,

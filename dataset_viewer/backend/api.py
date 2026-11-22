@@ -12,6 +12,11 @@ from dataset_viewer.backend.inference_service import InferenceService
 from dataset_viewer.backend.registry_service import RegistryService
 from dataset_viewer.backend.reward_adapter import visualize_grammar
 from dataset_viewer.backend.schemas import BatchRequest, GrammarRequest, InferenceRequest
+from dataset_viewer.backend.schemas import (CompositionPreviewRequest, DraftCreateRequest,
+    DraftMembersRequest, DraftPublishRequest, DraftUpdateRequest)
+from chess_app.registry.drafts import DatasetDraftStore, eligible_examples
+from chess_app.registry.releases import write_dataset_reference
+from chess_app.nlp.composition import compose_registry_datasets
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
@@ -26,6 +31,7 @@ def create_app() -> FastAPI:
         app.state.checkpoints = checkpoints
         app.state.inference = InferenceService(registry, checkpoints,
                                                REPOSITORY_ROOT / "dataset_viewer" / "results")
+        app.state.drafts = DatasetDraftStore(REPOSITORY_ROOT / "data" / "nlp" / "state" / "dataset_drafts")
         yield
 
     app = FastAPI(title="Chess NLP Dataset Viewer API", version="1.0", lifespan=lifespan)
@@ -43,6 +49,74 @@ def create_app() -> FastAPI:
 
     @app.get("/api/datasets")
     def datasets() -> list[dict[str, Any]]: return app.state.registry.datasets()
+
+    @app.get("/api/drafts")
+    def drafts() -> list[dict[str, Any]]: return app.state.drafts.list()
+
+    @app.post("/api/drafts", status_code=201)
+    def create_draft(request: DraftCreateRequest) -> dict[str, Any]:
+        try: return app.state.drafts.create(**request.model_dump())
+        except ValueError as error: raise HTTPException(400, str(error)) from None
+
+    @app.get("/api/drafts/{draft_id}")
+    def draft(draft_id: str) -> dict[str, Any]:
+        try: return app.state.drafts.preview(draft_id, app.state.registry.snapshot)
+        except KeyError: raise HTTPException(404, "Draft not found") from None
+
+    @app.patch("/api/drafts/{draft_id}")
+    def update_draft(draft_id: str, request: DraftUpdateRequest) -> dict[str, Any]:
+        try: return app.state.drafts.update(draft_id, request.model_dump(exclude_none=True))
+        except KeyError: raise HTTPException(404, "Draft not found") from None
+        except ValueError as error: raise HTTPException(400, str(error)) from None
+
+    @app.post("/api/drafts/{draft_id}/members")
+    def update_members(draft_id: str, request: DraftMembersRequest) -> dict[str, Any]:
+        try:
+            current = app.state.drafts.get(draft_id); selected = set(current.get("example_ids", []))
+            ids = set(request.example_ids)
+            for challenge_id in request.challenge_ids:
+                ids.update(row["example_id"] for row in eligible_examples(app.state.registry.snapshot, challenge_id.upper())
+                           if row["eligible"])
+            if request.operation == "add": selected.update(ids)
+            else: selected.difference_update(ids)
+            app.state.drafts.update(draft_id, {"example_ids": sorted(selected)})
+            return app.state.drafts.preview(draft_id, app.state.registry.snapshot)
+        except KeyError: raise HTTPException(404, "Draft not found") from None
+        except ValueError as error: raise HTTPException(400, str(error)) from None
+
+    @app.delete("/api/drafts/{draft_id}", status_code=204)
+    def delete_draft(draft_id: str) -> None:
+        try: app.state.drafts.delete(draft_id)
+        except KeyError: raise HTTPException(404, "Draft not found") from None
+
+    @app.post("/api/drafts/{draft_id}/publish", status_code=201)
+    def publish_draft(draft_id: str, request: DraftPublishRequest) -> dict[str, Any]:
+        try:
+            release = app.state.drafts.publish(draft_id, app.state.registry.registry_root, **request.model_dump())
+            reference = None; reference_error = None
+            if release["collection_kind"] == "training_release":
+                output = REPOSITORY_ROOT / "artifacts" / "datasets" / release["dataset_id"].lower()
+                try:
+                    reference = write_dataset_reference(output, app.state.registry.registry_root,
+                                                        release["dataset_id"], REPOSITORY_ROOT)
+                except (OSError, ValueError) as error:
+                    reference_error = f"Release published; optional trainer reference could not be written: {error}"
+            app.state.registry.reload()
+            return {"release": release, "reference": reference, "reference_error": reference_error}
+        except KeyError: raise HTTPException(404, "Draft not found") from None
+        except (OSError, ValueError) as error: raise HTTPException(400, str(error)) from None
+
+    @app.post("/api/dataset-compositions/preview")
+    def preview_composition(request: CompositionPreviewRequest) -> dict[str, Any]:
+        try:
+            metadata, _ = compose_registry_datasets(app.state.registry.registry_root, request.dataset_ids,
+                                                    request.validation_dataset_ids)
+            command = [".\\.venv\\Scripts\\python.exe", "-m", "chess_app.nlp", "train"]
+            for dataset_id in request.dataset_ids: command.extend(["--dataset-id", dataset_id])
+            for dataset_id in request.validation_dataset_ids or []: command.extend(["--validation-dataset-id", dataset_id])
+            command.extend(["--output", "artifacts\\nlp\\NEW_EXPERIMENT"])
+            return {"composition": metadata, "command": " ".join(command)}
+        except (OSError, ValueError) as error: raise HTTPException(400, str(error)) from None
 
     @app.get("/api/checkpoints")
     def checkpoints() -> list[dict[str, Any]]:
@@ -70,6 +144,13 @@ def create_app() -> FastAPI:
     def detail(challenge_id: str) -> dict[str, Any]:
         try: return app.state.registry.detail(challenge_id.upper())
         except KeyError: raise HTTPException(404, "Challenge not found") from None
+
+    @app.get("/api/performance/latest")
+    def latest_performance(challenge_id: str, checkpoint_id: str,
+                           text_variant_id: str | None = None,
+                           constrained_decoding: bool = True) -> dict[str, Any]:
+        return {"result": app.state.inference.latest_result(challenge_id.upper(), text_variant_id,
+                                                             checkpoint_id, constrained_decoding)}
 
     @app.post("/api/inference")
     def infer(request: InferenceRequest) -> dict[str, Any]:

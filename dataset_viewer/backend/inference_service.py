@@ -31,7 +31,8 @@ class InferenceService:
         for path in self.results_root.glob("*.json"):
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
-                if isinstance(data.get("results"), list): self.performance.extend(data["results"])
+                if isinstance(data.get("results"), list):
+                    self.performance.extend(self._reconcile_result(row) for row in data["results"])
             except (OSError, ValueError): pass
 
     @staticmethod
@@ -42,6 +43,31 @@ class InferenceService:
         if not ground or not ground.get("grammar"):
             return valid, None, predicted
         return valid, bool(valid and predicted == ground["grammar"]), predicted
+
+    def _reconcile_result(self, result: dict[str, Any]) -> dict[str, Any]:
+        """Recompare persisted predictions with the registry's current active annotation."""
+        row = dict(result)
+        challenge_id = row.get("challenge_id")
+        if not challenge_id: return row
+        try:
+            _, ground = self.registry.inference_input(challenge_id, row.get("text_variant_id"))
+        except (KeyError, ValueError):
+            return row
+        predicted = row.get("predicted_grammar")
+        valid = bool(row.get("grammar_valid") and predicted)
+        exact = None if not ground or not ground.get("grammar") else bool(valid and predicted == ground["grammar"])
+        row.update(ground_truth=ground.get("grammar") if ground else None, exact_match=exact,
+                   performance_category=("invalid" if not valid else "correct" if exact is True
+                                         else "valid_incorrect" if exact is False else "valid_no_ground_truth"))
+        return row
+
+    def latest_result(self, challenge_id: str, text_variant_id: str | None, checkpoint_id: str,
+                      constrained_decoding: bool) -> dict[str, Any] | None:
+        matches = [row for row in self.performance if row.get("challenge_id") == challenge_id
+                   and row.get("text_variant_id") == text_variant_id
+                   and row.get("checkpoint_id") == checkpoint_id
+                   and bool(row.get("constrained_decoding")) == constrained_decoding]
+        return max(matches, key=lambda row: str(row.get("evaluated_at") or ""), default=None)
 
     def infer(self, checkpoint_id: str, text: str, device: str, *, challenge_id: str | None = None,
               text_variant_id: str | None = None, ground: dict | None = None,
@@ -114,10 +140,9 @@ class InferenceService:
                     next((v for v in detail["variants"] if v.get("variant_type") == "canonical"),
                          {"text": detail["challenge"]["challenge_text"], "text_variant_id": None, "annotations": []})]
                 for variant in variants:
-                    ground = next((a for a in variant.get("annotations", [])
-                                   if a.get("annotation_state") != "superseded" and a.get("status") == "translated"
-                                   and a.get("grammar")), None)
-                    inputs.append((cid, variant.get("text_variant_id"), variant["text"], ground))
+                    vid = variant.get("text_variant_id")
+                    text, ground = self.registry.inference_input(cid, vid)
+                    inputs.append((cid, vid, text, ground))
             with self._lock:
                 if self._cancel_requested(job_id):
                     self._finish_cancel(job_id); return

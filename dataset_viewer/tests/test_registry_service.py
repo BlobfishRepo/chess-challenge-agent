@@ -1,9 +1,16 @@
 from pathlib import Path
 
-from dataset_viewer.backend.registry_service import RegistryService, coverage_for, normalize_challenge_search
+from dataset_viewer.backend.registry_service import RegistryService, active_annotations, coverage_for, normalize_challenge_search
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_explicit_active_annotation_replaces_unversioned_legacy_annotation():
+    rows = [{"annotation_id":"old","text_variant_id":"TV1"},
+            {"annotation_id":"superseded","text_variant_id":"TV1","annotation_state":"superseded"},
+            {"annotation_id":"active","text_variant_id":"TV1","annotation_state":"active"}]
+    assert [row["annotation_id"] for row in active_annotations(rows)] == ["active"]
 
 
 def test_numeric_challenge_search_normalization():

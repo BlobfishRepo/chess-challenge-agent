@@ -9,12 +9,12 @@ type Props = {
 };
 
 export function DatasetSelector({ datasets, datasetId, onChange }: Props) {
-  const [categoryId, setCategoryId] = useState<DatasetCategoryId>(() => categoryForDataset(datasetId));
+  const [categoryId, setCategoryId] = useState<DatasetCategoryId>(() => categoryForDataset(datasetId, datasets));
   const choices = useMemo(() => choicesForCategory(categoryId, datasets), [categoryId, datasets]);
 
   useEffect(() => {
-    setCategoryId(categoryForDataset(datasetId));
-  }, [datasetId]);
+    setCategoryId(categoryForDataset(datasetId, datasets));
+  }, [datasetId, datasets]);
 
   function selectCategory(value: string) {
     const nextCategory = value as DatasetCategoryId;

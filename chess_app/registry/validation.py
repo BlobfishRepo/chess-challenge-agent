@@ -142,6 +142,14 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
         if vid in variants and variants[vid].get("challenge_id") != cid: errors.append(f"{eid}: variant challenge mismatch")
         if aid in annotations and annotations[aid].get("challenge_id") != cid: errors.append(f"{eid}: annotation challenge mismatch")
     for dataset in snapshot.datasets:
+        kind = dataset.get("collection_kind", "training_release")
+        if kind not in {"training_release", "evaluation_collection"}:
+            errors.append(f"{dataset.get('dataset_id')}: invalid collection_kind {kind!r}")
+        if kind == "evaluation_collection" and dataset.get("evaluation_role") not in {"baseline", "target"}:
+            errors.append(f"{dataset.get('dataset_id')}: evaluation collection requires baseline or target role")
+        if dataset.get("split_mode") is not None and dataset.get("split_mode") not in {
+                "train_validation_test", "train_validation", "training_only"}:
+            errors.append(f"{dataset.get('dataset_id')}: invalid split_mode {dataset.get('split_mode')!r}")
         split_roots: dict[str, set[str]] = defaultdict(set)
         split_grammars: dict[str, set[str]] = defaultdict(set)
         split_texts: dict[str, set[str]] = defaultdict(set)
@@ -150,6 +158,14 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
             if eid not in examples: errors.append(f"{dataset.get('dataset_id')}: missing example {eid}"); continue
             if split not in {"train", "validation", "test", "unassigned", "excluded"}:
                 errors.append(f"{dataset.get('dataset_id')}: invalid split {split}"); continue
+            if kind == "evaluation_collection" and split != "unassigned":
+                errors.append(f"{dataset.get('dataset_id')}: evaluation members must be unassigned")
+            if kind == "training_release" and split == "unassigned":
+                errors.append(f"{dataset.get('dataset_id')}: training members cannot be unassigned")
+            if dataset.get("split_mode") == "training_only" and split != "train":
+                errors.append(f"{dataset.get('dataset_id')}: training-only member must use train split")
+            if dataset.get("split_mode") == "train_validation" and split == "test":
+                errors.append(f"{dataset.get('dataset_id')}: train/validation release cannot contain test members")
             split_roots[examples[eid]["root_id"]].add(split)
             if dataset.get("split_strategy") == "grouped_by_root_and_grammar":
                 annotation = annotations.get(examples[eid].get("annotation_id"), {})
@@ -172,8 +188,13 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
     for row in snapshot.runs:
         if row.get("dataset_id") is not None and row.get("dataset_id") not in {d.get("dataset_id") for d in snapshot.datasets}:
             errors.append(f"{row.get('run_id')}: missing dataset {row.get('dataset_id')}")
-        if row.get("dataset_id") is None and row.get("provenance_status") != "legacy_unresolved":
+        if row.get("dataset_id") is None and row.get("provenance_status") not in {"legacy_unresolved", "composite_registered"}:
             errors.append(f"{row.get('run_id')}: unresolved dataset must be explicitly marked")
+        for source in row.get("dataset_inputs", []):
+            dataset = next((item for item in snapshot.datasets if item.get("dataset_id") == source.get("dataset_id")), None)
+            if dataset is None: errors.append(f"{row.get('run_id')}: missing input dataset {source.get('dataset_id')}")
+            elif source.get("dataset_manifest_hash") != dataset.get("manifest_hash"):
+                errors.append(f"{row.get('run_id')}: stale input dataset hash for {source.get('dataset_id')}")
     for row in snapshot.artifacts:
         run_id = row.get("run_id")
         if run_id is not None and run_id not in runs: errors.append(f"{row.get('artifact_id')}: missing run {run_id}")

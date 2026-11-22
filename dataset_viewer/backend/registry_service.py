@@ -8,9 +8,22 @@ from typing import Any, Iterable
 from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
 from chess_app.registry.ids import challenge_id_parts
 from chess_app.registry.storage import RegistrySnapshot, load_registry
+from chess_app.registry.drafts import eligible_examples
 
 
 _NUMERIC_QUERY = re.compile(r"^(?:CH)?0*(\d{1,6})(?:-0*(\d{1,4}))?$", re.IGNORECASE)
+
+
+def active_annotations(annotations: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Resolve active revisions per wording while retaining legacy records with no revision metadata."""
+    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in annotations:
+        groups[str(row.get("text_variant_id") or "")].append(row)
+    resolved = []
+    for rows in groups.values():
+        explicit = [row for row in rows if row.get("annotation_state") == "active"]
+        resolved.extend(explicit or [row for row in rows if row.get("annotation_state") != "superseded"])
+    return resolved
 
 
 def normalize_challenge_search(value: str) -> tuple[str, str | None] | None:
@@ -23,7 +36,7 @@ def normalize_challenge_search(value: str) -> tuple[str, str | None] | None:
 
 
 def coverage_for(annotations: Iterable[dict[str, Any]]) -> dict[str, Any]:
-    rows = [row for row in annotations if row.get("annotation_state") != "superseded"]
+    rows = active_annotations(annotations)
     translated = []
     rejected = []
     for row in rows:
@@ -84,7 +97,15 @@ class RegistryService:
     def datasets(self) -> list[dict[str, Any]]:
         return [{"dataset_id": row["dataset_id"], "created_at": row.get("created_at"),
                  "grammar_version": row.get("grammar_version"), "split_strategy": row.get("split_strategy"),
-                 "count": len(row.get("examples", []))} for row in self.snapshot.datasets]
+                 "split_mode": row.get("split_mode", "train_validation_test"),
+                 "count": len(row.get("examples", [])),
+                 "collection_kind": row.get("collection_kind", "training_release"),
+                 "evaluation_role": row.get("evaluation_role"), "name": row.get("name"),
+                 "description": row.get("description"), "purpose": row.get("purpose"),
+                 "tags": row.get("tags", []),
+                 "split_counts": {name: sum(member.get("split") == name for member in row.get("examples", []))
+                                  for name in ("train", "validation", "test", "unassigned")}}
+                for row in self.snapshot.datasets]
 
     def _row(self, challenge: dict[str, Any]) -> dict[str, Any]:
         cid = challenge["challenge_id"]
@@ -151,14 +172,17 @@ class RegistryService:
                 annotations.append({**annotation,
                     "reward_machine": visualize_annotation(annotation)})
             variants.append({**variant, "annotations": annotations})
-        examples = [{**row, "memberships": self.example_memberships[row["example_id"]]}
+        eligibility = {row["example_id"]: row for row in eligible_examples(self.snapshot, challenge_id)}
+        examples = [{**row, "memberships": self.example_memberships[row["example_id"]],
+                     "eligible_for_curation": eligibility.get(row["example_id"], {}).get("eligible", False),
+                     "ineligibility_reason": eligibility.get(row["example_id"], {}).get("ineligibility_reason")}
                     for row in self.examples_by_challenge[challenge_id]]
         annotation_ids = {row["annotation_id"] for row in self.annotations_by_challenge[challenge_id]}
         reviews = [row for row in self.snapshot.annotation_reviews if row.get("annotation_id") in annotation_ids]
         grammar_groups: dict[str, dict[str, Any]] = {}
         canonical_variant_ids = {row["text_variant_id"] for row in variants if row.get("variant_type") == "canonical"}
-        for annotation in self.annotations_by_challenge[challenge_id]:
-            if (annotation.get("annotation_state") == "superseded" or annotation.get("status") != "translated"
+        for annotation in active_annotations(self.annotations_by_challenge[challenge_id]):
+            if (annotation.get("status") != "translated"
                     or not annotation.get("grammar")):
                 continue
             try:
@@ -199,8 +223,8 @@ class RegistryService:
             text = detail["challenge"]["challenge_text"]
         ground = None
         if variant:
-            ground = next((row for row in variant["annotations"]
-                           if row.get("annotation_state") != "superseded" and row.get("status") == "translated"
+            ground = next((row for row in active_annotations(variant["annotations"])
+                           if row.get("status") == "translated"
                            and row.get("grammar")), None)
         return text, ground
 

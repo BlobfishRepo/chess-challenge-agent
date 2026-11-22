@@ -83,6 +83,8 @@ def resolve_dataset_release(snapshot: RegistrySnapshot, dataset_id: str) -> tupl
     if not integrity["valid"]: raise ValueError(f"Registry is invalid: {integrity['errors'][:3]}")
     release = next((row for row in snapshot.datasets if row["dataset_id"] == dataset_id), None)
     if release is None: raise ValueError(f"Unknown registry dataset: {dataset_id}")
+    if release.get("collection_kind", "training_release") != "training_release":
+        raise ValueError(f"{dataset_id} is an evaluation collection, not a training release")
     examples = {row["example_id"]: row for row in snapshot.examples}
     splits = {name: [] for name in ("train", "validation", "test")}
     seen = set()
@@ -101,10 +103,34 @@ def resolve_dataset_release(snapshot: RegistrySnapshot, dataset_id: str) -> tupl
               for name, rows in splits.items()}
     manifest = {"pipeline_version": PIPELINE_VERSION, "grammar_version": release.get("grammar_version", GRAMMAR_VERSION),
                 "artifact": REFERENCE_ARTIFACT, "dataset_id": dataset_id,
+                "collection_kind": release.get("collection_kind", "training_release"),
+                "name": release.get("name"), "description": release.get("description"),
+                "purpose": release.get("purpose"), "tags": release.get("tags", []),
                 "registry_manifest_hash": release["manifest_hash"],
                 "split_strategy": release.get("split_strategy"), "splits": counts,
                 "storage": "ID membership in data/registry/datasets.jsonl; rows resolved in memory"}
     return manifest, splits
+
+
+def resolve_evaluation_collection(snapshot: RegistrySnapshot, dataset_id: str) -> tuple[dict, list[dict]]:
+    """Resolve an immutable evaluation collection to authenticated model rows."""
+    integrity = validate_registry(snapshot)
+    if not integrity["valid"]: raise ValueError(f"Registry is invalid: {integrity['errors'][:3]}")
+    release = next((row for row in snapshot.datasets if row["dataset_id"] == dataset_id), None)
+    if release is None: raise ValueError(f"Unknown registry dataset: {dataset_id}")
+    if release.get("collection_kind") != "evaluation_collection":
+        raise ValueError(f"{dataset_id} is not an evaluation collection")
+    examples = {row["example_id"]: row for row in snapshot.examples}
+    rows = []
+    for member in release.get("examples", []):
+        example_id = member.get("example_id")
+        if example_id not in examples: raise ValueError(f"Missing registry example: {example_id}")
+        rows.append(_training_row(snapshot, examples[example_id]))
+    rows.sort(key=lambda row: row["example_id"])
+    return {"dataset_id": dataset_id, "collection_kind": "evaluation_collection",
+            "evaluation_role": release.get("evaluation_role"), "name": release.get("name"),
+            "description": release.get("description"), "tags": release.get("tags", []),
+            "registry_manifest_hash": release["manifest_hash"], "count": len(rows)}, rows
 
 
 def write_dataset_reference(output: Path, registry_root: Path, dataset_id: str,

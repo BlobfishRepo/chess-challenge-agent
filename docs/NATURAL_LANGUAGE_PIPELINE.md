@@ -5,6 +5,17 @@ identity, wording variants, grammar translations, provenance, training-example
 links, and immutable release membership. New releases store IDs only; training
 rows are resolved from the registry in memory.
 
+Published rows may declare `collection_kind` as `training_release` or
+`evaluation_collection`; historical rows without the field remain training
+releases. Evaluation collections use the same stable `EX` membership but keep
+members `unassigned` rather than inventing train/validation/test splits.
+Baseline and Target evaluation roles are development benchmarks, not a claim of
+an untouched final test set. They remain excluded from gradient updates and
+automatic checkpoint selection, while their results may guide later dataset
+curation and training. A separately named evaluation collection can be reserved
+for independent final testing. Training releases may use root-grouped
+`train_validation_test`, `train_validation`, or `training_only` split modes.
+
 ## Interactive registry menu
 
 Launch the lightweight interactive interface with either command:

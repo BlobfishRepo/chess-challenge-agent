@@ -77,8 +77,23 @@ def main(argv: list[str] | None = None) -> int:
     evaluate.add_argument("--seeds", action="store_true", help="Run developer wiring references without a dataset")
     evaluate.add_argument("--output", type=Path)
     _add_backend(evaluate)
+    evaluate_collection_cmd = commands.add_parser("evaluate-collection", help="Evaluate a checkpoint against an immutable Baseline/Target collection")
+    evaluate_collection_cmd.add_argument("--registry", type=Path, default=Path("data/registry"))
+    evaluate_collection_cmd.add_argument("--collection", required=True)
+    evaluate_collection_cmd.add_argument("--checkpoint", type=Path, required=True)
+    evaluate_collection_cmd.add_argument("--device", default="cpu")
+    evaluate_collection_cmd.add_argument("--unconstrained-decoding", action="store_true")
+    evaluate_collection_cmd.add_argument("--output", type=Path)
     train = commands.add_parser("train", help="Fine-tune a local seq2seq model with optional ML dependencies")
-    train.add_argument("--dataset", type=Path, required=True)
+    train.add_argument("--dataset", type=Path, action="append",
+                       help="Prepared training dataset; repeat to compose an unweighted union")
+    train.add_argument("--validation-dataset", type=Path, action="append", dest="validation_datasets",
+                       help="Separate checkpoint-selection source; repeat to compose validation")
+    train.add_argument("--dataset-id", action="append", dest="dataset_ids",
+                       help="Published training release ID; repeat to compose directly from the registry")
+    train.add_argument("--validation-dataset-id", action="append", dest="validation_dataset_ids",
+                       help="Published release used only for checkpoint selection")
+    train.add_argument("--registry-root", type=Path, default=Path("data/registry"))
     train.add_argument("--output", type=Path, required=True)
     train.add_argument("--model", default="google/flan-t5-small")
     train.add_argument("--revision", default="main")
@@ -174,6 +189,14 @@ def main(argv: list[str] | None = None) -> int:
                     candidate = {"error": str(error)}
                 print(json.dumps(candidate, indent=2, ensure_ascii=False))
             return 0
+        elif args.command == "evaluate-collection":
+            if args.output and args.output.exists(): raise ValueError("Evaluation output already exists")
+            from chess_app.nlp.collection_evaluation import evaluate_collection
+            evaluation = evaluate_collection(args.registry, args.collection, args.checkpoint,
+                                             device=args.device, constrained=not args.unconstrained_decoding)
+            if args.output: write_json(args.output, evaluation)
+            report = {"collection": evaluation["collection"], "decoder_mode": evaluation["decoder_mode"],
+                      "metrics": evaluation["metrics"], "output": str(args.output) if args.output else None}
         elif args.command == "evaluate":
             if args.seeds == bool(args.dataset):
                 raise ValueError("Choose exactly one of --seeds or --dataset")

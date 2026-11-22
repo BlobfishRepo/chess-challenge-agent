@@ -45,6 +45,8 @@ Custom ports are passed through to both servers and the Vite API proxy automatic
 - CUDA is selected by default when PyTorch reports a compatible device; CPU remains available as a manual fallback.
 - Cached single-example inference using `Seq2SeqTranslator.inspect()`.
 - Grammar-constrained decoding is enabled by default for single and batch inference; the checkbox can opt out to baseline generation.
+- Local dataset drafts can select approved registry examples by challenge or individual wording, then publish immutable training releases or Baseline/Target collections.
+- Training composition preview combines multiple published releases by stable DS ID and emits a reproducible CLI command after deduplication and leakage checks.
 - Asynchronous selected/filtered challenge evaluation with syntax, exact-match, and latency metrics.
 - Results persisted separately under ignored `dataset_viewer/results/`; registry data is never changed.
 - Side-by-side ground-truth and prediction Reward Machine schematics.
@@ -68,6 +70,29 @@ cd dataset_viewer\frontend
 npm.cmd run typecheck
 npm.cmd run build
 ```
+
+## Modular dataset workflow
+
+Open **Dataset management** below the inference panels. Create a Training release or Evaluation collection draft, select challenges in the main table, and add them to the draft. With a challenge open, eligible canonical wordings and paraphrases can be toggled individually. Only active, parser-valid, explicitly human-approved `EX` records are eligible. Publishing is explicit and immutable; revise a published dataset by creating a new draft and release. Training drafts support deterministic root-grouped train/validation/test, train/validation, or training-only assignment, with counts previewed before publication.
+
+Training-only specialized releases can be combined with a separate validation release:
+
+```powershell
+.\.venv\Scripts\python.exe -m chess_app.nlp train `
+  --dataset-id DS000007 --dataset-id DS000008 `
+  --validation-dataset-id DS000007 `
+  --output artifacts\nlp\moves-vs-plies
+```
+
+Evaluate a checkpoint against a published Baseline or Target collection independently:
+
+```powershell
+.\.venv\Scripts\python.exe -m chess_app.nlp evaluate-collection `
+  --collection DS000009 --checkpoint artifacts\nlp\moves-vs-plies\best `
+  --device cuda --output baseline-evaluation.json
+```
+
+Add `--unconstrained-decoding` for the baseline decoder. Evaluation refuses collections that overlap training sources recorded by a modular checkpoint. Baseline and Target are development benchmarks: they never enter gradient updates or automatic checkpoint selection, but developers may inspect their results when planning later runs. Create a separate evaluation collection when an untouched final test set is required.
 
 ## Limitations
 

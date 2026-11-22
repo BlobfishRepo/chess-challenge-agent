@@ -13,10 +13,16 @@ export type Variant = Record<string, unknown> & { text_variant_id: string; text:
 export type GrammarAnnotationReference = {annotation_id?:string; text_variant_id?:string; review_status?:string; human_reviewed?:boolean; reviewer?:string; provenance?:string; annotator?:string; annotation_state?:string; revision_number?:number};
 export type GrammarGroup = {grammar:string; annotations:GrammarAnnotationReference[]; reward_machine:RewardView};
 export type Detail = { challenge: ChallengeRow & Record<string, unknown>; family_ids: string[]; variants: Variant[]; examples: Array<Record<string, unknown>>; memberships: Membership[]; reviews: Array<Record<string, unknown>>; grammar_summary:{primary:GrammarGroup|null;alternatives:GrammarGroup[];distinct_count:number;disagreement:boolean} };
-export type Dataset = { dataset_id: string; count: number; split_strategy?: string; created_at?: string|null };
+export type Dataset = { dataset_id: string; count: number; split_strategy?: string; created_at?: string|null;
+  split_mode?:'train_validation_test'|'train_validation'|'training_only';
+  collection_kind?:'training_release'|'evaluation_collection';evaluation_role?:'baseline'|'target'|null;
+  name?:string|null;description?:string|null;purpose?:string|null;tags?:string[];
+  split_counts?:Record<string,number> };
+export type DatasetDraft = {draft_id:string;name:string;description:string;collection_kind:'training_release'|'evaluation_collection';evaluation_role?:'baseline'|'target'|null;tags:string[];training_only:boolean;split_mode?:'train_validation_test'|'train_validation'|'training_only';example_ids:string[];created_at:string;updated_at:string};
+export type DraftPreview = {draft:DatasetDraft;example_count:number;challenge_count:number;split_counts?:{train:number;validation:number;test:number}|null;examples:Array<Record<string,unknown>>;invalid:Array<{example_id:string;reason:string}>;valid:boolean};
 export type Checkpoint = { checkpoint_id: string; name: string; model_name: string; size: string; role: string; epoch?: number|null; experiment_folder:string; display_name:string; recommended?:boolean };
 export type RuntimeCapabilities = { cuda_available:boolean; cuda_device_name?:string|null; default_device:'cpu'|'cuda'; ml_dependencies_available:boolean; error?:string };
-export type Machine = { rule_id: string; kind: string; expression: string; initial_state: string; nodes: Array<{id:string;label:string;kind:string}>; edges:Array<{source:string;target:string;label:string;style:string}>;notes:string[] };
+export type Machine = { rule_id: string; kind: string; expression: string; initial_state: string; nodes: Array<{id:string;label:string;kind:string}>; edges:Array<{source:string;target:string;label:string;condition?:string;explanation?:string;style:string}>;notes:string[] };
 export type RewardView = { valid: boolean; canonical?: string|null; error?: string|null; schematic?: boolean; machines: Machine[] };
 export type InferenceResult = { challenge_id?:string; text_variant_id?:string; input_text:string; raw_generation?:string; translation?:Record<string,unknown>|null; validation_error?:string|null; grammar_valid:boolean; exact_match:boolean|null; predicted_grammar?:string|null; performance_category:string;duration_seconds:number;ground_truth?:string|null;reward_machine:RewardView;checkpoint_id:string;checkpoint_name:string;constrained_decoding?:boolean };
 export type BatchJob = { job_id:string;status:string;checkpoint_id:string;total:number;completed:number;results:InferenceResult[];metrics?:{evaluated_examples:number;syntax_validity_rate:number;exact_match_accuracy:number|null;ground_truth_examples:number;mean_inference_latency:number}|null;error?:string|null };

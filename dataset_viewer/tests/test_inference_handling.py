@@ -57,6 +57,8 @@ def test_new_batch_cancels_running_batch_and_stop_cancels_queued(tmp_path):
             return {"challenge": {"challenge_text": challenge_id}, "variants": [{
                 "variant_type": "canonical", "text_variant_id": f"TV-{challenge_id}",
                 "text": challenge_id, "annotations": []}]}
+        def inference_input(self, challenge_id, text_variant_id=None):
+            return challenge_id, None
 
     class Checkpoints:
         calls = 0
@@ -97,4 +99,24 @@ def test_new_batch_cancels_running_batch_and_stop_cancels_queued(tmp_path):
     finally:
         release.set()
         stop_release.set()
+        service._executor.shutdown(wait=True, cancel_futures=True)
+
+
+def test_persisted_result_is_reconciled_against_current_ground_truth(tmp_path):
+    old = "CHALLENGE(EACH_BLOCK(10,ACHIEVE(EN_PASSANT(T))))"
+    active = "CHALLENGE(EACH_BLOCK(20,ACHIEVE(EN_PASSANT(T))))"
+    class Registry:
+        def inference_input(self, challenge_id, text_variant_id=None): return "text", {"grammar": active}
+    import json
+    payload = {"results": [{"challenge_id":"CH000131","text_variant_id":"TV000130",
+        "checkpoint_id":"model","constrained_decoding":True,"grammar_valid":True,
+        "predicted_grammar":active,"ground_truth":old,"exact_match":False,
+        "performance_category":"valid_incorrect","evaluated_at":"2026-01-01T00:00:00Z"}]}
+    (tmp_path / "batch-old.json").write_text(json.dumps(payload), encoding="utf-8")
+    service = InferenceService(Registry(), object(), tmp_path)
+    try:
+        result = service.latest_result("CH000131", "TV000130", "model", True)
+        assert result["ground_truth"] == active and result["exact_match"] is True
+        assert result["performance_category"] == "correct"
+    finally:
         service._executor.shutdown(wait=True, cancel_futures=True)

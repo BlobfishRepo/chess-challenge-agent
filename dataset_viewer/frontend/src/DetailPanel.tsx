@@ -8,13 +8,14 @@ const optionalFields=['source','generation_method','status','created_at','implem
 
 export function DetailPanel({detail,loading,checkpoints,runtime,checkpoint,setCheckpoint,device,setDevice,batchResults,constrained,setConstrained}:{detail:Detail|null;loading:boolean;checkpoints:Checkpoint[];runtime:RuntimeCapabilities|null;checkpoint:string;setCheckpoint:(value:string)=>void;device:string;setDevice:(value:string)=>void;batchResults:InferenceResult[];constrained:boolean;setConstrained:(value:boolean)=>void}) {
   const [variantId,setVariantId]=useState('');
-  const [result,setResult]=useState<InferenceResult|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [result,setResult]=useState<InferenceResult|null>(null),[cachedResult,setCachedResult]=useState<InferenceResult|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [metadata,setMetadata]=useState(new Set(['source','generation_method']));
   const [rewardOpen,setRewardOpen]=useState(true);
   useEffect(()=>{if(!detail)return;setVariantId(detail.variants.find(v=>v.variant_type==='canonical')?.text_variant_id??detail.variants[0]?.text_variant_id??'');setResult(null);setError('')},[detail?.challenge.challenge_id]);
   const variant=useMemo(()=>detail?.variants.find(v=>v.text_variant_id===variantId),[detail,variantId]);
+  useEffect(()=>{let current=true;setCachedResult(null);if(detail&&variantId&&checkpoint)api.latestPerformance(detail.challenge.challenge_id,variantId,checkpoint,constrained).then(response=>{if(current)setCachedResult(response.result)}).catch(()=>{if(current)setCachedResult(null)});return()=>{current=false}},[detail?.challenge.challenge_id,variantId,checkpoint,constrained]);
   const batchResult=useMemo(()=>batchResults.find(item=>item.challenge_id===detail?.challenge.challenge_id&&item.text_variant_id===variantId&&item.checkpoint_id===checkpoint&&Boolean(item.constrained_decoding)===constrained)??null,[batchResults,detail?.challenge.challenge_id,variantId,checkpoint,constrained]);
-  const displayedResult=result??batchResult;
+  const displayedResult=result??batchResult??cachedResult;
   const ground=detail?.grammar_summary.primary;
   async function infer(){if(!detail||!variant||!checkpoint)return;setBusy(true);setError('');try{setResult(await api.infer({checkpoint_id:checkpoint,text:variant.text,challenge_id:detail.challenge.challenge_id,text_variant_id:variant.text_variant_id,device,constrained_decoding:constrained}))}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
   if(loading)return <section className="detail-placeholder"><div className="spinner"/><h2>Loading challenge…</h2></section>;

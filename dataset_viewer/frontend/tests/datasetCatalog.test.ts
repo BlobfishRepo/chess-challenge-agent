@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { categoryForDataset, choicesForCategory, DATASET_PRESENTATION, datasetCountForCategory, defaultDatasetForCategory } from '../src/datasetCatalog.ts';
+import { categoryForDataset, choicesForCategory, DATASET_CATEGORIES, DATASET_PRESENTATION, datasetCountForCategory, datasetDisplayName, defaultDatasetForCategory } from '../src/datasetCatalog.ts';
 
 const datasets = DATASET_PRESENTATION.map((item, index) => ({ dataset_id: item.datasetId, count: 100 + index }));
 
@@ -30,4 +30,21 @@ test('keeps missing registered releases visible but unavailable', () => {
   assert.equal(choices[1].available, false);
   assert.equal(choices[1].count, undefined);
   assert.equal(datasetCountForCategory('benchmarks', available), 1);
+});
+
+test('classifies modular specialized and evaluation collections from registry metadata', () => {
+  const modular = [
+    ...datasets,
+    {dataset_id:'DS000008',count:12,collection_kind:'training_release' as const,purpose:'specialized_training',name:'Moves vs plies'},
+    {dataset_id:'DS000009',count:8,collection_kind:'evaluation_collection' as const,evaluation_role:'baseline' as const,name:'Baseline'},
+    {dataset_id:'DS000010',count:20,collection_kind:'evaluation_collection' as const,evaluation_role:'target' as const,name:'Target'},
+  ];
+  assert.equal(categoryForDataset('DS000008', modular), 'specialized');
+  assert.equal(categoryForDataset('DS000009', modular), 'baseline');
+  assert.equal(categoryForDataset('DS000010', modular), 'target');
+  assert.equal(datasetCountForCategory('specialized', modular), 1);
+  assert.equal(choicesForCategory('baseline', modular)[0].label, 'Baseline');
+  assert.equal(DATASET_CATEGORIES.find(item=>item.id==='baseline')?.label,'Core Competency');
+  assert.equal(datasetDisplayName(modular[0]),'Current Positive Release (DS000007)');
+  assert.equal(datasetDisplayName(modular[7]),'Moves vs plies (DS000008)');
 });
