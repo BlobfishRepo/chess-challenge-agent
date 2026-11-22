@@ -59,11 +59,11 @@ def create_app() -> FastAPI:
                    review: str | None = Query(None, pattern="^(reviewed|unreviewed)$"),
                    membership: str | None = Query(None, pattern="^(included|excluded)$"),
                    performance: str | None = Query(None, pattern="^(correct|valid_incorrect|invalid|valid_no_ground_truth)$"),
-                   checkpoint_id: str | None = None) -> dict[str, Any]:
+                   checkpoint_id: str | None = None, constrained_decoding: bool | None = None) -> dict[str, Any]:
         rows = app.state.registry.list_challenges(search=search, dataset_id=dataset_id, split=split,
             coverage=coverage, review=review, membership=membership, performance=performance,
-            performance_keys=app.state.inference.performance_keys(checkpoint_id),
-            performance_statuses=app.state.inference.performance_statuses(checkpoint_id))
+            performance_keys=app.state.inference.performance_keys(checkpoint_id, constrained_decoding),
+            performance_statuses=app.state.inference.performance_statuses(checkpoint_id, constrained_decoding))
         return {"count": len(rows), "items": rows}
 
     @app.get("/api/challenges/{challenge_id}")
@@ -80,14 +80,15 @@ def create_app() -> FastAPI:
                 if canonical_text != request.text:
                     raise ValueError("Inference text does not match the selected registry variant")
             return app.state.inference.infer(request.checkpoint_id, request.text, request.device,
-                challenge_id=request.challenge_id, text_variant_id=request.text_variant_id, ground=ground)
+                challenge_id=request.challenge_id, text_variant_id=request.text_variant_id, ground=ground,
+                constrained_decoding=request.constrained_decoding)
         except ValueError as error: raise HTTPException(400, str(error)) from None
 
     @app.post("/api/batches", status_code=202)
     def start_batch(request: BatchRequest) -> dict[str, str]:
         try:
             return {"job_id": app.state.inference.start_batch(request.checkpoint_id,
-                    request.challenge_ids, request.device, request.input_mode)}
+                    request.challenge_ids, request.device, request.input_mode, request.constrained_decoding)}
         except (KeyError, ValueError) as error: raise HTTPException(400, str(error)) from None
 
     @app.get("/api/batches/{job_id}")

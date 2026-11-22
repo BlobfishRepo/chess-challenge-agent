@@ -91,7 +91,7 @@ class CheckpointService:
             raise ValueError("Unknown or incompatible checkpoint")
         return result
 
-    def inspect(self, checkpoint_id: str, text: str, device: str) -> tuple[dict[str, Any], Checkpoint]:
+    def inspect(self, checkpoint_id: str, text: str, device: str, *, constrained: bool = True) -> tuple[dict[str, Any], Checkpoint]:
         checkpoint = self.resolve(checkpoint_id)
         if device not in {"cpu", "cuda"}:
             raise ValueError("Device must be cpu or cuda")
@@ -107,4 +107,4 @@ class CheckpointService:
                 self._model_locks[key] = threading.Lock()
             model, lock = self._models[key], self._model_locks[key]
         with lock:
-            return model.inspect(text), checkpoint
+            return model.inspect(text, constrained=constrained), checkpoint

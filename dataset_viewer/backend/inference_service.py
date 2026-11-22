@@ -44,9 +44,11 @@ class InferenceService:
         return valid, bool(valid and predicted == ground["grammar"]), predicted
 
     def infer(self, checkpoint_id: str, text: str, device: str, *, challenge_id: str | None = None,
-              text_variant_id: str | None = None, ground: dict | None = None) -> dict[str, Any]:
+              text_variant_id: str | None = None, ground: dict | None = None,
+              constrained_decoding: bool = True) -> dict[str, Any]:
         started = time.perf_counter()
-        diagnostic, checkpoint = self.checkpoints.inspect(checkpoint_id, text, device)
+        diagnostic, checkpoint = self.checkpoints.inspect(checkpoint_id, text, device,
+                                                          constrained=constrained_decoding)
         duration = time.perf_counter() - started
         valid, exact, predicted = self._compare(diagnostic, ground)
         category = "invalid" if not valid else "correct" if exact is True else "valid_incorrect" if exact is False else "valid_no_ground_truth"
@@ -55,16 +57,21 @@ class InferenceService:
                 "ground_truth": ground.get("grammar") if ground else None,
                 "raw_generation": diagnostic.get("raw_generation"), "translation": diagnostic.get("translation"),
                 "validation_error": diagnostic.get("validation_error"), "grammar_valid": valid,
+                "decoding": diagnostic.get("decoding", "unconstrained"),
+                "constrained_decoding": constrained_decoding,
+                "constraint_failure": diagnostic.get("constraint_failure", False),
                 "exact_match": exact, "predicted_grammar": predicted, "performance_category": category,
                 "duration_seconds": duration, "reward_machine": visualize_grammar(predicted),
                 "evaluated_at": datetime.now(timezone.utc).isoformat()}
 
-    def start_batch(self, checkpoint_id: str, challenge_ids: list[str], device: str, input_mode: str) -> str:
+    def start_batch(self, checkpoint_id: str, challenge_ids: list[str], device: str, input_mode: str,
+                    constrained_decoding: bool = True) -> str:
         checkpoint = self.checkpoints.resolve(checkpoint_id)
         self.cancel_all_batches()
         job_id = uuid.uuid4().hex
         job = {"job_id": job_id, "status": "queued", "checkpoint_id": checkpoint_id,
                "checkpoint_name": checkpoint.name, "device": device, "input_mode": input_mode,
+               "constrained_decoding": constrained_decoding,
                "total": 0, "completed": 0, "results": [], "metrics": None, "error": None}
         with self._lock: self.jobs[job_id] = job
         future = self._executor.submit(self._run_batch, job_id, list(dict.fromkeys(challenge_ids)))
@@ -119,7 +126,8 @@ class InferenceService:
                 if self._cancel_requested(job_id):
                     self._finish_cancel(job_id); return
                 result = self.infer(job["checkpoint_id"], text, job["device"], challenge_id=cid,
-                                    text_variant_id=vid, ground=ground)
+                                    text_variant_id=vid, ground=ground,
+                                    constrained_decoding=job["constrained_decoding"])
                 with self._lock:
                     if self._cancel_requested(job_id):
                         self._finish_cancel(job_id); return
@@ -149,19 +157,23 @@ class InferenceService:
     def get_job(self, job_id: str) -> dict[str, Any] | None:
         with self._lock: return self.jobs.get(job_id)
 
-    def performance_keys(self, checkpoint_id: str | None = None) -> set[str]:
+    def performance_keys(self, checkpoint_id: str | None = None,
+                         constrained_decoding: bool | None = None) -> set[str]:
         result = set()
         for row in self.performance:
             if checkpoint_id and row.get("checkpoint_id") != checkpoint_id: continue
+            if constrained_decoding is not None and bool(row.get("constrained_decoding")) != constrained_decoding: continue
             category = row.get("performance_category")
             if row.get("challenge_id") and category: result.add(f"{row['challenge_id']}:{category}")
         return result
 
-    def performance_statuses(self, checkpoint_id: str | None = None) -> dict[str, str]:
+    def performance_statuses(self, checkpoint_id: str | None = None,
+                             constrained_decoding: bool | None = None) -> dict[str, str]:
         """Summarize recorded batch outcomes per challenge for the selected model."""
         categories: dict[str, set[str]] = {}
         for row in self.performance:
             if checkpoint_id and row.get("checkpoint_id") != checkpoint_id: continue
+            if constrained_decoding is not None and bool(row.get("constrained_decoding")) != constrained_decoding: continue
             challenge_id, category = row.get("challenge_id"), row.get("performance_category")
             if challenge_id and category:
                 categories.setdefault(challenge_id, set()).add(category)

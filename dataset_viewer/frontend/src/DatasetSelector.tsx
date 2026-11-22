@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { categoryForDataset, choicesForCategory, DATASET_CATEGORIES, defaultDatasetForCategory, type DatasetCategoryId } from './datasetCatalog';
+import { categoryForDataset, choicesForCategory, DATASET_CATEGORIES, datasetCountForCategory, defaultDatasetForCategory, type DatasetCategoryId } from './datasetCatalog';
 import type { Dataset } from './types';
 
 type Props = {
@@ -26,7 +26,9 @@ export function DatasetSelector({ datasets, datasetId, onChange }: Props) {
     <label>
       <span>Category</span>
       <select aria-label="Dataset category" value={categoryId} onChange={event => selectCategory(event.target.value)}>
-        {DATASET_CATEGORIES.map(category => <option key={category.id} value={category.id}>{category.label}</option>)}
+        {DATASET_CATEGORIES.map(category => <option key={category.id} value={category.id}>
+          {category.label} ({datasetCountForCategory(category.id, datasets)})
+        </option>)}
       </select>
     </label>
     <label>

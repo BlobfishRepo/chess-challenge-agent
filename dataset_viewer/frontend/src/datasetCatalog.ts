@@ -35,6 +35,11 @@ export function choicesForCategory(categoryId: DatasetCategoryId, datasets: Data
     .map(item => ({ ...item, count: byId.get(item.datasetId)?.count, available: byId.has(item.datasetId) }));
 }
 
+export function datasetCountForCategory(categoryId: DatasetCategoryId, datasets: Dataset[]): number {
+  if (categoryId === 'all') return datasets.length;
+  return choicesForCategory(categoryId, datasets).filter(item => item.available).length;
+}
+
 export function categoryForDataset(datasetId: string): DatasetCategoryId {
   return DATASET_PRESENTATION.find(item => item.datasetId === datasetId)?.categoryId ?? 'all';
 }

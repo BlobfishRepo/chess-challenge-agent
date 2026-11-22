@@ -1,5 +1,6 @@
 from dataset_viewer.backend.inference_service import InferenceService
 from dataset_viewer.backend.checkpoints import CheckpointService
+from dataset_viewer.backend.schemas import BatchRequest, InferenceRequest
 import threading
 import time
 from types import SimpleNamespace
@@ -15,6 +16,12 @@ def test_inference_comparison_exact_and_invalid():
     diagnostic = {"translation": {"status": "translated", "rules": [grammar]}}
     assert InferenceService._compare(diagnostic, {"grammar": grammar}) == (True, True, grammar)
     assert InferenceService._compare({"translation": None}, {"grammar": grammar}) == (False, False, None)
+
+
+def test_viewer_requests_default_to_constrained_decoding():
+    assert InferenceRequest(checkpoint_id="model", text="No captures").constrained_decoding is True
+    assert BatchRequest(checkpoint_id="model", challenge_ids=["CH000001"]).constrained_decoding is True
+    assert InferenceRequest(checkpoint_id="model", text="No captures", constrained_decoding=False).constrained_decoding is False
 
 
 def test_runtime_capability_defaults_to_available_device(monkeypatch):
@@ -54,7 +61,7 @@ def test_new_batch_cancels_running_batch_and_stop_cancels_queued(tmp_path):
     class Checkpoints:
         calls = 0
         def resolve(self, checkpoint_id): return SimpleNamespace(name=checkpoint_id)
-        def inspect(self, checkpoint_id, text, device):
+        def inspect(self, checkpoint_id, text, device, *, constrained=True):
             self.calls += 1
             if self.calls == 1:
                 entered.set()

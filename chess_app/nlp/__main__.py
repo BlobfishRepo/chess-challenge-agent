@@ -29,7 +29,8 @@ def _translator(args):
         from chess_app.nlp.catalogue import KnownRuleTranslator
         return KnownRuleTranslator(args.checkpoint, args.device, args.torch_threads)
     from chess_app.nlp.model import Seq2SeqTranslator
-    return Seq2SeqTranslator(args.checkpoint, args.device, args.torch_threads)
+    return Seq2SeqTranslator(args.checkpoint, args.device, args.torch_threads,
+                             constrained_decoding=not getattr(args, "unconstrained_decoding", False))
 
 
 def _add_backend(parser):
@@ -39,6 +40,8 @@ def _add_backend(parser):
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--torch-threads", type=int, default=1)
+    parser.add_argument("--unconstrained-decoding", action="store_true",
+                        help="Disable Grammar v1.1 token constraints and use baseline model generation")
 
 
 def _synthetic_rows(path: Path) -> list[dict]:
@@ -66,6 +69,8 @@ def main(argv: list[str] | None = None) -> int:
     interactive.add_argument("--torch-threads", type=int, default=2)
     interactive.add_argument("--show-raw", action="store_true")
     interactive.add_argument("--backend", choices=("seq2seq", "known-rules", "intent"), default="seq2seq")
+    interactive.add_argument("--unconstrained-decoding", action="store_true",
+                             help="Disable Grammar v1.1 token constraints and use baseline model generation")
     evaluate = commands.add_parser("evaluate", help="Report status, syntax, and behavior metrics")
     evaluate.add_argument("--dataset", type=Path, help="A prepared dataset directory")
     evaluate.add_argument("--split", choices=("train", "validation", "test"), default="validation")

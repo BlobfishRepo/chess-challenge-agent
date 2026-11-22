@@ -44,6 +44,7 @@ Custom ports are passed through to both servers and the Vite API proxy automatic
 - Restricted discovery of compatible FLAN-T5-small/base checkpoints under `artifacts/nlp`, grouped by experiment folder.
 - CUDA is selected by default when PyTorch reports a compatible device; CPU remains available as a manual fallback.
 - Cached single-example inference using `Seq2SeqTranslator.inspect()`.
+- Grammar-constrained decoding is enabled by default for single and batch inference; the checkbox can opt out to baseline generation.
 - Asynchronous selected/filtered challenge evaluation with syntax, exact-match, and latency metrics.
 - Results persisted separately under ignored `dataset_viewer/results/`; registry data is never changed.
 - Side-by-side ground-truth and prediction Reward Machine schematics.

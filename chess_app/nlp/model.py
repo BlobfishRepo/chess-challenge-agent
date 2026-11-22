@@ -26,7 +26,8 @@ def input_prompt(text: str) -> str:
 
 
 class Seq2SeqTranslator:
-    def __init__(self, checkpoint: Path, device: str = "cpu", torch_threads: int = 1):
+    def __init__(self, checkpoint: Path, device: str = "cpu", torch_threads: int = 1,
+                 constrained_decoding: bool = True):
         if torch_threads < 1:
             raise ValueError("torch_threads must be positive")
         torch, model_class, tokenizer_class = ml_dependencies()
@@ -43,30 +44,54 @@ class Seq2SeqTranslator:
         self.device = device
         self.max_input_tokens = config["max_input_tokens"]
         self.max_output_tokens = config["max_output_tokens"]
+        self.constrained_decoding = constrained_decoding
+        self._prefix_constraint = None
 
-    def generate_text(self, text: str) -> tuple[str, bool]:
+    def _constraint(self):
+        if self._prefix_constraint is None:
+            from chess_app.nlp.constrained_decoding import PrefixAllowedTokens
+            self._prefix_constraint = PrefixAllowedTokens(self.tokenizer)
+        return self._prefix_constraint
+
+    def generate_text(self, text: str, *, constrained: bool | None = None) -> tuple[str, bool]:
         """Return actual model text and completion state, including invalid output."""
+        use_constraint = getattr(self, "constrained_decoding", True) if constrained is None else constrained
         encoded = self.tokenizer(input_prompt(text), return_tensors="pt", truncation=False)
         if encoded["input_ids"].shape[-1] > self.max_input_tokens:
             raise ValueError("Input exceeds checkpoint token limit; no text was truncated")
         encoded = {key: value.to(self.device) for key, value in encoded.items()}
+        generation = {"max_new_tokens": self.max_output_tokens, "do_sample": False, "num_beams": 1}
+        if use_constraint:
+            constraint = self._constraint()
+            constraint.reset()
+            generation["prefix_allowed_tokens_fn"] = constraint
         with self.torch.inference_mode():
-            output = self.model.generate(**encoded, max_new_tokens=self.max_output_tokens,
-                                         do_sample=False, num_beams=1)
+            output = self.model.generate(**encoded, **generation)
         tokens = output[0].tolist()
         finished = self.tokenizer.eos_token_id in tokens[1:]
         return self.tokenizer.decode(tokens, skip_special_tokens=True), finished
 
-    def translate(self, text: str) -> TranslationResult:
-        raw, finished = self.generate_text(text)
+    def translate(self, text: str, *, constrained: bool | None = None) -> TranslationResult:
+        raw, finished = self.generate_text(text) if constrained is None else self.generate_text(text, constrained=constrained)
         if not finished:
             raise ValueError("Generation did not finish with EOS; possible truncated grammar")
         return parse_model_output(raw)
 
-    def inspect(self, text: str) -> dict:
+    def inspect(self, text: str, *, constrained: bool | None = None) -> dict:
         """Expose generation errors for review without accepting invalid grammar."""
-        raw, finished = self.generate_text(text)
-        result = {"raw_generation": raw, "finished": finished, "translation": None, "validation_error": None}
+        use_constraint = getattr(self, "constrained_decoding", True) if constrained is None else constrained
+        try:
+            raw, finished = self.generate_text(text) if constrained is None else self.generate_text(text, constrained=use_constraint)
+        except ValueError as error:
+            from chess_app.nlp.constrained_decoding import ConstrainedDecodingError
+            if not isinstance(error, ConstrainedDecodingError): raise
+            return {"raw_generation": error.prefix, "finished": False, "translation": None,
+                    "validation_error": str(error), "decoding": "grammar_constrained",
+                    "constraint_failure": True}
+        result = {"raw_generation": raw, "finished": finished, "translation": None,
+                  "validation_error": None,
+                  "decoding": "grammar_constrained" if use_constraint else "unconstrained",
+                  "constraint_failure": False}
         try:
             if not finished:
                 raise ValueError("Generation did not finish with EOS; possible truncated grammar")

@@ -1,0 +1,387 @@
+"""Typed grammar-prefix constraints for Hugging Face sequence generation.
+
+The recognizer derives function names and ordinary signatures from the grammar
+registry.  It deliberately remains a decoding guard, not a second authority:
+the existing parser, validator, serializer, and TranslationResult enforce the
+final result.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import re
+from typing import Iterable
+
+from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
+from chess_app.grammar.registry import FUNCTIONS, SYMBOL_TYPES, ValueType
+from chess_app.nlp.contracts import MAX_GRAMMAR_BYTES, parse_model_output
+
+
+class ConstrainedDecodingError(ValueError):
+    def __init__(self, message: str, prefix: str = ""):
+        super().__init__(message)
+        self.prefix = prefix
+
+
+class _TokenTrieNode:
+    __slots__ = ("children", "token_ids")
+    def __init__(self):
+        self.children: dict[str, _TokenTrieNode] = {}
+        self.token_ids: list[int] = []
+
+
+def _terminal(value: str) -> str:
+    return "=" + value
+
+
+_NUMBER = re.compile(r"[+-]?(?:\d+\.\d+|\d+)")
+_NUMBER_PREFIX = re.compile(r"[+-]?(?:\d+(?:\.\d*)?)?")
+_SQUARE = re.compile(r"[a-h][1-8]")
+_IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
+
+
+@dataclass(frozen=True)
+class _State:
+    lhs: str
+    rhs: tuple[str, ...]
+    dot: int
+    origin: int
+
+
+class GrammarPrefixRecognizer:
+    """Recognize prefixes of statically typed Grammar v1.1 model outputs."""
+
+    def __init__(self, max_grammar_bytes: int = MAX_GRAMMAR_BYTES):
+        self.max_grammar_bytes = max_grammar_bytes
+        self.productions = self._build_productions()
+        self._chart_cache: dict[tuple[str, ...], list[set[_State]]] = {}
+        self._status_cache: dict[str, tuple[bool, bool]] = {}
+
+    def reset_caches(self) -> None:
+        self._chart_cache.clear()
+        self._status_cache.clear()
+
+    @staticmethod
+    def _build_productions() -> dict[str, list[tuple[str, ...]]]:
+        p: dict[str, list[tuple[str, ...]]] = {}
+
+        def add(lhs: str, *alternatives: tuple[str, ...]) -> None:
+            p.setdefault(lhs, []).extend(alternatives)
+
+        def literal(value: str) -> str:
+            return _terminal(value)
+
+        def call(name: str, *args: str) -> tuple[str, ...]:
+            rhs: list[str] = [literal(name), literal("(")]
+            for index, arg in enumerate(args):
+                if index: rhs.append(literal(","))
+                rhs.append(arg)
+            rhs.append(literal(")"))
+            return tuple(rhs)
+
+        add("START", (literal("CHALLENGE"), literal("("), "RULES", literal(")")))
+        add("RULES", (), ("RULE", "MORE_RULES"))
+        add("MORE_RULES", (), (literal(","), "RULE", "MORE_RULES"))
+
+        for kind in ("FORBID", "ACHIEVE", "AT_END"):
+            add("RULE", call(kind, "BOOL"))
+        for kind in ("BEFORE", "WHEN"):
+            add("RULE", call(kind, "BOOL", "BOOL"))
+        add("RULE", (literal("SEQUENCE"), literal("("), "BOOL", literal(","), "BOOL", "MORE_BOOLS", literal(")")))
+        add("MORE_BOOLS", (), (literal(","), "BOOL", "MORE_BOOLS"))
+        add("RULE", call("WITHIN", "POSINT", "BOOL"))
+        add("RULE", call("WITHIN_AFTER", "POSINT", "BOOL", "BOOL"))
+        add("RULE", (literal("EACH_BLOCK"), literal("("), "POSINT", literal(","),
+                     literal("ACHIEVE"), literal("("), "BOOL", literal(")"), literal(")")))
+
+        add("TURN", (literal("T"),), call("PREVIOUS_TURN", "TURN", "PLAYER"))
+        add("PLAYER", (literal("SELF"),), (literal("OPP"),), call("ACTOR", "TURN"))
+        add("MAN", ("#VAR",), call("MAN", "TURN"))
+        add("MTYPE", *((literal(name),) for name in ("PAWN", "KNIGHT", "BISHOP", "ROOK", "QUEEN", "KING")))
+        add("MTYPE", call("TYPE", "MAN"), call("CAPTURED_TYPE", "TURN"))
+        add("GROUP", *((literal(name),) for name in ("MINOR", "MAJOR", "PIECE", "ALL")))
+        add("SQUARE", ("#SQUARE",), call("FROM", "TURN"), call("TO", "TURN"), call("SQUARE", "MAN"))
+        add("FILE", *((literal(name),) for name in "ABCDEFGH"))
+        add("FILE", call("FILE", "SQUARE"))
+        add("COLOR", (literal("LIGHT"),), (literal("DARK"),), call("COLOR", "SQUARE"))
+        add("COLLECTION", call("MANS", "PLAYER", "MTYPE_OR_GROUP"))
+        add("MTYPE_OR_GROUP", ("MTYPE",), ("GROUP",))
+
+        add("NUMBER", ("#NUMBER",))
+        for name, args in {
+            "TURN_NUMBER": ("TURN",), "PLAYER_TURN_NUMBER": ("TURN",), "RANK": ("SQUARE",),
+            "DISTANCE": ("SQUARE", "SQUARE"), "DELTA_FILE": ("TURN",), "DELTA_RANK": ("TURN",),
+            "ABS": ("NUMBER",), "ADD": ("NUMBER", "NUMBER"), "SUB": ("NUMBER", "NUMBER"),
+            "MOD": ("NUMBER", "NONZERO_NUMBER"), "COUNT_MANS": ("PLAYER", "MTYPE_OR_GROUP"),
+            "COUNT_EVENTS": ("BOOL",),
+        }.items():
+            add("NUMBER", call(name, *args))
+        add("NONZERO_NUMBER", ("#NONZERO",), *[rhs for rhs in p["NUMBER"] if rhs != ("#NUMBER",)])
+        add("POSINT", ("#POSINT",))
+
+        for name in ("CAPTURE", "CHECK", "CASTLE", "CHECKMATE", "EN_PASSANT"):
+            add("BOOL", call(name, "TURN"))
+        for name in ("ATTACKED", "DEFENDED"):
+            add("BOOL", call(name, "MAN"))
+        add("BOOL", call("NOT", "BOOL"), call("EVER_OCCURRED", "BOOL"))
+        add("BOOL", (literal("AND"), literal("("), "BOOL", literal(","), "BOOL", "MORE_BOOLS", literal(")")))
+        add("BOOL", (literal("OR"), literal("("), "BOOL", literal(","), "BOOL", "MORE_BOOLS", literal(")")))
+        for name in ("GT", "LT", "GTE", "LTE"):
+            add("BOOL", call(name, "NUMBER", "NUMBER"))
+        add("BOOL", call("IN", "MTYPE", "GROUP"))
+        add("BOOL", call("DEFINED", "OPTIONAL"))
+        add("OPTIONAL", call("PREVIOUS_TURN", "TURN", "PLAYER"), call("CAPTURED_TYPE", "TURN"))
+        add("BOOL", call("EXISTS", "#BIND", "COLLECTION", "BOOL"), call("FORALL", "#BIND", "COLLECTION", "BOOL"))
+        comparable = ("TURN", "PLAYER", "MAN", "MTYPE", "GROUP", "SQUARE", "FILE", "NUMBER", "BOOL", "COLOR", "COLLECTION")
+        for name in ("EQ", "NEQ"):
+            for value_type in comparable:
+                add("BOOL", call(name, value_type, value_type))
+
+        # Fail loudly if the authoritative registry gains an ordinary function
+        # that this typed production builder did not account for.
+        represented = {token[1:] for alternatives in p.values() for rhs in alternatives
+                       for token in rhs if token.startswith("=") and token[1:] in FUNCTIONS}
+        missing = set(FUNCTIONS) - represented
+        if missing:
+            raise RuntimeError(f"Constrained grammar is missing registered functions: {sorted(missing)}")
+        return p
+
+    def _lex(self, text: str) -> tuple[list[str], str | None, str | None]:
+        tokens: list[str] = []
+        position = 0
+        while position < len(text):
+            if text[position].isspace():
+                position += 1
+                continue
+            char = text[position]
+            if char in "(),":
+                tokens.append(char); position += 1; continue
+            match = re.match(r"[A-Za-z_][A-Za-z_0-9]*", text[position:])
+            if match:
+                value = match.group(0); position += len(value)
+                if position == len(text): return tokens, value, "ident"
+                tokens.append(value); continue
+            match = re.match(r"[+-]?(?:\d+\.\d+|\d+)", text[position:])
+            if match:
+                value = match.group(0); position += len(value)
+                if position == len(text): return tokens, value, "number"
+                tokens.append(value); continue
+            tail = text[position:]
+            if _NUMBER_PREFIX.fullmatch(tail): return tokens, tail, "number"
+            return tokens, tail, "bad"
+        return tokens, None, None
+
+    @staticmethod
+    def _matches(symbol: str, token: str) -> bool:
+        if symbol.startswith("="): return token == symbol[1:]
+        if symbol == "#NUMBER": return bool(_NUMBER.fullmatch(token))
+        if symbol == "#NONZERO": return bool(_NUMBER.fullmatch(token)) and float(token) != 0
+        if symbol == "#POSINT": return token.isdigit() and int(token) >= 1
+        if symbol == "#SQUARE": return bool(_SQUARE.fullmatch(token))
+        if symbol in {"#VAR", "#BIND"}: return bool(_IDENT.fullmatch(token)) and token not in SYMBOL_TYPES and token not in FUNCTIONS
+        return False
+
+    @staticmethod
+    def _variable_context(tokens: list[str]) -> tuple[bool, set[str]]:
+        """Validate completed identifiers and return variables usable now."""
+        known = set(SYMBOL_TYPES) | set(FUNCTIONS) | {
+            "CHALLENGE", "FORBID", "ACHIEVE", "AT_END", "BEFORE", "SEQUENCE",
+            "WHEN", "WITHIN", "WITHIN_AFTER", "EACH_BLOCK",
+        }
+        stack: list[dict] = []
+        previous = ""
+        for token in tokens:
+            if token == "(":
+                stack.append({"name": previous, "argument": 0, "binding": None})
+            elif token == ",":
+                if stack: stack[-1]["argument"] += 1
+            elif token == ")":
+                if stack: stack.pop()
+            elif _IDENT.fullmatch(token) and not _SQUARE.fullmatch(token) and token not in known:
+                current = stack[-1] if stack else None
+                if current and current["name"] in {"EXISTS", "FORALL"} and current["argument"] == 0:
+                    current["binding"] = token
+                elif not any(frame["binding"] == token and frame["argument"] >= 2 for frame in stack):
+                    return False, set()
+            previous = token
+        usable = {frame["binding"] for frame in stack if frame["binding"] and frame["argument"] >= 2}
+        return True, usable
+
+    def _closure(self, states: set[_State], chart: list[set[_State]], index: int) -> set[_State]:
+        changed = True
+        while changed:
+            changed = False
+            for state in tuple(states):
+                if state.dot < len(state.rhs):
+                    symbol = state.rhs[state.dot]
+                    if symbol in self.productions:
+                        for rhs in self.productions[symbol]:
+                            candidate = _State(symbol, rhs, 0, index)
+                            if candidate not in states: states.add(candidate); changed = True
+                else:
+                    for parent in tuple(chart[state.origin]):
+                        if parent.dot < len(parent.rhs) and parent.rhs[parent.dot] == state.lhs:
+                            candidate = _State(parent.lhs, parent.rhs, parent.dot + 1, parent.origin)
+                            if candidate not in states: states.add(candidate); changed = True
+        return states
+
+    def _chart(self, tokens: list[str]) -> list[set[_State]]:
+        key = tuple(tokens)
+        cached = self._chart_cache.get(key)
+        if cached is not None: return cached
+        if not tokens:
+            chart: list[set[_State]] = [{_State("ROOT", ("START",), 0, 0)}]
+            self._closure(chart[0], chart, 0)
+        else:
+            parent = self._chart(tokens[:-1])
+            chart = parent.copy()
+            index, token = len(tokens) - 1, tokens[-1]
+            following: set[_State] = set()
+            for state in chart[index]:
+                if state.dot < len(state.rhs) and self._matches(state.rhs[state.dot], token):
+                    following.add(_State(state.lhs, state.rhs, state.dot + 1, state.origin))
+            chart.append(following)
+            self._closure(chart[-1], chart, index + 1)
+        self._chart_cache[key] = chart
+        return chart
+
+    def _grammar_status(self, grammar: str) -> tuple[bool, bool]:
+        try:
+            if len(grammar.encode("ascii")) > self.max_grammar_bytes: return False, False
+        except UnicodeEncodeError:
+            return False, False
+        tokens, partial, partial_kind = self._lex(grammar)
+        if partial_kind == "bad": return False, False
+        variables_valid, active_variables = self._variable_context(tokens)
+        if not variables_valid: return False, False
+        chart = self._chart(tokens)
+        states = chart[-1]
+        if not states: return False, False
+        complete = any(state.lhs == "ROOT" and state.dot == 1 and state.origin == 0 for state in states)
+        if partial is None:
+            if complete:
+                try:
+                    canonical = challenge_text(validate_challenge(parse_challenge(grammar)))
+                    complete = len(canonical.encode("ascii")) <= self.max_grammar_bytes
+                except (TypeError, ValueError):
+                    complete = False
+            return True, complete
+        for state in states:
+            if state.dot >= len(state.rhs): continue
+            expected = state.rhs[state.dot]
+            if partial_kind == "ident":
+                if expected.startswith("=") and expected[1:].startswith(partial): return True, False
+                if expected == "#BIND" and _IDENT.fullmatch(partial): return True, False
+                if expected == "#VAR" and any(value.startswith(partial) for value in active_variables): return True, False
+                if expected == "#SQUARE" and re.fullmatch(r"[a-h](?:[1-8])?", partial): return True, False
+            elif partial_kind == "number" and expected in {"#NUMBER", "#NONZERO", "#POSINT"}:
+                return True, False
+        # The final lexeme may already be a complete token with required
+        # punctuation still to come.
+        exact_chart = self._chart(tokens + [partial])
+        exact_variables_valid, _ = self._variable_context(tokens + [partial])
+        return bool(exact_chart[-1]) and exact_variables_valid, False
+
+    def status(self, text: str) -> tuple[bool, bool]:
+        cached = self._status_cache.get(text)
+        if cached is not None: return cached
+        result = self._status(text)
+        self._status_cache[text] = result
+        return result
+
+    def _status(self, text: str) -> tuple[bool, bool]:
+        leading = text.lstrip()
+        if not leading:
+            return True, False
+        statuses = ("TRANSLATED", "AMBIGUOUS", "UNSUPPORTED")
+        head = leading.split(None, 1)[0]
+        if not any(status.startswith(head) for status in statuses): return False, False
+        if head != "TRANSLATED":
+            if head not in {"AMBIGUOUS", "UNSUPPORTED"}: return True, False
+            if len(leading) == len(head): return True, False
+            if not leading[len(head)].isspace(): return False, False
+            reason = leading[len(head):].strip()
+            return True, bool(reason)
+        if head != "TRANSLATED": return True, False
+        if len(leading) == len(head): return True, False
+        if not leading[len(head)].isspace(): return False, False
+        return self._grammar_status(leading[len(head):].lstrip())
+
+    def validate_complete(self, text: str) -> str:
+        valid, complete = self.status(text)
+        if not valid or not complete: raise ValueError("Constrained output is not a complete valid translation")
+        result = parse_model_output(text)
+        return result.grammar if result.status == "translated" else result.reason
+
+
+class PrefixAllowedTokens:
+    """SentencePiece-aware ``prefix_allowed_tokens_fn`` adapter."""
+
+    def __init__(self, tokenizer, recognizer: GrammarPrefixRecognizer | None = None):
+        if tokenizer.eos_token_id is None:
+            raise ValueError("Constrained decoding requires a tokenizer EOS token")
+        self.tokenizer = tokenizer
+        self.recognizer = recognizer or GrammarPrefixRecognizer()
+        self.eos_token_id = int(tokenizer.eos_token_id)
+        self.ignored_ids = {value for value in (tokenizer.pad_token_id, getattr(tokenizer, "decoder_start_token_id", None))
+                            if value is not None}
+        self.blocked_ids = self.ignored_ids | {self.eos_token_id}
+        if tokenizer.unk_token_id is not None: self.blocked_ids.add(int(tokenizer.unk_token_id))
+        self.fragments: dict[int, str] = {}
+        for token_id in range(len(tokenizer)):
+            if token_id in self.blocked_ids: continue
+            piece = tokenizer.convert_ids_to_tokens(token_id)
+            if not isinstance(piece, str): continue
+            fragment = tokenizer.convert_tokens_to_string([piece])
+            if piece.startswith("▁"): fragment = " " + fragment
+            if fragment: self.fragments[token_id] = fragment
+        if not self.fragments:
+            raise ValueError("Tokenizer has no usable text tokens for constrained decoding")
+        self._trie = _TokenTrieNode()
+        for token_id, fragment in self.fragments.items():
+            node = self._trie
+            for char in fragment:
+                node = node.children.setdefault(char, _TokenTrieNode())
+            node.token_ids.append(token_id)
+        self.last_prefix = ""
+        self._cache: dict[str, list[int]] = {}
+
+    def reset(self) -> None:
+        """Bound per-generation prefix caches during long batch evaluations."""
+        self.last_prefix = ""
+        self.recognizer.reset_caches()
+
+    def _text(self, ids: Iterable[int]) -> str:
+        result = ""
+        for token_id in ids:
+            value = int(token_id)
+            if value in self.ignored_ids: continue
+            if value == self.eos_token_id: break
+            result += self.fragments.get(value, "")
+        return result.lstrip()
+
+    def __call__(self, batch_id: int, input_ids) -> list[int]:
+        del batch_id
+        ids = input_ids.tolist() if hasattr(input_ids, "tolist") else list(input_ids)
+        prefix = self._text(ids)
+        self.last_prefix = prefix
+        cached = self._cache.get(prefix)
+        if cached is not None: return cached
+        valid, complete = self.recognizer.status(prefix)
+        if not valid: raise ConstrainedDecodingError("Tokenizer produced an invalid constrained prefix", prefix)
+        allowed: list[int] = []
+        stack = [(self._trie, "")]
+        while stack:
+            node, suffix = stack.pop()
+            if node.token_ids: allowed.extend(node.token_ids)
+            for char, child in node.children.items():
+                candidate = suffix + char
+                if self.recognizer.status(prefix + candidate)[0]:
+                    stack.append((child, candidate))
+        if complete: allowed.append(self.eos_token_id)
+        if not allowed:
+            raise ConstrainedDecodingError("No valid next tokenizer tokens for grammar prefix", prefix)
+        if len(self._cache) >= 4096:
+            self._cache.pop(next(iter(self._cache)))
+        self._cache[prefix] = allowed
+        return allowed

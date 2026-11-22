@@ -58,6 +58,10 @@ class _LiveTranslator(Seq2SeqTranslator):
     def __init__(self, model, tokenizer, torch, device, max_input_tokens, max_output_tokens):
         self.model, self.tokenizer, self.torch, self.device = model, tokenizer, torch, device
         self.max_input_tokens, self.max_output_tokens = max_input_tokens, max_output_tokens
+        # Preserve historical checkpoint-selection metrics during training;
+        # constrained decoding is an inference policy, not a training change.
+        self.constrained_decoding = False
+        self._prefix_constraint = None
         self.generations = {}
 
     def translate(self, text: str) -> TranslationResult:
