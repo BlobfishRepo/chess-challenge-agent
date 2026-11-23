@@ -23,6 +23,10 @@ From the repository root:
 
 The script prefers API port `8010` and Vite port `5174`, waits for both services, and opens the browser. If either default port is occupied, it automatically selects the next available local port and prints the selected URL. Keep the terminal open and press Ctrl+C to stop both processes. Logs are written under the ignored `dataset_viewer/logs/` directory.
 
+Model checkpoints are optional: registry and dataset browsing work without one.
+Inference and evaluation become available when a compatible checkpoint is
+present under `artifacts/nlp`.
+
 Options:
 
 ```powershell

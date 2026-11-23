@@ -100,7 +100,7 @@ try {
         throw "The API started but loaded no dataset releases from $($catalogHealth.registry_root)."
     }
     if ($catalogHealth.checkpoints -lt 1) {
-        throw "The API started but discovered no compatible FLAN-T5 checkpoints under $($catalogHealth.artifact_root)."
+        Write-Host "No compatible FLAN-T5 checkpoints found; dataset browsing is available without model inference."
     }
     Write-Host "Loaded $($catalogHealth.datasets) dataset releases and $($catalogHealth.checkpoints) checkpoints."
 

@@ -18,3 +18,8 @@ test('checkpoint selection is retained within a folder and falls back when chang
   assert.equal(checkpointForFolder(checkpoints,'01_flan_smallandbase','c'),'c');
   assert.equal(checkpointForFolder(checkpoints,'.archive','c'),'a');
 });
+
+test('an empty checkpoint catalog has no selected folder or model',()=>{
+  assert.equal(folderFor([], ''), '');
+  assert.equal(checkpointForFolder([], '', ''), '');
+});

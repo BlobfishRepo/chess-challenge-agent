@@ -6,6 +6,24 @@ import time
 from types import SimpleNamespace
 
 
+def test_registry_browsing_works_without_checkpoints(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    import dataset_viewer.backend.api as viewer_api
+    from chess_app.registry.storage import write_registry
+    from tests.test_registry import _snapshot
+
+    repository = tmp_path / "repo"
+    write_registry(repository / "data" / "registry", _snapshot())
+    monkeypatch.setattr(viewer_api, "REPOSITORY_ROOT", repository)
+    with TestClient(viewer_api.create_app()) as client:
+        health = client.get("/api/health")
+        assert health.status_code == 200 and health.json()["checkpoints"] == 0
+        assert client.get("/api/checkpoints").json() == []
+        challenges = client.get("/api/challenges")
+        assert challenges.status_code == 200 and challenges.json()["count"] > 0
+        assert client.get("/api/challenges/CH000003").status_code == 200
+
+
 def test_inference_comparison_distinguishes_missing_ground_truth():
     diagnostic = {"translation": {"status": "translated", "rules": ["CHALLENGE(FORBID(CAPTURE(T)))"]}}
     assert InferenceService._compare(diagnostic, None) == (True, None, "CHALLENGE(FORBID(CAPTURE(T)))")
