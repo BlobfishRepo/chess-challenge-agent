@@ -2,6 +2,9 @@
 
 **Core** is registered as `DS000008` in [datasets.jsonl](../data/registry/datasets.jsonl), with a [manifest reference](../artifacts/datasets/core/manifest.json). It has 50 training, 10 validation and 10 test members. The separately identified ordinary-chess baseline is `CH000163 / AN000569 / EX000571` with `CHALLENGE()`, recorded in the release metadata and outside the split counts.
 
+The MCTS workflow on main loads this release with `--dataset Core`. See the
+[agent training and evaluation commands](../chess_app/mcts/README.md#registered-full-game-training).
+
 ## Registration and historical compatibility
 
 For the selection history, see the [preliminary audit](archive/BASE_DATASET_AUDIT.md)
@@ -575,7 +578,7 @@ N16 reward-machine probes used mirrored legal checking and quiet moves with the 
 
 ## Remaining review
 
-- The local MCTS branch treats incomplete SEQUENCE as satisfied at finalization. P06, N01 and E05 require main-branch completion semantics.
+- The merged MCTS runtime enforces main's SEQUENCE completion semantics for P06, N01 and E05. Historical runs on the pre-merge agent branch could accept wins with incomplete sequences, so their results may differ under current evaluation.
 - N10 depends on the opponent permitting en passant. E07 can demand an impossible reply, and CH000194 can fail on an opponent pawn move. N16 gives only two exact opportunities. Playability and success rates remain untested.
 - P21’s position check can be evaded by moving the rook off the a-file; no rook on that file passes. ATTACKED and DEFENDED use geometric attack maps, including pinned attackers. Promoted pieces qualify whenever the post-move ownership and type match.
 - V05 and N01 share castling, V09 and N08 share a file relationship involving knights but compare different pairs, and E09 shares ATTACKED with several training rules. These shared motifs warrant semantic review. Grammar and root checks alone cannot establish independence from historical corpora.

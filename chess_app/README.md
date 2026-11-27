@@ -35,8 +35,25 @@ and `compliant_legal_moves`. `ChessGame.claim_draw()` handles claimable 50-move
 and threefold draws. Automatic terminal states are resolved on construction and
 after each committed move.
 
-Current challenge state is intentionally turn-local. Objective rules, natural
-language conversion, reward machines, and UI code are not part of this version.
+The controller tracks challenge progress and move history through reward
+machines, including temporal rules and objectives checked at game end.
+See the [grammar guide](../docs/GRAMMAR_V1_1.md) for the rule semantics.
+
+## Train the MCTS agent
+
+From the repository root, select the registered Core release with `--dataset Core`:
+
+```powershell
+python -B -m chess_app.mcts.full_game train --dataset Core --learn-value --parent artifacts/mcts/remote-bootstrap-v1/final.pt --output runs/core --device cpu
+```
+
+Use a new output directory for each run. Omit `--learn-value` for policy-only
+training. On Slurm, submit the existing launcher with
+`sbatch --export=ALL,MCTS_DATASET=Core scripts/train_mcts_full_games.slurm`
+and your site's account and partition options. The
+[MCTS workflow guide](mcts/README.md#registered-full-game-training) covers
+dependencies, checkpoints, resume, split evaluation, and the historical
+`--manifest` option.
 
 An optional [masked-PPO agent and training setup](rl/README.md) is available in
 `chess_app/rl/`. Install its separate requirements to train, evaluate, or load a
