@@ -105,6 +105,8 @@ def validate_rule(rule: Rule) -> Rule:
         first = rule.args[0]
         if not isinstance(first, Literal) or not isinstance(first.value, int) or first.value < 1:
             raise ValidationError(f"{rule.kind} requires a positive integer ply count")
+    if rule.kind == "EACH_BLOCK" and not isinstance(rule.args[1], Rule):
+        raise ValidationError("EACH_BLOCK requires a nested ACHIEVE rule")
     for index, arg in enumerate(rule.args):
         if isinstance(arg, Rule):
             if rule.kind != "EACH_BLOCK" or index != 1 or arg.kind != "ACHIEVE":

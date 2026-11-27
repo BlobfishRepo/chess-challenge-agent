@@ -1,0 +1,88 @@
+{
+  "schema": "reviewed-full-game-challenges-v1",
+  "challenges": [
+    {
+      "name": "CH000050",
+      "annotation_id": "AN000503",
+      "text": "If a king moves, you lose. Castling doesn't count.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))",
+      "review_id": "RV000021",
+      "source_reference": {
+        "rough_text_sha256": "db0cfd8494ad0ce61ddd64278376aece3933bb5ddce6fc71ddd7ce97eac91f07",
+        "url": "https://www.youtube.com/watch?v=3_AGsjT_dVI",
+        "video_id": "3_AGsjT_dVI"
+      },
+      "source": "human-reviewed registry annotation"
+    },
+    {
+      "name": "CH000003-0001",
+      "annotation_id": "AN000553",
+      "text": "Your pieces cannot land on the a-file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+      "review_id": "RV000003",
+      "source_reference": {
+        "legacy_id": "MO000001"
+      },
+      "source": "human-reviewed registry annotation"
+    },
+    {
+      "name": "CH000064",
+      "annotation_id": "AN000515",
+      "text": "On every second move, you must move the same piece, or pawn, you moved on the previous move.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))",
+      "review_id": "RV000029",
+      "source_reference": {
+        "rough_text_sha256": "935aff03ebe1a40ee3d7158867132e3b724c5679dbfd894f1ddf30799b199bc8",
+        "url": "https://www.youtube.com/watch?v=KHQnN7evmgE",
+        "video_id": "KHQnN7evmgE"
+      },
+      "source": "human-reviewed registry annotation"
+    },
+    {
+      "name": "CH000060",
+      "annotation_id": "AN000514",
+      "text": "If two consecutive moves of one player are of the same vector, you lose.",
+      "grammar": "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(DELTA_FILE(T),DELTA_FILE(PREVIOUS_TURN(T,ACTOR(T)))),EQ(DELTA_RANK(T),DELTA_RANK(PREVIOUS_TURN(T,ACTOR(T)))))))",
+      "review_id": "RV000026",
+      "source_reference": {
+        "rough_text_sha256": "cb7dab8a0bcaed695150d33f9581a31c7b2e37af3a669ca0b0d7b4a81826d69c",
+        "url": "https://www.youtube.com/watch?v=RUw100VmUh0",
+        "video_id": "RUw100VmUh0"
+      },
+      "source": "human-reviewed registry annotation"
+    },
+    {
+      "name": "CH000199",
+      "annotation_id": "AN000605",
+      "text": "Chess, but your pieces, and pawns, are always right. You cannot move them leftward.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(DELTA_FILE(T),0))))",
+      "review_id": "RV000080",
+      "source_reference": {
+        "rough_text_sha256": "844aeb20ee584282b151868660ccfd67e87ffb9ed96eb72caeb467974863876a",
+        "url": "https://www.youtube.com/watch?v=uc4gT029pNA",
+        "video_id": "uc4gT029pNA"
+      },
+      "source": "human-reviewed registry annotation"
+    },
+    {
+      "name": "CH001025",
+      "annotation_id": "AN000358",
+      "text": "Your queen is forbidden from making any move.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+      "review_id": "RV000056",
+      "source_reference": {
+        "legacy_group_id": "no_queen"
+      },
+      "source": "human-reviewed registry annotation"
+    }
+  ],
+  "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "include_standard_chess": true,
+  "custom_challenges": [],
+  "registry_sha256": {
+    "annotations.jsonl": "e367a59c5ac910f82fdeaacd88a7b1122bcc1f16ecf3eba0927abd27d79567e6",
+    "annotation_reviews.jsonl": "a106e1d2d03e243057123abc70afd8048aeb74ef1237baee49ea59995bad2a9d",
+    "text_variants.jsonl": "a7aad4b8e8848921b56730f54d650e6945da4a45dcd6ad6fe1a59223b5687d7a",
+    "challenges.jsonl": "85e431271ee1f3687022249c1405f3cd982560385158dcf6e3de6f57a69845b1"
+  }
+}

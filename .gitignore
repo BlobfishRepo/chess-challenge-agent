@@ -1,9 +1,17 @@
 .venv/
+# Isolated CUDA PyTorch installation for local MCTS experiments.
+/artifacts/mcts/gpu-runtime-cu130-v1/
+# Local offline-teacher binary and verified download; reports remain reviewable.
+/artifacts/mcts/engine-knowledge-20261114-v1/teacher-engine/
+/artifacts/mcts/engine-knowledge-20261114-v1/stockfish-18-avx2.zip
 __pycache__/
 *.py[cod]
 
 # Local agent checkpoints and training logs
 /runs/
+/logs/
+# MCTS outputs are local. Frozen experiment inputs already tracked here stay tracked.
+/artifacts/mcts/*/
 
 # Local NLP checkpoint snapshots and per-epoch training logs
 /artifacts/nlp/*/best/

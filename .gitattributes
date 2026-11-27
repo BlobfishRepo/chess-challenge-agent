@@ -1,0 +1,20 @@
+# Linux launcher must keep Unix line endings on every development platform.
+scripts/train_mcts_remote.sh text eol=lf
+scripts/train_mcts_policy_value_remote.sh text eol=lf
+scripts/train_mcts_heuristic_remote.sh text eol=lf
+scripts/train_mcts_research.sbatch text eol=lf
+scripts/train_mcts_exploration_short.sh text eol=lf
+scripts/train_mcts_five_challenges.sh text eol=lf
+scripts/train_mcts_five_challenges_gpu.slurm text eol=lf
+scripts/train_mcts_five_challenges_day.slurm text eol=lf
+scripts/train_mcts_full_games.slurm text eol=lf
+scripts/evaluate_mcts_full_games.slurm text eol=lf
+scripts/evaluate_mcts_checkpoint.slurm text eol=lf
+scripts/evaluate_mcts_ladder.slurm text eol=lf
+scripts/setup_mcts_rutgers_python.sh text eol=lf
+# Preserve checksum-verified bootstrap bytes across Windows/Linux checkouts.
+artifacts/mcts/remote-bootstrap-v1/* -text
+artifacts/mcts/five-challenges-20261118-v1/data-v4/tasks.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+artifacts/mcts/five-challenges-day-20261119-v1/data/tasks.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# JSON may retain CRLF in the byte-preserved bundle; retain all other checks.
+artifacts/mcts/remote-bootstrap-v1/*.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
