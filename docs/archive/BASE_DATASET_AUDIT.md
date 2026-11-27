@@ -1,5 +1,7 @@
 # Base challenge dataset: preliminary collection and grammar coverage audit
 
+Historical draft. See the [registered Core audit](../CORE_DATASET_FINAL_CANDIDATE_SELECTION.md) for the published collection.
+
 Proposals for manual review, not an approved dataset or registered release. Registry snapshot: checked-out main; MCTS reference: locally recorded `origin/mcts-remote-training` full-game value manifest. No fetch, training or registry write performed. Counts below refer to unique challenge records containing a construct, not token occurrences.
 
 ## Selection and feasibility caveats

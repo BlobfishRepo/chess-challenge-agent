@@ -1,0 +1,41 @@
+{
+  "pipeline_version": 2,
+  "grammar_version": "1.1.0",
+  "artifact": "registry_dataset_reference_v1",
+  "dataset_id": "DS000008",
+  "collection_kind": "training_release",
+  "name": "Core",
+  "description": "Curated chess challenges for agent training (50/10/10). Ordinary chess is a separate baseline.",
+  "purpose": "general_training",
+  "tags": [
+    "agent-training",
+    "core"
+  ],
+  "registry_manifest_hash": "1db4fa5bdb419dfa247b47e015c4f4fd04ac53416d2e0b489a260e19e160ea56",
+  "split_strategy": "grouped_by_root_and_grammar",
+  "splits": {
+    "train": {
+      "count": 50,
+      "legacy_compatibility_count": 0,
+      "status_counts": {
+        "translated": 50
+      }
+    },
+    "validation": {
+      "count": 10,
+      "legacy_compatibility_count": 0,
+      "status_counts": {
+        "translated": 10
+      }
+    },
+    "test": {
+      "count": 10,
+      "legacy_compatibility_count": 0,
+      "status_counts": {
+        "translated": 10
+      }
+    }
+  },
+  "storage": "ID membership in data/registry/datasets.jsonl; rows resolved in memory",
+  "registry_path": "data/registry"
+}

@@ -79,12 +79,19 @@ npm.cmd run build
 
 Open **Dataset management** below the inference panels. Create a Training release or Evaluation collection draft, select challenges in the main table, and add them to the draft. With a challenge open, eligible canonical wordings and paraphrases can be toggled individually. Only active, parser-valid, explicitly human-approved `EX` records are eligible. Publishing is explicit and immutable; revise a published dataset by creating a new draft and release. Training drafts support deterministic root-grouped train/validation/test, train/validation, or training-only assignment, with counts previewed before publication.
 
-Training-only specialized releases can be combined with a separate validation release:
+The dataset browser lists Core (DS000008) under **Chess Agent Training** and
+DS000001–DS000007 under **Historical**. **Parser Training** is empty until a
+parser release is published. New training releases from the viewer default to
+that category unless tagged `agent-training` or `historical`. Published
+evaluation collections have a separate filter when present.
+
+Training-only parser releases can be combined with a separate parser validation
+release. Replace the placeholders with IDs from the registry:
 
 ```powershell
 .\.venv\Scripts\python.exe -m chess_app.nlp train `
-  --dataset-id DS000007 --dataset-id DS000008 `
-  --validation-dataset-id DS000007 `
+  --dataset-id <parser-training-release-id> `
+  --validation-dataset-id <parser-validation-release-id> `
   --output artifacts\nlp\moves-vs-plies
 ```
 
@@ -92,7 +99,7 @@ Evaluate a checkpoint against a published Baseline or Target collection independ
 
 ```powershell
 .\.venv\Scripts\python.exe -m chess_app.nlp evaluate-collection `
-  --collection DS000009 --checkpoint artifacts\nlp\moves-vs-plies\best `
+  --collection <evaluation-collection-id> --checkpoint artifacts\nlp\moves-vs-plies\best `
   --device cuda --output baseline-evaluation.json
 ```
 

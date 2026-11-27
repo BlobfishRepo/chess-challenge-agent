@@ -21,3 +21,8 @@ construction and must not be run over the canonical registry.
 
 See [NATURAL_LANGUAGE_PIPELINE.md](NATURAL_LANGUAGE_PIPELINE.md) for formats and
 end-to-end commands.
+
+[Core (DS000008)](CORE_DATASET_FINAL_CANDIDATE_SELECTION.md) is the current
+chess-agent training release. The previous releases DS000001–DS000007 remain
+historical. DS000007 is a possible source for a future parser release, subject
+to review for overlap with Core's validation and test sets.

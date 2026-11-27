@@ -81,7 +81,7 @@ A successful challenge requires both a SELF chess win and satisfied rules.
 
 ## Integration constraints
 
-PPO action masks consume `ChessGame.compliant_moves`, so they receive the full
-temporal preview behavior without changing observation schema version 2. RM
-state observations, reward shaping, model retraining, and the web replay
-inspector remain deferred.
+PPO action masks consume `ChessGame.compliant_moves` and use the full temporal
+preview behavior. Observation schema v3 includes the canonical grammar and
+reward-machine state with eight rule slots. See the [agent documentation](../chess_app/rl/README.md)
+for observation and checkpoint compatibility details.
