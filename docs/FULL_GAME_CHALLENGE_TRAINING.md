@@ -1,8 +1,28 @@
 # Full-game policy and value training
 
+For the new **extensive Core run**, with both neural-MCTS and alpha-beta-assisted
+neural-MCTS arms, eight workers, resumable RL, early stopping, live monitoring,
+and figure exports, use [CORE_EXTENSIVE_REMOTE_TRAINING.md](CORE_EXTENSIVE_REMOTE_TRAINING.md).
+The remainder of this page documents the earlier full-game experiment.
+
 The current launcher trains **both policy and value**. It supersedes the earlier
 policy-only baseline. Existing `full-games-1331755` checkpoints, games, plots and
 its dependent evaluation are preserved; this update does not cancel remote jobs.
+
+The registered **Core** release is selected with `--dataset Core`; see the
+[registered training guide](../chess_app/mcts/README.md#registered-full-game-training).
+The six-condition manifest experiment described below remains available.
+
+Full-game collection now supports `--game-workers 8 --games-per-iteration 8`:
+eight games use one frozen network, then optimization runs after all eight
+return. The Slurm launcher defaults to this arrangement. Override it with
+`MCTS_GAME_WORKERS` and `MCTS_GAMES_PER_UPDATE`; `1` and `2` restore the earlier
+sequential schedule. Direct CLI defaults remain one worker and two games per
+update. Each process uses one CPU thread and its own inference copy on the
+selected device. Eight workers require corresponding CPU and memory capacity;
+GPU inference is not batched across games. Initial held-out cohort collection
+and final evaluation remain sequential. Shared novelty is supported only with
+one worker.
 
 ## What the agent learns
 
@@ -27,7 +47,7 @@ adversarial opponent to trigger a loss deliberately after only 3-4 plies.
 Custom rook rules remain excluded, as requested.
 
 Each 12-game cycle covers the six conditions with SELF as both colors. Both
-sides use the current network, held fixed during each two-game collection round.
+sides use the current network, held fixed during each collection round.
 Self-play has root Dirichlet noise and sampled moves for the first 20 plies,
 then greedy play. Rollouts and novelty remain off. Exact masks enforce rule
 compliance; learning good moves inside the mask is distinct from learning rules.
@@ -120,7 +140,7 @@ the run may finish with a trained value head and **zero neural search share**.
 The allocation is 24 hours; the run has a 22-hour soft budget, including cohort
 collection and recurring checks. Data/model loading occurs before that loop.
 Defaults: 32 simulations per move, depth limit 64, at most 400 plies or 900 seconds
-per training game, two games per round, two replay epochs, batch size 128,
+per training game, eight games per launcher round, two replay epochs, batch size 128,
 learning rate 0.0001. Limits are checked between searches; final update/save/
 figure export can add overhead. The final checkpoint is the fixed training-time
 endpoint, never selected using final-test results.

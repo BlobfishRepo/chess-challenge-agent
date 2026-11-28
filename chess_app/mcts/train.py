@@ -87,6 +87,7 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
             sample.base_policy, sample.base_value, sample.move_features = knowledge_inputs(game, tuple(result.policy))
         pending.append((sample, state.turn))
         trace.append({"initial_fen": state.initial_fen, "history": list(state.history),
+                      "completed_simulations": result.simulations if hasattr(result, "simulations") else None,
                       "turn": state.turn, "policy": result.policy, "search_seconds": result.seconds,
                       "root_search_value": result.value,
                       "selected_search_q": result.diagnostics.get("selected_q")})

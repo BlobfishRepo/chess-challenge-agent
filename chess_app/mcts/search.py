@@ -77,8 +77,19 @@ class SearchConfig:
     rollout_candidates: int = 3
     rollout_weight: float = 1.0
     rm_progress_weight: float = 0.0
+    ab_depth: int = 0
+    ab_nodes: int = 128
+    ab_every: int = 8
+    ab_seconds: float = .02
+    ab_weight: float = .5
+    move_seconds: float = 0.
 
     def __post_init__(self):
+        if (self.ab_depth < 0 or self.ab_nodes < 1 or self.ab_every < 1
+                or not math.isfinite(self.ab_seconds) or self.ab_seconds <= 0
+                or not math.isfinite(self.ab_weight) or not 0 <= self.ab_weight <= 1
+                or not math.isfinite(self.move_seconds) or self.move_seconds < 0):
+            raise ValueError("Invalid alpha-beta or move-time budget")
         if self.simulations < 1 or self.max_depth < 1:
             raise ValueError("simulations and max_depth must be positive")
         if not math.isfinite(self.c_puct) or self.c_puct <= 0:
@@ -173,6 +184,18 @@ class MCTSAgent:
         shuffled = list(moves)
         self.rng.shuffle(shuffled)
         node.edges = {move: Edge(priors[move] / total) for move in shuffled}
+        if self.config.ab_depth:
+            self._expansions += 1
+            if (self._expansions - 1) % self.config.ab_every == 0:
+                from chess_app.mcts.tactical import refine_value
+                estimate, stats = refine_value(game, self.evaluator, value,
+                    depth=self.config.ab_depth, nodes=self.config.ab_nodes,
+                    seconds=self.config.ab_seconds, deadline=self._move_deadline)
+                self._ab_stats["ab_leaf_calls"] += 1
+                self._ab_stats["ab_nodes"] += stats["ab_nodes"]
+                self._ab_stats["ab_completed_iterations"] += bool(stats["ab_completed_depth"])
+                if stats["ab_completed_depth"]:
+                    value = (1 - self.config.ab_weight) * value + self.config.ab_weight * estimate
         node.value = value
         return value
 
@@ -182,6 +205,9 @@ class MCTSAgent:
         if not math.isfinite(temperature) or temperature < 0:
             raise ValueError("temperature must be finite and nonnegative")
         started = perf_counter()
+        self._move_deadline = started + self.config.move_seconds if self.config.move_seconds else None
+        self._expansions = 0
+        self._ab_stats = {"ab_leaf_calls": 0, "ab_nodes": 0, "ab_completed_iterations": 0}
         root = Node(clone_game(game))
         self._expand(root)
         color = root.game.board.turn
@@ -217,7 +243,13 @@ class MCTSAgent:
             total = sum(noise)
             for edge, sample in zip(root.edges.values(), noise):
                 edge.prior = (1 - self.config.noise_fraction) * edge.prior + self.config.noise_fraction * sample / total
+        completed_simulations = 0
         for _ in range(self.config.simulations):
+            # At least one visit supplies an honest policy target. Time limits
+            # are soft and checked between complete simulations.
+            if completed_simulations and self._move_deadline is not None and perf_counter() >= self._move_deadline:
+                break
+            completed_simulations += 1
             if wins:
                 edge = min((root.edges[move] for move in wins), key=lambda item: item.visits)
                 edge.visits += 1
@@ -248,7 +280,7 @@ class MCTSAgent:
                 edge.value_sum += value
                 parent.visits += 1
         visits = {move: edge.visits for move, edge in root.edges.items()}
-        policy = {move: count / self.config.simulations for move, count in visits.items()}
+        policy = {move: count / completed_simulations for move, count in visits.items()}
         if temperature == 0:
             move = max(root.edges, key=lambda item: (visits[item], root.edges[item].q, root.edges[item].prior))
         else:
@@ -257,13 +289,16 @@ class MCTSAgent:
             weights = [math.exp(math.log(count / maximum) / temperature) if count else 0.0
                        for count in visits.values()]
             move = self.rng.choices(list(visits), weights=weights)[0]
-        value = sum(edge.value_sum for edge in root.edges.values()) / self.config.simulations
+        value = sum(edge.value_sum for edge in root.edges.values()) / completed_simulations
+        diagnostics.update(self._ab_stats, completed_simulations=completed_simulations,
+                           move_seconds=self.config.move_seconds,
+                           search_budget_overrun=max(0., perf_counter() - self._move_deadline) if self._move_deadline else 0.)
         shaping_by_move = diagnostics.pop("_shaping_by_move", {})
         diagnostics["selected_shaping"] = shaping_by_move.get(move, 0.)
         diagnostics["selected_q"] = root.edges[move].q
         action_values = {action: edge.q if edge.visits else None
                          for action, edge in root.edges.items()}
-        result = SearchResult(move, policy, visits, value, self.config.simulations,
+        result = SearchResult(move, policy, visits, value, completed_simulations,
                               perf_counter() - started, diagnostics, action_values)
         self.last_result = result
         return result

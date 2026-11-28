@@ -1,5 +1,11 @@
 # Reward-machine MCTS experiments
 
+For the matched, resumable **Core self-play RL** experiments (neural MCTS and
+alpha-beta-assisted neural MCTS), use the
+[extensive remote training guide](../../docs/CORE_EXTENSIVE_REMOTE_TRAINING.md).
+It includes eight-worker collection, ordinary-chess weighting, development-only
+stopping, GPU preflight, continuation, live dashboards and final figure exports.
+
 This is a separate chess-playing pipeline. It does not replace `chess_app.rl`
 (PPO), the web agent, or `scripts/train_nlp_local.ps1` (language-to-grammar
 training). Its checkpoints use a different, validated format.
@@ -46,6 +52,35 @@ launchers accept `MCTS_FULL_RUN`, optional `MCTS_DATASET`, `MCTS_EVAL_SPLIT`,
 and `MCTS_EVAL_OUTPUT`. Legacy runs can continue to use their pinned
 `--manifest`. Existing checkpoint schemas are unchanged. Current evaluation
 uses main's rules, including failure when a SEQUENCE is incomplete at game end.
+
+### Parallel games between updates
+
+Full-game training accepts `--game-workers 8 --games-per-iteration 8`. Eight
+spawned processes collect games using the same frozen policy and value-search
+blend. After all eight return, the parent updates the network and checks the
+development gate. The next round receives the new weights and blend. Only the
+parent writes replay, PGNs and checkpoints; results enter replay in schedule
+order, with the existing challenge/color sequence and per-game seeds.
+
+Worker count and games per update are independent: eight workers with sixteen
+games per iteration collect sixteen games before updating. Worker count alone
+does not increase games per update. The direct CLI keeps its original defaults
+of one worker and two games per update. The Slurm launcher now defaults to eight
+workers and eight games per update, controlled by `MCTS_GAME_WORKERS` and
+`MCTS_GAMES_PER_UPDATE`. Set those to `1` and `2` for the earlier schedule.
+
+Each worker uses one PyTorch CPU thread and its own inference model on `--device`.
+GPU inference is per worker, with separate CUDA contexts; requests are not batched
+across games. Allocate CPU and host/GPU memory for the worker count and benchmark
+throughput on the intended node. Eight workers do not guarantee eightfold speedup.
+Processes persist across rounds, and a round waits for its slowest game. Game and
+run deadlines still apply, with cooperative stops checked between searches.
+
+Parallel collection requires `--novelty-weight 0`, the default: the optional
+shared novelty ledger remains sequential. Held-out cohort generation and final
+evaluation remain sequential. Round reports distinguish collection wall time
+(`phase_seconds.self_play`, including worker setup/transfer) from summed game
+time (`phase_seconds.self_play_game_seconds`). Cutoffs still carry no value label.
 
 For the optional short multi-policy rollout, reward-audit and training-novelty
 experiment, see [MCTS_EXPLORATION_TRIAL.md](../../docs/MCTS_EXPLORATION_TRIAL.md).

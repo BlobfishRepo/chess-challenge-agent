@@ -1,0 +1,244 @@
+"""Core hybrid correctness, actual RL, exact continuation, and development controls."""
+from dataclasses import replace
+import json
+from pathlib import Path
+
+import chess
+import pytest
+
+torch = pytest.importorskip("torch")
+
+from chess_app.core import ChessGame
+from chess_app.mcts import extensive
+from chess_app.mcts.extensive_monitor import StopMonitor
+from chess_app.mcts.extensive_state import load_state
+from chess_app.mcts.network import EngineKnowledgePolicyValueNet, load_checkpoint, save_checkpoint
+from chess_app.mcts.search import HeuristicEvaluator, MCTSAgent, SearchConfig
+from chess_app.mcts.tactical import refine_value
+from chess_app.rl.challenges import ChallengeSpec
+
+
+def test_balanced_weighted_core_cycle():
+    specs = tuple(ChallengeSpec(f"rule-{i}", "CHALLENGE(FORBID(CAPTURE(T)))") for i in range(50))
+    specs += (ChallengeSpec("standard", "CHALLENGE()"),)
+    scheduled = [extensive.weighted_schedule(index, specs) for index in range(150)]
+    assert sum(not spec.rules for spec, _ in scheduled) == 50
+    assert {(spec.name, color) for spec, color in scheduled if spec.rules} == {
+        (spec.name, color) for spec in specs if spec.rules for color in (True, False)}
+
+
+def test_alpha_beta_preserves_state_and_never_replaces_a_partial_depth():
+    game = ChessGame("CHALLENGE()", True, "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1")
+    before = game.snapshot()
+    value, stats = refine_value(game, HeuristicEvaluator(), -.25, depth=2, nodes=512, seconds=10)
+    assert value == 1 and stats["ab_completed_depth"] >= 1
+    assert game.snapshot() == before
+    value, stats = refine_value(game, HeuristicEvaluator(), -.25, depth=2, nodes=1, seconds=10)
+    assert value == -.25 and stats["ab_completed_depth"] == 0
+    assert game.snapshot() == before
+
+
+def test_hybrid_respects_temporal_history_and_visit_accounting():
+    game = ChessGame("CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),"
+                     "DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))", True)
+    game.submit_move("g1f3")
+    game.submit_move("e7e5")
+    before = game.snapshot()
+    result = MCTSAgent(SearchConfig(simulations=3, ab_depth=2, ab_nodes=64, ab_seconds=2), seed=1).search(game)
+    assert chess.Move.from_uci(result.move).from_square == chess.F3
+    assert result.diagnostics["ab_leaf_calls"] > 0
+    assert result.diagnostics["ab_nodes"] > 0
+    assert result.diagnostics["ab_completed_iterations"] > 0
+    assert sum(result.visits.values()) == result.simulations == 3
+    assert sum(result.policy.values()) == pytest.approx(1.)
+    assert game.snapshot() == before
+    timed = MCTSAgent(SearchConfig(simulations=100, move_seconds=1e-9), seed=1).search(game)
+    assert timed.simulations == sum(timed.visits.values()) == 1
+
+
+def test_core_hybrid_supports_every_registered_condition_without_specialized_backend():
+    from chess_app.mcts.datasets import load_datasets, split_specs
+    document = load_datasets(["Core"])
+    config = SearchConfig(simulations=1, ab_depth=1, ab_nodes=1, ab_seconds=.001)
+    for split in ("train", "validation", "test"):
+        for spec in split_specs(document, split):
+            for color in (True, False):
+                game = ChessGame(spec.challenge, color)
+                result = MCTSAgent(config, seed=1).search(game)
+                assert result.move in {move.uci() for move in game.compliant_moves()}
+
+
+def test_monitor_coverage_burn_in_learning_rate_reduction_and_stop_persist():
+    monitor = StopMonitor(burn_in=100, loss_patience=2, strength_patience=2)
+    monitor.loss_check({"adequate": True, "loss": 1.}, 0)
+    assert monitor.loss_check({"adequate": True, "loss": 2.}, 10)["action"] == "continue"
+    assert monitor.loss_check({"adequate": False, "loss": 2.}, 100)["action"] == "insufficient_loss_coverage"
+    monitor.loss_check({"adequate": True, "loss": 1.3}, 100)
+    assert monitor.loss_check({"adequate": True, "loss": 1.3}, 110)["action"] == "halve_learning_rate"
+    resumed = StopMonitor(burn_in=100, loss_patience=2, strength_patience=2,
+                          state=json.loads(json.dumps(monitor.state)))
+    resumed.loss_check({"adequate": True, "loss": 1.3}, 120)
+    assert resumed.loss_check({"adequate": True, "loss": 1.3}, 130)["action"] == "stop"
+    assert resumed.state["stop_reason"] == "persistent_development_loss_regression"
+    strength = StopMonitor(burn_in=100, strength_patience=2)
+    baseline = {"adequate": True, "score": .6, "ordinary_score": .7}
+    assert strength.strength_check(baseline, 0)["new_best"]
+    assert not strength.strength_check(baseline | {"adequate": False}, 100)["new_best"]
+    assert strength.state["strength_bad_checks"] == 0
+    assert not strength.strength_check(baseline | {"score": .8, "ordinary_score": .5}, 110)["new_best"]
+    assert strength.strength_check(baseline, 120)["action"] == "stop"
+
+
+@pytest.fixture
+def small_protocol(tmp_path, monkeypatch):
+    torch.set_num_threads(1)
+    parent = tmp_path / "parent.pt"
+    save_checkpoint(parent, EngineKnowledgePolicyValueNet(value_scale=0))
+    rule = lambda deadline: f"CHALLENGE(WITHIN({deadline},AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+    document = {"schema": "registry-full-game-v1", "datasets": [{"dataset_id": "fixture"}],
+        "include_standard_chess": True, "splits": {split: [{"name": f"CH{index:06d}", "grammar": rule(index+2)}]
+            for index, split in enumerate(("train", "validation", "test"), 1)}}
+    monkeypatch.setattr(extensive, "load_datasets", lambda *_: document)
+    common = ["--parent", str(parent), "--device", "cpu", "--threads", "1", "--game-workers", "1",
+        "--games-per-update", "6", "--simulations", "1", "--minimum-policy-visits", "1", "--move-seconds", "0",
+        "--max-plies", "4", "--epochs", "1", "--seconds", "240", "--value-validation-seconds", "60",
+        "--value-validation-game-seconds", "60", "--probe-every-seconds", "0", "--loss-every-games", "2",
+        "--minimum-free-gb", "0", "--ab-seconds", ".001", "--ab-nodes", "1"]
+    return common, document
+
+
+def test_actual_policy_value_rl_and_exact_resume(tmp_path, small_protocol):
+    common, _ = small_protocol
+    uninterrupted, first, resumed = (tmp_path / name for name in ("whole", "first", "resumed"))
+    assert extensive.main([*common, "--output", str(uninterrupted), "--rounds", "2"]) == 0
+    assert extensive.main([*common, "--output", str(first), "--rounds", "1"]) == 0
+    assert extensive.main(["--resume", str(first / "resume.pt"), "--output", str(resumed), "--rounds", "1",
+                           "--device", "cpu", "--game-workers", "1", "--threads", "1"]) == 0
+    whole_model, _ = load_checkpoint(uninterrupted / "final.pt")
+    resumed_model, _ = load_checkpoint(resumed / "final.pt")
+    assert all(torch.equal(value, resumed_model.state_dict()[key]) for key, value in whole_model.state_dict().items())
+    whole, restored = load_state(uninterrupted / "resume.pt"), load_state(resumed / "resume.pt")
+    assert whole["attempts"] == restored["attempts"] == 12
+    assert whole["python_rng"] == restored["python_rng"]
+    assert torch.equal(whole["torch_rng"], restored["torch_rng"])
+    assert whole["monitor"] == restored["monitor"]
+    assert len(whole["replay"]) == len(restored["replay"])
+    assert {key: len(value) for key, value in whole["value_games"].items()} == {
+        key: len(value) for key, value in restored["value_games"].items()}
+    assert len(whole["cohort"]) == len(restored["cohort"])
+    summary = json.loads((resumed / "summary.json").read_text())
+    assert summary["rl_verified"] and summary["value_observations"] > 0
+    assert summary["head_change_l2"]["policy_head"] > 0 and summary["head_change_l2"]["value_head"] > 0
+    assert len(list(resumed.glob("iteration-*.json"))) == 2
+    from chess_app.mcts.full_game import main as evaluate_main
+    with pytest.raises(ValueError, match="overlap playing development"):
+        evaluate_main(["evaluate", "--run", str(resumed), "--seed", "2028111902", "--device", "cpu"])
+    assert not (resumed / "evaluation").exists()
+    with pytest.raises(ValueError, match="cannot change learning_rate"):
+        extensive.main(["--resume", str(first / "resume.pt"), "--output", str(tmp_path / "bad"),
+                        "--learning-rate", ".01", "--device", "cpu"])
+
+
+def test_parallel_hybrid_rl_and_exports(tmp_path, small_protocol):
+    from chess_app.mcts.extensive_reporting import export, read_data, page
+    common, _ = small_protocol
+    output = tmp_path / "hybrid"
+    assert extensive.main([*common, "--output", str(output), "--variant", "hybrid", "--rounds", "1",
+                           "--game-workers", "2"]) == 0
+    data = read_data(output)
+    assert data["summary"]["rl_verified"]
+    assert data["configuration"]["search"]["ab_depth"] == 2
+    assert data["rounds"][0]["value_observations"] > 0
+    games = [json.loads(line) for line in (output / "experience.jsonl").read_text().splitlines()]
+    assert all(game["source"] == "self_play_outcome_rl" for game in games)
+    assert all(game["reward_diagnostics"]["terminal_return"] is None for game in games if game["outcome"] == "truncated")
+    export(output, output / "figures")
+    assert (output / "figures/training_value.svg").is_file()
+    assert (output / "figures/rounds.csv").is_file()
+    assert "Stopping decisions" in page(data)
+    with pytest.raises(FileExistsError):
+        export(output, output / "figures")
+
+
+def test_resume_rejects_changed_registry_and_sources(tmp_path, small_protocol, monkeypatch):
+    common, document = small_protocol
+    output = tmp_path / "original"
+    extensive.main([*common, "--output", str(output), "--rounds", "1"])
+    monkeypatch.setattr(extensive, "source_hashes", lambda: {"changed": "source"})
+    with pytest.raises(ValueError, match="schedule or training source changed"):
+        extensive.main(["--resume", str(output / "resume.pt"), "--output", str(tmp_path / "bad-source"), "--device", "cpu"])
+
+
+def test_optimizer_failure_preserves_last_committed_resume(tmp_path, small_protocol, monkeypatch):
+    common, _ = small_protocol
+    output = tmp_path / "failure"
+
+    def fail(model, optimizer, *_args, **_kwargs):
+        with torch.no_grad():
+            model.value[-1].bias.add_(1.)
+        raise RuntimeError("injected partial optimizer failure")
+
+    monkeypatch.setattr(extensive, "optimize_policy", fail)
+    with pytest.raises(RuntimeError, match="partial optimizer"):
+        extensive.main([*common, "--output", str(output), "--rounds", "1"])
+    saved = load_state(output / "resume.pt")
+    assert saved["iteration"] == saved["attempts"] == saved["optimizer_updates"] == 0
+    assert (output / "error.json").is_file()
+
+
+def test_playing_checks_do_not_modify_weights_or_create_training_samples(tmp_path, small_protocol):
+    from types import SimpleNamespace
+    from chess_app.mcts.extensive_monitor import playing_probe
+    from chess_app.mcts.datasets import split_specs
+    from chess_app.mcts.run_budget import RunBudget
+    common, document = small_protocol
+    model = EngineKnowledgePolicyValueNet(value_scale=0)
+    before = {key: value.clone() for key, value in model.state_dict().items()}
+    args = SimpleNamespace(device="cpu", max_plies=4, probe_seconds=30, probe_simulations=1,
+        probe_move_seconds=.01, probe_games=2, ordinary_probe_games=2, probe_game_seconds=2,
+        max_probe_cutoff_fraction=.2)
+    report = playing_probe(model, model, split_specs(document, "validation"), SearchConfig(simulations=1),
+        args, tmp_path, 0, RunBudget(60), seed=2028111902)
+    assert report["planned"] == report["played"] == 8
+    assert not report["adequate"] and report["training_samples"] == 0
+    assert all(torch.equal(value, model.state_dict()[key]) for key, value in before.items())
+
+
+def test_live_dashboard_is_loopback_read_only_and_handles_startup(tmp_path):
+    from threading import Thread
+    import urllib.error
+    import urllib.request
+    from chess_app.mcts.extensive_reporting import server
+    from chess_app.mcts.extensive_state import atomic_json
+    atomic_json(tmp_path / "progress.json", {"phase": "collecting_training_games", "attempts": 4})
+    with server(tmp_path, 0) as dashboard:
+        thread = Thread(target=dashboard.serve_forever, daemon=True)
+        thread.start()
+        try:
+            assert dashboard.server_address[0] == "127.0.0.1"
+            base = f"http://127.0.0.1:{dashboard.server_port}"
+            with urllib.request.urlopen(base + "/data.json") as response:
+                assert json.loads(response.read())["progress"]["attempts"] == 4
+            with urllib.request.urlopen(base) as response:
+                assert b"Waiting for sufficiently covered measurements" in response.read()
+            with pytest.raises(urllib.error.HTTPError) as error:
+                urllib.request.urlopen(urllib.request.Request(base, data=b"change", method="POST"))
+            assert error.value.code == 501
+            assert json.loads((tmp_path / "progress.json").read_text())["attempts"] == 4
+        finally:
+            dashboard.shutdown()
+            thread.join(timeout=5)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="Requires an allocated CUDA GPU")
+@pytest.mark.parametrize("variant", ["mcts", "hybrid"])
+def test_cuda_eight_worker_rl_and_plot_exports(tmp_path, small_protocol, variant):
+    pytest.importorskip("matplotlib")
+    common, _ = small_protocol
+    output = tmp_path / variant
+    assert extensive.main([*common, "--output", str(output), "--device", "cuda", "--game-workers", "8",
+        "--games-per-update", "8", "--variant", variant, "--rounds", "1", "--export-plots"]) == 0
+    model, _ = load_checkpoint(output / "final.pt", device="cuda")
+    assert all(parameter.device.type == "cuda" for parameter in model.parameters())
+    assert (output / "plots/final/training_value.pdf").stat().st_size > 1000
+    assert json.loads((output / "summary.json").read_text())["rl_verified"]
