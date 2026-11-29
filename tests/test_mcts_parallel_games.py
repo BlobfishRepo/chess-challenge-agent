@@ -121,6 +121,57 @@ def test_worker_error_reaches_the_parent():
         collect(collector, EngineKnowledgePolicyValueNet(), [GameRequest("broken", "CHALLENGE(", True, 1)])
 
 
+def test_eight_workers_need_no_named_semaphores_and_stop_cooperatively(monkeypatch):
+    import multiprocessing.synchronize
+
+    def unavailable(*_args, **_kwargs):
+        raise AssertionError("Named multiprocessing semaphores are unavailable")
+
+    monkeypatch.setattr(multiprocessing.synchronize.SemLock, "__init__", unavailable)
+    torch.set_num_threads(1)
+    with GameCollector(8) as collector:
+        first = collect(collector, EngineKnowledgePolicyValueNet(), requests(8))
+        assert len(first) == 8
+        assert all(record["worker_pid"] != os.getpid() for _, _, record in first)
+        # Stop propagation needs no shared Event, even during a game. A parent
+        # stop received after the first result must drain in-flight games only.
+        budget = RunBudget(120)
+        submitted = []
+        original_submit = collector.executor.submit
+
+        def submit(*args, **kwargs):
+            submitted.append(args[1].seed)
+            return original_submit(*args, **kwargs)
+
+        monkeypatch.setattr(collector.executor, "submit", submit)
+        games = collector.collect(EngineKnowledgePolicyValueNet(), SearchConfig(simulations=1),
+            requests(24), device="cpu", max_plies=128, game_seconds=1,
+            budget=budget, forbidden_groups=set())
+        one = next(games)
+        count_at_stop = len(submitted)
+        budget.signal = 15
+        stopped = [one, *games]
+        assert len(stopped) == len(submitted) == count_at_stop
+        assert [job.seed for job, _, _ in stopped] == submitted
+        assert all(sample.value is None for _, samples, record in stopped
+                   if record["outcome"] == "truncated" for sample in samples)
+        processes = list(collector.executor.processes)
+    assert all(not process.is_alive() for process in processes)
+
+
+def test_abrupt_worker_exit_fails_without_hanging_or_leaking_children():
+    torch.set_num_threads(1)
+    with pytest.raises(RuntimeError, match="disconnected"):
+        with GameCollector(2) as collector:
+            collect(collector, EngineKnowledgePolicyValueNet(), requests(2))
+            processes = list(collector.executor.processes)
+            for process in processes:
+                process.terminate()
+                process.join(timeout=5)
+            collect(collector, EngineKnowledgePolicyValueNet(), requests(2))
+    assert all(not process.is_alive() for process in processes)
+
+
 @pytest.mark.parametrize("flags", [["--game-workers", "0"], ["--game-workers", "-1"],
                                   ["--game-workers", "2", "--novelty-weight", ".03"]])
 def test_invalid_parallel_settings_fail_before_creating_output(tmp_path, flags):

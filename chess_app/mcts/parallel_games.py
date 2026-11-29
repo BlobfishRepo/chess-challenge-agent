@@ -1,8 +1,7 @@
 """Collect a round of independent games against a frozen policy snapshot."""
-from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from concurrent.futures import FIRST_COMPLETED, wait
 from dataclasses import dataclass
 from io import BytesIO
-import multiprocessing
 import os
 import signal
 from time import perf_counter
@@ -51,9 +50,9 @@ def _initialize_worker(stop):
 
     global _worker_stop
     _worker_stop = stop
-    # The parent relays scheduler/terminal signals through this shared event.
+    # The parent relays scheduler/terminal signals through the control pipe.
     # Do not fork a CUDA context or multiply PyTorch's CPU thread pools.
-    # Leave SIGTERM available for ProcessPoolExecutor's broken-worker cleanup.
+    # Leave SIGTERM available for broken-worker cleanup.
     for name in ("SIGINT", "SIGUSR1"):
         number = getattr(signal, name, None)
         if number is not None:
@@ -115,10 +114,10 @@ class GameCollector:
 
     def __enter__(self):
         if self.workers > 1:
-            context = multiprocessing.get_context("spawn")
-            self.stop = context.Event()
-            self.executor = ProcessPoolExecutor(max_workers=self.workers, mp_context=context,
-                                                initializer=_initialize_worker, initargs=(self.stop,))
+            from chess_app.mcts.pipe_workers import PipeWorkers
+            self.executor = PipeWorkers(self.workers, _initialize_worker)
+            self.stop = self.executor.stop
+            print(f"Parallel collector: {self.workers} spawned workers; pipe communication", flush=True)
         return self
 
     def __exit__(self, *_):
