@@ -20,8 +20,16 @@ if [[ "${CORE_PREFLIGHT:-0}" == 1 ]]; then
 fi
 OUTPUT="${CORE_RUN:-artifacts/mcts/core-${VARIANT}-${SLURM_JOB_ID}}"
 if [[ -e "$OUTPUT" ]]; then echo "Output must be new: $OUTPUT" >&2; exit 2; fi
-selection=(--dataset Core --variant "$VARIANT" --parent "${CORE_PARENT:-artifacts/mcts/remote-bootstrap-v1/final.pt}")
-settings=(--total-seconds "${CORE_TOTAL_SECONDS:-259200}" --seed "${CORE_SEED:-2026111902}" \
+if [[ -n "${CORE_WARM_START:-}" && -n "${CORE_RESUME:-}" ]]; then
+  echo 'CORE_WARM_START and CORE_RESUME are mutually exclusive.' >&2; exit 2
+fi
+selection=(--dataset Core --variant "$VARIANT")
+if [[ -n "${CORE_WARM_START:-}" ]]; then
+  selection+=(--warm-start "$CORE_WARM_START")
+else
+  selection+=(--parent "${CORE_PARENT:-artifacts/mcts/remote-bootstrap-v1/final.pt}")
+fi
+settings=(--total-seconds "${CORE_TOTAL_SECONDS:-259200}" --seed "${CORE_SEED:-2026211902}" \
   --simulations "${CORE_SIMULATIONS:-64}" --minimum-policy-visits "${CORE_MINIMUM_VISITS:-32}" \
   --move-seconds "${CORE_MOVE_SECONDS:-5}" --games-per-update "${CORE_GAMES_PER_UPDATE:-16}" \
   --replay-size "${CORE_REPLAY_SIZE:-50000}" --ordinary-fraction "${CORE_ORDINARY_FRACTION:-0.3333333333333333}" \
@@ -30,6 +38,7 @@ if [[ -n "${CORE_RESUME:-}" ]]; then
   selection=(--resume "$CORE_RESUME" --variant "$VARIANT")
   settings=() # Resume restores immutable training settings and all stopping counters.
 fi
-exec "$PYTHON_BIN" -B -m chess_app.mcts.extensive \
-  "${selection[@]}" "${settings[@]}" --output "$OUTPUT" --device cuda --threads 2 \
-  --game-workers "${CORE_GAME_WORKERS:-8}" --seconds "${CORE_SECONDS:-79200}" --export-plots
+runtime=(--output "$OUTPUT" --device cuda --threads 2 --game-workers "${CORE_GAME_WORKERS:-8}" \
+         --seconds "${CORE_SECONDS:-79200}" --export-plots)
+if [[ "${CORE_READINESS_ONLY:-0}" == 1 ]]; then runtime+=(--readiness-only); fi
+exec "$PYTHON_BIN" -B -m chess_app.mcts.extensive "${selection[@]}" "${settings[@]}" "${runtime[@]}"

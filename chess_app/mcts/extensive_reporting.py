@@ -37,6 +37,7 @@ def read_data(run):
             "collection_wall_seconds": phase.get("self_play"), "summed_game_seconds": phase.get("self_play_game_seconds"),
             "optimization_seconds": phase.get("optimization"), "development_seconds": phase.get("value_validation")})
     return {"configuration": configuration, "progress": progress, "rounds": rows,
+            "active_probe": read(next(iter(sorted((run / "development").glob("probe-*/progress.json"), reverse=True)), run / "absent-probe")),
             "summary": read(run / "summary.json"), "run": str(run)}
 
 
@@ -88,18 +89,25 @@ def plots(data):
 def page(data):
     progress = data["progress"]
     status = {key: progress.get(key) for key in ("phase", "variant", "iteration", "attempts", "completed",
-              "elapsed_seconds", "value_observations", "learning_rate", "best_iteration", "stop_reason")}
+              "elapsed_seconds", "value_observations", "learning_rate", "best_iteration", "stop_reason",
+              "startup_ready", "value_search_weight")}
     panels = "".join(svg_plot(rows, "elapsed_hours", series, title) for rows, series, title in plots(data).values())
     monitor = html.escape(json.dumps(progress.get("monitor", {}), indent=2))
     probes = progress.get("probes", [])
     last = probes[-1] if probes else {}
     coverage = html.escape(json.dumps({key: last.get(key) for key in ("planned", "played", "adequate")}, indent=2))
+    active = html.escape(json.dumps(data.get("active_probe"), indent=2))
+    gate = html.escape(json.dumps(progress.get("value_gate"), indent=2))
+    cells = html.escape(json.dumps([cell for cell in last.get("cells", []) if not cell.get("adequate")], indent=2))
     return f'''<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="15">
 <title>Core RL training</title><style>body{{font:15px system-ui;background:#edf2f6;color:#17283e;max-width:1150px;margin:24px auto;padding:0 16px}}
 pre,svg{{background:white;border-radius:9px;padding:12px;box-sizing:border-box;width:100%;overflow:auto}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:16px}}code{{overflow-wrap:anywhere}}</style></head>
 <body><h1>Core RL training</h1><code>{html.escape(data['run'])}</code>
 <pre>{html.escape(json.dumps(status, indent=2))}</pre><div class="grid">{panels}</div>
 <h2>Stopping decisions</h2><pre>{monitor}</pre><h2>Latest playing-check coverage</h2><pre>{coverage}</pre>
+<h2>Active playing-check progress</h2><pre>{active}</pre>
+<h2>Learned-value search gate</h2><pre>{gate}</pre>
+<h2>Inadequate playing cells and cutoff reasons</h2><pre>{cells}</pre>
 <p>Development matches guide checkpoint selection and stopping. Cutoffs are unresolved and receive no training outcome label.
 These scores are not Elo estimates. Inadequate checks do not advance stopping patience. Final test games are separate.</p></body></html>'''
 
@@ -171,8 +179,21 @@ def main(argv=None):
     parser.add_argument("--serve", action="store_true")
     parser.add_argument("--port", type=int, default=8770)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--diagnose", action="store_true")
     args = parser.parse_args(argv)
-    if args.serve:
+    if args.diagnose:
+        data = read_data(args.run)
+        paths = sorted(args.run.glob("iteration-*.json"))
+        latest = json.loads(paths[-1].read_text(encoding="utf-8")) if paths else {}
+        probes = data["progress"].get("probes", [])
+        print(json.dumps({"run": str(args.run), "summary": data["summary"],
+            "progress": {k: v for k, v in data["progress"].items() if k != "probes"},
+            "latest_value_gate": (latest.get("value_validation") or {}).get("gate"),
+            "playing_checks": [{k: probe.get(k) for k in ("index", "planned", "played", "adequate", "score")}
+                               for probe in probes],
+            "latest_inadequate_cells": [cell for cell in probes[-1].get("cells", []) if not cell["adequate"]] if probes else [],
+            "active_probe": data.get("active_probe")}, indent=2, allow_nan=False))
+    elif args.serve:
         with server(args.run, args.port) as dashboard:
             print(f"Read-only training dashboard: http://127.0.0.1:{dashboard.server_port}", flush=True)
             try:
@@ -182,7 +203,7 @@ def main(argv=None):
     elif args.output:
         export(args.run, args.output)
     else:
-        parser.error("Use --serve or --output NEW_DIRECTORY")
+        parser.error("Use --serve, --diagnose or --output NEW_DIRECTORY")
     return 0
 
 

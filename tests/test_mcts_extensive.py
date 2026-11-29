@@ -99,11 +99,30 @@ def small_protocol(tmp_path, monkeypatch):
         "include_standard_chess": True, "splits": {split: [{"name": f"CH{index:06d}", "grammar": rule(index+2)}]
             for index, split in enumerate(("train", "validation", "test"), 1)}}
     monkeypatch.setattr(extensive, "load_datasets", lambda *_: document)
+    # Trainer tests use a controlled, genuinely terminal synthetic cohort.
+    # Full starting-board collection/retries are verified independently below.
+    def cohort(model, specs, config, args, output, budget, collector):
+        from chess_app.mcts.train import collect_game
+        from chess_app.mcts.network import NeuralEvaluator
+        rows = []
+        for spec in specs:
+            for color in (True, False):
+                fen = ("7k/5Q2/6K1/8/8/8/8/8 w - - 0 1" if color else
+                       "8/8/8/8/8/6k1/5q2/7K b - - 0 1") if not spec.rules else None
+                game = ChessGame(spec.challenge, color, fen)
+                samples, record = collect_game(game, MCTSAgent(config, NeuralEvaluator(model, device=args.device)),
+                    max_plies=4, seed=100 + len(rows), max_seconds=30, progress=False, knowledge=True)
+                assert record["outcome"] == "completed"
+                rows.append({"challenge": spec.name, "color": color, "challenged_color": color,
+                    "seed": 100 + len(rows), "moves": record["moves"],
+                    "return": record["reward_diagnostics"]["terminal_return"], "samples": samples})
+        return rows
+    monkeypatch.setattr(extensive, "collect_value_cohort", cohort)
     common = ["--parent", str(parent), "--device", "cpu", "--threads", "1", "--game-workers", "1",
         "--games-per-update", "6", "--simulations", "1", "--minimum-policy-visits", "1", "--move-seconds", "0",
         "--max-plies", "4", "--epochs", "1", "--seconds", "240", "--value-validation-seconds", "60",
         "--value-validation-game-seconds", "60", "--probe-every-seconds", "0", "--loss-every-games", "2",
-        "--minimum-free-gb", "0", "--ab-seconds", ".001", "--ab-nodes", "1"]
+        "--minimum-free-gb", "0", "--minimum-dev-games", "4", "--ab-seconds", ".001", "--ab-nodes", "1"]
     return common, document
 
 
@@ -132,7 +151,7 @@ def test_actual_policy_value_rl_and_exact_resume(tmp_path, small_protocol):
     assert len(list(resumed.glob("iteration-*.json"))) == 2
     from chess_app.mcts.full_game import main as evaluate_main
     with pytest.raises(ValueError, match="overlap playing development"):
-        evaluate_main(["evaluate", "--run", str(resumed), "--seed", "2028111902", "--device", "cpu"])
+        evaluate_main(["evaluate", "--run", str(resumed), "--seed", "2028211902", "--device", "cpu", "--seconds", "1"])
     assert not (resumed / "evaluation").exists()
     with pytest.raises(ValueError, match="cannot change learning_rate"):
         extensive.main(["--resume", str(first / "resume.pt"), "--output", str(tmp_path / "bad"),
@@ -233,6 +252,9 @@ def test_live_dashboard_is_loopback_read_only_and_handles_startup(tmp_path):
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="Requires an allocated CUDA GPU")
 @pytest.mark.parametrize("variant", ["mcts", "hybrid"])
 def test_cuda_eight_worker_rl_and_plot_exports(tmp_path, small_protocol, variant):
+    from types import SimpleNamespace
+    from chess_app.mcts.extensive_monitor import playing_probe
+    from chess_app.mcts.run_budget import RunBudget
     pytest.importorskip("matplotlib")
     common, _ = small_protocol
     output = tmp_path / variant
@@ -242,3 +264,164 @@ def test_cuda_eight_worker_rl_and_plot_exports(tmp_path, small_protocol, variant
     assert all(parameter.device.type == "cuda" for parameter in model.parameters())
     assert (output / "plots/final/training_value.pdf").stat().st_size > 1000
     assert json.loads((output / "summary.json").read_text())["rl_verified"]
+    args = SimpleNamespace(device="cuda", game_workers=8, probe_seconds=120, probe_simulations=1,
+        probe_move_seconds=0, probe_games=2, ordinary_probe_games=2, probe_game_seconds=30,
+        development_max_plies=8, max_plies=8, max_probe_cutoff_fraction=.2)
+    spec = ChallengeSpec("deadline", "CHALLENGE(WITHIN(3,AND(EQ(ACTOR(T),SELF),CASTLE(T))))")
+    report = playing_probe(model, model, (spec,), SearchConfig(simulations=1,
+        ab_depth=2 if variant == "hybrid" else 0, ab_nodes=1, ab_seconds=.001), args,
+        output, 0, RunBudget(180), seed=1000)
+    assert report["adequate"] and report["played"] == report["planned"] == 4
+
+
+def test_missing_cohort_fails_before_optimization(tmp_path, small_protocol, monkeypatch):
+    common, _ = small_protocol
+    monkeypatch.setattr(extensive, "collect_value_cohort", lambda *a, **k: [])
+    monkeypatch.setattr(extensive, "optimize_policy", lambda *a, **k: pytest.fail("optimizer must not run"))
+    output = tmp_path / "unready"
+    with pytest.raises(RuntimeError, match="Development readiness failed"):
+        extensive.main([*common, "--output", str(output), "--rounds", "1"])
+    assert json.loads((output / "error.json").read_text())["attempts"] == 0
+    assert not (output / "resume.pt").exists()
+    assert not list(output.glob("iteration-*.json"))
+
+
+@pytest.mark.parametrize("interrupted", [False, True])
+def test_inadequate_initial_playing_check_fails_before_optimization(tmp_path, small_protocol, monkeypatch, interrupted):
+    common, _ = small_protocol
+    if interrupted:
+        original = extensive.collect_value_cohort
+        def stopped_cohort(*args, **kwargs):
+            rows = original(*args, **kwargs)
+            args[5].signal = 15
+            return rows
+        monkeypatch.setattr(extensive, "collect_value_cohort", stopped_cohort)
+    monkeypatch.setattr(extensive, "playing_probe", lambda *a, **k: {
+        "adequate": False, "score": .2, "ordinary_score": .1, "planned": 8, "played": 8})
+    monkeypatch.setattr(extensive, "optimize_policy", lambda *a, **k: pytest.fail("optimizer must not run"))
+    output = tmp_path / "bad-playing"
+    with pytest.raises(RuntimeError, match="initial playing coverage"):
+        extensive.main([*common, "--output", str(output), "--probe-every-seconds", "600", "--rounds", "1"])
+    assert json.loads((output / "error.json").read_text())["attempts"] == 0
+    assert not (output / "resume.pt").exists()
+
+
+def test_warm_start_readiness_preserves_weights_then_resumes_training(tmp_path, small_protocol, monkeypatch):
+    import importlib.util
+    common, _ = small_protocol
+    source = tmp_path / "source"
+    extensive.main([*common, "--output", str(source), "--rounds", "1"])
+    checkpoint = source / "final.pt"
+    original, _ = load_checkpoint(checkpoint)
+    monkeypatch.setattr(extensive, "playing_probe", lambda *a, **k: {
+        "adequate": True, "score": .5, "ordinary_score": .5, "challenge_score": .5,
+        "planned": 8, "played": 8, "cells": []})
+    output = tmp_path / "ready"
+    export_flags = ["--export-plots"] if importlib.util.find_spec("matplotlib") is not None else []
+    assert extensive.main([*common[2:], "--warm-start", str(checkpoint), "--output", str(output),
+        "--readiness-only", "--probe-every-seconds", "600", *export_flags]) == 0
+    ready = load_state(output / "resume.pt")
+    prepared, _ = load_checkpoint(output / "initial.pt")
+    assert all(torch.equal(v, prepared.state_dict()[k]) for k, v in original.state_dict().items())
+    assert ready["attempts"] == ready["optimizer_updates"] == ready["iteration"] == 0
+    assert ready["replay"] == [] and ready["optimizer"]["state"] == {}
+    assert ready["startup_ready"] and ready["warm_start"]["sha256"]
+    assert prepared.value_neural_weight == 0
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["stop_reason"] == "readiness_check_complete" and not summary["rl_verified"]
+    if export_flags:
+        assert (output / "plots/final/training_value.pdf").stat().st_size > 1000
+    resumed = tmp_path / "after-readiness"
+    assert extensive.main(["--resume", str(output / "resume.pt"), "--output", str(resumed),
+        "--rounds", "1", "--device", "cpu", "--game-workers", "1", "--threads", "1"]) == 0
+    assert json.loads((resumed / "summary.json").read_text())["rl_verified"]
+
+
+def test_repeated_inadequate_checks_stop_without_consuming_strength_patience():
+    monitor = StopMonitor(max_inadequate_probes=2)
+    good = {"adequate": True, "score": .5, "ordinary_score": .5}
+    monitor.strength_check(good, 0)
+    monitor.strength_check({"adequate": False, "stage_interrupted": True}, 99)
+    assert monitor.state["coverage_bad_checks"] == 0
+    monitor.strength_check({"adequate": False}, 100)
+    monitor.strength_check(good, 101)
+    assert monitor.state["coverage_bad_checks"] == 0
+    monitor.strength_check({"adequate": False}, 102)
+    restored = StopMonitor(max_inadequate_probes=2, state=json.loads(json.dumps(monitor.state)))
+    restored.strength_check({"adequate": False}, 103)
+    assert restored.state["stop_reason"] == "development_playing_coverage_unavailable"
+    assert restored.state["strength_bad_checks"] == 0
+
+
+def test_cohort_retries_only_missing_slots_and_keeps_cutoffs_unlabeled(tmp_path):
+    from types import SimpleNamespace
+    from chess_app.mcts.extensive_monitor import collect_value_cohort
+    from chess_app.mcts.parallel_games import GameCollector
+    from chess_app.mcts.run_budget import RunBudget
+    spec = ChallengeSpec("deadline", "CHALLENGE(WITHIN(3,AND(EQ(ACTOR(T),SELF),CASTLE(T))))")
+    args = SimpleNamespace(device="cpu", value_validation_seconds=60, value_validation_games=2,
+        value_validation_attempts=2, value_validation_seed=1000, development_max_plies=8,
+        value_validation_game_seconds=30)
+    torch.set_num_threads(1)
+    model = EngineKnowledgePolicyValueNet(value_scale=0)
+    submitted = []
+    with GameCollector(1) as actual:
+        class FirstCutoff:
+            def collect(self, model, config, jobs, **options):
+                for job in jobs:
+                    submitted.append(job.seed)
+                    selected = dict(options, max_plies=1 if job.seed == 1000 else 8)
+                    yield from actual.collect(model, config, [job], **selected)
+        cohort = collect_value_cohort(model, (spec,), SearchConfig(simulations=1), args,
+            tmp_path, RunBudget(60), FirstCutoff())
+    assert submitted == [1000, 1002, 1001]
+    assert len(cohort) == 2 and {g["color"] for g in cohort} == {True, False}
+    assert all(s.value in (-1, 0, 1) for g in cohort for s in g["samples"])
+    rows = [json.loads(line) for line in (tmp_path / "value-validation/games.jsonl").read_text().splitlines()]
+    assert rows[0]["outcome"] == "truncated" and not rows[0]["value_development_eligible"]
+    assert rows[0]["reward_diagnostics"]["terminal_return"] is None
+    assert json.loads((tmp_path / "value-validation/cohort.json").read_text())["missing_slots"] == []
+
+
+@pytest.mark.parametrize("workers", [1, 2])
+def test_actual_parallel_playing_pairs_have_complete_coverage_without_mutation(tmp_path, workers):
+    from types import SimpleNamespace
+    from chess_app.mcts.extensive_monitor import playing_probe
+    from chess_app.mcts.run_budget import RunBudget
+    spec = ChallengeSpec("deadline", "CHALLENGE(WITHIN(3,AND(EQ(ACTOR(T),SELF),CASTLE(T))))")
+    args = SimpleNamespace(device="cpu", game_workers=workers, probe_seconds=60, probe_simulations=1,
+        probe_move_seconds=0, probe_games=2, ordinary_probe_games=2, probe_game_seconds=30,
+        development_max_plies=8, max_plies=8, max_probe_cutoff_fraction=.2)
+    torch.set_num_threads(1)
+    model = EngineKnowledgePolicyValueNet(value_scale=0)
+    before = {k: v.clone() for k, v in model.state_dict().items()}
+    report = playing_probe(model, model, (spec,), SearchConfig(simulations=1), args,
+        tmp_path, 0, RunBudget(120), seed=1000)
+    assert report["adequate"] and report["played"] == report["planned"] == 4
+    assert report["training_samples"] == 0 and report["game_workers"] == workers
+    assert all(c["cutoffs"] == 0 and not c["inadequate_reasons"] for c in report["cells"])
+    assert all(torch.equal(v, model.state_dict()[k]) for k, v in before.items())
+    assert json.loads((tmp_path / "development/probe-0000/progress.json").read_text())["complete"]
+
+
+def test_retry_seed_ranges_are_excluded_from_final_evaluation(tmp_path, small_protocol):
+    from chess_app.mcts.full_game import main as evaluate_main
+    common, _ = small_protocol
+    output = tmp_path / "retry-seeds"
+    extensive.main([*common, "--output", str(output), "--rounds", "1"])
+    with pytest.raises(ValueError, match="overlap training or value development"):
+        evaluate_main(["evaluate", "--run", str(output), "--seed", str(2027211902 + 5),
+            "--device", "cpu", "--seconds", "1"])
+    assert not (output / "evaluation").exists()
+
+
+def test_diagnostic_command_reports_gates_and_cutoff_cells(tmp_path, capsys):
+    from chess_app.mcts.extensive_reporting import main
+    from chess_app.mcts.extensive_state import atomic_json
+    atomic_json(tmp_path / "progress.json", {"phase": "stopped", "value_gate": {"passed": False},
+        "probes": [{"index": 0, "planned": 4, "played": 4, "adequate": False, "score": .25,
+                    "cells": [{"adequate": False, "cutoff_reasons": {"time_limit": 1}}]}]})
+    assert main(["--run", str(tmp_path), "--diagnose"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["progress"]["value_gate"]["passed"] is False
+    assert result["latest_inadequate_cells"][0]["cutoff_reasons"] == {"time_limit": 1}

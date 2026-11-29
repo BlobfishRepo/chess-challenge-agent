@@ -154,29 +154,43 @@ class GameCollector:
         if budget.training_done:
             return
         snapshot = freeze_model(model)
-        self.stop.clear()
         requests = list(requests)
+        tasks = [(request, snapshot, config, device, max_plies, game_seconds,
+                  budget.deadline, forbidden_groups) for request in requests]
+        for index, (samples, record) in self.run_tasks(_collect_worker, tasks, budget=budget):
+            yield requests[index], samples, record
+
+    def run_tasks(self, function, tasks, *, budget, label="Parallel games"):
+        """Run bounded, ordered tasks in the same persistent game processes."""
+        tasks = list(tasks)
+        if self.workers == 1:
+            for index, task in enumerate(tasks):
+                if budget.training_done:
+                    break
+                yield index, function(*task)
+            return
+        if self.executor is None:
+            raise RuntimeError("Use GameCollector as a context manager")
+        self.stop.clear()
         pending, completed = {}, {}
         submitted = emitted = 0
         next_status = perf_counter() + 30
 
         def submit():
             nonlocal submitted
-            future = self.executor.submit(
-                _collect_worker, requests[submitted], snapshot, config, device, max_plies,
-                game_seconds, budget.deadline, forbidden_groups)
+            future = self.executor.submit(function, *tasks[submitted])
             pending[future] = submitted
             submitted += 1
 
         try:
-            while submitted < min(self.workers, len(requests)) and not budget.training_done:
+            while submitted < min(self.workers, len(tasks)) and not budget.training_done:
                 submit()
             while pending:
                 if budget.training_done:
                     self.stop.set()
                 ready, _ = wait(pending, timeout=.1, return_when=FIRST_COMPLETED)
                 if perf_counter() >= next_status:
-                    print(f"Parallel games: {emitted + len(completed)}/{len(requests)} returned; "
+                    print(f"{label}: {emitted + len(completed)}/{len(tasks)} returned; "
                           f"{len(pending)} in flight; network frozen", flush=True)
                     next_status = perf_counter() + 30
                 for future in ready:
@@ -184,10 +198,9 @@ class GameCollector:
                     completed[index] = future.result()
                 # Deterministic replay insertion and logs, even for stragglers.
                 while emitted in completed:
-                    samples, record = completed.pop(emitted)
-                    yield requests[emitted], samples, record
+                    yield emitted, completed.pop(emitted)
                     emitted += 1
-                while submitted < len(requests) and len(pending) < self.workers and not budget.training_done:
+                while submitted < len(tasks) and len(pending) < self.workers and not budget.training_done:
                     submit()
         finally:
             if pending:

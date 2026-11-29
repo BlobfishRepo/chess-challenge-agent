@@ -5,6 +5,9 @@ neural-MCTS arms, eight workers, resumable RL, early stopping, live monitoring,
 and figure exports, use [CORE_EXTENSIVE_REMOTE_TRAINING.md](CORE_EXTENSIVE_REMOTE_TRAINING.md).
 The remainder of this page documents the earlier full-game experiment.
 
+For a run whose development checks never became adequate, use the
+[evaluation recovery procedure](CORE_EVALUATION_RECOVERY.md) before extending it.
+
 The current launcher trains **both policy and value**. It supersedes the earlier
 policy-only baseline. Existing `full-games-1331755` checkpoints, games, plots and
 its dependent evaluation are preserved; this update does not cancel remote jobs.

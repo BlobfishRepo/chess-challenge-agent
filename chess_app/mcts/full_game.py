@@ -544,12 +544,13 @@ def evaluate(args):
             else len(training_manifest["challenges"]) + bool(training_manifest.get("include_standard_chess"))
         )
         ranges = [(training["arguments"]["seed"], summary["attempts"]),
-                  (dev["validation_seed"], development_conditions * dev["validation_games_per_condition"])]
+                  (dev["validation_seed"], development_conditions * dev["validation_games_per_condition"]
+                   * training.get("arguments", {}).get("value_validation_attempts", 1))]
         if any(start <= args.seed + index*10000 + offset < start+count
                for start, count in ranges for index in range(len(specs))
                for offset in range(args.games_per_challenge)):
             raise ValueError("Final evaluation seeds overlap training or value development")
-        if training.get("trainer") == "core-extensive-v1":
+        if training.get("trainer") in {"core-extensive-v1", "core-extensive-v2"}:
             probe_seed = training["arguments"]["probe_seed"]
             probe_count = development_conditions * 100
             if any(probe_seed <= args.seed + index*10000 + offset < probe_seed+probe_count

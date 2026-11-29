@@ -4,6 +4,11 @@ Use `chess_app.mcts.extensive` for the new matched neural-MCTS and neural-MCTS
 with alpha-beta assistance experiments. The older full-game experiment and its
 outputs remain available. This guide does not submit jobs automatically.
 
+The corrected protocol is `core-extensive-v2`. For recovery from the initial
+run with inadequate development coverage, follow
+[CORE_EVALUATION_RECOVERY.md](CORE_EVALUATION_RECOVERY.md). It includes a helper
+that tests actual Core readiness before any further optimization.
+
 ## Protocol
 
 Both arms start from the same tracked bootstrap checkpoint, seed, fresh AdamW
@@ -64,6 +69,11 @@ board-disjoint or independent-from-all-history evaluation.
 Every 150 training attempts, measure fixed-reference policy KL and raw neural
 value MSE, with equal condition weighting. Adequate coverage requires both colors
 in every validation condition and at least 12 completed development games.
+Initial collection retries missing game slots up to four times with reserved
+distinct seeds, a three-hour collection budget, 1,800 seconds per game and a
+separate 1,024-ply development cap. Initial coverage and at least four decisive
+games are mandatory before training. Failure saves diagnostics and exits before
+any optimizer update; it does not freeze an unusable cohort and continue.
 After a 1,000-attempt burn-in, three checks more than 20% above the best combined
 fixed loss halve the learning rate once. Three further consecutive bad checks
 stop the run. A recovery resets the consecutive bad-check counter. Changing
@@ -74,8 +84,11 @@ Each validation challenge has two color-balanced games against each of two
 frozen references: initial-policy pure MCTS and heuristic pure MCTS. Ordinary
 chess gets eight games per reference. Core therefore plans 56 games per check.
 Both players have a 0.5-second soft move ceiling and 4,096-simulation safety cap.
-Checks have a one-hour budget and 180 seconds/game. Those limits can leave
-incomplete coverage; this is reported rather than treated as evidence of failure.
+Color pairs run in the same persistent workers used for collection. Checks have
+a two-hour budget, 900 seconds/game and the 1,024-ply development cap. They still
+may be incomplete; an inadequate initial check prevents training. Two consecutive
+inadequate later probes stop with a coverage-health reason, distinct from a
+strength plateau. Per-cell cutoff reasons and live pair counts are saved.
 
 Adequate playing coverage requires every cell to finish its planned attempts,
 with no more than 20% cutoffs per cell and no candidate errors. Scores count
@@ -178,7 +191,7 @@ workers and sixteen games per update for both arms. To change a fresh experiment
 export CORE_GAME_WORKERS=8 CORE_GAMES_PER_UPDATE=16
 export CORE_SIMULATIONS=64 CORE_MINIMUM_VISITS=32 CORE_MOVE_SECONDS=5
 export CORE_SECONDS=79200 CORE_TOTAL_SECONDS=259200
-export CORE_SEED=2026111902
+export CORE_SEED=2026211902
 ```
 
 Use the same settings for a matched pair. A later independent seed should start
