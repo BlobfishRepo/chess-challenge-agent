@@ -107,8 +107,9 @@ chess; inspect the saved playing evidence and `best_iteration`.
 
 All stages use eight game workers, eight games per frozen round, 128 requested
 simulations, a two-second soft move limit, and at most 16 optimizer steps per
-round. Slurm explicitly reserves ten CPUs for the eight worker processes and
-the parent's two threads; eight processes alone do not reserve CPU resources.
+round. On this cluster, do not request `--cpus-per-task`: its submission wrapper
+rejects explicit CPU counts and reports that CPUs are not limited. Eight game
+workers and two parent threads remain configured in the trainer.
 The `heuristic-residual-outcome-rl-v1` recipe learns an outcome-trained
 correction to the heuristic value, retains 128 completed games per condition,
 and mixes uniformly spaced positions with the final 32 plies for value replay.
@@ -129,6 +130,15 @@ Validation and test challenges never supply training labels. Audit-proven forced
 opening losses are quarantined only in the derived train/development schedule.
 The Core test split and Stockfish ladder are not run automatically by this
 training sequence; keep them for evaluation after model selection.
+
+If submission fails, inspect `logs/submission-STAGE.json` under the printed
+pipeline directory. The launcher records both output channels because this
+cluster's `sbatch` wrapper can report a rejection on stderr while exiting zero.
+When a reply omits the job ID, the launcher checks the queue once for its unique
+submission comment; it never automatically submits a replacement. Unverified
+or ambiguous replies stop submission and cancel only previously verified jobs
+in this pipeline. Inherited `SBATCH_*` defaults are removed for submissions;
+use the launcher's explicit account and partition options.
 
 Each training allocation retains its own JSON, PGNs, checkpoints, CSV and
 PNG/PDF/SVG exports. Full-Core continuation copies compact history so its plots

@@ -114,6 +114,105 @@ def test_partial_submission_cancels_only_jobs_created_for_this_pipeline(document
     assert pipeline.read_json(Path(document["root"]) / "pipeline.json")["submission"] == "failed"
 
 
+@pytest.mark.parametrize("stdout,stderr,expected", [
+    ("12345;cluster\n", "", "12345"),
+    ("Submitted batch job 12345\n", "", "12345"),
+    ("", "Submitted batch job 12345 on cluster ilab\n", "12345"),
+    ("warning: 10 CPUs requested\n12345\n", "warning: 24 GB", "12345"),
+    ("", "12345\n", None),
+    ("", "sbatch.real: error: rejected 10 CPUs", None),
+    ("12345\n67890\n", "", None),
+])
+def test_submission_reply_requires_an_unambiguous_complete_job_id(stdout, stderr, expected):
+    assert pipeline.submission_job_id(stdout, stderr) == expected
+
+
+def test_zero_exit_site_rejection_preserves_stderr_without_resubmitting(document, monkeypatch):
+    for stage in document["stages"]:
+        stage.pop("job_id")
+    rejection = ("sbatch.real: error: Job rejected: Please do not specify the number of CPUs. "
+                 "There is actually no limit.\nallocation failure: Unspecified error\n")
+    calls = []
+    def run(command, **kwargs):
+        calls.append(command)
+        if command[0] == "sbatch":
+            return SimpleNamespace(stdout="", stderr=rejection, returncode=0)
+        assert command[0] == "squeue"
+        return SimpleNamespace(stdout="998877|unrelated-submission\n")
+    monkeypatch.setattr(pipeline.subprocess, "run", run)
+    with pytest.raises(ValueError, match="Please do not specify the number of CPUs"):
+        pipeline.submit(document, ["--account=root", "--partition=unlimited"])
+    assert [command[0] for command in calls] == ["sbatch", "squeue"]
+    root = Path(document["root"])
+    reply = pipeline.read_json(root / "logs/submission-preflight.json")
+    assert reply["stderr"] == rejection and reply["returncode"] == 0
+    assert reply["recovery_error"] and "recovered_job_id" not in reply
+    assert pipeline.read_json(root / "pipeline.json")["submission"] == "failed"
+
+
+def test_missing_submission_output_recovers_only_its_unique_comment(document, monkeypatch):
+    calls = []
+    monkeypatch.setenv("SBATCH_CPUS_PER_TASK", "10")
+    monkeypatch.setenv("SBATCH_PARTITION", "stale-partition")
+    monkeypatch.setenv("PATH", os.environ["PATH"])
+    def run(command, **kwargs):
+        calls.append(command)
+        if command[0] == "sbatch":
+            assert not any(key.startswith("SBATCH_") for key in kwargs["env"])
+            assert kwargs["env"]["PATH"] == os.environ["PATH"]
+            assert "--partition=unlimited" in command
+            return SimpleNamespace(stdout="", stderr="", returncode=0)
+        assert command[0] == "squeue" and "--format=%i|%k" in command
+        token = next(arg.removeprefix("--comment=") for arg in calls[-2] if arg.startswith("--comment="))
+        return SimpleNamespace(stdout=f"998877|unrelated-submission\n{6000 + len(calls)}|{token}\n")
+    monkeypatch.setattr(pipeline.subprocess, "run", run)
+    pipeline.submit(document, ["--partition=unlimited"])
+    assert len(calls) == 26
+    assert all(stage["job_id"] != "998877" for stage in document["stages"])
+    assert len({stage["submission_token"] for stage in document["stages"]}) == 13
+    reply = pipeline.read_json(Path(document["root"]) / "logs/submission-preflight.json")
+    assert reply["recovered_job_id"] == document["stages"][0]["job_id"]
+
+
+def test_ambiguous_recovery_fails_and_cancels_only_verified_prior_jobs(document, monkeypatch):
+    for stage in document["stages"]:
+        stage.pop("job_id")
+    calls = []
+    def run(command, **kwargs):
+        calls.append(command)
+        if command[0] == "sbatch":
+            return SimpleNamespace(stdout="12345" if len(calls) == 1 else "", stderr="", returncode=0)
+        if command[0] == "squeue":
+            token = document["stages"][1]["submission_token"]
+            return SimpleNamespace(stdout=f"777|{token}\n888|{token}\n999|another-user-job\n")
+        assert command == ["scancel", "12345"]
+        return SimpleNamespace(stdout="")
+    monkeypatch.setattr(pipeline.subprocess, "run", run)
+    with pytest.raises(ValueError, match="No submission retry was attempted"):
+        pipeline.submit(document, [])
+    assert [command[0] for command in calls] == ["sbatch", "sbatch", "squeue", "scancel"]
+
+
+def test_nonzero_submission_error_is_saved(document, monkeypatch):
+    for stage in document["stages"]:
+        stage.pop("job_id")
+    def run(command, **kwargs):
+        raise subprocess.CalledProcessError(1, command, output="", stderr="Invalid account")
+    monkeypatch.setattr(pipeline.subprocess, "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        pipeline.submit(document, [])
+    reply = pipeline.read_json(Path(document["root"]) / "logs/submission-preflight.json")
+    assert reply["returncode"] == 1 and reply["stderr"] == "Invalid account"
+
+
+def test_site_entrypoints_do_not_request_rejected_cpu_counts():
+    for name in ("train_learning_pipeline.slurm", "train_core_extensive.slurm"):
+        script = (Path("scripts") / name).read_text()
+        directives = [line for line in script.splitlines() if line.startswith("#SBATCH")]
+        assert not any("--cpus-per-task" in line or "--ntasks" in line or " -c" in line for line in directives)
+        assert "#SBATCH --gpus=1" in directives
+
+
 def test_failed_pilot_blocks_expansion_but_preserves_the_sibling_pilot(document, monkeypatch):
     stage = document["stages"][1]
     allow_dependencies(document, stage)

@@ -47,7 +47,7 @@ Held-out Core test rules are never played by the curriculum opening audit.
 | --- | --- |
 | First scope | Ordinary chess only, full starting board |
 | Second scope | `core-small`: CH001038, CH001047, CH001062 plus ordinary chess; development CH001073/CH001074 plus ordinary chess |
-| Collection | Eight spawned pipe workers; eight games per frozen network update; ten explicitly allocated Slurm CPUs |
+| Collection | Eight spawned pipe workers; eight games per frozen network update; no explicit Slurm CPU count on this cluster |
 | Training search | 128 requested simulations, 2-second soft move limit; at least 32 completed visits for policy targets |
 | Hybrid | Same MCTS plus depth-2 alpha-beta, 64 nodes/call, 0.025 seconds/call, every sixteenth expansion; history-aware game controller |
 | Optimization | AdamW 1e-4; batch 128; one replay epoch, capped at 16 optimizer steps per round |

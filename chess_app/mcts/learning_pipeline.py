@@ -1,11 +1,14 @@
 """Submit and supervise a gated Slurm sequence; no Torch needed on the login node."""
 import argparse
 from datetime import datetime, timezone
+import getpass
+import hashlib
 from io import BytesIO
 import json
 import math
 import os
 from pathlib import Path
+import re
 import signal
 import socket
 import subprocess
@@ -155,6 +158,36 @@ def validate_sbatch_args(sbatch_args):
             raise ValueError("Use --account=NAME / --partition=NAME style resource options; pipeline owns dependency, export, output, time and working directory")
 
 
+def submission_job_id(stdout, stderr):
+    """Accept complete replies, never unrelated numbers in scheduler warnings."""
+    jobs = set()
+    for channel, output in (("stdout", stdout), ("stderr", stderr)):
+        for line in output.splitlines():
+            line = line.strip()
+            match = re.fullmatch(r"Submitted batch job ([1-9][0-9]*)(?: on cluster [\w.-]+)?", line)
+            if match:
+                jobs.add(match[1])
+            elif channel == "stdout":
+                match = re.fullmatch(r"([1-9][0-9]*)(?:;[\w.-]+)?", line)
+                if match:
+                    jobs.add(match[1])
+    return next(iter(jobs)) if len(jobs) == 1 else None
+
+
+def recover_submission(token):
+    """Look up this exact submission once. Never submit a replacement job."""
+    response = subprocess.run(["squeue", "--noheader", "--user", getpass.getuser(),
+                               "--format=%i|%k"], capture_output=True, text=True, check=True, timeout=15)
+    jobs = set()
+    for line in response.stdout.splitlines():
+        job, separator, comment = line.strip().partition("|")
+        if separator and comment.strip() == token and re.fullmatch(r"[1-9][0-9]*", job.strip()):
+            jobs.add(job.strip())
+    if len(jobs) != 1:
+        raise RuntimeError(f"Could not identify exactly one queued job with comment {token}: {sorted(jobs)}")
+    return next(iter(jobs))
+
+
 def submit(document, sbatch_args):
     root, source = Path(document["root"]), Path(document["source"])
     validate_sbatch_args(sbatch_args)
@@ -165,18 +198,42 @@ def submit(document, sbatch_args):
             failures = [s["id"] for s in document["stages"] if stage_status(root, s["id"]).get("state") == "failed"]
             if failures:
                 raise RuntimeError(f"Stage failed while submitting: {failures}")
-            command = ["sbatch", "--parsable", *sbatch_args, f"--job-name=sequence-{stage['id']}",
+            token = "chess-learning-" + hashlib.sha256(f"{root}:{stage['id']}".encode()).hexdigest()[:24]
+            stage["submission_token"] = token
+            write_json(manifest, document)
+            command = ["sbatch", "--parsable", *sbatch_args, f"--comment={token}", f"--job-name=sequence-{stage['id']}",
                 f"--time={slurm_time(stage['allocation_seconds'])}", f"--output={root / 'logs' / (stage['id'] + '-%j.log')}",
                 f"--chdir={source}", "--export=ALL"]
             if stage["dependencies"]:
                 command.append("--dependency=afterok:" + ":".join(by_id[key]["job_id"] for key in stage["dependencies"]))
-            environment = dict(os.environ, CORE_PIPELINE_SOURCE=str(source), CORE_PIPELINE_MANIFEST=str(manifest),
-                               CORE_PIPELINE_STAGE=stage["id"], PIPELINE_PYTHON=os.environ.get("PIPELINE_PYTHON", sys.executable))
-            result = subprocess.run([*command, str(source / "scripts/train_learning_pipeline.slurm")], env=environment,
-                                    capture_output=True, text=True, check=True)
-            job = result.stdout.strip().split(";", 1)[0]
-            if not job.isdigit():
-                raise ValueError(f"Unexpected sbatch job ID: {result.stdout!r}")
+            environment = {key: value for key, value in os.environ.items() if not key.startswith("SBATCH_")}
+            environment.update(CORE_PIPELINE_SOURCE=str(source), CORE_PIPELINE_MANIFEST=str(manifest),
+                CORE_PIPELINE_STAGE=stage["id"], PIPELINE_PYTHON=os.environ.get("PIPELINE_PYTHON", sys.executable))
+            command.append(str(source / "scripts/train_learning_pipeline.slurm"))
+            log = root / "logs" / f"submission-{stage['id']}.json"
+            try:
+                result = subprocess.run(command, env=environment, capture_output=True, text=True, check=True)
+            except subprocess.CalledProcessError as error:
+                write_json(log, {"command": command, "returncode": error.returncode,
+                    "stdout": error.stdout or "", "stderr": error.stderr or "", "submission_token": token})
+                print(f"sbatch failed for {stage['id']}: {error.stderr or error.stdout or error}. Details: {log}", flush=True)
+                raise
+            stdout, stderr = result.stdout or "", getattr(result, "stderr", "") or ""
+            reply = {"command": command, "returncode": getattr(result, "returncode", 0),
+                     "stdout": stdout, "stderr": stderr, "submission_token": token}
+            write_json(log, reply)
+            job = submission_job_id(stdout, stderr)
+            if job is None:
+                try:
+                    job = recover_submission(token)
+                    reply.update(recovered_job_id=job)
+                    write_json(log, reply)
+                    print(f"Recovered {stage['id']} job ID from its unique Slurm comment", flush=True)
+                except (OSError, subprocess.SubprocessError, RuntimeError) as error:
+                    reply.update(recovery_error=str(error))
+                    write_json(log, reply)
+                    raise ValueError(f"No verified sbatch job ID for {stage['id']}; stdout={stdout!r}; "
+                        f"stderr={stderr!r}. {error}. Details: {log}. No submission retry was attempted.") from error
             stage["job_id"] = job
             write_json(manifest, document)
             print(f"{stage['id']}: job {job}", flush=True)
@@ -353,8 +410,8 @@ def main(argv=None):
     document["dashboard_host"] = socket.getfqdn()
     write_json(root / "pipeline.json", document)
     snapshot_sources(repository, root / "source", revision)
-    submit(document, sbatch_args)
     print(f"Pipeline: {root / 'pipeline.json'}", flush=True)
+    submit(document, sbatch_args)
     if not args.no_dashboard:
         start_dashboard(root / "pipeline.json", args.port)
         print(f"Dashboard stays on this login host: http://127.0.0.1:{args.port}", flush=True)

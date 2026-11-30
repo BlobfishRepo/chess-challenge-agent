@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=core-rl
 #SBATCH --gpus=1
-#SBATCH --cpus-per-task=10
 #SBATCH --mem=24G
 #SBATCH --time=1-00:00:00
 #SBATCH --signal=B:USR1@900
