@@ -20,12 +20,15 @@ from chess_app.mcts.datasets import load_datasets, split_specs
 from chess_app.mcts.extensive_monitor import StopMonitor, fixed_loss, playing_probe, collect_value_cohort
 from chess_app.mcts.extensive_state import atomic_json, digest, load_state, save_state, source_hashes
 from chess_app.mcts.full_game import optimize_policy, pgn_text
-from chess_app.mcts.full_game_value import check_values, retain_value_game, trajectory_key
+from chess_app.mcts.full_game_value import check_values, retain_value_game
 from chess_app.mcts.network import (EngineKnowledgePolicyValueNet, load_checkpoint, save_checkpoint,
                                     LearnedValuePolicyValueNet, enable_learned_value, with_value_blend)
 from chess_app.mcts.parallel_games import GameCollector, GameRequest, freeze_model, restore_model
 from chess_app.mcts.run_budget import RunBudget
 from chess_app.mcts.search import SearchConfig
+from chess_app.mcts.learning_protocol import scoped_dataset, trajectory_digest, learning_evidence
+from chess_app.mcts.value_feedback import calibrate_values
+from chess_app.mcts.search_diagnostics import benchmark_search
 
 PROFILE = "full-starting-board-policy-value-v2"
 RUNTIME = {"output", "resume", "seconds", "rounds", "device", "game_workers", "threads", "export_plots", "registry", "readiness_only"}
@@ -56,6 +59,9 @@ def validate_seed_ranges(args, conditions):
                  (args.value_validation_seed, args.value_validation_seed + conditions * args.value_validation_games * args.value_validation_attempts),
                  (args.probe_seed, args.probe_seed + conditions * 100),
                  (args.test_seed, args.test_seed + conditions * 10000)]
+    if args.value_gate_source == "calibration":
+        count = (args.max_games // args.calibration_every_games + 1) * conditions * args.calibration_games * args.calibration_attempts
+        intervals.append((args.calibration_seed, args.calibration_seed + count))
     for index, (left, right) in enumerate(intervals):
         for other_left, other_right in intervals[index + 1:]:
             if max(left, other_left) < min(right, other_right):
@@ -76,9 +82,13 @@ def train(args, explicit):
         if not args.warm_start:
             args.parent = args.parent or "artifacts/mcts/remote-bootstrap-v1/final.pt"
     settings = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items() if key not in RUNTIME}
-    if args.readiness_only and not args.probe_every_seconds:
+    if args.readiness_only and not (args.probe_every_seconds or args.probe_every_games):
         raise ValueError("Readiness requires playing checks enabled, including on resume")
-    document = load_datasets([args.dataset], args.registry)
+    if args.require_learning_improvement and not (args.probe_every_seconds or args.probe_every_games):
+        raise ValueError("Learning qualification requires playing checks enabled")
+    original_document = load_datasets([args.dataset], args.registry)
+    source_dataset_hash = digest(original_document)
+    document, audit_reports = scoped_dataset(original_document, args.training_scope, args.audit_openings)
     train_specs, development_specs = split_specs(document, "train"), split_specs(document, "validation")
     fingerprint, sources = digest(document), source_hashes()
     validate_seed_ranges(args, max(len(train_specs), len(development_specs), len(split_specs(document, "test"))))
@@ -106,8 +116,9 @@ def train(args, explicit):
         if args.warm_start:
             if not isinstance(model, LearnedValuePolicyValueNet):
                 raise ValueError("--warm-start requires a learned-value MCTS model checkpoint")
-            old_hash = parent_document.get("metadata", {}).get("dataset_hash")
-            if old_hash is not None and old_hash != fingerprint:
+            parent_metadata = parent_document.get("metadata", {})
+            old_hash = parent_metadata.get("source_dataset_hash", parent_metadata.get("dataset_hash"))
+            if old_hash is not None and old_hash not in (fingerprint, source_dataset_hash):
                 raise ValueError("Warm-start checkpoint used a different dataset")
         elif not isinstance(model, EngineKnowledgePolicyValueNet) or model.value_scale != 0:
             raise ValueError("Fresh arms require a heuristic-value warm start; use --warm-start for trained weights")
@@ -127,6 +138,10 @@ def train(args, explicit):
         "last_loss_attempt": 0, "last_probe_elapsed": 0., "last_save_elapsed": 0.,
         "no_value_games": 0, "no_policy_games": 0, "no_ab_games": 0,
         "best_model": initial_bytes, "best_iteration": 0, "monitor": None}
+    for key, value in {"training_trajectory_hashes": [], "heldout_trajectory_hashes": [],
+                       "calibration_index": 0, "last_calibration_attempt": 0,
+                       "no_neural_value_games": 0, "neural_value_games": 0, "last_probe_attempt": 0}.items():
+        state.setdefault(key, value)
     if previous:
         optimizer.load_state_dict(state["optimizer"])
         rng.setstate(state["python_rng"])
@@ -143,9 +158,12 @@ def train(args, explicit):
                                   text=True, check=True, timeout=5).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         revision = None
-    configuration = {"profile": PROFILE, "trainer": "core-extensive-v2", "arguments": settings | {
+    configuration = {"profile": PROFILE, "trainer": "core-extensive-v3", "arguments": settings | {
             "seed": args.seed, "device": args.device, "game_workers": args.game_workers},
         "manifest": document, "manifest_sha256": fingerprint, "search": asdict(config),
+        "source_dataset_hash": source_dataset_hash, "training_scope": args.training_scope,
+        "opening_audit": audit_reports,
+        "value_gate_source": args.value_gate_source,
         "value_evaluator": "convex_heuristic_neural", "value_learning_enabled": True,
         "initial_fen": chess.STARTING_FEN, "source_hashes": sources,
         "evaluation_path": "evaluation/results.json",
@@ -174,8 +192,10 @@ def train(args, explicit):
     available = min(args.seconds, max(0., args.total_seconds - before_elapsed))
     stop_reason = None
     latest_values, latest_fixed = state.get("latest_values"), state.get("latest_fixed")
+    latest_calibration = state.get("latest_calibration")
     metadata = {"profile": PROFILE, "search": asdict(config), "dataset_hash": fingerprint,
-                "variant": args.variant, "trainer": "core-extensive-v2"}
+                "source_dataset_hash": source_dataset_hash, "training_scope": args.training_scope,
+                "variant": args.variant, "trainer": "core-extensive-v3"}
 
     def progress(phase, elapsed):
         atomic_json(args.output / "progress.json", {"phase": phase, "variant": args.variant,
@@ -184,7 +204,13 @@ def train(args, explicit):
             "learning_rate": optimizer.param_groups[0]["lr"], "monitor": monitor.state,
             "fixed_loss": latest_fixed, "probes": state["probes"], "best_iteration": state["best_iteration"],
             "value_search_weight": model.value_neural_weight,
-            "value_gate": latest_values.get("gate") if latest_values else None,
+            "value_gate_source": args.value_gate_source,
+            "value_gate": ((latest_calibration or {}).get("gate", {"passed": False,
+                "reasons": ["waiting for fresh on-policy calibration"], "weight": model.value_neural_weight})
+                if args.value_gate_source == "calibration" else latest_values.get("gate") if latest_values else None),
+            "calibration": latest_calibration, "neural_value_self_play_games": state["neural_value_games"],
+            "learning_evidence": learning_evidence(state, args.score_delta),
+            "search_diagnostics": state.get("search_diagnostics"),
             "startup_ready": state.get("startup_ready", False),
             "stop_reason": stop_reason})
 
@@ -192,7 +218,7 @@ def train(args, explicit):
         if not all(torch.isfinite(value).all().item() for value in model.state_dict().values()):
             raise RuntimeError("Refusing to replace the last valid resume state with nonfinite weights")
         state.update(model=freeze_model(model), optimizer=optimizer.state_dict(),
-            latest_values=latest_values, latest_fixed=latest_fixed,
+            latest_values=latest_values, latest_fixed=latest_fixed, latest_calibration=latest_calibration,
             python_rng=rng.getstate(), torch_rng=torch.get_rng_state(),
             cuda_rng=torch.cuda.get_rng_state_all() if args.device.startswith("cuda") else [],
             elapsed_seconds=elapsed, last_save_elapsed=elapsed)
@@ -221,7 +247,7 @@ def train(args, explicit):
                     raise RuntimeError("Development readiness failed: require completed games for both colors in every "
                         "condition, minimum completed count and four decisive games. Inspect value-validation/cohort.json")
                 monitor.loss_check(latest_fixed, 0)
-                if args.probe_every_seconds:
+                if args.probe_every_seconds or args.probe_every_games:
                     progress("initial_playing_development", elapsed())
                     probe = playing_probe(model, initial, development_specs, config, args,
                         args.output, 0, budget, seed=args.probe_seed, collector=collector)
@@ -234,7 +260,14 @@ def train(args, explicit):
                     state["last_probe_elapsed"] = elapsed()
                 state["startup_ready"] = True
                 checkpoint(elapsed(), best=True)
-            heldout = {trajectory_key(game) for game in state["cohort"]}
+            heldout = set(state["heldout_trajectory_hashes"])
+            heldout.update(trajectory_digest(game) for game in state["cohort"])
+            state["heldout_trajectory_hashes"] = sorted(heldout)
+            training_keys = set(state["training_trajectory_hashes"])
+            if args.search_diagnostics:
+                progress("measuring_search_throughput", elapsed())
+                state["search_diagnostics"] = benchmark_search(model, initial, config, device=args.device, budget=budget)
+                atomic_json(args.output / f"search-diagnostics-{state['iteration']:04d}.json", state["search_diagnostics"])
             while (not args.readiness_only and not budget.training_done and state["attempts"] < args.max_games
                    and (args.rounds < 0 or state["iteration"] - start_iteration < args.rounds)):
                 if shutil.disk_usage(args.output).free < args.minimum_free_gb * 1024**3:
@@ -249,11 +282,13 @@ def train(args, explicit):
                     spec, color = weighted_schedule(state["attempts"] + offset, train_specs, args.ordinary_fraction)
                     jobs.append(GameRequest(spec.name, spec.text, color, args.seed + state["attempts"] + offset))
                 episodes = []
+                round_value_weight = model.value_neural_weight
                 for job, samples, record in collector.collect(model, config, jobs, device=args.device,
                         max_plies=args.max_plies, game_seconds=args.game_seconds, budget=budget, forbidden_groups=set()):
                     record.update(iteration=iteration, challenge=job.name, grammar=job.grammar,
                                   source="self_play_outcome_rl", task_type="full_game")
-                    if trajectory_key(record) in heldout:
+                    key = trajectory_digest(record)
+                    if key in heldout:
                         samples = []
                         record["replay_exclusion"] = "duplicate_frozen_development_trajectory"
                     policy_samples = [sample for sample, trace in zip(samples, record["trace"])
@@ -261,6 +296,10 @@ def train(args, explicit):
                     accepted = retain_value_game(state["value_games"], job.name, samples, record,
                                                  capacity=args.value_games_per_condition)
                     state["value_train_games"] += accepted
+                    if samples:
+                        training_keys.add(key)
+                    if record["trace"] and round_value_weight > 0:
+                        state["neural_value_games"] += 1
                     state["no_value_games"] = 0 if accepted else state["no_value_games"] + 1
                     state["no_policy_games"] = 0 if policy_samples else state["no_policy_games"] + 1
                     state["no_ab_games"] = (0 if record["reward_diagnostics"].get("ab_completed_iterations", 0)
@@ -271,6 +310,12 @@ def train(args, explicit):
                         value_training_eligible=bool(accepted), low_visit_policy_exclusions=len(samples)-len(policy_samples))
                     qs = [row["selected_search_q"] for row in record["trace"] if row.get("selected_search_q") is not None]
                     record.update(search_q_mean=sum(qs)/len(qs) if qs else None, search_q_decisions=len(qs))
+                    visits = [row["completed_simulations"] for row in record["trace"]
+                              if row.get("completed_simulations") is not None]
+                    record["search_statistics"] = {"decisions": len(visits), "simulations": sum(visits),
+                        "below_requested": sum(n < config.simulations for n in visits),
+                        "seconds": sum(row.get("search_seconds", 0.) for row in record["trace"]),
+                        "value_neural_weight": round_value_weight}
                     state["replay"].extend(policy_samples)
                     state["replay"] = state["replay"][-args.replay_size:]
                     state["attempts"] += 1
@@ -288,16 +333,29 @@ def train(args, explicit):
                     state["iteration"] -= 1
                     break
                 progress("optimizing_policy_and_value", elapsed())
+                state["training_trajectory_hashes"] = sorted(training_keys)
                 started = perf_counter()
                 losses = optimize_policy(model, optimizer, state["replay"], epochs=args.epochs,
                     batch_size=args.batch_size, device=args.device, rng=rng,
-                    value_games=state["value_games"], value_loss_weight=1.)
+                    value_games=state["value_games"], value_loss_weight=1., max_updates=args.updates_per_round)
                 state["optimizer_updates"] += losses["updates"]
                 state["value_observations"] += losses.get("value_observations", 0)
                 optimization_seconds = perf_counter() - started
                 started = perf_counter()
                 latest_values = check_values(model, state["cohort"], [spec.name for spec in development_specs],
-                    device=args.device, train_games=state["value_train_games"], min_dev_games=args.minimum_dev_games)
+                    device=args.device, train_games=state["value_train_games"], min_dev_games=args.minimum_dev_games,
+                    apply_gate=args.value_gate_source == "validation")
+                if (args.value_gate_source == "calibration" and not budget.training_done and
+                        state["attempts"] - state["last_calibration_attempt"] >= args.calibration_every_games):
+                    progress("calibrating_on_policy_values", elapsed())
+                    latest_calibration = calibrate_values(model, train_specs, args, args.output, budget,
+                                                         collector, state, config)
+                    heldout = set(state["heldout_trajectory_hashes"])
+                    gate = latest_calibration["gate"]
+                    print(f"Value calibration {latest_calibration['index']}: weight={model.value_neural_weight:.0%}; "
+                          f"reasons={gate['reasons']}", flush=True)
+                state["no_neural_value_games"] = (0 if model.value_neural_weight > 0 else
+                    state["no_neural_value_games"] + len(episodes))
                 loss_action = {"action": "not_due"}
                 if state["attempts"] - state["last_loss_attempt"] >= args.loss_every_games:
                     latest_fixed = fixed_loss(model, state["cohort"], device=args.device,
@@ -308,7 +366,8 @@ def train(args, explicit):
                         for group in optimizer.param_groups:
                             group["lr"] *= .5
                 new_best = False
-                if (args.probe_every_seconds and elapsed() - state["last_probe_elapsed"] >= args.probe_every_seconds
+                if ((args.probe_every_seconds and elapsed() - state["last_probe_elapsed"] >= args.probe_every_seconds
+                        or args.probe_every_games and state["attempts"]-state["last_probe_attempt"] >= args.probe_every_games)
                         and not budget.training_done and not monitor.state["stop_reason"]):
                     progress("playing_development_matches", elapsed())
                     probe = playing_probe(model, initial, development_specs, config, args,
@@ -318,11 +377,17 @@ def train(args, explicit):
                     decision = monitor.strength_check(probe, state["attempts"])
                     new_best = decision["new_best"]
                     state["last_probe_elapsed"] = elapsed()
+                    state["last_probe_attempt"] = state["attempts"]
                     if new_best:
                         state.update(best_model=freeze_model(model), best_iteration=iteration)
+                    if args.search_diagnostics:
+                        progress("measuring_search_throughput", elapsed())
+                        state["search_diagnostics"] = benchmark_search(model, initial, config, device=args.device, budget=budget)
+                        atomic_json(args.output / f"search-diagnostics-{iteration:04d}.json", state["search_diagnostics"])
                 norm = changes(model, initial_parameters)
                 record = {"iteration": iteration, "episodes": episodes, "losses": losses,
                     "elapsed_seconds": elapsed(), "value_validation": latest_values,
+                    "value_calibration": latest_calibration,
                     "fixed_development_loss": latest_fixed, "loss_action": loss_action,
                     "value_search_weight": model.value_neural_weight, "value_training_games": state["value_train_games"],
                     "replay_samples": len(state["replay"]), "teacher_replay_samples": 0,
@@ -335,7 +400,7 @@ def train(args, explicit):
                 atomic_json(args.output / f"iteration-{iteration:04d}.json", record)
                 progress("round_complete", elapsed())
                 print(f"Round {iteration}: updates={losses['updates']}, policy={losses['policy_loss']}, "
-                      f"value={losses.get('value_loss')}, neural search share={model.value_neural_weight:.0%}, "
+                      f"value={losses.get('value_loss')}, learned-value weight={model.value_neural_weight:.0%}, "
                       f"stop={monitor.state['stop_reason']}", flush=True)
                 if new_best or loss_action["action"] == "halve_learning_rate" or elapsed()-state["last_save_elapsed"] >= args.checkpoint_seconds:
                     checkpoint(elapsed(), best=new_best)
@@ -347,6 +412,9 @@ def train(args, explicit):
                     break
                 if state["no_policy_games"] >= args.max_games_without_policy:
                     stop_reason = "no_recent_sufficient_visit_policy_targets"
+                    break
+                if state["no_neural_value_games"] >= args.max_games_without_neural_value:
+                    stop_reason = "learned_value_gate_persistently_closed"
                     break
                 if args.variant == "hybrid" and state["no_ab_games"] >= args.max_games_without_tactics:
                     stop_reason = "alpha_beta_never_completed_within_budget"
@@ -374,16 +442,18 @@ def train(args, explicit):
     save_checkpoint(args.output / "best.pt", restore_model(state["best_model"], "cpu"),
                     metadata=metadata | {"iteration": state["best_iteration"], "selection": "development playing score; initial fallback"})
     norm = changes(model, initial_parameters)
-    summary = {"profile": PROFILE, "trainer": "core-extensive-v2", "variant": args.variant,
+    summary = {"profile": PROFILE, "trainer": "core-extensive-v3", "variant": args.variant,
         "attempts": state["attempts"], "completed_games": state["completed"],
         "cutoffs": state["attempts"]-state["completed"], "iterations": state["iteration"],
         "optimizer_updates": state["optimizer_updates"], "value_observations": state["value_observations"],
         "value_training_games": state["value_train_games"], "seconds": state["elapsed_seconds"],
         "value_evaluator": "convex_heuristic_neural", "value_search_weight": model.value_neural_weight,
+        "value_gate_source": args.value_gate_source, "neural_value_self_play_games": state["neural_value_games"],
         "stop_reason": stop_reason, "parameter_change_l2": norm["all"], "head_change_l2": norm,
         "rl_verified": state["value_observations"] > 0 and norm["value_head"] > 0 and norm["policy_head"] > 0,
         "best_iteration": state["best_iteration"], "monitor": monitor.state, "playing_strength_validated": False}
     summary["startup_ready"] = state.get("startup_ready", False)
+    summary["learning_evidence"] = learning_evidence(state, args.score_delta)
     atomic_json(args.output / "summary.json", summary)
     progress("stopped", state["elapsed_seconds"])
     if args.export_plots:
@@ -401,6 +471,17 @@ def main(argv=None):
     parser.add_argument("--readiness-only", action="store_true")
     parser.add_argument("--parent")
     parser.add_argument("--dataset")
+    parser.add_argument("--training-scope", choices=("standard", "core-small", "core"), default="core")
+    parser.add_argument("--audit-openings", action="store_true")
+    parser.add_argument("--value-gate-source", choices=("calibration", "validation"), default="calibration")
+    parser.add_argument("--calibration-every-games", type=int, default=64)
+    parser.add_argument("--calibration-games", type=int, default=8)
+    parser.add_argument("--calibration-attempts", type=int, default=2)
+    parser.add_argument("--calibration-seconds", type=float, default=1800)
+    parser.add_argument("--calibration-minimum-games", type=int, default=8)
+    parser.add_argument("--calibration-seed", type=int, default=2066111902)
+    parser.add_argument("--require-learning-improvement", action="store_true")
+    parser.add_argument("--search-diagnostics", action="store_true")
     parser.add_argument("--registry", type=Path, default=Path("data/registry"))
     parser.add_argument("--variant", choices=("mcts", "hybrid"))
     parser.add_argument("--device", default="cuda")
@@ -419,7 +500,8 @@ def main(argv=None):
     parser.add_argument("--max-plies", type=int, default=512)
     parser.add_argument("--game-seconds", type=float, default=1200)
     parser.add_argument("--learning-rate", type=float, default=.0001)
-    parser.add_argument("--epochs", type=int, default=2)
+    parser.add_argument("--epochs", type=int, default=1)
+    parser.add_argument("--updates-per-round", type=int, default=32)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--replay-size", type=int, default=50000)
     parser.add_argument("--value-games-per-condition", type=int, default=32)
@@ -444,8 +526,10 @@ def main(argv=None):
     parser.add_argument("--burn-in-games", type=int, default=1000)
     parser.add_argument("--max-games-without-value", type=int, default=512)
     parser.add_argument("--max-games-without-policy", type=int, default=128)
+    parser.add_argument("--max-games-without-neural-value", type=int, default=256)
     parser.add_argument("--max-games-without-tactics", type=int, default=128)
     parser.add_argument("--probe-every-seconds", type=float, default=14400)
+    parser.add_argument("--probe-every-games", type=int, default=0)
     parser.add_argument("--probe-seconds", type=float, default=7200)
     parser.add_argument("--probe-game-seconds", type=float, default=900)
     parser.add_argument("--max-inadequate-probes", type=int, default=2)
@@ -454,21 +538,21 @@ def main(argv=None):
     parser.add_argument("--probe-games", type=int, default=2)
     parser.add_argument("--ordinary-probe-games", type=int, default=8)
     parser.add_argument("--max-probe-cutoff-fraction", type=float, default=.2)
-    parser.add_argument("--seed", type=int, default=2026211902)
-    parser.add_argument("--value-validation-seed", type=int, default=2027211902)
-    parser.add_argument("--probe-seed", type=int, default=2028211902)
-    parser.add_argument("--test-seed", type=int, default=2029211902)
+    parser.add_argument("--seed", type=int, default=2026311902)
+    parser.add_argument("--value-validation-seed", type=int, default=2027311902)
+    parser.add_argument("--probe-seed", type=int, default=2028311902)
+    parser.add_argument("--test-seed", type=int, default=2029311902)
     parser.add_argument("--export-plots", action="store_true")
     values = list(sys.argv[1:] if argv is None else argv)
     args = parser.parse_args(values)
     if args.warm_start and (args.resume or args.parent):
         parser.error("--warm-start is weights-only initialization and cannot accompany --resume or --parent")
-    if args.readiness_only and not args.probe_every_seconds:
+    if args.readiness_only and not (args.probe_every_seconds or args.probe_every_games):
         parser.error("--readiness-only requires playing checks enabled")
     explicit = {token.split("=", 1)[0][2:].replace("-", "_") for token in values if token.startswith("--")}
     # Validate before creating any files, including numeric values supplied on resume.
-    nonnegative = {"move_seconds", "minimum_free_gb", "probe_every_seconds", "burn_in_games"}
-    excluded = {"rounds", "seed", "value_validation_seed", "probe_seed", "test_seed",
+    nonnegative = {"move_seconds", "minimum_free_gb", "probe_every_seconds", "probe_every_games", "burn_in_games"}
+    excluded = {"rounds", "seed", "value_validation_seed", "probe_seed", "test_seed", "calibration_seed",
                 "ordinary_fraction", "ab_weight", "score_delta", "loss_tolerance", "max_probe_cutoff_fraction"}
     for key, value in vars(args).items():
         if isinstance(value, (int, float)) and not isinstance(value, bool) and key not in excluded:
@@ -478,7 +562,7 @@ def main(argv=None):
         value = getattr(args, key)
         if not math.isfinite(value) or not 0 <= value < 1:
             parser.error(f"--{key.replace('_', '-')} must be in [0,1)")
-    for key in ("value_validation_games", "probe_games", "ordinary_probe_games"):
+    for key in ("value_validation_games", "probe_games", "ordinary_probe_games", "calibration_games"):
         if getattr(args, key) < 2 or getattr(args, key) % 2 or getattr(args, key) > 100:
             parser.error(f"--{key.replace('_', '-')} must be even and in [2,100]")
     if args.rounds != -1 and args.rounds < 1:
@@ -486,6 +570,8 @@ def main(argv=None):
     if args.minimum_policy_visits > args.simulations and not args.resume:
         parser.error("minimum-policy-visits exceeds the simulation budget")
     summary = train(args, explicit)
+    if args.require_learning_improvement and not args.readiness_only and not summary["learning_evidence"]["passed"]:
+        return 3
     return 0 if summary["rl_verified"] or (args.readiness_only and summary["startup_ready"]) else 2
 
 

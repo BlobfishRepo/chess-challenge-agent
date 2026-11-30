@@ -4,10 +4,12 @@ Use `chess_app.mcts.extensive` for the new matched neural-MCTS and neural-MCTS
 with alpha-beta assistance experiments. The older full-game experiment and its
 outputs remain available. This guide does not submit jobs automatically.
 
-The corrected protocol is `core-extensive-v2`. For recovery from the initial
-run with inadequate development coverage, follow
-[CORE_EVALUATION_RECOVERY.md](CORE_EVALUATION_RECOVERY.md). It includes a helper
-that tests actual Core readiness before any further optimization.
+New runs use `core-extensive-v3`. **Start with the bounded ordinary-chess and
+small-Core pilots in [LEARNING_PILOTS.md](LEARNING_PILOTS.md)** before launching
+another extensive pair. V3 calibrates learned search values on fresh current-policy
+training-condition games while retaining separate fixed validation checks.
+[CORE_EVALUATION_RECOVERY.md](CORE_EVALUATION_RECOVERY.md) describes the earlier
+v2 coverage recovery; it is historical guidance, not the recommended retraining path.
 
 ## Protocol
 
@@ -28,7 +30,7 @@ completed estimate, or the original neural/heuristic value.
 | Training search | 64 requested simulations, soft 5-second move ceiling, depth cap 64 |
 | Policy eligibility | At least 32 actual root visits; excluded roots are counted |
 | Hybrid assistance | Depth 1 then 2, 128 nodes total per call, 0.1 seconds per call, every eighth expansion, 50% leaf estimate blend |
-| Optimization | AdamW 1e-4, batch 128, 2 replay epochs |
+| Optimization | AdamW 1e-4, batch 128, 1 replay epoch, at most 32 steps/round |
 | Policy replay | Latest 50,000 eligible positions |
 | Value replay | Uniform condition/game/position; 32 games per condition, up to 32 positions/game |
 | Learning objective | Search-policy cross entropy + completed-game outcome MSE; no auxiliary teacher loss |
@@ -43,7 +45,9 @@ policy targets remain eligible only when search visits meet the minimum.
 both policy and value head weights changed. This is search-based self-play RL,
 not PPO or TD Q-learning. The warm start remains supervised prior knowledge.
 The learned value search share starts at zero and uses the existing conservative
-development gate, capped at 25%. A closed gate does not disable value training.
+on-policy calibration gate, capped at 25%. A closed gate does not disable value
+training. After 256 training games with the gate continuously closed, a new run
+stops with `learned_value_gate_persistently_closed` instead of continuing blindly.
 
 All games in an update round use one frozen network and search-blend setting.
 Only the parent process modifies replay, optimizes, and writes evidence. Each
@@ -191,7 +195,7 @@ workers and sixteen games per update for both arms. To change a fresh experiment
 export CORE_GAME_WORKERS=8 CORE_GAMES_PER_UPDATE=16
 export CORE_SIMULATIONS=64 CORE_MINIMUM_VISITS=32 CORE_MOVE_SECONDS=5
 export CORE_SECONDS=79200 CORE_TOTAL_SECONDS=259200
-export CORE_SEED=2026211902
+export CORE_SEED=2026311902
 ```
 
 Use the same settings for a matched pair. A later independent seed should start

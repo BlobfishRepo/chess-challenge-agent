@@ -80,7 +80,18 @@ def summarize_games(records: list[dict]) -> dict:
             "termination_reasons": dict(Counter(row["reason"] for row in records)),
             "challenge_failures": sum(row["reason"] in {"challenge_violation", "no_compliant_moves"} for row in records),
             "mean_plies": sum(len(row["moves"]) for row in records) / len(records) if records else 0.0,
-            "seconds": sum(row["seconds"] for row in records)}
+            "seconds": sum(row["seconds"] for row in records),
+            "search_statistics": summarize_search(records)}
+
+
+def summarize_search(records):
+    result = {}
+    for actor in ("candidate", "opponent"):
+        rows = [row["search_statistics"][actor] for row in records if "search_statistics" in row]
+        totals = {key: sum(row[key] for row in rows) for key in ("decisions", "simulations", "seconds")}
+        result[actor] = totals | {"simulations_per_decision": totals["simulations"] / totals["decisions"] if totals["decisions"] else None,
+            "simulations_per_second": totals["simulations"] / totals["seconds"] if totals["seconds"] else None}
+    return result
 
 
 def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material", games: int = 40,
@@ -127,6 +138,8 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
         violation_actor = None
         started = perf_counter()
         cutoff = "time_limit"
+        statistics = {actor: {"decisions": 0, "simulations": 0, "seconds": 0.}
+                      for actor in ("candidate", "opponent")}
         for _ in range(max_plies):
             if stop_requested is not None and stop_requested():
                 cutoff = "run_stop_requested"
@@ -139,7 +152,12 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
             actor = game.board.turn
             player = candidate if actor == color else other
             try:
+                search_started = perf_counter()
                 move = choose(player, game)
+                measured = statistics["candidate" if actor == color else "opponent"]
+                measured["seconds"] += perf_counter() - search_started
+                measured["decisions"] += 1
+                measured["simulations"] += player.last_result.simulations if isinstance(player, MCTSAgent) else 0
                 allowed = {item.uci() for item in game.compliant_moves()}
                 if move not in allowed:
                     raise ValueError(f"move {move} is outside the allowed moves")
@@ -164,7 +182,7 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
                   "opening": opening, "moves": moves, "outcome": outcome, "reason": reason,
                   "agent_error": error, "violation_actor": violation_actor,
                   "challenge_satisfied": game.snapshot().challenge_satisfied,
-                  "seconds": perf_counter() - started}
+                  "seconds": perf_counter() - started, "search_statistics": statistics}
         records.append(record)
         if verbose:
             print(f"vs {opponent} {episode + 1}/{games} {record['color']} {challenge.name}: "

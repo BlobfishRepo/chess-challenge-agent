@@ -16,9 +16,10 @@ if [[ "${CORE_PREFLIGHT:-0}" == 1 ]]; then
   # Use a new temporary root; no pytest cache or checkout-local test outputs.
   TEST_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/core-preflight.XXXXXX")"
   exec "$PYTHON_BIN" -B -m pytest -p no:cacheprovider --basetemp "$TEST_ROOT/tests" \
-    tests/test_mcts_extensive.py tests/test_mcts_parallel_games.py tests/test_mcts_datasets.py -q -rs
+    tests/test_mcts_extensive.py tests/test_mcts_learning_protocol.py tests/test_mcts_pilot_launcher.py \
+    tests/test_mcts_parallel_games.py tests/test_mcts_datasets.py -q -rs
 fi
-OUTPUT="${CORE_RUN:-artifacts/mcts/core-${VARIANT}-${SLURM_JOB_ID}}"
+OUTPUT="${CORE_RUN:-artifacts/mcts/${CORE_RUN_PREFIX:-core}-${VARIANT}-${SLURM_JOB_ID}}"
 if [[ -e "$OUTPUT" ]]; then echo "Output must be new: $OUTPUT" >&2; exit 2; fi
 if [[ -n "${CORE_WARM_START:-}" && -n "${CORE_RESUME:-}" ]]; then
   echo 'CORE_WARM_START and CORE_RESUME are mutually exclusive.' >&2; exit 2
@@ -29,11 +30,24 @@ if [[ -n "${CORE_WARM_START:-}" ]]; then
 else
   selection+=(--parent "${CORE_PARENT:-artifacts/mcts/remote-bootstrap-v1/final.pt}")
 fi
-settings=(--total-seconds "${CORE_TOTAL_SECONDS:-259200}" --seed "${CORE_SEED:-2026211902}" \
+settings=(--total-seconds "${CORE_TOTAL_SECONDS:-259200}" --seed "${CORE_SEED:-2026311902}" \
   --simulations "${CORE_SIMULATIONS:-64}" --minimum-policy-visits "${CORE_MINIMUM_VISITS:-32}" \
   --move-seconds "${CORE_MOVE_SECONDS:-5}" --games-per-update "${CORE_GAMES_PER_UPDATE:-16}" \
   --replay-size "${CORE_REPLAY_SIZE:-50000}" --ordinary-fraction "${CORE_ORDINARY_FRACTION:-0.3333333333333333}" \
-  --probe-every-seconds "${CORE_PROBE_SECONDS:-14400}")
+  --probe-every-seconds "${CORE_PROBE_SECONDS:-14400}" \
+  --training-scope "${CORE_SCOPE:-core}" --value-gate-source "${CORE_VALUE_GATE_SOURCE:-calibration}" \
+  --max-games "${CORE_MAX_GAMES:-100000}" --epochs "${CORE_EPOCHS:-1}" \
+  --updates-per-round "${CORE_UPDATES_PER_ROUND:-32}" \
+  --calibration-every-games "${CORE_CALIBRATION_EVERY:-64}" --calibration-games "${CORE_CALIBRATION_GAMES:-8}" \
+  --calibration-seconds "${CORE_CALIBRATION_SECONDS:-1800}" \
+  --max-games-without-neural-value "${CORE_MAX_CLOSED_GATE_GAMES:-256}" \
+  --value-validation-games "${CORE_VALIDATION_GAMES:-2}" --minimum-dev-games "${CORE_MIN_DEV_GAMES:-12}" \
+  --probe-every-games "${CORE_PROBE_EVERY_GAMES:-0}" --ordinary-probe-games "${CORE_ORDINARY_PROBE_GAMES:-8}" \
+  --burn-in-games "${CORE_BURN_IN_GAMES:-1000}" --loss-every-games "${CORE_LOSS_EVERY_GAMES:-150}" \
+  --loss-patience "${CORE_LOSS_PATIENCE:-3}" --strength-patience "${CORE_STRENGTH_PATIENCE:-5}")
+if [[ "${CORE_AUDIT_OPENINGS:-0}" == 1 ]]; then settings+=(--audit-openings); fi
+if [[ "${CORE_SEARCH_DIAGNOSTICS:-0}" == 1 ]]; then settings+=(--search-diagnostics); fi
+if [[ "${CORE_REQUIRE_IMPROVEMENT:-0}" == 1 ]]; then settings+=(--require-learning-improvement); fi
 if [[ -n "${CORE_RESUME:-}" ]]; then
   selection=(--resume "$CORE_RESUME" --variant "$VARIANT")
   settings=() # Resume restores immutable training settings and all stopping counters.

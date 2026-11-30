@@ -109,7 +109,7 @@ def gate_decision(report, conditions, *, train_games, previous_weight, cap=.25,
 
 
 def check_values(model, cohort, conditions, *, device, train_games, cap=.25,
-                 min_train_games=24, min_dev_games=12):
+                 min_train_games=24, min_dev_games=12, apply_gate=True):
     import torch
     from chess_app.mcts.train import sample_predictions
 
@@ -152,5 +152,7 @@ def check_values(model, cohort, conditions, *, device, train_games, cap=.25,
                       "outcome": sum(z for _, z in rows)/len(rows)} for key, rows in sorted(bins.items())])
     report["gate"] = gate_decision(report, conditions, train_games=train_games,
         previous_weight=previous, cap=cap, min_train_games=min_train_games, min_dev_games=min_dev_games)
-    model.value_neural_weight = report["gate"]["weight"]
+    report["gate"]["applied"] = apply_gate
+    if apply_gate:
+        model.value_neural_weight = report["gate"]["weight"]
     return report

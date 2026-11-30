@@ -13,6 +13,8 @@ from chess_app.mcts.full_game import pgn_text
 from chess_app.mcts.full_game_value import spaced_samples, trajectory_key
 from chess_app.mcts.parallel_games import GameRequest, freeze_model, GameCollector
 from chess_app.mcts.train import sample_predictions
+from chess_app.mcts.learning_protocol import trajectory_digest
+from chess_app.mcts.validation import summarize_search
 
 
 class SliceBudget:
@@ -28,10 +30,11 @@ class SliceBudget:
         return min(self.parent.remaining(limit), max(0., self.deadline - perf_counter()))
 
 
-def collect_value_cohort(model, specs, config, args, output, budget, collector):
+def collect_value_cohort(model, specs, config, args, output, budget, collector, *,
+                         directory_name="value-validation", excluded=None, purpose="value_development"):
     """Freeze a complete cohort; retry missing games with reserved fresh seeds."""
-    directory = output / "value-validation"
-    directory.mkdir()
+    directory = output / directory_name
+    directory.mkdir(parents=True)
     cohort_budget = SliceBudget(budget, args.value_validation_seconds)
     slots = [(spec, color) for _ in range(args.value_validation_games // 2)
              for spec in sorted(specs, key=lambda item: bool(item.rules)) for color in (True, False)]
@@ -53,9 +56,11 @@ def collect_value_cohort(model, specs, config, args, output, budget, collector):
             for job, samples, record in collector.collect(model, config, jobs, device=args.device,
                     max_plies=args.development_max_plies, game_seconds=args.value_validation_game_seconds,
                     budget=cohort_budget, forbidden_groups=set()):
-                record.update(challenge=job.name, grammar=job.grammar, split="value_development")
+                record.update(challenge=job.name, grammar=job.grammar, split=purpose)
                 key = trajectory_key(record)
-                eligible = record["outcome"] == "completed" and bool(samples) and key not in seen
+                overlap = trajectory_digest(record) in (excluded or set())
+                eligible = record["outcome"] == "completed" and bool(samples) and key not in seen and not overlap
+                record["seen_training_trajectory"] = overlap
                 record["value_development_eligible"] = eligible
                 if eligible:
                     seen.add(key)
@@ -228,6 +233,7 @@ def playing_probe(model, initial, specs, config, args, output, index, budget, *,
         if cutoffs / cell["planned"] > args.max_probe_cutoff_fraction:
             reasons.append("excess unresolved cutoffs")
         cell.update(played=len(rows), cutoffs=cutoffs, score=score, adequate=not reasons,
+            search_statistics=summarize_search(rows),
             inadequate_reasons=reasons, cutoff_reasons=dict(Counter(row["reason"] for row in rows
                 if row["outcome"] == "truncated")))
         (challenge if spec.rules else ordinary).append(score)

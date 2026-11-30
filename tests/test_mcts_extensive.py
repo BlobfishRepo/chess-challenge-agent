@@ -122,7 +122,8 @@ def small_protocol(tmp_path, monkeypatch):
         "--games-per-update", "6", "--simulations", "1", "--minimum-policy-visits", "1", "--move-seconds", "0",
         "--max-plies", "4", "--epochs", "1", "--seconds", "240", "--value-validation-seconds", "60",
         "--value-validation-game-seconds", "60", "--probe-every-seconds", "0", "--loss-every-games", "2",
-        "--minimum-free-gb", "0", "--minimum-dev-games", "4", "--ab-seconds", ".001", "--ab-nodes", "1"]
+        "--minimum-free-gb", "0", "--minimum-dev-games", "4", "--ab-seconds", ".001", "--ab-nodes", "1",
+        "--value-gate-source", "validation"]
     return common, document
 
 
@@ -151,7 +152,7 @@ def test_actual_policy_value_rl_and_exact_resume(tmp_path, small_protocol):
     assert len(list(resumed.glob("iteration-*.json"))) == 2
     from chess_app.mcts.full_game import main as evaluate_main
     with pytest.raises(ValueError, match="overlap playing development"):
-        evaluate_main(["evaluate", "--run", str(resumed), "--seed", "2028211902", "--device", "cpu", "--seconds", "1"])
+        evaluate_main(["evaluate", "--run", str(resumed), "--seed", "2028311902", "--device", "cpu", "--seconds", "1"])
     assert not (resumed / "evaluation").exists()
     with pytest.raises(ValueError, match="cannot change learning_rate"):
         extensive.main(["--resume", str(first / "resume.pt"), "--output", str(tmp_path / "bad"),
@@ -255,6 +256,8 @@ def test_cuda_eight_worker_rl_and_plot_exports(tmp_path, small_protocol, variant
     from types import SimpleNamespace
     from chess_app.mcts.extensive_monitor import playing_probe
     from chess_app.mcts.run_budget import RunBudget
+    from chess_app.mcts.parallel_games import GameCollector
+    from chess_app.mcts.value_feedback import calibrate_values
     pytest.importorskip("matplotlib")
     common, _ = small_protocol
     output = tmp_path / variant
@@ -268,10 +271,19 @@ def test_cuda_eight_worker_rl_and_plot_exports(tmp_path, small_protocol, variant
         probe_move_seconds=0, probe_games=2, ordinary_probe_games=2, probe_game_seconds=30,
         development_max_plies=8, max_plies=8, max_probe_cutoff_fraction=.2)
     spec = ChallengeSpec("deadline", "CHALLENGE(WITHIN(3,AND(EQ(ACTOR(T),SELF),CASTLE(T))))")
-    report = playing_probe(model, model, (spec,), SearchConfig(simulations=1,
-        ab_depth=2 if variant == "hybrid" else 0, ab_nodes=1, ab_seconds=.001), args,
-        output, 0, RunBudget(180), seed=1000)
+    config = SearchConfig(simulations=1, ab_depth=2 if variant == "hybrid" else 0,
+                          ab_nodes=1, ab_seconds=.001)
+    args.calibration_games, args.calibration_attempts = 2, 2
+    args.calibration_seconds, args.calibration_seed, args.calibration_minimum_games = 120, 3000, 2
+    args.value_validation_game_seconds = 30
+    state = {"attempts": 64, "value_train_games": 32, "replay": [], "value_games": {}}
+    with GameCollector(8) as collector:
+        report = playing_probe(model, model, (spec,), config, args,
+            output, 0, RunBudget(180), seed=1000, collector=collector)
+        calibration = calibrate_values(model, (spec,), args, output, RunBudget(180), collector, state, config)
     assert report["adequate"] and report["played"] == report["planned"] == 4
+    assert calibration["games"] == 2 and state["heldout_trajectory_hashes"]
+    assert calibration["optimization_samples"] == 0 and state["replay"] == [] and state["value_games"] == {}
 
 
 def test_missing_cohort_fails_before_optimization(tmp_path, small_protocol, monkeypatch):
@@ -410,7 +422,7 @@ def test_retry_seed_ranges_are_excluded_from_final_evaluation(tmp_path, small_pr
     output = tmp_path / "retry-seeds"
     extensive.main([*common, "--output", str(output), "--rounds", "1"])
     with pytest.raises(ValueError, match="overlap training or value development"):
-        evaluate_main(["evaluate", "--run", str(output), "--seed", str(2027211902 + 5),
+        evaluate_main(["evaluate", "--run", str(output), "--seed", str(2027311902 + 5),
             "--device", "cpu", "--seconds", "1"])
     assert not (output / "evaluation").exists()
 
@@ -424,4 +436,60 @@ def test_diagnostic_command_reports_gates_and_cutoff_cells(tmp_path, capsys):
     assert main(["--run", str(tmp_path), "--diagnose"]) == 0
     result = json.loads(capsys.readouterr().out)
     assert result["progress"]["value_gate"]["passed"] is False
+    assert result["latest_value_gate"] == {"passed": False}
     assert result["latest_inadequate_cells"][0]["cutoff_reasons"] == {"time_limit": 1}
+
+
+def test_calibration_gate_health_stop_and_final_eval_seed_isolation(tmp_path, small_protocol, monkeypatch):
+    common, _ = small_protocol
+    # Isolate the gate health guard; actual playing collection is covered above.
+    monkeypatch.setattr(extensive, "playing_probe", lambda *a, **k: {
+        "adequate": True, "score": 0., "ordinary_score": 0., "planned": 4, "played": 4})
+    output = tmp_path / "closed-calibration"
+    code = extensive.main([*common, "--output", str(output), "--rounds", "3",
+        "--value-gate-source", "calibration", "--calibration-every-games", "6", "--calibration-games", "2",
+        "--calibration-attempts", "1", "--calibration-seconds", "30",
+        "--max-games-without-neural-value", "6", "--require-learning-improvement", "--probe-every-seconds", "600"])
+    assert code == 3
+    summary = json.loads((output / "summary.json").read_text())
+    assert summary["attempts"] == 6 and summary["stop_reason"] == "learned_value_gate_persistently_closed"
+    assert summary["rl_verified"] and not summary["learning_evidence"]["passed"]
+    state = load_state(output / "resume.pt")
+    assert state["calibration_index"] == 1 and state["no_neural_value_games"] == 6
+    assert not set(state["training_trajectory_hashes"]) & set(state["heldout_trajectory_hashes"])
+    from chess_app.mcts.full_game import main as evaluate_main
+    with pytest.raises(ValueError, match="overlap value calibration"):
+        evaluate_main(["evaluate", "--run", str(output), "--seed", "2066111902", "--device", "cpu", "--seconds", "1"])
+    assert not (output / "evaluation").exists()
+
+
+def test_learning_qualification_refuses_disabled_playing_checks(tmp_path, small_protocol):
+    common, _ = small_protocol
+    output = tmp_path / "disabled-playing"
+    with pytest.raises(ValueError, match="requires playing checks enabled"):
+        extensive.main([*common, "--output", str(output), "--require-learning-improvement"])
+    assert not output.exists()
+
+
+def test_calibration_exact_resume_keeps_gate_replay_and_counters(tmp_path, small_protocol):
+    common, _ = small_protocol
+    settings = [*common, "--value-gate-source", "calibration", "--calibration-every-games", "6",
+        "--calibration-games", "2", "--calibration-attempts", "1", "--calibration-seconds", "30",
+        "--development-max-plies", "8"]
+    whole, first, resumed = (tmp_path / name for name in ("cal-whole", "cal-first", "cal-resumed"))
+    extensive.main([*settings, "--output", str(whole), "--rounds", "2"])
+    extensive.main([*settings, "--output", str(first), "--rounds", "1"])
+    extensive.main(["--resume", str(first / "resume.pt"), "--output", str(resumed), "--rounds", "1",
+        "--device", "cpu", "--game-workers", "1", "--threads", "1"])
+    expected, actual = load_state(whole / "resume.pt"), load_state(resumed / "resume.pt")
+    for key in ("calibration_index", "last_calibration_attempt", "no_neural_value_games", "neural_value_games",
+                "training_trajectory_hashes", "heldout_trajectory_hashes", "optimizer_updates", "value_observations"):
+        assert expected[key] == actual[key]
+    assert actual["calibration_index"] == 2
+    assert expected["latest_calibration"] == actual["latest_calibration"]
+    assert expected["python_rng"] == actual["python_rng"]
+    assert torch.equal(expected["torch_rng"], actual["torch_rng"])
+    expected_model, _ = load_checkpoint(whole / "final.pt")
+    actual_model, _ = load_checkpoint(resumed / "final.pt")
+    assert expected_model.value_neural_weight == actual_model.value_neural_weight
+    assert all(torch.equal(value, actual_model.state_dict()[key]) for key, value in expected_model.state_dict().items())

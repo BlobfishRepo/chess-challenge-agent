@@ -165,7 +165,7 @@ def pgn_text(record, *, event):
 
 
 def optimize_policy(model, optimizer, samples, *, epochs, batch_size, device, rng,
-                    auxiliary_pools=None, auxiliary_fraction=0., value_games=None, value_loss_weight=1.):
+                    auxiliary_pools=None, auxiliary_fraction=0., value_games=None, value_loss_weight=1., max_updates=None):
     """Policy targets on all trajectories; optional value targets from completed games only."""
     import torch
     from chess_app.mcts.train import sample_predictions
@@ -190,8 +190,12 @@ def optimize_policy(model, optimizer, samples, *, epochs, batch_size, device, rn
 
     model.train()
     for _ in range(epochs):
+        if max_updates is not None and updates >= max_updates:
+            break
         rng.shuffle(indices)
         for offset in range(0, len(indices), batch_size):
+            if max_updates is not None and updates >= max_updates:
+                break
             batch = [samples[i] for i in indices[offset:offset + batch_size]]
             full_loss, full_entropy = statistics(batch)
             auxiliary_loss = full_loss.new_zeros(())
@@ -550,12 +554,20 @@ def evaluate(args):
                for start, count in ranges for index in range(len(specs))
                for offset in range(args.games_per_challenge)):
             raise ValueError("Final evaluation seeds overlap training or value development")
-        if training.get("trainer") in {"core-extensive-v1", "core-extensive-v2"}:
+        if training.get("trainer") in {"core-extensive-v1", "core-extensive-v2", "core-extensive-v3"}:
             probe_seed = training["arguments"]["probe_seed"]
             probe_count = development_conditions * 100
             if any(probe_seed <= args.seed + index*10000 + offset < probe_seed+probe_count
                    for index in range(len(specs)) for offset in range(args.games_per_challenge)):
                 raise ValueError("Final evaluation seeds overlap playing development")
+            settings = training["arguments"]
+            if settings.get("value_gate_source") == "calibration":
+                count = (settings["max_games"] // settings["calibration_every_games"] + 1) * max(
+                    len(split_specs(training_manifest, "train")), development_conditions
+                ) * settings["calibration_games"] * settings["calibration_attempts"]
+                if any(settings["calibration_seed"] <= args.seed + index*10000 + offset < settings["calibration_seed"] + count
+                       for index in range(len(specs)) for offset in range(args.games_per_challenge)):
+                    raise ValueError("Final evaluation seeds overlap value calibration")
     if alternate:
         # The endpoint results have already been inspected. Reject reuse of
         # their seeds rather than silently treating this as a blind final test.

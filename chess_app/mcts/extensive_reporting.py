@@ -20,6 +20,11 @@ def read_data(run):
         record = read(path)
         losses, fixed = record["losses"], record.get("fixed_development_loss") or {}
         phase, heads = record.get("phase_seconds", {}), record.get("head_change_l2", {})
+        searches = [g["search_statistics"] for g in record["episodes"] if "search_statistics" in g]
+        decisions = sum(g["decisions"] for g in searches)
+        simulations = sum(g["simulations"] for g in searches)
+        search_seconds = sum(g["seconds"] for g in searches)
+        calibration = record.get("value_calibration") or {}
         rows.append({"iteration": record["iteration"], "elapsed_hours": record["elapsed_seconds"] / 3600,
             "policy_ce": losses.get("policy_loss"), "value_mse": losses.get("value_loss"),
             "fixed_development_loss": fixed.get("loss"), "fixed_loss_adequate": fixed.get("adequate"),
@@ -27,6 +32,11 @@ def read_data(run):
             "value_observations": losses.get("value_observations", 0),
             "optimizer_updates": losses.get("updates", 0), "learning_rate": record.get("learning_rate"),
             "neural_search_weight": record.get("value_search_weight"),
+            "calibration_neural_mse": calibration.get("neural_mse"),
+            "calibration_heuristic_mse": calibration.get("heuristic_mse"),
+            "mean_search_simulations": simulations / decisions if decisions else None,
+            "simulations_per_second": simulations / search_seconds if search_seconds else None,
+            "search_below_requested_fraction": sum(g["below_requested"] for g in searches) / decisions if decisions else None,
             "policy_head_change": heads.get("policy_head"), "value_head_change": heads.get("value_head"),
             "games": len(record["episodes"]), "completed": sum(game["outcome"] == "completed" for game in record["episodes"]),
             "ordinary_games": sum(game["challenge"] == "standard" for game in record["episodes"]),
@@ -83,6 +93,9 @@ def plots(data):
         "playing_development": (probes, ["ordinary_score", "challenge_score", "score"],
                                 "Adequately covered development playing scores"),
         "network_updates": (rounds, ["policy_head_change", "value_head_change"], "Policy and value head weight changes"),
+        "search_work": (rounds, ["mean_search_simulations"], "Completed simulations per self-play decision"),
+        "value_calibration": (rounds, ["calibration_neural_mse", "calibration_heuristic_mse"], "Fresh on-policy value calibration MSE"),
+        "search_value_weight": (rounds, ["neural_search_weight"], "Learned-value weight in search"),
     }
 
 
@@ -90,7 +103,7 @@ def page(data):
     progress = data["progress"]
     status = {key: progress.get(key) for key in ("phase", "variant", "iteration", "attempts", "completed",
               "elapsed_seconds", "value_observations", "learning_rate", "best_iteration", "stop_reason",
-              "startup_ready", "value_search_weight")}
+              "startup_ready", "value_search_weight", "value_gate_source", "neural_value_self_play_games", "learning_evidence")}
     panels = "".join(svg_plot(rows, "elapsed_hours", series, title) for rows, series, title in plots(data).values())
     monitor = html.escape(json.dumps(progress.get("monitor", {}), indent=2))
     probes = progress.get("probes", [])
@@ -107,6 +120,7 @@ pre,svg{{background:white;border-radius:9px;padding:12px;box-sizing:border-box;w
 <h2>Stopping decisions</h2><pre>{monitor}</pre><h2>Latest playing-check coverage</h2><pre>{coverage}</pre>
 <h2>Active playing-check progress</h2><pre>{active}</pre>
 <h2>Learned-value search gate</h2><pre>{gate}</pre>
+<h2>Latest search throughput diagnostic</h2><pre>{html.escape(json.dumps(progress.get('search_diagnostics'), indent=2))}</pre>
 <h2>Inadequate playing cells and cutoff reasons</h2><pre>{cells}</pre>
 <p>Development matches guide checkpoint selection and stopping. Cutoffs are unresolved and receive no training outcome label.
 These scores are not Elo estimates. Inadequate checks do not advance stopping patience. Final test games are separate.</p></body></html>'''
@@ -188,7 +202,7 @@ def main(argv=None):
         probes = data["progress"].get("probes", [])
         print(json.dumps({"run": str(args.run), "summary": data["summary"],
             "progress": {k: v for k, v in data["progress"].items() if k != "probes"},
-            "latest_value_gate": (latest.get("value_validation") or {}).get("gate"),
+            "latest_value_gate": data["progress"].get("value_gate", (latest.get("value_validation") or {}).get("gate")),
             "playing_checks": [{k: probe.get(k) for k in ("index", "planned", "played", "adequate", "score")}
                                for probe in probes],
             "latest_inadequate_cells": [cell for cell in probes[-1].get("cells", []) if not cell["adequate"]] if probes else [],

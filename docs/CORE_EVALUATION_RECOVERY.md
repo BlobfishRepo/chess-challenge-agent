@@ -1,5 +1,9 @@
 # Recover after incomplete Core development coverage
 
+Historical v2 procedure. For current retraining use
+[LEARNING_PILOTS.md](LEARNING_PILOTS.md), which also addresses a persistently
+closed learned-value gate and verifies playing improvement before scaling.
+
 The old MCTS run collected outcome targets and updated its policy/value heads,
 but all playing checks were inadequate and the frozen value cohort lacked two
 required color/condition cells. Its strength and loss stopping monitors never
