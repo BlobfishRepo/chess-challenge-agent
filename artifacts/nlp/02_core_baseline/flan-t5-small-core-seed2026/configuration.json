@@ -1,0 +1,93 @@
+{
+  "pipeline_version": 2,
+  "grammar_version": "1.1.0",
+  "model_name": "google/flan-t5-small",
+  "requested_revision": "main",
+  "resolved_revision": null,
+  "prompt_prefix": "Translate this chess restriction into grammar v1, or classify it as AMBIGUOUS or UNSUPPORTED: ",
+  "max_input_tokens": 256,
+  "max_output_tokens": 384,
+  "epochs": 10,
+  "batch_size": 4,
+  "learning_rate": 0.0003,
+  "seed": 2026,
+  "device": "cuda",
+  "torch_threads": 4,
+  "pilot_only": true,
+  "agent_labels": true,
+  "synthetic_data": false,
+  "human_reviewed": false,
+  "tokenizer_mode": "native",
+  "added_tokens": 0,
+  "eval_every_epochs": 1,
+  "python": "3.14.0",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.22.0",
+    "tokenizers": "0.23.3"
+  },
+  "dataset_manifest": {
+    "artifact": "dataset_composition_v1",
+    "combination_policy": "unweighted_deduplicated_union",
+    "registry_path": "data\\registry",
+    "training_sources": [
+      {
+        "dataset_id": "DS000008",
+        "manifest_hash": "1db4fa5bdb419dfa247b47e015c4f4fd04ac53416d2e0b489a260e19e160ea56",
+        "source": "registry",
+        "requested_split": "train",
+        "input_count": 50
+      }
+    ],
+    "validation_sources": [
+      {
+        "dataset_id": "DS000008",
+        "manifest_hash": "1db4fa5bdb419dfa247b47e015c4f4fd04ac53416d2e0b489a260e19e160ea56",
+        "source": "registry",
+        "requested_split": "validation",
+        "input_count": 10
+      }
+    ],
+    "training_input_count": 50,
+    "training_count": 50,
+    "validation_input_count": 10,
+    "validation_count": 10,
+    "training_duplicates": [],
+    "validation_duplicates": [],
+    "leakage_policy": "strict_registry_v1",
+    "combined_train_sha256": "55e3420db0a831c1594074c6d8621a0ca2509ce9deabc8b638536cf17f74611d",
+    "combined_validation_sha256": "77b514ed16e0e8268c216c77be30a2de0f4852e2956eccee38b8ab3f83c4513a"
+  },
+  "dataset_composition": {
+    "artifact": "dataset_composition_v1",
+    "combination_policy": "unweighted_deduplicated_union",
+    "registry_path": "data\\registry",
+    "training_sources": [
+      {
+        "dataset_id": "DS000008",
+        "manifest_hash": "1db4fa5bdb419dfa247b47e015c4f4fd04ac53416d2e0b489a260e19e160ea56",
+        "source": "registry",
+        "requested_split": "train",
+        "input_count": 50
+      }
+    ],
+    "validation_sources": [
+      {
+        "dataset_id": "DS000008",
+        "manifest_hash": "1db4fa5bdb419dfa247b47e015c4f4fd04ac53416d2e0b489a260e19e160ea56",
+        "source": "registry",
+        "requested_split": "validation",
+        "input_count": 10
+      }
+    ],
+    "training_input_count": 50,
+    "training_count": 50,
+    "validation_input_count": 10,
+    "validation_count": 10,
+    "training_duplicates": [],
+    "validation_duplicates": [],
+    "leakage_policy": "strict_registry_v1",
+    "combined_train_sha256": "55e3420db0a831c1594074c6d8621a0ca2509ce9deabc8b638536cf17f74611d",
+    "combined_validation_sha256": "77b514ed16e0e8268c216c77be30a2de0f4852e2956eccee38b8ab3f83c4513a"
+  }
+}
