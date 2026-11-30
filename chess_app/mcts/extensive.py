@@ -6,6 +6,7 @@ from fractions import Fraction
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import random
 import shutil
@@ -154,8 +155,9 @@ def train(args, explicit):
     args.output.mkdir(parents=True)
     state["monitor"] = monitor.state
     try:
-        revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
-                                  text=True, check=True, timeout=5).stdout.strip()
+        revision = os.environ.get("CORE_SOURCE_REVISION") or subprocess.run(
+            ["git", "rev-parse", "HEAD"], capture_output=True,
+            text=True, check=True, timeout=5).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         revision = None
     configuration = {"profile": PROFILE, "trainer": "core-extensive-v3", "arguments": settings | {

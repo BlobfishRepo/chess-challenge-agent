@@ -1,5 +1,9 @@
 # Verify learning before another extensive Core run
 
+To run the pilots and full-Core stages automatically in order, use the
+[gated pipeline launcher](LEARNING_PIPELINE.md). It advances only after both
+variants qualify and provides one dashboard for the complete sequence.
+
 Use protocol `core-extensive-v3` for new experiments. Run the MCTS and hybrid
 pilots first. Neither a lower replay loss nor changed weights demonstrates
 stronger play. This procedure submits bounded jobs, with no automatic promotion

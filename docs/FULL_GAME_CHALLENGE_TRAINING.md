@@ -1,5 +1,9 @@
 # Full-game policy and value training
 
+To queue preflight, both ordinary-chess pilots, both small-Core pilots and the
+full-Core training allocations in order, with one persistent dashboard, use
+[LEARNING_PIPELINE.md](LEARNING_PIPELINE.md).
+
 For retraining after the first Core evaluation, start with
 [the v3 learning pilots](LEARNING_PILOTS.md). They verify playing improvement
 and actual learned-value search before scaling either search variant.

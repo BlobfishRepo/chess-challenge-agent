@@ -17,7 +17,7 @@ if [[ "${CORE_PREFLIGHT:-0}" == 1 ]]; then
   TEST_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/core-preflight.XXXXXX")"
   exec "$PYTHON_BIN" -B -m pytest -p no:cacheprovider --basetemp "$TEST_ROOT/tests" \
     tests/test_mcts_extensive.py tests/test_mcts_learning_protocol.py tests/test_mcts_pilot_launcher.py \
-    tests/test_mcts_parallel_games.py tests/test_mcts_datasets.py -q -rs
+    tests/test_mcts_pipeline.py tests/test_mcts_parallel_games.py tests/test_mcts_datasets.py -q -rs
 fi
 OUTPUT="${CORE_RUN:-artifacts/mcts/${CORE_RUN_PREFIX:-core}-${VARIANT}-${SLURM_JOB_ID}}"
 if [[ -e "$OUTPUT" ]]; then echo "Output must be new: $OUTPUT" >&2; exit 2; fi
@@ -41,6 +41,9 @@ settings=(--total-seconds "${CORE_TOTAL_SECONDS:-259200}" --seed "${CORE_SEED:-2
   --calibration-every-games "${CORE_CALIBRATION_EVERY:-64}" --calibration-games "${CORE_CALIBRATION_GAMES:-8}" \
   --calibration-seconds "${CORE_CALIBRATION_SECONDS:-1800}" \
   --max-games-without-neural-value "${CORE_MAX_CLOSED_GATE_GAMES:-256}" \
+  --value-validation-seed "${CORE_VALIDATION_SEED:-2027311902}" \
+  --probe-seed "${CORE_PROBE_SEED:-2028311902}" --test-seed "${CORE_TEST_SEED:-2029311902}" \
+  --calibration-seed "${CORE_CALIBRATION_SEED:-2066111902}" \
   --value-validation-games "${CORE_VALIDATION_GAMES:-2}" --minimum-dev-games "${CORE_MIN_DEV_GAMES:-12}" \
   --probe-every-games "${CORE_PROBE_EVERY_GAMES:-0}" --ordinary-probe-games "${CORE_ORDINARY_PROBE_GAMES:-8}" \
   --burn-in-games "${CORE_BURN_IN_GAMES:-1000}" --loss-every-games "${CORE_LOSS_EVERY_GAMES:-150}" \
