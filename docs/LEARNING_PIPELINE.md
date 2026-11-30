@@ -71,6 +71,17 @@ cd /absolute/path/to/learning-sequence-DATE-ID/source
 
 The source snapshot has no `.git` directory of its own. GPU preflight skips the
 checkout-only Git archive integration test there; actual CUDA tests must pass.
+Preflight tests use temporary ports and build their reviewed challenge fixture
+from the tracked registry; they do not require a free dashboard port or old
+experiment directories on the compute node.
+
+If preflight fails, its actual error is in `logs/preflight-JOB_ID.log` under the
+printed pipeline directory. The wrapper's Slurm exit code `3` means that the
+stage failed; inspect that log before retrying. Cancelled descendants have not
+started training. Pull a correction and submit a new sequence; existing source
+snapshots preserve the code from their original submission. If the previous
+dashboard still occupies port 8772, submit with `--port=8773` and forward that port
+when opening the new dashboard.
 
 ## Qualification, stopping and full-Core settings
 

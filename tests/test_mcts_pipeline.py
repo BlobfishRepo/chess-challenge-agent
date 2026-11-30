@@ -301,6 +301,11 @@ def test_snapshot_rejects_archive_traversal_without_overwriting_files(tmp_path, 
 
 
 def test_one_command_creates_manifest_submits_every_stage_then_starts_dashboard(tmp_path, monkeypatch):
+    # A dashboard may already be running on the default port on this node.
+    # Exercise the launcher's real port check using an OS-selected test port.
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
     repository = tmp_path / "checkout"
     repository.mkdir()
     monkeypatch.chdir(repository)
@@ -320,10 +325,11 @@ def test_one_command_creates_manifest_submits_every_stage_then_starts_dashboard(
     monkeypatch.setattr(pipeline.subprocess, "run", command)
     monkeypatch.setattr(pipeline, "snapshot_sources", lambda repo, target, revision: target.mkdir())
     monkeypatch.setattr(pipeline, "start_dashboard", lambda path, port: dashboard.append((path, port)))
-    assert pipeline.main(["submit", "--output", str(root), "--account=root", "--partition=unlimited"]) == 0
+    assert pipeline.main(["submit", "--output", str(root), "--port", str(port),
+                          "--account=root", "--partition=unlimited"]) == 0
     manifest = pipeline.read_json(root / "pipeline.json")
     assert manifest["revision"] == "immutable-revision" and manifest["submission"] == "submitted"
-    assert len(submitted) == 13 and dashboard == [(root / "pipeline.json", 8772)]
+    assert len(submitted) == 13 and dashboard == [(root / "pipeline.json", port)]
 
 
 def test_pipeline_shell_entrypoints_have_unix_syntax():

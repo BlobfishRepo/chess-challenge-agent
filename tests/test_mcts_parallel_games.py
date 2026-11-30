@@ -186,6 +186,11 @@ def test_eight_game_rounds_finish_before_updates_and_only_parent_writes(tmp_path
     from chess_app.mcts import full_game
     from chess_app.mcts.network import save_checkpoint
 
+    # Build the reviewed fixture from the tracked registry, not a historical
+    # experiment directory that is intentionally absent from pipeline snapshots.
+    manifest = tmp_path / "challenges.json"
+    full_game.prepare(full_game.DEFAULT_REGISTRY.resolve(), manifest)
+    monkeypatch.chdir(tmp_path)
     torch.set_num_threads(1)
     parent = tmp_path / "parent.pt"
     save_checkpoint(parent, EngineKnowledgePolicyValueNet(value_scale=0))
@@ -201,7 +206,7 @@ def test_eight_game_rounds_finish_before_updates_and_only_parent_writes(tmp_path
         return original(*args, **kwargs)
 
     monkeypatch.setattr(full_game, "optimize_policy", optimize)
-    full_game.main(["train", "--parent", str(parent), "--output", str(output),
+    full_game.main(["train", "--manifest", str(manifest), "--parent", str(parent), "--output", str(output),
         "--device", "cpu", "--threads", "1", "--game-workers", "8", "--games-per-iteration", "8",
         "--iterations", "2", "--simulations", "1", "--max-plies", "1", "--epochs", "1",
         "--seconds", "240", "--auxiliary-fraction", "0"])
