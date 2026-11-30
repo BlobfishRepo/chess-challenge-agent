@@ -1,0 +1,432 @@
+Exact PowerShell consolidation command used for the applied batch. This is a historical transcript; do not rerun after application.
+
+@'
+
+from pathlib import Path
+import json
+from chess_app.nlp.io import read_json
+from chess_app.grammar import parse_challenge,validate_challenge,challenge_text
+from chess_app.grammar.reward_machine import RewardMachine
+
+from tokenizers import Tokenizer,AddedToken
+from chess_app.grammar.registry import FUNCTIONS,SYMBOL_TYPES
+m=read_json(Path('data_collection/inbox/generic_core_translation_manifest.json'))
+p='artifacts/nlp/02_core_baseline/flan-t5-small-core-seed2026/best/tokenizer.json'
+t=Tokenizer.from_file(p);gt=Tokenizer.from_file(p)
+gt.add_tokens([AddedToken(x,single_word=True,normalized=False) for x in sorted(set(FUNCTIONS)|set(SYMBOL_TYPES)|set('CHALLENGE FORBID ACHIEVE AT_END BEFORE SEQUENCE WHEN WITHIN WITHIN_AFTER EACH_BLOCK TRANSLATED AMBIGUOUS UNSUPPORTED'.split()))])
+def lens(g):
+ return dict(bytes=len(g.encode('ascii')),native=len(t.encode('TRANSLATED\n'+g).ids),grammar=len(gt.encode('TRANSLATED\n'+g).ids))
+
+from pathlib import Path
+from collections import Counter, defaultdict
+from chess_app.registry.storage import load_registry
+from chess_app.nlp.io import read_json
+from chess_app.nlp.contracts import normalize_text
+from chess_app.grammar import parse_challenge,validate_challenge,challenge_text
+from chess_app.grammar.ast import FunctionCall,Rule,Symbol,Literal
+from chess_app.grammar.registry import FUNCTIONS
+s=load_registry(Path('data/registry'))
+C={r['challenge_id']:r for r in s.challenges}
+V={r['text_variant_id']:r for r in s.text_variants}
+A={r['annotation_id']:r for r in s.annotations}
+E={r['example_id']:r for r in s.examples}
+idx=defaultdict(set); words=defaultdict(set)
+for c in C.values(): idx[c['challenge_id']].add(c['root_id'])
+for x in s.legacy_ids:
+ if x.get('challenge_id') in C: idx[x['legacy_id']].add(C[x['challenge_id']]['root_id'])
+for x in E.values():
+ for k in ('example_id','legacy_example_id'):
+  if x.get(k):idx[x[k]].add(x['root_id'])
+for v in V.values():
+ words[normalize_text(v['text'])].add(C[v['challenge_id']]['root_id'])
+def grammar(g):
+ try:return challenge_text(validate_challenge(parse_challenge(g))) if g else None
+ except (ValueError,TypeError): return None
+def ident(r):
+ roots=set()
+ for k in ('root_id','challenge_id','source_challenge_id','registry_example_id','example_id','parent_example_id','legacy_example_id'):
+  roots.update(idx[r.get(k)])
+ group=r.get('group_id','')
+ if group.startswith('root:'): roots.update(idx[group[5:]])
+ v=r.get('text_variant_id'); seen=set()
+ while v in V and v not in seen:
+  seen.add(v); roots.update(idx[V[v]['challenge_id']]);v=V[v].get('source_variant_id')
+ return roots
+H=set(); G=set()
+for d in s.datasets:
+ rows=[m for m in d['examples'] if m['split'] in ('validation','test','unassigned')]
+ roots={m['root_id'] for m in rows}; new=roots-H;H|=roots
+ G.update(filter(None,(grammar(A[E[m['example_id']]['annotation_id']].get('grammar')) for m in rows)))
+ print('REG',d['dataset_id'],len(rows),len(roots),len(new))
+archives=Path('artifacts/nlp/.archive')
+paths={p.parent for p in archives.glob('**/validation.json')} | {Path('artifacts/datasets/flan-pilot-baseline-2026')}
+for p in sorted(paths):
+ rows=sum([read_json(p/(split+'.json')) for split in ('validation','test') if (p/(split+'.json')).exists()],[])
+ roots=set(); un=0; ambiguous=0; wording=0
+ for r in rows:
+  found=ident(r)
+  if not found: 
+   found=words[normalize_text(r.get('text',''))]
+   wording+=bool(found)
+  roots|=found;un+=not found;ambiguous+=len(found)>1
+  G.update(filter(None,(grammar(g) for g in r['target'].get('rules',[]))))
+ print('FILE',p.name,len(rows),len(roots),len(roots-H),un,ambiguous,wording)
+ H|=roots
+d=s.datasets[-1];core={m['root_id'] for m in d['examples']}
+print('TOTAL H',len(H),'G',len(G),'additional Core',len(core-H),'distinct roots',len({c['root_id'] for c in C.values()}))
+
+by=defaultdict(list)
+for a in A.values():
+ if a.get('annotation_state')!='superseded':by[a['challenge_id']].append(a)
+
+import csv,tempfile,hashlib,os
+from collections import Counter,defaultdict
+from chess_app.registry.storage import RegistryPaths,write_jsonl_atomic
+from chess_app.registry.operations import add_challenge
+from chess_app.registry.bulk import import_annotations
+from chess_app.registry.validation import validate_registry
+from chess_app.nlp.contracts import MAX_GRAMMAR_BYTES
+from chess_app.grammar.evaluator import EvaluationContext,evaluate_expression
+import chess
+inbox=Path('data_collection/inbox/generic_core_translation_manifest.json')
+out=Path(tempfile.gettempdir())/'generic-core-export-txa9sfiq'
+def csvrows(name):
+ with (out/f'generic_core_{name}_candidates.csv').open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
+export=csvrows('untranslated'); approved=csvrows('approved')
+assert len(export)==248 and len(approved)==21 and len(m['entries'])==60
+assert [r['challenge_id'] for r in m['entries']]==[r['challenge_id'] for r in export[:60]]
+print('MANIFEST',Counter(r['disposition'] for r in m['entries']),sum(bool(r.get('grammar')) for r in m['entries']),sum(len(r['derived_variants']) for r in m['entries']))
+batch='generic-core-manual-01-02'
+registry=Path('data/registry')
+paths=RegistryPaths(registry)
+ledgers=('challenges','text_variants','annotations','training_examples')
+# Use original ledger hashes to detect changes between preview and apply.
+before={key:hashlib.sha256((registry/f'{key}.jsonl').read_bytes()).hexdigest() for key in ledgers}
+seen_words={};seen_grammar={}
+for v in V.values():seen_words.setdefault(normalize_text(v['text']),set()).add(v['challenge_id'])
+for a in A.values():
+ if a.get('annotation_state')!='superseded' and (g:=grammar(a.get('grammar'))):seen_grammar.setdefault(g,set()).add(a['challenge_id'])
+corrections={
+ ('CH000262',False):'CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(FROM(T)),COUNT_EVENTS(AND(GT(TURN_NUMBER(T),1),EQ(MOD(TURN_NUMBER(T),10),1))))),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(FROM(T)),SUB(9,COUNT_EVENTS(AND(GT(TURN_NUMBER(T),1),EQ(MOD(TURN_NUMBER(T),10),1))))))))))',
+ ('CH000276',True):'CHALLENGE(FORBID(AND(CAPTURE(T),NOT(OR(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),EXISTS(m,MANS(SELF,QUEEN),EQ(DISTANCE(SQUARE(m),TO(T)),1)))))),FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))'
+}
+correction_notes={'CH000262':'Count block-start plies 11, 21, etc. The current event is included, so the lava advances only after a completed ten-ply block.',
+'CH000276':'Distinguish adjacency (distance exactly one) from the capturing queen. A capturing pawn that promotes to queen must not qualify as a queen making the capture.'}
+held={
+ 'CH000249':'Confirm whether protection follows the original queen or applies to every queen, including promoted queens.',
+ 'CH000282':'BEFORE alone does not require two knight captures if no guarded event occurs. Confirm the independent objective and how to treat promoted knights.',
+ 'CH000032':'Clarify the fork definition, including which material types and whether pins affect what counts. The supplied limitation does not establish that all finite geometric fork definitions are impossible.',
+ 'CH000225':'Clarify whether pieces must return later or literally return after every move. Original-piece identity is unavailable.',
+ 'CH000226':'Clarify what counts as witnessing and how soon a piece must die. Per-piece persistent obligations are also unavailable.',
+ 'CH000227':'Cowardly moves are undefined. The derivative omits that requirement explicitly.',
+ 'CH000239':'The original does not specify immediate adjacency, file, or whether pawns are included among the blocked movers.',
+ 'CH000245':'Passive and defensive moves have no agreed definition. Review wording before asserting a grammar limitation.',
+ 'CH000266':'Original does not say whether approaching is a per-king-move restriction or an objective.',
+ 'CH000270':'The original calls for a pre-move attack test. A definition of lives at risk and a review of whether an exact historical reconstruction exists are needed.',
+ 'CH000265':'Original ownership transfer and timer rules need clarification, including initial possession, whose moves count and how to handle repeat captures.',
+ 'CH000293':'Original requires a linked offer and legal acceptance, with eight accepted presents. The derivative only counts attacked, undefended destinations. Exact original monitoring requires further review.'
+}
+specific_notes={
+ 'CH000230':'Parity maps odd plies to White and even plies to Black in ordinary start play. For legal en passant, the victim and destination both lie on the capturer-opponent home half, so the rank-half result is unchanged.',
+ 'CH000237':'The supplied original encodes orthogonal touching, as distinct from the explicit diagonal-inclusive derivative.',
+ 'CH000238':'Nested event counts see the prefix of each historical event plus that event. The grammar exceeds both the native budget and registry byte limit.',
+ 'CH000253':'Six strict BEFORE rules distinguish each material type. The target fits the token budget but exceeds the registry byte limit.',
+ 'CH000256':'Checks each capturable material type. Kings cannot be captured in standard chess.',
+ 'CH000264':'Post-move allied occupancy reconstructs pre-move adjacency after excluding the mover. SELF castling is forbidden so an allied rook cannot also change squares.',
+ 'CH000265':'WITHIN_AFTER tests each event, including opponent replies. Each reply can create a reciprocal deadline, and an open obligation fails at game end.',
+ 'CH000274':'Counts events, so a double push earns one credit. The current non-pawn move is included in three times total expenditure.',
+ 'CH000275':'Only forward SELF moves can trigger the obligation. Every second cumulative forward move requires the next SELF move to be backward.',
+ 'CH000284':'Diagonal pawn geometry uses absolute color inferred from actor and parity. Geometric attacks include pinned pawns, as in the evaluator attack map.',
+ 'CH000285':'Pre-move pawn type and post-move queen at the destination detect queen promotion.',
+ 'CH000289':'Expressibility not decided. Deferred for complexity as directed.',
+ 'CH000290':'Pre-move pawn type plus post-move bishop detects bishop promotion. Bishop capture prevention applies to both sides.',
+ 'CH000297':'Assesses moving material type and resulting checkmate, allowing discovered mate.'
+}
+def assessment(r,x,is_variant=False):
+ cid=r['challenge_id']; g=x.get('grammar')
+ rec={'challenge_id':cid,'text_variant_id':r['text_variant_id'],'challenge_text':x['wording'] if is_variant else r['challenge_text'],'supplied_grammar':g,
+ 'manifest_disposition':r['disposition'],'reason':r.get('reason'),'notes':r.get('notes'),'implementation_review':specific_notes.get(cid)}
+ if g:
+  rec['supplied_lengths']=lens(g)
+  g=corrections.get((cid,is_variant),g)
+  ts=validate_challenge(parse_challenge(g))
+  for j,rule in enumerate(ts.rules):RewardMachine(rule,j)
+  g=challenge_text(ts); rec.update(grammar=g,lengths=lens(g),static_validation=True,reward_machine_construction=True)
+  if (cid,is_variant) in corrections:rec['correction']=correction_notes[cid]
+  rec['grammar_matches']=sorted(seen_grammar.get(g,set())-{cid})
+  rec['wording_matches']=sorted(seen_words.get(normalize_text(rec['challenge_text']),set())-{cid})
+  if g in G or words[normalize_text(rec['challenge_text'])] & (H|core):
+   rec['final_status']='holdout_conflict'
+  elif rec['lengths']['native']>384 or rec['lengths']['bytes']>MAX_GRAMMAR_BYTES:
+   rec['final_status']='deferred_budget'
+  elif cid in held and not is_variant:rec.update(final_status='needs_review',reason=held[cid])
+  else:rec['final_status']='translated'
+ elif cid in held:rec.update(final_status='ambiguous' if cid in {'CH000032','CH000225','CH000226','CH000227','CH000239','CH000245','CH000265','CH000266'} else 'needs_review',reason=held[cid])
+ elif r['disposition']=='unsupported':rec['final_status']='unsupported'
+ elif cid in {'CH000261','CH000268','CH000276'}:
+  rec.update(final_status='unsupported',reason={'CH000261':'No binding of the current destination across arbitrary prior pawn events, or general historical square collection.',
+  'CH000268':'Requires optimization over alternative legal moves and identifying the last moved piece.','CH000276':'Requires queen-specific line of sight to a capture, which the attack predicates cannot attribute to a particular witnessing piece.'}[cid])
+ elif cid=='CH000264':
+  rec.update(final_status='needs_review',reason='Original leaves touching and pawn encouragement unspecified and does not exclude castling, which breaks the supplied reconstruction.')
+ else:rec['final_status']='deferred'
+ return rec
+originals=[]; variants=[]; pending=[]
+with tempfile.TemporaryDirectory(prefix='generic-core-stage-') as stage:
+ stage_paths=RegistryPaths(Path(stage))
+ for r,ex in zip(m['entries'],export):
+  cid=r['challenge_id']
+  assert cid==ex['challenge_id'] and r['text_variant_id']==ex['text_variant_id'] and r['challenge_text']==ex['challenge_text']==V[ex['text_variant_id']]['text'],cid
+  assert C[cid]['root_id'] not in H|core
+  original=assessment(r,r); originals.append(original)
+  for v in r['derived_variants']:
+   vr=assessment(r,v,True); variants.append(vr)
+   if vr['final_status']!='translated':continue
+   c,tid=add_challenge(s,stage_paths,vr['challenge_text'],source='user_authored',parent_id=cid,
+     generation_method='manually_reviewed_derivation',source_reference={'batch_id':batch,'parent_challenge_id':cid,'parent_text_variant_id':r['text_variant_id']})
+   assert c['root_id']==C[cid]['root_id'] and tid['text']==vr['challenge_text']
+   vr.update(parent_challenge_id=cid,challenge_id=c['challenge_id'],text_variant_id=tid['text_variant_id'])
+  for row in [original,*[v for v in variants if v.get('parent_challenge_id')==cid]]:
+   status=row['final_status']
+   if status not in {'translated','unsupported','ambiguous'}:continue
+   pending.append(dict(import_id=row['challenge_id'],challenge_id=row['challenge_id'],text_variant_id=row['text_variant_id'],status=status,
+     grammar=row['grammar'] if status=='translated' else None,reason=row.get('reason') or '',notes=' | '.join(filter(None,[row.get('notes'),row.get('implementation_review'),row.get('correction')]))))
+result, report=import_annotations(s,pending,batch_id=batch)
+if report['invalid_count']:print(json.dumps(report['invalid'],indent=2));raise SystemExit(2)
+for row in [*originals,*variants]:
+ match=next((k for k in report['created'] if k['import_id']==row['challenge_id']),None)
+ if match:row.update(annotation_id=match['annotation_id'],example_id=match['example_id'],provenance='agent_annotation',review_status='machine_checked')
+print('PREVIEW',Counter(x['final_status'] for x in originals),Counter(x['final_status'] for x in variants),report['created_count'])
+
+from chess_app.grammar.ast import Rule,FunctionCall,Literal,Symbol
+from statistics import median
+checks=[]
+def event(fen,uci,ply=1,history=(),self_color=chess.WHITE,terminal=False):
+ board=chess.Board(fen); move=chess.Move.from_uci(uci)
+ return EvaluationContext(board,move,self_color,turn_index=ply,player_turn_index=(ply+1)//2,history=history,terminal=terminal,winner=self_color if terminal else None)
+def rule_for(cid,variant=False,index=0):
+ rows=variants if variant else originals
+ rec=next(x for x in rows if x.get('parent_challenge_id',x['challenge_id'])==cid)
+ return parse_challenge(rec['grammar']).rules[index]
+def truth(rule,e):
+ return evaluate_expression(rule.args[0],e)
+def check(name,condition):
+ assert condition,name
+ checks.append(name)
+white=chess.STARTING_FEN
+black=white.replace(' w ',' b ')
+wcap='7k/8/8/3p4/4P3/8/8/K7 w - - 0 1'
+bcap='7k/8/8/3p4/4P3/8/8/K7 b - - 0 1'
+r=rule_for('CH000230')
+check('CH000230 white en passant fails for black SELF',truth(r,event('7k/8/8/3pP3/8/8/8/K7 w - d6 0 1','e5d6',3,self_color=chess.BLACK)))
+check('CH000230 black en passant fails for white SELF',truth(r,event('7k/8/8/8/3pP3/8/8/K7 b - e3 0 1','d4e3',4)))
+check('CH000230 black capture of white man on opponent half allowed',not truth(r,event('7k/8/3p4/4P3/8/8/8/K7 b - - 0 1','d6e5',4)))
+r=rule_for('CH000262'); orig=parse_challenge(next(x for x in originals if x['challenge_id']=='CH000262')['supplied_grammar']).rules[0]
+history=[]
+for ply in range(1,83):
+ f,uci,color=(white,'b1c3',chess.WHITE) if ply%2 else (black,'b8c6',chess.BLACK)
+ e=event(f,uci,ply,tuple(history),color)
+ assert truth(r,e)==truth(orig,e),(ply,uci)
+ history.append(e.without_history())
+check('CH000262 original and rewrite agree across 82 home-rank boundary fixtures for both colors',True)
+r=rule_for('CH000238')
+def find(node,name):
+ if getattr(node,'name',None)==name:yield node
+ for child in getattr(node,'args',()):yield from find(child,name)
+hist=list(find(r,'EVER_OCCURRED'))
+knight_capture=event('7k/8/8/3p4/4N3/8/8/K7 b - - 0 1','d5e4',2)
+pawn_capture=event(bcap,'d5e4',4)
+current=event(white,'e2e4',5,(knight_capture,pawn_capture))
+check('CH000238 first opponent knight capture recognized with nested prefix',evaluate_expression(hist[1],current))
+check('CH000238 second opponent pawn capture does not count as first',not evaluate_expression(hist[0],current))
+rs=[RewardMachine(rule_for('CH000265',True,i),i) for i in range(2)]
+for e in [event(wcap,'e4d5',1),event(bcap,'d5e4',2),event(wcap,'e4d5',5)]:
+ for rm in rs:rm.transition(e)
+check('CH000265 OPP and SELF responses accepted including the deadline',all(not rm.failed for rm in rs))
+rm=RewardMachine(rule_for('CH000265',True,0),0);rm.transition(event(wcap,'e4d5',1));rm.transition(event(black,'b8c6',4))
+check('CH000265 unanswered obligation fails on the deadline',rm.failed)
+r=rule_for('CH000264',True,1)
+check('CH000264 defended by an adjacent allied piece before move',not truth(r,event('7k/8/8/8/8/8/1N6/R6K w - - 0 1','a1a3')))
+check('CH000264 moving piece cannot count itself as adjacent encourager',truth(r,event('7k/8/8/8/8/8/8/R6K w - - 0 1','a1a2')))
+check('CH000264 castling forbidden separately',truth(rule_for('CH000264',True),event('4k3/8/8/8/8/8/8/4K2R w K - 0 1','e1g1')))
+r=rule_for('CH000274')
+pawns=[event(white,uci,i) for i,uci in enumerate(('e2e4','d2d4','c2c4'),1)]
+check('CH000274 one double advance buys only one credit',truth(r,event(white,'b1c3',3,tuple(pawns[:1]))))
+check('CH000274 three pawn moves buy one non-pawn move',not truth(r,event(white,'b1c3',7,tuple(pawns))))
+rm=RewardMachine(rule_for('CH000275'),0)
+a=event(white,'e2e4',1);b=event(white,'b1c3',5,history=(a,))
+rm.transition(a);rm.transition(b);rm.transition(event(black,'b8c6',6,history=(a,b)))
+check('CH000275 two nonconsecutive forward moves trigger only next SELF response',rm.is_pending and not rm.failed)
+rm.transition(event(white,'g1f3',7,history=(a,b)))
+check('CH000275 a forward move fails when a backward response is due',rm.failed)
+r=rule_for('CH000276',True)
+fen='1r5k/P7/8/8/8/8/8/4K3 w - - 0 1'
+check('CH000276 promoting capture is not a queen making the capture',truth(r,event(fen,'a7b8q')))
+check('CH000276 a queen may capture herself',not truth(r,event('7k/8/8/3p4/4Q3/8/8/K7 w - - 0 1','e4d5')))
+pr=rule_for('CH000285')
+qe=event(fen,'a7b8q');ne=event(fen,'a7b8n')
+qe_pred=next(find(pr,'COUNT_EVENTS')).args[0]
+check('Promotion predicate distinguishes queen promotion from knight underpromotion',evaluate_expression(qe_pred,qe) and not evaluate_expression(qe_pred,ne))
+r=rule_for('CH000284')
+check('CH000284 geometric White pawn attack recognized',truth(r,event('7k/8/8/4b3/3P4/8/8/K7 w - - 0 1','a1b1',1,self_color=chess.BLACK)))
+check('CH000284 wrong direction does not count as attack',not truth(r,event('7k/8/8/8/3P4/4b3/8/K7 w - - 0 1','a1b1',1,self_color=chess.BLACK)))
+check('CH000284 geometric Black pawn attack recognized',truth(r,event('7k/8/8/3p4/4B3/8/8/K7 b - - 0 1','h8g8',2)))
+print('FIXTURES',len(checks))
+
+from datetime import datetime,timezone
+from chess_app.nlp.io import write_json
+approvals={
+'CH000020':('retain','Matches the previous opponent mover type and skips the comparison without an earlier opponent move.'),
+'CH000024':('review','Formal target checks only SELF non-pawns on the post-move board. Confirm implied ownership and whether all pieces must remain defended on both actors’ moves.'),
+'CH000029':('retain','Opposing non-pawn crosses between rank halves in either direction.'),
+'CH000088':('retain','Either actor moving a rook triggers failure under the reviewed external-action convention.'),
+'CH000090':('review','Target limits SELF king destinations, while “keep” could impose a board invariant. Confirm handling of the initial king outside the center.'),
+'CH000092':('retain','Both prohibitions are represented. Castle history is opponent scoped, and remaining opposing material excludes pawns and king.'),
+'CH000125':('review','Target starts on SELF turn 2 and checks queen-move destinations. Confirm actor-specific counting and whether a continuous post-move condition is intended.'),
+'CH000127':('review','Current origin matching the previous opponent destination tracks consecutive moves to first order. A capture and replacement at that square can defeat physical-piece identity.'),
+'CH000129':('retain','Bilateral mismatch requirement uses the captured type, including en passant.'),
+'CH000131':('review','Fixed full blocks of 20 plies implement one en passant event per ten full moves. Confirm fixed versus rolling interpretation.'),
+'CH000134':('retain','Capture immunity for both queens matches the explicit two-sided capture wording.'),
+'CH000139':('retain','Separate opponent pawn/non-pawn triggers require the complementary type on the next SELF move.'),
+'CH000143':('review','Current-inclusive history can count the checkmating move as the fourth corner visit. Confirm strict earlier timing if discovered checkmate is permitted.'),
+'CH000165':('retain','Matching type is required for either side’s capture, including pawns.'),
+'CH000177-0001':('retain','Five-SELF-turn blocks alternate both allowed origins and destinations by file half.'),
+'CH000183-0001':('retain','Checks a minimum of eight SELF queens at a winning terminal event.'),
+'CH000190-0001':('retain','Every third SELF move must match the preceding opponent piece type.'),
+'CH000195':('retain','Uses the agreed Chebyshev interpretation of single-square movement.'),
+'CH000197':('review','Explicitly exempts the king and measures strictly increasing distance to it. Confirm that the implied king exemption and distance comparison apply to the original wording.'),
+'CH000222':('retain','Checks next SELF king response against the opponent’s previous queen destination.'),
+'CH001034':('retain','Checks three ordered SELF captures. SEQUENCE rejects premature later captures and requires completion.')
+}
+approved_inventory=[]
+assert {a['challenge_id'] for a in approved}==set(approvals)
+for a in approved:
+ cid=a['challenge_id']; ann=A[a['annotation_id']]
+ assert ann['grammar']==a['grammar'] and V[a['text_variant_id']]['text']==a['challenge_text']
+ assert C[cid]['root_id'] not in H|core and grammar(a['grammar']) not in G
+ tree=validate_challenge(parse_challenge(a['grammar']))
+ for j,rule in enumerate(tree.rules):RewardMachine(rule,j)
+ status, note=approvals[cid]
+ approved_inventory.append(dict(**a,root_id=C[cid]['root_id'],provenance=ann['provenance'],review_status='approved',
+   final_status=status,semantic_review=note,lengths=lens(a['grammar']),static_validation=True,reward_machine_construction=True))
+ assert lens(a['grammar'])['native']<=384 and lens(a['grammar'])['bytes']<=MAX_GRAMMAR_BYTES
+assert 'CH000093' not in approvals
+core_rows=[]
+for d in s.datasets:
+ if d['dataset_id']!='DS000008':continue
+ for item in d['examples']:
+  if item['split']!='train':continue
+  e=E[item['example_id']]; a=A[e['annotation_id']]
+  core_rows.append(dict(challenge_id=e['challenge_id'],root_id=e['root_id'],example_id=e['example_id'],annotation_id=a['annotation_id'],grammar=a['grammar']))
+roots={r['challenge_id']:r['root_id'] for r in result.challenges}
+for row in [*originals,*variants]:row['root_id']=roots[row['challenge_id']]
+def nodes(n):
+ yield n
+ for c in getattr(n,'args',()):yield from nodes(c)
+def depth(n):return 1+max((depth(c) for c in getattr(n,'args',())),default=0)
+def coverage(rows):
+ gmap=defaultdict(list)
+ for row in rows:gmap[grammar(row['grammar'])].append(row['challenge_id'])
+ fc=Counter(); rc=Counter(); combos=Counter(); dimensions=Counter(); samples=[]
+ promotion_grammars={grammar(x['grammar']) for x in originals if x['challenge_id'] in {'CH000258','CH000285','CH000290'} and x.get('grammar')}
+ promotion_grammars.update(grammar(x['grammar']) for x in rows if x['challenge_id'] in {'CH000183-0001'})
+ for g in sorted(gmap):
+  tree=parse_challenge(g); rules=tuple(r.kind for r in tree.rules);rc.update(set(rules));combos['+'.join(sorted(rules)) or '(empty)']+=1
+  ns=[n for rule in tree.rules for n in nodes(rule)]
+  f={n.name for n in ns if isinstance(n,FunctionCall)}; sy={n.name for n in ns if isinstance(n,Symbol)}
+  fc.update(f)
+  metrics={'SELF':'SELF' in sy,'OPP':'OPP' in sy,'both_actor_symbols':{'SELF','OPP'}<=sy,
+   'no_explicit_actor_test':'ACTOR' not in f,'movement':bool(f & {'MAN','FROM','TO','DELTA_FILE','DELTA_RANK'}),
+   'capture':bool(f & {'CAPTURE','CAPTURED_TYPE','EN_PASSANT'}),'check':'CHECK' in f,'checkmate':'CHECKMATE' in f,
+   'castling':'CASTLE' in f,'explicit_promotion_targets':g in promotion_grammars and 'COUNT_EVENTS' in f,
+   'event_predicates':bool(f & {'CAPTURE','CHECK','CHECKMATE','CASTLE','EN_PASSANT'}),
+   'board_state':bool(f & {'MANS','COUNT_MANS','ATTACKED','DEFENDED'}),
+   'history':bool(f & {'PREVIOUS_TURN','COUNT_EVENTS','EVER_OCCURRED'}),'event_count':'COUNT_EVENTS' in f,
+   'deadlines':bool(set(rules) & {'WHEN','WITHIN','WITHIN_AFTER','EACH_BLOCK'}),
+   'ordering':bool(set(rules) & {'BEFORE','SEQUENCE'}),'quantification':bool(f & {'EXISTS','FORALL'}),
+   'spatial':bool(f & {'FILE','RANK','COLOR','DISTANCE','DELTA_RANK','DELTA_FILE','SQUARE'}),
+   'material_count':'COUNT_MANS' in f,'resource_accounting':g==grammar(next(x['grammar'] for x in originals if x['challenge_id']=='CH000274')),
+   'numeric_comparison':bool(f & {'GT','GTE','LT','LTE'}),'arithmetic':bool(f & {'ABS','ADD','SUB','MOD'}),
+   'negation':'NOT' in f,'compound_boolean':bool(f & {'AND','OR'}),
+   'history_with_arithmetic':bool(f & {'COUNT_EVENTS','EVER_OCCURRED','PREVIOUS_TURN'}) and bool(f & {'ADD','SUB','MOD','ABS'}),
+   'quantified_spatial':bool(f & {'EXISTS','FORALL'}) and bool(f & {'DISTANCE','FILE','RANK','SQUARE'})}
+  dimensions.update(name for name,on in metrics.items() if on)
+  n=len(ns);dep=max(map(depth,tree.rules),default=0)
+  samples.append(dict(challenge_ids=gmap[g],canonical_grammar=g,nodes=n,depth=dep,rule_count=len(rules),
+    complexity='simple' if n<=15 and len(rules)==1 else 'intermediate' if n<=45 and len(rules)<=2 else 'complex', **lens(g)))
+ def summary(key):
+  vals=[x[key] for x in samples];return dict(min=min(vals),median=median(vals),max=max(vals))
+ return dict(challenges=len({r['challenge_id'] for r in rows}),roots=len({r['root_id'] for r in rows}),grammars=len(gmap),
+    rule_families={name:rc[name] for name in 'FORBID ACHIEVE AT_END BEFORE SEQUENCE WHEN WITHIN WITHIN_AFTER EACH_BLOCK'.split()},
+    rule_combinations=dict(combos),functions={name:fc[name] for name in FUNCTIONS},
+    dimensions=dict(dimensions),complexity=dict(Counter(x['complexity'] for x in samples)),
+    rule_counts=dict(Counter(x['rule_count'] for x in samples)),stats={key:summary(key) for key in ('native','grammar','bytes','nodes','depth')},
+    exact_duplicates=[ids for ids in gmap.values() if len(ids)>1],per_grammar=samples)
+new=[x for x in [*originals,*variants] if x['final_status']=='translated']
+generic=[*approved_inventory,*new]
+strict=[x for x in generic if x['final_status']!='review']
+cov={'core_train':coverage(core_rows),'generic_prospective':coverage(generic),'combined_prospective':coverage(core_rows+generic),
+ 'generic_excluding_approved_flags':coverage(strict),'combined_excluding_approved_flags':coverage(core_rows+strict)}
+for name,v in cov.items():
+ print('COVERAGE',name,json.dumps({k:val for k,val in v.items() if k not in ('per_grammar','rule_combinations','dimensions')},ensure_ascii=True))
+for x in [*originals,*variants]:
+ if x.get('correction') or x['final_status'] in {'needs_review','deferred_budget','holdout_conflict'}:
+  print('DECISION',x['challenge_id'],x['final_status'],x.get('supplied_lengths'),x.get('lengths'))
+for x in variants:print('VARIANT',x['challenge_id'],x['text_variant_id'],x.get('annotation_id'),x.get('example_id'))
+assert len(new)==36 and len(result.datasets)==len(s.datasets)
+assert validate_registry(result)['valid']
+
+dest=Path('artifacts/generic-core-consolidation/manual-01-02.json')
+assert not dest.exists()
+assert len(H)==114 and len(H|core)==153 and len(G)==158
+# Capture exact pre-apply data and roll back any completed replacements if a later write fails.
+original_bytes={key:(registry/f'{key}.jsonl').read_bytes() for key in ledgers}
+assert all(hashlib.sha256(data).hexdigest()==before[key] for key,data in original_bytes.items())
+ledger_data={'challenges':sorted(result.challenges,key=lambda r:r['challenge_id']),'text_variants':result.text_variants,
+             'annotations':result.annotations,'training_examples':result.examples}
+untouched={name:hashlib.sha256((registry/name).read_bytes()).hexdigest() for name in
+ ('datasets.jsonl','annotation_reviews.jsonl','legacy_ids.jsonl','runs.jsonl','artifacts.jsonl')}
+result_doc={
+ 'artifact':'generic_core_consolidated_candidates_v1','batch_id':batch,'grammar_version':m['grammar_version'],
+ 'source_manifest_sha256':hashlib.sha256(inbox.read_bytes()).hexdigest(),
+ 'historical_holdout_counts':{'roots':len(H),'all_protected_roots':len(H|core),'canonical_grammars':len(G)},
+ 'budgets':{'max_output_tokens':384,'max_grammar_bytes':MAX_GRAMMAR_BYTES,'tokens_include_status_prefix_and_eos':True},
+ 'originals':originals,'derived_variants':variants,'existing_approved_review':approved_inventory,'core_train':core_rows,
+ 'behavioral_checks':checks,'import_preview':report,'applied_payload':pending,'coverage':cov,
+ 'complexity_definition':{'simple':'at most 15 AST nodes and one top-level rule','intermediate':'at most 45 nodes and at most two rules, excluding simple','complex':'all others'},
+ 'coverage_notes':['Rule and function counts use distinct canonical grammars. Actor symbol counts are lexical, not proofs of actor scope.',
+                   'Prospective coverage includes seven existing approved rows flagged for semantic review. A separate view excludes them.',
+                   'Roots are grouped at the canonical challenge, so the two CH000237 forms share a root.',
+                   'Historical exclusions inherit unresolved pilot ancestry from the prior audit.'],
+ 'near_redundant_families':[['CH000237','CH000237-0001'],['CH000020','CH000190-0001'],['CH000129','CH000165'],['CH000195','CH000283'],['CH000258','CH000285','CH000290'],['CH000227-0001','CH000266-0001','CH000222']],
+ 'suggested_synthetic_primary_rule_distribution':{'WITHIN':25,'WITHIN_AFTER':25,'BEFORE':20,'SEQUENCE':15,'WHEN':15,'EACH_BLOCK':15,'ACHIEVE':15,'AT_END':10,'FORBID':10},
+ 'registry_sha256_before':before,'untouched_ledger_sha256':untouched,
+ 'generated_at':datetime.now(timezone.utc).isoformat()}
+changed=[]
+try:
+ for key,rows in ledger_data.items():
+  write_jsonl_atomic(registry/f'{key}.jsonl',rows)
+  changed.append(key)
+ after=load_registry(registry)
+ integrity=validate_registry(after)
+ assert integrity['valid'],integrity
+ assert [len(after.challenges)-len(C),len(after.text_variants)-len(V),len(after.annotations)-len(A),len(after.examples)-len(E)]==[10,10,62,62]
+ assert all(hashlib.sha256((registry/name).read_bytes()).hexdigest()==sha for name,sha in untouched.items())
+ assert all(next(a for a in after.annotations if a['annotation_id']==x['annotation_id'])['human_reviewed'] is False
+            for x in report['created'])
+ result_doc['registry_sha256_after']={key:hashlib.sha256((registry/f'{key}.jsonl').read_bytes()).hexdigest() for key in ledgers}
+ result_doc['post_apply_integrity']=integrity
+ write_json(dest,result_doc)
+ assert read_json(dest)['registry_sha256_after']==result_doc['registry_sha256_after']
+except BaseException:
+ for key in reversed(changed):
+  fd,back=tempfile.mkstemp(prefix=key+'.rollback.',dir=registry)
+  with os.fdopen(fd,'wb') as f:f.write(original_bytes[key])
+  os.replace(back,registry/f'{key}.jsonl')
+ raise
+print('APPLIED',dest.resolve().as_posix(),Counter(x['status'] for x in pending))
+
+'@ | .venv/Scripts/python.exe -B -
+
+.venv/Scripts/python.exe -B -m nlp_data.main validate
+git -c safe.directory="$($PWD.Path.Replace('\','/'))" diff --numstat -- data/registry
+git -c safe.directory="$($PWD.Path.Replace('\','/'))" diff --check -- data/registry

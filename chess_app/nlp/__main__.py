@@ -73,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
                              help="Disable Grammar v1.1 token constraints and use baseline model generation")
     evaluate = commands.add_parser("evaluate", help="Report status, syntax, and behavior metrics")
     evaluate.add_argument("--dataset", type=Path, help="A prepared dataset directory")
+    evaluate.add_argument("--dataset-id", help="A published training release")
+    evaluate.add_argument("--registry-root", type=Path, default=Path("data/registry"))
     evaluate.add_argument("--split", choices=("train", "validation", "test"), default="validation")
     evaluate.add_argument("--seeds", action="store_true", help="Run developer wiring references without a dataset")
     evaluate.add_argument("--output", type=Path)
@@ -110,6 +112,10 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--allow-seed-data", action="store_true")
     train.add_argument("--allow-agent-labels", action="store_true", help="Explicitly use AI-authored labels without claiming human approval")
     train.add_argument("--local-files-only", action="store_true")
+    train.add_argument("--protect-holdout", dest="protected_holdouts", action="append", metavar="DATASET_ID[:SPLIT]")
+    train.add_argument("--selection-policy", choices=("legacy", "canonical", "macro-canonical"), default="legacy")
+    train.add_argument("--selection-dataset", help="Validation dataset ID or prepared dataset path")
+    train.add_argument("--unconstrained-validation", action="store_true", help="Replay historical greedy validation without grammar constraints")
     generate = commands.add_parser("generate-synthetic", help="Generate deterministic Grammar v1.1 synthetic examples")
     generate.add_argument("--config", type=Path)
     generate.add_argument("--count", type=int)
@@ -198,13 +204,18 @@ def main(argv: list[str] | None = None) -> int:
             report = {"collection": evaluation["collection"], "decoder_mode": evaluation["decoder_mode"],
                       "metrics": evaluation["metrics"], "output": str(args.output) if args.output else None}
         elif args.command == "evaluate":
-            if args.seeds == bool(args.dataset):
-                raise ValueError("Choose exactly one of --seeds or --dataset")
+            if sum(map(bool, (args.seeds, args.dataset, args.dataset_id))) != 1:
+                raise ValueError("Choose exactly one of --seeds, --dataset, or --dataset-id")
             if args.output and args.output.exists():
                 raise ValueError("Evaluation output already exists")
             dataset_protocol = None
             if args.seeds:
                 rows = seed_examples()
+            elif args.dataset_id:
+                from chess_app.registry.releases import resolve_dataset_release
+                from chess_app.registry.storage import load_registry
+                manifest, splits = resolve_dataset_release(load_registry(args.registry_root), args.dataset_id)
+                rows = splits[args.split]
             else:
                 dataset_protocol = read_json(args.dataset / "manifest.json").get("protocol")
                 loader = load_wording_prepared if dataset_protocol == "known_meaning_wording_v1" else load_prepared
@@ -213,6 +224,9 @@ def main(argv: list[str] | None = None) -> int:
             evaluation["split"] = "developer_seeds" if args.seeds else args.split
             evaluation["backend"] = args.backend
             evaluation["dataset"] = str(args.dataset) if args.dataset else None
+            if args.dataset_id:
+                evaluation["dataset_id"] = args.dataset_id
+                evaluation["dataset_manifest_hash"] = manifest["registry_manifest_hash"]
             evaluation["dataset_protocol"] = dataset_protocol
             if args.backend == "openai":
                 from chess_app.nlp.api import PROMPT_VERSION

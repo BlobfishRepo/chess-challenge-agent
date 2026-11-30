@@ -1,0 +1,822 @@
+{
+  "metrics": {
+    "examples": 24,
+    "status_accuracy": 1,
+    "canonical_match_rate": 0.75,
+    "invalid_outputs": 0,
+    "supported_examples": 24,
+    "rejected_examples": 0,
+    "executable_rate_on_supported": 1,
+    "false_acceptance_rate": null,
+    "fixture_count": 0,
+    "fixture_accuracy": null,
+    "macro_behavior_accuracy": null,
+    "macro_balanced_behavior_accuracy": null,
+    "macro_forbidden_move_recall": null,
+    "macro_allowed_move_accuracy": null,
+    "status_confusion": {
+      "translated->translated": 24
+    }
+  },
+  "details": [
+    {
+      "example_id": "EX000172",
+      "group_id": "root:CH000978",
+      "text": "Before the game ends, this condition must become true at least once: your opponent captures with a king.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000173",
+      "group_id": "root:CH000978",
+      "text": "Required: Make this condition true at least once before the game ends: your opponent captures with a king.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000174",
+      "group_id": "root:CH000978",
+      "text": "Formal challenge requirement: Before the game ends, this condition must become true at least once: your opponent captures with a king.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000205",
+      "group_id": "root:CH000989",
+      "text": "Before the game ends, this condition must become true at least once: you move to b6.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b6))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b6))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000206",
+      "group_id": "root:CH000989",
+      "text": "Required: Make this condition true at least once before the game ends: you move to b6.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b6))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b6))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000207",
+      "group_id": "root:CH000989",
+      "text": "Formal challenge requirement: Before the game ends, this condition must become true at least once: you move to b6.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b6))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b6))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000211",
+      "group_id": "root:CH000991",
+      "text": "Before the game ends, this condition must become true at least once: you capture with a pawn.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000212",
+      "group_id": "root:CH000991",
+      "text": "Required: Make this condition true at least once before the game ends: you capture with a pawn.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000213",
+      "group_id": "root:CH000991",
+      "text": "Formal challenge requirement: Before the game ends, this condition must become true at least once: you capture with a pawn.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000223",
+      "group_id": "root:CH000995",
+      "text": "Whenever “your opponent moves a queen” becomes true, “your opponent moves farther than 2 squares” must become true within the following 2 individual plies, excluding the triggering ply.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": false,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000224",
+      "group_id": "root:CH000995",
+      "text": "Required: Whenever “your opponent moves a queen” becomes true, “your opponent moves farther than 2 squares” must become true within the following 2 individual plies, excluding the triggering ply.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": false,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000225",
+      "group_id": "root:CH000995",
+      "text": "Formal challenge requirement: Whenever “your opponent moves a queen” becomes true, “your opponent moves farther than 2 squares” must become true within the following 2 individual plies, excluding the triggering ply.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(2,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": false,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000253",
+      "group_id": "root:CH001005",
+      "text": "Within the first 8 individual plies, this condition must become true: your opponent gives check.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000254",
+      "group_id": "root:CH001005",
+      "text": "Required: Within the first 8 individual plies, this condition must become true: your opponent gives check.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000255",
+      "group_id": "root:CH001005",
+      "text": "Formal challenge requirement: Within the first 8 individual plies, this condition must become true: your opponent gives check.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000262",
+      "group_id": "root:CH001008",
+      "text": "Before the game ends, this condition must become true at least once: you finish a move on rank 3.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000263",
+      "group_id": "root:CH001008",
+      "text": "Required: Make this condition true at least once before the game ends: you finish a move on rank 3.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000264",
+      "group_id": "root:CH001008",
+      "text": "Formal challenge requirement: Before the game ends, this condition must become true at least once: you finish a move on rank 3.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000274",
+      "group_id": "root:CH001012",
+      "text": "In every complete nonoverlapping block of 8 individual plies, this condition must become true at least once: (you move to d7) or (you give check). An incomplete final block is exempt.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(8,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7)),AND(EQ(ACTOR(T),SELF),CHECK(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": false,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000275",
+      "group_id": "root:CH001012",
+      "text": "Required: In every complete nonoverlapping block of 8 individual plies, this condition must become true at least once: (you move to d7) or (you give check). An incomplete final block is exempt.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(8,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7)),AND(EQ(ACTOR(T),SELF),CHECK(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": false,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000276",
+      "group_id": "root:CH001012",
+      "text": "Formal challenge requirement: In every complete nonoverlapping block of 8 individual plies, this condition must become true at least once: (you move to d7) or (you give check). An incomplete final block is exempt.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(8,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7)),AND(EQ(ACTOR(T),SELF),CHECK(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": false,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000307",
+      "group_id": "root:CH001023",
+      "text": "Before the game ends, this condition must become true at least once: your opponent moves to f4.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000308",
+      "group_id": "root:CH001023",
+      "text": "Required: Make this condition true at least once before the game ends: your opponent moves to f4.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    },
+    {
+      "example_id": "EX000309",
+      "group_id": "root:CH001023",
+      "text": "Formal challenge requirement: Before the game ends, this condition must become true at least once: your opponent moves to f4.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "prediction": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TO(T),f4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "error": null,
+      "actual_status": "translated",
+      "status_correct": true,
+      "canonical_match": true,
+      "fixtures": [],
+      "legal_move_comparisons": 0,
+      "behavior_accuracy": null,
+      "forbidden_move_recall": null,
+      "allowed_move_accuracy": null,
+      "balanced_behavior_accuracy": null
+    }
+  ],
+  "limitations": "Behavior agreement is sampled, not proof of equivalence. Seed references and the template baseline share developer design; seed scores are wiring diagnostics.",
+  "split": "validation",
+  "backend": "seq2seq",
+  "dataset": null,
+  "dataset_id": "DS000003",
+  "dataset_manifest_hash": "0b1abb5abff8c90a6bf7fbb1f01d92eaa0963fb4e6618dbab0e16d0aa65ddd22",
+  "dataset_protocol": null
+}

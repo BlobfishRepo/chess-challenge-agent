@@ -51,6 +51,7 @@ def test_evaluation_collection_is_immutable_unsplit_and_rejected_by_training_loa
 
 def test_composition_deduplicates_training_ids_and_preserves_provenance(tmp_path):
     snapshot = _approved_snapshot()
+    snapshot.annotations[3]["grammar"] = "CHALLENGE(FORBID(CHECK(T)))"
     first = create_dataset_release(snapshot, seed=1, example_ids=["EX000001", "EX000003", "EX000004"])
     snapshot.datasets.append(first)
     second = create_dataset_release(snapshot, seed=2, example_ids=["EX000001"], training_only=True,
@@ -61,6 +62,7 @@ def test_composition_deduplicates_training_ids_and_preserves_provenance(tmp_path
                                                  [first["dataset_id"]])
     ids = [row["example_id"] for row in splits["train"]]
     assert len(ids) == len(set(ids))
+    assert metadata["training_duplicates"]
     assert [row["dataset_id"] for row in metadata["training_sources"]] == [first["dataset_id"], second["dataset_id"]]
     assert metadata["combined_train_sha256"]
 
@@ -103,3 +105,47 @@ def test_draft_preview_reports_selected_split_counts(tmp_path):
     preview = store.preview(draft["draft_id"], snapshot)
     assert preview["split_counts"]["test"] == 0
     assert preview["split_counts"]["train"] + preview["split_counts"]["validation"] == 4
+
+
+def test_core_holdout_guard_rejects_historical_overlap_and_accepts_synthetic_union():
+    from pathlib import Path
+    from chess_app.nlp.composition import compose_registry_datasets
+
+    registry = Path(__file__).resolve().parents[1] / "data" / "registry"
+    with pytest.raises(ValueError, match=r"DS000007/EX000594 vs DS000008:validation/EX000594"):
+        compose_registry_datasets(registry, ["DS000007"])
+
+    metadata, splits = compose_registry_datasets(
+        registry, ["DS000008", "DS000003"])
+    assert len(splits["train"]) == 155
+    assert len(splits["validation"]) == 34
+    assert {key: len(ids) for key, ids in metadata["validation_membership"].items()} == {
+        "DS000008": 10, "DS000003": 24}
+
+
+def test_live_decoder_policy_and_macro_selection():
+    from chess_app.nlp.training import _LiveTranslator, selection_score
+
+    assert _LiveTranslator(None, None, None, "cpu", 256, 384).constrained_decoding
+    assert not _LiveTranslator(None, None, None, "cpu", 256, 384, False).constrained_decoding
+    pooled = {"canonical_match_rate": .9, "status_accuracy": 1.0}
+    datasets = {"large": pooled, "small": {"canonical_match_rate": .1, "status_accuracy": .5}}
+    assert selection_score(pooled, datasets, .1, "macro-canonical") == (.5, .75, -.1)
+    assert selection_score(pooled, datasets, .1, "canonical", "small") == (.1, .5, -.1)
+
+
+def test_explicit_collection_protects_variant_root_without_being_selected(tmp_path):
+    snapshot = _approved_snapshot()
+    snapshot.annotations[1]["grammar"] = "CHALLENGE(FORBID(CHECK(T)))"
+    snapshot.annotations[3]["grammar"] = "CHALLENGE(FORBID(CASTLE(T)))"
+    training = create_dataset_release(snapshot, seed=1, example_ids=["EX000001", "EX000003", "EX000004"])
+    snapshot.datasets.append(training)
+    collection = create_evaluation_collection(snapshot, example_ids=["EX000002"],
+                                              name="Protected wording", evaluation_role="target")
+    snapshot.datasets.append(collection)
+    registry = tmp_path / "registry"
+    write_registry(registry, snapshot)
+    compose_registry_datasets(registry, [training["dataset_id"]])
+    with pytest.raises(ValueError, match=r"EX000001 vs DS000002/EX000002"):
+        compose_registry_datasets(registry, [training["dataset_id"]],
+                                  protected_holdouts=[collection["dataset_id"]])

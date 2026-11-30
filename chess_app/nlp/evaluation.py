@@ -19,7 +19,6 @@ def evaluate_examples(rows: list[dict], translator: Translator) -> dict:
     if not rows:
         raise ValueError("Cannot evaluate an empty dataset")
     details = []
-    confusion: Counter[str] = Counter()
     for row in rows:
         # Registry release resolution authenticates legacy rows against the
         # canonical registry before adding this marker. Such retained rows may
@@ -36,7 +35,6 @@ def evaluate_examples(rows: list[dict], translator: Translator) -> dict:
         except ValueError as problem:
             error = str(problem)
         actual_status = prediction.status if prediction else "invalid"
-        confusion[f"{expected.status}->{actual_status}"] += 1
         valid_translation = prediction is not None and prediction.status == "translated"
         reference_rules = expected.compile() if expected.status == "translated" else ()
         candidate_rules = prediction.compile() if valid_translation else ()
@@ -62,17 +60,23 @@ def evaluate_examples(rows: list[dict], translator: Translator) -> dict:
         balanced_accuracy = _average([value for value in (forbidden_recall, allowed_accuracy) if value is not None])
         details.append({"example_id": row["example_id"], "group_id": row["group_id"], "text": row["text"],
                         "expected": expected.to_dict(), "prediction": prediction.to_dict() if prediction else None,
-                        "error": error, "status_correct": actual_status == expected.status,
+                        "error": error, "actual_status": actual_status, "status_correct": actual_status == expected.status,
                         "canonical_match": prediction is not None and meaning_key(prediction) == meaning_key(expected),
                         "fixtures": fixture_results, "legal_move_comparisons": len(behavior),
                         "behavior_accuracy": mean(item["correct"] for item in behavior) if behavior else None,
                         "forbidden_move_recall": forbidden_recall,
                         "allowed_move_accuracy": allowed_accuracy,
                         "balanced_behavior_accuracy": balanced_accuracy})
+    return {"metrics": summarize_details(details), "details": details,
+            "limitations": "Behavior agreement is sampled, not proof of equivalence. Seed references and the template baseline share developer design; seed scores are wiring diagnostics."}
+
+
+def summarize_details(details: list[dict]) -> dict:
+    confusion = Counter(f"{row['expected']['status']}->{row['actual_status']}" for row in details)
     supported = [row for row in details if row["expected"]["status"] == "translated"]
     rejected = [row for row in details if row["expected"]["status"] != "translated"]
     fixtures = [case for row in supported for case in row["fixtures"]]
-    result = {"examples": len(rows), "status_accuracy": mean(row["status_correct"] for row in details),
+    return {"examples": len(details), "status_accuracy": mean(row["status_correct"] for row in details),
               "canonical_match_rate": mean(row["canonical_match"] for row in details),
               "invalid_outputs": sum(row["error"] is not None for row in details),
               "supported_examples": len(supported), "rejected_examples": len(rejected),
@@ -84,8 +88,6 @@ def evaluate_examples(rows: list[dict], translator: Translator) -> dict:
               "macro_forbidden_move_recall": _average([row["forbidden_move_recall"] for row in supported if row["forbidden_move_recall"] is not None]),
               "macro_allowed_move_accuracy": _average([row["allowed_move_accuracy"] for row in supported if row["allowed_move_accuracy"] is not None]),
               "status_confusion": dict(confusion)}
-    return {"metrics": result, "details": details,
-            "limitations": "Behavior agreement is sampled, not proof of equivalence. Seed references and the template baseline share developer design; seed scores are wiring diagnostics."}
 
 
 def _average(values: list) -> float | None:
