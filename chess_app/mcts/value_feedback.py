@@ -21,7 +21,8 @@ def calibrate_values(model, specs, args, output, budget, collector, state, confi
         directory_name=directory, excluded=set(state.get("training_trajectory_hashes", [])),
         purpose="on_policy_calibration_never_optimized")
     report = check_values(model, cohort, [spec.name for spec in specs], device=args.device,
-        train_games=state["value_train_games"], min_dev_games=max(args.calibration_minimum_games, len(specs)*args.calibration_games),
+        train_games=state["value_train_games"], min_dev_games=len(specs)*args.calibration_minimum_games,
+        min_condition_games=args.calibration_minimum_games,
         apply_gate=not budget.training_done)
     if budget.training_done:
         model.value_neural_weight = previous_weight
@@ -32,6 +33,7 @@ def calibrate_values(model, specs, args, output, budget, collector, state, confi
     heldout.update(trajectory_digest(game) for game in cohort)
     state["heldout_trajectory_hashes"] = sorted(heldout)
     report.update(index=index, attempts=state["attempts"], source="fresh on-policy training-condition games",
+        planned_games_per_condition=args.calibration_games, minimum_games_per_condition=args.calibration_minimum_games,
         seed=settings.value_validation_seed, optimization_samples=0,
         aggregation="equal games within each condition, then equal conditions; fresh current-policy outcomes",
         scope="equal condition/game means; fresh current-policy outcomes, not frozen unseen-rule outcomes; adaptive calibration")

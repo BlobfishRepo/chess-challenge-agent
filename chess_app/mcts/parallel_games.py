@@ -25,6 +25,7 @@ def freeze_model(model):
         config.update(policy_scale=model.policy_scale, value_scale=model.value_scale)
     if isinstance(model, BlendedValuePolicyValueNet):
         config["value_neural_weight"] = model.value_neural_weight
+        config["value_parameterization"] = model.value_parameterization
     stream = BytesIO()
     torch.save({"model_type": type(model).__name__, "model_config": config,
                 "state_dict": {name: value.detach().cpu().clone()

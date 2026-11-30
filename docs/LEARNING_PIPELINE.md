@@ -3,7 +3,7 @@
 Submit once from the remote repository root. Both variants progress through:
 
 1. CUDA preflight.
-2. Ordinary-chess pilots, eight active hours / 256 training attempts each.
+2. Ordinary-chess pilots, four active hours / 256 training attempts each.
 3. Small-Core pilots, the same limits, only after **both** ordinary pilots qualify.
 4. Full Core for both variants, only after **both** small-Core pilots qualify.
    Each arm has up to 72 cumulative active hours, split across four allocations
@@ -32,6 +32,8 @@ The launcher prints every job ID and the pipeline manifest path. It also starts
 one dashboard in the background on **port 8772 of this login host**. No training
 process depends on the SSH session remaining open. Use `--port=8773` if 8772 is
 already occupied; the launcher refuses to replace an existing dashboard.
+It prints an SSH forwarding command with the submission host's fully qualified
+name, using local port 18874 to avoid the earlier local 8773 bind restriction.
 The existing GPU Python environment is used by default. Set `PYTHON_BIN` if its
 path differs on your server. `PIPELINE_PYTHON` can separately select the launcher,
 supervisor and dashboard interpreter; it defaults to the same environment.
@@ -103,12 +105,22 @@ failure such as a closed value gate blocks further slices instead of spending
 the remaining budget blindly. Finishing or early stopping is not proof of strong
 chess; inspect the saved playing evidence and `best_iteration`.
 
-All stages use eight game workers, 256 requested simulations, a five-second soft
-move limit, and at most 32 optimizer steps per round. Pilots use the recipe in
+All stages use eight game workers, eight games per frozen round, 128 requested
+simulations, a two-second soft move limit, and at most 16 optimizer steps per
+round. Slurm explicitly reserves ten CPUs for the eight worker processes and
+the parent's two threads; eight processes alone do not reserve CPU resources.
+The `heuristic-residual-outcome-rl-v1` recipe learns an outcome-trained
+correction to the heuristic value, retains 128 completed games per condition,
+and mixes uniformly spaced positions with the final 32 plies for value replay.
+Fixed development and calibration measurements still use uniform positions.
+Pilots use the recipe in
 [LEARNING_PILOTS.md](LEARNING_PILOTS.md). Full Core uses the registered training
 split plus ordinary chess, a derived opening audit, four initial value-development
-games per validation condition, and eight calibration games per training
-condition every 256 training attempts. Because it covers many more conditions,
+games per validation condition, and sixteen calibration games per training
+condition every 256 training attempts. All scopes require twelve completed games
+per condition and both colors, with four tries per slot; incomplete slots need
+not make an otherwise adequately covered check unusable. Accuracy gates remain unchanged.
+Because full Core covers many more conditions,
 full-Core calibration gets a three-hour slice and the continuously closed gate
 guard is 512 training attempts. Both arms have separate fresh seeds for training,
 fixed development, playing checks, calibration and final evaluation.

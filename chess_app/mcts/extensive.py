@@ -123,7 +123,9 @@ def train(args, explicit):
                 raise ValueError("Warm-start checkpoint used a different dataset")
         elif not isinstance(model, EngineKnowledgePolicyValueNet) or model.value_scale != 0:
             raise ValueError("Fresh arms require a heuristic-value warm start; use --warm-start for trained weights")
-        model = with_value_blend(enable_learned_value(model), 0.)
+        if args.warm_start and getattr(model, "value_parameterization", "direct") != args.value_parameterization:
+            raise ValueError("Warm-start value parameterization differs; preserve its prediction formula or start fresh")
+        model = with_value_blend(enable_learned_value(model), 0., value_parameterization=args.value_parameterization)
         if not all(torch.isfinite(v).all().item() for v in model.state_dict().values()):
             raise ValueError("Warm-start weights contain nonfinite values")
         initial_bytes = freeze_model(model)
@@ -160,7 +162,7 @@ def train(args, explicit):
             text=True, check=True, timeout=5).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         revision = None
-    configuration = {"profile": PROFILE, "trainer": "core-extensive-v3", "arguments": settings | {
+    configuration = {"profile": PROFILE, "trainer": "core-extensive-v4", "arguments": settings | {
             "seed": args.seed, "device": args.device, "game_workers": args.game_workers},
         "manifest": document, "manifest_sha256": fingerprint, "search": asdict(config),
         "source_dataset_hash": source_dataset_hash, "training_scope": args.training_scope,
@@ -173,6 +175,7 @@ def train(args, explicit):
         "runtime": {"python": sys.version, "torch": str(torch.__version__), "cuda_runtime": torch.version.cuda,
                     "device": args.device, "device_name": torch.cuda.get_device_name(args.device) if args.device.startswith("cuda") else "CPU",
                     "game_workers": args.game_workers, "parent_threads": args.threads,
+                    "slurm_cpus_per_task": os.environ.get("SLURM_CPUS_PER_TASK"),
                     "stage_seconds": args.seconds, "stage_round_limit": args.rounds},
         "resumed_from": str(args.resume) if args.resume else None,
         "warm_start": ({"path": str(args.warm_start), "sha256": hashlib.sha256(args.warm_start.read_bytes()).hexdigest(),
@@ -181,6 +184,8 @@ def train(args, explicit):
         "collection": {"game_workers": args.game_workers, "games_per_update": args.games_per_update,
                        "ordinary_fraction": args.ordinary_fraction, "worker_threads": 1},
         "value_protocol": {"validation_seed": args.value_validation_seed,
+                           "parameterization": args.value_parameterization,
+                           "replay_sampling": args.value_replay_sampling,
                            "validation_games_per_condition": args.value_validation_games,
                            "evaluation_seed": args.test_seed},
         "supervision": "self-play MCTS visits for policy; actual terminal actor-perspective outcomes for value; no auxiliary teacher replay"}
@@ -197,7 +202,7 @@ def train(args, explicit):
     latest_calibration = state.get("latest_calibration")
     metadata = {"profile": PROFILE, "search": asdict(config), "dataset_hash": fingerprint,
                 "source_dataset_hash": source_dataset_hash, "training_scope": args.training_scope,
-                "variant": args.variant, "trainer": "core-extensive-v3"}
+                "variant": args.variant, "trainer": "core-extensive-v4"}
 
     def progress(phase, elapsed):
         atomic_json(args.output / "progress.json", {"phase": phase, "variant": args.variant,
@@ -296,7 +301,8 @@ def train(args, explicit):
                     policy_samples = [sample for sample, trace in zip(samples, record["trace"])
                                       if (trace.get("completed_simulations") or 0) >= args.minimum_policy_visits]
                     accepted = retain_value_game(state["value_games"], job.name, samples, record,
-                                                 capacity=args.value_games_per_condition)
+                                                 capacity=args.value_games_per_condition,
+                                                 sampling=args.value_replay_sampling)
                     state["value_train_games"] += accepted
                     if samples:
                         training_keys.add(key)
@@ -444,7 +450,7 @@ def train(args, explicit):
     save_checkpoint(args.output / "best.pt", restore_model(state["best_model"], "cpu"),
                     metadata=metadata | {"iteration": state["best_iteration"], "selection": "development playing score; initial fallback"})
     norm = changes(model, initial_parameters)
-    summary = {"profile": PROFILE, "trainer": "core-extensive-v3", "variant": args.variant,
+    summary = {"profile": PROFILE, "trainer": "core-extensive-v4", "variant": args.variant,
         "attempts": state["attempts"], "completed_games": state["completed"],
         "cutoffs": state["attempts"]-state["completed"], "iterations": state["iteration"],
         "optimizer_updates": state["optimizer_updates"], "value_observations": state["value_observations"],
@@ -481,6 +487,8 @@ def main(argv=None):
     parser.add_argument("--calibration-attempts", type=int, default=2)
     parser.add_argument("--calibration-seconds", type=float, default=1800)
     parser.add_argument("--calibration-minimum-games", type=int, default=8)
+    parser.add_argument("--value-parameterization", choices=("direct", "heuristic_residual"), default="direct")
+    parser.add_argument("--value-replay-sampling", choices=("uniform", "uniform_and_tail"), default="uniform")
     parser.add_argument("--calibration-seed", type=int, default=2066111902)
     parser.add_argument("--require-learning-improvement", action="store_true")
     parser.add_argument("--search-diagnostics", action="store_true")
@@ -571,6 +579,8 @@ def main(argv=None):
         parser.error("--rounds must be positive or -1")
     if args.minimum_policy_visits > args.simulations and not args.resume:
         parser.error("minimum-policy-visits exceeds the simulation budget")
+    if args.calibration_minimum_games > args.calibration_games and not args.resume:
+        parser.error("calibration-minimum-games exceeds the planned games per condition")
     summary = train(args, explicit)
     if args.require_learning_improvement and not args.readiness_only and not summary["learning_evidence"]["passed"]:
         return 3

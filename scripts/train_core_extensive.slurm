@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=core-rl
 #SBATCH --gpus=1
+#SBATCH --cpus-per-task=10
 #SBATCH --mem=24G
 #SBATCH --time=1-00:00:00
 #SBATCH --signal=B:USR1@900
@@ -11,13 +12,15 @@ export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_TH
 PYTHON_BIN="${PYTHON_BIN:-$HOME/chess-five-gpu-env-20261119/bin/python}"
 VARIANT="${CORE_VARIANT:-mcts}"
 case "$VARIANT" in mcts|hybrid) ;; *) echo 'CORE_VARIANT must be mcts or hybrid' >&2; exit 2;; esac
+printf 'Slurm CPUs: %s; game workers: %s\n' "${SLURM_CPUS_PER_TASK:-unspecified}" "${CORE_GAME_WORKERS:-8}"
 "$PYTHON_BIN" -B -c 'import torch, matplotlib; assert torch.cuda.is_available(), "CUDA allocation/runtime required"; print(torch.__version__, torch.cuda.get_device_name(0))'
 if [[ "${CORE_PREFLIGHT:-0}" == 1 ]]; then
   # Use a new temporary root; no pytest cache or checkout-local test outputs.
   TEST_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/core-preflight.XXXXXX")"
   exec "$PYTHON_BIN" -B -m pytest -p no:cacheprovider --basetemp "$TEST_ROOT/tests" \
     tests/test_mcts_extensive.py tests/test_mcts_learning_protocol.py tests/test_mcts_pilot_launcher.py \
-    tests/test_mcts_pipeline.py tests/test_mcts_parallel_games.py tests/test_mcts_datasets.py -q -rs
+    tests/test_mcts_pipeline.py tests/test_mcts_parallel_games.py tests/test_mcts_datasets.py \
+    tests/test_mcts_residual_recipe.py -q -rs
 fi
 OUTPUT="${CORE_RUN:-artifacts/mcts/${CORE_RUN_PREFIX:-core}-${VARIANT}-${SLURM_JOB_ID}}"
 if [[ -e "$OUTPUT" ]]; then echo "Output must be new: $OUTPUT" >&2; exit 2; fi
@@ -36,10 +39,15 @@ settings=(--total-seconds "${CORE_TOTAL_SECONDS:-259200}" --seed "${CORE_SEED:-2
   --replay-size "${CORE_REPLAY_SIZE:-50000}" --ordinary-fraction "${CORE_ORDINARY_FRACTION:-0.3333333333333333}" \
   --probe-every-seconds "${CORE_PROBE_SECONDS:-14400}" \
   --training-scope "${CORE_SCOPE:-core}" --value-gate-source "${CORE_VALUE_GATE_SOURCE:-calibration}" \
+  --value-parameterization "${CORE_VALUE_PARAMETERIZATION:-direct}" \
+  --value-replay-sampling "${CORE_VALUE_REPLAY_SAMPLING:-uniform}" \
+  --value-games-per-condition "${CORE_VALUE_REPLAY_GAMES:-32}" \
   --max-games "${CORE_MAX_GAMES:-100000}" --epochs "${CORE_EPOCHS:-1}" \
   --updates-per-round "${CORE_UPDATES_PER_ROUND:-32}" \
   --calibration-every-games "${CORE_CALIBRATION_EVERY:-64}" --calibration-games "${CORE_CALIBRATION_GAMES:-8}" \
   --calibration-seconds "${CORE_CALIBRATION_SECONDS:-1800}" \
+  --calibration-minimum-games "${CORE_CALIBRATION_MINIMUM_GAMES:-8}" \
+  --calibration-attempts "${CORE_CALIBRATION_ATTEMPTS:-2}" \
   --max-games-without-neural-value "${CORE_MAX_CLOSED_GATE_GAMES:-256}" \
   --value-validation-seed "${CORE_VALIDATION_SEED:-2027311902}" \
   --probe-seed "${CORE_PROBE_SEED:-2028311902}" --test-seed "${CORE_TEST_SEED:-2029311902}" \
@@ -48,6 +56,8 @@ settings=(--total-seconds "${CORE_TOTAL_SECONDS:-259200}" --seed "${CORE_SEED:-2
   --probe-every-games "${CORE_PROBE_EVERY_GAMES:-0}" --ordinary-probe-games "${CORE_ORDINARY_PROBE_GAMES:-8}" \
   --burn-in-games "${CORE_BURN_IN_GAMES:-1000}" --loss-every-games "${CORE_LOSS_EVERY_GAMES:-150}" \
   --loss-patience "${CORE_LOSS_PATIENCE:-3}" --strength-patience "${CORE_STRENGTH_PATIENCE:-5}")
+settings+=(--ab-depth "${CORE_AB_DEPTH:-2}" --ab-nodes "${CORE_AB_NODES:-128}" \
+  --ab-every "${CORE_AB_EVERY:-8}" --ab-seconds "${CORE_AB_SECONDS:-0.1}")
 if [[ "${CORE_AUDIT_OPENINGS:-0}" == 1 ]]; then settings+=(--audit-openings); fi
 if [[ "${CORE_SEARCH_DIAGNOSTICS:-0}" == 1 ]]; then settings+=(--search-diagnostics); fi
 if [[ "${CORE_REQUIRE_IMPROVEMENT:-0}" == 1 ]]; then settings+=(--require-learning-improvement); fi

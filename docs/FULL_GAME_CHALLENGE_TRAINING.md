@@ -5,7 +5,7 @@ full-Core training allocations in order, with one persistent dashboard, use
 [LEARNING_PIPELINE.md](LEARNING_PIPELINE.md).
 
 For retraining after the first Core evaluation, start with
-[the v3 learning pilots](LEARNING_PILOTS.md). They verify playing improvement
+[the v4 residual-value learning pilots](LEARNING_PILOTS.md). They verify playing improvement
 and actual learned-value search before scaling either search variant.
 
 For the new **extensive Core run**, with both neural-MCTS and alpha-beta-assisted
@@ -14,7 +14,7 @@ and figure exports, use [CORE_EXTENSIVE_REMOTE_TRAINING.md](CORE_EXTENSIVE_REMOT
 The remainder of this page documents the earlier full-game experiment.
 
 The earlier [evaluation recovery procedure](CORE_EVALUATION_RECOVERY.md) documents
-v2 coverage fixes; the v3 pilot guide supersedes its retraining recipe.
+v2 coverage fixes; the v4 pilot guide supersedes its retraining recipe.
 
 The current launcher trains **both policy and value**. It supersedes the earlier
 policy-only baseline. Existing `full-games-1331755` checkpoints, games, plots and

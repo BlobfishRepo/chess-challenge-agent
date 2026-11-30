@@ -34,6 +34,9 @@ def read_data(run):
             "neural_search_weight": record.get("value_search_weight"),
             "calibration_neural_mse": calibration.get("neural_mse"),
             "calibration_heuristic_mse": calibration.get("heuristic_mse"),
+            "training_prediction_mean_abs": losses.get("value_prediction_mean_abs"),
+            "calibration_prediction_mean_abs": (calibration.get("prediction_statistics") or {}).get("mean_abs"),
+            "value_gradient_l2": losses.get("value_gradient_l2"),
             "mean_search_simulations": simulations / decisions if decisions else None,
             "simulations_per_second": simulations / search_seconds if search_seconds else None,
             "search_below_requested_fraction": sum(g["below_requested"] for g in searches) / decisions if decisions else None,
@@ -96,6 +99,8 @@ def plots(data):
         "search_work": (rounds, ["mean_search_simulations"], "Completed simulations per self-play decision"),
         "value_calibration": (rounds, ["calibration_neural_mse", "calibration_heuristic_mse"], "Fresh on-policy value calibration MSE"),
         "search_value_weight": (rounds, ["neural_search_weight"], "Learned-value weight in search"),
+        "value_signal": (rounds, ["training_prediction_mean_abs", "calibration_prediction_mean_abs"],
+                         "Mean absolute learned value: training and fresh calibration"),
     }
 
 
@@ -120,6 +125,7 @@ pre,svg{{background:white;border-radius:9px;padding:12px;box-sizing:border-box;w
 <h2>Stopping decisions</h2><pre>{monitor}</pre><h2>Latest playing-check coverage</h2><pre>{coverage}</pre>
 <h2>Active playing-check progress</h2><pre>{active}</pre>
 <h2>Learned-value search gate</h2><pre>{gate}</pre>
+<h2>Value prediction diagnostics</h2><pre>{html.escape(json.dumps((progress.get('calibration') or {}).get('prediction_statistics'), indent=2))}</pre>
 <h2>Latest search throughput diagnostic</h2><pre>{html.escape(json.dumps(progress.get('search_diagnostics'), indent=2))}</pre>
 <h2>Inadequate playing cells and cutoff reasons</h2><pre>{cells}</pre>
 <p>Development matches guide checkpoint selection and stopping. Cutoffs are unresolved and receive no training outcome label.

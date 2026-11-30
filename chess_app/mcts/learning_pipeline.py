@@ -49,11 +49,14 @@ def stage_status(root, identity):
 
 def settings(scope):
     index = ("standard", "core-small", "core").index(scope)
-    result = {"CORE_SCOPE": scope, "CORE_GAME_WORKERS": "8", "CORE_GAMES_PER_UPDATE": "16",
-        "CORE_SIMULATIONS": "256", "CORE_MINIMUM_VISITS": "32", "CORE_MOVE_SECONDS": "5",
-        "CORE_EPOCHS": "1", "CORE_UPDATES_PER_ROUND": "32", "CORE_AUDIT_OPENINGS": "1",
+    result = {"CORE_SCOPE": scope, "CORE_GAME_WORKERS": "8", "CORE_GAMES_PER_UPDATE": "8",
+        "CORE_SIMULATIONS": "128", "CORE_MINIMUM_VISITS": "32", "CORE_MOVE_SECONDS": "2",
+        "CORE_EPOCHS": "1", "CORE_UPDATES_PER_ROUND": "16", "CORE_AUDIT_OPENINGS": "1",
+        "CORE_VALUE_PARAMETERIZATION": "heuristic_residual", "CORE_VALUE_REPLAY_SAMPLING": "uniform_and_tail",
+        "CORE_VALUE_REPLAY_GAMES": "128", "CORE_AB_DEPTH": "2", "CORE_AB_NODES": "64",
+        "CORE_AB_EVERY": "16", "CORE_AB_SECONDS": "0.025", "CORE_CALIBRATION_ATTEMPTS": "4",
         "CORE_SEARCH_DIAGNOSTICS": "1", "CORE_VALUE_GATE_SOURCE": "calibration",
-        "CORE_CALIBRATION_GAMES": "8", "CORE_ORDINARY_PROBE_GAMES": "16",
+        "CORE_CALIBRATION_GAMES": "16", "CORE_ORDINARY_PROBE_GAMES": "16",
         "CORE_SEED": str(2070000000 + index * 1000000),
         "CORE_VALIDATION_SEED": str(2080000000 + index * 1000000),
         "CORE_PROBE_SEED": str(2090000000 + index * 1000000),
@@ -61,13 +64,15 @@ def settings(scope):
         "CORE_CALIBRATION_SEED": str(2110000000 + index * 1000000)}
     if scope == "core":
         result.update(CORE_TOTAL_SECONDS="259200", CORE_MAX_GAMES="100000", CORE_VALIDATION_GAMES="4",
+            CORE_CALIBRATION_MINIMUM_GAMES="12",
             CORE_MIN_DEV_GAMES="12", CORE_CALIBRATION_EVERY="256", CORE_CALIBRATION_SECONDS="10800",
             CORE_MAX_CLOSED_GATE_GAMES="512", CORE_PROBE_EVERY_GAMES="256", CORE_BURN_IN_GAMES="1000",
             CORE_LOSS_EVERY_GAMES="150", CORE_LOSS_PATIENCE="3", CORE_STRENGTH_PATIENCE="5")
     else:
-        result.update(CORE_TOTAL_SECONDS="28800", CORE_MAX_GAMES="256", CORE_VALIDATION_GAMES="16",
+        result.update(CORE_TOTAL_SECONDS="14400", CORE_MAX_GAMES="256", CORE_VALIDATION_GAMES="16",
+            CORE_CALIBRATION_GAMES="16", CORE_CALIBRATION_MINIMUM_GAMES="12",
             CORE_MIN_DEV_GAMES="8", CORE_CALIBRATION_EVERY="64", CORE_CALIBRATION_SECONDS="1800",
-            CORE_MAX_CLOSED_GATE_GAMES="256", CORE_PROBE_EVERY_GAMES="64", CORE_BURN_IN_GAMES="64",
+            CORE_MAX_CLOSED_GATE_GAMES="192", CORE_PROBE_EVERY_GAMES="64", CORE_BURN_IN_GAMES="64",
             CORE_LOSS_EVERY_GAMES="64", CORE_LOSS_PATIENCE="2", CORE_STRENGTH_PATIENCE="3",
             CORE_REQUIRE_IMPROVEMENT="1")
     return result
@@ -83,7 +88,7 @@ def plan(root, *, full_seconds=259200, stage_seconds=79200):
             pair = []
             for variant in ("mcts", "hybrid"):
                 identity = f"{scope}-{variant}-{number + 1:02d}"
-                seconds = min(stage_seconds, full_seconds - number * stage_seconds) if scope == "core" else 28800
+                seconds = min(stage_seconds, full_seconds - number * stage_seconds) if scope == "core" else 14400
                 environment = settings(scope) | {"CORE_VARIANT": variant, "CORE_SECONDS": str(seconds)}
                 if scope == "core":
                     environment["CORE_TOTAL_SECONDS"] = str(full_seconds)
@@ -96,6 +101,7 @@ def plan(root, *, full_seconds=259200, stage_seconds=79200):
                 pair.append(identity)
             dependencies = pair
     return {"format": "core-learning-pipeline-v1", "created_at": now(), "root": str(root),
+        "recipe": "heuristic-residual-outcome-rl-v1",
         "source": str(root / "source"), "stages": stages, "submission": "preparing",
         "scope_transition": "fresh common bootstrap; only full-Core allocation slices resume within each variant",
         "full_seconds_per_variant": full_seconds, "stage_seconds": stage_seconds}
@@ -344,7 +350,7 @@ def main(argv=None):
         (root / name).mkdir()
     document = plan(root, full_seconds=args.full_seconds, stage_seconds=args.stage_seconds)
     document.update(revision=revision, sbatch_arguments=sbatch_args, dashboard_port=args.port)
-    document["dashboard_host"] = socket.gethostname()
+    document["dashboard_host"] = socket.getfqdn()
     write_json(root / "pipeline.json", document)
     snapshot_sources(repository, root / "source", revision)
     submit(document, sbatch_args)
@@ -352,6 +358,10 @@ def main(argv=None):
     if not args.no_dashboard:
         start_dashboard(root / "pipeline.json", args.port)
         print(f"Dashboard stays on this login host: http://127.0.0.1:{args.port}", flush=True)
+        print(f"On your PC, forward an available local port (18874 shown):\n"
+              f"ssh -N -L 18874:127.0.0.1:{args.port} "
+              f"{os.environ.get('USER', 'YOUR_USERNAME')}@{document['dashboard_host']}\n"
+              "Then open http://localhost:18874 and keep the tunnel open.", flush=True)
     return 0
 
 

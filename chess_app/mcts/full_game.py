@@ -181,6 +181,8 @@ def optimize_policy(model, optimizer, samples, *, epochs, batch_size, device, rn
     count = updates = 0
     auxiliary_count = 0
     value_total = value_count = 0
+    prediction_abs_total = gradient_total = 0.
+    value_target_counts = Counter()
     pools = tuple((auxiliary_pools or {}).values())
 
     def statistics(batch):
@@ -220,11 +222,16 @@ def optimize_policy(model, optimizer, samples, *, epochs, batch_size, device, rn
                 loss = loss + value_loss_weight * value_loss
                 value_total += value_loss.item() * len(value_batch)
                 value_count += len(value_batch)
+                prediction_abs_total += predictions.detach().abs().sum().item()
+                value_target_counts.update(s.value for s in value_batch)
             entropy = (1 - auxiliary_fraction) * full_entropy + auxiliary_fraction * auxiliary_entropy
             if not torch.isfinite(loss):
                 raise RuntimeError("Nonfinite policy loss")
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
+            if value_games:
+                gradient_total += math.sqrt(sum(p.grad.detach().square().sum().item()
+                    for p in model.value.parameters() if p.grad is not None))
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5., error_if_nonfinite=True)
             optimizer.step()
             totals[0] += policy_loss.item() * len(batch)
@@ -237,6 +244,9 @@ def optimize_policy(model, optimizer, samples, *, epochs, batch_size, device, rn
     return {"updates": updates, "policy_loss": ce, "target_entropy": entropy,
             "policy_kl": max(0., ce - entropy), "value_loss": value_total / value_count if value_count else None,
             "value_observations": value_count, "value_loss_weight": value_loss_weight if value_games else 0.,
+            "value_prediction_mean_abs": prediction_abs_total / value_count if value_count else None,
+            "value_gradient_l2": gradient_total / updates if value_count else None,
+            "value_target_counts": {str(z): value_target_counts[z] for z in (-1., 0., 1.)},
             "observations": count + auxiliary_count, "full_game_observations": count,
             "auxiliary_observations": auxiliary_count, "full_game_policy_loss": full_ce,
             "auxiliary_policy_loss": auxiliary_ce if auxiliary_fraction else None,
@@ -554,7 +564,7 @@ def evaluate(args):
                for start, count in ranges for index in range(len(specs))
                for offset in range(args.games_per_challenge)):
             raise ValueError("Final evaluation seeds overlap training or value development")
-        if training.get("trainer") in {"core-extensive-v1", "core-extensive-v2", "core-extensive-v3"}:
+        if training.get("trainer") in {"core-extensive-v1", "core-extensive-v2", "core-extensive-v3", "core-extensive-v4"}:
             probe_seed = training["arguments"]["probe_seed"]
             probe_count = development_conditions * 100
             if any(probe_seed <= args.seed + index*10000 + offset < probe_seed+probe_count

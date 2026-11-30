@@ -27,6 +27,8 @@ LEARNED_VALUE_SCHEMA = {**ENGINE_SCHEMA, "format": "reward-machine-mcts-policy-v
                         "value_evaluator": "neural_tanh"}
 BLENDED_VALUE_SCHEMA = {**LEARNED_VALUE_SCHEMA, "format": "reward-machine-mcts-blended-value-v6",
                         "value_evaluator": "convex_heuristic_neural", "value_training": "neural_tanh"}
+RESIDUAL_VALUE_SCHEMA = {**BLENDED_VALUE_SCHEMA, "format": "reward-machine-mcts-residual-value-v7",
+                         "value_training": "heuristic_logit_plus_neural_correction_tanh"}
 
 
 class PolicyValueNet(nn.Module):
@@ -129,18 +131,24 @@ class LearnedValuePolicyValueNet(EngineKnowledgePolicyValueNet):
 class BlendedValuePolicyValueNet(LearnedValuePolicyValueNet):
     """Train the full neural value; independently control its influence on search."""
 
-    def __init__(self, policy_scale=1.0, value_scale=1.0, value_neural_weight=.25):
+    def __init__(self, policy_scale=1.0, value_scale=1.0, value_neural_weight=.25,
+                 value_parameterization="direct"):
         if not math.isfinite(value_neural_weight) or not 0 <= value_neural_weight <= 1:
             raise ValueError("value-neural-weight must be finite and in [0, 1]")
+        if value_parameterization not in ("direct", "heuristic_residual"):
+            raise ValueError("Unknown value parameterization")
         super().__init__(policy_scale=policy_scale, value_scale=value_scale)
         self.value_neural_weight = float(value_neural_weight)
+        self.value_parameterization = value_parameterization
 
 
-def with_value_blend(model, weight):
+def with_value_blend(model, weight, *, value_parameterization=None):
     """Copy an already enabled value head without resetting weights or the source model."""
     if not isinstance(model, LearnedValuePolicyValueNet):
         raise ValueError("value blending needs a v5/v6 learned-value checkpoint; first enable and calibrate its value head")
-    converted = BlendedValuePolicyValueNet(policy_scale=model.policy_scale, value_neural_weight=weight)
+    parameterization = value_parameterization or getattr(model, "value_parameterization", "direct")
+    converted = BlendedValuePolicyValueNet(policy_scale=model.policy_scale, value_neural_weight=weight,
+                                          value_parameterization=parameterization)
     converted = converted.to(next(model.parameters()).device)
     converted.load_state_dict(model.state_dict())
     converted.train(model.training)
@@ -180,7 +188,10 @@ def combine_knowledge(model, corrections, value_correction, base_policy, base_va
     """Training fits the full value head; only search mixes in the heuristic."""
     logits = base_policy.clamp_min(1e-30).log() + model.policy_limit * model.policy_scale * corrections.tanh()
     if isinstance(model, LearnedValuePolicyValueNet):
-        value = value_correction.tanh()
+        if getattr(model, "value_parameterization", "direct") == "heuristic_residual":
+            value = (base_value.clamp(-.999999, .999999).atanh() + value_correction).tanh()
+        else:
+            value = value_correction.tanh()
         if for_search and isinstance(model, BlendedValuePolicyValueNet):
             weight = model.value_neural_weight
             value = (1 - weight) * base_value + weight * value
@@ -247,7 +258,9 @@ class NeuralEvaluator:
 
 
 def save_checkpoint(path: Path, model: PolicyValueNet, *, optimizer=None, metadata: dict | None = None):
-    schema = (BLENDED_VALUE_SCHEMA if isinstance(model, BlendedValuePolicyValueNet)
+    schema = (RESIDUAL_VALUE_SCHEMA if isinstance(model, BlendedValuePolicyValueNet)
+              and model.value_parameterization == "heuristic_residual"
+              else BLENDED_VALUE_SCHEMA if isinstance(model, BlendedValuePolicyValueNet)
               else LEARNED_VALUE_SCHEMA if isinstance(model, LearnedValuePolicyValueNet)
               else ENGINE_SCHEMA if isinstance(model, EngineKnowledgePolicyValueNet)
               else SPATIAL_SCHEMA if isinstance(model, SpatialKnowledgePolicyValueNet)
@@ -257,6 +270,7 @@ def save_checkpoint(path: Path, model: PolicyValueNet, *, optimizer=None, metada
         document["model_config"] = {"policy_scale": model.policy_scale, "value_scale": model.value_scale}
     if isinstance(model, BlendedValuePolicyValueNet):
         document["model_config"]["value_neural_weight"] = model.value_neural_weight
+        document["model_config"]["value_parameterization"] = model.value_parameterization
     if optimizer is not None:
         document["optimizer"] = optimizer.state_dict()
     with path.open("xb") as stream:
@@ -266,13 +280,16 @@ def save_checkpoint(path: Path, model: PolicyValueNet, *, optimizer=None, metada
 def load_checkpoint(path: Path, *, device: str = "cpu") -> tuple[PolicyValueNet, dict]:
     document = torch.load(path, map_location=device, weights_only=True)
     if document.get("schema") not in (SCHEMA, KNOWLEDGE_SCHEMA, SPATIAL_SCHEMA, ENGINE_SCHEMA,
-                                       LEARNED_VALUE_SCHEMA, BLENDED_VALUE_SCHEMA):
+                                       LEARNED_VALUE_SCHEMA, BLENDED_VALUE_SCHEMA, RESIDUAL_VALUE_SCHEMA):
         raise ValueError("incompatible MCTS checkpoint schema (PPO checkpoints are separate)")
-    model_type = (BlendedValuePolicyValueNet if document["schema"] == BLENDED_VALUE_SCHEMA
+    model_type = (BlendedValuePolicyValueNet if document["schema"] in (BLENDED_VALUE_SCHEMA, RESIDUAL_VALUE_SCHEMA)
                   else LearnedValuePolicyValueNet if document["schema"] == LEARNED_VALUE_SCHEMA
                   else EngineKnowledgePolicyValueNet if document["schema"] == ENGINE_SCHEMA
                   else SpatialKnowledgePolicyValueNet if document["schema"] == SPATIAL_SCHEMA
                   else KnowledgePolicyValueNet if document["schema"] == KNOWLEDGE_SCHEMA else PolicyValueNet)
+    if (document["schema"] == RESIDUAL_VALUE_SCHEMA and
+            document.get("model_config", {}).get("value_parameterization") != "heuristic_residual"):
+        raise ValueError("Residual checkpoint is missing its value prediction formula")
     model = model_type(**document.get("model_config", {})).to(device)
     model.load_state_dict(document["state_dict"])
     return model, document

@@ -75,7 +75,9 @@ def test_pipeline_seed_ranges_are_disjoint_for_full_core():
             value_validation_seed=int(settings["CORE_VALIDATION_SEED"]), value_validation_games=int(settings["CORE_VALIDATION_GAMES"]),
             value_validation_attempts=4, probe_seed=int(settings["CORE_PROBE_SEED"]), test_seed=int(settings["CORE_TEST_SEED"]),
             value_gate_source="calibration", calibration_seed=int(settings["CORE_CALIBRATION_SEED"]),
-            calibration_every_games=int(settings["CORE_CALIBRATION_EVERY"]), calibration_games=8, calibration_attempts=2)
+            calibration_every_games=int(settings["CORE_CALIBRATION_EVERY"]),
+            calibration_games=int(settings["CORE_CALIBRATION_GAMES"]),
+            calibration_attempts=int(settings["CORE_CALIBRATION_ATTEMPTS"]))
         validate_seed_ranges(args, 51)
 
 

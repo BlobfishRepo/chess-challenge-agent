@@ -39,9 +39,9 @@ bash scripts/submit_learning_pilot.sh --account=root --partition=unlimited
     calls = log.read_text().splitlines()
     assert len(calls) == 3 and "|1|" in calls[0]
     assert all("--dependency=afterok:9001" in row for row in calls[1:])
-    assert calls[1].endswith("|0|mcts|standard|256|32|1|calibration")
-    assert calls[2].endswith("|0|hybrid|standard|256|32|1|calibration")
+    assert calls[1].endswith("|0|mcts|standard|128|16|1|calibration")
+    assert calls[2].endswith("|0|hybrid|standard|128|16|1|calibration")
     assert "learning-standard-mcts-9002" in result.stdout and "pilot-hybrid-9003.log" in result.stdout
-    assert "--time=10:00:00" in calls[1]
+    assert "--time=06:00:00" in calls[1]
     for name in ("submit_learning_pilot.sh", "train_core_extensive.slurm"):
         subprocess.run([bash, "-n", str(Path.cwd() / "scripts" / name)], capture_output=True, check=True)

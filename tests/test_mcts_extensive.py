@@ -164,16 +164,20 @@ def test_parallel_hybrid_rl_and_exports(tmp_path, small_protocol):
     common, _ = small_protocol
     output = tmp_path / "hybrid"
     assert extensive.main([*common, "--output", str(output), "--variant", "hybrid", "--rounds", "1",
-                           "--game-workers", "2"]) == 0
+                           "--game-workers", "2", "--value-parameterization", "heuristic_residual",
+                           "--value-replay-sampling", "uniform_and_tail"]) == 0
     data = read_data(output)
     assert data["summary"]["rl_verified"]
     assert data["configuration"]["search"]["ab_depth"] == 2
+    assert data["configuration"]["value_protocol"]["parameterization"] == "heuristic_residual"
+    assert data["rounds"][0]["value_gradient_l2"] > 0
     assert data["rounds"][0]["value_observations"] > 0
     games = [json.loads(line) for line in (output / "experience.jsonl").read_text().splitlines()]
     assert all(game["source"] == "self_play_outcome_rl" for game in games)
     assert all(game["reward_diagnostics"]["terminal_return"] is None for game in games if game["outcome"] == "truncated")
     export(output, output / "figures")
     assert (output / "figures/training_value.svg").is_file()
+    assert (output / "figures/value_signal.svg").is_file()
     assert (output / "figures/rounds.csv").is_file()
     assert "Stopping decisions" in page(data)
     with pytest.raises(FileExistsError):
@@ -262,9 +266,11 @@ def test_cuda_eight_worker_rl_and_plot_exports(tmp_path, small_protocol, variant
     common, _ = small_protocol
     output = tmp_path / variant
     assert extensive.main([*common, "--output", str(output), "--device", "cuda", "--game-workers", "8",
-        "--games-per-update", "8", "--variant", variant, "--rounds", "1", "--export-plots"]) == 0
+        "--games-per-update", "8", "--variant", variant, "--rounds", "1", "--export-plots",
+        "--value-parameterization", "heuristic_residual", "--value-replay-sampling", "uniform_and_tail"]) == 0
     model, _ = load_checkpoint(output / "final.pt", device="cuda")
     assert all(parameter.device.type == "cuda" for parameter in model.parameters())
+    assert model.value_parameterization == "heuristic_residual"
     assert (output / "plots/final/training_value.pdf").stat().st_size > 1000
     assert json.loads((output / "summary.json").read_text())["rl_verified"]
     args = SimpleNamespace(device="cuda", game_workers=8, probe_seconds=120, probe_simulations=1,
@@ -448,7 +454,7 @@ def test_calibration_gate_health_stop_and_final_eval_seed_isolation(tmp_path, sm
     output = tmp_path / "closed-calibration"
     code = extensive.main([*common, "--output", str(output), "--rounds", "3",
         "--value-gate-source", "calibration", "--calibration-every-games", "6", "--calibration-games", "2",
-        "--calibration-attempts", "1", "--calibration-seconds", "30",
+        "--calibration-attempts", "1", "--calibration-seconds", "30", "--calibration-minimum-games", "2",
         "--max-games-without-neural-value", "6", "--require-learning-improvement", "--probe-every-seconds", "600"])
     assert code == 3
     summary = json.loads((output / "summary.json").read_text())
@@ -475,6 +481,7 @@ def test_calibration_exact_resume_keeps_gate_replay_and_counters(tmp_path, small
     common, _ = small_protocol
     settings = [*common, "--value-gate-source", "calibration", "--calibration-every-games", "6",
         "--calibration-games", "2", "--calibration-attempts", "1", "--calibration-seconds", "30",
+        "--calibration-minimum-games", "2",
         "--development-max-plies", "8"]
     whole, first, resumed = (tmp_path / name for name in ("cal-whole", "cal-first", "cal-resumed"))
     extensive.main([*settings, "--output", str(whole), "--rounds", "2"])
