@@ -203,3 +203,18 @@ Remove `--plan-only` inside the allocation to run it. The control plan and
 frozen results are saved separately; the trained screen remains untouched.
 For ordinary chess the constraint is empty, so the parent match is already an
 equal-role comparison, although one color pair still gives little evidence.
+
+After both screens finish, export their matched comparison with:
+
+```bash
+python -B -m chess_app.mcts.policy_comparison \
+  --initial /absolute/path/to/v23/screen-initial-core-mcts \
+  --trained /absolute/path/to/v22/screen-full-core-mcts \
+  --output /absolute/path/to/NEW/matched-mcts-figures
+```
+
+This validates configurations and each matched game setup, separates ordinary
+and Core results, and writes JSON/CSV plus PNG/SVG/PDF. Every planned game stays
+in the denominator. Intervals bound unresolved outcomes and do not represent
+statistical confidence. The extra initial-policy control pair is job 1544810,
+queued after job 1544767; it performs no training.
