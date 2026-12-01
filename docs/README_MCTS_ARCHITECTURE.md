@@ -15,7 +15,7 @@ refinement. Stockfish search is disabled in the leaf-evaluation helper.
 
 | Component | How it obtains its behavior |
 | --- | --- |
-| Neural move policy | Teacher imitation, then MCTS visit-target learning with teacher replay and an initial-policy KL anchor |
+| Neural move policy | Teacher imitation, MCTS visit-target learning, and optional fresh terminal-return actor updates, with teacher replay and an initial-policy KL anchor |
 | Board value | Credited pretrained Stockfish NNUE weights, frozen throughout these experiments |
 | Auxiliary outcome head | Actual completed-game returns; its predictions currently have no search weight |
 | Constraint legality and outcomes | Authoritative symbolic reward machines and full game history |
@@ -31,8 +31,12 @@ screen scored seven wins/one draw against heuristic MCTS, and two wins/three
 losses/three draws against its own initial policy. Hybrid's initially positive
 parent screen did not replicate: fresh confirmation returned seven wins,
 eight losses and one draw. Neither variant has established an RL policy gain.
-The supervised policy remains the reference while stronger teacher training
-and bounded full-Core context-learning diagnostics are measured.
+The earlier supervised policy remains the reference. A larger teacher fit
+improved reserved imitation loss but lost its regular-MCTS playing comparison
+against that reference (two wins/nine losses/five draws), so it was rejected.
+The current bounded full-Core diagnostic adds direct terminal-return policy
+updates; both variants have recorded active actor optimizer samples. Its
+frozen playing comparison must determine whether those updates help.
 
 On the same four mirrored winning endgame cases, the corrected search with
 mate-aware policy converted six of eight games; optional tablebase advice
