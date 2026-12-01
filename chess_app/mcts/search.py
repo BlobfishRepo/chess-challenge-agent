@@ -86,6 +86,8 @@ class SearchConfig:
     reuse_tree: bool = False
     solve_tree: bool = False
     minimax_weight: float = 0.
+    fpu_parent: bool = False
+    fpu_reduction: float = .2
 
     def __post_init__(self):
         if (self.ab_depth < 0 or self.ab_nodes < 1 or self.ab_every < 1
@@ -99,6 +101,8 @@ class SearchConfig:
             raise ValueError("c_puct must be finite and positive")
         if not math.isfinite(self.minimax_weight) or not 0 <= self.minimax_weight <= 1:
             raise ValueError("minimax_weight must be in [0,1]")
+        if not math.isfinite(self.fpu_reduction) or not 0 <= self.fpu_reduction <= 2:
+            raise ValueError("fpu_reduction must be in [0,2]")
         if not math.isfinite(self.dirichlet_alpha) or self.dirichlet_alpha <= 0:
             raise ValueError("dirichlet_alpha must be finite and positive")
         if not 0 <= self.noise_fraction <= 1:
@@ -234,6 +238,12 @@ class MCTSAgent:
                   if edge.child is None or edge.child.proven != 1.}
         return viable or node.edges
 
+    def _selection_value(self, node, edge):
+        if (self.config.fpu_parent and not edge.visits
+                and (edge.child is None or edge.child.proven is None)):
+            return max(-1., node.value - self.config.fpu_reduction)
+        return self._edge_value(edge)
+
     def _expand(self, node: Node) -> float:
         game = node.game
         node.expanded = True
@@ -268,6 +278,8 @@ class MCTSAgent:
                 self._ab_stats["ab_leaf_calls"] += 1
                 self._ab_stats["ab_nodes"] += stats["ab_nodes"]
                 self._ab_stats["ab_completed_iterations"] += bool(stats["ab_completed_depth"])
+                self._ab_stats["ab_completed_depth_1"] += stats["ab_completed_depth"] == 1
+                self._ab_stats["ab_completed_depth_2plus"] += stats["ab_completed_depth"] >= 2
                 if stats["ab_completed_depth"]:
                     value = (1 - self.config.ab_weight) * value + self.config.ab_weight * estimate
         node.value = value
@@ -282,7 +294,8 @@ class MCTSAgent:
         started = perf_counter()
         self._move_deadline = started + self.config.move_seconds if self.config.move_seconds else None
         self._expansions = 0
-        self._ab_stats = {"ab_leaf_calls": 0, "ab_nodes": 0, "ab_completed_iterations": 0}
+        self._ab_stats = {"ab_leaf_calls": 0, "ab_nodes": 0, "ab_completed_iterations": 0,
+                          "ab_completed_depth_1": 0, "ab_completed_depth_2plus": 0}
         root = self._root_node(game)
         if not root.expanded:
             self._expand(root)
@@ -356,7 +369,7 @@ class MCTSAgent:
             depth = 0
             while node.expanded and node.edges and depth < self.config.max_depth and node.proven is None:
                 exploration = self.config.c_puct * math.sqrt(node.visits + 1)
-                move, edge = max(self._selectable_edges(node).items(), key=lambda item: self._edge_value(item[1]) +
+                move, edge = max(self._selectable_edges(node).items(), key=lambda item: self._selection_value(node, item[1]) +
                                  exploration * item[1].prior / (1 + item[1].visits))
                 path.append((node, edge))
                 if edge.child is None:

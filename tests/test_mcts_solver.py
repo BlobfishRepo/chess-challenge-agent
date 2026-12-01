@@ -68,6 +68,20 @@ def test_known_losing_branch_is_excluded_while_an_unsolved_alternative_exists():
     assert len(agent._selectable_edges(node))==2
 
 
+def test_unvisited_fpu_uses_parent_actor_value_and_cannot_override_terminal_proof():
+    game=ChessGame()
+    node=Node(game,value=-.7)
+    edge=Edge(.1)
+    agent=MCTSAgent(SearchConfig(solve_tree=True,fpu_parent=True,fpu_reduction=.2))
+    assert agent._selection_value(node,edge)==pytest.approx(-.9)
+    node.value=-.95
+    assert agent._selection_value(node,edge)==-1.
+    edge.child=Node(game,proven=-1.)
+    assert agent._selection_value(node,edge)==2.
+    edge.visits=2;edge.value_sum=-.4;edge.child=None
+    assert agent._selection_value(node,edge)==pytest.approx(-.2)
+
+
 @pytest.mark.parametrize('weight',[-.1,1.1,float('nan')])
 def test_invalid_minimax_mix_rejected(weight):
     with pytest.raises(ValueError):SearchConfig(minimax_weight=weight)

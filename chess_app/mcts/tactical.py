@@ -1,5 +1,6 @@
 """Bounded alpha-beta leaf estimates using the authoritative rule controller."""
 from time import perf_counter
+import math
 
 import chess
 
@@ -29,11 +30,16 @@ def refine_value(game, evaluator, fallback, *, depth, nodes, seconds, deadline=N
         visited += 1
         if state.is_over:
             return terminal_value(state, state.board.turn)
+        if remaining == 0:
+            callback = getattr(evaluator, "evaluate_value", None)
+            value = (callback(state) if callable(callback) else
+                     evaluator.evaluate(state, tuple(move.uci() for move in state.compliant_moves()))[1])
+            if not math.isfinite(value) or not -1 <= value <= 1:
+                raise ValueError("Alpha-beta value must be finite and in [-1,1]")
+            return value
         moves = tuple(state.compliant_moves())
         if not moves:
             raise RuntimeError("Nonterminal alpha-beta state has no compliant move")
-        if remaining == 0:
-            return evaluator.evaluate(state, tuple(move.uci() for move in moves))[1]
         board = state.board
         moves = sorted(moves, key=lambda move: (
             bool(move.promotion), board.is_capture(move), board.gives_check(move), move.uci()), reverse=True)

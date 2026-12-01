@@ -36,22 +36,28 @@ def canonical_samples(samples):
     return result
 
 
+def training_request(index,specs,seed,ordinary_fraction=1/3):
+    from chess_app.mcts.extensive import weighted_schedule
+    spec,color=weighted_schedule(index,specs,ordinary_fraction)
+    return {'name':spec.name,'grammar':spec.text,'color':color,'seed':seed+index,
+            'initial_fen':None,'history':()}
+
+
 def collect(task,deadline):
     from chess_app.mcts import parallel_games
     from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
     from chess_app.mcts.parallel_games import GameRequest,request_game
-    from chess_app.mcts.research_matches import SparsePolicyEvaluator,RootGuidedMCTSAgent
-    from chess_app.mcts.search import SearchConfig
+    from chess_app.mcts.research_matches import SparsePolicyEvaluator,RootGuidedMCTSAgent,search_config
     from chess_app.mcts.train import collect_game
     model=restore_model(task['snapshot'],'cpu')
     model.value_neural_weight=0.
     policy=SparsePolicyEvaluator(model,None,0.,task['policy_mode'],True)
     value=FrozenNNUEEvaluator(policy,task['nnue'],task['nnue_scale'])
+    if task.get('tablebase'):
+        from chess_app.mcts.syzygy_support import EndgameEvaluator
+        value=EndgameEvaluator(value,task['tablebase'])
     request=GameRequest(**task['request'])
-    config=SearchConfig(simulations=task['simulations'],move_seconds=task['move_seconds'],
-        c_puct=task.get('c_puct',1.5),reuse_tree=task.get('reuse_tree',False),
-        solve_tree=task.get('solve_tree',False),minimax_weight=task.get('minimax_weight',0.),
-        ab_depth=2 if task['variant']=='hybrid' else 0,ab_nodes=128,ab_every=16,ab_seconds=.02)
+    config=search_config(task)
     agent=RootGuidedMCTSAgent(config,value,seed=request.seed)
     def stopped():
         stop=parallel_games._worker_stop
@@ -60,7 +66,8 @@ def collect(task,deadline):
         max_seconds=task['game_seconds'],seed=request.seed,knowledge=True,
         exploration_plies=task['exploration_plies'],keep_cutoff_policy=True,stop_requested=stopped)
     record.update(challenge=request.name,grammar=request.grammar,
-        evaluator='frozen pretrained Stockfish18 big NNUE; own MCTS',policy_snapshot=task['snapshot_sha256'])
+        evaluator='frozen pretrained Stockfish18 big NNUE; own MCTS',
+        endgame_tablebase=task.get('tablebase'),policy_snapshot=task['snapshot_sha256'])
     return canonical_samples(samples),record
 
 
@@ -118,7 +125,7 @@ def fit(args):
     document,audit=scoped_dataset(load_datasets(['Core']),args.scope,audit=True)
     specs=split_specs(document,'train')
     atomic_json(args.output/'configuration.json',{'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
-        'input_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.policy,args.corpus,args.nnue]},
+        'input_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.policy,args.corpus,args.nnue,*([args.tablebase/'manifest.json'] if args.tablebase else [])]},
         'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),Path(__file__).with_name('search.py'),Path(__file__).with_name('frozen_nnue.py'),Path(__file__).with_name('network.py')]},
         'dataset':document,'opening_audit':audit,'terminal_rewards':'authoritative controller +/-1,0; cutoffs have no outcome label',
         'objective':'MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE',
@@ -134,7 +141,8 @@ def fit(args):
         atomic_json(args.output/'progress.json',{'phase':phase,'variant':args.variant,'iteration':len(history),
             'attempts':attempts,'completed':completed,'optimizer_updates':updates,
             'terminal_value_observations':observations,'elapsed_seconds':perf_counter()-started,
-            'frozen_nnue_search_weight':1.,'rl_verified':observations>0 and updates>0,
+            'frozen_backbone_weight':1.,'endgame_tablebase':str(args.tablebase) if args.tablebase else None,
+            'rl_verified':observations>0 and updates>0,
             'playing_strength_validated':False,**extra})
     with RunBudget(args.seconds) as budget,GameCollector(args.workers) as collector, \
             (args.output/'experience.jsonl').open('x') as stream,(args.output/'games.pgn').open('x') as pgn:
@@ -146,12 +154,10 @@ def fit(args):
             tasks=[]
             for index in range(args.games_per_round):
                 number=attempts+index
-                spec=specs[(number//2)%len(specs)]
-                request={'name':spec.name,'grammar':spec.grammar,'color':number%2==0,'seed':args.seed+number,
-                    'initial_fen':None,'history':()}
+                request=training_request(number,specs,args.seed,args.ordinary_fraction)
                 tasks.append(({'snapshot':snapshot,'snapshot_sha256':snapshot_hash,'request':request,
-                    **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','c_puct','reuse_tree','solve_tree','minimax_weight')},
-                    'nnue':str(args.nnue)},budget.deadline))
+                    **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','c_puct','reuse_tree','solve_tree','minimax_weight','fpu_parent','fpu_reduction','ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
+                    'nnue':str(args.nnue),'tablebase':str(args.tablebase) if args.tablebase else None},budget.deadline))
             for _,(samples,record) in collector.run_tasks(collect,tasks,budget=budget,label=f'Frozen NNUE self-play round {iteration}'):
                 attempts+=1;completed+=record['outcome']=='completed'
                 stream.write(json.dumps(record)+'\n');stream.flush()
@@ -184,7 +190,8 @@ def fit(args):
             writer=csv.DictWriter(stream,fieldnames=list(history[0]));writer.writeheader();writer.writerows(history)
     summary={'attempts':attempts,'completed':completed,'optimizer_updates':updates,
         'terminal_value_observations':observations,'rl_verified':observations>0 and updates>0,
-        'stop_reason':stop_reason,'frozen_nnue_search_weight':1.,'playing_strength_validated':False,
+        'stop_reason':stop_reason,'frozen_backbone_weight':1.,'endgame_tablebase':str(args.tablebase) if args.tablebase else None,
+        'playing_strength_validated':False,
         'final_validation':measure(model,validation,device=args.device),
         'scope':'Teacher/outcome/visit fitting diagnostics only; no claim of playing gain before frozen comparison'}
     atomic_json(args.output/'summary.json',summary);progress('stopped',**summary)
@@ -194,20 +201,27 @@ def fit(args):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('policy','corpus','nnue','output'):p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--tablebase',type=Path)
+    p.add_argument('--ordinary-fraction',type=float,default=1/3)
     p.add_argument('--variant',choices=['mcts','hybrid'],default='mcts')
     p.add_argument('--scope',choices=['standard','core-small','core'],default='standard')
     p.add_argument('--policy-mode',choices=['all','root','heuristic'],default='root')
     p.add_argument('--device',default='cpu')
     p.add_argument('--reuse-tree',action='store_true')
     p.add_argument('--solve-tree',action='store_true')
+    p.add_argument('--fpu-parent',action='store_true')
     for name,default in [('threads',2),('rounds',4),('games-per-round',8),('workers',8),('simulations',128),
         ('max-plies',768),('updates-per-round',8),('batch-size',64),('replay-games',64),('exploration-plies',12),('patience',2)]:
         p.add_argument('--'+name,type=int,default=default)
-    for name,default in [('seconds',7200.),('game-seconds',600.),('move-seconds',0.),('nnue-scale',400.),('c-puct',1.5),('minimax-weight',0.),
+    for name,default in [('seconds',7200.),('game-seconds',600.),('move-seconds',0.),('nnue-scale',400.),('c-puct',1.5),('minimax-weight',0.),('fpu-reduction',.2),
         ('learning-rate',2e-5),('teacher-weight',1.),('anchor-weight',1.),('outcome-weight',.1),('max-teacher-regression',.05)]:
         p.add_argument('--'+name,type=float,default=default)
     p.add_argument('--seed',type=int,default=2308000000)
+    from chess_app.mcts.research_matches import add_tactical_arguments,search_config
+    add_tactical_arguments(p)
     args=p.parse_args(argv)
+    if not 0<=args.ordinary_fraction<1:p.error('ordinary-fraction must be in [0,1)')
+    search_config(vars(args))
     if min(args.rounds,args.games_per_round,args.workers,args.simulations,args.max_plies,args.updates_per_round,
         args.batch_size,args.replay_games,args.patience,args.threads,args.seconds,args.game_seconds,args.nnue_scale,args.learning_rate)<=0:
         p.error('Counts and budgets must be positive')

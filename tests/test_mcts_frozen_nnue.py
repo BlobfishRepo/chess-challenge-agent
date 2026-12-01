@@ -56,3 +56,6 @@ def test_policy_priors_and_static_side_to_move_value_remain_separate(monkeypatch
     assert value.policy.root_ply==7
     priors,score=value.evaluate(ChessGame('CHALLENGE()',True),('a2a3',))
     assert priors=={'a2a3':1.} and score==bounded_value(250)
+    def forbidden(*args):raise AssertionError('Policy requested during static-only query')
+    value.policy.evaluate=forbidden
+    assert value.evaluate_value(ChessGame())==bounded_value(250)

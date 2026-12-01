@@ -49,7 +49,7 @@ HTML="""<!doctype html><meta charset="utf-8"><title>MCTS learning research</titl
 section{background:white;padding:1.3rem;border-radius:14px;margin:1rem 0}table{border-collapse:collapse;width:100%}
 td,th{text-align:left;padding:.6rem;border-bottom:1px solid #ddd}small{color:#536679}pre{white-space:pre-wrap}</style>
 <h1>MCTS learning research</h1><p id="root"></p><p id="status">Loading…</p>
-<section><h2>Offline fit progress</h2><div id="active"></div></section>
+<section><h2>Training and data progress</h2><div id="active"></div></section>
 <section><h2>Selected prediction diagnostics</h2><div id="fits"></div>
 <small>Lower prediction error does not establish stronger play. Calibration is a reused diagnostic.</small></section>
 <section><h2>Frozen playing screens</h2><div id="screens"></div>
@@ -63,7 +63,7 @@ for(const row of rows){const tr=t.insertRow();for(const v of row){const c=tr.ins
 async function update(){try{const d=await(await fetch('/data.json',{cache:'no-store'})).json();
 document.getElementById('root').textContent=d.root;
 document.getElementById('status').textContent=d.scope+' Updated '+new Date().toLocaleTimeString();
-table('active',['Variant','Updates / teacher positions','Outcome development MSE','Teacher policy KL'],d.active_fits.map(r=>[r.variant,r.step,r.reserved_value_mse,r.teacher_policy_kl]));
+table('active',['Variant','Phase','Completed / attempted games','Updates / teacher positions','Teacher policy KL'],d.active_fits.map(r=>[r.variant,r.phase,r.attempts==null?'':(r.completed??0)+' / '+r.attempts,r.step,r.teacher_policy_kl??r.latest?.reserved_teacher_policy_kl]));
 table('fits',['Variant','Selected update','Game-disjoint MSE','Saved calibration MSE','Teacher policy KL'],d.fits.map(r=>[r.variant,r.best_step,r.validation?.all?.value_mse,r.calibration_diagnostic?.all?.value_mse,r.teacher_validation?.policy_kl]));
 const rows=[];for(const [screen,data] of Object.entries(d.screens)){for(const r of data.cells??[])rows.push([screen+' '+(data.completed_tasks??0)+'/'+(data.planned_tasks??0),r.candidate,r.challenge,r.opponent,r.games,r.pair_interval?.mean,(r.pair_interval?.low==null?'—':number(r.pair_interval.low)+' to '+number(r.pair_interval.high)),r.adequate?'complete':'pending / unresolved'])}
 table('screens',['Screen','Candidate','Condition','Opponent','Games','Score','Pair interval','Coverage'],rows);
@@ -170,11 +170,61 @@ def export(root,output):
     return {"output":str(output),"prediction_rows":len(rows),"playing_rows":len(matches)}
 
 
+def conversion_rows(root):
+    """Retain per-attempt counts and exact case/budget provenance for each cell."""
+    import hashlib
+    rows=[]
+    for path in sorted(Path(root).glob('convert-*/summary.json')):
+        summary=json.loads(path.read_text())
+        config=json.loads((path.parent/'configuration.json').read_text())
+        args=config['arguments'];counts=summary.get('outcomes',{})
+        rows.append({'candidate':summary.get('label',path.parent.name),'games':summary['games'],
+            'planned_games':summary['planned_games'],**{key:counts.get(key,0) for key in ('win','draw','loss','truncated')},
+            'adequate':summary['adequate'],'external_endgame_hits':summary.get('external_endgame_hits',0),
+            'variant':args['variant'],'simulations':args['simulations'],'move_seconds':args['move_seconds'],
+            'game_seconds':args['game_seconds'],'max_plies':args['max_plies'],
+            'case_sha256':hashlib.sha256(json.dumps(config['cases'],sort_keys=True).encode()).hexdigest(),
+            'summary_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'source':str(path.resolve())})
+    return rows
+
+
+def export_conversions(root,output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    rows=conversion_rows(root)
+    if not rows:raise ValueError('No completed conversion reports')
+    output=Path(output);output.mkdir(parents=True,exist_ok=False)
+    with (output/'conversion_metrics.csv').open('x',newline='',encoding='utf-8') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    with plt.rc_context({'font.size':10,'svg.fonttype':'none','pdf.fonttype':42}):
+        fig,axis=plt.subplots(figsize=(10,max(4,.65*len(rows))),layout='constrained')
+        left=[0.]*len(rows)
+        for key,color in [('win','#2b8c67'),('draw','#b9c3ca'),('loss','#c95151'),('truncated','#8f75ba')]:
+            values=[row[key]/row['planned_games'] for row in rows]
+            axis.barh(range(len(rows)),values,left=left,color=color,label=key)
+            left=[a+b for a,b in zip(left,values)]
+        axis.set_yticks(range(len(rows)),[f"{r['candidate']} (n={r['games']}/{r['planned_games']})" for r in rows])
+        axis.invert_yaxis();axis.set_xlim(0,1)
+        axis.set_xlabel('Fraction of planned attempts; draws fail conversion; cutoffs unresolved')
+        axis.set_title('Reserved winning endgame development probes; not Elo or general chess strength')
+        axis.legend(ncol=4,loc='lower center',bbox_to_anchor=(.5,1.08))
+        for extension in ('png','svg','pdf'):fig.savefig(output/f'conversion_outcomes.{extension}',dpi=180)
+        plt.close(fig)
+    (output/'README.md').write_text('Per-run scientific export. Original games remain read-only. '
+        'Compare case_sha256 and search/game budgets in the CSV before comparing rows. '
+        'The probes reset clocks/history and reuse reserved teacher positions adaptively. '
+        'Tablebase-assisted results are credited external knowledge, not neural learning. '
+        'Missing planned attempts leave unfilled plot space; cutoffs are not draws.\n',encoding='utf-8')
+    return {'output':str(output),'rows':len(rows)}
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,required=True)
     parser.add_argument("--output",type=Path)
     parser.add_argument("--serve",action="store_true")
+    parser.add_argument("--conversions",action="store_true",help="Export conversion counts/provenance rather than offline-fit figures")
     parser.add_argument("--port",type=int,default=8778)
     args=parser.parse_args(argv)
     if args.serve:
@@ -185,7 +235,7 @@ def main(argv=None):
             except KeyboardInterrupt:
                 pass
     elif args.output:
-        print(json.dumps(export(args.root,args.output)))
+        print(json.dumps((export_conversions if args.conversions else export)(args.root,args.output)))
     else:
         parser.error("Use --serve or --output NEW_DIRECTORY")
     return 0

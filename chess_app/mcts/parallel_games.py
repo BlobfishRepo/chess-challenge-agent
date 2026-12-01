@@ -179,8 +179,12 @@ class GameCollector:
         for index, (samples, record) in self.run_tasks(_collect_worker, tasks, budget=budget):
             yield requests[index], samples, record
 
-    def run_tasks(self, function, tasks, *, budget, label="Parallel games"):
-        """Run bounded, ordered tasks in the same persistent game processes."""
+    def run_tasks(self, function, tasks, *, budget, label="Parallel games", ordered=True):
+        """Run bounded tasks; replay remains ordered by default.
+
+        Read-only playing screens may emit finished indexed tasks immediately
+        so one long color pair does not hide already completed measurements.
+        """
         tasks = list(tasks)
         if self.workers == 1:
             for index, task in enumerate(tasks):
@@ -214,7 +218,12 @@ class GameCollector:
                     next_status = perf_counter() + 30
                 for future in ready:
                     index = pending.pop(future)
-                    completed[index] = future.result()
+                    result = future.result()
+                    if ordered:
+                        completed[index] = result
+                    else:
+                        yield index, result
+                        emitted += 1
                 # Deterministic replay insertion and logs, even for stragglers.
                 while emitted in completed:
                     yield emitted, completed.pop(emitted)

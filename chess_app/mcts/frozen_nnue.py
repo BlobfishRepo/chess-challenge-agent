@@ -94,4 +94,7 @@ class FrozenNNUEEvaluator:
 
     def evaluate(self,game,moves):
         priors,_=self.policy.evaluate(game,moves)
-        return priors,bounded_value(service(self.executable).centipawns(game.board),self.scale)
+        return priors,self.evaluate_value(game)
+
+    def evaluate_value(self,game):
+        return bounded_value(service(self.executable).centipawns(game.board),self.scale)

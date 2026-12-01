@@ -63,7 +63,30 @@ class RootGuidedMCTSAgent(MCTSAgent):
     def search(self,game,**kwargs):
         if hasattr(self.evaluator,"root_ply"):
             self.evaluator.root_ply=len(game._history)
-        return super().search(game,**kwargs)
+        before=getattr(self.evaluator,"tablebase_hits",0)
+        result=super().search(game,**kwargs)
+        if hasattr(self.evaluator,"tablebase_hits"):
+            result.diagnostics['tablebase_hits']=self.evaluator.tablebase_hits-before
+        return result
+
+
+def add_tactical_arguments(parser):
+    parser.add_argument('--ab-depth',type=int,default=2)
+    parser.add_argument('--ab-nodes',type=int,default=256)
+    parser.add_argument('--ab-every',type=int,default=16)
+    parser.add_argument('--ab-seconds',type=float,default=.05)
+    parser.add_argument('--ab-weight',type=float,default=.5)
+
+
+def search_config(task):
+    from chess_app.mcts.search import SearchConfig
+    return SearchConfig(simulations=task['simulations'],move_seconds=task['move_seconds'],
+        c_puct=task.get('c_puct',1.5),reuse_tree=task.get('reuse_tree',False),
+        solve_tree=task.get('solve_tree',False),minimax_weight=task.get('minimax_weight',0.),
+        fpu_parent=task.get('fpu_parent',False),fpu_reduction=task.get('fpu_reduction',.2),
+        ab_depth=task.get('ab_depth',2) if task['variant']=='hybrid' else 0,
+        ab_nodes=task.get('ab_nodes',256),ab_every=task.get('ab_every',16),
+        ab_seconds=task.get('ab_seconds',.05),ab_weight=task.get('ab_weight',.5))
 
 
 def play(task,deadline):
@@ -81,14 +104,16 @@ def play(task,deadline):
             candidate=FrozenNNUEEvaluator(candidate,task["nnue"],task.get("nnue_scale",400.))
         if parent is not None and task.get("parent_nnue"):
             parent=FrozenNNUEEvaluator(parent,task["parent_nnue"],task.get("nnue_scale",400.))
-    config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
-        c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
-        solve_tree=task.get("solve_tree",False),minimax_weight=task.get("minimax_weight",0.),
-        ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
+    if task.get("tablebase") or task.get("parent_tablebase"):
+        from chess_app.mcts.syzygy_support import EndgameEvaluator
+        if task.get("tablebase"):candidate=EndgameEvaluator(candidate,task["tablebase"])
+        if parent is not None and task.get("parent_tablebase"):parent=EndgameEvaluator(parent,task["parent_tablebase"])
+    config=search_config(task)
     # Parent has the same backend; heuristic opponent remains plain MCTS.
     other=config if parent else SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
         c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
-        solve_tree=task.get("solve_tree",False),minimax_weight=task.get("minimax_weight",0.))
+        solve_tree=task.get("solve_tree",False),minimax_weight=task.get("minimax_weight",0.),
+        fpu_parent=task.get("fpu_parent",False),fpu_reduction=task.get("fpu_reduction",.2))
     def stopped():
         stop=parallel_games._worker_stop
         return perf_counter()>=deadline or (stop is not None and stop.is_set())
@@ -138,11 +163,15 @@ def main(argv=None):
     parser.add_argument("--experiment",type=Path,required=True)
     parser.add_argument("--nnue",type=Path)
     parser.add_argument("--parent-nnue",type=Path)
+    parser.add_argument("--tablebase",type=Path)
+    parser.add_argument("--parent-tablebase",type=Path)
     parser.add_argument("--nnue-scale",type=float,default=400.)
     parser.add_argument("--c-puct",type=float,default=1.5)
     parser.add_argument("--reuse-tree",action="store_true")
     parser.add_argument("--solve-tree",action="store_true")
     parser.add_argument("--minimax-weight",type=float,default=0.)
+    parser.add_argument("--fpu-parent",action="store_true")
+    parser.add_argument("--fpu-reduction",type=float,default=.2)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--candidates",nargs="+",default=["foundation","anchored_heads","sparse_mixed"])
     parser.add_argument("--opponents",nargs="+",default=["parent","heuristic"])
@@ -160,7 +189,9 @@ def main(argv=None):
     parser.add_argument("--ordinary-actor-context",action="store_true")
     parser.add_argument("--symmetric-seeds",action="store_true")
     parser.add_argument("--seed",type=int,default=2302000000)
+    add_tactical_arguments(parser)
     args=parser.parse_args(argv)
+    search_config(vars(args))
     if set(args.opponents)-{"parent","heuristic"} or not 0<=args.weight<=1:
         parser.error("Invalid opponent or blend")
     if min(args.pairs,args.workers,args.simulations,args.max_plies,args.game_seconds,args.seconds)<=0 or args.move_seconds<0:
@@ -173,6 +204,9 @@ def main(argv=None):
     hashes={}
     for path in (args.nnue,args.parent_nnue):
         if path:hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+    for directory in (args.tablebase,args.parent_tablebase):
+        if directory:
+            path=directory/'manifest.json';hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     for name in args.candidates:
         specification,_,policy_mode=name.partition("~")
         policy_mode=policy_mode or "all"
@@ -208,13 +242,20 @@ def main(argv=None):
                             "policy_mode":policy_mode,"parent_policy_mode":args.parent_policy_mode,
                             "ordinary_actor_context":args.ordinary_actor_context,"symmetric_seeds":args.symmetric_seeds,
                             "nnue":str(args.nnue) if args.nnue else None,"parent_nnue":str(args.parent_nnue) if args.parent_nnue else None,
+                            "tablebase":str(args.tablebase) if args.tablebase else None,"parent_tablebase":str(args.parent_tablebase) if args.parent_tablebase else None,
                             "nnue_scale":args.nnue_scale,"c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
                             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
+                            "fpu_parent":args.fpu_parent,"fpu_reduction":args.fpu_reduction,
+                            **{key:getattr(args,key) for key in ('ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
                             "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,
                             "seed":args.seed+spec_index*10000+pair*2,"simulations":args.simulations,
                             "move_seconds":args.move_seconds,"max_plies":args.max_plies,
                             "game_seconds":args.game_seconds},budget.deadline))
-        for index,result in collector.run_tasks(play,tasks,budget=budget,label="Research screening pairs"):
+        summary['planned_tasks']=len(tasks)
+        atomic_json(args.output/'progress.json',summary)
+        finished=0
+        for index,result in collector.run_tasks(play,tasks,budget=budget,label="Research screening pairs",ordered=False):
+            finished+=1
             task=tasks[index][0]
             for row in result["episodes"]:
                 row.update(candidate=task["candidate"],opponent=task["opponent"],pair=task["pair"],
@@ -226,10 +267,10 @@ def main(argv=None):
                 stream.write(json.dumps(row)+"\n")
                 pgn.write(pgn_text(row,event="Frozen research screen"))
             stream.flush();pgn.flush()
-            summary={"completed_tasks":index+1,"planned_tasks":len(tasks),"cells":summarize(records,args.pairs),
+            summary={"completed_tasks":finished,"planned_tasks":len(tasks),"cells":summarize(records,args.pairs),
                 "playing_strength_validated":False,"scope":"Adaptive screen; pair intervals uncorrected; no strong-chess claim"}
             atomic_json(args.output/"progress.json",summary)
-            print("SCREEN",index+1,"/",len(tasks),task["candidate"],task["opponent"],
+            print("SCREEN",finished,"/",len(tasks),task["candidate"],task["opponent"],
                 [r["outcome"] for r in result["episodes"]],flush=True)
         atomic_json(args.output/"summary.json",summary)
     return 0

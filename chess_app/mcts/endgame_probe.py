@@ -46,7 +46,7 @@ def cases(manifest,count,seed):
 def play(task,deadline):
     from chess_app.core import ChessGame
     from chess_app.mcts import parallel_games
-    from chess_app.mcts.research_matches import evaluator,RootGuidedMCTSAgent
+    from chess_app.mcts.research_matches import evaluator,RootGuidedMCTSAgent,search_config
     from chess_app.mcts.search import MCTSAgent,SearchConfig
     records=[]
     for mirrored in (False,True):
@@ -58,13 +58,13 @@ def play(task,deadline):
         if task.get("nnue"):
             from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
             value=FrozenNNUEEvaluator(value,task["nnue"],task.get("nnue_scale",400.))
-        config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
-            c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
-            solve_tree=task.get("solve_tree",False),minimax_weight=task.get("minimax_weight",0.),
-            ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
+        if task.get("tablebase"):
+            from chess_app.mcts.syzygy_support import EndgameEvaluator
+            value=EndgameEvaluator(value,task["tablebase"])
+        config=search_config(task)
         agent=RootGuidedMCTSAgent(config,value,seed=task["seed"])
         defender=MCTSAgent(SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"]),seed=task["seed"])
-        started=perf_counter();cutoff="ply_limit";moves=[]
+        started=perf_counter();cutoff="ply_limit";moves=[];tablebase_hits=0
         for _ in range(task["max_plies"]):
             stop=parallel_games._worker_stop
             if perf_counter()>=deadline or (stop is not None and stop.is_set()):
@@ -72,7 +72,9 @@ def play(task,deadline):
             if perf_counter()-started>=task["game_seconds"]:
                 cutoff="game_time_limit";break
             player=agent if game.board.turn==color else defender
-            move=player.search(game).move
+            search=player.search(game)
+            tablebase_hits+=search.diagnostics.get('tablebase_hits',0)
+            move=search.move
             result=game.submit_move(move)
             if not result.committed:raise RuntimeError("Invalid move in conversion probe")
             moves.append(move)
@@ -84,6 +86,7 @@ def play(task,deadline):
             "challenged_color":color,"winner":winner,"outcome":outcome,
             "reason":game.result.reason.value if game.is_over else cutoff,"moves":moves,
             "seed":task["seed"],"mirrored":mirrored,"seconds":perf_counter()-started,
+            "tablebase_hits":tablebase_hits,
             "reported_mate_moves":task["case"]["reported_mate_moves"]})
     return records
 
@@ -100,6 +103,7 @@ def summarize(records,planned):
     return {"planned_games":planned,"games":len(records),"outcomes":dict(counts),
         "conversion_rate_completed":counts["win"]/completed if completed else None,
         "pair_interval":interval(paired),"adequate":len(paired)*2==planned,
+        "external_endgame_hits":sum(row.get('tablebase_hits',0) for row in records),
         "playing_strength_validated":False,
         "scope":"Reserved teacher-reported winning endgame study positions; reset clocks/history; draws fail conversion; cutoffs unresolved. Not general strength or Elo."}
 
@@ -113,11 +117,14 @@ def main(argv=None):
     parser.add_argument("--policy",type=Path,required=True)
     parser.add_argument("--value",type=Path)
     parser.add_argument("--nnue",type=Path)
+    parser.add_argument("--tablebase",type=Path)
     parser.add_argument("--nnue-scale",type=float,default=400.)
     parser.add_argument("--c-puct",type=float,default=1.5)
     parser.add_argument("--reuse-tree",action="store_true")
     parser.add_argument("--solve-tree",action="store_true")
     parser.add_argument("--minimax-weight",type=float,default=0.)
+    parser.add_argument("--fpu-parent",action="store_true")
+    parser.add_argument("--fpu-reduction",type=float,default=.2)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--label",default="candidate")
     parser.add_argument("--variant",choices=["mcts","hybrid"],default="mcts")
@@ -131,35 +138,44 @@ def main(argv=None):
     parser.add_argument("--max-plies",type=int,default=256)
     parser.add_argument("--seconds",type=float,default=3600.)
     parser.add_argument("--seed",type=int,default=2307000000)
+    from chess_app.mcts.research_matches import add_tactical_arguments,search_config
+    add_tactical_arguments(parser)
     args=parser.parse_args(argv)
+    search_config(vars(args))
     if min(args.cases,args.workers,args.simulations,args.game_seconds,args.max_plies,args.seconds)<=0 or args.move_seconds<0 or not 0<=args.weight<=1:
         parser.error("Invalid counts or budgets")
     selected=cases(args.manifest,args.cases,args.seed)
     args.output.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(1)
     atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
-        "input_sha256":{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.manifest,args.policy,*([args.value] if args.value else []),*([args.nnue] if args.nnue else [])]},
+        "input_sha256":{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.manifest,args.policy,*([args.value] if args.value else []),*([args.nnue] if args.nnue else []),*([args.tablebase/'manifest.json'] if args.tablebase else [])]},
         "source_sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),Path(__file__).with_name("search.py"),Path(__file__).with_name("frozen_nnue.py")]},
         "cases":selected,"ordinary_actor_context":True,"scope":__doc__})
     records=[]
+    atomic_json(args.output/"progress.json",{"label":args.label,**summarize(records,len(selected)*2)})
     with RunBudget(args.seconds) as budget,GameCollector(args.workers) as collector, \
             (args.output/"games.jsonl").open("x") as stream,(args.output/"games.pgn").open("x") as pgn:
         tasks=[({"case":case,"policy":str(args.policy),"value":str(args.value) if args.value else None,
             "weight":args.weight,"policy_mode":args.policy_mode,"variant":args.variant,
             "nnue":str(args.nnue) if args.nnue else None,"nnue_scale":args.nnue_scale,
+            "tablebase":str(args.tablebase) if args.tablebase else None,
             "c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
+            "fpu_parent":args.fpu_parent,"fpu_reduction":args.fpu_reduction,
+            **{key:getattr(args,key) for key in ('ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
             "simulations":args.simulations,"move_seconds":args.move_seconds,
             "game_seconds":args.game_seconds,"max_plies":args.max_plies,
             "seed":args.seed+i*2},budget.deadline) for i,case in enumerate(selected)]
-        for index,rows in collector.run_tasks(play,tasks,budget=budget,label="Winning conversion pairs"):
+        finished=0
+        for index,rows in collector.run_tasks(play,tasks,budget=budget,label="Winning conversion pairs",ordered=False):
+            finished+=1
             for row in rows:
                 records.append(row);stream.write(json.dumps(row)+"\n")
                 pgn.write(pgn_text(row,event="Reserved winning conversion probe"))
             stream.flush();pgn.flush()
             report={"label":args.label,**summarize(records,len(selected)*2)}
             atomic_json(args.output/"progress.json",report)
-            print("CONVERSION",index+1,"/",len(selected),report["outcomes"],flush=True)
+            print("CONVERSION",finished,"/",len(selected),report["outcomes"],flush=True)
         report={"label":args.label,**summarize(records,len(selected)*2)}
         atomic_json(args.output/"summary.json",report)
     return 0

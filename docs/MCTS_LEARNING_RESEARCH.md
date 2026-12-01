@@ -343,3 +343,52 @@ witness. Queued follow-up 1542982 was cancelled. The fix preserves existing
 children, seeds terminal proofs and tests play-through into the shorter reused
 mate as well as opponent-turn RM scans. Known proven losing branches are excluded
 when an unsolved alternative exists. Failed source/output directories are kept.
+
+V8 source 97310f6 reruns the corrected search. Old-policy conversion 1543301
+recorded three wins/four draws/one cutoff. Mate-aware policy 1543302 recorded
+six wins/two draws, complete coverage, under the same 256-simulation, reuse,
+solver and minimax-0.25 settings. These eight games reuse four adaptive cases;
+this supports further work but does not establish general strength. Full-game
+playing screen 1543304 and four-round/32-game online RL pilots 1543306 (MCTS)
+and 1543307 (hybrid) are submitted. Each RL round has eight frozen-policy games,
+then 16 optimizer updates, with teacher replay and parent KL anchoring.
+
+The next opt-in search comparison uses parent-evaluation-based first-play
+urgency instead of fixed zero for unvisited actions. This is a measured
+parameter hypothesis, not a default change. See [Leela's FPU documentation](https://lczero.org/play/flags/).
+
+Optional `syzygy_support.py` supplies verified frozen 3/4-piece orthodox endgame
+advice and a teacher/control resource. Downloads are pinned to a python-chess
+source commit, checked against upstream Git blob hashes, and recorded with
+SHA256. Ordinary DTZ/WDL advice ranks moves and supplies bounded leaf estimates;
+it never supplies a solver proof or overrides an actual controller terminal.
+All nonempty challenge grammars skip this orthodox filter. A tablebase-backed
+win is credited external knowledge, not neural learning. Matched policy/RL
+comparisons must give the same oracle to parent and candidate, and record hits.
+See [python-chess Syzygy documentation](https://python-chess.readthedocs.io/en/stable/syzygy.html).
+
+V8 hybrid conversion 1543303 completed with five wins/three draws. The ordinary
+screen 1543304 completed all 16 games: both foundation and mate-aware NNUE-backed
+policies won 4/4 versus heuristic MCTS. The mate-aware policy split 2 wins/2 losses
+against the NNUE-backed frozen parent; the parent self-control scored 50%.
+This supports the frozen evaluator/search route but not a confirmed ordinary
+policy gain. Sample sizes remain small and adaptive.
+
+The first online launches 1543306/1543307 failed before collecting games because
+the request builder used nonexistent `ChallengeSpec.grammar` rather than `.text`.
+The corrected builder reuses the established color-paired weighted scheduler,
+with one-third ordinary games and even cycling through every eligible Core
+training condition. Complete local run checks now exercise actual mate completion
+and a cutoff: only the completed game supplies its actual +1 terminal target and
+sets computational `rl_verified` after an optimizer update. Strength stays false.
+
+Hybrid budget audit also exposed an important limit: the old 64-node iterative
+budget cannot complete opening depth two even with constant-cost value queries.
+The value-only callback now lets native NNUE leaves skip policy/features, and
+experimental tactical limits are explicit shared CLI/config parameters across
+training and evaluation (new research defaults 256 nodes / 0.05 seconds). Search
+logs count completed depth-one and depth-two-plus calls; a partial iteration
+still never replaces the last completed depth. Legacy production defaults are
+unchanged. Read-only screens can stream completed indexed pairs while RL replay
+retains deterministic request order. Conversion exports save PNG/SVG/PDF and CSV
+with case/budget/source hashes, external-tablebase hits and unresolved counts.

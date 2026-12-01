@@ -248,3 +248,23 @@ it cannot be inferred from an NNUE score. Production defaults retain stateless,
 plain PUCT while these settings are measured. The mate-aware supervised repair
 in `policy_distillation.py` uses separate centipawn and mate-distance policy
 temperatures, original episode splits and explicit supervised-only attribution.
+
+An optional parent-based first-play value controls the optimism of unvisited
+actions. Optional verified Syzygy 3/4-piece advice provides a finishing control
+and teacher resource for ordinary positions. These tablebase results are
+credited frozen external knowledge, not learned policy strength. Constrained
+grammars skip the orthodox move filter entirely. Tablebases do not set MCTS
+proof fields or label an RM return: only actual game terminals do that. Parent
+and candidate receive identical tablebase access when measuring a policy gain.
+
+Hybrid alpha-beta uses a value-only evaluator callback when available, so leaf
+queries avoid computing unused policy logits. Research training and evaluation
+share explicit tactical depth/node/time settings and log completed-depth counts.
+The original 64-node screen budget could not finish opening depth two; the newer
+research default is 256 nodes and 0.05 seconds per tactical call. These are
+recorded experimental budgets, not a claim of guaranteed depth on every position.
+
+The online Core schedule retains one-third ordinary games and cycles evenly
+through eligible training rules in both colors. Only training rules provide
+RL labels; registered validation/test splits remain separate. Read-only match
+reports stream completed pairs promptly, while replay insertion remains ordered.

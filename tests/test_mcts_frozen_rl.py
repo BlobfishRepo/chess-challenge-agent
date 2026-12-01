@@ -3,9 +3,10 @@ from copy import deepcopy
 import random
 import numpy as np
 import torch
+import pytest
 
 from chess_app.core import ChessGame
-from chess_app.mcts.frozen_rl import canonical_samples,update
+from chess_app.mcts.frozen_rl import canonical_samples,update,training_request
 from chess_app.mcts.knowledge import knowledge_inputs
 from chess_app.mcts.network import EngineKnowledgePolicyValueNet,enable_learned_value,with_value_blend
 from chess_app.mcts.train import Sample
@@ -47,3 +48,55 @@ def test_online_gradient_updates_policy_with_terminal_labels_and_frozen_anchor()
     assert model.value_neural_weight==0. # Auxiliary student never silently enters search.
     report=update(model,reference,optimizer,[[samples[2]]],samples[:2],rng=random.Random(2),steps=1,batch_size=2,device='cpu')
     assert report['terminal_value_observations']==0 and report['outcome_mse']==0
+
+
+def test_requests_use_registered_grammar_and_balance_both_colors_for_all_conditions():
+    from chess_app.rl.challenges import ChallengeSpec
+    from chess_app.mcts.parallel_games import GameRequest,request_game
+    specs=tuple(ChallengeSpec(f'rule-{i}','CHALLENGE(ACHIEVE(CAPTURE(T)))') for i in range(50))
+    specs+=(ChallengeSpec('standard','CHALLENGE()'),)
+    rows=[training_request(i,specs,42) for i in range(150)]
+    assert sum(r['name']=='standard' for r in rows)==50
+    assert {(r['name'],r['color']) for r in rows if r['name']!='standard'}=={
+        (spec.name,color) for spec in specs[:-1] for color in (True,False)}
+    game=request_game(GameRequest(**rows[0]))
+    assert not game.is_over and len(game.board.piece_map())==32
+
+
+@pytest.mark.parametrize('terminal_start',[False,True])
+def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlabelled(tmp_path,monkeypatch,terminal_start):
+    import json
+    from chess_app.mcts.frozen_rl import main
+    from chess_app.mcts.network import save_checkpoint
+    from chess_app.mcts.pretrain import save_corpus
+    import chess_app.mcts.frozen_nnue as nnue
+    import chess_app.mcts.frozen_rl as module
+    class Static:
+        def centipawns(self,board):return 0
+    monkeypatch.setattr(nnue,'service',lambda path:Static())
+    if terminal_start:
+        original=module.training_request
+        def mate_request(*args,**kwargs):
+            row=original(*args,**kwargs)
+            row['initial_fen']='7k/8/5KQ1/8/8/8/8/8 w - - 0 1'
+            return row
+        monkeypatch.setattr(module,'training_request',mate_request)
+    policy=tmp_path/'parent.pt';corpus=tmp_path/'teacher.npz';binary=tmp_path/'native-fixture'
+    binary.write_bytes(b'fixture')
+    model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
+    save_checkpoint(policy,model)
+    save_corpus(corpus,[sample(),sample()],['train','validation'],{'format':'knowledge-teacher-corpus-v1'})
+    output=tmp_path/'online'
+    assert main(['--policy',str(policy),'--corpus',str(corpus),'--nnue',str(binary),'--output',str(output),
+        '--workers','1','--threads','1','--rounds','1','--games-per-round','1','--simulations','1',
+        '--max-plies','1','--updates-per-round','1','--batch-size','1','--seconds','30','--game-seconds','10'])==0
+    summary=json.loads((output/'summary.json').read_text())
+    assert summary['optimizer_updates']==1 and summary['attempts']==1 and summary['completed']==int(terminal_start)
+    assert summary['terminal_value_observations']==int(terminal_start) and summary['rl_verified'] is terminal_start
+    assert summary['playing_strength_validated'] is False
+    record=json.loads((output/'experience.jsonl').read_text().strip())
+    if terminal_start:
+        assert record['outcome']=='completed' and record['trace'][0]['value_target']==1.
+    else:
+        assert record['outcome']=='truncated' and 'value_target' not in record['trace'][0]
+    assert (output/'final.pt').exists() and (output/'history.csv').exists()
