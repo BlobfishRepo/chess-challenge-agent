@@ -327,3 +327,19 @@ the value head receives no supervised updates in this fit. These revised KL
 numbers cannot be compared numerically with the old target-distribution KL.
 This is explicitly supervised repair, not RL. Conversion and playing tests
 with frozen NNUE follow before any policy improvement claim.
+
+V7 supervised repair job 1542978 selected update 768 and stopped at 1,536
+updates. There were 1,402 train/330 reserved mate-labelled roots. Revised
+reserved teacher KL changed 0.72441 to 0.72384, mate KL 1.53561 to 1.44145;
+mate top-move agreement did not improve (40.0% to 39.39%). The policy-only-change
+conversion screen 1542981 at the original 128-simulation settings produced four
+wins/four draws on the same first four cases. This small adaptive improvement
+is not general playing strength or a confirmed skill gain.
+
+Solver screens 1542979/1542980 failed on a root-proof/reuse bug, not on a
+measured playing result. The immediate-terminal scan recreated children and
+could discard the cached winning proof, leaving a solved root without its
+witness. Queued follow-up 1542982 was cancelled. The fix preserves existing
+children, seeds terminal proofs and tests play-through into the shorter reused
+mate as well as opponent-turn RM scans. Known proven losing branches are excluded
+when an unsolved alternative exists. Failed source/output directories are kept.

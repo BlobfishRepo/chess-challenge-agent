@@ -227,6 +227,13 @@ class MCTSAgent:
         estimate = -edge.child.minimax if edge.child is not None and edge.child.minimax is not None else edge.q
         return (1 - weight) * edge.q + weight * estimate
 
+    def _selectable_edges(self, node):
+        if not self.config.solve_tree:
+            return node.edges
+        viable = {move: edge for move, edge in node.edges.items()
+                  if edge.child is None or edge.child.proven != 1.}
+        return viable or node.edges
+
     def _expand(self, node: Node) -> float:
         game = node.game
         node.expanded = True
@@ -297,12 +304,21 @@ class MCTSAgent:
                 probe_board.pop()
                 if not possible_win:
                     continue
-            child = clone_game(root.game)
-            child.submit_move(move)
-            edge.child = Node(child)
+            if edge.child is None:
+                child = clone_game(root.game)
+                child.submit_move(move)
+                edge.child = Node(child)
+            else:
+                child = edge.child.game
             if child.is_over:
+                edge.child.value = terminal_value(child, child.board.turn)
+                edge.child.minimax = edge.child.value
+                if self.config.solve_tree:
+                    edge.child.proven = edge.child.value
                 if terminal_value(child, color) == 1.0:
                     wins.append(move)
+        if self.config.solve_tree or self.config.minimax_weight:
+            self._update_node(root)
         if not wins and self.config.rollout_weight and (
                 self.config.rollout_policies or self.config.rm_progress_weight
                 or (self.novelty is not None and self.novelty_weight)):
@@ -340,7 +356,7 @@ class MCTSAgent:
             depth = 0
             while node.expanded and node.edges and depth < self.config.max_depth and node.proven is None:
                 exploration = self.config.c_puct * math.sqrt(node.visits + 1)
-                move, edge = max(node.edges.items(), key=lambda item: self._edge_value(item[1]) +
+                move, edge = max(self._selectable_edges(node).items(), key=lambda item: self._edge_value(item[1]) +
                                  exploration * item[1].prior / (1 + item[1].visits))
                 path.append((node, edge))
                 if edge.child is None:
@@ -369,13 +385,14 @@ class MCTSAgent:
         proved_wins = [move for move, edge in root.edges.items()
                        if self.config.solve_tree and edge.child is not None and edge.child.proven == -1.]
         if temperature == 0:
-            move = max(proved_wins or root.edges, key=lambda item: (root.edges[item].visits, self._edge_value(root.edges[item]), root.edges[item].prior))
+            move = max(proved_wins or self._selectable_edges(root), key=lambda item: (root.edges[item].visits, self._edge_value(root.edges[item]), root.edges[item].prior))
         else:
             # Log-space weights remain safe even for very small temperatures.
-            selectable = {move: visits[move] for move in proved_wins} if proved_wins else visits
+            selectable = {move: visits[move] for move in (proved_wins or self._selectable_edges(root))}
             maximum = max(selectable.values())
-            weights = [math.exp(math.log(count / maximum) / temperature) if count else 0.0
-                       for count in selectable.values()]
+            weights = ([math.exp(math.log(count / maximum) / temperature) if count else 0.0
+                       for count in selectable.values()] if maximum else
+                       [root.edges[move].prior for move in selectable])
             move = self.rng.choices(list(selectable), weights=weights)[0]
         value = (sum(edge.value_sum for edge in root.edges.values()) - initial_value_sum) / completed_simulations
         diagnostics.update(self._ab_stats, completed_simulations=completed_simulations,

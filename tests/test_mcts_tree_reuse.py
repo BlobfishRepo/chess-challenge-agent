@@ -40,3 +40,12 @@ def test_stateless_default_does_not_retain_nodes():
     agent.search(game)
     assert agent._retained_root is None
     assert agent.search(game).diagnostics['reused_root_visits']==0
+
+
+def test_opponent_rule_terminal_scan_preserves_reused_children():
+    game=ChessGame('CHALLENGE(ACHIEVE(CAPTURE(T)))',False)
+    agent=MCTSAgent(SearchConfig(simulations=12,reuse_tree=True,solve_tree=True),seed=2)
+    first=agent.search(game)
+    child=agent._retained_root.edges[first.move].child
+    agent.search(game)
+    assert agent._retained_root.edges[first.move].child is child
