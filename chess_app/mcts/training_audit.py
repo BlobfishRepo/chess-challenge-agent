@@ -112,9 +112,21 @@ def describe(games):
             "middle" if m["ply"] < 100 else "late" for _, m in samples))}
 
 
-def split_games(games):
+def split_games(games, *, stratified=False):
     """Stable whole-trajectory split; shared opening boards may still overlap."""
     train, validation = [], []
+    if stratified:
+        from collections import defaultdict
+        groups=defaultdict(list)
+        for game in games:
+            record=game["record"]
+            groups[(record["challenge"],record["winner"] is None,
+                record.get("training_start_ply",0)==0)].append(game)
+        for group in groups.values():
+            ordered=sorted(group,key=lambda g:g["id"])
+            for i,game in enumerate(ordered):
+                (validation if len(ordered)>=5 and i%5==0 else train).append(game)
+        return train,validation
     for game in games:
         (validation if int(game["id"][:8],16)%5 == 0 else train).append(game)
     return train, validation

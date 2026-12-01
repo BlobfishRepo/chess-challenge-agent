@@ -13,13 +13,38 @@ from chess_app.rl.observations import METADATA_SIZE, MAX_REWARD_MACHINE_RULES, R
 
 
 class AccumulatorValueNet(nn.Module):
-    def __init__(self, width=128):
+    def __init__(self, width=128, *, grammar_features=False, head="scalar", parameterization="direct"):
         super().__init__()
+        if width < 1 or head not in ("scalar","wdl"):
+            raise ValueError("Positive width and scalar/wdl head required")
+        if parameterization not in ("direct","heuristic_residual") or (head=="wdl" and parameterization!="direct"):
+            raise ValueError("WDL requires direct parameterization")
         self.width = width
+        self.grammar_features, self.head = grammar_features, head
+        self.parameterization=parameterization
+        from chess_app.mcts.search import PIECE_VALUES
+        scores=[]
+        for color in (True,False):
+            for piece in range(1,7):
+                plane=[]
+                for square in range(64):
+                    center=3.5-(abs(chess.square_file(square)-3.5)+abs(chess.square_rank(square)-3.5))/2
+                    advance=chess.square_rank(square) if color else 7-chess.square_rank(square)
+                    position=.035*center if piece!=chess.KING else 0.
+                    if piece==chess.PAWN:
+                        position+=.025*advance
+                    plane.append((1 if color else -1)*(PIECE_VALUES[piece]+position)/8.)
+                scores.append(plane)
+        self.register_buffer("heuristic_scores",torch.tensor(scores).reshape(1,12,8,8),persistent=False)
         self.pieces = nn.Linear(768, width)
         size = METADATA_SIZE + MAX_REWARD_MACHINE_RULES*REWARD_MACHINE_FEATURES + RM_GLOBAL_SIZE
+        if grammar_features:
+            self.grammar_embedding=nn.Embedding(256,8,padding_idx=0)
+            self.grammar_encoder=nn.Sequential(nn.Conv1d(8,8,5,padding=2),nn.ReLU(),
+                nn.AdaptiveMaxPool1d(4),nn.Flatten())
+            size += 32
         self.context = nn.Sequential(nn.Linear(size, 32), nn.ReLU())
-        self.output = nn.Sequential(nn.Linear(2*width+32, 64), nn.ReLU(), nn.Linear(64, 1))
+        self.output = nn.Sequential(nn.Linear(2*width+32, 64), nn.ReLU(), nn.Linear(64, 3 if head=="wdl" else 1))
         nn.init.zeros_(self.output[-1].weight)
         nn.init.zeros_(self.output[-1].bias)
 
@@ -33,14 +58,38 @@ class AccumulatorValueNet(nn.Module):
         black = self.pieces(self.reflected(board).flatten(1))
         return white, black
 
-    def finish(self, observations, white, black):
+    def logits(self, observations, white, black):
         turn = observations["metadata"][:,0:1].bool()
         actor, other = torch.where(turn, white, black), torch.where(turn, black, white)
         context = torch.cat([observations["metadata"], observations["reward_machine"].flatten(1),
                              observations["rm_global"]], dim=1)
+        if self.grammar_features:
+            grammar=self.grammar_encoder(self.grammar_embedding(observations["grammar"].long()).transpose(1,2))
+            context=torch.cat([context,grammar],dim=1)
         # RM features remain separate; the accumulator represents only placement.
         inputs = torch.cat([actor.clamp(0,1), other.clamp(0,1), self.context(context)], dim=1)
-        return self.output(inputs).squeeze(-1).tanh()
+        return self.output(inputs)
+
+    def finish(self, observations, white, black):
+        logits=self.logits(observations,white,black)
+        if self.head=="wdl":
+            probabilities=logits.softmax(1)
+            return probabilities[:,0]-probabilities[:,2]
+        correction=logits.squeeze(-1)
+        if self.parameterization=="heuristic_residual":
+            base=(observations["board"][:,:12]*self.heuristic_scores).sum((1,2,3))
+            base=base*(2*observations["metadata"][:,0]-1)
+            correction=correction+base
+        return correction.tanh()
+
+    def outcome_loss(self, observations, targets):
+        if self.head=="wdl":
+            # Classes are win/draw/loss, always from the recorded actor's view.
+            if not torch.all((targets==-1)|(targets==0)|(targets==1)):
+                raise ValueError("WDL labels must be actual terminal outcomes")
+            logits=self.logits(observations,*self.accumulators(observations["board"]))
+            return nn.functional.cross_entropy(logits,(1-targets).long())
+        return (self(observations)-targets).square().mean()
 
     def forward(self, observations):
         return self.finish(observations, *self.accumulators(observations["board"]))

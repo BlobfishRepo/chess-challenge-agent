@@ -86,6 +86,37 @@ def test_sparse_value_learns_real_outcome_without_policy_features():
     assert float((model(observations)-1.).square().mean().detach())<before*.1
 
 
+def test_wdl_value_encodes_grammar_and_fits_actual_draw_outcomes():
+    torch.manual_seed(9)
+    game=ChessGame("CHALLENGE()",True)
+    observations=tensor_batch([encode_game_observation(game)],"cpu")
+    model=AccumulatorValueNet(width=16,grammar_features=True,head="wdl")
+    optimizer=torch.optim.Adam(model.parameters(),lr=.01)
+    before=float(model.outcome_loss(observations,torch.tensor([0.])).detach())
+    for _ in range(15):
+        loss=model.outcome_loss(observations,torch.tensor([0.]))
+        optimizer.zero_grad();loss.backward();optimizer.step()
+    assert float(model.outcome_loss(observations,torch.tensor([0.])).detach())<before*.1
+    assert -1<=float(model(observations)[0].detach())<=1
+    with pytest.raises(ValueError,match="actual terminal"):
+        model.outcome_loss(observations,torch.tensor([.5]))
+    rule_game=ChessGame("CHALLENGE(FORBID(CAPTURE(T)))",True)
+    assert not torch.equal(observations["grammar"],tensor_batch([encode_game_observation(rule_game)],"cpu")["grammar"])
+
+
+def test_independent_residual_starts_at_exact_heuristic():
+    from chess_app.mcts.search import HeuristicEvaluator
+    model=AccumulatorValueNet(width=16,parameterization="heuristic_residual")
+    for history in [[],["e2e4","d7d5","e4d5"],["d2d4","e7e5","d4e5","d8h4"]]:
+        game=ChessGame("CHALLENGE()",True)
+        for move in history:
+            game.submit_move(move)
+        obs=tensor_batch([encode_game_observation(game)],"cpu")
+        moves=tuple(m.uci() for m in game.compliant_moves())
+        _,expected=HeuristicEvaluator().evaluate(game,moves)
+        assert float(model(obs)[0].detach())==pytest.approx(expected,abs=1e-6)
+
+
 def test_bounded_research_cycle_writes_actual_ablation_evidence(tmp_path):
     from chess_app.mcts.network import EngineKnowledgePolicyValueNet, enable_learned_value, with_value_blend, save_checkpoint
     from chess_app.mcts.pretrain import save_corpus
@@ -113,11 +144,13 @@ def test_bounded_research_cycle_writes_actual_ablation_evidence(tmp_path):
         {"format":"knowledge-teacher-corpus-v1"})
     output=tmp_path/"experiment"
     assert main(["--run",str(source),"--corpus",str(corpus),"--output",str(output),
-        "--updates","2","--check-every","1","--batch-size","4","--threads","1"])==0
+        "--updates","2","--check-every","1","--batch-size","4","--threads","1",
+        "--variants","joint_uniform","heads_uniform","anchored_heads","sparse_outcomes","sparse_mixed",
+        "value_only_mixed","wdl_mixed","wdl_value_only","teacher_refine","residual_value_only"])==0
     audit=json.loads((output/"audit.json").read_text())
     assert audit["verified_all_saved_labels"]
     summary=json.loads((output/"summary.json").read_text())
-    assert len(summary["variants"])==5
+    assert len(summary["variants"])==10
     assert all(row["optimizer_updates"]==2 for row in summary["variants"])
     assert not summary["playing_strength_validated"]
     with pytest.raises(FileExistsError):

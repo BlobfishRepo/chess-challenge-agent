@@ -43,7 +43,7 @@ def evaluator(policy_path,value_path=None,weight=0.):
     document=torch.load(value_path,map_location="cpu",weights_only=True)
     if document["format"]!="experimental-piece-square-value-v1":
         raise ValueError("Unsupported value checkpoint")
-    value=AccumulatorValueNet(width=document["width"])
+    value=AccumulatorValueNet(width=document["width"],**document.get("configuration",{}))
     value.load_state_dict(document["state_dict"])
     return SparsePolicyEvaluator(model,value,weight)
 
@@ -128,11 +128,19 @@ def main(argv=None):
     candidates=[]
     hashes={}
     for name in args.candidates:
-        policy=args.run/("initial.pt" if name=="foundation" else "final.pt") if name in ("foundation","stopped") else args.experiment/name/"policy.pt"
-        value=args.experiment/name/"value.pt" if name.startswith("sparse") else None
+        combination,_,blend=name.partition("@")
+        policy_name,_,value_name=combination.partition("+")
+        weight=float(blend) if blend else args.weight
+        if not 0<=weight<=1:
+            parser.error("Candidate blend must be in [0,1]")
+        policy=args.run/("initial.pt" if policy_name=="foundation" else "final.pt") if policy_name in ("foundation","stopped") else args.experiment/policy_name/"policy.pt"
+        proposed=args.experiment/(value_name or policy_name)/"value.pt"
+        value=proposed if proposed.is_file() else None
+        if value_name and value is None:
+            raise FileNotFoundError(proposed)
         for path in [policy,*([value] if value is not None else [])]:
             hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
-        candidates.append((name,str(policy),str(value) if value else None))
+        candidates.append((name,str(policy),str(value) if value else None,weight))
     atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         "checkpoint_hashes":hashes,"scope":"Frozen adaptive development screen; not promotion, Elo or final Core test"})
     records=[]
@@ -143,9 +151,9 @@ def main(argv=None):
         tasks=[]
         for pair in range(args.pairs):
             for spec_index,spec in enumerate(specs):
-                for name,policy,value in candidates:
+                for name,policy,value,weight in candidates:
                     for opponent in args.opponents:
-                        tasks.append(({"policy":policy,"value":value,"weight":args.weight,
+                        tasks.append(({"policy":policy,"value":value,"weight":weight,
                             "parent":str(args.run/"initial.pt"),"opponent":opponent,"candidate":name,
                             "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,
                             "seed":args.seed+spec_index*10000+pair*2,"simulations":args.simulations,

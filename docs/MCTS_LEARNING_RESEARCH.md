@@ -74,3 +74,44 @@ are equal-game development means. None is labelled as playing strength.
 Experiment results and the validated deployment architecture will be recorded
 after the measured trials. Strong ordinary-chess and Core claims require separate
 playing evidence; vanilla Stockfish does not implement the custom RM objective.
+
+## December 1: first measured iteration
+
+Remote job 1542872 completed the replay audit and five 384-update ablations.
+All 160 histories replayed, 149 were actually completed, and all saved terminal
+labels had the correct actor perspective. There were 40 full-start games.
+Sampled training positions averaged 11.50 pieces; calibration averaged 18.87.
+The stopped network's reserved teacher-policy KL rose from 0.44858 to 0.86953.
+This supports distribution mismatch and teacher forgetting as concerns; it does
+not identify a single causal mechanism. Retrospective subsets of the original
+experience are NOT held out for the old stopped checkpoints, which trained on
+those games. They are game-disjoint for the newly fitted ablations only.
+
+The first independent mixed evaluator reached 0.23003 MSE on the saved calibration
+cohort (heuristic 0.34895, zero 0.25). However, in the fresh 16-game screening cells
+at 0.1 seconds/move it scored 43.75% versus the parent and 37.5% versus heuristic
+MCTS. The outcome-only independent evaluator scored 40.625% versus parent and
+56.25% versus heuristic. The unchanged foundation scored 37.5% versus heuristic.
+Intervals are wide; no candidate established a reliable improvement over parent.
+The low-MSE candidate is NOT promoted. This is precisely why prediction error
+alone cannot establish that a value network helps search.
+
+## Second iteration
+
+Further opt-in ablations separate value-only updates from policy changes,
+compare win/draw/loss cross-entropy with scalar outcome MSE, test an independent
+heuristic residual, and refine the teacher policy separately. The newer tower
+can encode grammar bytes as well as runtime RM progress; the initial ordinary
+prototype had only the latter. Existing v1 sidecars remain loadable.
+
+The WDL value is `P(win) - P(loss)`; actual terminal outcomes supply categorical
+labels. Teacher scalar expectations supply an explicitly supervised MSE term,
+never categorical terminal labels. Teacher policy refinement is supervised;
+training the independent value on actual self-play results is RL. These must be
+reported separately. Policy-only, value-only, and combined matches are required
+to attribute any gain. See [Leela's documented heads](https://github.com/LeelaChessZero/lczero-training/blob/master/docs/heads.md)
+for the primary reference motivating the WDL comparison.
+
+New whole-game splits may be stratified by condition, result type and full-start
+status. Every trial remains adaptive development research. Further reused
+calibration improvements require fresh confirmation before any promotion.
