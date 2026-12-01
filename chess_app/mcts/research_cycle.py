@@ -188,7 +188,7 @@ def fit_variant(args, name, train, validation, teacher_train, teacher_validation
             torch.save({"format":"experimental-piece-square-value-v1", "width":sparse.width,
                 "configuration":{"grammar_features":sparse.grammar_features,"head":sparse.head,
                     "parameterization":sparse.parameterization,"king_relative":sparse.king_relative,
-                    "factorized":sparse.factorized},
+                    "factorized":sparse.factorized,"normalize_context":sparse.normalize_context},
                 "state_dict":sparse.state_dict()},f)
     result = {"variant":name,"best_step":best_step,"optimizer_updates":args.updates,
         "train":metrics(model,train,device=args.device,sparse=sparse),

@@ -170,13 +170,13 @@ def fit(data_path,output,*,device="cpu",width=128,updates=8192,batch_size=512,le
     output.mkdir(parents=True)
     torch.manual_seed(seed)
     rng=np.random.default_rng(seed)
-    model=AccumulatorValueNet(width=width,king_relative=True,factorized=True).to(device)
+    model=AccumulatorValueNet(width=width,king_relative=True,factorized=True,normalize_context=True).to(device)
     optimizer=torch.optim.AdamW(model.parameters(),lr=learning_rate,weight_decay=1e-5)
     best,best_step,best_loss=None,0,float("inf")
     history=[]
     started=perf_counter()
     configuration={"width":width,"king_relative":True,"grammar_features":False,
-        "head":"scalar","parameterization":"direct","factorized":False}
+        "head":"scalar","parameterization":"direct","factorized":False,"normalize_context":True}
 
     def save_value(path,state):
         # Fold the virtual piece-square factor into every king bucket so the

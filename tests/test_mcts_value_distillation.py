@@ -69,6 +69,18 @@ def test_sparse_feature_predictions_equal_full_live_observation():
     torch.testing.assert_close(value,expected,atol=1e-6,rtol=1e-5)
 
 
+def test_normalized_king_value_is_color_mirror_invariant():
+    torch.manual_seed(17)
+    model=AccumulatorValueNet(width=8,king_relative=True,normalize_context=True).eval()
+    torch.nn.init.normal_(model.output[-1].weight,std=.2)
+    board=chess.Board()
+    for move in ["e2e4","c7c5","g1f3"]:board.push_uci(move)
+    states=[ChessGame("CHALLENGE()",True,board.fen()),ChessGame("CHALLENGE()",False,board.mirror().fen())]
+    with torch.inference_mode():
+        values=model(tensor_batch([encode_game_observation(g) for g in states],"cpu"))
+    torch.testing.assert_close(values[0],values[1],atol=1e-6,rtol=1e-5)
+
+
 def test_king_relative_distillation_trains_and_saves_usable_sidecar(tmp_path):
     torch.set_num_threads(1)
     source=manifest(tmp_path,constant=True)

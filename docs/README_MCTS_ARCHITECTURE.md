@@ -94,6 +94,8 @@ active. Training adds a shared piece-square factor to populate rarely seen king
 buckets. Export folds that factor into the king table; incremental inference
 uses the folded table. A king move changes the corresponding perspective's
 feature bucket. The 128-wide evaluator has approximately 6.3 million parameters.
+The distillation model also normalizes turn/ownership/castling context to the
+actor, and its ordinary value is checked for color-mirror invariance.
 This is a simple full-bucket HalfKA-inspired design, not Stockfish's current
 compressed implementation.
 

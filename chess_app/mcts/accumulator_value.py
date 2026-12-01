@@ -22,7 +22,7 @@ class FeatureAccumulator(nn.Module):
 
 
 class AccumulatorValueNet(nn.Module):
-    def __init__(self, width=128, *, grammar_features=False, head="scalar", parameterization="direct",king_relative=False,factorized=False):
+    def __init__(self, width=128, *, grammar_features=False, head="scalar", parameterization="direct",king_relative=False,factorized=False,normalize_context=False):
         super().__init__()
         if width < 1 or head not in ("scalar","wdl"):
             raise ValueError("Positive width and scalar/wdl head required")
@@ -33,6 +33,7 @@ class AccumulatorValueNet(nn.Module):
         self.parameterization=parameterization
         self.king_relative=king_relative
         self.factorized=bool(factorized)
+        self.normalize_context=bool(normalize_context)
         if factorized and not king_relative:
             raise ValueError("Feature factorization requires king-relative features")
         from chess_app.mcts.search import PIECE_VALUES
@@ -103,7 +104,14 @@ class AccumulatorValueNet(nn.Module):
     def logits(self, observations, white, black):
         turn = observations["metadata"][:,0:1].bool()
         actor, other = torch.where(turn, white, black), torch.where(turn, black, white)
-        context = torch.cat([observations["metadata"], observations["reward_machine"].flatten(1),
+        metadata=observations["metadata"]
+        if self.normalize_context:
+            metadata=metadata.clone()
+            metadata[:,2:4]=torch.where(turn,observations["metadata"][:,2:4],observations["metadata"][:,4:6])
+            metadata[:,4:6]=torch.where(turn,observations["metadata"][:,4:6],observations["metadata"][:,2:4])
+            metadata[:,1]=(observations["metadata"][:,1]==observations["metadata"][:,0]).float()*(observations["rm_global"][:,0]>0)
+            metadata[:,0]=1.
+        context = torch.cat([metadata, observations["reward_machine"].flatten(1),
                              observations["rm_global"]], dim=1)
         if self.grammar_features:
             grammar=self.grammar_encoder(self.grammar_embedding(observations["grammar"].long()).transpose(1,2))
