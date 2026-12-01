@@ -603,3 +603,29 @@ that mixture; it does not differentiate MCTS. Fresh completed trajectories
 alone supply actor returns. Tests verify opposite policy gradients for wins
 and losses, clipping, exact initial probability ratios and cutoff exclusion.
 The feature remains experimental until measured in frozen games.
+
+Frozen teacher-policy comparison 1544672 completed with 256 MCTS simulations
+and eight color pairs per cell. Against the same starting policy, the new MCTS
+policy scored two wins/nine losses/five draws (28.125% points). Against
+1,000-node Stockfish, the starting policy scored one win/fifteen losses and the
+new policy lost all sixteen. Both hybrid policies scored fifteen losses/one
+draw against Stockfish. Hybrid head-to-head returned seven wins/five losses/
+two draws/two cutoffs, with whole-attempt points in [50%, 62.5%]. This is
+inadequate coverage and does not establish improvement. The lower supervised
+KL did not translate into a usable policy promotion; retain the v7 policy.
+Saved figures and provenance are in `v21/figures-teacher` and
+`v21/figures-policy-screens`.
+The completed reports, configurations and outcome figure are also preserved
+in the repository's [evidence directory](research_evidence/README.md).
+
+Job 1544767 runs the next bounded Core diagnostic from immutable source
+`8724b81` in v22. Both variants start from v7, with four workers each, 128 MCTS
+simulations, 19 rounds of eight attempts and a 5,400-second training cap per
+variant. It uses context/head-only optimization, isolated auxiliary critic
+gradients, teacher/initial-policy retention, 256-game replay, 10% neural
+behavior exploration and terminal actor loss weight 0.5. Both variants recorded
+active terminal actor optimizer samples in their first round. This proves the
+direct policy objective executes on real completed outcomes; it is not yet
+evidence of improved play. Actual rule/color coverage and frozen comparisons
+against the matched starting policy remain required before recommending the
+recipe. Superseded v15 and v21 jobs were cancelled, with their artifacts kept.

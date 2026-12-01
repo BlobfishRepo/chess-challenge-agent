@@ -30,22 +30,23 @@ Job states change. Inspect current states on the remote server:
 squeue --user="$USER" -o "%.18i %.30j %.10T %.12M %R"
 ```
 
-The two full-Core v15 jobs are held while the fixed-node Stockfish gap and
-stronger root-guidance controls are investigated. Their source, plans and
-output paths remain preserved. Release follows a measured architecture
-decision; queued presence is not evidence of successful training.
+The v15 jobs were cancelled without running; their source and plans remain
+preserved. The replacement v21 jobs 1544673/1544675 were also cancelled before
+running. The current bounded Core pair is **1544767**, source `8724b81`, in
+`mcts-research-20261201-v22`. It runs both variants inside one allocation,
+four game workers each, for eight simultaneous games in total.
 
 Watch the full-Core logs:
 
 ```bash
 cd ~/chess-challenge-agent
-tail -F artifacts/mcts/mcts-research-20261201-v15/full-core-mcts.log \
-  artifacts/mcts/mcts-research-20261201-v15/full-core-hybrid.log
+tail -F artifacts/mcts/mcts-research-20261201-v22/core-actor-mcts.log \
+  artifacts/mcts/mcts-research-20261201-v22/core-actor-hybrid.log
 ```
 
 The full-Core pilots start from the mate-aware supervised policy, independently
 of unpromoted experimental final policies. Each requests 19 rounds × 8 games
-= 152 attempts, with 16 updates per round and 64 MCTS simulations. A one-third
+= 152 attempts, with eight updates per round and 128 MCTS simulations. A one-third
 ordinary schedule visits all 50 training rules in both colors within the first
 150 attempts. Time and teacher-retention stopping can shorten a run.
 `coverage.json` checks actual returned trajectories, including whether each
@@ -81,7 +82,7 @@ bounds are not statistical confidence intervals.
 If the server has stopped, start it on ilab1 from the deployed source snapshot:
 
 ```bash
-cd ~/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v15/source
+cd ~/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v22/source
 "$HOME/chess-five-gpu-env-20261119/bin/python" -B \
   -m chess_app.mcts.research_reporting \
   --root "$HOME/chess-challenge-agent/artifacts/mcts" --serve --port 8778
@@ -144,25 +145,38 @@ then the distilled policy faces its own starting policy with identical NNUE
 access. Each variant uses eight color pairs per comparison. Logs are in
 `v21/policy-screen-job.log`; progress is in its `screen-teacher-*` directories.
 
-The two held legacy jobs **1544359/1544360 were cancelled** after their weak
-recipe was not promoted. Their plans and artifacts remain intact. Replacement
-bounded Core diagnostics are jobs **1544673** (MCTS) and **1544675** (hybrid),
-using source `a398edf`. These diagnostic jobs do not automatically promote a
-model or launch the earlier 72-hour allocations.
+Frozen policy comparison 1544672 rejected the new teacher policy: MCTS scored
+two wins/nine losses/five draws against its starting policy. Against 1,000-node
+Stockfish, the starting policy won one/lost fifteen; the distilled policy lost
+all sixteen. Both hybrid policies lost fifteen/drew one against Stockfish.
+Hybrid head-to-head returned seven wins/five losses/two draws/two cutoffs,
+whole-attempt points bounded by 50%-62.5%, so it does not justify promotion.
+The current Core pair therefore starts from the earlier v7 supervised policy.
 
 Each requests 152 training attempts: 19 rounds of eight games, 128 simulations,
-eight workers, one-third ordinary chess, and all 50 Core training rules in both
+four workers per variant, one-third ordinary chess, and all 50 Core training rules in both
 challenged colours. Restricted context/head updates use learning rate 1e-4,
 eight optimizer updates per round, teacher CE weight 1, initial-policy KL weight
 0.25 and auxiliary terminal-outcome MSE weight 0.1. Auxiliary outcome gradients
 are isolated to the head. The model's board/shared/spatial features and the
-external NNUE stay frozen. A per-variant 3,600-second training budget can end
+external NNUE stay frozen. The v22 recipe additionally uses 10% neural behavior
+exploration, terminal actor loss weight 0.5, probability-ratio clipping at
+0.8/1.2, and 256-game replay to retain a complete rule/color sweep. Fresh
+completed trajectories alone supply the direct terminal-return policy term;
+old replay cannot supply actor updates. A per-variant 5,400-second training budget can end
 before the requested coverage, so **read `coverage.json` rather than assuming
 152 games or full coverage occurred**.
 
-Outputs are `v21/online-full-core-{mcts,hybrid}` and `screen-full-core-*`.
+Outputs are `v22/online-full-core-{mcts,hybrid}` and `screen-full-core-*`.
 The latter cover nine retained Core validation rules plus ordinary chess,
 against the starting policy and heuristic opponent; the first pass has only
 one colour pair per condition/opponent. One known forced-opening-loss validation
 rule is quarantined. All ten canonical test rules stay outside optimization.
 Read complete outcomes and unresolved-game bounds before interpreting scores.
+
+The first completed optimization round had active terminal actor observations
+for both variants. This verifies outcome-driven policy optimization, not a
+playing gain. The dashboard reports unique collected actor positions and
+optimizer observations separately. After both variants finish their frozen
+matches, the pair script exports CSV/PNG/SVG/PDF into `v22/figures-core-actor`.
+No diagnostic job automatically promotes a model or launches a multi-day run.
