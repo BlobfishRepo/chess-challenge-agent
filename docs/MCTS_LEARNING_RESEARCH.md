@@ -536,3 +536,25 @@ heuristic ranking unchanged. It reports raw-score spread, tanh slopes, relative
 correction range, heuristic agreement, teacher support and tie-aware agreement.
 Teacher best-move ties are not treated as unique labels. This is a diagnostic
 hypothesis; the saturation test fixture does not imply real checkpoints saturate.
+
+Real policy diagnostics 1544460 found negligible saturation. The mate-aware
+policy changed the heuristic's top choice in about 58% of 512 sampled reserved
+positions. Tie-aware best-teacher agreement was 31.84%, versus 29.30% for the
+heuristic; teacher top-four support was 90.43%. These are modest ranking gains,
+not proof of strong chess. The corpus contains 8,320 train/2,122 validation
+positions, averaging 19.61/18.94 pieces and 26.41/25.52 legal actions.
+
+The same diagnostic job measured 120 played ordinary positions from 16 games
+against 20,000-node Stockfish teacher scores. Equal-game proxy MSE changed from
+0.04418 raw to 0.03391 with 128-node/0.02-second quiescence and 0.02377 with
+512-node/0.1-second quiescence. Checked-position error changed from 0.08265 to
+approximately 0.0167/0.01635. Completed iterations covered 99/120 and 119/120
+positions respectively. This supports stabilizing tactical leaf values; frozen
+playing grid 1544506 tests whether that improves actual games.
+
+Pure MCTS also has an opt-in check extension. It continues the same simulation
+past a newly expanded checked node, with a neutral initial estimate instead of
+trusting an unstable static checked-position value. A three-simulation poisoned
+capture fixture verifies that the extension changes the choice without invoking
+alpha-beta, and a checked-root test retains actual RM history and proof status.
+Root simulation counts remain fixed; extra expansions are logged separately.

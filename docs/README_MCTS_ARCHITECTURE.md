@@ -384,3 +384,13 @@ mode, not a full-width chess depth. Quiescence calls, completed calls and quiet
 frontiers have distinct counters. Neither a stand-pat estimate nor an extended
 value sets a MCTS-Solver proof. The option remains experimental while teacher
 proxy diagnostics and frozen playing comparisons are measured.
+
+## Pure MCTS check extensions
+
+`--extend-checks` optionally lets the same MCTS simulation continue through a
+new checked leaf before backing up a static evaluation. The initial estimate
+at a checked node is neutral; terminal returns retain their actual value.
+Extension stops at a nonchecked leaf, a terminal, the depth cap or the move
+deadline. It invokes no alpha-beta routine and counts additional expansions
+separately from root simulations. Controller clones keep complete RM history.
+The default remains disabled while frozen games measure the change.

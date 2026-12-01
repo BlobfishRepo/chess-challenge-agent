@@ -72,6 +72,7 @@ class RootGuidedMCTSAgent(MCTSAgent):
 
 
 def add_tactical_arguments(parser):
+    parser.add_argument('--extend-checks',action='store_true')
     parser.add_argument('--ab-mode',choices=['full','quiescence'],default='full')
     parser.add_argument('--ab-depth',type=int,default=2)
     parser.add_argument('--ab-nodes',type=int,default=256)
@@ -83,6 +84,7 @@ def add_tactical_arguments(parser):
 def search_config(task):
     from chess_app.mcts.search import SearchConfig
     return SearchConfig(simulations=task['simulations'],move_seconds=task['move_seconds'],
+        extend_checks=task.get('extend_checks',False),
         c_puct=task.get('c_puct',1.5),reuse_tree=task.get('reuse_tree',False),
         solve_tree=task.get('solve_tree',False),minimax_weight=task.get('minimax_weight',0.),
         fpu_parent=task.get('fpu_parent',False),fpu_reduction=task.get('fpu_reduction',.2),
@@ -114,6 +116,7 @@ def play(task,deadline):
     config=search_config(task)
     # Parent has the same backend; heuristic opponent remains plain MCTS.
     other=config if parent else SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
+        extend_checks=task.get('extend_checks',False),
         c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
         solve_tree=task.get("solve_tree",False),minimax_weight=task.get("minimax_weight",0.),
         fpu_parent=task.get("fpu_parent",False),fpu_reduction=task.get("fpu_reduction",.2))
@@ -290,6 +293,7 @@ def main(argv=None):
                             "tablebase":str(args.tablebase) if args.tablebase else None,"parent_tablebase":str(args.parent_tablebase) if args.parent_tablebase else None,
                             "nnue_scale":args.nnue_scale,"c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
                             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
+                            'extend_checks':args.extend_checks,
                             "fpu_parent":args.fpu_parent,"fpu_reduction":args.fpu_reduction,
                             **{key:getattr(args,key) for key in ('ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},'ab_mode':ab_mode,
                             "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,

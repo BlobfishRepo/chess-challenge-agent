@@ -85,6 +85,7 @@ class SearchConfig:
     ab_weight: float = .5
     move_seconds: float = 0.
     reuse_tree: bool = False
+    extend_checks: bool = False
     solve_tree: bool = False
     minimax_weight: float = 0.
     fpu_parent: bool = False
@@ -260,6 +261,9 @@ class MCTSAgent:
         priors, value = self.evaluator.evaluate(game, moves)
         if not math.isfinite(value) or not -1 <= value <= 1:
             raise ValueError("evaluator value must be finite and in [-1, 1]")
+        if self.config.extend_checks and game.board.is_check():
+            value=0.
+            self._neutralized_checked_values+=1
         if set(priors) != set(moves) or any(not math.isfinite(p) or p < 0 for p in priors.values()):
             raise ValueError("evaluator must provide finite nonnegative priors for every allowed move")
         total = sum(priors.values())
@@ -300,6 +304,7 @@ class MCTSAgent:
         started = perf_counter()
         self._move_deadline = started + self.config.move_seconds if self.config.move_seconds else None
         self._expansions = 0
+        self._check_extension_expansions=self._neutralized_checked_values=0
         self._ab_stats = {"ab_leaf_calls": 0, "ab_nodes": 0, "ab_completed_iterations": 0,
                            "ab_completed_depth_1": 0, "ab_completed_depth_2plus": 0,
                            'ab_quiescence_calls':0,'ab_quiescence_completed':0,'ab_quiescence_fully_quiet':0}
@@ -385,6 +390,11 @@ class MCTSAgent:
                     edge.child = Node(child)
                 node = edge.child
                 depth += 1
+                if (self.config.extend_checks and not node.expanded and not node.game.is_over
+                        and node.game.board.is_check() and depth<self.config.max_depth
+                        and (self._move_deadline is None or perf_counter()<self._move_deadline)):
+                    self._expand(node)
+                    self._check_extension_expansions+=1
             value = self._expand(node) if not node.expanded else node.value
             if node.proven is not None:
                 value = node.proven
@@ -416,6 +426,8 @@ class MCTSAgent:
             move = self.rng.choices(list(selectable), weights=weights)[0]
         value = (sum(edge.value_sum for edge in root.edges.values()) - initial_value_sum) / completed_simulations
         diagnostics.update(self._ab_stats, completed_simulations=completed_simulations,
+                           check_extension_expansions=self._check_extension_expansions,
+                           neutralized_checked_initial_values=self._neutralized_checked_values,
                            reused_root_visits=sum(initial_visits.values()),
                            solver_root_proof=int(root.proven is not None),
                            move_seconds=self.config.move_seconds,

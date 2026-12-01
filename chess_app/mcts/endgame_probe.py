@@ -165,6 +165,7 @@ def main(argv=None):
             'nnue_prior_weight':args.nnue_prior_weight,'nnue_prior_temperature':args.nnue_prior_temperature,
             "c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
+            'extend_checks':args.extend_checks,
             "fpu_parent":args.fpu_parent,"fpu_reduction":args.fpu_reduction,
             **{key:getattr(args,key) for key in ('ab_mode','ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
             "simulations":args.simulations,"move_seconds":args.move_seconds,
