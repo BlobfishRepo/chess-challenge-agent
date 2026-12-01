@@ -83,6 +83,7 @@ class SearchConfig:
     ab_seconds: float = .02
     ab_weight: float = .5
     move_seconds: float = 0.
+    reuse_tree: bool = False
 
     def __post_init__(self):
         if (self.ab_depth < 0 or self.ab_nodes < 1 or self.ab_every < 1
@@ -159,6 +160,41 @@ class MCTSAgent:
         if not math.isfinite(novelty_weight) or not 0 <= novelty_weight <= .25:
             raise ValueError("novelty_weight must be in [0,.25]")
         self.novelty, self.novelty_weight = novelty, novelty_weight
+        self._retained_root = None
+
+    def _root_node(self, game):
+        """Opt-in reuse requires the exact controller history and snapshot.
+
+        Never merge equal piece placements with different repetition or RM state.
+        Model/evaluator changes require a new agent (or explicit tree reset).
+        """
+        previous = self._retained_root if self.config.reuse_tree else None
+        node = previous
+        if node is not None:
+            history = tuple(node.game._history)
+            target = tuple(game._history)
+            if target[:len(history)] != history:
+                node = None
+            else:
+                for move in target[len(history):]:
+                    edge = node.edges.get(move if isinstance(move, str) else move.uci())
+                    node = edge.child if edge is not None else None
+                    if node is None:
+                        break
+            if node is not None and node.game.snapshot() != game.snapshot():
+                node = None
+        if node is None:
+            node = Node(clone_game(game))
+        elif node.expanded and node.edges:
+            # Refresh root-depth policy and remove any previous root noise.
+            priors, _ = self.evaluator.evaluate(game, tuple(node.edges))
+            total = sum(priors.values())
+            if set(priors) != set(node.edges) or total <= 0 or any(not math.isfinite(p) or p < 0 for p in priors.values()):
+                raise ValueError("Invalid refreshed root priors")
+            for move, edge in node.edges.items():
+                edge.prior = priors[move] / total
+        self._retained_root = node if self.config.reuse_tree else None
+        return node
 
     def choose_move(self, state: GameSnapshot) -> str:
         return self.search(from_snapshot(state)).move
@@ -208,8 +244,11 @@ class MCTSAgent:
         self._move_deadline = started + self.config.move_seconds if self.config.move_seconds else None
         self._expansions = 0
         self._ab_stats = {"ab_leaf_calls": 0, "ab_nodes": 0, "ab_completed_iterations": 0}
-        root = Node(clone_game(game))
-        self._expand(root)
+        root = self._root_node(game)
+        if not root.expanded:
+            self._expand(root)
+        initial_visits = {move: edge.visits for move, edge in root.edges.items()}
+        initial_value_sum = sum(edge.value_sum for edge in root.edges.values())
         color = root.game.board.turn
         # Exact one-ply terminal scan is shared by heuristic and neural search.
         # Its cost is included in timing. Network-only evaluation omits this scan.
@@ -279,18 +318,21 @@ class MCTSAgent:
                 edge.visits += 1
                 edge.value_sum += value
                 parent.visits += 1
-        visits = {move: edge.visits for move, edge in root.edges.items()}
+        # Policy targets count this search's actual new simulations, even when
+        # selection benefits from previously collected visits.
+        visits = {move: edge.visits - initial_visits[move] for move, edge in root.edges.items()}
         policy = {move: count / completed_simulations for move, count in visits.items()}
         if temperature == 0:
-            move = max(root.edges, key=lambda item: (visits[item], root.edges[item].q, root.edges[item].prior))
+            move = max(root.edges, key=lambda item: (root.edges[item].visits, root.edges[item].q, root.edges[item].prior))
         else:
             # Log-space weights remain safe even for very small temperatures.
             maximum = max(visits.values())
             weights = [math.exp(math.log(count / maximum) / temperature) if count else 0.0
                        for count in visits.values()]
             move = self.rng.choices(list(visits), weights=weights)[0]
-        value = sum(edge.value_sum for edge in root.edges.values()) / completed_simulations
+        value = (sum(edge.value_sum for edge in root.edges.values()) - initial_value_sum) / completed_simulations
         diagnostics.update(self._ab_stats, completed_simulations=completed_simulations,
+                           reused_root_visits=sum(initial_visits.values()),
                            move_seconds=self.config.move_seconds,
                            search_budget_overrun=max(0., perf_counter() - self._move_deadline) if self._move_deadline else 0.)
         shaping_by_move = diagnostics.pop("_shaping_by_move", {})

@@ -59,6 +59,7 @@ def play(task,deadline):
             from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
             value=FrozenNNUEEvaluator(value,task["nnue"],task.get("nnue_scale",400.))
         config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
+            c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
             ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
         agent=RootGuidedMCTSAgent(config,value,seed=task["seed"])
         defender=MCTSAgent(SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"]),seed=task["seed"])
@@ -112,6 +113,8 @@ def main(argv=None):
     parser.add_argument("--value",type=Path)
     parser.add_argument("--nnue",type=Path)
     parser.add_argument("--nnue-scale",type=float,default=400.)
+    parser.add_argument("--c-puct",type=float,default=1.5)
+    parser.add_argument("--reuse-tree",action="store_true")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--label",default="candidate")
     parser.add_argument("--variant",choices=["mcts","hybrid"],default="mcts")
@@ -140,6 +143,7 @@ def main(argv=None):
         tasks=[({"case":case,"policy":str(args.policy),"value":str(args.value) if args.value else None,
             "weight":args.weight,"policy_mode":args.policy_mode,"variant":args.variant,
             "nnue":str(args.nnue) if args.nnue else None,"nnue_scale":args.nnue_scale,
+            "c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
             "simulations":args.simulations,"move_seconds":args.move_seconds,
             "game_seconds":args.game_seconds,"max_plies":args.max_plies,
             "seed":args.seed+i*2},budget.deadline) for i,case in enumerate(selected)]

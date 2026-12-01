@@ -75,10 +75,18 @@ def play(task,deadline):
     context=task.get("ordinary_actor_context",False)
     candidate=evaluator(task["policy"],task["value"],task["weight"],task.get("policy_mode","all"),context)
     parent=evaluator(task["parent"],policy_mode=task.get("parent_policy_mode","all"),ordinary_actor_context=context) if task["opponent"]=="parent" else None
+    if task.get("nnue") or task.get("parent_nnue"):
+        from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
+        if task.get("nnue"):
+            candidate=FrozenNNUEEvaluator(candidate,task["nnue"],task.get("nnue_scale",400.))
+        if parent is not None and task.get("parent_nnue"):
+            parent=FrozenNNUEEvaluator(parent,task["parent_nnue"],task.get("nnue_scale",400.))
     config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
+        c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
         ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
     # Parent has the same backend; heuristic opponent remains plain MCTS.
-    other=config if parent else SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"])
+    other=config if parent else SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
+        c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False))
     def stopped():
         stop=parallel_games._worker_stop
         return perf_counter()>=deadline or (stop is not None and stop.is_set())
@@ -126,6 +134,11 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run",type=Path,required=True)
     parser.add_argument("--experiment",type=Path,required=True)
+    parser.add_argument("--nnue",type=Path)
+    parser.add_argument("--parent-nnue",type=Path)
+    parser.add_argument("--nnue-scale",type=float,default=400.)
+    parser.add_argument("--c-puct",type=float,default=1.5)
+    parser.add_argument("--reuse-tree",action="store_true")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--candidates",nargs="+",default=["foundation","anchored_heads","sparse_mixed"])
     parser.add_argument("--opponents",nargs="+",default=["parent","heuristic"])
@@ -154,6 +167,8 @@ def main(argv=None):
     specs=split_specs(document,"validation")
     candidates=[]
     hashes={}
+    for path in (args.nnue,args.parent_nnue):
+        if path:hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     for name in args.candidates:
         specification,_,policy_mode=name.partition("~")
         policy_mode=policy_mode or "all"
@@ -188,6 +203,8 @@ def main(argv=None):
                             "parent":str(args.run/"initial.pt"),"opponent":opponent,"candidate":name,
                             "policy_mode":policy_mode,"parent_policy_mode":args.parent_policy_mode,
                             "ordinary_actor_context":args.ordinary_actor_context,"symmetric_seeds":args.symmetric_seeds,
+                            "nnue":str(args.nnue) if args.nnue else None,"parent_nnue":str(args.parent_nnue) if args.parent_nnue else None,
+                            "nnue_scale":args.nnue_scale,"c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
                             "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,
                             "seed":args.seed+spec_index*10000+pair*2,"simulations":args.simulations,
                             "move_seconds":args.move_seconds,"max_plies":args.max_plies,

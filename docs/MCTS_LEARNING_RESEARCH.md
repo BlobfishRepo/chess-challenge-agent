@@ -276,3 +276,29 @@ Focused teacher analysis found forced-mate witnesses in sampled positions from
 56 of the 80 drawn old training games. This does not make their eventual draw
 labels incorrect: it demonstrates that the policy often failed to convert wins.
 Preserve the pretrained backbone rather than replacing it with those outcomes.
+
+The v5 helper build (1542939) completed; real protocol checks returned static
+start-position and in-check values and `search_disabled` for a go command.
+First conversion screens at 128 simulations, PUCT 1.5, root neural policy and
+the original stateless MCTS were inadequate: MCTS job 1542940 recorded 3 wins,
+8 draws and 5 cutoffs; hybrid job 1542941 recorded 2 wins, 9 draws and 5 cutoffs.
+These are 16 games each on eight mirrored reserved cases. No promotion or RL
+scale-up is justified by those results. Their point is to expose a conversion
+failure before consuming another long training allocation.
+
+Opt-in tree reuse now retains only nodes matching the exact history AND the
+complete controller snapshot, including repetition/temporal RM state. Root
+priors are refreshed and old root noise removed. Training targets count only
+NEW simulation visits, so reused visits cannot produce probabilities summing
+above one. The old stateless default is preserved. Further conversion screens
+compare lower exploration and reuse before choosing a training configuration.
+
+`frozen_rl.py` supplies a create-only, bounded online experiment once qualified:
+new MCTS visit targets, actual completed-game terminal labels for the separate
+auxiliary student value head, teacher replay, initial-policy KL anchoring and
+teacher-regression stopping. The pretrained NNUE has no optimizer parameters.
+Policy snapshots are frozen across each eight-game round. Whole trajectories,
+PGNs, selected source/checkpoint hashes, optimizer checkpoints, JSON and CSV
+losses remain available. Its final checkpoint still requires a separate frozen
+playing comparison with the same pretrained backbone on both sides. It does
+not automatically restart or promote the earlier failed learning pipeline.

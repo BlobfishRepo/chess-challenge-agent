@@ -29,11 +29,18 @@ def read_progress(root):
     return {"root":str(root.resolve()),"audit":read(results/"audit.json",{}),
         "fits":read(results/"summary.json",{}).get("variants",[]),
         "active_fits":[read(p,{}) for p in sorted(results.glob("*/progress.json"))]+
+            [dict(read(p,{}),variant=p.parent.name,
+                step=read(p,{}).get("optimizer_updates")) for p in sorted(root.glob("online*/progress.json"))]+
             ([{"variant":"focused_teacher (supervised)","step":teacher.get("new_engine_positions",teacher.get("positions"))}] if teacher else [])+
             ([{"variant":"child value data (supervised)","step":children.get("positions")}] if children else [])+
             ([{"variant":"king-relative NNUE (supervised)","step":distillation.get("step",distillation.get("optimizer_updates")),
                "reserved_value_mse":distillation.get("validation_mse")}] if distillation else []),
-        "screens":{p.parent.name:read(p,{}) for p in sorted(root.glob("screen*/progress.json"))},
+        "screens":{**{p.parent.name:read(p,{}) for p in sorted(root.glob("screen*/progress.json"))},
+            **{p.parent.name:{"completed_tasks":read(p,{}).get("games",0),
+                "planned_tasks":read(p,{}).get("planned_games",0),
+                "cells":[{"candidate":read(p,{}).get("label",p.parent.name),
+                    "challenge":"winning endgame conversion (draw=0)","opponent":"heuristic MCTS defender",
+                    **read(p,{})}]} for p in sorted(root.glob("convert*/progress.json"))}},
         "scope":"Adaptive development research. No automatic promotion or Stockfish-level strength claim."}
 
 

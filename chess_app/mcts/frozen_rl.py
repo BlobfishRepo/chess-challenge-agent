@@ -1,0 +1,217 @@
+"""Bounded online MCTS policy improvement around a frozen pretrained NNUE.
+
+Teacher replay and KL-to-initial anchors limit policy forgetting. Terminal
+outcomes train a separate auxiliary student head; that head is not deployed as
+the chess-value backbone. Neither fit losses nor this job's exit promote weights.
+"""
+import argparse
+from collections import Counter
+from copy import deepcopy
+import csv
+from dataclasses import replace
+import hashlib
+import json
+from pathlib import Path
+import random
+from time import perf_counter
+
+import numpy as np
+import torch
+
+from chess_app.mcts.extensive_state import atomic_json
+from chess_app.mcts.network import load_checkpoint,save_checkpoint,NeuralEvaluator
+from chess_app.mcts.parallel_games import freeze_model,restore_model
+from chess_app.mcts.research_cycle import policy_loss
+
+
+def canonical_samples(samples):
+    result=[]
+    for sample in samples:
+        if not np.any(sample.observation['grammar']):
+            observation=dict(sample.observation)
+            observation['metadata']=observation['metadata'].copy()
+            observation['metadata'][1]=observation['metadata'][0]
+            sample=replace(sample,observation=observation)
+        result.append(sample)
+    return result
+
+
+def collect(task,deadline):
+    from chess_app.mcts import parallel_games
+    from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
+    from chess_app.mcts.parallel_games import GameRequest,request_game
+    from chess_app.mcts.research_matches import SparsePolicyEvaluator,RootGuidedMCTSAgent
+    from chess_app.mcts.search import SearchConfig
+    from chess_app.mcts.train import collect_game
+    model=restore_model(task['snapshot'],'cpu')
+    model.value_neural_weight=0.
+    policy=SparsePolicyEvaluator(model,None,0.,task['policy_mode'],True)
+    value=FrozenNNUEEvaluator(policy,task['nnue'],task['nnue_scale'])
+    request=GameRequest(**task['request'])
+    config=SearchConfig(simulations=task['simulations'],move_seconds=task['move_seconds'],
+        c_puct=task.get('c_puct',1.5),reuse_tree=task.get('reuse_tree',False),
+        ab_depth=2 if task['variant']=='hybrid' else 0,ab_nodes=128,ab_every=16,ab_seconds=.02)
+    agent=RootGuidedMCTSAgent(config,value,seed=request.seed)
+    def stopped():
+        stop=parallel_games._worker_stop
+        return perf_counter()>=deadline or (stop is not None and stop.is_set())
+    samples,record=collect_game(request_game(request),agent,max_plies=task['max_plies'],
+        max_seconds=task['game_seconds'],seed=request.seed,knowledge=True,
+        exploration_plies=task['exploration_plies'],keep_cutoff_policy=True,stop_requested=stopped)
+    record.update(challenge=request.name,grammar=request.grammar,
+        evaluator='frozen pretrained Stockfish18 big NNUE; own MCTS',policy_snapshot=task['snapshot_sha256'])
+    return canonical_samples(samples),record
+
+
+def update(model,reference,optimizer,games,teacher,*,rng,steps,batch_size,device,
+           teacher_weight=1.,anchor_weight=1.,outcome_weight=.1):
+    if not games:raise ValueError('No online search samples')
+    outcome_games=[[s for s in game if s.value is not None and s.target_kind=='terminal_outcome'] for game in games]
+    outcome_games=[g for g in outcome_games if g]
+    totals=Counter()
+    totals['terminal_value_observations']=0
+    def batch(pool):return [rng.choice(rng.choice(pool)) for _ in range(batch_size)]
+    model.train();reference.eval()
+    for _ in range(steps):
+        online=batch(games)
+        ce,kl,_,logp,_=policy_loss(model,online,device)
+        with torch.no_grad():_,_,_,ref_logp,_=policy_loss(reference,online,device)
+        anchor=(ref_logp.exp()*(ref_logp-logp)).sum(1).mean()
+        teacher_batch=rng.choices(teacher,k=batch_size)
+        teacher_ce,teacher_kl,_,_,_=policy_loss(model,teacher_batch,device)
+        loss=ce+teacher_weight*teacher_ce+anchor_weight*anchor
+        outcome_loss=ce.new_zeros(())
+        if outcome_games and outcome_weight:
+            samples=batch(outcome_games)
+            _,_,predictions,_,_=policy_loss(model,samples,device)
+            targets=predictions.new_tensor([s.value for s in samples])
+            outcome_loss=(predictions-targets).square().mean()
+            loss=loss+outcome_weight*outcome_loss
+            totals['terminal_value_observations']+=len(samples)
+        if not torch.isfinite(loss):raise RuntimeError('Nonfinite online RL objective')
+        optimizer.zero_grad(set_to_none=True);loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(),2.,error_if_nonfinite=True)
+        optimizer.step()
+        for key,value in [('policy_kl',kl),('teacher_policy_kl',teacher_kl),('parent_policy_kl',anchor),('outcome_mse',outcome_loss)]:
+            totals[key]+=float(value.detach())
+        totals['updates']+=1
+    return {key:(value/steps if key not in ('updates','terminal_value_observations') else value) for key,value in totals.items()}
+
+
+def fit(args):
+    from chess_app.mcts.datasets import load_datasets,split_specs
+    from chess_app.mcts.full_game import pgn_text
+    from chess_app.mcts.learning_protocol import scoped_dataset
+    from chess_app.mcts.parallel_games import GameCollector
+    from chess_app.mcts.pretrain import load_corpus,measure
+    from chess_app.mcts.run_budget import RunBudget
+    args.output.mkdir(parents=True,exist_ok=False)
+    torch.set_num_threads(args.threads);torch.manual_seed(args.seed)
+    rng=random.Random(args.seed)
+    model,_=load_checkpoint(args.policy,device=args.device)
+    model.value_neural_weight=0.
+    reference=deepcopy(model).eval()
+    for p in reference.parameters():p.requires_grad_(False)
+    teacher,validation,_=load_corpus(args.corpus)
+    teacher,validation=canonical_samples(teacher),canonical_samples(validation)
+    document,audit=scoped_dataset(load_datasets(['Core']),args.scope,audit=True)
+    specs=split_specs(document,'train')
+    atomic_json(args.output/'configuration.json',{'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
+        'input_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.policy,args.corpus,args.nnue]},
+        'dataset':document,'opening_audit':audit,'terminal_rewards':'authoritative controller +/-1,0; cutoffs have no outcome label',
+        'objective':'MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE',
+        'frozen_backbone':'Stockfish18 big NNUE; no gradients; static values only; outcome student not used in search',
+        'scope':'Online development experiment; promotion requires separate frozen playing confirmation'})
+    optimizer=torch.optim.AdamW(model.parameters(),lr=args.learning_rate,weight_decay=1e-4)
+    save_checkpoint(args.output/'initial.pt',model)
+    baseline=measure(model,validation,device=args.device)
+    atomic_json(args.output/'baseline.json',baseline)
+    replay=[];history=[];attempts=completed=observations=updates=0;stop_reason=None
+    started=perf_counter();bad_checks=0
+    def progress(phase,**extra):
+        atomic_json(args.output/'progress.json',{'phase':phase,'variant':args.variant,'iteration':len(history),
+            'attempts':attempts,'completed':completed,'optimizer_updates':updates,
+            'terminal_value_observations':observations,'elapsed_seconds':perf_counter()-started,
+            'frozen_nnue_search_weight':1.,'rl_verified':observations>0 and updates>0,
+            'playing_strength_validated':False,**extra})
+    with RunBudget(args.seconds) as budget,GameCollector(args.workers) as collector, \
+            (args.output/'experience.jsonl').open('x') as stream,(args.output/'games.pgn').open('x') as pgn:
+        for iteration in range(1,args.rounds+1):
+            if budget.training_done:break
+            snapshot=freeze_model(model)
+            snapshot_hash=hashlib.sha256(snapshot).hexdigest()
+            progress('collecting_training_games',current_round=iteration)
+            tasks=[]
+            for index in range(args.games_per_round):
+                number=attempts+index
+                spec=specs[(number//2)%len(specs)]
+                request={'name':spec.name,'grammar':spec.grammar,'color':number%2==0,'seed':args.seed+number,
+                    'initial_fen':None,'history':()}
+                tasks.append(({'snapshot':snapshot,'snapshot_sha256':snapshot_hash,'request':request,
+                    **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','c_puct','reuse_tree')},
+                    'nnue':str(args.nnue)},budget.deadline))
+            for _,(samples,record) in collector.run_tasks(collect,tasks,budget=budget,label=f'Frozen NNUE self-play round {iteration}'):
+                attempts+=1;completed+=record['outcome']=='completed'
+                stream.write(json.dumps(record)+'\n');stream.flush()
+                pgn.write(pgn_text(record,event='Frozen NNUE online MCTS RL'));pgn.flush()
+                if samples:replay.append(samples)
+                replay=replay[-args.replay_games:]
+                progress('collecting_training_games',current_round=iteration)
+                print('GAME',attempts,record['outcome'],len(record['moves']),'plies',len(samples),'targets',flush=True)
+            if budget.training_done or not replay:break
+            progress('optimizing',current_round=iteration)
+            losses=update(model,reference,optimizer,replay,teacher,rng=rng,steps=args.updates_per_round,
+                batch_size=args.batch_size,device=args.device,teacher_weight=args.teacher_weight,
+                anchor_weight=args.anchor_weight,outcome_weight=args.outcome_weight)
+            updates+=losses['updates'];observations+=losses['terminal_value_observations']
+            measured=measure(model,validation,device=args.device)
+            row={'iteration':iteration,'attempts':attempts,'completed':completed,'elapsed_seconds':perf_counter()-started,
+                **losses,'reserved_teacher_policy_kl':measured['policy_kl']}
+            history.append(row)
+            save_checkpoint(args.output/f'iteration-{iteration:04d}.pt',model,optimizer=optimizer,
+                metadata={'frozen_nnue_sha256':hashlib.sha256(args.nnue.read_bytes()).hexdigest(),'playing_strength_validated':False})
+            atomic_json(args.output/f'iteration-{iteration:04d}.json',row)
+            bad_checks=bad_checks+1 if measured['policy_kl']>baseline['policy_kl']+args.max_teacher_regression else 0
+            progress('round_complete',latest=row,teacher_regression_bad_checks=bad_checks)
+            print('ROUND',json.dumps(row),flush=True)
+            if bad_checks>=args.patience:stop_reason='teacher_policy_regression';break
+        stop_reason=stop_reason or budget.reason
+    save_checkpoint(args.output/'final.pt',model,optimizer=optimizer)
+    with (args.output/'history.csv').open('x',newline='') as stream:
+        if history:
+            writer=csv.DictWriter(stream,fieldnames=list(history[0]));writer.writeheader();writer.writerows(history)
+    summary={'attempts':attempts,'completed':completed,'optimizer_updates':updates,
+        'terminal_value_observations':observations,'rl_verified':observations>0 and updates>0,
+        'stop_reason':stop_reason,'frozen_nnue_search_weight':1.,'playing_strength_validated':False,
+        'final_validation':measure(model,validation,device=args.device),
+        'scope':'Teacher/outcome/visit fitting diagnostics only; no claim of playing gain before frozen comparison'}
+    atomic_json(args.output/'summary.json',summary);progress('stopped',**summary)
+    return summary
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ('policy','corpus','nnue','output'):p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--variant',choices=['mcts','hybrid'],default='mcts')
+    p.add_argument('--scope',choices=['standard','core-small','core'],default='standard')
+    p.add_argument('--policy-mode',choices=['all','root','heuristic'],default='root')
+    p.add_argument('--device',default='cpu')
+    p.add_argument('--reuse-tree',action='store_true')
+    for name,default in [('threads',2),('rounds',4),('games-per-round',8),('workers',8),('simulations',128),
+        ('max-plies',768),('updates-per-round',8),('batch-size',64),('replay-games',64),('exploration-plies',12),('patience',2)]:
+        p.add_argument('--'+name,type=int,default=default)
+    for name,default in [('seconds',7200.),('game-seconds',600.),('move-seconds',0.),('nnue-scale',400.),('c-puct',1.5),
+        ('learning-rate',2e-5),('teacher-weight',1.),('anchor-weight',1.),('outcome-weight',.1),('max-teacher-regression',.05)]:
+        p.add_argument('--'+name,type=float,default=default)
+    p.add_argument('--seed',type=int,default=2308000000)
+    args=p.parse_args(argv)
+    if min(args.rounds,args.games_per_round,args.workers,args.simulations,args.max_plies,args.updates_per_round,
+        args.batch_size,args.replay_games,args.patience,args.threads,args.seconds,args.game_seconds,args.nnue_scale,args.learning_rate)<=0:
+        p.error('Counts and budgets must be positive')
+    if min(args.move_seconds,args.exploration_plies,args.teacher_weight,args.anchor_weight,args.outcome_weight,args.max_teacher_regression)<0:
+        p.error('Loss weights and optional budgets must be nonnegative')
+    fit(args)
+    return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

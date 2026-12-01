@@ -255,6 +255,11 @@ def test_research_dashboard_aggregates_separate_iterations(tmp_path):
     data=read_progress(tmp_path)
     assert [r["variant"] for r in data["fits"]]==["mcts-research-a/candidate","mcts-research-b/candidate"]
     assert set(data["audit"])=={"mcts-research-a","mcts-research-b"}
+    conversion=tmp_path/"mcts-research-a/convert-example"
+    conversion.mkdir()
+    (conversion/"progress.json").write_text('{"label":"frozen","games":2,"planned_games":2,"pair_interval":{"mean":1.0},"adequate":true}')
+    data=read_progress(tmp_path)
+    assert data["screens"]["mcts-research-a/convert-example"]["cells"][0]["pair_interval"]["mean"]==1.
 
 
 def test_ordinary_policy_role_normalization_is_explicit_and_preserves_real_rule_owner():

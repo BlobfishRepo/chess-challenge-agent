@@ -218,3 +218,25 @@ Policy RL should use our MCTS visit targets with teacher replay and a frozen
 parent-policy anchor to limit forgetting. Frozen NNUE receives no optimizer
 updates. Learning must be established by frozen candidate-versus-parent playing
 comparisons and separate ordinary/Core controls, beyond fitting teacher targets.
+
+`frozen_rl.py` implements the bounded experimental objective:
+
+```
+L = CE(MCTS visits, policy)
+  + teacher_weight * CE(teacher policy, policy)
+  + anchor_weight * KL(frozen initial policy || policy)
+  + outcome_weight * MSE(auxiliary student value, actual terminal outcome)
+```
+
+Its initial coefficients are experiments, not a validated recipe. Online games
+use our MCTS with frozen NNUE leaves and actual RM transitions. An unfinished
+game supplies visit targets but no terminal value label. The separate auxiliary
+head receives actual outcomes; it has zero search influence until independent
+evaluation supports deployment. The frozen NNUE is never in the optimizer.
+
+Each round freezes one policy snapshot across eight worker games, drains the
+round, then updates the policy. Teacher-regression patience stops damaging fits;
+a separate frozen playing comparison decides whether skill improved. New runs
+save JSON/CSV diagnostics, actual trajectories, PGNs and optimizer checkpoints.
+Optional tree reuse matches complete controller snapshots and histories, and
+counts only new visits in training targets. It is disabled by default.
