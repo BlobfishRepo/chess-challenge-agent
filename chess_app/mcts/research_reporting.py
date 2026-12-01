@@ -103,7 +103,7 @@ target.append(svg)}}
 async function update(){try{const d=await(await fetch('/data.json',{cache:'no-store'})).json();
 document.getElementById('root').textContent=d.root;
 document.getElementById('status').textContent=d.scope+' Updated '+new Date().toLocaleTimeString();
-table('active',['Variant','Phase','Completed / attempted games','Updates / teacher positions','Teacher policy KL'],d.active_fits.map(r=>[r.variant,r.phase,r.attempts==null?'':(r.completed??0)+' / '+r.attempts,r.step,r.teacher_policy_kl??r.latest?.reserved_teacher_policy_kl]));
+table('active',['Variant','Phase','Completed / attempted games','Updates / teacher positions','Teacher policy KL','Unique terminal actor positions','Active terminal actor optimizer samples'],d.active_fits.map(r=>[r.variant,r.phase,r.attempts==null?'':(r.completed??0)+' / '+r.attempts,r.step,r.teacher_policy_kl??r.latest?.reserved_teacher_policy_kl,r.terminal_policy_label_positions,r.active_terminal_policy_observations]));
 teacherplots(d.policy_histories??[]);
 table('fits',['Variant','Selected update','Game-disjoint MSE','Saved calibration MSE','Teacher policy KL'],d.fits.map(r=>[r.variant,r.best_step,r.validation?.all?.value_mse,r.calibration_diagnostic?.all?.value_mse,r.teacher_validation?.policy_kl]));
 const rows=[];for(const [screen,data] of Object.entries(d.screens)){for(const r of data.cells??[])rows.push([screen+' '+(data.completed_tasks??0)+'/'+(data.planned_tasks??0),r.candidate,r.challenge,r.opponent,r.games,r.pair_interval?.mean,(r.attempt_score_lower==null?'—':number(r.attempt_score_lower)+' to '+number(r.attempt_score_upper)),(r.pair_interval?.low==null?'—':number(r.pair_interval.low)+' to '+number(r.pair_interval.high)),r.adequate?'complete':'pending / unresolved'])}
@@ -299,6 +299,20 @@ def export_online(root,output):
             fig.suptitle('Frozen NNUE online RL diagnostics; frozen playing comparisons decide skill')
             for suffix in ('png','svg','pdf'):fig.savefig(output/f'online_learning.{suffix}',dpi=180)
             plt.close(fig)
+            if any(row.get('terminal_policy_observations',0)>0 for row in rows):
+                fig,axes=plt.subplots(2,2,figsize=(12,8),layout='constrained')
+                for name in sorted({row['run'] for row in rows}):
+                    history=[row for row in rows if row['run']==name]
+                    hours=[row['elapsed_seconds']/3600 for row in history]
+                    for axis,key,title in zip(axes.flat,
+                        ['terminal_policy_label_positions','active_terminal_policy_observations','actor_ratio_mean','actor_clipped_fraction'],
+                        ['Collected terminal actor positions (cumulative)','Active actor optimizer samples (per round; includes resampling)',
+                         'Mean behavior importance ratio (per round)','Clipped actor sample fraction (per round)']):
+                        axis.plot(hours,[row.get(key) for row in history],marker='o',label=name)
+                        axis.set_title(title);axis.set_xlabel('Active training hours');axis.legend(fontsize=8)
+                fig.suptitle('Direct terminal-return policy update diagnostics; not playing strength')
+                for suffix in ('png','svg','pdf'):fig.savefig(output/f'terminal_actor.{suffix}',dpi=180)
+                plt.close(fig)
         matches=[]
         for path in sorted(root.glob('screen*/summary.json')):
             configuration=path.parent/'configuration.json'

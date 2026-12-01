@@ -233,6 +233,8 @@ def fit(args):
             active_policy_outcomes+=losses['active_terminal_policy_observations']
             measured=measure(model,validation,device=args.device)
             row={'iteration':iteration,'attempts':attempts,'completed':completed,'elapsed_seconds':perf_counter()-started,
+                'terminal_policy_label_positions':actor_label_positions,
+                'collected_terminal_positions':terminal_positions,'collected_policy_positions':policy_positions,
                 **losses,'reserved_teacher_policy_kl':measured['policy_kl']}
             history.append(row)
             save_checkpoint(args.output/f'iteration-{iteration:04d}.pt',model,optimizer=optimizer,
