@@ -558,3 +558,24 @@ trusting an unstable static checked-position value. A three-simulation poisoned
 capture fixture verifies that the extension changes the choice without invoking
 alpha-beta, and a checked-root test retains actual RM history and proof status.
 Root simulation counts remain fixed; extra expansions are logged separately.
+
+Completed tactical screens did not translate proxy improvements into a clear
+Stockfish gain. Job 1544506 lost all eight games in both the 128-node/0.02-second
+full-width and quiescence profiles. Hybrid root-guidance job 1544365 scored one
+win/one draw/six losses with weight zero; weight 0.5 produced six losses/one
+draw/one cutoff. Job 1544651 returned, at 1,024 MCTS simulations, seven losses/
+one draw for check extension with NNUE scale 400; one win/seven losses for check
+extension with scale 100; and one win/one draw/six losses without extension at
+scale 100. All used the same 1,000-node Stockfish opponent. These small adaptive
+results justify neither promoting check extension nor claiming Stockfish-level
+play. The legacy full-Core jobs remain held pending a better policy recipe.
+
+The next policy experiment expands stronger teacher rollouts rather than
+changing a decoder that the diagnostics found unsaturated. It excludes all
+previous teacher boards and mirrors from a fresh episode holdout, freezes the
+unused value head during policy-only distillation, and monitors retention on
+the older reserved teacher set. Online follow-up can restrict updates to heads
+or rule-context encoders and isolate auxiliary outcome gradients. Actual
+terminal outcomes remain the only RL value labels; the frozen pretrained NNUE
+continues to supply deployed board values. No strength claim follows from a
+lower supervised loss.

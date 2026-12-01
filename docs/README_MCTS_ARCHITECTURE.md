@@ -394,3 +394,25 @@ Extension stops at a nonchecked leaf, a terminal, the depth cap or the move
 deadline. It invokes no alpha-beta routine and counts additional expansions
 separately from root simulations. Controller clones keep complete RM history.
 The default remains disabled while frozen games measure the change.
+
+## Policy retention and stronger teacher rollouts
+
+`teacher_rollout generate` collects ordinary-chess Stockfish self-play labels
+with eight independent workers, top-four MultiPV and saved complete histories.
+Whole episodes receive a split. Clock-independent board/mirror groups occur
+only once, and all boards in an earlier supplied teacher manifest are excluded
+so a previously trained checkpoint cannot contaminate the new holdout.
+The target is a teacher search estimate, not an RL game reward.
+
+`teacher_rollout fit` trains the policy with cross entropy only. Its auxiliary
+value head stays frozen. Checkpoint selection uses new reserved policy KL,
+subject to an explicit regression bound on the old reserved teacher corpus.
+Only later frozen playing matches can justify using the resulting policy.
+
+Online `frozen_rl` additionally accepts `--trainable heads` or `context`.
+The latter updates grammar/context encoders and output heads while retaining
+board, spatial-move and shared features. `--value-head-only-grad` detaches the
+auxiliary critic's input features for terminal-outcome regression. Policy visit
+and teacher losses still update the selected policy parameters. This prevents
+an unused critic from changing the policy encoder through its value loss.
+These options change optimization scope; they do not establish a playing gain.

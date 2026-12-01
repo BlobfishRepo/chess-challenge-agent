@@ -43,6 +43,20 @@ def training_request(index,specs,seed,ordinary_fraction=1/3):
             'initial_fen':None,'history':()}
 
 
+def configure_trainable(model,mode):
+    if mode not in ('all','heads','context'):raise ValueError('Unknown trainable scope')
+    if mode!='all' and not hasattr(model,'move_head'):raise ValueError('Restricted training needs a residual move head')
+    prefixes=('move_head.','value.')+ (('embedding.','grammar.','context.') if mode=='context' else ())
+    for name,parameter in model.named_parameters():parameter.requires_grad_(mode=='all' or name.startswith(prefixes))
+
+
+def outcome_predictions(model,samples,device,head_only=False):
+    if not head_only:return policy_loss(model,samples,device)[2]
+    hook=model.value.register_forward_pre_hook(lambda module,inputs:(inputs[0].detach(),))
+    try:return policy_loss(model,samples,device)[2]
+    finally:hook.remove()
+
+
 def collect(task,deadline):
     from chess_app.mcts import parallel_games
     from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator,prior_options
@@ -72,7 +86,7 @@ def collect(task,deadline):
 
 
 def update(model,reference,optimizer,games,teacher,*,rng,steps,batch_size,device,
-           teacher_weight=1.,anchor_weight=1.,outcome_weight=.1):
+           teacher_weight=1.,anchor_weight=1.,outcome_weight=.1,value_head_only_grad=False):
     if not games:raise ValueError('No online search samples')
     outcome_games=[[s for s in game if s.value is not None and s.target_kind=='terminal_outcome'] for game in games]
     outcome_games=[g for g in outcome_games if g]
@@ -91,7 +105,7 @@ def update(model,reference,optimizer,games,teacher,*,rng,steps,batch_size,device
         outcome_loss=ce.new_zeros(())
         if outcome_games and outcome_weight:
             samples=batch(outcome_games)
-            _,_,predictions,_,_=policy_loss(model,samples,device)
+            predictions=outcome_predictions(model,samples,device,value_head_only_grad)
             targets=predictions.new_tensor([s.value for s in samples])
             outcome_loss=(predictions-targets).square().mean()
             loss=loss+outcome_weight*outcome_loss
@@ -120,6 +134,7 @@ def fit(args):
     model.value_neural_weight=0.
     reference=deepcopy(model).eval()
     for p in reference.parameters():p.requires_grad_(False)
+    configure_trainable(model,args.trainable)
     teacher,validation,_=load_corpus(args.corpus)
     teacher,validation=canonical_samples(teacher),canonical_samples(validation)
     document,audit=scoped_dataset(load_datasets(['Core']),args.scope,audit=True)
@@ -130,8 +145,11 @@ def fit(args):
         'dataset':document,'opening_audit':audit,'terminal_rewards':'authoritative controller +/-1,0; cutoffs have no outcome label',
         'objective':'MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE',
         'frozen_backbone':'Stockfish18 big NNUE; no gradients; static values only; outcome student not used in search',
+        'trainable_parameters':sum(p.numel() for p in model.parameters() if p.requires_grad),
+        'total_parameters':sum(p.numel() for p in model.parameters()),
+        'outcome_gradient_scope':'auxiliary head only' if args.value_head_only_grad else 'all trainable policy/value parameters',
         'scope':'Online development experiment; promotion requires separate frozen playing confirmation'})
-    optimizer=torch.optim.AdamW(model.parameters(),lr=args.learning_rate,weight_decay=1e-4)
+    optimizer=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=args.learning_rate,weight_decay=1e-4)
     save_checkpoint(args.output/'initial.pt',model)
     baseline=measure(model,validation,device=args.device)
     atomic_json(args.output/'baseline.json',baseline)
@@ -175,7 +193,8 @@ def fit(args):
             progress('optimizing',current_round=iteration)
             losses=update(model,reference,optimizer,replay,teacher,rng=rng,steps=args.updates_per_round,
                 batch_size=args.batch_size,device=args.device,teacher_weight=args.teacher_weight,
-                anchor_weight=args.anchor_weight,outcome_weight=args.outcome_weight)
+                anchor_weight=args.anchor_weight,outcome_weight=args.outcome_weight,
+                value_head_only_grad=args.value_head_only_grad)
             updates+=losses['updates'];observations+=losses['terminal_value_observations']
             measured=measure(model,validation,device=args.device)
             row={'iteration':iteration,'attempts':attempts,'completed':completed,'elapsed_seconds':perf_counter()-started,
@@ -213,6 +232,8 @@ def main(argv=None):
     p.add_argument('--variant',choices=['mcts','hybrid'],default='mcts')
     p.add_argument('--scope',choices=['standard','core-small','core'],default='standard')
     p.add_argument('--policy-mode',choices=['all','root','heuristic'],default='root')
+    p.add_argument('--trainable',choices=['all','heads','context'],default='all')
+    p.add_argument('--value-head-only-grad',action='store_true')
     p.add_argument('--device',default='cpu')
     p.add_argument('--reuse-tree',action='store_true')
     p.add_argument('--solve-tree',action='store_true')

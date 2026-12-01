@@ -6,7 +6,7 @@ import torch
 import pytest
 
 from chess_app.core import ChessGame
-from chess_app.mcts.frozen_rl import canonical_samples,update,training_request
+from chess_app.mcts.frozen_rl import canonical_samples,update,training_request,configure_trainable,outcome_predictions
 from chess_app.mcts.knowledge import knowledge_inputs
 from chess_app.mcts.network import EngineKnowledgePolicyValueNet,enable_learned_value,with_value_blend
 from chess_app.mcts.train import Sample
@@ -48,6 +48,30 @@ def test_online_gradient_updates_policy_with_terminal_labels_and_frozen_anchor()
     assert model.value_neural_weight==0. # Auxiliary student never silently enters search.
     report=update(model,reference,optimizer,[[samples[2]]],samples[:2],rng=random.Random(2),steps=1,batch_size=2,device='cpu')
     assert report['terminal_value_observations']==0 and report['outcome_mse']==0
+
+
+def test_context_training_preserves_board_and_shared_features_while_learning_outputs():
+    model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
+    reference=deepcopy(model).eval();before={key:value.clone() for key,value in model.state_dict().items()}
+    configure_trainable(model,'context')
+    optimizer=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=1e-3)
+    samples=canonical_samples([sample(1.),sample(-1.)])
+    report=update(model,reference,optimizer,[samples],samples,rng=random.Random(2),steps=2,
+        batch_size=2,device='cpu',value_head_only_grad=True)
+    assert report['terminal_value_observations']==4
+    for key,value in model.state_dict().items():
+        if key.startswith(('board.','move_board.','shared.','squares.')):assert torch.equal(before[key],value)
+    assert any(not torch.equal(before[key],value) for key,value in model.state_dict().items() if key.startswith('move_head.'))
+
+
+def test_auxiliary_outcome_gradient_can_be_isolated_from_policy_encoders():
+    model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
+    with torch.no_grad():model.value[-1].weight.normal_(std=.1)
+    values=outcome_predictions(model,canonical_samples([sample()]),'cpu',head_only=True)
+    (values-1).square().mean().backward()
+    assert all(p.grad is None for name,p in model.named_parameters() if not name.startswith('value.'))
+    assert any(p.grad is not None and p.grad.abs().sum()>0 for p in model.value.parameters())
+    assert not model.value._forward_pre_hooks
 
 
 def test_requests_use_registered_grammar_and_balance_both_colors_for_all_conditions():
