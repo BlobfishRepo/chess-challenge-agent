@@ -193,7 +193,7 @@ def main(argv=None):
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--candidates",nargs="+",default=["foundation","anchored_heads","sparse_mixed"])
     parser.add_argument("--opponents",nargs="+",default=["parent","heuristic"])
-    parser.add_argument("--scope",choices=["standard","core-small"],default="standard")
+    parser.add_argument("--scope",choices=["standard","core-small","core"],default="standard")
     parser.add_argument("--variant",choices=["mcts","hybrid"],default="mcts")
     parser.add_argument("--pairs",type=int,default=8)
     parser.add_argument("--workers",type=int,default=8)

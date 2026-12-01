@@ -429,3 +429,23 @@ limiting disabled, one thread, 16 MB hash and an explicit fixed node budget.
 The actual engine ID/settings and executable hash are recorded. This opponent
 is distinct from the search-disabled NNUE leaf helper. A fixed-node Stockfish
 result is neither a human Elo estimate nor a claim about unrestricted Stockfish.
+
+Full-Core opening audit on the current registry retained all 50 training
+conditions, nine validation conditions and ten untouched test conditions. Only
+validation CH000189 was quarantined for a proved opening loss. This is a
+bounded opening check, not a proof that every remaining condition is winnable.
+`research_matches --scope core` evaluates that full eligible validation scope.
+Core entries are constraint definitions driving new episodes, not a collection
+of expert chess moves. Stockfish teacher positions are a separate corpus.
+
+The value-only control 1544344 fixes policy weights, MCTS settings, openings and
+color-pair seeds, then compares frozen NNUE leaves with heuristic leaves over
+eight pairs. This separates the pretrained evaluator's effect from a neural
+policy or search-code change. Stockfish screens 1544338/1544339 compare initial
+and post-RL policies at 256 MCTS simulations against 1,000-node Stockfish 18,
+two pairs per policy and variant. These are explicit limited-budget checks.
+
+Syzygy advice conservatively skips a position when its current reversible-move
+clock plus rounded DTZ approaches the 50-move boundary. Placement-only WDL
+assumes a fresh zeroing clock. Actual controller history/terminals still govern;
+tablebase estimates never become MCTS proofs.

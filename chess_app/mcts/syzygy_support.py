@@ -71,6 +71,9 @@ def position_value(tablebase,board):
     try:
         wdl=tablebase.probe_wdl(board);dtz=tablebase.probe_dtz(board)
     except chess.syzygy.MissingTableError:return None
+    # WDL assumes a fresh zeroing clock; rounded DTZ can be off by one. Skip
+    # advice near that boundary instead of treating placement alone as enough.
+    if abs(wdl)==2 and board.halfmove_clock+abs(dtz)+1>=100:return None
     return 0. if abs(wdl)<2 else (1. if wdl>0 else -1.)*(.98-.0005*min(abs(dtz),200))
 
 

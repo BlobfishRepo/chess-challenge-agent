@@ -7,7 +7,7 @@ import chess
 import pytest
 
 from chess_app.core import ChessGame
-from chess_app.mcts.syzygy_support import advice,EndgameEvaluator,download
+from chess_app.mcts.syzygy_support import advice,EndgameEvaluator,download,position_value
 
 
 class WinningWhite:
@@ -23,6 +23,14 @@ def test_mating_move_and_actor_perspective_and_board_isolation():
     for move in best:
         board.push_uci(move);assert board.is_checkmate();board.pop()
     assert board.fen()==before and not board.move_stack
+
+
+def test_placement_win_skips_advice_when_clock_and_rounded_dtz_are_near_rule_boundary():
+    board=chess.Board('7k/8/5KQ1/8/8/8/8/8 w - - 89 1')
+    assert position_value(WinningWhite(),board) is None
+    assert advice(WinningWhite(),board,tuple(m.uci() for m in board.legal_moves)) is None
+    board.halfmove_clock=0
+    assert position_value(WinningWhite(),board)>0
 
 
 def test_actual_fivefold_repetition_draw_overrides_placement_only_tablebase_loss():

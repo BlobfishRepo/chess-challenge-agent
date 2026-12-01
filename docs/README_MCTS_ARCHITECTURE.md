@@ -13,9 +13,10 @@ flowchart LR
   A --> P[Neural corrections to heuristic move priors]
   A --> V[Position value evaluator]
   P --> M[PUCT Monte Carlo tree search]
-  V --> M
-  M --> T[Optional bounded alpha-beta leaf refinement]
-  T --> C[Selected legal move]
+  V --> T[Optional bounded alpha-beta leaf refinement]
+  T --> M
+  RM -->|Actual terminal returns| M
+  M --> C[Selected legal move]
   C --> RM
 ```
 
@@ -277,3 +278,9 @@ This is a separate searching executable, used only as an opponent. It does not
 provide the agent's moves. The experiment records its identity, node budget and
 binary hash; results against a restricted budget are not unrestricted
 Stockfish equivalence or a human Elo rating.
+
+The complete Core audit keeps all 50 registered training rules. One validation
+rule, CH000189, has a proved opening loss and is quarantined from the derived
+playing schedule; nine validation and ten untouched test rules remain. This
+opening check does not prove general solvability. Small-Core pilots use three
+training rules and two separate validation rules before a full-Core experiment.
