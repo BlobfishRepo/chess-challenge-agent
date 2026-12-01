@@ -271,6 +271,10 @@ def main(argv=None):
                 mode_label=f'{label} [AB mode {ab_mode}]' if args.ab_modes is not None else label
                 candidates.append((mode_label,str(policy),str(value) if value else None,weight,policy_mode,nnue_weight,ab_mode))
     atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
+        'source_sha256':{name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+            for name in ('research_matches.py','search.py','tactical.py','frozen_nnue.py','syzygy_support.py',
+                         'network.py','validation.py','state.py','knowledge.py','ladder.py')},
+        'conditions':[{'name':spec.name,'grammar':spec.text} for spec in specs],
         "checkpoint_hashes":hashes,"scope":"Frozen adaptive development screen; not promotion, Elo or final Core test"})
     records=[]
     summary={"completed_tasks":0,"planned_tasks":0,"cells":[],

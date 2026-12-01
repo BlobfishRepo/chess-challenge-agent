@@ -59,6 +59,16 @@ def test_quiescence_mode_is_logged_separately_from_full_width_depths():
     result=agent.search(ChessGame())
     assert result.diagnostics['ab_quiescence_calls']>0 and result.diagnostics['ab_quiescence_fully_quiet']>0
     assert result.diagnostics['ab_completed_depth_1']==result.diagnostics['ab_completed_depth_2plus']==0
+    from chess_app.mcts.validation import evaluate_matches
+    from chess_app.rl.challenges import ChallengeSpec
+    config=agent.config
+    match=evaluate_matches(lambda seed:MCTSAgent(config,Constant()),
+        (ChallengeSpec('standard','CHALLENGE()'),),
+        opponent_factory=lambda seed:MCTSAgent(config,Constant()),games=2,
+        max_plies=1,opening_plies=0,max_seconds=10,verbose=False)
+    counters=match['summary']['search_statistics']['candidate']['diagnostics']
+    assert counters['ab_quiescence_calls']>0
+    assert counters['ab_quiescence_calls']==sum(row['search_statistics']['candidate'].get('diagnostics',{}).get('ab_quiescence_calls',0) for row in match['episodes'])
 
 
 def test_checked_frontier_can_finish_a_deeper_iteration_and_rm_capture_terminal_is_authoritative():

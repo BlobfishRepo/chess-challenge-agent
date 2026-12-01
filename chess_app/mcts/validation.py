@@ -91,6 +91,9 @@ def summarize_search(records):
         totals = {key: sum(row[key] for row in rows) for key in ("decisions", "simulations", "seconds")}
         result[actor] = totals | {"simulations_per_decision": totals["simulations"] / totals["decisions"] if totals["decisions"] else None,
             "simulations_per_second": totals["simulations"] / totals["seconds"] if totals["seconds"] else None}
+        counters=Counter()
+        for row in rows:counters.update(row.get('diagnostics',{}))
+        result[actor]['diagnostics']=dict(counters)
     return result
 
 
@@ -158,6 +161,12 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
                 measured["seconds"] += perf_counter() - search_started
                 measured["decisions"] += 1
                 measured["simulations"] += player.last_result.simulations if isinstance(player, MCTSAgent) else 0
+                if isinstance(player,MCTSAgent):
+                    counters=Counter(measured.get('diagnostics',{}))
+                    counters.update({key:value for key,value in player.last_result.diagnostics.items()
+                        if key.startswith('ab_') or key in ('check_extension_expansions',
+                            'neutralized_checked_initial_values','nnue_prior_evaluations','tablebase_hits','solver_root_proof')})
+                    measured['diagnostics']=dict(counters)
                 allowed = {item.uci() for item in game.compliant_moves()}
                 if move not in allowed:
                     raise ValueError(f"move {move} is outside the allowed moves")
