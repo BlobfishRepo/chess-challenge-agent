@@ -104,7 +104,7 @@ def generate(args):
         blocked = len(seen)
     with RunBudget(args.seconds) as budget, GameCollector(args.workers) as collector:
         episode = 0
-        while len(samples) < args.positions and not budget.training_done:
+        while (len(samples) < args.positions or set(splits) != {'train', 'validation'}) and not budget.training_done:
             tasks = [({**vars(args), 'engine': str(args.engine.resolve()), 'episode': episode + i},
                       budget.deadline) for i in range(args.workers)]
             for i, rows in collector.run_tasks(rollout, tasks, budget=budget, label='Teacher episodes'):
@@ -127,6 +127,8 @@ def generate(args):
         'split': 'Whole episodes; global board/mirror deduplication; all earlier corpus boards excluded',
         'value_target': 'Supervised Stockfish WDL estimate; not terminal RL outcome',
         'rl_verified': False, 'playing_strength_validated': False, 'stop_reason': reason,
+        'source_sha256': {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                          for name in ('teacher_rollout.py','engine_teacher.py','knowledge.py','state.py')},
         'seconds': perf_counter() - started}
     save_corpus(args.output / 'teacher.npz', samples, splits, report)
     atomic_json(args.output / 'teacher-manifest.json', {**report, 'positions_index': index})
@@ -156,10 +158,13 @@ def fit(args):
         'arguments': {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
         'input_sha256': {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in [args.corpus, args.policy, *([args.retention_corpus] if args.retention_corpus else [])]},
+        'source_sha256': {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                          for name in ('teacher_rollout.py','network.py','train.py','research_cycle.py')},
         'baseline_validation': baseline, 'retention_baseline': retention_baseline,
         'objective': 'Policy cross entropy only; value head frozen; no outcome regression',
         'selection': 'Lowest reserved policy KL, subject to earlier teacher retention bound'})
     history, updates = [], 0
+    patience_stop = False
     started = perf_counter()
     with RunBudget(args.seconds) as budget:
         for epoch in range(1, args.epochs + 1):
@@ -186,9 +191,10 @@ def fit(args):
             atomic_json(args.output / 'history.json', history)
             atomic_json(args.output / 'progress.json', {'phase': 'teacher_policy_fit', **row})
             print('POLICY', json.dumps(row), flush=True)
-            if budget.training_done or epoch - best_epoch >= args.patience:
+            patience_stop = epoch - best_epoch >= args.patience
+            if budget.training_done or patience_stop:
                 break
-        reason = budget.reason
+        reason = budget.reason if budget.training_done else 'validation_patience' if patience_stop else 'round_budget'
     save_checkpoint(args.output / 'last.pt', model)
     model.load_state_dict(best)
     save_checkpoint(args.output / 'policy.pt', model, metadata={'phase': 'teacher_policy_distillation',

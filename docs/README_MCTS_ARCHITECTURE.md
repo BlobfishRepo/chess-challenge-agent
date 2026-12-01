@@ -21,12 +21,18 @@ refinement. Stockfish search is disabled in the leaf-evaluation helper.
 | Constraint legality and outcomes | Authoritative symbolic reward machines and full game history |
 | Optional ordinary endgame advice | Verified frozen 3/4-piece Syzygy tables; all nonempty challenge grammars skip this filter |
 
+The clearest component result is a matched-value control: identical policy
+and MCTS settings with frozen NNUE leaves beat heuristic leaves by 11 wins,
+one loss and four draws over 16 games. This is useful external pretrained
+capability; its eight-pair uncertainty interval remains wide.
+
 The ordinary MCTS RL pilot completed 32 games and 64 updates. Its frozen
 screen scored seven wins/one draw against heuristic MCTS, and two wins/three
-losses/three draws against its own initial policy. That does not establish an
-RL policy gain. Hybrid's parent screen returned four wins/one loss/two draws/
-one cutoff; its planned-attempt points lie between 62.5% and 75%, with the
-cutoff unresolved. Fresh confirmation and broader Core measurements follow.
+losses/three draws against its own initial policy. Hybrid's initially positive
+parent screen did not replicate: fresh confirmation returned seven wins,
+eight losses and one draw. Neither variant has established an RL policy gain.
+The supervised policy remains the reference while stronger teacher training
+and bounded full-Core context-learning diagnostics are measured.
 
 On the same four mirrored winning endgame cases, the corrected search with
 mate-aware policy converted six of eight games; optional tablebase advice
@@ -35,6 +41,12 @@ adaptive study suite. Parent FPU converted two of eight and is not adopted.
 
 These experiments create new output directories and preserve previous runs.
 Production training defaults remain available independently of this candidate.
+
+Against a separate Stockfish 18 opponent restricted to 1,000 nodes per move,
+the early 256-simulation candidates lost every game in their four-game cells.
+Larger search and tactical screens have not closed that gap. This architecture
+is a supported research direction, not a near-Stockfish model or a reason to
+launch an unmonitored multi-day run.
 
 ## Playing path
 

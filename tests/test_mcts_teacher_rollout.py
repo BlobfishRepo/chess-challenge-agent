@@ -11,7 +11,7 @@ from chess_app.core import ChessGame
 from chess_app.mcts.engine_teacher import engine_targets
 from chess_app.mcts.network import EngineKnowledgePolicyValueNet, load_checkpoint, save_checkpoint
 from chess_app.mcts.pretrain import save_corpus
-from chess_app.mcts.teacher_rollout import fit, mirror_group, retain_episode, rollout
+from chess_app.mcts.teacher_rollout import fit, generate, mirror_group, retain_episode, rollout
 
 
 class Engine:
@@ -71,3 +71,26 @@ def test_policy_only_fit_preserves_value_weights_and_records_unproven_strength(t
     assert (args.output/'policy.pt').exists()
     assert json.loads((args.output/'configuration.json').read_text())['objective'].startswith('Policy cross entropy only')
     with pytest.raises(FileExistsError):fit(args)
+
+
+def test_generation_round_trip_is_episode_disjoint_and_preserves_prior_boards(tmp_path,monkeypatch):
+    monkeypatch.setattr(chess.engine.SimpleEngine,'popen_uci',lambda path:Engine())
+    engine=tmp_path/'engine';engine.write_bytes(b'fixture')
+    manifest=tmp_path/'prior.json'
+    prior=ChessGame();prior.submit_move('e2e4')
+    manifest.write_text(json.dumps({'positions_index':[{'split':'train',
+        'initial_fen':chess.STARTING_FEN,'history':['e2e4']}]}))
+    args=SimpleNamespace(output=tmp_path/'generated',engine=engine,workers=1,positions=12,
+        minimum_positions=6,reserve_manifest=manifest,seconds=30.,seed=3,nodes=1234,
+        play_nodes=100,top_k=4,stride=2,opening_plies=4,max_plies=10,temperature_cp=50.,position_seconds=1.)
+    report=generate(args)
+    from chess_app.mcts.pretrain import load_corpus
+    train,val,_=load_corpus(args.output/'teacher.npz')
+    assert train and val and len(train)+len(val)==report['positions']
+    rows=json.loads((args.output/'teacher-manifest.json').read_text())['positions_index']
+    train_ids={r['episode'] for r in rows if r['split']=='train'}
+    val_ids={r['episode'] for r in rows if r['split']=='validation'}
+    assert not train_ids & val_ids
+    assert len({r['board_group'] for r in rows})==len(rows)
+    assert mirror_group(prior.board) not in {r['board_group'] for r in rows}
+    assert report['blocked_prior_corpus_boards']==1 and report['rl_verified'] is False

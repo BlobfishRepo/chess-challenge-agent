@@ -137,3 +137,32 @@ python -B -m chess_app.mcts.research_reporting --teacher \
 
 This writes CSV, PNG, SVG, PDF and input-hash provenance. Teacher agreement and
 KL are supervised diagnostics; they must not be read as chess playing scores.
+
+Snapshot `v21` (`a398edf`) adds ordinary policy comparisons, job **1544672**:
+both starting and distilled policies face Stockfish with identical budgets,
+then the distilled policy faces its own starting policy with identical NNUE
+access. Each variant uses eight color pairs per comparison. Logs are in
+`v21/policy-screen-job.log`; progress is in its `screen-teacher-*` directories.
+
+The two held legacy jobs **1544359/1544360 were cancelled** after their weak
+recipe was not promoted. Their plans and artifacts remain intact. Replacement
+bounded Core diagnostics are jobs **1544673** (MCTS) and **1544675** (hybrid),
+using source `a398edf`. These diagnostic jobs do not automatically promote a
+model or launch the earlier 72-hour allocations.
+
+Each requests 152 training attempts: 19 rounds of eight games, 128 simulations,
+eight workers, one-third ordinary chess, and all 50 Core training rules in both
+challenged colours. Restricted context/head updates use learning rate 1e-4,
+eight optimizer updates per round, teacher CE weight 1, initial-policy KL weight
+0.25 and auxiliary terminal-outcome MSE weight 0.1. Auxiliary outcome gradients
+are isolated to the head. The model's board/shared/spatial features and the
+external NNUE stay frozen. A per-variant 3,600-second training budget can end
+before the requested coverage, so **read `coverage.json` rather than assuming
+152 games or full coverage occurred**.
+
+Outputs are `v21/online-full-core-{mcts,hybrid}` and `screen-full-core-*`.
+The latter cover nine retained Core validation rules plus ordinary chess,
+against the starting policy and heuristic opponent; the first pass has only
+one colour pair per condition/opponent. One known forced-opening-loss validation
+rule is quarantined. All ten canonical test rules stay outside optimization.
+Read complete outcomes and unresolved-game bounds before interpreting scores.
