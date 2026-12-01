@@ -21,11 +21,25 @@ def read_progress(root):
             "fits":[dict(row,variant=name+"/"+row["variant"]) for name,data in children for row in data["fits"]],
             "active_fits":[dict(row,variant=name+"/"+row.get("variant","pending"))
                 for name,data in children for row in data["active_fits"]],
+            "policy_histories":[dict(row,variant=name+"/"+row['variant'])
+                for name,data in children for row in data.get('policy_histories',[])],
             "screens":{name+"/"+screen:value for name,data in children for screen,value in data["screens"].items()},
             "scope":"All research iterations; adaptive development, no automatic promotion or Elo claim."}
     teacher=read(root/"focused-teacher/progress.json",{})
     children=read(root/"value-distillation/progress.json",{})
     distillation=read(root/"value-distillation/fit/progress.json",{})
+    teacher_runs=[]
+    for directory in ('teacher','distilled'):
+        data=read(root/directory/'progress.json',{})
+        if data:
+            teacher_runs.append(dict(data,variant=directory+' (supervised)',
+                step=data.get('optimizer_updates',data.get('positions')),
+                teacher_policy_kl=data.get('validation',data.get('final_validation',{})).get('policy_kl')))
+    policy_histories=[]
+    for path in sorted(root.glob('distill*/history.json')):
+        history=read(path,[])
+        if history and 'validation' in history[0]:
+            policy_histories.append({'variant':path.parent.name,'history':history})
     def screen(path):
         data=read(path,{})
         pairs=read(path.parent/'configuration.json',{}).get('arguments',{}).get('pairs')
@@ -44,7 +58,8 @@ def read_progress(root):
             ([{"variant":"focused_teacher (supervised)","step":teacher.get("new_engine_positions",teacher.get("positions"))}] if teacher else [])+
             ([{"variant":"child value data (supervised)","step":children.get("positions")}] if children else [])+
             ([{"variant":"king-relative NNUE (supervised)","step":distillation.get("step",distillation.get("optimizer_updates")),
-               "reserved_value_mse":distillation.get("validation_mse")}] if distillation else []),
+               "reserved_value_mse":distillation.get("validation_mse")}] if distillation else [])+teacher_runs,
+        'policy_histories':policy_histories,
         "screens":{**{p.parent.name:screen(p) for p in sorted(root.glob("screen*/progress.json"))},
             **{p.parent.name:{"completed_tasks":read(p,{}).get("games",0),
                 "planned_tasks":read(p,{}).get("planned_games",0),
@@ -60,6 +75,8 @@ section{background:white;padding:1.3rem;border-radius:14px;margin:1rem 0}table{b
 td,th{text-align:left;padding:.6rem;border-bottom:1px solid #ddd}small{color:#536679}pre{white-space:pre-wrap}</style>
 <h1>MCTS learning research</h1><p id="root"></p><p id="status">Loading…</p>
 <section><h2>Training and data progress</h2><div id="active"></div></section>
+<section><h2>Teacher policy learning</h2><div id="teacherplots"></div>
+<small>Reserved teacher KL measures imitation, not playing strength. Blue: new episode holdout; orange: earlier teacher retention.</small></section>
 <section><h2>Selected prediction diagnostics</h2><div id="fits"></div>
 <small>Lower prediction error does not establish stronger play. Calibration is a reused diagnostic.</small></section>
 <section><h2>Frozen playing screens</h2><div id="screens"></div>
@@ -70,10 +87,24 @@ const number=x=>typeof x==='number'?x.toFixed(4):x??'—';
 function table(target,headers,rows){const node=document.getElementById(target);node.replaceChildren();
 const t=document.createElement('table'),head=t.insertRow();for(const h of headers){const c=document.createElement('th');c.textContent=h;head.append(c)}
 for(const row of rows){const tr=t.insertRow();for(const v of row){const c=tr.insertCell();c.textContent=number(v)}}node.append(t)}
+function teacherplots(histories){const target=document.getElementById('teacherplots');target.replaceChildren();
+if(!histories.length){target.textContent='Waiting for policy-fit measurements';return}
+const ns='http://www.w3.org/2000/svg';
+for(const entry of histories){const label=document.createElement('p');label.textContent=entry.variant;target.append(label);
+const rows=entry.history,svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 700 230');svg.style.maxWidth='900px';svg.style.width='100%';
+const values=rows.flatMap(r=>[r.validation?.policy_kl,r.retention?.policy_kl]).filter(Number.isFinite),maxY=Math.max(...values,.01)*1.1,maxX=Math.max(...rows.map(r=>r.epoch),1);
+const elem=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e};
+elem('path',{d:'M55 15V190H680',fill:'none',stroke:'#9ba9b6'});
+for(const [key,color] of [['validation','#2668c9'],['retention','#d56b22']]){const points=rows.filter(r=>Number.isFinite(r[key]?.policy_kl));
+elem('polyline',{points:points.map(r=>(55+625*r.epoch/maxX)+','+(190-170*r[key].policy_kl/maxY)).join(' '),fill:'none',stroke:color,'stroke-width':2});
+for(const r of points)elem('circle',{cx:55+625*r.epoch/maxX,cy:190-170*r[key].policy_kl/maxY,r:3,fill:color})}
+for(const [x,y,s] of [[6,25,maxY.toFixed(3)],[25,194,'0'],[55,216,'0'],[640,216,'Epoch '+maxX]])elem('text',{x,y,'font-size':12}).textContent=s;
+target.append(svg)}}
 async function update(){try{const d=await(await fetch('/data.json',{cache:'no-store'})).json();
 document.getElementById('root').textContent=d.root;
 document.getElementById('status').textContent=d.scope+' Updated '+new Date().toLocaleTimeString();
 table('active',['Variant','Phase','Completed / attempted games','Updates / teacher positions','Teacher policy KL'],d.active_fits.map(r=>[r.variant,r.phase,r.attempts==null?'':(r.completed??0)+' / '+r.attempts,r.step,r.teacher_policy_kl??r.latest?.reserved_teacher_policy_kl]));
+teacherplots(d.policy_histories??[]);
 table('fits',['Variant','Selected update','Game-disjoint MSE','Saved calibration MSE','Teacher policy KL'],d.fits.map(r=>[r.variant,r.best_step,r.validation?.all?.value_mse,r.calibration_diagnostic?.all?.value_mse,r.teacher_validation?.policy_kl]));
 const rows=[];for(const [screen,data] of Object.entries(d.screens)){for(const r of data.cells??[])rows.push([screen+' '+(data.completed_tasks??0)+'/'+(data.planned_tasks??0),r.candidate,r.challenge,r.opponent,r.games,r.pair_interval?.mean,(r.attempt_score_lower==null?'—':number(r.attempt_score_lower)+' to '+number(r.attempt_score_upper)),(r.pair_interval?.low==null?'—':number(r.pair_interval.low)+' to '+number(r.pair_interval.high)),r.adequate?'complete':'pending / unresolved'])}
 table('screens',['Screen','Candidate','Condition','Opponent','Games','Complete-pair score','Attempt score bounds (unresolved outcomes)','Pair interval','Coverage'],rows);
@@ -332,6 +363,48 @@ def export_online(root,output):
     return {'output':str(output),'iterations':len(rows),'playing_cells':len(matches)}
 
 
+def export_teacher(root,output):
+    """Export immutable policy-only fit histories, including retention and selection."""
+    import hashlib
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    root,output=Path(root),Path(output)
+    if output.exists():raise FileExistsError('Preserve existing reports; choose a new output directory')
+    history=json.loads((root/'history.json').read_text())
+    config=json.loads((root/'configuration.json').read_text())
+    summary=json.loads((root/'summary.json').read_text())
+    if not history:raise ValueError('No completed teacher epochs')
+    output.mkdir(parents=True)
+    rows=[]
+    for row in history:
+        rows.append({'epoch':row['epoch'],'optimizer_updates':row['optimizer_updates'],
+            'elapsed_seconds':row['elapsed_seconds'],'reserved_policy_kl':row['validation']['policy_kl'],
+            'reserved_top_move_agreement':row['validation']['teacher_top_move_agreement'],
+            'old_teacher_policy_kl':(row.get('retention') or {}).get('policy_kl'),
+            'eligible':row['eligible'],'selected':row['epoch']==summary['best_epoch']})
+    with (output/'teacher_policy.csv').open('x',newline='',encoding='utf-8') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    fig,axes=plt.subplots(1,2,figsize=(12,4),layout='constrained')
+    epochs=[0]+[r['epoch'] for r in rows]
+    axes[0].plot(epochs,[config['baseline_validation']['policy_kl']]+[r['reserved_policy_kl'] for r in rows],marker='o',label='New reserved episodes')
+    if config.get('retention_baseline'):
+        axes[0].plot(epochs,[config['retention_baseline']['policy_kl']]+[r['old_teacher_policy_kl'] for r in rows],marker='o',label='Earlier reserved teacher')
+    axes[0].set_ylabel('Policy KL (lower is better)');axes[0].legend()
+    axes[1].plot(epochs,[config['baseline_validation']['teacher_top_move_agreement']]+[r['reserved_top_move_agreement'] for r in rows],marker='o')
+    axes[1].set_ylabel('Teacher top-move agreement');axes[1].set_ylim(0,1)
+    for axis in axes:
+        axis.set_xlabel('Epoch');axis.axvline(summary['best_epoch'],linestyle=':',color='black',label='Selected epoch');axis.grid(alpha=.2)
+    fig.suptitle('Policy-only teacher imitation; separate frozen games determine playing strength')
+    for suffix in ('png','svg','pdf'):fig.savefig(output/f'teacher_policy.{suffix}',dpi=180)
+    plt.close(fig)
+    with (output/'provenance.json').open('x') as stream:
+        json.dump({'configuration':config,'summary':summary,'input_sha256':{
+            str((root/name).resolve()):hashlib.sha256((root/name).read_bytes()).hexdigest()
+            for name in ('configuration.json','summary.json','history.json')}},stream,indent=2)
+    return {'output':str(output),'epochs':len(rows),'selected_epoch':summary['best_epoch']}
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,required=True)
@@ -339,6 +412,7 @@ def main(argv=None):
     parser.add_argument("--serve",action="store_true")
     parser.add_argument("--conversions",action="store_true",help="Export conversion counts/provenance rather than offline-fit figures")
     parser.add_argument("--online",action="store_true",help="Export online RL histories and frozen playing comparisons")
+    parser.add_argument('--teacher',action='store_true',help='Export policy-only teacher learning/retention curves')
     parser.add_argument("--port",type=int,default=8778)
     args=parser.parse_args(argv)
     if args.serve:
@@ -349,7 +423,7 @@ def main(argv=None):
             except KeyboardInterrupt:
                 pass
     elif args.output:
-        print(json.dumps((export_online if args.online else export_conversions if args.conversions else export)(args.root,args.output)))
+        print(json.dumps((export_teacher if args.teacher else export_online if args.online else export_conversions if args.conversions else export)(args.root,args.output)))
     else:
         parser.error("Use --serve or --output NEW_DIRECTORY")
     return 0

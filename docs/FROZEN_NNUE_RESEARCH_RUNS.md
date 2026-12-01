@@ -113,3 +113,27 @@ Fixed-node Stockfish tests use the separate official engine at Skill Level 20,
 strength limiting disabled, one thread, 16 MB hash and 1,000 nodes/move. Our
 agent still chooses its moves using MCTS. These settings do not represent
 unrestricted Stockfish or a calibrated human Elo.
+
+The policy-only teacher experiment uses source `e13c43f` in immutable snapshot
+`mcts-research-20261201-v19`. Slurm job **1544660** generates roughly 32,768 new
+positions at 50,000 nodes with top-four MultiPV, then fits the policy on GPU.
+The new episode holdout excludes every board/mirror in the preceding teacher
+manifest. `teacher/progress.json` and `distilled/{history,summary}.json` retain
+progress and selection evidence. Its stdout is `v19/teacher-job.log`.
+
+Tactical job **1544668** uses source `54cb2eb` in snapshot `v20` and compares
+full-width alpha-beta with and without forcing leaf extensions. Both share
+the same 4,096-node/0.1-second call budget, three full-width plies, 256 MCTS
+simulations and 1,000-node Stockfish opponent. It is a separate playing screen,
+not teacher training. Results go to `v20/screen-full-quiescence`.
+
+The updated research dashboard includes teacher-generation progress and live
+policy KL curves. To export a completed policy-only teacher fit:
+
+```bash
+python -B -m chess_app.mcts.research_reporting --teacher \
+  --root /absolute/path/to/v19/distilled --output /absolute/path/to/NEW/figures
+```
+
+This writes CSV, PNG, SVG, PDF and input-hash provenance. Teacher agreement and
+KL are supervised diagnostics; they must not be read as chess playing scores.
