@@ -26,7 +26,8 @@ def download(output):
     if output.exists():raise FileExistsError(output)
     def document(url):
         with urllib.request.urlopen(url,timeout=30) as response:return json.load(response)
-    commit=document(REPOSITORY+'/commits/master')['sha']
+    branch=document(REPOSITORY)['default_branch']
+    commit=document(REPOSITORY+'/commits/'+branch)['sha']
     entries=document(REPOSITORY+'/contents/data/syzygy/regular?ref='+commit)
     entries=[r for r in entries if re.fullmatch(r'K[QRBNP]*vK[QRBNP]*\.rtb[wz]',r['name'])
         and len(r['name'].split('.')[0].replace('v',''))<=4]

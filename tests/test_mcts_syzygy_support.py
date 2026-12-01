@@ -60,7 +60,8 @@ def test_downloader_pins_commit_and_verifies_git_blob_hash_before_writing(tmp_pa
     digest=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
     row={'name':'KQvK.rtbw','size':len(data),'sha':digest}
     def open_url(url,timeout):
-        content=(json.dumps({'sha':commit}).encode() if '/commits/' in url else
+        content=(json.dumps({'default_branch':'main'}).encode() if url==module.REPOSITORY else
+            json.dumps({'sha':commit}).encode() if '/commits/main' in url else
             json.dumps([row]).encode() if '/contents/' in url else data)
         return io.BytesIO(content)
     import chess_app.mcts.syzygy_support as module
