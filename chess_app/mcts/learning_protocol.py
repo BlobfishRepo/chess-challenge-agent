@@ -6,6 +6,7 @@ A depth-two check proves some opening losses, not general winnability.
 from copy import deepcopy
 import hashlib
 import json
+import chess
 
 from chess_app.core import ChessGame
 from chess_app.mcts.state import clone_game
@@ -16,7 +17,7 @@ SMALL_VALIDATION = {"CH001073", "CH001074"}
 
 
 def trajectory_digest(record):
-    key = (record["challenge"], record["challenged_color"], tuple(record["moves"]))
+    key = (record["challenge"], record["challenged_color"], record.get("initial_fen", chess.STARTING_FEN), tuple(record["moves"]))
     return hashlib.sha256(json.dumps(key, separators=(",", ":")).encode()).hexdigest()
 
 

@@ -30,6 +30,7 @@ from chess_app.mcts.search import SearchConfig
 from chess_app.mcts.learning_protocol import scoped_dataset, trajectory_digest, learning_evidence
 from chess_app.mcts.value_feedback import calibrate_values
 from chess_app.mcts.search_diagnostics import benchmark_search
+from chess_app.mcts.position_curriculum import load_starts, request as curriculum_request
 
 PROFILE = "full-starting-board-policy-value-v2"
 RUNTIME = {"output", "resume", "seconds", "rounds", "device", "game_workers", "threads", "export_plots", "registry", "readiness_only"}
@@ -82,7 +83,12 @@ def train(args, explicit):
         args.variant = args.variant or "mcts"
         if not args.warm_start:
             args.parent = args.parent or "artifacts/mcts/remote-bootstrap-v1/final.pt"
+    args.curriculum_manifest = Path(args.curriculum_manifest) if args.curriculum_manifest else None
     settings = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items() if key not in RUNTIME}
+    starts = load_starts(args.curriculum_manifest) if args.curriculum_manifest else []
+    curriculum_hash = hashlib.sha256(args.curriculum_manifest.read_bytes()).hexdigest() if args.curriculum_manifest else None
+    if previous and previous.get("curriculum_sha256") != curriculum_hash:
+        raise ValueError("Curriculum input changed since checkpoint")
     if args.readiness_only and not (args.probe_every_seconds or args.probe_every_games):
         raise ValueError("Readiness requires playing checks enabled, including on resume")
     if args.require_learning_improvement and not (args.probe_every_seconds or args.probe_every_games):
@@ -134,6 +140,7 @@ def train(args, explicit):
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=1e-4)
     rng = random.Random(args.seed)
     state = previous or {"format": "core-extensive-state-v1", "settings": settings,
+        "curriculum_sha256": curriculum_hash,
         "dataset_hash": fingerprint, "source_hashes": sources, "initial_model": initial_bytes,
         "replay": [], "value_games": {}, "cohort": [], "history": [], "probes": [],
         "attempts": 0, "iteration": 0, "completed": 0, "value_train_games": 0,
@@ -183,6 +190,8 @@ def train(args, explicit):
                        if args.warm_start and not previous else previous.get("warm_start") if previous else None),
         "collection": {"game_workers": args.game_workers, "games_per_update": args.games_per_update,
                        "ordinary_fraction": args.ordinary_fraction, "worker_threads": 1},
+        "curriculum": {"manifest_sha256": curriculum_hash, "starts": len(starts),
+            "scope": "Training-only reachable ordinary positions; at least every fourth ordinary slot starts full-board; challenges always full-board"},
         "value_protocol": {"validation_seed": args.value_validation_seed,
                            "parameterization": args.value_parameterization,
                            "replay_sampling": args.value_replay_sampling,
@@ -287,13 +296,16 @@ def train(args, explicit):
                 jobs = []
                 for offset in range(min(args.games_per_update, args.max_games - state["attempts"])):
                     spec, color = weighted_schedule(state["attempts"] + offset, train_specs, args.ordinary_fraction)
-                    jobs.append(GameRequest(spec.name, spec.text, color, args.seed + state["attempts"] + offset))
+                    index = state["attempts"] + offset
+                    jobs.append(curriculum_request(index, spec, color, args.seed + index, starts, max_games=args.max_games))
                 episodes = []
                 round_value_weight = model.value_neural_weight
                 for job, samples, record in collector.collect(model, config, jobs, device=args.device,
                         max_plies=args.max_plies, game_seconds=args.game_seconds, budget=budget, forbidden_groups=set()):
                     record.update(iteration=iteration, challenge=job.name, grammar=job.grammar,
                                   source="self_play_outcome_rl", task_type="full_game")
+                    record.update(training_start_ply=len(job.history),
+                                  task_type="reachable_position_rl" if job.history else "full_game")
                     key = trajectory_digest(record)
                     if key in heldout:
                         samples = []
@@ -478,6 +490,7 @@ def main(argv=None):
     parser.add_argument("--warm-start", type=Path)
     parser.add_argument("--readiness-only", action="store_true")
     parser.add_argument("--parent")
+    parser.add_argument("--curriculum-manifest", type=Path)
     parser.add_argument("--dataset")
     parser.add_argument("--training-scope", choices=("standard", "core-small", "core"), default="core")
     parser.add_argument("--audit-openings", action="store_true")

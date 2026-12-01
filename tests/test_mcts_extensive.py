@@ -159,6 +159,35 @@ def test_actual_policy_value_rl_and_exact_resume(tmp_path, small_protocol):
                         "--learning-rate", ".01", "--device", "cpu"])
 
 
+def test_curriculum_replay_exact_resume_and_modified_manifest_rejection(tmp_path, small_protocol):
+    from chess_app.mcts.engine_teacher import board_group
+    common, _ = small_protocol
+    board = chess.Board()
+    history = ["f2f3", "e7e5", "g2g4"]
+    for move in history:
+        board.push_uci(move)
+    manifest = tmp_path / "curriculum.json"
+    manifest.write_text(json.dumps({"positions_index": [{"split": "train", "source": "stockfish_standard_chess",
+        "grammar": "CHALLENGE()", "initial_fen": chess.STARTING_FEN, "history": history,
+        "board_group": board_group(board)}]}))
+    common = [*common, "--curriculum-manifest", str(manifest), "--value-parameterization", "heuristic_residual"]
+    whole, first, resumed = (tmp_path / name for name in ("curriculum-whole", "curriculum-first", "curriculum-resumed"))
+    assert extensive.main([*common, "--output", str(whole), "--rounds", "2"]) == 0
+    assert extensive.main([*common, "--output", str(first), "--rounds", "1"]) == 0
+    runtime = ["--device", "cpu", "--game-workers", "1", "--threads", "1", "--rounds", "1"]
+    assert extensive.main(["--resume", str(first / "resume.pt"), "--output", str(resumed), *runtime]) == 0
+    a, b = load_state(whole / "resume.pt"), load_state(resumed / "resume.pt")
+    assert a["curriculum_sha256"] == b["curriculum_sha256"]
+    whole_model, _ = load_checkpoint(whole / "final.pt")
+    resumed_model, _ = load_checkpoint(resumed / "final.pt")
+    assert all(torch.equal(value, resumed_model.state_dict()[key]) for key, value in whole_model.state_dict().items())
+    rows = [json.loads(line) for line in (whole / "experience.jsonl").read_text().splitlines()]
+    assert any(row["training_start_ply"] == 3 and row["task_type"] == "reachable_position_rl" for row in rows)
+    manifest.write_text(manifest.read_text()+"\n")
+    with pytest.raises(ValueError, match="Curriculum input changed"):
+        extensive.main(["--resume", str(first / "resume.pt"), "--output", str(tmp_path / "changed"), *runtime])
+
+
 def test_parallel_hybrid_rl_and_exports(tmp_path, small_protocol):
     from chess_app.mcts.extensive_reporting import export, read_data, page
     common, _ = small_protocol

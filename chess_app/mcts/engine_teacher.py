@@ -42,7 +42,7 @@ def restore_game(row):
     return game
 
 
-def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=None):
+def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=None, seconds=None):
     """All-legal-move MultiPV targets, always from the current player's perspective.
 
     Vanilla Stockfish cannot assess temporal rules. Refuse constrained games,
@@ -56,7 +56,7 @@ def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=N
     if game.is_over:
         raise ValueError("teacher requires a nonterminal game")
     moves = tuple(game.compliant_moves())
-    lines = engine.analyse(board, chess.engine.Limit(nodes=nodes), multipv=len(moves),
+    lines = engine.analyse(board, chess.engine.Limit(nodes=nodes, time=seconds), multipv=len(moves),
                            root_moves=list(moves), game=episode)
     by_move = {line["pv"][0].uci(): line for line in lines if line.get("pv")}
     if set(by_move) != {move.uci() for move in moves}:
@@ -81,7 +81,7 @@ def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=N
                     "nodes_reported": max(line.get("nodes", 0) for line in lines)}
 
 
-def retained_rm_samples(corpus, manifest):
+def retained_rm_samples(corpus, manifest, *, ordinary_only=False):
     """Keep prior exact-RM/tactical labels, with stricter board-only split isolation."""
     train, validation, metadata = load_corpus(corpus)
     rows = json.loads(Path(manifest).read_text(encoding="utf-8"))["positions_index"]
@@ -105,6 +105,8 @@ def retained_rm_samples(corpus, manifest):
         entries.append((sample, row, has_rules, key))
     kept, splits, index, assignments = [], [], [], {}
     for sample, row, has_rules, key in entries:
+        if ordinary_only and has_rules:
+            continue
         if row["split"] == "train" and key in reserved_boards:
             continue
         # Ordinary game states receive new engine labels rather than weak targets.
@@ -120,7 +122,8 @@ def retained_rm_samples(corpus, manifest):
 
 def generate(args):
     suite = load_suite(args.suite)
-    samples, splits, index, assignments, original = retained_rm_samples(args.rm_corpus, args.rm_manifest)
+    samples, splits, index, assignments, original = retained_rm_samples(args.rm_corpus, args.rm_manifest,
+        ordinary_only=getattr(args, "ordinary_only", False))
     if original["suite_sha256"] != suite_fingerprint(suite):
         raise ValueError("reward-machine corpus and suite differ")
     args.output.mkdir(parents=True, exist_ok=False)
@@ -133,7 +136,7 @@ def generate(args):
         engine.configure({"Threads": args.threads, "Hash": 128, "UCI_ShowWDL": True})
         engine_id = dict(engine.id)
         for episode in range(max(100, args.positions)):
-            if added >= args.positions:
+            if added >= args.positions or perf_counter() - started >= getattr(args, "seconds", float("inf")):
                 break
             split = "validation" if episode % 5 == 4 else "train"
             game = ChessGame("CHALLENGE()", bool(episode % 2))
@@ -144,7 +147,7 @@ def generate(args):
             teacher_color = bool((episode // 3) % 2)
             token = object()
             for ply in range(160):
-                if game.is_over:
+                if game.is_over or perf_counter() - started >= getattr(args, "seconds", float("inf")):
                     break
                 board = game.board
                 moves = tuple(move.uci() for move in game.compliant_moves())
@@ -154,7 +157,8 @@ def generate(args):
                         and not (split == "train" and len(board.piece_map()) == 3
                                  and symmetry_group(board) in forbidden)):
                     sample, target = engine_targets(game, engine, nodes=args.nodes,
-                                                    temperature_cp=args.temperature_cp, episode=token)
+                        temperature_cp=args.temperature_cp, episode=token,
+                        seconds=getattr(args, "position_seconds", None))
                     samples.append(sample)
                     splits.append(split)
                     assignments[key] = split
@@ -166,6 +170,10 @@ def generate(args):
                     added += 1
                     if added % 128 == 0:
                         print(f"engine positions {added}/{args.positions}; {perf_counter()-started:.1f}s", flush=True)
+                        if getattr(args, "progress_path", None):
+                            write_json(args.progress_path, {"phase": "generating_teacher_corpus",
+                                "positions": added, "positions_requested": args.positions,
+                                "elapsed_seconds": perf_counter()-started, "rl_verified": False})
                     if added >= args.positions:
                         break
                 if ply < 8 or rng.random() < .05:
@@ -179,13 +187,14 @@ def generate(args):
                     priors, _ = HeuristicEvaluator().evaluate(game, moves)
                     move = max(priors, key=priors.get)
                 game.submit_move(move)
-    if added != args.positions or not {"train", "validation"}.issubset(splits):
+    if added < getattr(args, "minimum_positions", args.positions) or not {"train", "validation"}.issubset(splits):
         raise RuntimeError("insufficient teacher positions")
     metadata = {"format": "knowledge-teacher-corpus-v1", "suite_sha256": suite_fingerprint(suite),
                 "positions": len(samples), "engine_positions": added, "split_counts": dict(Counter(splits)),
                 "source_counts": dict(Counter(row["source"] for row in index)), "seed": args.seed,
                 "engine": engine_id, "engine_sha256": hashlib.sha256(args.engine.read_bytes()).hexdigest(),
                 "engine_nodes": args.nodes, "temperature_cp": args.temperature_cp,
+                "ordinary_only": getattr(args, "ordinary_only", False),
                 "value_target": "Engine WDL expectation or exact-RM MCTS estimate; not terminal game results",
                 "rm_parent_corpus": str(args.rm_corpus.resolve()),
                 "split": "Episode-disjoint, board-only deduplicated across all grammar/SELF contexts; prior validation has priority.",

@@ -21,7 +21,7 @@ def play_pair(task, deadline, serial_budget=None):
     candidate = NeuralEvaluator(restore_model(task["candidate"], task["device"]), device=task["device"])
     parent = (NeuralEvaluator(restore_model(task["initial"], task["device"]), device=task["device"])
               if task["reference"] == "parent" else None)
-    reference_config = replace(task["config"], ab_depth=0)
+    reference_config = task["config"] if task.get("parent_same_search") and parent is not None else replace(task["config"], ab_depth=0)
     return evaluate_matches(
         lambda seed: MCTSAgent(task["config"], candidate, seed=seed),
         (ChallengeSpec(task["name"], task["grammar"]),),

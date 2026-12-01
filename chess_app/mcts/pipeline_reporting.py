@@ -62,7 +62,7 @@ def read_pipeline(path, scheduler=None):
         by_id[stage["id"]] = row
     selected = {}
     for stage in rows:
-        if stage.get("run") and (Path(stage["run"]) / "progress.json").is_file():
+        if stage.get("kind", "train") == "train" and stage.get("run") and (Path(stage["run"]) / "progress.json").is_file():
             selected[stage["variant"]] = {"stage": stage["id"], "state": stage["state"], "data": read_data(Path(stage["run"]))}
     state = ("submission_failed" if document["submission"] == "failed" else
              "cancelled" if document.get("cancel_requested") else
@@ -82,6 +82,11 @@ def page(data):
         cells.append("<tr>" + "".join(f"<td>{html.escape(str(value))}</td>" for value in
             (stage["id"], stage.get("job_id", ""), stage["state"], detail)) + f"<td>{run}</td></tr>")
     panels = []
+    for stage in data["stages"]:
+        if stage.get("kind") in {"foundation", "confirmation"} and stage.get("run"):
+            progress = read_json(Path(stage["run"]) / "progress.json")
+            if progress:
+                panels.append(f'<section><h2>{html.escape(stage["id"])}</h2><pre>{html.escape(json.dumps(progress, indent=2))}</pre></section>')
     for variant, selection in data["selected"].items():
         run = selection["data"]
         progress = run["progress"]
@@ -98,7 +103,8 @@ pre,svg,table{{background:white;border-radius:9px;padding:12px;box-sizing:border
 table{{text-align:left}}td,th{{padding:8px;border-bottom:1px solid #ddd}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:16px}}code{{overflow-wrap:anywhere}}</style></head>
 <body><h1>Chess learning pipeline: {html.escape(data['state'])}</h1><code>{html.escape(data['pipeline']['root'])}</code>
 <p>Preflight → ordinary chess (both variants) → small Core (both) → full Core (both).
-Each scope starts fresh; full-Core allocation slices resume the same variant. Failed gates block later stages.</p>
+{html.escape(data['pipeline'].get('scope_transition', 'Each scope starts fresh; full-Core allocation slices resume the same variant.'))}.
+Failed gates block later stages. Strategy: {html.escape(data['pipeline'].get('strategy', 'legacy'))}.</p>
 <p>Full-Core active budget per variant: {data['pipeline']['full_seconds_per_variant']/3600:g} hours.
 Graphs below show each variant's latest recorded stage. Initial readiness checks run before optimization.
 Development scores guide selection; they are not Elo measurements.</p>
@@ -135,7 +141,16 @@ def server(path, port, *, scheduler=True):
                     if stage is None:
                         self.send_error(404)
                         return
-                    content = run_page(read_data(Path(stage["run"]))).replace("<body>", '<body><p><a href="/">Back to pipeline</a></p>', 1)
+                    if stage.get("kind") in {"foundation", "confirmation"}:
+                        progress = read_json(Path(stage["run"]) / "progress.json", {})
+                        history = read_json(Path(stage["run"]) / "history.json", [])
+                        content = ('<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="15"></head><body>'
+                            '<a href="/">Back to pipeline</a><h1>' + html.escape(stage["id"]) + '</h1><pre>'
+                            + html.escape(json.dumps(progress, indent=2)) + '</pre>'
+                            + (svg_plot(history, "epoch", ["validation_policy_kl", "validation_value_mse"], "Reserved teacher imitation; not playing strength") if history else "")
+                            + '</body></html>')
+                    else:
+                        content = run_page(read_data(Path(stage["run"]))).replace("<body>", '<body><p><a href="/">Back to pipeline</a></p>', 1)
                     kind = "text/html; charset=utf-8"
                 else:
                     self.send_error(404)

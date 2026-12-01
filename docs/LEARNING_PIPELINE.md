@@ -1,5 +1,11 @@
 # Run the complete gated training sequence
 
+The revised opt-in strategy is documented in
+[FOUNDATION_RL_TRAINING.md](FOUNDATION_RL_TRAINING.md). Use its
+`--strategy=foundation-rl --teacher-engine=...` command after the stopped
+November 30 pilot. The default strategy and settings below preserve the older
+experiment for reproducibility.
+
 Submit once from the remote repository root. Both variants progress through:
 
 1. CUDA preflight.
@@ -33,7 +39,7 @@ one dashboard in the background on **port 8772 of this login host**. No training
 process depends on the SSH session remaining open. Use `--port=8773` if 8772 is
 already occupied; the launcher refuses to replace an existing dashboard.
 It prints an SSH forwarding command with the submission host's fully qualified
-name, using local port 18874 to avoid the earlier local 8773 bind restriction.
+name, using local port 18775; choose a different local port if it is occupied.
 The existing GPU Python environment is used by default. Set `PYTHON_BIN` if its
 path differs on your server. `PIPELINE_PYTHON` can separately select the launcher,
 supervisor and dashboard interpreter; it defaults to the same environment.

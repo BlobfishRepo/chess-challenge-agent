@@ -106,6 +106,8 @@ def test_rm_replay_board_overlap_never_crosses_split(tmp_path):
     kept, splits, index, assignments, _ = retained_rm_samples(corpus, manifest)
     assert len(kept) == 2 and splits == ["validation", "train"]
     assert len(assignments) == 2
+    kept, splits, index, assignments, _ = retained_rm_samples(corpus, manifest, ordinary_only=True)
+    assert kept == [] and splits == [] and index == []
 
 
 def test_match_runner_accepts_search_opponent_without_new_product_agent():

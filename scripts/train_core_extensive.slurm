@@ -19,7 +19,7 @@ if [[ "${CORE_PREFLIGHT:-0}" == 1 ]]; then
   exec "$PYTHON_BIN" -B -m pytest -p no:cacheprovider --basetemp "$TEST_ROOT/tests" \
     tests/test_mcts_extensive.py tests/test_mcts_learning_protocol.py tests/test_mcts_pilot_launcher.py \
     tests/test_mcts_pipeline.py tests/test_mcts_parallel_games.py tests/test_mcts_datasets.py \
-    tests/test_mcts_residual_recipe.py -q -rs
+    tests/test_mcts_residual_recipe.py tests/test_mcts_foundation.py -q -rs
 fi
 OUTPUT="${CORE_RUN:-artifacts/mcts/${CORE_RUN_PREFIX:-core}-${VARIANT}-${SLURM_JOB_ID}}"
 if [[ -e "$OUTPUT" ]]; then echo "Output must be new: $OUTPUT" >&2; exit 2; fi
@@ -60,6 +60,7 @@ settings+=(--ab-depth "${CORE_AB_DEPTH:-2}" --ab-nodes "${CORE_AB_NODES:-128}" \
 if [[ "${CORE_AUDIT_OPENINGS:-0}" == 1 ]]; then settings+=(--audit-openings); fi
 if [[ "${CORE_SEARCH_DIAGNOSTICS:-0}" == 1 ]]; then settings+=(--search-diagnostics); fi
 if [[ "${CORE_REQUIRE_IMPROVEMENT:-0}" == 1 ]]; then settings+=(--require-learning-improvement); fi
+if [[ -n "${CORE_CURRICULUM_MANIFEST:-}" ]]; then settings+=(--curriculum-manifest "$CORE_CURRICULUM_MANIFEST"); fi
 if [[ -n "${CORE_RESUME:-}" ]]; then
   selection=(--resume "$CORE_RESUME" --variant "$VARIANT")
   settings=() # Resume restores immutable training settings and all stopping counters.

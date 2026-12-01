@@ -13,6 +13,24 @@ class GameRequest:
     grammar: str
     color: bool
     seed: int
+    initial_fen: str | None = None
+    history: tuple[str, ...] = ()
+
+
+def request_game(request):
+    from chess_app.core import ChessGame
+    game = ChessGame(request.grammar, request.color, request.initial_fen)
+    if game.rules and (request.initial_fen is not None or request.history):
+        raise ValueError("Custom challenge games must begin with the full board and complete monitor history")
+    for move in request.history:
+        if game.is_over:
+            raise ValueError("Curriculum prefix reached a terminal game")
+        result = game.submit_move(move)
+        if not result.committed:
+            raise ValueError("Illegal curriculum prefix")
+    if game.is_over:
+        raise ValueError("Curriculum start must be nonterminal")
+    return game
 
 
 def freeze_model(model):
@@ -90,7 +108,7 @@ def _play_game(request, snapshot, config, device, max_plies, game_seconds,
     # Preserve an honest zero-ply cutoff without loading an unnecessary model.
     evaluator = None if stopped() else NeuralEvaluator(restore_model(snapshot, device), device=device)
     samples, record = collect_game(
-        ChessGame(request.grammar, request.color), MCTSAgent(config, evaluator, seed=request.seed),
+        request_game(request), MCTSAgent(config, evaluator, seed=request.seed),
         max_plies=max_plies, seed=request.seed,
         max_seconds=min(game_seconds, max(0., deadline - perf_counter())) if deadline is not None else game_seconds,
         progress=False, knowledge=True, keep_cutoff_policy=True,
@@ -141,7 +159,7 @@ class GameCollector:
                 agent = MCTSAgent(config, evaluator, seed=request.seed,
                                   novelty=novelty_memory, novelty_weight=novelty_weight())
                 samples, record = collect_game(
-                    ChessGame(request.grammar, request.color), agent,
+                    request_game(request), agent,
                     max_plies=max_plies, seed=request.seed, max_seconds=budget.remaining(game_seconds),
                     progress=True, knowledge=True, keep_cutoff_policy=True,
                     stop_requested=lambda: budget.training_done, forbidden_groups=forbidden_groups)

@@ -1,5 +1,11 @@
 # Full-game policy and value training
 
+For the experiment following the stopped November 30 pilot, use
+[FOUNDATION_RL_TRAINING.md](FOUNDATION_RL_TRAINING.md). It adds supervised engine
+pretraining, reachable ordinary-chess starts, weight transfer within each arm,
+and frozen match confirmation. Improvement in ordinary and challenge chess must
+be demonstrated separately; the recipe does not guarantee either result.
+
 To queue preflight, both ordinary-chess pilots, both small-Core pilots and the
 full-Core training allocations in order, with one persistent dashboard, use
 [LEARNING_PIPELINE.md](LEARNING_PIPELINE.md).

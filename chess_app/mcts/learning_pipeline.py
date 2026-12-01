@@ -81,7 +81,7 @@ def settings(scope):
     return result
 
 
-def plan(root, *, full_seconds=259200, stage_seconds=79200):
+def plan(root, *, full_seconds=259200, stage_seconds=79200, strategy="legacy", teacher_engine=None):
     stages = [{"id": "preflight", "scope": "preflight", "variant": None, "dependencies": [],
                "run": None, "seconds": 1800, "allocation_seconds": 1800, "environment": {"CORE_PREFLIGHT": "1"}}]
     dependencies, previous = ["preflight"], {}
@@ -103,10 +103,47 @@ def plan(root, *, full_seconds=259200, stage_seconds=79200):
                     previous[variant] = identity
                 pair.append(identity)
             dependencies = pair
-    return {"format": "core-learning-pipeline-v1", "created_at": now(), "root": str(root),
-        "recipe": "heuristic-residual-outcome-rl-v1",
+    if strategy == "foundation-rl":
+        foundation = {"id": "foundation", "scope": "foundation", "variant": None, "kind": "foundation",
+            "dependencies": ["preflight"], "run": str(root / "runs/foundation"), "resume_stage": None,
+            "seconds": 21600, "allocation_seconds": 28800, "environment": {"CORE_TEACHER_ENGINE": str(teacher_engine)}}
+        transformed = [stages[0], foundation]
+        confirmations = {}
+        for stage in stages[1:]:
+            stage["kind"] = "train"
+            stage["dependencies"] = [confirmations.get(identity, identity) for identity in stage["dependencies"]]
+            if stage["scope"] == "standard":
+                stage["dependencies"] = ["foundation"]
+                stage["warm_start_stage"] = "foundation"
+            elif stage["scope"] == "core-small":
+                stage["warm_start_stage"] = f"standard-{stage['variant']}-01"
+            elif not stage["resume_stage"]:
+                stage["warm_start_stage"] = f"core-small-{stage['variant']}-01"
+            if not stage["resume_stage"]:
+                stage["environment"]["CORE_CURRICULUM_MANIFEST"] = str(root / "runs/foundation/teacher/teacher-manifest.json")
+            if stage["scope"] != "core":
+                stage["seconds"], stage["allocation_seconds"] = 28800, 36000
+                stage["environment"].update(CORE_SECONDS="28800", CORE_TOTAL_SECONDS="28800", CORE_MAX_GAMES="1024",
+                    CORE_UPDATES_PER_ROUND="64", CORE_CALIBRATION_EVERY="128", CORE_PROBE_EVERY_GAMES="128",
+                    CORE_MAX_CLOSED_GATE_GAMES="512", CORE_BURN_IN_GAMES="128")
+            else:
+                stage["environment"]["CORE_UPDATES_PER_ROUND"] = "64"
+            transformed.append(stage)
+            last = not any(other["variant"] == stage["variant"] and other["scope"] == "core"
+                           and other["id"] > stage["id"] for other in stages[1:])
+            if stage["scope"] != "core" or last:
+                identity = "confirm-" + stage["id"]
+                confirmations[stage["id"]] = identity
+                transformed.append({"id": identity, "scope": stage["scope"], "variant": stage["variant"],
+                    "kind": "confirmation", "training_stage": stage["id"], "dependencies": [stage["id"]],
+                    "run": str(root / "runs" / identity), "resume_stage": None,
+                    "seconds": 36000, "allocation_seconds": 43200, "environment": {}})
+        stages = transformed
+    return {"format": "core-learning-pipeline-v1", "created_at": now(), "root": str(root), "strategy": strategy,
+        "recipe": "supervised-foundation-curriculum-rl-v2" if strategy == "foundation-rl" else "heuristic-residual-outcome-rl-v1",
         "source": str(root / "source"), "stages": stages, "submission": "preparing",
-        "scope_transition": "fresh common bootstrap; only full-Core allocation slices resume within each variant",
+        "scope_transition": ("validated weights transfer within each variant; new optimizer/replay per scope; frozen match confirmation before progression"
+            if strategy == "foundation-rl" else "fresh common bootstrap; only full-Core allocation slices resume within each variant"),
         "full_seconds_per_variant": full_seconds, "stage_seconds": stage_seconds}
 
 
@@ -310,13 +347,35 @@ def run_stage(path, identity):
             environment["CORE_RESUME"] = str(Path(previous["run"]) / "resume.pt")
             if not Path(environment["CORE_RESUME"]).is_file():
                 raise FileNotFoundError("Previous allocation has no committed resume.pt")
-        code = child_process(["bash", "scripts/train_core_extensive.slurm"], environment, document["source"])
+        if stage.get("warm_start_stage"):
+            parent_stage = next(s for s in document["stages"] if s["id"] == stage["warm_start_stage"])
+            environment["CORE_WARM_START"] = str(Path(parent_stage["run"]) / "best.pt")
+            if not Path(environment["CORE_WARM_START"]).is_file():
+                raise FileNotFoundError("Qualified parent has no best.pt")
+        kind = stage.get("kind", "train")
+        command = ["bash", "scripts/train_core_extensive.slurm"]
+        if kind == "foundation":
+            command = [os.environ.get("PIPELINE_PYTHON", sys.executable), "-B", "-m", "chess_app.mcts.foundation",
+                "--output", stage["run"], "--engine", environment["CORE_TEACHER_ENGINE"], "--device", "cuda"]
+        elif kind == "confirmation":
+            training_stage = next(s for s in document["stages"] if s["id"] == stage["training_stage"])
+            training_run = Path(stage_status(root, training_stage["id"]).get("run", training_stage["run"]))
+            command = [os.environ.get("PIPELINE_PYTHON", sys.executable), "-B", "-m", "chess_app.mcts.strength_confirmation",
+                "--candidate", str(training_run / "best.pt"), "--parent", str(training_run / "initial.pt"),
+                "--output", stage["run"], "--scope", stage["scope"], "--variant", stage["variant"], "--device", "cuda",
+                "--seed", str(2120000000 + ("standard", "core-small", "core").index(stage["scope"]) * 1000000)]
+        code = child_process(command, environment, document["source"])
         if read_json(manifest).get("cancel_requested"):
             raise RuntimeError("Pipeline cancellation requested")
         if code:
             raise RuntimeError(f"Stage process exited with status {code}")
         if stage["scope"] == "preflight":
             status.update(state="passed", terminal=True)
+        elif kind in {"foundation", "confirmation"}:
+            summary = read_json(Path(stage["run"]) / "summary.json")
+            if not summary or not summary.get("supervised_verified" if kind == "foundation" else "passed"):
+                raise RuntimeError(f"{kind} evidence did not qualify; preserve reports and do not expand training")
+            status.update(state="passed", terminal=True, evidence=summary)
         else:
             summary = read_json(Path(stage["run"]) / "summary.json")
             terminal = training_result(stage, summary)
@@ -365,6 +424,8 @@ def main(argv=None):
     launch.add_argument("--output", type=Path)
     launch.add_argument("--port", type=int, default=8772)
     launch.add_argument("--no-dashboard", action="store_true")
+    launch.add_argument("--strategy", choices=("legacy", "foundation-rl"), default="legacy")
+    launch.add_argument("--teacher-engine", type=Path)
     launch.add_argument("--full-seconds", type=int, default=259200)
     launch.add_argument("--stage-seconds", type=int, default=79200)
     run = commands.add_parser("run-stage")
@@ -389,6 +450,8 @@ def main(argv=None):
     if not (1 <= args.port <= 65535 and 0 < args.stage_seconds <= 79200 and 0 < args.full_seconds <= 259200):
         parser.error("Invalid port or budget; stage cap is 22h and full training cap is 72h per variant")
     validate_sbatch_args(sbatch_args)
+    if args.strategy == "foundation-rl" and (args.teacher_engine is None or not args.teacher_engine.is_file()):
+        parser.error("foundation-rl requires --teacher-engine /absolute/path/to/stockfish; run ladder setup-stockfish first")
     if not args.no_dashboard:
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", args.port))
@@ -405,7 +468,8 @@ def main(argv=None):
     root.mkdir(parents=True, exist_ok=False)
     for name in ("logs", "status", "runs"):
         (root / name).mkdir()
-    document = plan(root, full_seconds=args.full_seconds, stage_seconds=args.stage_seconds)
+    document = plan(root, full_seconds=args.full_seconds, stage_seconds=args.stage_seconds, strategy=args.strategy,
+                    teacher_engine=args.teacher_engine.resolve() if args.teacher_engine else None)
     document.update(revision=revision, sbatch_arguments=sbatch_args, dashboard_port=args.port)
     document["dashboard_host"] = socket.getfqdn()
     write_json(root / "pipeline.json", document)
@@ -415,10 +479,10 @@ def main(argv=None):
     if not args.no_dashboard:
         start_dashboard(root / "pipeline.json", args.port)
         print(f"Dashboard stays on this login host: http://127.0.0.1:{args.port}", flush=True)
-        print(f"On your PC, forward an available local port (18874 shown):\n"
-              f"ssh -N -L 18874:127.0.0.1:{args.port} "
+        print(f"On your PC, forward an available local port (18775 shown):\n"
+              f"ssh -N -o ExitOnForwardFailure=yes -L 18775:127.0.0.1:{args.port} "
               f"{os.environ.get('USER', 'YOUR_USERNAME')}@{document['dashboard_host']}\n"
-              "Then open http://localhost:18874 and keep the tunnel open.", flush=True)
+              "Then open http://localhost:18775 and keep the tunnel open.", flush=True)
     return 0
 
 

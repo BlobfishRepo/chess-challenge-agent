@@ -53,7 +53,7 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
     if game.is_over:
         raise ValueError("training position is already terminal")
     pending = []
-    moves = []
+    moves = list(game.snapshot().history)
     trace = []
     reward_trace = []
     reward_color = game.challenged_color if game.challenged_color is not None else game.board.turn
