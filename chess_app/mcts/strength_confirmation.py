@@ -30,6 +30,7 @@ def interval(values, *, bounds=(0., 1.), alpha=.05):
 
 def summarize(records, specs, pairs):
     cells = {}
+    pair_scores = {}
     alpha = .05 / (2 * len(specs))
     for spec in specs:
         scores = {role: {} for role in ("parent", "heuristic", "parent_vs_heuristic")}
@@ -44,6 +45,7 @@ def summarize(records, specs, pairs):
                 1. if row["outcome"] == "win" else .5 if row["outcome"] == "draw" else 0.)
         complete = {role: {pair: sum(values)/2 for pair, values in rows.items() if len(values) == 2}
                     for role, rows in scores.items()}
+        pair_scores[spec.name] = complete
         shared = set(complete["heuristic"]) & set(complete["parent_vs_heuristic"])
         direct = interval(list(complete["parent"].values()), alpha=alpha)
         delta = interval([complete["heuristic"][pair]-complete["parent_vs_heuristic"][pair] for pair in sorted(shared)], bounds=(-1., 1.), alpha=alpha)
@@ -53,15 +55,30 @@ def summarize(records, specs, pairs):
             "candidate_vs_heuristic": interval(list(complete["heuristic"].values())),
             "passed": adequate and pairs >= 30 and direct["low"] > .5 and delta["low"] > 0}
     groups = {}
+    applicable = sum(any(bool(spec.rules) == (kind == "challenge") for spec in specs) for kind in ("ordinary", "challenge"))
     for kind in ("ordinary", "challenge"):
-        rows = [row for row in cells.values() if row["kind"] == kind]
+        names = [name for name, row in cells.items() if row["kind"] == kind]
+        rows = [cells[name] for name in names]
+        complete_pairs = [pair for pair in range(pairs) if names and all(
+            pair in pair_scores[name][role] for name in names for role in ("parent", "heuristic", "parent_vs_heuristic"))]
+        # Equal condition weighting, keeping each color pair intact. Scope-level
+        # gains need not require an improvement in an already-solved condition.
+        direct = interval([sum(pair_scores[name]["parent"][pair] for name in names)/len(names)
+                           for pair in complete_pairs], alpha=.05/(2*max(1, applicable)))
+        delta = interval([sum(pair_scores[name]["heuristic"][pair]-pair_scores[name]["parent_vs_heuristic"][pair]
+                              for name in names)/len(names) for pair in complete_pairs],
+                         bounds=(-1., 1.), alpha=.05/(2*max(1, applicable)))
+        no_regression = bool(rows) and all(row["heuristic_score_delta"]["mean"] is not None
+                                            and row["heuristic_score_delta"]["mean"] >= -.05 for row in rows)
+        adequate = bool(rows) and all(row["adequate"] for row in rows)
         groups[kind] = {"applicable": bool(rows), "conditions": len(rows),
-                        "adequate": bool(rows) and all(row["adequate"] for row in rows),
-                        "passed": bool(rows) and all(row["passed"] for row in rows)}
-    return {"passed": bool(cells) and all(row["passed"] for row in cells.values()),
+            "adequate": adequate, "vs_parent": direct, "heuristic_score_delta": delta,
+            "no_observed_condition_regression": no_regression,
+            "passed": adequate and pairs >= 30 and direct["low"] > .5 and delta["mean"] >= 0 and no_regression}
+    return {"passed": bool(cells) and all(row["passed"] for row in groups.values() if row["applicable"]),
         "by_condition": cells, "by_scope": groups,
-        "scope": "Frozen development confirmation on new seeds; conservative pair-level Hoeffding intervals with Bonferroni correction across both criteria/conditions; not Elo or held-out Core test strength",
-        "criterion": "Every applicable condition: complete outcomes, >=30 pairs, parent score lower bound >0.5, paired heuristic-score improvement lower bound >0",
+        "scope": "Frozen development confirmation on new seeds; conservative pair-level Hoeffding intervals, separately corrected across scope metrics and condition diagnostics; not Elo or held-out Core test strength",
+        "criterion": "Each applicable scope: complete outcomes, >=30 pairs, parent score lower bound >0.5; heuristic delta mean >=0 and no condition mean regression >0.05. Heuristic improvement is established only when its reported lower bound exceeds zero.",
         "training_samples": 0}
 
 

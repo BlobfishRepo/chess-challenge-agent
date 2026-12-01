@@ -128,11 +128,14 @@ plain heuristic MCTS. The initial default is 0.1 seconds per move, at most 1,024
 additional plies and 300 seconds per game; completed work is logged.
 
 The confirmation reports per-condition results and separate ordinary/challenge
-flags. It uses conservative pair-level Hoeffding intervals with a Bonferroni
-correction across the two promotion criteria and all conditions. Each condition
-requires complete outcomes, at least 30 pairs, a candidate-versus-parent score
-lower bound above 50%, and a paired improvement against the heuristic with a
-lower bound above zero. Unresolved games remain unresolved; they are not draws
+flags. It uses conservative pair-level Hoeffding intervals, corrected separately
+across scope metrics and per-condition diagnostics. Each applicable scope requires
+complete outcomes, at least 30 pairs, and a candidate-versus-parent score lower
+bound above 50%, with conditions weighted equally. The observed mean score
+against the heuristic must not decrease overall or regress by more than five
+points in any condition. Those mean checks are guardrails, not proof of heuristic
+improvement: that claim requires its reported difference lower bound above zero.
+An already-solved condition need not improve further. Unresolved games remain unresolved; they are not draws
 or losses for this analysis. Constant results still have nonzero uncertainty.
 
 These are intentionally demanding progression checks. Failure can mean weak

@@ -143,6 +143,20 @@ def test_foundation_pipeline_transfers_weights_and_confirms_before_expansion(tmp
     assert doc["recipe"] == "supervised-foundation-curriculum-rl-v2"
 
 
+def test_solved_condition_does_not_prevent_scope_improvement():
+    specs = [ChallengeSpec(name, "CHALLENGE(FORBID(CAPTURE(T)))") for name in ("solved", "improving")]
+    records = [{"challenge": spec.name, "role": role, "pair": pair,
+                "outcome": "draw" if spec.name == "solved" else "loss" if role == "parent_vs_heuristic" else "win"}
+               for spec in specs for pair in range(100) for role in ("parent", "heuristic", "parent_vs_heuristic") for _ in range(2)]
+    report = summarize(records, specs, 100)
+    assert report["passed"] and report["by_scope"]["challenge"]["passed"]
+    assert not report["by_condition"]["solved"]["passed"]  # no improvement in this diagnostic cell
+    for row in records:
+        if row["challenge"] == "solved" and row["role"] == "heuristic":
+            row["outcome"] = "loss"
+    assert not summarize(records, specs, 100)["passed"]
+
+
 def test_pipeline_does_not_promote_supervision_as_rl_or_skip_failed_confirmation(tmp_path, monkeypatch):
     doc = pipeline.plan(tmp_path, strategy="foundation-rl", teacher_engine="/engine/stockfish")
     for name in ("status", "runs", "logs"):
