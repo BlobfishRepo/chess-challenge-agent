@@ -25,9 +25,11 @@ it does not reset deadlines or rule progress. Terminal values use the actual
 winner and the player whose position is being evaluated.
 
 Both agent variants use MCTS. The hybrid additionally performs bounded
-alpha-beta refinement at selected leaf evaluations. Neither variant invokes
-Stockfish during normal learned-agent inference. Stockfish supplies offline
-supervision and may be configured as an explicitly separate ordinary opponent.
+alpha-beta refinement at selected leaf evaluations. The original production
+path uses the project's evaluator. The approved frozen-backbone experiment
+uses a separate Stockfish NNUE helper for static leaf values, with Stockfish
+search disabled. Stockfish also supplies offline supervision and can act as
+an explicitly separate ordinary opponent.
 
 ## Existing neural policy
 

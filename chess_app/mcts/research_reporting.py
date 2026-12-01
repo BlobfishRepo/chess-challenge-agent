@@ -219,12 +219,94 @@ def export_conversions(root,output):
     return {'output':str(output),'rows':len(rows)}
 
 
+def online_rows(root):
+    """Read completed iteration records without changing a run or its inputs."""
+    import hashlib
+    root=Path(root)
+    paths=sorted(root.glob('online*/iteration-*.json'))
+    if (root/'configuration.json').is_file():paths+=sorted(root.glob('iteration-*.json'))
+    return [dict(json.loads(path.read_text()),run=path.parent.name,
+                 source_sha256=hashlib.sha256(path.read_bytes()).hexdigest()) for path in paths]
+
+
+def export_online(root,output):
+    import hashlib
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    root,output=Path(root),Path(output)
+    rows=online_rows(root)
+    if not rows:raise ValueError('No completed online iterations')
+    output.mkdir(parents=True,exist_ok=False)
+    fields=list(dict.fromkeys(key for row in rows for key in row))
+    with (output/'online_history.csv').open('x',newline='',encoding='utf-8') as stream:
+        writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
+    provenance={}
+    with plt.rc_context({'font.size':10,'svg.fonttype':'none','pdf.fonttype':42}):
+        fig,axes=plt.subplots(2,2,figsize=(12,8),layout='constrained')
+        for name in sorted({row['run'] for row in rows}):
+            history=[row for row in rows if row['run']==name]
+            hours=[row['elapsed_seconds']/3600 for row in history]
+            for axis,key,title in zip(axes.flat,
+                ['reserved_teacher_policy_kl','policy_kl','outcome_mse','completed'],
+                ['Reserved teacher KL (retention)','MCTS visit KL (changing targets)',
+                 'Auxiliary outcome MSE (not used in search)','Completed self-play games (not playing strength)']):
+                axis.plot(hours,[row[key] for row in history],marker='o',label=name)
+                axis.set_title(title);axis.set_xlabel('Active training hours');axis.legend(fontsize=8)
+        fig.suptitle('Frozen NNUE online RL diagnostics; frozen playing comparisons decide skill')
+        for suffix in ('png','svg','pdf'):fig.savefig(output/f'online_learning.{suffix}',dpi=180)
+        plt.close(fig)
+        matches=[]
+        for path in sorted(root.glob('screen*/summary.json')):
+            configuration=path.parent/'configuration.json'
+            provenance[str(configuration.resolve())]={'sha256':hashlib.sha256(configuration.read_bytes()).hexdigest(),
+                'configuration':json.loads(configuration.read_text())}
+            for cell in json.loads(path.read_text()).get('cells',[]):
+                interval=cell['pair_interval']
+                matches.append({'screen':path.parent.name,'candidate':cell['candidate'],
+                    'condition':cell['challenge'],'opponent':cell['opponent'],'games':cell['games'],
+                    'score':interval['mean'],'low':interval['low'],'high':interval['high'],
+                    'adequate':cell['adequate'],'agent_errors':cell['agent_errors'],
+                    **{key:cell['outcomes'].get(key,0) for key in ('win','draw','loss','truncated')}})
+        if matches:
+            with (output/'frozen_playing.csv').open('x',newline='',encoding='utf-8') as stream:
+                writer=csv.DictWriter(stream,fieldnames=list(matches[0]));writer.writeheader();writer.writerows(matches)
+            plotted=[row for row in matches if row['score'] is not None and row['low'] is not None]
+            if plotted:
+                fig,axis=plt.subplots(figsize=(12,max(4,.5*len(plotted))),layout='constrained')
+                for i,row in enumerate(plotted):
+                    axis.errorbar(row['score'],i,
+                        xerr=[[row['score']-row['low']],[row['high']-row['score']]],fmt='o',capsize=3,
+                        markerfacecolor='#2668c9' if row['adequate'] else 'white',color='#2668c9')
+                axis.set_yticks(range(len(plotted)),[
+                    f"{r['screen']}: {r['condition']} vs {r['opponent']} (n={r['games']}, cutoffs={r['truncated']})"
+                    for r in plotted])
+                axis.axvline(.5,color='black',linestyle=':');axis.set_xlim(0,1)
+                axis.set_xlabel('Completed color-pair score; uncorrected pair interval; hollow = inadequate coverage')
+                axis.set_title('Frozen development screens; not Elo or Stockfish-level evidence')
+                for suffix in ('png','svg','pdf'):fig.savefig(output/f'frozen_playing.{suffix}',dpi=180)
+                plt.close(fig)
+    for name in sorted({row['run'] for row in rows}):
+        configuration=(root if root.name==name else root/name)/'configuration.json'
+        provenance[str(configuration.resolve())]={'sha256':hashlib.sha256(configuration.read_bytes()).hexdigest(),
+            'configuration':json.loads(configuration.read_text())}
+    with (output/'provenance.json').open('x',encoding='utf-8') as stream:json.dump(provenance,stream,indent=2)
+    (output/'README.md').write_text('Frozen NNUE receives no optimizer updates. Online targets come from '
+        'our MCTS and actual controller terminal outcomes; cutoffs have no outcome label. '
+        'The auxiliary value head is not deployed in search. Fit curves and completed-game counts '
+        'do not establish playing strength. Frozen match comparisons remain adaptive, with '
+        'uncorrected pair intervals and unresolved games explicitly retained. Check the configuration '
+        'hashes and matched evaluator/search budgets in provenance.json before comparing policies.\n',encoding='utf-8')
+    return {'output':str(output),'iterations':len(rows),'playing_cells':len(matches)}
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,required=True)
     parser.add_argument("--output",type=Path)
     parser.add_argument("--serve",action="store_true")
     parser.add_argument("--conversions",action="store_true",help="Export conversion counts/provenance rather than offline-fit figures")
+    parser.add_argument("--online",action="store_true",help="Export online RL histories and frozen playing comparisons")
     parser.add_argument("--port",type=int,default=8778)
     args=parser.parse_args(argv)
     if args.serve:
@@ -235,7 +317,7 @@ def main(argv=None):
             except KeyboardInterrupt:
                 pass
     elif args.output:
-        print(json.dumps((export_conversions if args.conversions else export)(args.root,args.output)))
+        print(json.dumps((export_online if args.online else export_conversions if args.conversions else export)(args.root,args.output)))
     else:
         parser.error("Use --serve or --output NEW_DIRECTORY")
     return 0

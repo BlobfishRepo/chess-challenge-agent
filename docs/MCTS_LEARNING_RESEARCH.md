@@ -392,3 +392,27 @@ still never replaces the last completed depth. Legacy production defaults are
 unchanged. Read-only screens can stream completed indexed pairs while RL replay
 retains deterministic request order. Conversion exports save PNG/SVG/PDF and CSV
 with case/budget/source hashes, external-tablebase hits and unresolved counts.
+
+The corrected v9 source is 76cdd73. Ordinary MCTS RL 1543339 and hybrid RL
+1543341 each collect four rounds of eight games and perform 16 updates per
+round. Frozen follow-up screens 1543359/1543367 compare each final policy with
+its own saved initial policy and heuristic MCTS, four color pairs per opponent,
+128 simulations, no move-time cap, 300 seconds per game. Both parent and
+candidate have the same frozen NNUE and search options. The first MCTS round
+completed eight games: six checkmates and two actual rule draws, then 16 updates
+with 1,024 resampled terminal-outcome optimizer observations. That count includes
+replay, not 1,024 distinct games. Initial fit diagnostics are not a skill claim.
+
+V10 source 14fc5be resolves the upstream default branch before pinning downloads.
+The verified 70-file, 4,346,656-byte Syzygy inventory comes from python-chess
+commit b8c8ea2312666e20eb66d55d47b3316491e2e5fc. Real probes returned mate-in-one
+and rook-conversion advice; castling positions were skipped. Separate jobs
+1543391 (tablebase advice) and 1543421 (parent FPU only) use the same four mirrored
+conversion cases and 256-simulation settings as the v8 MCTS control. Their
+future results must retain their external-knowledge versus search attribution.
+
+`research_reporting --online --root RESEARCH_ROOT --output NEW_DIRECTORY`
+exports online histories and frozen playing comparisons as PNG/SVG/PDF plus
+CSV and provenance JSON. Auxiliary outcome MSE is explicitly labelled as a
+head not used in search. New online summaries distinguish collected policy/
+terminal-label positions from resampled optimizer outcome observations.

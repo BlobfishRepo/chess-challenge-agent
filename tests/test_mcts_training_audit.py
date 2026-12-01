@@ -262,6 +262,22 @@ def test_research_dashboard_aggregates_separate_iterations(tmp_path):
     assert data["screens"]["mcts-research-a/convert-example"]["cells"][0]["pair_interval"]["mean"]==1.
 
 
+def test_online_plot_inputs_keep_runs_separate_and_preserve_iteration_records(tmp_path):
+    from chess_app.mcts.research_reporting import online_rows
+    for name in ('online-mcts','online-hybrid'):
+        run=tmp_path/name;run.mkdir()
+        (run/'iteration-0001.json').write_text('{"iteration":1,"completed":7,"attempts":8}')
+        (run/'iteration-0001.pt').write_bytes(b'not a report')
+        (run/'progress.json').write_text('{"phase":"optimizing"}')
+    rows=online_rows(tmp_path)
+    assert {row['run'] for row in rows}=={'online-mcts','online-hybrid'}
+    assert all(row['completed']==7 and row['attempts']==8 for row in rows)
+    assert online_rows(tmp_path/'online-mcts')==[]  # No configuration: this is not a complete run.
+    (tmp_path/'online-mcts/configuration.json').write_text('{}')
+    assert online_rows(tmp_path/'online-mcts')==[next(row for row in rows if row['run']=='online-mcts')]
+    assert (tmp_path/'online-mcts/iteration-0001.json').read_text()=='{"iteration":1,"completed":7,"attempts":8}'
+
+
 def test_ordinary_policy_role_normalization_is_explicit_and_preserves_real_rule_owner():
     from chess_app.mcts.network import EngineKnowledgePolicyValueNet,NeuralEvaluator
     torch.manual_seed(18)

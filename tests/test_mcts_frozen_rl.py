@@ -93,6 +93,7 @@ def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlab
     summary=json.loads((output/'summary.json').read_text())
     assert summary['optimizer_updates']==1 and summary['attempts']==1 and summary['completed']==int(terminal_start)
     assert summary['terminal_value_observations']==int(terminal_start) and summary['rl_verified'] is terminal_start
+    assert summary['terminal_label_positions']==int(terminal_start) and summary['search_policy_positions']==1
     assert summary['playing_strength_validated'] is False
     record=json.loads((output/'experience.jsonl').read_text().strip())
     if terminal_start:

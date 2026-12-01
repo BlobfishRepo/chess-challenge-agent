@@ -136,10 +136,12 @@ def fit(args):
     baseline=measure(model,validation,device=args.device)
     atomic_json(args.output/'baseline.json',baseline)
     replay=[];history=[];attempts=completed=observations=updates=0;stop_reason=None
+    terminal_positions=policy_positions=0
     started=perf_counter();bad_checks=0
     def progress(phase,**extra):
         atomic_json(args.output/'progress.json',{'phase':phase,'variant':args.variant,'iteration':len(history),
             'attempts':attempts,'completed':completed,'optimizer_updates':updates,
+            'terminal_label_positions':terminal_positions,'search_policy_positions':policy_positions,
             'terminal_value_observations':observations,'elapsed_seconds':perf_counter()-started,
             'frozen_backbone_weight':1.,'endgame_tablebase':str(args.tablebase) if args.tablebase else None,
             'rl_verified':observations>0 and updates>0,
@@ -160,6 +162,8 @@ def fit(args):
                     'nnue':str(args.nnue),'tablebase':str(args.tablebase) if args.tablebase else None},budget.deadline))
             for _,(samples,record) in collector.run_tasks(collect,tasks,budget=budget,label=f'Frozen NNUE self-play round {iteration}'):
                 attempts+=1;completed+=record['outcome']=='completed'
+                policy_positions+=len(samples)
+                terminal_positions+=sum(s.value is not None and s.target_kind=='terminal_outcome' for s in samples)
                 stream.write(json.dumps(record)+'\n');stream.flush()
                 pgn.write(pgn_text(record,event='Frozen NNUE online MCTS RL'));pgn.flush()
                 if samples:replay.append(samples)
@@ -189,7 +193,9 @@ def fit(args):
         if history:
             writer=csv.DictWriter(stream,fieldnames=list(history[0]));writer.writeheader();writer.writerows(history)
     summary={'attempts':attempts,'completed':completed,'optimizer_updates':updates,
+        'terminal_label_positions':terminal_positions,'search_policy_positions':policy_positions,
         'terminal_value_observations':observations,'rl_verified':observations>0 and updates>0,
+        'observation_count_scope':'Optimizer outcome samples include replay/resampling; label-position counts count collected trajectory positions',
         'stop_reason':stop_reason,'frozen_backbone_weight':1.,'endgame_tablebase':str(args.tablebase) if args.tablebase else None,
         'playing_strength_validated':False,
         'final_validation':measure(model,validation,device=args.device),
