@@ -474,6 +474,13 @@ Incomplete-game exclusion can bias the observed completion distribution, so
 completion coverage remains visible. Evaluation uses MCTS without this neural
 exploration mixture. Improvement still requires frozen playing comparisons.
 
+Core evaluation constrains the candidate alone. A raw score against an
+unconstrained parent cannot by itself measure learning. Initial and trained
+policies must face the same frozen opponents in the same challenged role,
+with matched colors, seeds and budgets. `initial_policy_control` repeats that
+control while checking preserved source and resource hashes. Ordinary parent
+matches have no constraint and remain equal-role comparisons.
+
 `terminal_policy_label_positions` counts collected eligible positions;
 `terminal_policy_observations` counts optimizer samples, including resampling.
 `active_terminal_policy_observations` additionally requires a nonzero advantage

@@ -180,3 +180,26 @@ playing gain. The dashboard reports unique collected actor positions and
 optimizer observations separately. After both variants finish their frozen
 matches, the pair script exports CSV/PNG/SVG/PDF into `v22/figures-core-actor`.
 No diagnostic job automatically promotes a model or launches a multi-day run.
+
+## Compare learning under the same challenge
+
+Only the candidate carries the Core constraint in these matches. Its score
+against the unconstrained parent is a task-performance measurement, not an
+equal-role head-to-head improvement test. Compare trained and initial policies
+in the same challenged role, facing the same frozen opponent and seeds.
+
+The following command repeats an existing frozen screen with its initial
+policy. It preserves all other CLI arguments and rejects changed search-source
+or frozen-resource hashes. Use the same committed search code as the original
+screen, a new output path, and a Slurm allocation for the actual matches:
+
+```bash
+python -B -m chess_app.mcts.initial_policy_control \
+  --screen /absolute/path/to/v22/screen-full-core-mcts \
+  --output /absolute/path/to/NEW/screen-initial-core-mcts --plan-only
+```
+
+Remove `--plan-only` inside the allocation to run it. The control plan and
+frozen results are saved separately; the trained screen remains untouched.
+For ordinary chess the constraint is empty, so the parent match is already an
+equal-role comparison, although one color pair still gives little evidence.
