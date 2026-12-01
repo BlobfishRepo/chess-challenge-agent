@@ -460,3 +460,26 @@ anchor the policy. Selection uses reserved visit KL plus reserved teacher KL,
 not auxiliary value error. Checkpoints exceeding the configured teacher-KL
 regression limit are ineligible. This is offline fitting of saved real RL
 experience, not new self-play or a strength claim. Frozen playing checks follow.
+
+V9 ordinary MCTS finished its frozen screen with seven wins/one draw against
+heuristic MCTS, and two wins/three losses/three draws against its own initial
+policy. Hybrid finished with six wins/one draw/one cutoff against heuristic,
+and four wins/one loss/two draws/one cutoff against its own initial policy.
+The hybrid parent result has 62.5%-75% points per planned attempt, allowing the
+cutoff to be a loss or win. These are unresolved-outcome bounds, not confidence
+intervals. Its three completed pairs alone average 83.33%, which omits the
+known loss paired with the cutoff and must not be presented as the full score.
+
+The read-only dashboard and exports distinguish complete-pair diagnostics from
+whole-attempt bounds. Inadequate cells remain in the outcome plot and CSV; they
+are excluded from the complete-coverage confidence-interval plot. Pure playing
+screens can also use `research_reporting --online` without training histories.
+Exports retain initial/final candidate labels, configuration hashes and all
+unresolved outcomes. Historical reports are augmented only in memory.
+
+V10 parent-FPU conversion 1543421 recorded two wins/six draws, versus six
+wins/two draws without that change. Parent FPU is rejected for the current
+candidate. Frozen Syzygy advice 1543391 converted all eight mirrored cases,
+with 4,234 recorded tablebase hits, credited external finishing knowledge.
+Fresh hybrid confirmation 1544352 gives both parent and candidate identical
+NNUE/Syzygy access, new search seeds, eight color pairs and 600 seconds/game.

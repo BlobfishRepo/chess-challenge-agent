@@ -26,6 +26,16 @@ def read_progress(root):
     teacher=read(root/"focused-teacher/progress.json",{})
     children=read(root/"value-distillation/progress.json",{})
     distillation=read(root/"value-distillation/fit/progress.json",{})
+    def screen(path):
+        data=read(path,{})
+        pairs=read(path.parent/'configuration.json',{}).get('arguments',{}).get('pairs')
+        if pairs:
+            for cell in data.get('cells',[]):
+                counts=cell.get('outcomes',{});points=counts.get('win',0)+.5*counts.get('draw',0)
+                unresolved=2*pairs-sum(counts.get(key,0) for key in ('win','draw','loss'))
+                cell.update(planned_games=2*pairs,attempt_score_lower=points/(2*pairs),
+                    attempt_score_upper=(points+unresolved)/(2*pairs))
+        return data
     return {"root":str(root.resolve()),"audit":read(results/"audit.json",{}),
         "fits":read(results/"summary.json",{}).get("variants",[]),
         "active_fits":[read(p,{}) for p in sorted(results.glob("*/progress.json"))]+
@@ -35,7 +45,7 @@ def read_progress(root):
             ([{"variant":"child value data (supervised)","step":children.get("positions")}] if children else [])+
             ([{"variant":"king-relative NNUE (supervised)","step":distillation.get("step",distillation.get("optimizer_updates")),
                "reserved_value_mse":distillation.get("validation_mse")}] if distillation else []),
-        "screens":{**{p.parent.name:read(p,{}) for p in sorted(root.glob("screen*/progress.json"))},
+        "screens":{**{p.parent.name:screen(p) for p in sorted(root.glob("screen*/progress.json"))},
             **{p.parent.name:{"completed_tasks":read(p,{}).get("games",0),
                 "planned_tasks":read(p,{}).get("planned_games",0),
                 "cells":[{"candidate":read(p,{}).get("label",p.parent.name),
@@ -53,7 +63,7 @@ td,th{text-align:left;padding:.6rem;border-bottom:1px solid #ddd}small{color:#53
 <section><h2>Selected prediction diagnostics</h2><div id="fits"></div>
 <small>Lower prediction error does not establish stronger play. Calibration is a reused diagnostic.</small></section>
 <section><h2>Frozen playing screens</h2><div id="screens"></div>
-<small>Paired scores and intervals are development diagnostics, not Elo. Unresolved games remain unresolved.</small></section>
+<small>Pair intervals are development diagnostics, not Elo. Attempt bounds allow every unresolved result to be a loss or win; they are not confidence intervals.</small></section>
 <section><h2>Replay audit</h2><pre id="audit"></pre></section>
 <script>
 const number=x=>typeof x==='number'?x.toFixed(4):x??'—';
@@ -65,8 +75,8 @@ document.getElementById('root').textContent=d.root;
 document.getElementById('status').textContent=d.scope+' Updated '+new Date().toLocaleTimeString();
 table('active',['Variant','Phase','Completed / attempted games','Updates / teacher positions','Teacher policy KL'],d.active_fits.map(r=>[r.variant,r.phase,r.attempts==null?'':(r.completed??0)+' / '+r.attempts,r.step,r.teacher_policy_kl??r.latest?.reserved_teacher_policy_kl]));
 table('fits',['Variant','Selected update','Game-disjoint MSE','Saved calibration MSE','Teacher policy KL'],d.fits.map(r=>[r.variant,r.best_step,r.validation?.all?.value_mse,r.calibration_diagnostic?.all?.value_mse,r.teacher_validation?.policy_kl]));
-const rows=[];for(const [screen,data] of Object.entries(d.screens)){for(const r of data.cells??[])rows.push([screen+' '+(data.completed_tasks??0)+'/'+(data.planned_tasks??0),r.candidate,r.challenge,r.opponent,r.games,r.pair_interval?.mean,(r.pair_interval?.low==null?'—':number(r.pair_interval.low)+' to '+number(r.pair_interval.high)),r.adequate?'complete':'pending / unresolved'])}
-table('screens',['Screen','Candidate','Condition','Opponent','Games','Score','Pair interval','Coverage'],rows);
+const rows=[];for(const [screen,data] of Object.entries(d.screens)){for(const r of data.cells??[])rows.push([screen+' '+(data.completed_tasks??0)+'/'+(data.planned_tasks??0),r.candidate,r.challenge,r.opponent,r.games,r.pair_interval?.mean,(r.attempt_score_lower==null?'—':number(r.attempt_score_lower)+' to '+number(r.attempt_score_upper)),(r.pair_interval?.low==null?'—':number(r.pair_interval.low)+' to '+number(r.pair_interval.high)),r.adequate?'complete':'pending / unresolved'])}
+table('screens',['Screen','Candidate','Condition','Opponent','Games','Complete-pair score','Attempt score bounds (unresolved outcomes)','Pair interval','Coverage'],rows);
 document.getElementById('audit').textContent=JSON.stringify(d.audit,null,2);
 }catch(e){document.getElementById('status').textContent='Waiting for reports: '+e.message}}
 update();setInterval(update,10000);
@@ -236,42 +246,64 @@ def export_online(root,output):
     import matplotlib.pyplot as plt
     root,output=Path(root),Path(output)
     rows=online_rows(root)
-    if not rows:raise ValueError('No completed online iterations')
+    if not rows and not any(root.glob('screen*/summary.json')):raise ValueError('No completed online iterations or playing screens')
     output.mkdir(parents=True,exist_ok=False)
-    fields=list(dict.fromkeys(key for row in rows for key in row))
-    with (output/'online_history.csv').open('x',newline='',encoding='utf-8') as stream:
-        writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
+    if rows:
+        fields=list(dict.fromkeys(key for row in rows for key in row))
+        with (output/'online_history.csv').open('x',newline='',encoding='utf-8') as stream:
+            writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
     provenance={}
     with plt.rc_context({'font.size':10,'svg.fonttype':'none','pdf.fonttype':42}):
-        fig,axes=plt.subplots(2,2,figsize=(12,8),layout='constrained')
-        for name in sorted({row['run'] for row in rows}):
-            history=[row for row in rows if row['run']==name]
-            hours=[row['elapsed_seconds']/3600 for row in history]
-            for axis,key,title in zip(axes.flat,
-                ['reserved_teacher_policy_kl','policy_kl','outcome_mse','completed'],
-                ['Reserved teacher KL (retention)','MCTS visit KL (changing targets)',
-                 'Auxiliary outcome MSE (not used in search)','Completed self-play games (not playing strength)']):
-                axis.plot(hours,[row[key] for row in history],marker='o',label=name)
-                axis.set_title(title);axis.set_xlabel('Active training hours');axis.legend(fontsize=8)
-        fig.suptitle('Frozen NNUE online RL diagnostics; frozen playing comparisons decide skill')
-        for suffix in ('png','svg','pdf'):fig.savefig(output/f'online_learning.{suffix}',dpi=180)
-        plt.close(fig)
+        if rows:
+            fig,axes=plt.subplots(2,2,figsize=(12,8),layout='constrained')
+            for name in sorted({row['run'] for row in rows}):
+                history=[row for row in rows if row['run']==name]
+                hours=[row['elapsed_seconds']/3600 for row in history]
+                for axis,key,title in zip(axes.flat,
+                    ['reserved_teacher_policy_kl','policy_kl','outcome_mse','completed'],
+                    ['Reserved teacher KL (retention)','MCTS visit KL (changing targets)',
+                     'Auxiliary outcome MSE (not used in search)','Completed self-play games (not playing strength)']):
+                    axis.plot(hours,[row[key] for row in history],marker='o',label=name)
+                    axis.set_title(title);axis.set_xlabel('Active training hours');axis.legend(fontsize=8)
+            fig.suptitle('Frozen NNUE online RL diagnostics; frozen playing comparisons decide skill')
+            for suffix in ('png','svg','pdf'):fig.savefig(output/f'online_learning.{suffix}',dpi=180)
+            plt.close(fig)
         matches=[]
         for path in sorted(root.glob('screen*/summary.json')):
             configuration=path.parent/'configuration.json'
+            document=json.loads(configuration.read_text())
             provenance[str(configuration.resolve())]={'sha256':hashlib.sha256(configuration.read_bytes()).hexdigest(),
-                'configuration':json.loads(configuration.read_text())}
+                'configuration':document}
             for cell in json.loads(path.read_text()).get('cells',[]):
                 interval=cell['pair_interval']
+                counts=cell['outcomes'];planned=2*document['arguments']['pairs']
+                points=counts.get('win',0)+.5*counts.get('draw',0)
+                unresolved=planned-sum(counts.get(key,0) for key in ('win','draw','loss'))
                 matches.append({'screen':path.parent.name,'candidate':cell['candidate'],
                     'condition':cell['challenge'],'opponent':cell['opponent'],'games':cell['games'],
                     'score':interval['mean'],'low':interval['low'],'high':interval['high'],
                     'adequate':cell['adequate'],'agent_errors':cell['agent_errors'],
+                    'planned_games':planned,'attempt_score_lower':points/planned,
+                    'attempt_score_upper':(points+unresolved)/planned,
                     **{key:cell['outcomes'].get(key,0) for key in ('win','draw','loss','truncated')}})
         if matches:
             with (output/'frozen_playing.csv').open('x',newline='',encoding='utf-8') as stream:
                 writer=csv.DictWriter(stream,fieldnames=list(matches[0]));writer.writeheader();writer.writerows(matches)
-            plotted=[row for row in matches if row['score'] is not None and row['low'] is not None]
+            fig,axis=plt.subplots(figsize=(12,max(4,.5*len(matches))),layout='constrained')
+            left=[0.]*len(matches)
+            for key,label,color in [('win','Win','#2b8c67'),('draw','Draw','#b9c3ca'),
+                    ('loss','Loss','#c95151'),('unresolved','Unresolved','#8f75ba')]:
+                values=[((r['planned_games']-r['win']-r['draw']-r['loss']) if key=='unresolved' else r[key])/r['planned_games'] for r in matches]
+                axis.barh(range(len(matches)),values,left=left,color=color,label=label)
+                left=[a+b for a,b in zip(left,values)]
+            axis.set_yticks(range(len(matches)),[f"{r['screen']}: {r['candidate']}, {r['condition']} vs {r['opponent']}" for r in matches])
+            axis.invert_yaxis();axis.set_xlim(0,1)
+            axis.set_xlabel('Fraction of planned games; unresolved includes cutoffs and missing attempts')
+            axis.set_title('Frozen development outcomes; all planned attempts retained')
+            axis.legend(ncol=4,loc='lower center',bbox_to_anchor=(.5,1.08))
+            for suffix in ('png','svg','pdf'):fig.savefig(output/f'frozen_outcomes.{suffix}',dpi=180)
+            plt.close(fig)
+            plotted=[row for row in matches if row['adequate'] and row['score'] is not None and row['low'] is not None]
             if plotted:
                 fig,axis=plt.subplots(figsize=(12,max(4,.5*len(plotted))),layout='constrained')
                 for i,row in enumerate(plotted):
@@ -279,10 +311,10 @@ def export_online(root,output):
                         xerr=[[row['score']-row['low']],[row['high']-row['score']]],fmt='o',capsize=3,
                         markerfacecolor='#2668c9' if row['adequate'] else 'white',color='#2668c9')
                 axis.set_yticks(range(len(plotted)),[
-                    f"{r['screen']}: {r['condition']} vs {r['opponent']} (n={r['games']}, cutoffs={r['truncated']})"
+                    f"{r['screen']}: {r['candidate']}, {r['condition']} vs {r['opponent']} (n={r['games']})"
                     for r in plotted])
                 axis.axvline(.5,color='black',linestyle=':');axis.set_xlim(0,1)
-                axis.set_xlabel('Completed color-pair score; uncorrected pair interval; hollow = inadequate coverage')
+                axis.set_xlabel('Complete-coverage color-pair score; uncorrected pair interval; unresolved cells retained in CSV')
                 axis.set_title('Frozen development screens; not Elo or Stockfish-level evidence')
                 for suffix in ('png','svg','pdf'):fig.savefig(output/f'frozen_playing.{suffix}',dpi=180)
                 plt.close(fig)

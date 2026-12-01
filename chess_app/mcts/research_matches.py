@@ -161,8 +161,12 @@ def summarize(records,pairs):
                 by_pair[row["pair"]].append(1. if row["outcome"]=="win" else .5 if row["outcome"]=="draw" else 0.)
         complete=[sum(values)/2 for values in by_pair.values() if len(values)==2]
         counts=Counter(row["outcome"] for row in rows)
+        points=counts['win']+.5*counts['draw']
+        unresolved=2*pairs-sum(counts[key] for key in ('win','draw','loss'))
         result.append({"candidate":candidate,"challenge":challenge,"opponent":opponent,
             "games":len(rows),"outcomes":dict(counts),"pair_interval":interval(complete),
+            'planned_games':2*pairs,'attempt_score_lower':points/(2*pairs),
+            'attempt_score_upper':(points+unresolved)/(2*pairs),
             "adequate":len(complete)==pairs and counts["truncated"]==0,
             "agent_errors":sum(row["agent_error"] is not None for row in rows)})
     return result

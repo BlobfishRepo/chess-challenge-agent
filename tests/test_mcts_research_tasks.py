@@ -60,3 +60,13 @@ def test_stockfish_screen_keeps_fixed_engine_budget_history_and_closes_process(t
     assert len({call[2] for call in engine_calls})==2 and calls[-1]=='closed'
     assert calls[0]=={'Threads':1,'Hash':16,'Skill Level':20,'UCI_LimitStrength':False}
     assert report['episodes'][0]['stockfish_protocol']['nodes_per_move']==1000
+
+
+def test_cutoff_pair_does_not_hide_its_known_loss_from_attempt_score_bounds():
+    from chess_app.mcts.research_matches import summarize
+    records=[{'candidate':'student','challenge':'standard','opponent':'parent','agent_error':None,
+        'pair':i//2,'outcome':outcome} for i,outcome in enumerate(['win','win','loss','truncated'])]
+    cell=summarize(records,2)[0]
+    assert cell['pair_interval']['mean']==1. and not cell['adequate']
+    assert cell['planned_games']==4 and cell['attempt_score_lower']==.5 and cell['attempt_score_upper']==.75
+    assert summarize(records[:2],2)[0]['attempt_score_lower']==.5
