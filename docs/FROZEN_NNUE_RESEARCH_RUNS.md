@@ -25,7 +25,8 @@ Repository: `/common/home/jb2154/chess-challenge-agent`.
 | Full-Core hybrid pilot + evaluation | 1544360 | `mcts-research-20261201-v15/online-full-core-hybrid`, `screen-full-core-hybrid` |
 | Direct terminal-return Core pair + evaluation | 1544767 | `mcts-research-20261201-v22/online-full-core-*`, `screen-full-core-*` |
 | Same-role initial-policy controls, both variants | 1544810 | `mcts-research-20261201-v23/screen-initial-core-*` |
-| Fresh ordinary MCTS confirmation, eight color pairs | 1544944 | `mcts-research-20261201-v24/screen-confirm-terminal-mcts` |
+| Failed confirmation launcher, zero games | 1544944 | `mcts-research-20261201-v24/confirmation-job.log` |
+| Fresh ordinary MCTS confirmation, eight color pairs | 1545001 | `mcts-research-20261201-v25/screen-confirm-terminal-mcts` |
 
 Job states change. Inspect current states on the remote server:
 
@@ -220,4 +221,14 @@ This validates configurations and each matched game setup, separates ordinary
 and Core results, and writes JSON/CSV plus PNG/SVG/PDF. Every planned game stays
 in the denominator. Intervals bound unresolved outcomes and do not represent
 statistical confidence. The extra initial-policy control pair is job 1544810,
-queued after job 1544767; it performs no training.
+completed after job 1544767; it performed no training. Neither variant's Core
+change bounds established an overall gain. Matched exports are in
+`v24/matched-mcts` and `v24/matched-hybrid`.
+
+Fresh ordinary confirmation 1545001 completed with four wins, ten losses and
+two draws against the starting policy (16/16 completed). It supersedes launcher
+job 1544944, which failed before any games because an unguarded wrapper re-ran
+under multiprocessing spawn. The replacement invokes the existing guarded
+module directly; both the failed and completed snapshots remain preserved.
+Confirmation plots are in `v25/figures-confirmation`. No policy was promoted.
+Read the [verdict](MCTS_RESEARCH_VERDICT_20261201.md) before scheduling more training.

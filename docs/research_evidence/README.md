@@ -20,6 +20,19 @@ policy updates; all intended frozen parameters remained unchanged. Full
 search-target coverage does not imply full completed-game outcome coverage,
 and neither implies a playing-strength gain.
 
+`20261201-trained-playing-evidence.json` and
+`20261201-initial-playing-evidence.json` preserve both variants' complete
+same-role screens, including configurations and per-game records. The
+`20261201-matched-{mcts,hybrid}.json` reports and PNG figures keep ordinary
+and Core results separate and retain unresolved-game bounds. The
+`20261201-core-terminal-actor.png` figure shows optimization diagnostics,
+explicitly labeled as distinct from playing strength.
+
+`20261201-confirmation-evidence.json` and its outcome figure preserve the fresh
+ordinary MCTS confirmation: four wins, ten losses and two draws against its
+starting policy, all sixteen games completed. The initial positive pilot did
+not replicate. See the [verdict](../MCTS_RESEARCH_VERDICT_20261201.md).
+
 See [experiment history](../MCTS_LEARNING_RESEARCH.md),
 [architecture](../README_MCTS_ARCHITECTURE.md), and
 [remote runs](../FROZEN_NNUE_RESEARCH_RUNS.md).

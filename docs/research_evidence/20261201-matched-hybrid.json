@@ -1,0 +1,148 @@
+{
+  "groups": [
+    {
+      "scope": "ordinary",
+      "opponent": "parent",
+      "planned_games_each": 2,
+      "conditions": 1,
+      "condition_names": [
+        "standard"
+      ],
+      "initial": {
+        "outcomes": {
+          "win": 2
+        },
+        "score_lower": 1.0,
+        "score_upper": 1.0
+      },
+      "trained": {
+        "outcomes": {
+          "loss": 2
+        },
+        "score_lower": 0.0,
+        "score_upper": 0.0
+      },
+      "change_lower": -1.0,
+      "change_upper": -1.0,
+      "joint_completed_games": 2,
+      "joint_completed_change": -1.0
+    },
+    {
+      "scope": "ordinary",
+      "opponent": "heuristic",
+      "planned_games_each": 2,
+      "conditions": 1,
+      "condition_names": [
+        "standard"
+      ],
+      "initial": {
+        "outcomes": {
+          "win": 2
+        },
+        "score_lower": 1.0,
+        "score_upper": 1.0
+      },
+      "trained": {
+        "outcomes": {
+          "win": 2
+        },
+        "score_lower": 1.0,
+        "score_upper": 1.0
+      },
+      "change_lower": 0.0,
+      "change_upper": 0.0,
+      "joint_completed_games": 2,
+      "joint_completed_change": 0.0
+    },
+    {
+      "scope": "core",
+      "opponent": "parent",
+      "planned_games_each": 18,
+      "conditions": 9,
+      "condition_names": [
+        "CH000186",
+        "CH001068",
+        "CH001069",
+        "CH001070",
+        "CH001071",
+        "CH001072",
+        "CH001073",
+        "CH001074",
+        "CH001075"
+      ],
+      "initial": {
+        "outcomes": {
+          "loss": 8,
+          "truncated": 5,
+          "draw": 2,
+          "win": 3
+        },
+        "score_lower": 0.2222222222222222,
+        "score_upper": 0.5
+      },
+      "trained": {
+        "outcomes": {
+          "loss": 7,
+          "truncated": 8,
+          "draw": 3
+        },
+        "score_lower": 0.08333333333333333,
+        "score_upper": 0.5277777777777778
+      },
+      "change_lower": -0.4166666666666667,
+      "change_upper": 0.3055555555555556,
+      "joint_completed_games": 7,
+      "joint_completed_change": -0.07142857142857142
+    },
+    {
+      "scope": "core",
+      "opponent": "heuristic",
+      "planned_games_each": 18,
+      "conditions": 9,
+      "condition_names": [
+        "CH000186",
+        "CH001068",
+        "CH001069",
+        "CH001070",
+        "CH001071",
+        "CH001072",
+        "CH001073",
+        "CH001074",
+        "CH001075"
+      ],
+      "initial": {
+        "outcomes": {
+          "loss": 6,
+          "truncated": 6,
+          "win": 5,
+          "draw": 1
+        },
+        "score_lower": 0.3055555555555556,
+        "score_upper": 0.6388888888888888
+      },
+      "trained": {
+        "outcomes": {
+          "loss": 5,
+          "truncated": 9,
+          "draw": 1,
+          "win": 3
+        },
+        "score_lower": 0.19444444444444445,
+        "score_upper": 0.6944444444444444
+      },
+      "change_lower": -0.4444444444444444,
+      "change_upper": 0.38888888888888884,
+      "joint_completed_games": 8,
+      "joint_completed_change": 0.0
+    }
+  ],
+  "input_sha256": {
+    "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v23/screen-initial-core-hybrid/configuration.json": "3105bbd884e17622d15d9fe8357584ece3e356e3b3f21e771fd6177c7c332b2f",
+    "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v23/screen-initial-core-hybrid/games.jsonl": "eaf0bbb66b983092fb77966a76ea524a5a1cbd5a1872d8d396aef8b795db5b23",
+    "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v22/screen-full-core-hybrid/configuration.json": "0fb2da48aae2731f492d416770c6f701c3a50acd45b991643f3264e7b8df86fe",
+    "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v22/screen-full-core-hybrid/games.jsonl": "a214292e8d32e3c6bc58d145374fce4a1daac8f3d7dc3923447b99c764af04bb"
+  },
+  "analysis_source_sha256": "fdd85b3527c9edc74e182b7b272f534f48f39a70923ed40cd2a47a62235ef07b",
+  "joint_completed_change_scope": "Only cases completed by both policies; potentially completion-biased; use all-attempt bounds as primary",
+  "scope": "Matched candidate roles and conditions; all planned games retained; bounds cover unresolved outcomes, not statistical uncertainty; development pilot, not Elo or final Core test"
+}

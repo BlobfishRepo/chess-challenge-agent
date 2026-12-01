@@ -1,5 +1,12 @@
 # Full-game policy and value training
 
+For the current December 1 results, read the
+[research verdict](MCTS_RESEARCH_VERDICT_20261201.md) and
+[architecture README](README_MCTS_ARCHITECTURE.md) first. Frozen NNUE improved
+the value backbone, but the latest policy recipe failed fresh playing
+confirmation. The historical extensive-training commands below are not a
+recommendation to start another long run with that recipe.
+
 For the experiment following the stopped November 30 pilot, use
 [FOUNDATION_RL_TRAINING.md](FOUNDATION_RL_TRAINING.md). It adds supervised engine
 pretraining, reachable ordinary-chess starts, weight transfer within each arm,

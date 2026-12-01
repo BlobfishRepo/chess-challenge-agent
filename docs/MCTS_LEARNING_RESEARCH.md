@@ -661,3 +661,15 @@ with their initial policies in exactly the same challenged role. Source,
 resource, condition, seed and budget checks protect the comparison. The
 `policy_comparison` report keeps ordinary results separate, retains all planned
 games and bounds unresolved outcomes. These bounds are not confidence intervals.
+
+Both same-role control screens completed all forty planned games. Their Core
+change bounds include both improvement and regression, so neither arm
+established an overall learning gain. MCTS's one-win/one-draw ordinary lead
+failed fresh confirmation: job 1545001 returned **four wins, ten losses and two
+draws**, all sixteen games completed, 31.25% points against its starting policy.
+The earlier supervised policy remains the reference. The first confirmation
+launcher, job 1544944, failed in nine seconds with zero games because spawned
+workers re-entered an unguarded wrapper; the new run used the existing module
+entry point and preserved the failed output separately. No additional training
+or policy promotion follows from this pass. See the
+[verdict and artifact index](MCTS_RESEARCH_VERDICT_20261201.md).

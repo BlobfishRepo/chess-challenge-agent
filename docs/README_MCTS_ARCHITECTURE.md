@@ -5,6 +5,8 @@ It does not certify Stockfish-level strength. Read
 [the experiment log](MCTS_LEARNING_RESEARCH.md) for measured results and limits.
 Current remote jobs, logs, dashboard access and exports are listed in the
 [run guide](FROZEN_NNUE_RESEARCH_RUNS.md).
+The [December 1 verdict](MCTS_RESEARCH_VERDICT_20261201.md) summarizes the
+completed training, matched Core controls and failed fresh policy confirmation.
 
 ## Current research candidate
 
@@ -34,9 +36,12 @@ eight losses and one draw. Neither variant has established an RL policy gain.
 The earlier supervised policy remains the reference. A larger teacher fit
 improved reserved imitation loss but lost its regular-MCTS playing comparison
 against that reference (two wins/nine losses/five draws), so it was rejected.
-The current bounded full-Core diagnostic adds direct terminal-return policy
-updates; both variants have recorded active actor optimizer samples. Its
-frozen playing comparison must determine whether those updates help.
+The completed full-Core diagnostic added direct terminal-return policy
+updates, with active actor optimizer samples and policy targets from all 50
+training rules in both colors. Matched Core controls did not establish an
+overall gain. The ordinary MCTS lead failed fresh confirmation: four wins,
+ten losses and two draws against the starting policy over sixteen completed
+games. Keep the earlier supervised policy as the reference for both variants.
 
 On the same four mirrored winning endgame cases, the corrected search with
 mate-aware policy converted six of eight games; optional tablebase advice
