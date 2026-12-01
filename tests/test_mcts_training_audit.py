@@ -1,0 +1,124 @@
+"""Trajectory label audit and independent incremental evaluator contracts."""
+from copy import deepcopy
+import json
+
+import chess
+import pytest
+import torch
+
+from chess_app.core import ChessGame
+from chess_app.mcts.accumulator_value import AccumulatorValueNet, AccumulatorCache
+from chess_app.mcts.network import tensor_batch
+from chess_app.mcts.search import MCTSAgent, SearchConfig
+from chess_app.mcts.state import encode_game_observation
+from chess_app.mcts.train import collect_game
+from chess_app.mcts.training_audit import reconstruct, split_games
+
+
+def test_audit_reconstructs_terminal_perspective_and_rejects_corruption():
+    game=ChessGame("CHALLENGE()",True,"7k/8/5KQ1/8/8/8/8/8 w - - 0 1")
+    _,record=collect_game(game,MCTSAgent(SearchConfig(simulations=8),seed=3),
+        max_plies=4,seed=3,max_seconds=10,knowledge=True)
+    record.update(grammar="CHALLENGE()",challenge="standard",training_start_ply=0)
+    assert record["outcome"]=="completed"
+    samples=reconstruct(record)
+    assert samples[0][0].value==1.
+    wrong=deepcopy(record)
+    wrong["trace"][0]["value_target"]=-1.
+    with pytest.raises(ValueError,match="perspective"):
+        reconstruct(wrong)
+    wrong=deepcopy(record)
+    wrong["trace"][0]["turn"]=False
+    with pytest.raises(ValueError,match="actor perspective"):
+        reconstruct(wrong)
+
+
+def test_audit_curriculum_cutoff_has_no_invented_value():
+    game=ChessGame("CHALLENGE()",True)
+    game.submit_move("e2e4")
+    _,record=collect_game(game,MCTSAgent(SearchConfig(simulations=2),seed=1),
+        max_plies=1,seed=1,max_seconds=10,knowledge=True,keep_cutoff_policy=True)
+    record.update(grammar="CHALLENGE()",challenge="standard",training_start_ply=1)
+    pairs=reconstruct(record)
+    assert pairs[0][0].value is None and pairs[0][1]["start_ply"]==1
+    record["trace"][0]["value_target"]=0.
+    with pytest.raises(ValueError,match="cutoff"):
+        reconstruct(record)
+
+
+@pytest.mark.parametrize("fen,moves",[
+    (chess.STARTING_FEN,["e2e4","a7a6","e4e5","d7d5","e5d6"]),
+    ("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",["e1g1","e8c8"]),
+    ("6k1/P7/8/8/8/8/7p/K7 w - - 0 1",["a7a8n","h2h1n"]),
+])
+def test_incremental_accumulators_equal_full_recomputation(fen,moves):
+    torch.manual_seed(3)
+    model=AccumulatorValueNet(width=16).eval()
+    cache=AccumulatorCache(model,capacity=8)
+    board=chess.Board(fen)
+    for uci in [None,*moves]:
+        if uci:
+            board.push_uci(uci)
+        game=ChessGame("CHALLENGE()",board.turn,board.fen())
+        observations=tensor_batch([encode_game_observation(game)],"cpu")
+        actual=cache.get(board)
+        expected=model.accumulators(observations["board"])
+        for value,reference in zip(actual,expected):
+            torch.testing.assert_close(value,reference[0],atol=1e-6,rtol=1e-5)
+    assert cache.full_refreshes==1 and cache.incremental_updates==len(moves)
+    with torch.no_grad():
+        model.pieces.bias.add_(.1)
+    with pytest.raises(RuntimeError,match="unchanged"):
+        cache.get(board)
+
+
+def test_sparse_value_learns_real_outcome_without_policy_features():
+    torch.manual_seed(5)
+    torch.set_num_threads(1)
+    game=ChessGame("CHALLENGE()",True,"7k/8/5KQ1/8/8/8/8/8 w - - 0 1")
+    observations=tensor_batch([encode_game_observation(game)],"cpu")
+    model=AccumulatorValueNet(width=16)
+    optimizer=torch.optim.AdamW(model.parameters(),lr=.01)
+    before=float((model(observations)-1.).square().mean().detach())
+    for _ in range(30):
+        loss=(model(observations)-1.).square().mean()
+        optimizer.zero_grad();loss.backward();optimizer.step()
+    assert float((model(observations)-1.).square().mean().detach())<before*.1
+
+
+def test_bounded_research_cycle_writes_actual_ablation_evidence(tmp_path):
+    from chess_app.mcts.network import EngineKnowledgePolicyValueNet, enable_learned_value, with_value_blend, save_checkpoint
+    from chess_app.mcts.pretrain import save_corpus
+    from chess_app.mcts.research_cycle import main
+    from chess_app.rl.mate_positions import generate_suite
+    torch.set_num_threads(1)
+    source=tmp_path/"run"
+    source.mkdir()
+    model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.,
+        value_parameterization="heuristic_residual")
+    save_checkpoint(source/"initial.pt",model)
+    suite=generate_suite(20,17)
+    samples=[]
+    with (source/"experience.jsonl").open("x") as f:
+        for i,position in enumerate(suite.train+suite.test):
+            board=chess.Board(position.fen)
+            _,record=collect_game(ChessGame("CHALLENGE()",board.turn,position.fen),
+                MCTSAgent(SearchConfig(simulations=4),seed=i),max_plies=2,seed=i,
+                max_seconds=10,knowledge=True)
+            record.update(grammar="CHALLENGE()",challenge="standard",training_start_ply=0)
+            f.write(json.dumps(record)+"\n")
+            samples.extend(s for s,_ in reconstruct(record))
+    corpus=tmp_path/"teacher.npz"
+    save_corpus(corpus,samples,["validation" if i%5==0 else "train" for i in range(len(samples))],
+        {"format":"knowledge-teacher-corpus-v1"})
+    output=tmp_path/"experiment"
+    assert main(["--run",str(source),"--corpus",str(corpus),"--output",str(output),
+        "--updates","2","--check-every","1","--batch-size","4","--threads","1"])==0
+    audit=json.loads((output/"audit.json").read_text())
+    assert audit["verified_all_saved_labels"]
+    summary=json.loads((output/"summary.json").read_text())
+    assert len(summary["variants"])==5
+    assert all(row["optimizer_updates"]==2 for row in summary["variants"])
+    assert not summary["playing_strength_validated"]
+    with pytest.raises(FileExistsError):
+        main(["--run",str(source),"--corpus",str(corpus),"--output",str(output)])
