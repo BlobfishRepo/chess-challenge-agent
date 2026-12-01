@@ -19,6 +19,7 @@ import numpy as np
 
 from chess_app.core import ChessGame
 from chess_app.grammar import parse_challenge
+from chess_app.mcts.extensive_state import atomic_json
 from chess_app.mcts.io import suite_fingerprint, write_json
 from chess_app.mcts.knowledge import knowledge_inputs
 from chess_app.mcts.pretrain import load_corpus, save_corpus
@@ -171,7 +172,7 @@ def generate(args):
                     if added % 128 == 0:
                         print(f"engine positions {added}/{args.positions}; {perf_counter()-started:.1f}s", flush=True)
                         if getattr(args, "progress_path", None):
-                            write_json(args.progress_path, {"phase": "generating_teacher_corpus",
+                            atomic_json(args.progress_path, {"phase": "generating_teacher_corpus",
                                 "positions": added, "positions_requested": args.positions,
                                 "elapsed_seconds": perf_counter()-started, "rl_verified": False})
                     if added >= args.positions:

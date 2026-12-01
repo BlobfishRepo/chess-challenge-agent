@@ -155,3 +155,63 @@ def test_early_stopping_retains_best_weights_and_reports_actual_work(tmp_path, m
     assert report["selected_epoch"] == 1 and report["optimizer_updates"] == 3
     assert float(final.value[-1].bias.item()) == 1.
     assert float(last.value[-1].bias.item()) == 3.
+
+
+def test_generator_updates_existing_foundation_progress_and_finishes_corpus(tmp_path, monkeypatch):
+    """Exercise real legal trajectories through both the 128/256 progress updates."""
+    import random
+    from types import SimpleNamespace
+    from chess_app.mcts import engine_teacher
+    from chess_app.mcts.extensive_state import atomic_json
+    from chess_app.mcts.io import suite_fingerprint
+    from chess_app.mcts.pretrain import load_corpus, save_corpus
+    from chess_app.rl.mate_positions import generate_suite, write_suite
+
+    suite = generate_suite(20, 17)
+    suite_path = tmp_path / "positions.json"
+    write_suite(suite_path, suite)
+    samples, rows = [], []
+    for split, position in (("train", suite.train[0]), ("validation", suite.test[0])):
+        game = ChessGame("CHALLENGE()", True, position.fen)
+        sample, _ = engine_targets(game, FakeEngine(), nodes=1234)
+        samples.append(sample)
+        rows.append({"split": split, "grammar": "CHALLENGE()", "challenged_color": True,
+            "initial_fen": position.fen, "history": [], "kind": "tactic"})
+    corpus, manifest = tmp_path / "old-teacher.npz", tmp_path / "old-manifest.json"
+    save_corpus(corpus, samples, ["train", "validation"],
+        {"format": "knowledge-teacher-corpus-v1", "suite_sha256": suite_fingerprint(suite)})
+    manifest.write_text(json.dumps({"positions_index": rows}))
+    engine_path = tmp_path / "engine-fixture"
+    engine_path.write_bytes(b"UCI test fixture; never executed")
+
+    class Process(FakeEngine):
+        id = {"name": "test-engine"}
+        def __init__(self):
+            self.rng = random.Random(9)
+        def __enter__(self):
+            return self
+        def __exit__(self, *_):
+            pass
+        def configure(self, options):
+            assert options["UCI_ShowWDL"] and options["Threads"] == 1
+        def play(self, board, limit, *, game):
+            return chess.engine.PlayResult(self.rng.choice(list(board.legal_moves)), None)
+    monkeypatch.setattr(engine_teacher.chess.engine.SimpleEngine, "popen_uci", lambda *_: Process())
+    progress = tmp_path / "progress.json"
+    atomic_json(progress, {"phase": "generating_teacher_corpus", "positions_requested": 256})
+    args = SimpleNamespace(output=tmp_path / "new-teacher", suite=suite_path, rm_corpus=corpus,
+        rm_manifest=manifest, engine=engine_path, positions=256, minimum_positions=256, nodes=1234,
+        temperature_cp=120., threads=1, seed=17, ordinary_only=True, progress_path=progress)
+    engine_teacher.generate(args)
+    final_progress = json.loads(progress.read_text())
+    assert final_progress["positions"] == final_progress["positions_requested"] == 256
+    train, validation, metadata = load_corpus(args.output / "teacher.npz")
+    assert metadata["engine_positions"] == 256 and train and validation
+    assert len(train)+len(validation) == 258
+    assert (args.output / "teacher-manifest.json").is_file()
+    assert (args.output / "positions.json").is_file()
+    # A repeat cannot overwrite the completed corpus or its source inputs.
+    before = (args.output / "teacher.npz").read_bytes()
+    with pytest.raises(FileExistsError):
+        engine_teacher.generate(args)
+    assert (args.output / "teacher.npz").read_bytes() == before

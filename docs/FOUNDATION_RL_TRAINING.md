@@ -152,6 +152,14 @@ evaluation data. A training-loss decrease or a change in weights is insufficient
 
 ## Saved evidence and stopping
 
+If an earlier foundation run stopped at the first 128-position update with
+`FileExistsError` for `progress.json`, that was a status-writing bug: an existing
+live report was passed to a create-only writer. Progress updates now use atomic
+replacement; completed corpus and manifest outputs remain create-only. Pull the
+fix and submit a fresh sequence so it snapshots the corrected source. Preserve
+the failed sequence. The regression check generates a corpus through both the
+128- and 256-position updates and runs during remote preflight.
+
 Foundation outputs include `initial.pt`, `last.pt`, selected `best.pt`, the
 numeric teacher corpus and manifest, `history.json`, `metrics.csv`, configuration,
 summary, and live progress. The dashboard plots validation policy KL and value

@@ -19,7 +19,7 @@ if [[ "${CORE_PREFLIGHT:-0}" == 1 ]]; then
   exec "$PYTHON_BIN" -B -m pytest -p no:cacheprovider --basetemp "$TEST_ROOT/tests" \
     tests/test_mcts_extensive.py tests/test_mcts_learning_protocol.py tests/test_mcts_pilot_launcher.py \
     tests/test_mcts_pipeline.py tests/test_mcts_parallel_games.py tests/test_mcts_datasets.py \
-    tests/test_mcts_residual_recipe.py tests/test_mcts_foundation.py -q -rs
+    tests/test_mcts_residual_recipe.py tests/test_mcts_foundation.py tests/test_mcts_engine_teacher.py -q -rs
 fi
 OUTPUT="${CORE_RUN:-artifacts/mcts/${CORE_RUN_PREFIX:-core}-${VARIANT}-${SLURM_JOB_ID}}"
 if [[ -e "$OUTPUT" ]]; then echo "Output must be new: $OUTPUT" >&2; exit 2; fi
