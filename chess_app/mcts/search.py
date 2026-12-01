@@ -78,6 +78,7 @@ class SearchConfig:
     rollout_weight: float = 1.0
     rm_progress_weight: float = 0.0
     ab_depth: int = 0
+    ab_mode: str = 'full'
     ab_nodes: int = 128
     ab_every: int = 8
     ab_seconds: float = .02
@@ -90,7 +91,7 @@ class SearchConfig:
     fpu_reduction: float = .2
 
     def __post_init__(self):
-        if (self.ab_depth < 0 or self.ab_nodes < 1 or self.ab_every < 1
+        if (self.ab_mode not in ('full','quiescence') or self.ab_depth < 0 or self.ab_nodes < 1 or self.ab_every < 1
                 or not math.isfinite(self.ab_seconds) or self.ab_seconds <= 0
                 or not math.isfinite(self.ab_weight) or not 0 <= self.ab_weight <= 1
                 or not math.isfinite(self.move_seconds) or self.move_seconds < 0):
@@ -274,12 +275,17 @@ class MCTSAgent:
                 from chess_app.mcts.tactical import refine_value
                 estimate, stats = refine_value(game, self.evaluator, value,
                     depth=self.config.ab_depth, nodes=self.config.ab_nodes,
-                    seconds=self.config.ab_seconds, deadline=self._move_deadline)
+                    seconds=self.config.ab_seconds, deadline=self._move_deadline,mode=self.config.ab_mode)
                 self._ab_stats["ab_leaf_calls"] += 1
                 self._ab_stats["ab_nodes"] += stats["ab_nodes"]
                 self._ab_stats["ab_completed_iterations"] += bool(stats["ab_completed_depth"])
-                self._ab_stats["ab_completed_depth_1"] += stats["ab_completed_depth"] == 1
-                self._ab_stats["ab_completed_depth_2plus"] += stats["ab_completed_depth"] >= 2
+                if self.config.ab_mode=='quiescence':
+                    self._ab_stats['ab_quiescence_calls']+=1
+                    self._ab_stats['ab_quiescence_completed']+=bool(stats['ab_completed_depth'])
+                    self._ab_stats['ab_quiescence_fully_quiet']+=stats['q_fully_quiet']
+                else:
+                    self._ab_stats["ab_completed_depth_1"] += stats["ab_completed_depth"] == 1
+                    self._ab_stats["ab_completed_depth_2plus"] += stats["ab_completed_depth"] >= 2
                 if stats["ab_completed_depth"]:
                     value = (1 - self.config.ab_weight) * value + self.config.ab_weight * estimate
         node.value = value
@@ -295,7 +301,8 @@ class MCTSAgent:
         self._move_deadline = started + self.config.move_seconds if self.config.move_seconds else None
         self._expansions = 0
         self._ab_stats = {"ab_leaf_calls": 0, "ab_nodes": 0, "ab_completed_iterations": 0,
-                          "ab_completed_depth_1": 0, "ab_completed_depth_2plus": 0}
+                           "ab_completed_depth_1": 0, "ab_completed_depth_2plus": 0,
+                           'ab_quiescence_calls':0,'ab_quiescence_completed':0,'ab_quiescence_fully_quiet':0}
         root = self._root_node(game)
         if not root.expanded:
             self._expand(root)

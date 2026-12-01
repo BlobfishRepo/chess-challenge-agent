@@ -158,7 +158,7 @@ def fit(args):
                 number=attempts+index
                 request=training_request(number,specs,args.seed,args.ordinary_fraction)
                 tasks.append(({'snapshot':snapshot,'snapshot_sha256':snapshot_hash,'request':request,
-                    **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','c_puct','reuse_tree','solve_tree','minimax_weight','fpu_parent','fpu_reduction','ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
+                    **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','c_puct','reuse_tree','solve_tree','minimax_weight','fpu_parent','fpu_reduction','ab_mode','ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
                     'nnue':str(args.nnue),'tablebase':str(args.tablebase) if args.tablebase else None,
                     'nnue_prior_weight':args.nnue_prior_weight,'nnue_prior_temperature':args.nnue_prior_temperature},budget.deadline))
             for _,(samples,record) in collector.run_tasks(collect,tasks,budget=budget,label=f'Frozen NNUE self-play round {iteration}'):

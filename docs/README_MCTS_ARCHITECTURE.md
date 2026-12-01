@@ -369,3 +369,18 @@ retaining neural-policy influence. It is a hypothesis until measured.
 weights, opponent and simulation budget stay fixed. Parent policies inherit
 the same proposal setting unless `--parent-nnue-prior-weight` overrides it for
 an explicit component ablation. Non-root inference is unchanged.
+
+## Quiescence tactical option
+
+The hybrid can select `--ab-mode quiescence` instead of full-width iterative
+alpha-beta. It follows compliant captures/promotions, searches all check
+evasions and evaluates other leaves with the configured value callback. Actual
+controller terminals override static values. A checked frontier cannot stand
+pat; unfinished iterations preserve the previous completed estimate. This
+targets the tactical horizon problem described in [Stockfish's search source](https://raw.githubusercontent.com/official-stockfish/Stockfish/sf_18/src/search.cpp).
+
+Node/time limits cover the whole call. `--ab-depth` limits forcing depth in this
+mode, not a full-width chess depth. Quiescence calls, completed calls and quiet
+frontiers have distinct counters. Neither a stand-pat estimate nor an extended
+value sets a MCTS-Solver proof. The option remains experimental while teacher
+proxy diagnostics and frozen playing comparisons are measured.

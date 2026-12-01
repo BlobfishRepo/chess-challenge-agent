@@ -166,7 +166,7 @@ def main(argv=None):
             "c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
             "fpu_parent":args.fpu_parent,"fpu_reduction":args.fpu_reduction,
-            **{key:getattr(args,key) for key in ('ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
+            **{key:getattr(args,key) for key in ('ab_mode','ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
             "simulations":args.simulations,"move_seconds":args.move_seconds,
             "game_seconds":args.game_seconds,"max_plies":args.max_plies,
             "seed":args.seed+i*2},budget.deadline) for i,case in enumerate(selected)]

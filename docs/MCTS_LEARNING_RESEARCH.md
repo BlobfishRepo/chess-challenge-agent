@@ -497,3 +497,35 @@ are used directly for terminal children. The model still uses its own MCTS and
 project alpha-beta search; no Stockfish move/PV/search query is introduced.
 The blend defaults to zero. A matched root-weight grid and larger fixed
 simulation budget distinguish guidance from simply spending more search.
+
+The matched-value control 1544344 completed 16 games: frozen NNUE leaves beat
+heuristic leaves with the identical policy and MCTS settings by 11 wins, one
+loss and four draws (81.25% points). This supports the backbone route; its
+eight-pair exploratory interval remains wide. Anchored-head replay 1544348
+scored eight wins against heuristic and two wins/one loss/five draws against
+its initial policy. Neither small result establishes general strength.
+
+Fresh hybrid policy confirmation 1544352 returned seven wins/eight losses/one
+draw, complete coverage, so the earlier positive RL screen did not replicate.
+The initial supervised policy remains the baseline. Root-guidance MCTS grid
+1544364 at 1,024 simulations lost 8/8 with static prior weight 0.5; the weight-0
+control won one/lost seven against 1,000-node Stockfish. Keep the optional prior
+disabled. Hybrid grid 1544365 and all-node neural-policy test 1544371 follow.
+
+The next tactical option is the project's bounded capture/promotion quiescence
+search, including all compliant check evasions. It uses value-only callbacks,
+actual controller terminal returns, and a shared node/time budget across
+iterative depths. Checked frontier leaves request a deeper iteration; resource
+cutoffs retain the last completed estimate. Stand-pat is an estimate, never an
+actual controller action or solver proof. Quiescence counters are separate
+from full-width depth counters. This follows the horizon-effect motivation in
+[Stockfish's search source](https://raw.githubusercontent.com/official-stockfish/Stockfish/sf_18/src/search.cpp),
+with a separate project implementation retaining the complete RM history.
+
+`quiescence_audit` compares raw and extended board values with fixed-node
+Stockfish teacher scores on preserved ordinary match positions. It samples
+played histories after the opening, deduplicates exact shared histories,
+excludes claimable draws to avoid draw-protocol mismatch, and averages positions
+within each game before averaging games. It performs no optimization and makes
+no RM-outcome or playing-strength claim. JSONL/CSV retain positions, histories,
+actual teacher nodes/depths, per-band errors and quiescence completion coverage.

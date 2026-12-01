@@ -86,7 +86,9 @@ def test_root_prior_grid_keeps_policy_fixed_and_distinguishes_paired_cells(tmp_p
     assert main(['--run',str(run),'--experiment',str(tmp_path),'--output',str(output),
         '--candidates','foundation~root','--opponents','parent','--pairs','1','--workers','1',
         '--nnue',str(binary),'--parent-nnue',str(binary),'--nnue-prior-weights','0','.5',
+        '--variant','hybrid','--ab-modes','full','quiescence',
         '--simulations','1','--move-seconds','0','--max-plies','1','--seconds','30'])==0
     cells=json.loads((output/'summary.json').read_text())['cells']
-    assert {row['candidate'] for row in cells}=={'foundation~root [NNUE prior 0]','foundation~root [NNUE prior 0.5]'}
+    assert {row['candidate'] for row in cells}=={f'foundation~root [NNUE prior {weight}] [AB mode {mode}]'
+        for weight in ('0','0.5') for mode in ('full','quiescence')}
     assert all(row['games']==2 and row['outcomes']=={'truncated':2} for row in cells)

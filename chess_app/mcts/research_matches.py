@@ -72,6 +72,7 @@ class RootGuidedMCTSAgent(MCTSAgent):
 
 
 def add_tactical_arguments(parser):
+    parser.add_argument('--ab-mode',choices=['full','quiescence'],default='full')
     parser.add_argument('--ab-depth',type=int,default=2)
     parser.add_argument('--ab-nodes',type=int,default=256)
     parser.add_argument('--ab-every',type=int,default=16)
@@ -86,6 +87,7 @@ def search_config(task):
         solve_tree=task.get('solve_tree',False),minimax_weight=task.get('minimax_weight',0.),
         fpu_parent=task.get('fpu_parent',False),fpu_reduction=task.get('fpu_reduction',.2),
         ab_depth=task.get('ab_depth',2) if task['variant']=='hybrid' else 0,
+        ab_mode=task.get('ab_mode','full'),
         ab_nodes=task.get('ab_nodes',256),ab_every=task.get('ab_every',16),
         ab_seconds=task.get('ab_seconds',.05),ab_weight=task.get('ab_weight',.5))
 
@@ -216,6 +218,8 @@ def main(argv=None):
     add_prior_arguments(parser,parent=True)
     parser.add_argument('--nnue-prior-weights',type=float,nargs='+',
         help='Optional matched root-prior ablation grid with a fixed policy checkpoint')
+    parser.add_argument('--ab-modes',choices=['full','quiescence'],nargs='+',
+        help='Optional matched tactical-mode grid; all other tactical limits stay fixed')
     args=parser.parse_args(argv)
     search_config(vars(args))
     prior_options(vars(args));prior_options(vars(args),parent=True)
@@ -223,6 +227,7 @@ def main(argv=None):
         if args.nnue is None:parser.error('NNUE prior grid requires --nnue')
         for proposed in args.nnue_prior_weights:
             prior_options({'nnue_prior_weight':proposed,'nnue_prior_temperature':args.nnue_prior_temperature})
+    if args.ab_modes is not None and args.variant!='hybrid':parser.error('Tactical mode grid requires --variant hybrid')
     if set(args.opponents)-{"parent","heuristic","stockfish"} or not 0<=args.weight<=1:
         parser.error("Invalid opponent or blend")
     if 'stockfish' in args.opponents and (args.scope!='standard' or args.stockfish is None or not args.stockfish.is_file()):
@@ -259,7 +264,9 @@ def main(argv=None):
             hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
         for nnue_weight in args.nnue_prior_weights if args.nnue_prior_weights is not None else [args.nnue_prior_weight]:
             label=f'{name} [NNUE prior {nnue_weight:g}]' if args.nnue_prior_weights is not None else name
-            candidates.append((label,str(policy),str(value) if value else None,weight,policy_mode,nnue_weight))
+            for ab_mode in args.ab_modes if args.ab_modes is not None else [args.ab_mode]:
+                mode_label=f'{label} [AB mode {ab_mode}]' if args.ab_modes is not None else label
+                candidates.append((mode_label,str(policy),str(value) if value else None,weight,policy_mode,nnue_weight,ab_mode))
     atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         "checkpoint_hashes":hashes,"scope":"Frozen adaptive development screen; not promotion, Elo or final Core test"})
     records=[]
@@ -270,7 +277,7 @@ def main(argv=None):
         tasks=[]
         for pair in range(args.pairs):
             for spec_index,spec in enumerate(specs):
-                for name,policy,value,weight,policy_mode,nnue_weight in candidates:
+                for name,policy,value,weight,policy_mode,nnue_weight,ab_mode in candidates:
                     for opponent in args.opponents:
                         tasks.append(({"policy":policy,"value":value,"weight":weight,
                             "parent":str(args.run/"initial.pt"),"opponent":opponent,"candidate":name,
@@ -284,7 +291,7 @@ def main(argv=None):
                             "nnue_scale":args.nnue_scale,"c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
                             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
                             "fpu_parent":args.fpu_parent,"fpu_reduction":args.fpu_reduction,
-                            **{key:getattr(args,key) for key in ('ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
+                            **{key:getattr(args,key) for key in ('ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},'ab_mode':ab_mode,
                             "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,
                             "seed":args.seed+spec_index*10000+pair*2,"simulations":args.simulations,
                             "move_seconds":args.move_seconds,"max_plies":args.max_plies,
