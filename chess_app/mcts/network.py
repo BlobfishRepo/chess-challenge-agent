@@ -207,14 +207,24 @@ def tensor_batch(observations: list[dict[str, np.ndarray]], device: str) -> dict
 
 
 class NeuralEvaluator:
-    def __init__(self, model: PolicyValueNet, *, device: str = "cpu"):
+    def __init__(self, model: PolicyValueNet, *, device: str = "cpu", ordinary_actor_context=False):
         self.model = model.to(device)
         self.device = device
+        self.ordinary_actor_context=ordinary_actor_context
+
+    def observation(self,game):
+        from chess_app.mcts.state import encode_game_observation
+        observation=encode_game_observation(game)
+        if self.ordinary_actor_context and not game.rules:
+            # With no rules, an arbitrary challenge-owner designation must not
+            # distinguish otherwise identical agents in a color-paired match.
+            observation["metadata"]=observation["metadata"].copy()
+            observation["metadata"][1]=observation["metadata"][0]
+        return observation
 
     @torch.inference_mode()
     def evaluate(self, game: ChessGame, moves: tuple[str, ...]) -> tuple[dict[str, float], float]:
         self.model.eval()
-        from chess_app.mcts.state import encode_game_observation
         if isinstance(self.model, KnowledgePolicyValueNet):
             from chess_app.mcts.knowledge import knowledge_inputs
 
@@ -224,7 +234,7 @@ class NeuralEvaluator:
                 return HeuristicEvaluator().evaluate(game, moves)
 
             base, base_value, features = knowledge_inputs(game, moves)
-            inputs = [tensor_batch([encode_game_observation(game)], self.device),
+            inputs = [tensor_batch([self.observation(game)], self.device),
                       torch.as_tensor(features[None], device=self.device)]
             if isinstance(self.model, SpatialKnowledgePolicyValueNet):
                 squares = [(move.from_square, move.to_square) for move in map(chess.Move.from_uci, moves)]
@@ -240,7 +250,7 @@ class NeuralEvaluator:
                                               torch.tensor([base_value], device=self.device), for_search=True)
             probabilities = logits[0].softmax(0).cpu().tolist() if self.model.policy_scale else base
             return dict(zip(moves, probabilities)), float(value.item()) if self.model.value_scale else base_value
-        logits, value = self.model(tensor_batch([encode_game_observation(game)], self.device))
+        logits, value = self.model(tensor_batch([self.observation(game)], self.device))
         actions = [encode_move(chess.Move.from_uci(move)) for move in moves]
         probabilities = logits[0, actions].softmax(0).cpu().tolist()
         return dict(zip(moves, probabilities)), float(value.item())

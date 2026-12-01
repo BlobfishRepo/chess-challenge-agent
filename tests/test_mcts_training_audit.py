@@ -255,3 +255,21 @@ def test_research_dashboard_aggregates_separate_iterations(tmp_path):
     data=read_progress(tmp_path)
     assert [r["variant"] for r in data["fits"]]==["mcts-research-a/candidate","mcts-research-b/candidate"]
     assert set(data["audit"])=={"mcts-research-a","mcts-research-b"}
+
+
+def test_ordinary_policy_role_normalization_is_explicit_and_preserves_real_rule_owner():
+    from chess_app.mcts.network import EngineKnowledgePolicyValueNet,NeuralEvaluator
+    torch.manual_seed(18)
+    model=EngineKnowledgePolicyValueNet()
+    torch.nn.init.normal_(model.move_head[-1].weight,std=.2)
+    evaluator=NeuralEvaluator(model,ordinary_actor_context=True)
+    games=[ChessGame("CHALLENGE()",color) for color in (True,False)]
+    moves=tuple(m.uci() for m in games[0].compliant_moves())
+    a,_=evaluator.evaluate(games[0],moves)
+    b,_=evaluator.evaluate(games[1],moves)
+    assert a==b
+    assert games[0].challenged_color is True and games[1].challenged_color is False
+    grammar="CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+    rule_games=[ChessGame(grammar,color) for color in (True,False)]
+    assert evaluator.observation(rule_games[0])["metadata"][1]==1
+    assert evaluator.observation(rule_games[1])["metadata"][1]==0

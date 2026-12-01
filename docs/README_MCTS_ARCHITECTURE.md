@@ -191,3 +191,30 @@ successful process exits automatically set `playing_strength_validated` true.
 
 Reproduction commands and actual remote job/run identifiers are maintained in
 [MCTS_LEARNING_RESEARCH.md](MCTS_LEARNING_RESEARCH.md).
+
+## Approved pretrained backbone experiment
+
+The next experimental architecture replaces ordinary board-value inference with
+frozen, pretrained Stockfish 18 big NNUE weights. This is credited pretrained
+capability, not a value network trained from scratch by this project. Our neural
+policy, PUCT/MCTS, optional project alpha-beta tactical search and reward-machine
+controller remain in use. Static leaf queries never ask Stockfish for a move,
+PV or search. The external helper's `go`/benchmark entry points are disabled.
+
+`frozen_nnue.py` queries a separately built helper from
+`scripts/prepare_frozen_nnue.py`. It uses the big network's raw static output,
+normalized to side-to-move centipawns, then maps it monotonically inside terminal
+value bounds. Native accumulator caches are reused; Python caches exact FENs.
+The external Stockfish source, weights and build retain their upstream credit,
+GPLv3 notices and recorded source/network/patch hashes. Existing production
+checkpoints and training defaults are unchanged while this route is measured.
+
+NNUE sees ordinary board features. RM legality, historical obligations, failure
+and terminal rewards are computed by the project controller. A future rule-aware
+value component must be trained and evaluated separately against actual Core
+returns; ordinary Stockfish values must not be mislabelled as challenge outcomes.
+
+Policy RL should use our MCTS visit targets with teacher replay and a frozen
+parent-policy anchor to limit forgetting. Frozen NNUE receives no optimizer
+updates. Learning must be established by frozen candidate-versus-parent playing
+comparisons and separate ordinary/Core controls, beyond fitting teacher targets.

@@ -14,14 +14,13 @@ import torch
 from chess_app.mcts.accumulator_value import AccumulatorValueNet, AccumulatorCache
 from chess_app.mcts.extensive_state import atomic_json
 from chess_app.mcts.network import NeuralEvaluator, load_checkpoint, tensor_batch
-from chess_app.mcts.state import encode_game_observation
 
 
 class SparsePolicyEvaluator:
-    def __init__(self, policy, value, weight, policy_mode="all"):
+    def __init__(self, policy, value, weight, policy_mode="all",ordinary_actor_context=False):
         if not 0 <= weight <= 1:
             raise ValueError("value blend must be in [0,1]")
-        self.policy=NeuralEvaluator(policy,device="cpu")
+        self.policy=NeuralEvaluator(policy,device="cpu",ordinary_actor_context=ordinary_actor_context)
         if policy_mode not in ("all","root","heuristic"):
             raise ValueError("Unknown policy depth mode")
         self.policy_mode,self.root_ply=policy_mode,None
@@ -37,23 +36,23 @@ class SparsePolicyEvaluator:
         priors,baseline=(self.policy if use_neural else self.heuristic).evaluate(game,moves)
         if self.value is None:
             return priors,baseline
-        observations=tensor_batch([encode_game_observation(game)],"cpu")
+        observations=tensor_batch([self.policy.observation(game)],"cpu")
         white,black=self.cache.get(game.board)
         value=float(self.value.finish(observations,white[None],black[None])[0])
         return priors,(1-self.weight)*baseline+self.weight*value
 
 
-def evaluator(policy_path,value_path=None,weight=0.,policy_mode="all"):
+def evaluator(policy_path,value_path=None,weight=0.,policy_mode="all",ordinary_actor_context=False):
     model,_=load_checkpoint(Path(policy_path))
     model.value_neural_weight=0.
     if value_path is None:
-        return NeuralEvaluator(model) if policy_mode=="all" else SparsePolicyEvaluator(model,None,0.,policy_mode)
+        return NeuralEvaluator(model,ordinary_actor_context=ordinary_actor_context) if policy_mode=="all" else SparsePolicyEvaluator(model,None,0.,policy_mode,ordinary_actor_context)
     document=torch.load(value_path,map_location="cpu",weights_only=True)
     if document["format"]!="experimental-piece-square-value-v1":
         raise ValueError("Unsupported value checkpoint")
     value=AccumulatorValueNet(width=document["width"],**document.get("configuration",{}))
     value.load_state_dict(document["state_dict"])
-    return SparsePolicyEvaluator(model,value,weight,policy_mode)
+    return SparsePolicyEvaluator(model,value,weight,policy_mode,ordinary_actor_context)
 
 
 from chess_app.mcts.search import MCTSAgent
@@ -62,7 +61,7 @@ from chess_app.mcts.search import MCTSAgent
 class RootGuidedMCTSAgent(MCTSAgent):
     """Research-only root policy hook; production MCTS behavior is unchanged."""
     def search(self,game,**kwargs):
-        if isinstance(self.evaluator,SparsePolicyEvaluator):
+        if hasattr(self.evaluator,"root_ply"):
             self.evaluator.root_ply=len(game._history)
         return super().search(game,**kwargs)
 
@@ -73,8 +72,9 @@ def play(task,deadline):
     from chess_app.mcts.search import MCTSAgent,SearchConfig
     from chess_app.mcts.validation import evaluate_matches
     from chess_app.rl.challenges import ChallengeSpec
-    candidate=evaluator(task["policy"],task["value"],task["weight"],task.get("policy_mode","all"))
-    parent=evaluator(task["parent"],policy_mode=task.get("parent_policy_mode","all")) if task["opponent"]=="parent" else None
+    context=task.get("ordinary_actor_context",False)
+    candidate=evaluator(task["policy"],task["value"],task["weight"],task.get("policy_mode","all"),context)
+    parent=evaluator(task["parent"],policy_mode=task.get("parent_policy_mode","all"),ordinary_actor_context=context) if task["opponent"]=="parent" else None
     config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
         ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
     # Parent has the same backend; heuristic opponent remains plain MCTS.
@@ -84,12 +84,17 @@ def play(task,deadline):
         return perf_counter()>=deadline or (stop is not None and stop.is_set())
     openings=([OPENINGS[task["pair"]%len(OPENINGS)][1].split()]
               if task["grammar"]=="CHALLENGE()" else None)
-    return evaluate_matches(lambda seed:RootGuidedMCTSAgent(config,candidate,seed=seed),
+    result=evaluate_matches(lambda seed:RootGuidedMCTSAgent(config,candidate,seed=task["seed"] if task.get("symmetric_seeds") else seed),
         (ChallengeSpec(task["challenge"],task["grammar"]),),
         opponent_factory=lambda seed:RootGuidedMCTSAgent(other,parent,seed=seed),
         opponent=task["opponent"],games=2,seed=task["seed"],
         max_plies=task["max_plies"],max_seconds=task["game_seconds"],
         stop_requested=stopped,verbose=False,opening_sequences=openings)
+    if task.get("symmetric_seeds"):
+        for row in result["episodes"]:
+            row.update(candidate_seed=task["seed"],opponent_seed=task["seed"],
+                seed_mode="same search seed within color pair")
+    return result
 
 
 def summarize(records,pairs):
@@ -135,11 +140,13 @@ def main(argv=None):
     parser.add_argument("--max-plies",type=int,default=1024)
     parser.add_argument("--weight",type=float,default=.25)
     parser.add_argument("--parent-policy-mode",choices=["all","root","heuristic"],default="all")
+    parser.add_argument("--ordinary-actor-context",action="store_true")
+    parser.add_argument("--symmetric-seeds",action="store_true")
     parser.add_argument("--seed",type=int,default=2302000000)
     args=parser.parse_args(argv)
     if set(args.opponents)-{"parent","heuristic"} or not 0<=args.weight<=1:
         parser.error("Invalid opponent or blend")
-    if min(args.pairs,args.workers,args.simulations,args.max_plies,args.move_seconds,args.game_seconds,args.seconds)<=0:
+    if min(args.pairs,args.workers,args.simulations,args.max_plies,args.game_seconds,args.seconds)<=0 or args.move_seconds<0:
         parser.error("Counts and budgets must be positive")
     args.output.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(1)
@@ -180,6 +187,7 @@ def main(argv=None):
                         tasks.append(({"policy":policy,"value":value,"weight":weight,
                             "parent":str(args.run/"initial.pt"),"opponent":opponent,"candidate":name,
                             "policy_mode":policy_mode,"parent_policy_mode":args.parent_policy_mode,
+                            "ordinary_actor_context":args.ordinary_actor_context,"symmetric_seeds":args.symmetric_seeds,
                             "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,
                             "seed":args.seed+spec_index*10000+pair*2,"simulations":args.simulations,
                             "move_seconds":args.move_seconds,"max_plies":args.max_plies,

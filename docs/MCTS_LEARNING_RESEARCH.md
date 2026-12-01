@@ -237,3 +237,42 @@ position/ranking errors, selected checkpoints, source hashes and fit histories.
 Passing the supervised fit is not promotion. Fresh MCTS, hybrid, and subsequent
 Core experiments are still required before any claim of useful learned search
 or strong chess.
+
+The v4 GPU job 1542935 derived 235,255 nonterminal child states (188,424 train,
+46,831 reserved). The 6.3M-parameter critic selected update 1,792 and stopped
+after 3,328 updates. Reserved proxy MSE was 0.15795 versus heuristic 0.17453,
+but best-child agreement was 18.85% versus heuristic 20.38%. This is inadequate
+evidence for deploying the student as a stronger playing evaluator.
+
+## Fifth iteration: frozen pretrained NNUE
+
+The user explicitly approved a pretrained frozen Stockfish NNUE backbone.
+Our policy, MCTS, optional tactical alpha-beta and RM remain project components.
+Stockfish full search remains a teacher/opponent; agent leaf queries request
+static NNUE inference only. Pretrained strength must be credited to Stockfish.
+
+The official sf_18 source archive SHA256 is
+`22a195567e3493e7c9ca8bf8fa2339f4ffc876384849ac8a417ff4b919607e7b`.
+`scripts/prepare_frozen_nnue.py` copies a pristine source tree to a NEW external
+directory, adds `frozen_eval`, disables the go/bench command entry points, exports
+the pinned networks from the existing official binary, verifies their name/hash
+prefixes and records the patch/network hashes. External source retains GPLv3,
+Copying.txt and AUTHORS. No upstream source is vendored into this repository.
+
+The adapter uses the big network's static PSQT plus positional output, converted
+to UCI centipawns for the side to move. It works in check and performs no engine
+tree search. A monotone arctangent maps scores inside (-0.98,0.98), leaving actual
+controller terminal wins/losses at +/-1. Its process/cache is local to each worker.
+The exact board FEN is sent; RM states and terminal outcomes remain authoritative
+in our controller and search. This ordinary NNUE value is not an RM return model.
+
+Before scaling, `endgame_probe.py` measures conversion on reserved teacher-mate
+study positions, paired with their color mirrors, reset clocks/history disclosed.
+Draws fail conversion; cutoffs remain unresolved. Fixed simulation budgets,
+optional ordinary actor-context normalization and symmetric seeds make controls
+less dependent on wall-clock speed and irrelevant challenge-owner metadata.
+
+Focused teacher analysis found forced-mate witnesses in sampled positions from
+56 of the 80 drawn old training games. This does not make their eventual draw
+labels incorrect: it demonstrates that the policy often failed to convert wins.
+Preserve the pretrained backbone rather than replacing it with those outcomes.
