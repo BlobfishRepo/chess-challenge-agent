@@ -529,3 +529,10 @@ excludes claimable draws to avoid draw-protocol mismatch, and averages positions
 within each game before averaging games. It performs no optimization and makes
 no RM-outcome or playing-strength claim. JSONL/CSV retain positions, histories,
 actual teacher nodes/depths, per-band errors and quiescence completion coverage.
+
+`policy_mechanics` checks another possible explanation without fitting weights:
+whether bounded residual logits saturate into a shared offset that leaves the
+heuristic ranking unchanged. It reports raw-score spread, tanh slopes, relative
+correction range, heuristic agreement, teacher support and tie-aware agreement.
+Teacher best-move ties are not treated as unique labels. This is a diagnostic
+hypothesis; the saturation test fixture does not imply real checkpoints saturate.
