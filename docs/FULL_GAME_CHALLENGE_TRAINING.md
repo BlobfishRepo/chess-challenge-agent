@@ -1,5 +1,10 @@
 # Full-game policy and value training
 
+**Selected architecture:** use [full-Core policy training with frozen NNUE](CORE_POLICY_FROZEN_NNUE.md).
+It trains the policy with RM-aware MCTS directly over all 50 Core training rules,
+without pilot gates or a learned critic. The older policy/value launchers below
+are historical alternatives, not the selected full-run configuration.
+
 For the current December 1 results, read the
 [research verdict](MCTS_RESEARCH_VERDICT_20261201.md) and
 [architecture README](README_MCTS_ARCHITECTURE.md) first. Frozen NNUE improved

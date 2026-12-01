@@ -8,18 +8,25 @@ Current remote jobs, logs, dashboard access and exports are listed in the
 The [December 1 verdict](MCTS_RESEARCH_VERDICT_20261201.md) summarizes the
 completed training, matched Core controls and failed fresh policy confirmation.
 
-## Current research candidate
+## Selected working architecture
 
-The current candidate combines the project's neural policy and PUCT/MCTS with
-a frozen pretrained Stockfish 18 big NNUE evaluator. Both variants keep the
-same reward-machine controller; the hybrid adds the project's alpha-beta
-refinement. Stockfish search is disabled in the leaf-evaluation helper.
+Use the [full-Core policy training recipe](CORE_POLICY_FROZEN_NNUE.md): v7
+mate-aware policy, frozen pretrained NNUE, RM-aware MCTS with solver and tree
+reuse, 256 simulations. Train the policy directly on all Core training rules
+without pilot/progression gates. No learned value network or terminal-actor
+objective is trained in this recipe. Alpha-beta remains experimental and is off.
+The rest of this README also describes historical ablations; their presence
+does not enable them in the selected recipe.
+
+The selected architecture combines the project's neural policy and PUCT/MCTS
+with a frozen pretrained Stockfish 18 big NNUE evaluator. The reward-machine
+controller remains authoritative. Stockfish search is disabled in the helper.
 
 | Component | How it obtains its behavior |
 | --- | --- |
-| Neural move policy | Teacher imitation, MCTS visit-target learning, and optional fresh terminal-return actor updates, with teacher replay and an initial-policy KL anchor |
+| Neural move policy | v7 supervised start, then self-play MCTS visit-target training with teacher replay and an initial-policy KL anchor |
 | Board value | Credited pretrained Stockfish NNUE weights, frozen throughout these experiments |
-| Auxiliary outcome head | Actual completed-game returns; its predictions currently have no search weight |
+| Auxiliary outcome head | Frozen and unused in the selected recipe; historical experiments trained it on completed-game returns |
 | Constraint legality and outcomes | Authoritative symbolic reward machines and full game history |
 | Optional ordinary endgame advice | Verified frozen 3/4-piece Syzygy tables; all nonempty challenge grammars skip this filter |
 
@@ -48,14 +55,15 @@ mate-aware policy converted six of eight games; optional tablebase advice
 converted eight of eight. This is external finishing capability on a small,
 adaptive study suite. Parent FPU converted two of eight and is not adopted.
 
-These experiments create new output directories and preserve previous runs.
-Production training defaults remain available independently of this candidate.
+The selected full training run creates a new output directory and preserves
+previous runs. Historical production launchers remain separate; use
+`core_policy_training` / `train_core_policy.slurm` for the selected recipe.
 
 Against a separate Stockfish 18 opponent restricted to 1,000 nodes per move,
 the early 256-simulation candidates lost every game in their four-game cells.
 Larger search and tactical screens have not closed that gap. This architecture
 is a supported research direction, not a near-Stockfish model or a reason to
-launch an unmonitored multi-day run.
+claim the requested full training run will improve strength.
 
 ## Playing path
 

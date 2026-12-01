@@ -1,5 +1,9 @@
 # Bounded next experiment: NNUE-informed policy features
 
+**Deferred:** the user chose direct full-Core training of the existing v7
+policy + frozen NNUE architecture instead. See [the selected recipe](CORE_POLICY_FROZEN_NNUE.md).
+The ranker proposed here has not been implemented or submitted.
+
 **Proposal only. No compute is submitted and no new architecture is implemented.**
 The [completed verdict](MCTS_RESEARCH_VERDICT_20261201.md) remains unchanged.
 

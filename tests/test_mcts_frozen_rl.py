@@ -65,6 +65,22 @@ def test_context_training_preserves_board_and_shared_features_while_learning_out
     assert any(not torch.equal(before[key],value) for key,value in model.state_dict().items() if key.startswith('move_head.'))
 
 
+def test_policy_only_self_play_updates_policy_without_optimizing_a_value_network():
+    model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
+    reference=deepcopy(model).eval()
+    before={key:value.clone() for key,value in model.state_dict().items()}
+    configure_trainable(model,'policy')
+    optimizer=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=1e-3)
+    samples=canonical_samples([sample(1.),sample(-1.)])
+    report=update(model,reference,optimizer,[samples],samples,rng=random.Random(2),steps=2,
+        batch_size=2,device='cpu',outcome_weight=0.,policy_outcome_weight=0.)
+    assert report['terminal_value_observations']==report['terminal_policy_observations']==0
+    assert report['terminal_search_policy_observations']==4
+    assert all(torch.equal(before[key],value) for key,value in model.state_dict().items() if key.startswith('value.'))
+    assert all(not p.requires_grad and p.grad is None for p in model.value.parameters())
+    assert any(not torch.equal(before[key],value) for key,value in model.state_dict().items() if key.startswith('move_head.'))
+
+
 def test_auxiliary_outcome_gradient_can_be_isolated_from_policy_encoders():
     model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
     with torch.no_grad():model.value[-1].weight.normal_(std=.1)
@@ -108,7 +124,8 @@ def test_requests_use_registered_grammar_and_balance_both_colors_for_all_conditi
 
 
 @pytest.mark.parametrize('terminal_start',[False,True])
-def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlabelled(tmp_path,monkeypatch,terminal_start):
+@pytest.mark.parametrize('policy_only',[False,True])
+def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlabelled(tmp_path,monkeypatch,terminal_start,policy_only):
     import json
     from chess_app.mcts.frozen_rl import main
     from chess_app.mcts.network import save_checkpoint
@@ -131,17 +148,36 @@ def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlab
     save_checkpoint(policy,model)
     save_corpus(corpus,[sample(),sample()],['train','validation'],{'format':'knowledge-teacher-corpus-v1'})
     output=tmp_path/'online'
+    extra=(['--trainable','policy','--outcome-weight','0','--no-teacher-stop'] if policy_only else [])
+    # A deliberately failing retention threshold must not stop the full recipe.
+    import chess_app.mcts.pretrain as pretrain
+    original_measure=pretrain.measure
+    checks=[]
+    def measure(*args,**kwargs):
+        result=original_measure(*args,**kwargs)
+        result['policy_kl']=float(len(checks));checks.append(result)
+        return result
+    monkeypatch.setattr(pretrain,'measure',measure)
+    rounds=2 if policy_only else 1
     assert main(['--policy',str(policy),'--corpus',str(corpus),'--nnue',str(binary),'--output',str(output),
         '--workers','1','--threads','1','--rounds','1','--games-per-round','1','--simulations','1',
-        '--max-plies','1','--updates-per-round','1','--batch-size','1','--seconds','30','--game-seconds','10'])==0
+        '--max-plies','1','--updates-per-round','1','--batch-size','1','--seconds','30','--game-seconds','10',
+        '--rounds',str(rounds),'--checkpoint-every','25','--save-latest','--patience','1',*extra])==0
     summary=json.loads((output/'summary.json').read_text())
-    assert summary['optimizer_updates']==1 and summary['attempts']==1 and summary['completed']==int(terminal_start)
-    assert summary['terminal_value_observations']==int(terminal_start) and summary['rl_verified'] is terminal_start
-    assert summary['terminal_label_positions']==int(terminal_start) and summary['search_policy_positions']==1
+    assert summary['optimizer_updates']==rounds and summary['attempts']==rounds and summary['completed']==rounds*int(terminal_start)
+    assert summary['terminal_value_observations']==rounds*int(terminal_start and not policy_only) and summary['rl_verified'] is terminal_start
+    assert summary['search_policy_rl_verified'] is terminal_start
+    assert summary['terminal_label_positions']==rounds*int(terminal_start) and summary['search_policy_positions']==rounds
     assert summary['playing_strength_validated'] is False
-    record=json.loads((output/'experience.jsonl').read_text().strip())
+    record=json.loads((output/'experience.jsonl').read_text().splitlines()[0])
     if terminal_start:
         assert record['outcome']=='completed' and record['trace'][0]['value_target']==1.
     else:
         assert record['outcome']=='truncated' and 'value_target' not in record['trace'][0]
     assert (output/'final.pt').exists() and (output/'history.csv').exists()
+    assert (output/'latest.pt').exists() and not list(output.glob('iteration-*.pt'))
+    assert len((output/'history.csv').read_text().splitlines())==rounds+1
+    coverage=json.loads((output/'coverage.json').read_text())
+    assert sum(cell['attempts'] for cell in coverage['conditions'].values())==rounds
+    assert sum(cell['completed'] for cell in coverage['conditions'].values())==rounds*int(terminal_start)
+    if policy_only:assert summary['stop_reason']=='round_budget'

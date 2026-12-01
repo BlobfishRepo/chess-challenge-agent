@@ -23,6 +23,8 @@ def read_progress(root):
                 for name,data in children for row in data["active_fits"]],
             "policy_histories":[dict(row,variant=name+"/"+row['variant'])
                 for name,data in children for row in data.get('policy_histories',[])],
+            "online_histories":[dict(row,variant=name+"/"+row['variant'])
+                for name,data in children for row in data.get('online_histories',[])],
             "screens":{name+"/"+screen:value for name,data in children for screen,value in data["screens"].items()},
             "scope":"All research iterations; adaptive development, no automatic promotion or Elo claim."}
     teacher=read(root/"focused-teacher/progress.json",{})
@@ -50,6 +52,7 @@ def read_progress(root):
                 cell.update(planned_games=2*pairs,attempt_score_lower=points/(2*pairs),
                     attempt_score_upper=(points+unresolved)/(2*pairs))
         return data
+    online=online_rows(root)
     return {"root":str(root.resolve()),"audit":read(results/"audit.json",{}),
         "fits":read(results/"summary.json",{}).get("variants",[]),
         "active_fits":[read(p,{}) for p in sorted(results.glob("*/progress.json"))]+
@@ -60,7 +63,10 @@ def read_progress(root):
             ([{"variant":"king-relative NNUE (supervised)","step":distillation.get("step",distillation.get("optimizer_updates")),
                "reserved_value_mse":distillation.get("validation_mse")}] if distillation else [])+teacher_runs,
         'policy_histories':policy_histories,
-        "screens":{**{p.parent.name:screen(p) for p in sorted(root.glob("screen*/progress.json"))},
+        'online_histories':[{'variant':name,'history':[row for row in online if row['run']==name]}
+            for name in sorted({row['run'] for row in online})],
+        "screens":{**{p.parent.relative_to(root).as_posix():screen(p) for p in sorted(
+            list(root.glob("screen*/progress.json"))+list(root.glob('online*/screen*/progress.json')))},
             **{p.parent.name:{"completed_tasks":read(p,{}).get("games",0),
                 "planned_tasks":read(p,{}).get("planned_games",0),
                 "cells":[{"candidate":read(p,{}).get("label",p.parent.name),
@@ -77,6 +83,8 @@ td,th{text-align:left;padding:.6rem;border-bottom:1px solid #ddd}small{color:#53
 <section><h2>Training and data progress</h2><div id="active"></div></section>
 <section><h2>Teacher policy learning</h2><div id="teacherplots"></div>
 <small>Reserved teacher KL measures imitation, not playing strength. Blue: new episode holdout; orange: earlier teacher retention.</small></section>
+<section><h2>Self-play policy training</h2><div id="onlineplots"></div>
+<small>Blue: MCTS visit KL (changing targets). Orange: reserved teacher KL (retention). Neither measures playing strength.</small></section>
 <section><h2>Selected prediction diagnostics</h2><div id="fits"></div>
 <small>Lower prediction error does not establish stronger play. Calibration is a reused diagnostic.</small></section>
 <section><h2>Frozen playing screens</h2><div id="screens"></div>
@@ -87,7 +95,7 @@ const number=x=>typeof x==='number'?x.toFixed(4):x??'—';
 function table(target,headers,rows){const node=document.getElementById(target);node.replaceChildren();
 const t=document.createElement('table'),head=t.insertRow();for(const h of headers){const c=document.createElement('th');c.textContent=h;head.append(c)}
 for(const row of rows){const tr=t.insertRow();for(const v of row){const c=tr.insertCell();c.textContent=number(v)}}node.append(t)}
-function teacherplots(histories){const target=document.getElementById('teacherplots');target.replaceChildren();
+function teacherplots(histories,targetId='teacherplots',xLabel='Epoch'){const target=document.getElementById(targetId);target.replaceChildren();
 if(!histories.length){target.textContent='Waiting for policy-fit measurements';return}
 const ns='http://www.w3.org/2000/svg';
 for(const entry of histories){const label=document.createElement('p');label.textContent=entry.variant;target.append(label);
@@ -98,13 +106,14 @@ elem('path',{d:'M55 15V190H680',fill:'none',stroke:'#9ba9b6'});
 for(const [key,color] of [['validation','#2668c9'],['retention','#d56b22']]){const points=rows.filter(r=>Number.isFinite(r[key]?.policy_kl));
 elem('polyline',{points:points.map(r=>(55+625*r.epoch/maxX)+','+(190-170*r[key].policy_kl/maxY)).join(' '),fill:'none',stroke:color,'stroke-width':2});
 for(const r of points)elem('circle',{cx:55+625*r.epoch/maxX,cy:190-170*r[key].policy_kl/maxY,r:3,fill:color})}
-for(const [x,y,s] of [[6,25,maxY.toFixed(3)],[25,194,'0'],[55,216,'0'],[640,216,'Epoch '+maxX]])elem('text',{x,y,'font-size':12}).textContent=s;
+for(const [x,y,s] of [[6,25,maxY.toFixed(3)],[25,194,'0'],[55,216,'0'],[600,216,xLabel+' '+number(maxX)]])elem('text',{x,y,'font-size':12}).textContent=s;
 target.append(svg)}}
 async function update(){try{const d=await(await fetch('/data.json',{cache:'no-store'})).json();
 document.getElementById('root').textContent=d.root;
 document.getElementById('status').textContent=d.scope+' Updated '+new Date().toLocaleTimeString();
 table('active',['Variant','Phase','Completed / attempted games','Updates / teacher positions','Teacher policy KL','Unique terminal actor positions','Active terminal actor optimizer samples'],d.active_fits.map(r=>[r.variant,r.phase,r.attempts==null?'':(r.completed??0)+' / '+r.attempts,r.step,r.teacher_policy_kl??r.latest?.reserved_teacher_policy_kl,r.terminal_policy_label_positions,r.active_terminal_policy_observations]));
 teacherplots(d.policy_histories??[]);
+teacherplots((d.online_histories??[]).map(entry=>({variant:entry.variant,history:entry.history.map(r=>({epoch:r.elapsed_seconds/3600,validation:{policy_kl:r.policy_kl},retention:{policy_kl:r.reserved_teacher_policy_kl}}))})), 'onlineplots','Hours');
 table('fits',['Variant','Selected update','Game-disjoint MSE','Saved calibration MSE','Teacher policy KL'],d.fits.map(r=>[r.variant,r.best_step,r.validation?.all?.value_mse,r.calibration_diagnostic?.all?.value_mse,r.teacher_validation?.policy_kl]));
 const rows=[];for(const [screen,data] of Object.entries(d.screens)){for(const r of data.cells??[])rows.push([screen+' '+(data.completed_tasks??0)+'/'+(data.planned_tasks??0),r.candidate,r.challenge,r.opponent,r.games,r.pair_interval?.mean,(r.attempt_score_lower==null?'—':number(r.attempt_score_lower)+' to '+number(r.attempt_score_upper)),(r.pair_interval?.low==null?'—':number(r.pair_interval.low)+' to '+number(r.pair_interval.high)),r.adequate?'complete':'pending / unresolved'])}
 table('screens',['Screen','Candidate','Condition','Opponent','Games','Complete-pair score','Attempt score bounds (unresolved outcomes)','Pair interval','Coverage'],rows);
