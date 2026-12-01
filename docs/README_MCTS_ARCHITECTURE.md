@@ -436,3 +436,42 @@ iteration, the outer iteration is discarded and the previous completed
 full-width value survives. Diagnostics distinguish full-width depth from the
 number of forcing calls and completed forcing iterations. It supplies an
 estimate to MCTS and cannot create a terminal proof.
+
+## Direct terminal-return policy update
+
+An optional actor objective lets actual full-game outcomes update the deployed
+move policy, alongside MCTS visit distillation. The existing auxiliary outcome
+head remains separate. With `--neural-exploration 0.1`, the collector conditions
+on a frozen MCTS move proposal `e` and samples from:
+
+```text
+mu_theta(a | state, e) = 0.9 * indicator(a == e) + 0.1 * pi_theta(a | state)
+advantage             = actual_terminal_return - frozen_search_state_baseline
+ratio                 = mu_theta(played_action) / recorded_behavior_probability
+L_actor               = -mean(min(ratio * advantage,
+                                 clip(ratio, 0.8, 1.2) * advantage))
+```
+
+The proposal and state baseline are fixed for that collected trajectory. MCTS
+is not differentiated. Samples record the played action, expert proposal,
+mixture, exact behavior probability and actor-perspective baseline. A solved
+MCTS root or sole legal move keeps its selected action and has no actor update.
+Optional ordinary tablebase finishing positions with at most four pieces also
+keep the MCTS proposal; exploration does not override that finishing stage.
+The clipped surrogate follows [PPO](https://arxiv.org/abs/1707.06347), applied to
+this project's conditional expert/actor mixture. This is a game-balanced fresh
+state surrogate, not a claim of exact differentiation through the full search.
+
+`--policy-outcome-weight 0.5` adds this term to the teacher/visit/anchor losses.
+Only completed games from the current frozen collection round supply actor
+samples. Older replay can still supply visit/value targets; it cannot silently
+become on-policy actor data. Truncated games receive no terminal actor label.
+Incomplete-game exclusion can bias the observed completion distribution, so
+completion coverage remains visible. Evaluation uses MCTS without this neural
+exploration mixture. Improvement still requires frozen playing comparisons.
+
+`terminal_policy_label_positions` counts collected eligible positions;
+`terminal_policy_observations` counts optimizer samples, including resampling.
+`active_terminal_policy_observations` additionally requires a nonzero advantage
+whose surrogate is not clipped flat. `policy_outcome_rl_verified` requires such
+active observations and optimizer updates; it is not a playing-strength flag.

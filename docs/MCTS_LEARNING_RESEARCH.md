@@ -579,3 +579,27 @@ or rule-context encoders and isolate auxiliary outcome gradients. Actual
 terminal outcomes remain the only RL value labels; the frozen pretrained NNUE
 continues to supply deployed board values. No strength claim follows from a
 lower supervised loss.
+
+Stronger teacher rollout job 1544660 collected 32,925 positions from 926 retained
+episodes: 26,539 training and 6,386 validation positions. The whole-episode split
+also passed a stricter read-only audit using legal en-passant state and mirrored
+boards: zero train/validation overlap, zero earlier-corpus overlap, zero episode
+overlap. Four duplicate legal states remain within training only. Selected
+epoch 13 reduced new reserved policy KL from 1.55529 to 1.43854 and increased
+top-move agreement from 24.07% to 26.35%. Earlier-teacher KL changed from 0.72384
+to 0.77112, within the configured retention bound. The auxiliary value head was
+not optimized; changing shared policy features can still change its unused
+predictions. Frozen comparison job 1544672 measures actual playing effects.
+
+The 1544668 full-width/quiescence comparison returned seven losses/one draw for
+full-width alpha-beta and eight losses for full-width plus quiescence, each
+over eight games against 1,000-node Stockfish. Do not promote this extension.
+
+The next optional RL term uses actual terminal outcomes in the policy loss,
+instead of relying solely on search-target distillation and an auxiliary
+outcome head. Its conditional frozen-search/neural mixture records exact
+behavior probabilities. A clipped fresh-state actor surrogate differentiates
+that mixture; it does not differentiate MCTS. Fresh completed trajectories
+alone supply actor returns. Tests verify opposite policy gradients for wins
+and losses, clipping, exact initial probability ratios and cutoff exclusion.
+The feature remains experimental until measured in frozen games.

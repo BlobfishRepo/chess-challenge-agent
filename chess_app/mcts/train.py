@@ -43,13 +43,14 @@ class Sample:
     move_features: np.ndarray | None = None
     target_kind: str = "terminal_outcome"
     move_squares: np.ndarray | None = None
+    actor_info: dict | None = None
 
 
 def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int,
                  exploration_plies: int = 20, max_seconds: float = 60.0,
                  progress: bool = False, forbidden_groups: set[str] | None = None,
                  knowledge: bool = False, keep_cutoff_policy: bool = False,
-                 stop_requested=None) -> tuple[list[Sample], dict]:
+                 stop_requested=None, behavior_policy=None) -> tuple[list[Sample], dict]:
     if game.is_over:
         raise ValueError("training position is already terminal")
     pending = []
@@ -79,8 +80,11 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
         previous_progress = rule_progress(game)
         result = agent.search(game, temperature=1.0 if ply < exploration_plies else 0.0,
                               add_noise=ply < exploration_plies)
+        played_move, actor_info = ((result.move, None) if behavior_policy is None else
+                                  behavior_policy(game, result))
         actions = [encode_move(chess.Move.from_uci(move)) for move in result.policy]
         sample = Sample(encode_observation(state), actions, list(result.policy.values()), 0.0)
+        sample.actor_info = actor_info
         if knowledge:
             from chess_app.mcts.knowledge import knowledge_inputs
 
@@ -91,9 +95,11 @@ def collect_game(game: ChessGame, agent: MCTSAgent, *, max_plies: int, seed: int
                       "turn": state.turn, "policy": result.policy, "search_seconds": result.seconds,
                       "root_search_value": result.value,
                       "selected_search_q": result.diagnostics.get("selected_q")})
+        if actor_info is not None:
+            trace[-1]['actor_behavior'] = actor_info
         rollout_totals.update({key: value for key, value in result.diagnostics.items() if key != "selected_shaping"})
-        outcome = game.submit_move(result.move)
-        moves.append(result.move)
+        outcome = game.submit_move(played_move)
+        moves.append(played_move)
         if not outcome.committed:
             raise RuntimeError("search selected a masked move")
         novelty = (agent.novelty.observe(game) if agent.novelty is not None else 0.)

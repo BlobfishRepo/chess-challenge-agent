@@ -1,6 +1,7 @@
 """Search/outcome targets, canonical actor context and anchored online updates."""
 from copy import deepcopy
 import random
+import math
 import numpy as np
 import torch
 import pytest
@@ -72,6 +73,25 @@ def test_auxiliary_outcome_gradient_can_be_isolated_from_policy_encoders():
     assert all(p.grad is None for name,p in model.named_parameters() if not name.startswith('value.'))
     assert any(p.grad is not None and p.grad.abs().sum()>0 for p in model.value.parameters())
     assert not model.value._forward_pre_hooks
+
+
+def test_terminal_actor_uses_only_fresh_completed_behavior_not_replayed_or_cutoff_labels():
+    from chess_app.mcts.research_cycle import policy_loss
+    model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
+    reference=deepcopy(model).eval()
+    samples=canonical_samples([sample(1.),sample(None)])
+    for s in samples:
+        with torch.no_grad():prob=float(policy_loss(model,[s],'cpu')[3][0,0].exp())
+        s.actor_info={'selected_action':s.actions[0],'neural_mix':.2,'expert_probability':1.,
+            'behavior_probability':.8+.2*prob,'baseline':0.}
+    optimizer=torch.optim.AdamW(model.parameters(),lr=1e-4)
+    kwargs=dict(rng=random.Random(4),steps=1,batch_size=2,device='cpu',policy_outcome_weight=.5)
+    # Old completed replay is eligible for CE/value replay, not fresh actor PPO.
+    replay_only=update(model,reference,optimizer,[[samples[0]]],[samples[0]],actor_games=[[samples[1]]],**kwargs)
+    assert replay_only['terminal_policy_observations']==0
+    fresh=update(model,reference,optimizer,[[samples[0]]],[samples[0]],actor_games=[[samples[0],samples[1]]],**kwargs)
+    assert fresh['terminal_policy_observations']==2 and fresh['active_terminal_policy_observations']>0
+    assert math.isfinite(fresh['terminal_policy_loss'])
 
 
 def test_requests_use_registered_grammar_and_balance_both_colors_for_all_conditions():
