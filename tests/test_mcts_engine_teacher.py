@@ -51,6 +51,20 @@ def test_teacher_rejects_missing_moves():
         engine_targets(ChessGame(), Incomplete(), nodes=1234)
 
 
+def test_top_k_teacher_labels_do_not_invent_scores_for_unsearched_moves():
+    class TopEngine:
+        def analyse(self,board,limit,*,multipv,root_moves,game):
+            assert multipv==3 and len(root_moves)==20
+            return [{"pv":[move],"score":chess.engine.PovScore(chess.engine.Cp(100-i*50),board.turn),
+                "wdl":chess.engine.PovWdl(chess.engine.Wdl(700,200,100),board.turn),"depth":15,"nodes":1234}
+                for i,move in enumerate(root_moves[:multipv])]
+    sample,report=engine_targets(ChessGame(),TopEngine(),nodes=1234,top_k=3)
+    assert len(sample.actions)==20 and sum(p>0 for p in sample.probabilities)==3
+    assert sum(sample.probabilities)==pytest.approx(1.)
+    assert len(report["scores_cp"])==3 and report["requested_pv"]==3
+    assert "unscored" in report["policy_target"]
+
+
 def test_board_groups_ignore_clocks_but_keep_turn_and_rights():
     first = chess.Board()
     second = chess.Board()

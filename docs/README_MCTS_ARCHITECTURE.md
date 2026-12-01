@@ -1,0 +1,168 @@
+# Chess MCTS architecture and learning experiments
+
+This README describes the existing agent and the December 1 research branch.
+It does not certify Stockfish-level strength. Read
+[the experiment log](MCTS_LEARNING_RESEARCH.md) for measured results and limits.
+
+## Playing path
+
+```mermaid
+flowchart LR
+  S[Board, full legal history, challenge grammar] --> RM[Authoritative reward machines]
+  RM --> A[Compliant moves and rule progress]
+  A --> P[Neural corrections to heuristic move priors]
+  A --> V[Position value evaluator]
+  P --> M[PUCT Monte Carlo tree search]
+  V --> M
+  M --> T[Optional bounded alpha-beta leaf refinement]
+  T --> C[Selected legal move]
+  C --> RM
+```
+
+`ChessGame` is authoritative for legality, repetition, ordinary results, and
+temporal challenge rules. A search clone copies mutable board/monitor state;
+it does not reset deadlines or rule progress. Terminal values use the actual
+winner and the player whose position is being evaluated.
+
+Both agent variants use MCTS. The hybrid additionally performs bounded
+alpha-beta refinement at selected leaf evaluations. Neither variant invokes
+Stockfish during normal learned-agent inference. Stockfish supplies offline
+supervision and may be configured as an explicitly separate ordinary opponent.
+
+## Existing neural policy
+
+The residual policy combines three encoders: a small board CNN, a grammar byte
+CNN, and metadata/RM state features. Spatial features bind each legal move to
+its origin and destination squares. Shared move features describe captures,
+checks, promotion, attacks, defense, centrality and related basic chess facts.
+
+For allowed move `a`, the policy logits are:
+
+```text
+logit(a) = log(heuristic_prior(a)) + 4 * policy_scale * tanh(neural_correction(a))
+p(a)     = softmax(logit(a))
+```
+
+PUCT explores using these priors and backed-up values. The final decision uses
+search visits; it is not simply the network's highest-probability move. Training
+uses root noise for exploration; evaluation does not. The common immediate-mate
+scan applies equally to heuristic and neural MCTS.
+
+The original value head shares policy features. For v7 checkpoints:
+
+```text
+v_learned = tanh(atanh(clamp(v_heuristic)) + value_correction)
+v_search  = (1 - blend) * v_heuristic + blend * v_learned
+```
+
+`blend = 0` disables learned VALUE use, while neural POLICY can still guide
+search. Value training fits the complete learned value even with a zero search
+blend. The prediction formula is checkpointed and must not change on resume.
+
+## Experimental independent value network
+
+The new value tower shares no policy weights. It has:
+
+- A sparse 768-feature piece/color/square linear accumulator, width 128.
+- Two color perspectives; the player-to-move accumulator comes first.
+- Clipped activations and a separate 32-unit metadata/RM context encoder.
+- An optional independent grammar-byte encoder so rule semantics are represented,
+  rather than only runtime progress. This is enabled in the second iteration.
+- A 64-unit hidden head with either a scalar `tanh` or three WDL logits.
+
+Scalar mode predicts a value directly, or adds a correction to the heuristic's
+pre-`tanh` score. The independent residual starts exactly at the heuristic.
+WDL mode predicts probabilities and uses `v = P(win) - P(loss)`.
+
+An immutable-weight inference cache holds placement accumulators. When a parent
+is cached, the child subtracts removed features and adds new ones. Turn, clocks,
+repetition and RM context are always evaluated separately. Captures, promotions,
+castling and en passant are tested against full recomputation. Changing weights
+invalidates cache use. Checkpoint files contain numeric weights and architecture
+settings; existing policy checkpoint formats remain unchanged.
+
+This is a floating-point, NNUE-inspired prototype. It does not load Stockfish's
+weights, implement its king-relative HalfKAv2 feature set, or provide its
+quantized/SIMD evaluator. The [official NNUE documentation](https://github.com/official-stockfish/nnue-pytorch/blob/master/docs/nnue.md)
+explains those substantially more developed designs. Incremental evaluation is
+an efficiency technique, not proof that a model has learned useful chess.
+
+## Learning and objectives
+
+The shared foundation learns ordinary move distributions and expected values
+from Stockfish. Those are supervised search estimates. Vanilla Stockfish cannot
+label arbitrary temporal reward-machine objectives; custom challenge outcomes
+must come from the authoritative game controller.
+
+Actual RL data consists of MCTS visit targets `pi` and terminal actor-perspective
+outcomes `z` in {-1, 0, +1}. Cutoffs retain policy targets where permitted but
+never receive invented outcome labels. Curriculum prefixes retain complete
+legal history and are distinguished from full-start games.
+
+The baseline joint objective is:
+
+```text
+L_RL = CE(pi, p_theta) + (v_theta - z)^2 + optimizer weight decay
+```
+
+The experimental anchored objective adds explicit teacher-policy replay and a
+trust term `KL(p_initial || p_theta)` on sampled RL positions. Some ablations
+freeze shared encoders or the entire policy. Others add teacher-value MSE to
+the independent tower. WDL ablations replace scalar outcome MSE with categorical
+win/draw/loss cross-entropy. Teacher values remain separate supervision; they
+are never described as completed-game rewards. `teacher_refine` chiefly refines
+the teacher policy while fitting the independent tower on actual RL outcomes.
+
+These are comparisons, not a newly proven default. Exact coefficients, seeds,
+source/input hashes, trainable components, updates and checkpoint selection
+are recorded by `research_cycle.py`. New replay sampling is equal games, then
+uniform sampled positions, without the previous extra terminal-tail mixture.
+Whole-game development splits may be stratified by result and starting scope.
+
+## How improvement is established
+
+Prediction accuracy and playing strength are different measurements. Report:
+
+1. Teacher imitation on reserved teacher episodes.
+2. Outcome prediction on game-disjoint development games and fresh calibration.
+3. Frozen candidate versus its pre-update parent, under matched search budgets.
+4. Candidate and parent versus the same heuristic opponent, paired by opening/color.
+5. Value-only and policy-only ablations to attribute any gain.
+6. Separate ordinary and Core challenge results; independent final Core test
+   rules and an ordinary Stockfish ladder only after development selection.
+
+The canonical Core release has training/validation/test challenge splits.
+Only training rules provide RL labels. Development rules guide selection;
+final test rules must not be repeatedly used to tune this research. Challenge
+games begin with the full board and the complete RM history. Some challenges
+have provable forced opening losses; quarantine is disclosed rather than
+pretending every condition is winnable. Ordinary chess remains a separate scope.
+
+Small screens have wide uncertainty and are not an Elo estimate. Their pair
+intervals are diagnostic and not a multiple-comparison-corrected promotion
+test. Repeatedly examining development results also makes them adaptive.
+A stopped model's original experience is not retrospective held-out evidence
+for that model, although a new ablation can reserve whole games from fitting.
+
+## Code and artifacts
+
+| Component | File |
+| --- | --- |
+| Policy/checkpoints | `chess_app/mcts/network.py` |
+| MCTS and hybrid search | `chess_app/mcts/search.py`, `tactical.py` |
+| Main RL loop | `chess_app/mcts/extensive.py` |
+| Offline teacher | `chess_app/mcts/engine_teacher.py`, `foundation.py` |
+| Replay correctness audit | `chess_app/mcts/training_audit.py` |
+| Independent evaluator | `chess_app/mcts/accumulator_value.py` |
+| Bounded ablation fitting | `chess_app/mcts/research_cycle.py` |
+| Frozen research matches | `chess_app/mcts/research_matches.py` |
+| Main progression confirmation | `chess_app/mcts/strength_confirmation.py` |
+
+Each experiment creates a new output directory. Existing data and stopped runs
+are preserved. Research outputs include configuration/input hashes, audit JSON,
+baseline metrics, per-band errors, fit histories/CSV, frozen weights, match
+PGNs/JSONL, outcome counts and pair intervals. Neither optimizer updates nor
+successful process exits automatically set `playing_strength_validated` true.
+
+Reproduction commands and actual remote job/run identifiers are maintained in
+[MCTS_LEARNING_RESEARCH.md](MCTS_LEARNING_RESEARCH.md).

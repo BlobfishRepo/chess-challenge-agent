@@ -115,3 +115,80 @@ for the primary reference motivating the WDL comparison.
 New whole-game splits may be stratified by condition, result type and full-start
 status. Every trial remains adaptive development research. Further reused
 calibration improvements require fresh confirmation before any promotion.
+
+Job 1542889 completed the second offline sweep (2,048 updates each) in 8m47s.
+The WDL value-only candidate retained the exact initial policy weights and
+reached 0.2361 saved-calibration MSE. Teacher-policy refinement reached reserved
+policy KL 0.4366 versus 0.4486 initially; top-move agreement rose from 28.70% to
+29.91%. These are modest diagnostic gains, not a strong-chess result.
+Job 1542903 screens the unchanged policy with zero, 25%, and 100% WDL value use,
+and the teacher-refined candidate, on new development seeds.
+
+The second sweep's source snapshot is commit `785234a`; it records input and
+source hashes in `configuration.json`. Its stratified split is different from
+the first sweep's hash-modulo split, so their reserved outcome errors cannot be
+compared directly. The saved calibration cohort is unchanged and remains an
+adaptive diagnostic. In first-sweep sidecar summaries, `teacher_validation`'s
+value MSE refers to the legacy policy model's unused value head; use the separate
+calibration/outcome metrics for the sidecar. The second sweep reports the actual
+independent value in teacher metrics as well.
+
+## Live research dashboard and exports
+
+The read-only dashboard summarizes offline fits, paired match results and the
+replay audit. It binds loopback and refreshes every ten seconds:
+
+```bash
+python -B -m chess_app.mcts.research_reporting \
+  --root /absolute/path/to/mcts-research-20261201-v2 --serve --port 8778
+```
+
+On the local machine, tunnel to the exact host running that server:
+
+```powershell
+ssh -N -o ExitOnForwardFailure=yes -L 18778:127.0.0.1:8778 jb2154@ilab1.cs.rutgers.edu
+```
+
+Open http://localhost:18778. The research dashboard is separate from the old
+stopped pipeline dashboard. Static PNG/SVG/PDF figures and CSV comparison tables
+can be exported into a new directory after reports exist:
+
+```bash
+python -B -m chess_app.mcts.research_reporting \
+  --root /absolute/path/to/mcts-research-20261201-v2 \
+  --output /absolute/path/to/NEW/figures
+```
+
+No password is stored in the repository or experiment configuration. Source
+archives can be transferred through authenticated SSH when the compute host
+does not have GitHub credentials. Each experiment uses a separate source tree;
+running experiments' imported source is not overwritten.
+
+The second MCTS screen finished with 16 games per opponent/candidate cell:
+
+| Candidate | Versus pre-RL parent | Versus heuristic MCTS |
+| --- | ---: | ---: |
+| Unchanged foundation | 43.75% | 31.25% |
+| Same policy + 25% WDL value | 43.75% | 43.75% |
+| Same policy + 100% WDL value | 46.875% | 59.375% |
+| Refined teacher policy + 25% WDL value | 46.875% | 68.75% |
+
+These results are promising against the heuristic but inconsistent with a
+general gain over the parent. They require further paired confirmation and
+value/policy ablations, not a declaration of success. The unchanged foundation's
+self-match is not exactly 50% because seeds and wall-clock simulation counts
+vary; it is a useful indication of measurement noise.
+
+Two additional checks are prepared. Root-only neural policy guidance retains
+MCTS and neural policy decisions at each actual turn while using heuristic
+priors inside the tree, to measure the inference-cost tradeoff. Parent mode
+must be matched when attributing a value gain. This is an opt-in research agent;
+production MCTS is unchanged.
+
+Focused teacher generation can add stronger labels on preserved training
+trajectories, with four MultiPV lines instead of all legal moves and a larger
+node budget. The original teacher's median reported depth was 8–9. Unsearched
+moves receive zero target probability but no fabricated centipawn scores.
+Calibration/development/final-test games are not ingested. Original teacher
+splits are retained, new whole-game assignments match the RL audit split, and
+board duplicates never cross splits. Estimates remain supervised labels.

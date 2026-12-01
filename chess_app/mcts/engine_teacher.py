@@ -43,7 +43,7 @@ def restore_game(row):
     return game
 
 
-def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=None, seconds=None):
+def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=None, seconds=None, top_k=0):
     """All-legal-move MultiPV targets, always from the current player's perspective.
 
     Vanilla Stockfish cannot assess temporal rules. Refuse constrained games,
@@ -51,24 +51,29 @@ def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=N
     """
     if game.rules:
         raise ValueError("ordinary-chess engine labels cannot represent reward-machine objectives")
-    if nodes < 1 or not np.isfinite(temperature_cp) or temperature_cp <= 0:
+    if nodes < 1 or top_k < 0 or not np.isfinite(temperature_cp) or temperature_cp <= 0:
         raise ValueError("positive nodes and finite positive temperature required")
     board = game.board
     if game.is_over:
         raise ValueError("teacher requires a nonterminal game")
     moves = tuple(game.compliant_moves())
-    lines = engine.analyse(board, chess.engine.Limit(nodes=nodes, time=seconds), multipv=len(moves),
+    requested=min(top_k,len(moves)) if top_k else len(moves)
+    lines = engine.analyse(board, chess.engine.Limit(nodes=nodes, time=seconds), multipv=requested,
                            root_moves=list(moves), game=episode)
     by_move = {line["pv"][0].uci(): line for line in lines if line.get("pv")}
-    if set(by_move) != {move.uci() for move in moves}:
-        raise RuntimeError("engine did not evaluate every legal root move")
-    scores = np.asarray([by_move[move.uci()]["score"].pov(board.turn).score(mate_score=32000)
-                         for move in moves], dtype=np.float64)
+    if len(by_move)!=requested or not set(by_move).issubset({move.uci() for move in moves}):
+        raise RuntimeError("engine did not evaluate every legal requested root move")
+    scored=[move.uci() for move in moves if move.uci() in by_move]
+    scores = np.asarray([by_move[move]["score"].pov(board.turn).score(mate_score=32000)
+                         for move in scored], dtype=np.float64)
     # Preserve mating preferences without allowing an enormous negative exponent.
     logits = np.maximum((scores - scores.max()) / temperature_cp, -40)
-    policy = np.exp(logits)
-    policy /= policy.sum()
-    best = by_move[moves[int(scores.argmax())].uci()]
+    weights = np.exp(logits)
+    weights /= weights.sum()
+    probabilities=dict(zip(scored,weights.tolist()))
+    policy=np.asarray([probabilities.get(move.uci(),0.) for move in moves])
+    best_move=scored[int(scores.argmax())]
+    best = by_move[best_move]
     if "wdl" not in best:
         raise RuntimeError("engine must support and enable UCI_ShowWDL")
     value = 2 * best["wdl"].pov(board.turn).expectation() - 1
@@ -76,7 +81,9 @@ def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=N
     base, base_value, features = knowledge_inputs(game, ucis)
     sample = Sample(encode_game_observation(game), [encode_move(move) for move in moves],
                     policy.tolist(), value, base, base_value, features, "teacher_search_estimate")
-    return sample, {"best_move": ucis[int(scores.argmax())], "scores_cp": dict(zip(ucis, scores.tolist())),
+    return sample, {"best_move": best_move, "scores_cp": dict(zip(scored, scores.tolist())),
+                    "requested_pv":requested,"legal_moves":len(moves),
+                    "policy_target":"top-k truncated softmax; unscored moves receive zero target mass" if top_k else "all-legal-move softmax",
                     "depth_min": min(line.get("depth", 0) for line in lines),
                     "depth_max": max(line.get("depth", 0) for line in lines),
                     "nodes_reported": max(line.get("nodes", 0) for line in lines)}

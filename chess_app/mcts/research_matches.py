@@ -18,34 +18,53 @@ from chess_app.mcts.state import encode_game_observation
 
 
 class SparsePolicyEvaluator:
-    def __init__(self, policy, value, weight):
+    def __init__(self, policy, value, weight, policy_mode="all"):
         if not 0 <= weight <= 1:
             raise ValueError("value blend must be in [0,1]")
         self.policy=NeuralEvaluator(policy,device="cpu")
-        self.value=value.eval()
-        self.cache=AccumulatorCache(self.value)
+        if policy_mode not in ("all","root","heuristic"):
+            raise ValueError("Unknown policy depth mode")
+        self.policy_mode,self.root_ply=policy_mode,None
+        from chess_app.mcts.search import HeuristicEvaluator
+        self.heuristic=HeuristicEvaluator()
+        self.value=value.eval() if value is not None else None
+        self.cache=AccumulatorCache(self.value) if value is not None else None
         self.weight=weight
 
     @torch.inference_mode()
     def evaluate(self,game,moves):
-        priors,baseline=self.policy.evaluate(game,moves)
+        use_neural=self.policy_mode=="all" or (self.policy_mode=="root" and len(game._history)==self.root_ply)
+        priors,baseline=(self.policy if use_neural else self.heuristic).evaluate(game,moves)
+        if self.value is None:
+            return priors,baseline
         observations=tensor_batch([encode_game_observation(game)],"cpu")
         white,black=self.cache.get(game.board)
         value=float(self.value.finish(observations,white[None],black[None])[0])
         return priors,(1-self.weight)*baseline+self.weight*value
 
 
-def evaluator(policy_path,value_path=None,weight=0.):
+def evaluator(policy_path,value_path=None,weight=0.,policy_mode="all"):
     model,_=load_checkpoint(Path(policy_path))
     model.value_neural_weight=0.
     if value_path is None:
-        return NeuralEvaluator(model)
+        return NeuralEvaluator(model) if policy_mode=="all" else SparsePolicyEvaluator(model,None,0.,policy_mode)
     document=torch.load(value_path,map_location="cpu",weights_only=True)
     if document["format"]!="experimental-piece-square-value-v1":
         raise ValueError("Unsupported value checkpoint")
     value=AccumulatorValueNet(width=document["width"],**document.get("configuration",{}))
     value.load_state_dict(document["state_dict"])
-    return SparsePolicyEvaluator(model,value,weight)
+    return SparsePolicyEvaluator(model,value,weight,policy_mode)
+
+
+from chess_app.mcts.search import MCTSAgent
+
+
+class RootGuidedMCTSAgent(MCTSAgent):
+    """Research-only root policy hook; production MCTS behavior is unchanged."""
+    def search(self,game,**kwargs):
+        if isinstance(self.evaluator,SparsePolicyEvaluator):
+            self.evaluator.root_ply=len(game._history)
+        return super().search(game,**kwargs)
 
 
 def play(task,deadline):
@@ -54,8 +73,8 @@ def play(task,deadline):
     from chess_app.mcts.search import MCTSAgent,SearchConfig
     from chess_app.mcts.validation import evaluate_matches
     from chess_app.rl.challenges import ChallengeSpec
-    candidate=evaluator(task["policy"],task["value"],task["weight"])
-    parent=evaluator(task["parent"]) if task["opponent"]=="parent" else None
+    candidate=evaluator(task["policy"],task["value"],task["weight"],task.get("policy_mode","all"))
+    parent=evaluator(task["parent"],policy_mode=task.get("parent_policy_mode","all")) if task["opponent"]=="parent" else None
     config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
         ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
     # Parent has the same backend; heuristic opponent remains plain MCTS.
@@ -65,9 +84,9 @@ def play(task,deadline):
         return perf_counter()>=deadline or (stop is not None and stop.is_set())
     openings=([OPENINGS[task["pair"]%len(OPENINGS)][1].split()]
               if task["grammar"]=="CHALLENGE()" else None)
-    return evaluate_matches(lambda seed:MCTSAgent(config,candidate,seed=seed),
+    return evaluate_matches(lambda seed:RootGuidedMCTSAgent(config,candidate,seed=seed),
         (ChallengeSpec(task["challenge"],task["grammar"]),),
-        opponent_factory=lambda seed:MCTSAgent(other,parent,seed=seed),
+        opponent_factory=lambda seed:RootGuidedMCTSAgent(other,parent,seed=seed),
         opponent=task["opponent"],games=2,seed=task["seed"],
         max_plies=task["max_plies"],max_seconds=task["game_seconds"],
         stop_requested=stopped,verbose=False,opening_sequences=openings)
@@ -115,6 +134,7 @@ def main(argv=None):
     parser.add_argument("--seconds",type=float,default=3600.)
     parser.add_argument("--max-plies",type=int,default=1024)
     parser.add_argument("--weight",type=float,default=.25)
+    parser.add_argument("--parent-policy-mode",choices=["all","root","heuristic"],default="all")
     parser.add_argument("--seed",type=int,default=2302000000)
     args=parser.parse_args(argv)
     if set(args.opponents)-{"parent","heuristic"} or not 0<=args.weight<=1:
@@ -128,7 +148,11 @@ def main(argv=None):
     candidates=[]
     hashes={}
     for name in args.candidates:
-        combination,_,blend=name.partition("@")
+        specification,_,policy_mode=name.partition("~")
+        policy_mode=policy_mode or "all"
+        if policy_mode not in ("all","root","heuristic"):
+            parser.error("Candidate policy mode must be all/root/heuristic")
+        combination,_,blend=specification.partition("@")
         policy_name,_,value_name=combination.partition("+")
         weight=float(blend) if blend else args.weight
         if not 0<=weight<=1:
@@ -140,7 +164,7 @@ def main(argv=None):
             raise FileNotFoundError(proposed)
         for path in [policy,*([value] if value is not None else [])]:
             hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
-        candidates.append((name,str(policy),str(value) if value else None,weight))
+        candidates.append((name,str(policy),str(value) if value else None,weight,policy_mode))
     atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         "checkpoint_hashes":hashes,"scope":"Frozen adaptive development screen; not promotion, Elo or final Core test"})
     records=[]
@@ -151,10 +175,11 @@ def main(argv=None):
         tasks=[]
         for pair in range(args.pairs):
             for spec_index,spec in enumerate(specs):
-                for name,policy,value,weight in candidates:
+                for name,policy,value,weight,policy_mode in candidates:
                     for opponent in args.opponents:
                         tasks.append(({"policy":policy,"value":value,"weight":weight,
                             "parent":str(args.run/"initial.pt"),"opponent":opponent,"candidate":name,
+                            "policy_mode":policy_mode,"parent_policy_mode":args.parent_policy_mode,
                             "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,
                             "seed":args.seed+spec_index*10000+pair*2,"simulations":args.simulations,
                             "move_seconds":args.move_seconds,"max_plies":args.max_plies,

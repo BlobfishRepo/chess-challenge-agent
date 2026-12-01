@@ -153,6 +153,10 @@ def test_bounded_research_cycle_writes_actual_ablation_evidence(tmp_path):
     assert len(summary["variants"])==10
     assert all(row["optimizer_updates"]==2 for row in summary["variants"])
     assert not summary["playing_strength_validated"]
+    from chess_app.mcts.network import load_checkpoint
+    frozen,_=load_checkpoint(output/"value_only_mixed/policy.pt")
+    for key,tensor in model.state_dict().items():
+        torch.testing.assert_close(frozen.state_dict()[key],tensor,atol=0,rtol=0)
     with pytest.raises(FileExistsError):
         main(["--run",str(source),"--corpus",str(corpus),"--output",str(output)])
 
@@ -195,3 +199,46 @@ def test_research_match_screen_runs_actual_frozen_pairs_and_keeps_cutoffs_unreso
     assert summary["cells"][0]["pair_interval"]["mean"] is None
     assert not summary["cells"][0]["adequate"]
     assert not summary["playing_strength_validated"]
+
+
+def test_root_policy_mode_queries_neural_policy_once_per_actual_decision():
+    from chess_app.mcts.network import EngineKnowledgePolicyValueNet, enable_learned_value, with_value_blend
+    from chess_app.mcts.research_matches import SparsePolicyEvaluator,RootGuidedMCTSAgent
+    model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
+    value=AccumulatorValueNet(width=16)
+    evaluator=SparsePolicyEvaluator(model,value,.25,policy_mode="root")
+    original=evaluator.policy.evaluate
+    calls=[]
+    def counted(game,moves):
+        calls.append(len(game._history))
+        return original(game,moves)
+    evaluator.policy.evaluate=counted
+    game=ChessGame("CHALLENGE()",True)
+    agent=RootGuidedMCTSAgent(SearchConfig(simulations=8),evaluator,seed=3)
+    result=agent.search(game)
+    assert calls==[0] and result.simulations==8
+    game.submit_move(result.move)
+    agent.search(game)
+    assert calls==[0,1]
+
+
+def test_research_dashboard_serves_live_reports_without_writing_inputs(tmp_path):
+    import threading
+    import urllib.request
+    from chess_app.mcts.research_reporting import server
+    results=tmp_path/"results"
+    results.mkdir()
+    path=results/"audit.json"
+    path.write_text('{"verified_all_saved_labels":true}')
+    before=path.read_bytes()
+    with server(tmp_path,0) as dashboard:
+        thread=threading.Thread(target=dashboard.serve_forever)
+        thread.start()
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{dashboard.server_port}/data.json",timeout=3) as response:
+                report=json.loads(response.read())
+            assert report["audit"]["verified_all_saved_labels"]
+            assert report["fits"]==[] and report["screens"]=={}
+        finally:
+            dashboard.shutdown();thread.join(timeout=3)
+    assert path.read_bytes()==before
