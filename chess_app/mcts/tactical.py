@@ -24,20 +24,34 @@ def refine_value(game, evaluator, fallback, *, depth, nodes, seconds, deadline=N
     """
     if mode=='quiescence':
         return quiescence_value(game,evaluator,fallback,depth=depth,nodes=nodes,seconds=seconds,deadline=deadline)
-    if mode!='full':raise ValueError('Unknown tactical search mode')
+    if mode not in ('full','full-quiescence'):raise ValueError('Unknown tactical search mode')
     end = perf_counter() + seconds
     if deadline is not None:
         end = min(end, deadline)
     visited = 0
+    q_calls = q_completed = q_quiet = 0
 
     def negamax(state, remaining, alpha, beta):
-        nonlocal visited
+        nonlocal visited, q_calls, q_completed, q_quiet
         if visited >= nodes or perf_counter() >= end:
             raise TacticalBudget
         visited += 1
         if state.is_over:
             return terminal_value(state, state.board.turn)
         if remaining == 0:
+            if mode == 'full-quiescence':
+                # Quiescence shares this call's remaining total budget. Failure
+                # to finish even one forcing iteration invalidates the outer
+                # full-width iteration, retaining its previous completed value.
+                q_calls += 1
+                estimate, stats = quiescence_value(state, evaluator, 0., depth=6,
+                    nodes=nodes-visited, seconds=max(0., end-perf_counter()), deadline=end)
+                visited += stats['ab_nodes']
+                q_completed += bool(stats['ab_completed_depth'])
+                q_quiet += stats['q_fully_quiet']
+                if not stats['ab_completed_depth']:
+                    raise TacticalBudget
+                return estimate
             callback = getattr(evaluator, "evaluate_value", None)
             value = (callback(state) if callable(callback) else
                      evaluator.evaluate(state, tuple(move.uci() for move in state.compliant_moves()))[1])
@@ -72,7 +86,10 @@ def refine_value(game, evaluator, fallback, *, depth, nodes, seconds, deadline=N
         except TacticalBudget:
             break
         value, completed = estimate, current_depth
-    return value, {"ab_nodes": visited, "ab_completed_depth": completed}
+    stats = {"ab_nodes": visited, "ab_completed_depth": completed}
+    if mode == 'full-quiescence':
+        stats.update(q_calls=q_calls, q_completed=q_completed, q_fully_quiet=q_quiet)
+    return value, stats
 
 
 def quiescence_value(game,evaluator,fallback,*,depth,nodes,seconds,deadline=None):

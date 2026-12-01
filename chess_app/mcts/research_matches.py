@@ -73,7 +73,7 @@ class RootGuidedMCTSAgent(MCTSAgent):
 
 def add_tactical_arguments(parser):
     parser.add_argument('--extend-checks',action='store_true')
-    parser.add_argument('--ab-mode',choices=['full','quiescence'],default='full')
+    parser.add_argument('--ab-mode',choices=['full','quiescence','full-quiescence'],default='full')
     parser.add_argument('--ab-depth',type=int,default=2)
     parser.add_argument('--ab-nodes',type=int,default=256)
     parser.add_argument('--ab-every',type=int,default=16)
@@ -221,7 +221,7 @@ def main(argv=None):
     add_prior_arguments(parser,parent=True)
     parser.add_argument('--nnue-prior-weights',type=float,nargs='+',
         help='Optional matched root-prior ablation grid with a fixed policy checkpoint')
-    parser.add_argument('--ab-modes',choices=['full','quiescence'],nargs='+',
+    parser.add_argument('--ab-modes',choices=['full','quiescence','full-quiescence'],nargs='+',
         help='Optional matched tactical-mode grid; all other tactical limits stay fixed')
     args=parser.parse_args(argv)
     search_config(vars(args))

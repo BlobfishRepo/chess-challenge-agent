@@ -83,3 +83,32 @@ def test_checked_frontier_can_finish_a_deeper_iteration_and_rm_capture_terminal_
     before=game.snapshot()
     value,stats=refine_value(game,Constant(),0.,depth=6,nodes=128,seconds=2.,mode='quiescence')
     assert value==1. and stats['ab_completed_depth'] and game.snapshot()==before
+
+
+def test_full_width_quiescence_repairs_capture_horizon_and_shares_total_budget():
+    from chess_app.mcts.search import board_score
+    class Material:
+        def evaluate_value(self,game):return math.tanh(board_score(game.board,game.board.turn)/8)
+    game=ChessGame('CHALLENGE()',True,'3r2k1/8/8/3p4/8/8/8/3Q2K1 w - - 0 1')
+    before=game.snapshot()
+    plain,_=refine_value(game,Material(),.123,depth=1,nodes=2048,seconds=5.)
+    settled,stats=refine_value(game,Material(),.123,depth=1,nodes=2048,seconds=5.,mode='full-quiescence')
+    assert settled<plain and stats['ab_completed_depth']==1
+    assert stats['q_completed']>0 and stats['q_calls']>=stats['q_completed']
+    assert stats['ab_nodes']<=2048 and game.snapshot()==before
+    cutoff,limited=refine_value(game,Material(),.123,depth=3,nodes=10,seconds=5.,mode='full-quiescence')
+    assert cutoff==.123 and limited['ab_completed_depth']==0 and limited['ab_nodes']<=10
+
+
+def test_full_width_quiescence_reports_forcing_work_without_inventing_proofs():
+    from chess_app.mcts.search import MCTSAgent,SearchConfig
+    class Constant:
+        def evaluate(self,game,moves):return {m:1/len(moves) for m in moves},0.
+        def evaluate_value(self,game):return 0.
+    agent=MCTSAgent(SearchConfig(simulations=2,ab_depth=1,ab_mode='full-quiescence',
+        ab_every=1,ab_nodes=256,ab_seconds=2.,solve_tree=True),Constant())
+    result=agent.search(ChessGame())
+    assert result.diagnostics['ab_quiescence_calls']>0
+    assert result.diagnostics['ab_quiescence_completed']>0
+    assert result.diagnostics['ab_completed_depth_1']>0
+    assert result.diagnostics['solver_root_proof']==0

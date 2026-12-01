@@ -92,7 +92,7 @@ class SearchConfig:
     fpu_reduction: float = .2
 
     def __post_init__(self):
-        if (self.ab_mode not in ('full','quiescence') or self.ab_depth < 0 or self.ab_nodes < 1 or self.ab_every < 1
+        if (self.ab_mode not in ('full','quiescence','full-quiescence') or self.ab_depth < 0 or self.ab_nodes < 1 or self.ab_every < 1
                 or not math.isfinite(self.ab_seconds) or self.ab_seconds <= 0
                 or not math.isfinite(self.ab_weight) or not 0 <= self.ab_weight <= 1
                 or not math.isfinite(self.move_seconds) or self.move_seconds < 0):
@@ -290,6 +290,10 @@ class MCTSAgent:
                 else:
                     self._ab_stats["ab_completed_depth_1"] += stats["ab_completed_depth"] == 1
                     self._ab_stats["ab_completed_depth_2plus"] += stats["ab_completed_depth"] >= 2
+                    if self.config.ab_mode=='full-quiescence':
+                        self._ab_stats['ab_quiescence_calls']+=stats['q_calls']
+                        self._ab_stats['ab_quiescence_completed']+=stats['q_completed']
+                        self._ab_stats['ab_quiescence_fully_quiet']+=stats['q_fully_quiet']
                 if stats["ab_completed_depth"]:
                     value = (1 - self.config.ab_weight) * value + self.config.ab_weight * estimate
         node.value = value

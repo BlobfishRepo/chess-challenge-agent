@@ -416,3 +416,11 @@ auxiliary critic's input features for terminal-outcome regression. Policy visit
 and teacher losses still update the selected policy parameters. This prevents
 an unused critic from changing the policy encoder through its value loss.
 These options change optimization scope; they do not establish a playing gain.
+
+The experimental `--ab-mode full-quiescence` retains full-width alpha-beta
+plies, then extends its leaves with up to six forcing plies. Both searches
+share the same total node/time budget. If a leaf cannot complete a forcing
+iteration, the outer iteration is discarded and the previous completed
+full-width value survives. Diagnostics distinguish full-width depth from the
+number of forcing calls and completed forcing iterations. It supplies an
+estimate to MCTS and cannot create a terminal proof.
