@@ -4,6 +4,7 @@ Development screens are not promotion, Elo, or a guarantee of strong chess.
 """
 import argparse
 from collections import defaultdict, Counter
+from contextlib import ExitStack
 import hashlib
 import json
 from pathlib import Path
@@ -119,12 +120,27 @@ def play(task,deadline):
         return perf_counter()>=deadline or (stop is not None and stop.is_set())
     openings=([OPENINGS[task["pair"]%len(OPENINGS)][1].split()]
               if task["grammar"]=="CHALLENGE()" else None)
-    result=evaluate_matches(lambda seed:RootGuidedMCTSAgent(config,candidate,seed=task["seed"] if task.get("symmetric_seeds") else seed),
-        (ChallengeSpec(task["challenge"],task["grammar"]),),
-        opponent_factory=lambda seed:RootGuidedMCTSAgent(other,parent,seed=seed),
-        opponent=task["opponent"],games=2,seed=task["seed"],
-        max_plies=task["max_plies"],max_seconds=task["game_seconds"],
-        stop_requested=stopped,verbose=False,opening_sequences=openings)
+    with ExitStack() as stack:
+        opponent_factory=lambda seed:RootGuidedMCTSAgent(other,parent,seed=seed)
+        engine_protocol=None
+        if task['opponent']=='stockfish':
+            if task['grammar']!='CHALLENGE()':raise ValueError('Stockfish screen requires ordinary chess')
+            import chess.engine
+            from chess_app.mcts.ladder import StockfishPlayer
+            engine=stack.enter_context(chess.engine.SimpleEngine.popen_uci(task['stockfish'],timeout=30))
+            settings={'Threads':1,'Hash':16,'Skill Level':20,'UCI_LimitStrength':False}
+            engine.configure(settings)
+            engine_protocol={'id':engine.id,'options':settings,'nodes_per_move':task['stockfish_nodes'],
+                'scope':'Fixed-node ordinary opponent; different search from MCTS; no human Elo or full-budget Stockfish equivalence'}
+            opponent_factory=lambda seed:StockfishPlayer(engine,task['stockfish_nodes'])
+        result=evaluate_matches(lambda seed:RootGuidedMCTSAgent(config,candidate,seed=task["seed"] if task.get("symmetric_seeds") else seed),
+            (ChallengeSpec(task["challenge"],task["grammar"]),),
+            opponent_factory=opponent_factory,
+            opponent=task["opponent"],games=2,seed=task["seed"],
+            max_plies=task["max_plies"],max_seconds=task["game_seconds"],
+            stop_requested=stopped,verbose=False,opening_sequences=openings)
+        if engine_protocol:
+            for row in result['episodes']:row['stockfish_protocol']=engine_protocol
     if task.get("symmetric_seeds"):
         for row in result["episodes"]:
             row.update(candidate_seed=task["seed"],opponent_seed=task["seed"],
@@ -163,6 +179,8 @@ def main(argv=None):
     parser.add_argument("--experiment",type=Path,required=True)
     parser.add_argument("--nnue",type=Path)
     parser.add_argument("--parent-nnue",type=Path)
+    parser.add_argument("--stockfish",type=Path,help="Separate ordinary-chess opponent executable; never the search-disabled NNUE helper")
+    parser.add_argument("--stockfish-nodes",type=int,default=1000)
     parser.add_argument("--tablebase",type=Path)
     parser.add_argument("--parent-tablebase",type=Path)
     parser.add_argument("--nnue-scale",type=float,default=400.)
@@ -192,9 +210,11 @@ def main(argv=None):
     add_tactical_arguments(parser)
     args=parser.parse_args(argv)
     search_config(vars(args))
-    if set(args.opponents)-{"parent","heuristic"} or not 0<=args.weight<=1:
+    if set(args.opponents)-{"parent","heuristic","stockfish"} or not 0<=args.weight<=1:
         parser.error("Invalid opponent or blend")
-    if min(args.pairs,args.workers,args.simulations,args.max_plies,args.game_seconds,args.seconds)<=0 or args.move_seconds<0:
+    if 'stockfish' in args.opponents and (args.scope!='standard' or args.stockfish is None or not args.stockfish.is_file()):
+        parser.error('Stockfish requires scope standard and an existing --stockfish executable')
+    if min(args.pairs,args.workers,args.simulations,args.max_plies,args.game_seconds,args.seconds,args.stockfish_nodes)<=0 or args.move_seconds<0:
         parser.error("Counts and budgets must be positive")
     args.output.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(1)
@@ -202,7 +222,7 @@ def main(argv=None):
     specs=split_specs(document,"validation")
     candidates=[]
     hashes={}
-    for path in (args.nnue,args.parent_nnue):
+    for path in (args.nnue,args.parent_nnue,args.stockfish):
         if path:hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     for directory in (args.tablebase,args.parent_tablebase):
         if directory:
@@ -242,6 +262,7 @@ def main(argv=None):
                             "policy_mode":policy_mode,"parent_policy_mode":args.parent_policy_mode,
                             "ordinary_actor_context":args.ordinary_actor_context,"symmetric_seeds":args.symmetric_seeds,
                             "nnue":str(args.nnue) if args.nnue else None,"parent_nnue":str(args.parent_nnue) if args.parent_nnue else None,
+                            "stockfish":str(args.stockfish) if args.stockfish else None,"stockfish_nodes":args.stockfish_nodes,
                             "tablebase":str(args.tablebase) if args.tablebase else None,"parent_tablebase":str(args.parent_tablebase) if args.parent_tablebase else None,
                             "nnue_scale":args.nnue_scale,"c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
                             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,

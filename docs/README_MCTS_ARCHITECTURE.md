@@ -270,3 +270,10 @@ The online Core schedule retains one-third ordinary games and cycles evenly
 through eligible training rules in both colors. Only training rules provide
 RL labels; registered validation/test splits remain separate. Read-only match
 reports stream completed pairs promptly, while replay insertion remains ordered.
+
+Ordinary frozen screens can use an explicitly configured Stockfish opponent:
+Skill Level 20, no strength limiting, one thread, 16 MB hash and fixed nodes.
+This is a separate searching executable, used only as an opponent. It does not
+provide the agent's moves. The experiment records its identity, node budget and
+binary hash; results against a restricted budget are not unrestricted
+Stockfish equivalence or a human Elo rating.

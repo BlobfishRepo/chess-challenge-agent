@@ -31,3 +31,32 @@ def test_default_emission_keeps_replay_in_request_order():
     with ThreadPoolExecutor(2) as pool:
         collector.executor=pool
         assert list(collector.run_tasks(task,[(0,),(1,)],budget=RunBudget(5.)))==[(0,0),(1,10)]
+
+
+def test_stockfish_screen_keeps_fixed_engine_budget_history_and_closes_process(tmp_path,monkeypatch):
+    from time import perf_counter
+    from types import SimpleNamespace
+    import chess.engine
+    from chess_app.mcts.network import EngineKnowledgePolicyValueNet,save_checkpoint
+    from chess_app.mcts.research_matches import play
+    path=tmp_path/'policy.pt';save_checkpoint(path,EngineKnowledgePolicyValueNet())
+    calls=[]
+    class Engine:
+        id={'name':'fixture engine'}
+        def __enter__(self):return self
+        def __exit__(self,*args):calls.append('closed')
+        def configure(self,settings):calls.append(settings)
+        def play(self,board,limit,game):
+            calls.append((len(board.move_stack),limit.nodes,game))
+            return SimpleNamespace(move=next(iter(board.legal_moves)))
+    monkeypatch.setattr(chess.engine.SimpleEngine,'popen_uci',lambda *args,**kwargs:Engine())
+    task={'policy':str(path),'value':None,'weight':0.,'policy_mode':'root','opponent':'stockfish',
+        'stockfish':'fixture','stockfish_nodes':1000,'grammar':'CHALLENGE()','challenge':'standard',
+        'variant':'mcts','simulations':1,'move_seconds':0.,'seed':42,'pair':0,'max_plies':3,'game_seconds':10.}
+    report=play(task,perf_counter()+30)
+    assert len(report['episodes'])==2 and all(row['outcome']=='truncated' for row in report['episodes'])
+    engine_calls=[call for call in calls if isinstance(call,tuple)]
+    assert all(call[0]>=6 and call[1]==1000 for call in engine_calls)
+    assert len({call[2] for call in engine_calls})==2 and calls[-1]=='closed'
+    assert calls[0]=={'Threads':1,'Hash':16,'Skill Level':20,'UCI_LimitStrength':False}
+    assert report['episodes'][0]['stockfish_protocol']['nodes_per_move']==1000

@@ -416,3 +416,16 @@ exports online histories and frozen playing comparisons as PNG/SVG/PDF plus
 CSV and provenance JSON. Auxiliary outcome MSE is explicitly labelled as a
 head not used in search. New online summaries distinguish collected policy/
 terminal-label positions from resampled optimizer outcome observations.
+
+The v9 ordinary MCTS pilot completed all 32 full games in 627 seconds, with
+64 optimizer updates and 4,096 resampled terminal-outcome observations. Its
+reserved teacher KL ended at 0.72807 (initial approximately 0.72384), below the
+configured regression stop. Hybrid and frozen playing checks are separate;
+those training counts do not demonstrate an RL playing gain.
+
+`research_matches` also accepts a separate `--opponents stockfish` executable
+for ordinary chess only. Each worker uses Stockfish Skill Level 20, strength
+limiting disabled, one thread, 16 MB hash and an explicit fixed node budget.
+The actual engine ID/settings and executable hash are recorded. This opponent
+is distinct from the search-disabled NNUE leaf helper. A fixed-node Stockfish
+result is neither a human Elo estimate nor a claim about unrestricted Stockfish.
