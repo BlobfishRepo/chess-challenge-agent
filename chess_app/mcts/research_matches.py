@@ -64,10 +64,10 @@ class RootGuidedMCTSAgent(MCTSAgent):
     def search(self,game,**kwargs):
         if hasattr(self.evaluator,"root_ply"):
             self.evaluator.root_ply=len(game._history)
-        before=getattr(self.evaluator,"tablebase_hits",0)
+        before={key:getattr(self.evaluator,key,0) for key in ('tablebase_hits','nnue_prior_evaluations')}
         result=super().search(game,**kwargs)
-        if hasattr(self.evaluator,"tablebase_hits"):
-            result.diagnostics['tablebase_hits']=self.evaluator.tablebase_hits-before
+        for key,value in before.items():
+            if hasattr(self.evaluator,key):result.diagnostics[key]=getattr(self.evaluator,key)-value
         return result
 
 
@@ -100,11 +100,11 @@ def play(task,deadline):
     candidate=evaluator(task["policy"],task["value"],task["weight"],task.get("policy_mode","all"),context)
     parent=evaluator(task["parent"],policy_mode=task.get("parent_policy_mode","all"),ordinary_actor_context=context) if task["opponent"]=="parent" else None
     if task.get("nnue") or task.get("parent_nnue"):
-        from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
+        from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator,prior_options
         if task.get("nnue"):
-            candidate=FrozenNNUEEvaluator(candidate,task["nnue"],task.get("nnue_scale",400.))
+            candidate=FrozenNNUEEvaluator(candidate,task["nnue"],task.get("nnue_scale",400.),**prior_options(task))
         if parent is not None and task.get("parent_nnue"):
-            parent=FrozenNNUEEvaluator(parent,task["parent_nnue"],task.get("nnue_scale",400.))
+            parent=FrozenNNUEEvaluator(parent,task["parent_nnue"],task.get("nnue_scale",400.),**prior_options(task,parent=True))
     if task.get("tablebase") or task.get("parent_tablebase"):
         from chess_app.mcts.syzygy_support import EndgameEvaluator
         if task.get("tablebase"):candidate=EndgameEvaluator(candidate,task["tablebase"])
@@ -212,8 +212,17 @@ def main(argv=None):
     parser.add_argument("--symmetric-seeds",action="store_true")
     parser.add_argument("--seed",type=int,default=2302000000)
     add_tactical_arguments(parser)
+    from chess_app.mcts.frozen_nnue import add_prior_arguments,prior_options
+    add_prior_arguments(parser,parent=True)
+    parser.add_argument('--nnue-prior-weights',type=float,nargs='+',
+        help='Optional matched root-prior ablation grid with a fixed policy checkpoint')
     args=parser.parse_args(argv)
     search_config(vars(args))
+    prior_options(vars(args));prior_options(vars(args),parent=True)
+    if args.nnue_prior_weights is not None:
+        if args.nnue is None:parser.error('NNUE prior grid requires --nnue')
+        for proposed in args.nnue_prior_weights:
+            prior_options({'nnue_prior_weight':proposed,'nnue_prior_temperature':args.nnue_prior_temperature})
     if set(args.opponents)-{"parent","heuristic","stockfish"} or not 0<=args.weight<=1:
         parser.error("Invalid opponent or blend")
     if 'stockfish' in args.opponents and (args.scope!='standard' or args.stockfish is None or not args.stockfish.is_file()):
@@ -248,7 +257,9 @@ def main(argv=None):
             raise FileNotFoundError(proposed)
         for path in [policy,*([value] if value is not None else [])]:
             hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
-        candidates.append((name,str(policy),str(value) if value else None,weight,policy_mode))
+        for nnue_weight in args.nnue_prior_weights if args.nnue_prior_weights is not None else [args.nnue_prior_weight]:
+            label=f'{name} [NNUE prior {nnue_weight:g}]' if args.nnue_prior_weights is not None else name
+            candidates.append((label,str(policy),str(value) if value else None,weight,policy_mode,nnue_weight))
     atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         "checkpoint_hashes":hashes,"scope":"Frozen adaptive development screen; not promotion, Elo or final Core test"})
     records=[]
@@ -259,7 +270,7 @@ def main(argv=None):
         tasks=[]
         for pair in range(args.pairs):
             for spec_index,spec in enumerate(specs):
-                for name,policy,value,weight,policy_mode in candidates:
+                for name,policy,value,weight,policy_mode,nnue_weight in candidates:
                     for opponent in args.opponents:
                         tasks.append(({"policy":policy,"value":value,"weight":weight,
                             "parent":str(args.run/"initial.pt"),"opponent":opponent,"candidate":name,
@@ -267,6 +278,8 @@ def main(argv=None):
                             "ordinary_actor_context":args.ordinary_actor_context,"symmetric_seeds":args.symmetric_seeds,
                             "nnue":str(args.nnue) if args.nnue else None,"parent_nnue":str(args.parent_nnue) if args.parent_nnue else None,
                             "stockfish":str(args.stockfish) if args.stockfish else None,"stockfish_nodes":args.stockfish_nodes,
+                            'nnue_prior_weight':nnue_weight,'parent_nnue_prior_weight':args.parent_nnue_prior_weight,
+                            'nnue_prior_temperature':args.nnue_prior_temperature,
                             "tablebase":str(args.tablebase) if args.tablebase else None,"parent_tablebase":str(args.parent_tablebase) if args.parent_tablebase else None,
                             "nnue_scale":args.nnue_scale,"c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
                             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,

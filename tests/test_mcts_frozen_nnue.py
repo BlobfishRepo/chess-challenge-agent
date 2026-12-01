@@ -59,3 +59,49 @@ def test_policy_priors_and_static_side_to_move_value_remain_separate(monkeypatch
     def forbidden(*args):raise AssertionError('Policy requested during static-only query')
     value.policy.evaluate=forbidden
     assert value.evaluate_value(ChessGame())==bounded_value(250)
+
+
+def test_optional_root_prior_uses_child_actor_values_and_preserves_live_state(monkeypatch):
+    from chess_app.core import ChessGame
+    import chess_app.mcts.frozen_nnue as module
+    class Policy:
+        root_ply=0
+        def evaluate(self,game,moves):return {m:1/len(moves) for m in moves},0.
+    class Helper:
+        def centipawns(self,board):
+            return (-400 if board.peek().uci()=='e2e4' else 400) if board.move_stack else 0
+    monkeypatch.setattr(module,'service',lambda path:Helper())
+    game=ChessGame('CHALLENGE()',False)
+    before=game.board.fen(),tuple(game._history),repr(game._monitor.progress)
+    wrapper=FrozenNNUEEvaluator(Policy(),'fixture',prior_weight=.5)
+    moves=tuple(m.uci() for m in game.compliant_moves())
+    priors,_=wrapper.evaluate(game,moves)
+    assert max(priors,key=priors.get)=='e2e4' and priors['e2e4']>.8
+    assert sum(priors.values())==pytest.approx(1.) and set(priors)==set(moves)
+    assert (game.board.fen(),tuple(game._history),repr(game._monitor.progress))==before
+    assert wrapper.nnue_prior_evaluations==len(moves)
+    game.submit_move('e2e4')
+    deeper=tuple(m.uci() for m in game.compliant_moves())
+    assert wrapper.evaluate(game,deeper)[0]=={m:1/len(deeper) for m in deeper}
+    assert wrapper.nnue_prior_evaluations==len(moves)
+
+
+def test_root_prior_uses_actual_opponent_turn_rm_terminal_without_static_teacher_label(monkeypatch):
+    from chess_app.core import ChessGame
+    import chess_app.mcts.frozen_nnue as module
+    class Policy:
+        root_ply=0
+        def evaluate(self,game,moves):return {m:1/len(moves) for m in moves},0.
+    class Helper:
+        def centipawns(self,board):
+            if board.move_stack:assert board.peek().uci() not in ('e8g8','e8c8')
+            return 0
+    monkeypatch.setattr(module,'service',lambda path:Helper())
+    game=ChessGame('CHALLENGE(FORBID(CASTLE(T)))',True,'r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1')
+    moves=tuple(m.uci() for m in game.compliant_moves())
+    wrapper=FrozenNNUEEvaluator(Policy(),'fixture',prior_weight=.5)
+    priors,_=wrapper.evaluate(game,moves)
+    assert max(priors,key=priors.get) in ('e8g8','e8c8')
+    assert sum(priors.values())==pytest.approx(1.) and not game.is_over and not game._history
+    for weight,temperature in [(math.nan,.1),(-1,.1),(2,.1),(.5,0),(.5,math.inf)]:
+        with pytest.raises(ValueError):FrozenNNUEEvaluator(Policy(),'fixture',prior_weight=weight,prior_temperature=temperature)

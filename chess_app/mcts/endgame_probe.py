@@ -56,8 +56,8 @@ def play(task,deadline):
         game=ChessGame("CHALLENGE()",color,board.fen())
         value=evaluator(task["policy"],task["value"],task["weight"],task["policy_mode"],True)
         if task.get("nnue"):
-            from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
-            value=FrozenNNUEEvaluator(value,task["nnue"],task.get("nnue_scale",400.))
+            from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator,prior_options
+            value=FrozenNNUEEvaluator(value,task["nnue"],task.get("nnue_scale",400.),**prior_options(task))
         if task.get("tablebase"):
             from chess_app.mcts.syzygy_support import EndgameEvaluator
             value=EndgameEvaluator(value,task["tablebase"])
@@ -140,7 +140,10 @@ def main(argv=None):
     parser.add_argument("--seed",type=int,default=2307000000)
     from chess_app.mcts.research_matches import add_tactical_arguments,search_config
     add_tactical_arguments(parser)
+    from chess_app.mcts.frozen_nnue import add_prior_arguments,prior_options
+    add_prior_arguments(parser)
     args=parser.parse_args(argv)
+    prior_options(vars(args))
     search_config(vars(args))
     if min(args.cases,args.workers,args.simulations,args.game_seconds,args.max_plies,args.seconds)<=0 or args.move_seconds<0 or not 0<=args.weight<=1:
         parser.error("Invalid counts or budgets")
@@ -159,6 +162,7 @@ def main(argv=None):
             "weight":args.weight,"policy_mode":args.policy_mode,"variant":args.variant,
             "nnue":str(args.nnue) if args.nnue else None,"nnue_scale":args.nnue_scale,
             "tablebase":str(args.tablebase) if args.tablebase else None,
+            'nnue_prior_weight':args.nnue_prior_weight,'nnue_prior_temperature':args.nnue_prior_temperature,
             "c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
             "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
             "fpu_parent":args.fpu_parent,"fpu_reduction":args.fpu_reduction,

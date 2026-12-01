@@ -70,3 +70,23 @@ def test_cutoff_pair_does_not_hide_its_known_loss_from_attempt_score_bounds():
     assert cell['pair_interval']['mean']==1. and not cell['adequate']
     assert cell['planned_games']==4 and cell['attempt_score_lower']==.5 and cell['attempt_score_upper']==.75
     assert summarize(records[:2],2)[0]['attempt_score_lower']==.5
+
+
+def test_root_prior_grid_keeps_policy_fixed_and_distinguishes_paired_cells(tmp_path,monkeypatch):
+    import json
+    from chess_app.mcts.network import EngineKnowledgePolicyValueNet,save_checkpoint
+    from chess_app.mcts.research_matches import main
+    import chess_app.mcts.frozen_nnue as module
+    class Helper:
+        def centipawns(self,board):return 0
+    monkeypatch.setattr(module,'service',lambda path:Helper())
+    run=tmp_path/'run';run.mkdir();save_checkpoint(run/'initial.pt',EngineKnowledgePolicyValueNet())
+    binary=tmp_path/'fixture';binary.write_bytes(b'static fixture')
+    output=tmp_path/'grid'
+    assert main(['--run',str(run),'--experiment',str(tmp_path),'--output',str(output),
+        '--candidates','foundation~root','--opponents','parent','--pairs','1','--workers','1',
+        '--nnue',str(binary),'--parent-nnue',str(binary),'--nnue-prior-weights','0','.5',
+        '--simulations','1','--move-seconds','0','--max-plies','1','--seconds','30'])==0
+    cells=json.loads((output/'summary.json').read_text())['cells']
+    assert {row['candidate'] for row in cells}=={'foundation~root [NNUE prior 0]','foundation~root [NNUE prior 0.5]'}
+    assert all(row['games']==2 and row['outcomes']=={'truncated':2} for row in cells)

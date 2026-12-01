@@ -483,3 +483,17 @@ candidate. Frozen Syzygy advice 1543391 converted all eight mirrored cases,
 with 4,234 recorded tablebase hits, credited external finishing knowledge.
 Fresh hybrid confirmation 1544352 gives both parent and candidate identical
 NNUE/Syzygy access, new search seeds, eight color pairs and 600 seconds/game.
+
+Both initial and post-RL policies lost 4/4 ordinary games against the explicit
+1,000-node Stockfish opponent, for both MCTS (1544338) and hybrid (1544339),
+at 256 MCTS simulations. This is a clear gap from the desired strength target.
+Full-Core jobs 1544359/1544360 are held while stronger move guidance is tested;
+their immutable scripts/plans remain available. The broad 152-attempt plan is
+a bounded coverage experiment, not an accepted extensive-training recipe.
+
+The next controlled search experiment mixes the neural root prior with static
+NNUE evaluations of the actual compliant child positions. RM terminal outcomes
+are used directly for terminal children. The model still uses its own MCTS and
+project alpha-beta search; no Stockfish move/PV/search query is introduced.
+The blend defaults to zero. A matched root-weight grid and larger fixed
+simulation budget distinguish guidance from simply spending more search.

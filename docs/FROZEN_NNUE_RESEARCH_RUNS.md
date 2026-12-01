@@ -1,0 +1,115 @@
+# Frozen NNUE research runs
+
+The current experimental path uses our neural policy, MCTS and reward-machine
+controller with a frozen, pretrained Stockfish 18 big NNUE board evaluator.
+The helper's Stockfish search entry points are disabled. The hybrid uses our
+own alpha-beta refinement. See [architecture](README_MCTS_ARCHITECTURE.md) and
+[measured experiment history](MCTS_LEARNING_RESEARCH.md).
+
+## Current remote experiments
+
+Repository: `/common/home/jb2154/chess-challenge-agent`.
+
+| Experiment | Job | Output directory under `artifacts/mcts/` |
+| --- | ---: | --- |
+| Ordinary MCTS RL + separate evaluation | 1543339 / 1543359 | `mcts-research-20261201-v9/online-mcts`, `screen-online-mcts` |
+| Ordinary hybrid RL + separate evaluation | 1543341 / 1543367 | `mcts-research-20261201-v9/online-hybrid`, `screen-online-hybrid` |
+| Small-Core MCTS RL + evaluation | 1543825 | `mcts-research-20261201-v11/online-core-mcts`, `screen-core-mcts` |
+| Small-Core hybrid RL + evaluation | 1543845 | `mcts-research-20261201-v11/online-core-hybrid`, `screen-core-hybrid` |
+| Fixed-node Stockfish, MCTS | 1544338 | `mcts-research-20261201-v12/screen-stockfish-mcts` |
+| Fixed-node Stockfish, hybrid | 1544339 | `mcts-research-20261201-v12/screen-stockfish-hybrid` |
+| Matched policy, NNUE-versus-heuristic value | 1544344 | `mcts-research-20261201-v12/screen-value-ablation` |
+| Anchored output-head RL replay + evaluation | 1544348 | `mcts-research-20261201-v14/results`, `screen-heads` |
+| Fresh hybrid policy confirmation | 1544352 | `mcts-research-20261201-v13/screen-confirm-hybrid` |
+| Full-Core MCTS pilot + evaluation | 1544359 | `mcts-research-20261201-v15/online-full-core-mcts`, `screen-full-core-mcts` |
+| Full-Core hybrid pilot + evaluation | 1544360 | `mcts-research-20261201-v15/online-full-core-hybrid`, `screen-full-core-hybrid` |
+
+Job states change. Inspect current states on the remote server:
+
+```bash
+squeue --user="$USER" -o "%.18i %.30j %.10T %.12M %R"
+```
+
+The two full-Core v15 jobs are held while the fixed-node Stockfish gap and
+stronger root-guidance controls are investigated. Their source, plans and
+output paths remain preserved. Release follows a measured architecture
+decision; queued presence is not evidence of successful training.
+
+Watch the full-Core logs:
+
+```bash
+cd ~/chess-challenge-agent
+tail -F artifacts/mcts/mcts-research-20261201-v15/full-core-mcts.log \
+  artifacts/mcts/mcts-research-20261201-v15/full-core-hybrid.log
+```
+
+The full-Core pilots start from the mate-aware supervised policy, independently
+of unpromoted experimental final policies. Each requests 19 rounds × 8 games
+= 152 attempts, with 16 updates per round and 64 MCTS simulations. A one-third
+ordinary schedule visits all 50 training rules in both colors within the first
+150 attempts. Time and teacher-retention stopping can shorten a run.
+`coverage.json` checks actual returned trajectories, including whether each
+rule/color supplied policy targets. Completion is reported separately.
+
+Ordinary games can use frozen Syzygy finishing advice. Nonempty challenge
+grammars skip it. Both sides get identical NNUE/tablebase access in the parent
+comparison. The full-Core validation scope has nine eligible constraints plus
+ordinary chess; CH000189 is quarantined for a proved opening loss. Registered
+test rules do not supply optimization or checkpoint-selection labels here.
+
+These are bounded development pilots. Their completion does not promote a
+policy or certify strong chess. The experimental trainer starts a fresh
+optimizer/replay from its supplied policy; it currently has no resume CLI.
+Existing scripts/outputs use fixed, create-only paths. To reproduce a trial,
+use its saved `plan-*.json` with new output/log paths.
+
+## Live dashboard
+
+The read-only research server runs on **ilab1**, port **8778**. From local
+PowerShell, keep this tunnel open:
+
+```powershell
+ssh -N -o ExitOnForwardFailure=yes -L 18778:127.0.0.1:8778 jb2154@ilab1.cs.rutgers.edu
+```
+
+Open **http://localhost:18778**. This server summarizes the separate research
+iterations. It is independent of the old stopped learning-pipeline dashboard.
+Complete-pair scores omit incomplete pairs; whole-attempt bounds retain known
+losses and allow unresolved outcomes to range from a loss to a win. Those
+bounds are not statistical confidence intervals.
+
+If the server has stopped, start it on ilab1 from the deployed source snapshot:
+
+```bash
+cd ~/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v15/source
+"$HOME/chess-five-gpu-env-20261119/bin/python" -B \
+  -m chess_app.mcts.research_reporting \
+  --root "$HOME/chess-challenge-agent/artifacts/mcts" --serve --port 8778
+```
+
+## Saved evidence and figures
+
+Each fit saves input/source hashes, configuration, actual histories and PGNs,
+optimizer checkpoints, JSON iteration records, summaries and CSV. Computational
+`rl_verified` requires actual terminal-outcome optimizer observations; it is
+separate from `playing_strength_validated`. The pretrained NNUE remains frozen.
+The auxiliary outcome head receives labels but currently has no search weight.
+
+Initial ordinary learning/outcome figures and endgame controls are saved under
+`mcts-research-20261201-v15/figures-ordinary` and
+`mcts-research-20261201-v15/figures-endgame-controls`. Exports contain PNG, SVG,
+PDF, CSV and provenance where applicable. Incomplete playing cells stay in the
+outcome plot/CSV and are excluded from the complete-coverage interval plot.
+
+To export another completed experiment into a **new** directory:
+
+```bash
+python -B -m chess_app.mcts.research_reporting --online \
+  --root /absolute/path/to/research-experiment \
+  --output /absolute/path/to/NEW/figures
+```
+
+Fixed-node Stockfish tests use the separate official engine at Skill Level 20,
+strength limiting disabled, one thread, 16 MB hash and 1,000 nodes/move. Our
+agent still chooses its moves using MCTS. These settings do not represent
+unrestricted Stockfish or a calibrated human Elo.

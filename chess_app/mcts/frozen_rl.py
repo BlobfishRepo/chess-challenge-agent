@@ -45,14 +45,14 @@ def training_request(index,specs,seed,ordinary_fraction=1/3):
 
 def collect(task,deadline):
     from chess_app.mcts import parallel_games
-    from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
+    from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator,prior_options
     from chess_app.mcts.parallel_games import GameRequest,request_game
     from chess_app.mcts.research_matches import SparsePolicyEvaluator,RootGuidedMCTSAgent,search_config
     from chess_app.mcts.train import collect_game
     model=restore_model(task['snapshot'],'cpu')
     model.value_neural_weight=0.
     policy=SparsePolicyEvaluator(model,None,0.,task['policy_mode'],True)
-    value=FrozenNNUEEvaluator(policy,task['nnue'],task['nnue_scale'])
+    value=FrozenNNUEEvaluator(policy,task['nnue'],task['nnue_scale'],**prior_options(task))
     if task.get('tablebase'):
         from chess_app.mcts.syzygy_support import EndgameEvaluator
         value=EndgameEvaluator(value,task['tablebase'])
@@ -159,7 +159,8 @@ def fit(args):
                 request=training_request(number,specs,args.seed,args.ordinary_fraction)
                 tasks.append(({'snapshot':snapshot,'snapshot_sha256':snapshot_hash,'request':request,
                     **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','c_puct','reuse_tree','solve_tree','minimax_weight','fpu_parent','fpu_reduction','ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
-                    'nnue':str(args.nnue),'tablebase':str(args.tablebase) if args.tablebase else None},budget.deadline))
+                    'nnue':str(args.nnue),'tablebase':str(args.tablebase) if args.tablebase else None,
+                    'nnue_prior_weight':args.nnue_prior_weight,'nnue_prior_temperature':args.nnue_prior_temperature},budget.deadline))
             for _,(samples,record) in collector.run_tasks(collect,tasks,budget=budget,label=f'Frozen NNUE self-play round {iteration}'):
                 attempts+=1;completed+=record['outcome']=='completed'
                 policy_positions+=len(samples)
@@ -225,7 +226,10 @@ def main(argv=None):
     p.add_argument('--seed',type=int,default=2308000000)
     from chess_app.mcts.research_matches import add_tactical_arguments,search_config
     add_tactical_arguments(p)
+    from chess_app.mcts.frozen_nnue import add_prior_arguments,prior_options
+    add_prior_arguments(p)
     args=p.parse_args(argv)
+    prior_options(vars(args))
     if not 0<=args.ordinary_fraction<1:p.error('ordinary-fraction must be in [0,1)')
     search_config(vars(args))
     if min(args.rounds,args.games_per_round,args.workers,args.simulations,args.max_plies,args.updates_per_round,

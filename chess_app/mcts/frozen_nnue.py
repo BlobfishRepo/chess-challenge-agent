@@ -81,10 +81,28 @@ def bounded_value(cp,scale=400.):
     return .98*(2/math.pi)*math.atan(cp/scale)
 
 
+def add_prior_arguments(parser,*,parent=False):
+    parser.add_argument('--nnue-prior-weight',type=float,default=0.)
+    parser.add_argument('--nnue-prior-temperature',type=float,default=.1)
+    if parent:parser.add_argument('--parent-nnue-prior-weight',type=float)
+
+
+def prior_options(options,*,parent=False):
+    weight=options.get('parent_nnue_prior_weight') if parent else None
+    if weight is None:weight=options.get('nnue_prior_weight',0.)
+    temperature=options.get('nnue_prior_temperature',.1)
+    if not math.isfinite(weight) or not 0<=weight<=1 or not math.isfinite(temperature) or temperature<=0:
+        raise ValueError('Finite NNUE prior weight in [0,1] and positive temperature required')
+    return {'prior_weight':weight,'prior_temperature':temperature}
+
+
 class FrozenNNUEEvaluator:
-    def __init__(self,policy,executable,scale=400.):
+    def __init__(self,policy,executable,scale=400.,*,prior_weight=0.,prior_temperature=.1):
         bounded_value(0,scale)
         self.policy,self.executable,self.scale=policy,str(executable),scale
+        prior_options({'nnue_prior_weight':prior_weight,'nnue_prior_temperature':prior_temperature})
+        self.prior_weight,self.prior_temperature=prior_weight,prior_temperature
+        self.nnue_prior_evaluations=0
 
     @property
     def root_ply(self):return getattr(self.policy,'root_ply',None)
@@ -94,6 +112,18 @@ class FrozenNNUEEvaluator:
 
     def evaluate(self,game,moves):
         priors,_=self.policy.evaluate(game,moves)
+        if self.prior_weight and len(game._history)==self.root_ply:
+            from chess_app.mcts.state import clone_game,terminal_value
+            scores={}
+            for move in moves:
+                child=clone_game(game)
+                result=child.submit_move(move)
+                if not result.committed:raise RuntimeError('NNUE prior received noncompliant move')
+                value=terminal_value(child,game.board.turn) if child.is_over else -self.evaluate_value(child)
+                scores[move]=(1-self.prior_weight)*math.log(max(priors[move],1e-30))+self.prior_weight*value/self.prior_temperature
+                self.nnue_prior_evaluations+=1
+            peak=max(scores.values());weights={move:math.exp(score-peak) for move,score in scores.items()}
+            total=sum(weights.values());priors={move:weight/total for move,weight in weights.items()}
         return priors,self.evaluate_value(game)
 
     def evaluate_value(self,game):

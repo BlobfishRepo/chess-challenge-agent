@@ -119,6 +119,9 @@ class EndgameEvaluator:
     @root_ply.setter
     def root_ply(self,value):self.policy.root_ply=value
 
+    @property
+    def nnue_prior_evaluations(self):return getattr(self.policy,'nnue_prior_evaluations',0)
+
     def evaluate(self,game,moves):
         priors,value=self.policy.evaluate(game,moves)
         # Orthodox move filtering cannot certify a temporal/challenge objective.

@@ -3,6 +3,38 @@
 This README describes the existing agent and the December 1 research branch.
 It does not certify Stockfish-level strength. Read
 [the experiment log](MCTS_LEARNING_RESEARCH.md) for measured results and limits.
+Current remote jobs, logs, dashboard access and exports are listed in the
+[run guide](FROZEN_NNUE_RESEARCH_RUNS.md).
+
+## Current research candidate
+
+The current candidate combines the project's neural policy and PUCT/MCTS with
+a frozen pretrained Stockfish 18 big NNUE evaluator. Both variants keep the
+same reward-machine controller; the hybrid adds the project's alpha-beta
+refinement. Stockfish search is disabled in the leaf-evaluation helper.
+
+| Component | How it obtains its behavior |
+| --- | --- |
+| Neural move policy | Teacher imitation, then MCTS visit-target learning with teacher replay and an initial-policy KL anchor |
+| Board value | Credited pretrained Stockfish NNUE weights, frozen throughout these experiments |
+| Auxiliary outcome head | Actual completed-game returns; its predictions currently have no search weight |
+| Constraint legality and outcomes | Authoritative symbolic reward machines and full game history |
+| Optional ordinary endgame advice | Verified frozen 3/4-piece Syzygy tables; all nonempty challenge grammars skip this filter |
+
+The ordinary MCTS RL pilot completed 32 games and 64 updates. Its frozen
+screen scored seven wins/one draw against heuristic MCTS, and two wins/three
+losses/three draws against its own initial policy. That does not establish an
+RL policy gain. Hybrid's parent screen returned four wins/one loss/two draws/
+one cutoff; its planned-attempt points lie between 62.5% and 75%, with the
+cutoff unresolved. Fresh confirmation and broader Core measurements follow.
+
+On the same four mirrored winning endgame cases, the corrected search with
+mate-aware policy converted six of eight games; optional tablebase advice
+converted eight of eight. This is external finishing capability on a small,
+adaptive study suite. Parent FPU converted two of eight and is not adopted.
+
+These experiments create new output directories and preserve previous runs.
+Production training defaults remain available independently of this candidate.
 
 ## Playing path
 
@@ -62,7 +94,7 @@ v_search  = (1 - blend) * v_heuristic + blend * v_learned
 search. Value training fits the complete learned value even with a zero search
 blend. The prediction formula is checkpointed and must not change on resume.
 
-## Experimental independent value network
+## Earlier independent-value prototypes
 
 The new value tower shares no policy weights. It has:
 
@@ -284,3 +316,56 @@ rule, CH000189, has a proved opening loss and is quarantined from the derived
 playing schedule; nine validation and ten untouched test rules remain. This
 opening check does not prove general solvability. Small-Core pilots use three
 training rules and two separate validation rules before a full-Core experiment.
+
+## Construct the experimental agent
+
+On the current server, from an allocated node and a source snapshot containing
+these modules, this uses the preserved supervised baseline and native helper:
+
+```python
+from pathlib import Path
+from chess_app.core import ChessGame
+from chess_app.mcts.search import SearchConfig
+from chess_app.mcts.research_matches import evaluator, RootGuidedMCTSAgent
+from chess_app.mcts.frozen_nnue import FrozenNNUEEvaluator
+
+root = Path.home() / "chess-challenge-agent/artifacts/mcts"
+policy = root / "mcts-research-20261201-v7/results/mate_policy/policy.pt"
+helper = root / "mcts-research-20261201-v5/static-helper/src/stockfish"
+priors = evaluator(policy, policy_mode="root", ordinary_actor_context=True)
+values = FrozenNNUEEvaluator(priors, helper, scale=400.)
+config = SearchConfig(simulations=256, reuse_tree=True, solve_tree=True,
+                      minimax_weight=.25)
+agent = RootGuidedMCTSAgent(config, values, seed=7)
+game = ChessGame("CHALLENGE()", True)
+result = agent.search(game)
+game.submit_move(result.move)
+```
+
+Retain the same complete controller/history as play continues. A Core grammar
+replaces `CHALLENGE()` and `True` selects its owner. The hybrid configuration
+adds `ab_depth=2, ab_nodes=256, ab_every=16, ab_seconds=.05, ab_weight=.5`.
+Optional `EndgameEvaluator(values, verified_tablebase_directory)` supplies the
+separately credited ordinary endgame advice. Experimental final policies need
+their own frozen playing evidence before replacing the baseline path.
+
+## Root value guidance experiment
+
+An optional root-only proposal blends the neural prior with static scores of
+its actual legal children:
+
+```text
+P_root(a) = softmax((1 - w) * log(P_policy(a)) + w * child_value(a) / temperature)
+```
+
+Children are isolated controller clones. Actual terminal returns take priority;
+other child scores use the frozen NNUE from the current actor's perspective.
+The helper supplies static values, and our MCTS still selects the move. This
+can concentrate a limited simulation budget on stronger candidate moves while
+retaining neural-policy influence. It is a hypothesis until measured.
+
+`--nnue-prior-weight` defaults to zero. `--nnue-prior-temperature` defaults to
+0.1. Playing screens accept a matched `--nnue-prior-weights 0 .5` grid; policy
+weights, opponent and simulation budget stay fixed. Parent policies inherit
+the same proposal setting unless `--parent-nnue-prior-weight` overrides it for
+an explicit component ablation. Non-root inference is unchanged.
