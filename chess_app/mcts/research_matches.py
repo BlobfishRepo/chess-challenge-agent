@@ -1,0 +1,176 @@
+"""Frozen screening matches for experimental policy/value sidecars, retaining MCTS.
+
+Development screens are not promotion, Elo, or a guarantee of strong chess.
+"""
+import argparse
+from collections import defaultdict, Counter
+import hashlib
+import json
+from pathlib import Path
+from time import perf_counter
+
+import torch
+
+from chess_app.mcts.accumulator_value import AccumulatorValueNet, AccumulatorCache
+from chess_app.mcts.extensive_state import atomic_json
+from chess_app.mcts.network import NeuralEvaluator, load_checkpoint, tensor_batch
+from chess_app.mcts.state import encode_game_observation
+
+
+class SparsePolicyEvaluator:
+    def __init__(self, policy, value, weight):
+        if not 0 <= weight <= 1:
+            raise ValueError("value blend must be in [0,1]")
+        self.policy=NeuralEvaluator(policy,device="cpu")
+        self.value=value.eval()
+        self.cache=AccumulatorCache(self.value)
+        self.weight=weight
+
+    @torch.inference_mode()
+    def evaluate(self,game,moves):
+        priors,baseline=self.policy.evaluate(game,moves)
+        observations=tensor_batch([encode_game_observation(game)],"cpu")
+        white,black=self.cache.get(game.board)
+        value=float(self.value.finish(observations,white[None],black[None])[0])
+        return priors,(1-self.weight)*baseline+self.weight*value
+
+
+def evaluator(policy_path,value_path=None,weight=0.):
+    model,_=load_checkpoint(Path(policy_path))
+    model.value_neural_weight=0.
+    if value_path is None:
+        return NeuralEvaluator(model)
+    document=torch.load(value_path,map_location="cpu",weights_only=True)
+    if document["format"]!="experimental-piece-square-value-v1":
+        raise ValueError("Unsupported value checkpoint")
+    value=AccumulatorValueNet(width=document["width"])
+    value.load_state_dict(document["state_dict"])
+    return SparsePolicyEvaluator(model,value,weight)
+
+
+def play(task,deadline):
+    from chess_app.mcts import parallel_games
+    from chess_app.mcts.ladder import OPENINGS
+    from chess_app.mcts.search import MCTSAgent,SearchConfig
+    from chess_app.mcts.validation import evaluate_matches
+    from chess_app.rl.challenges import ChallengeSpec
+    candidate=evaluator(task["policy"],task["value"],task["weight"])
+    parent=evaluator(task["parent"]) if task["opponent"]=="parent" else None
+    config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
+        ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
+    # Parent has the same backend; heuristic opponent remains plain MCTS.
+    other=config if parent else SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"])
+    def stopped():
+        stop=parallel_games._worker_stop
+        return perf_counter()>=deadline or (stop is not None and stop.is_set())
+    openings=([OPENINGS[task["pair"]%len(OPENINGS)][1].split()]
+              if task["grammar"]=="CHALLENGE()" else None)
+    return evaluate_matches(lambda seed:MCTSAgent(config,candidate,seed=seed),
+        (ChallengeSpec(task["challenge"],task["grammar"]),),
+        opponent_factory=lambda seed:MCTSAgent(other,parent,seed=seed),
+        opponent=task["opponent"],games=2,seed=task["seed"],
+        max_plies=task["max_plies"],max_seconds=task["game_seconds"],
+        stop_requested=stopped,verbose=False,opening_sequences=openings)
+
+
+def summarize(records,pairs):
+    from chess_app.mcts.strength_confirmation import interval
+    groups=defaultdict(list)
+    for row in records:
+        groups[(row["candidate"],row["challenge"],row["opponent"])].append(row)
+    result=[]
+    for (candidate,challenge,opponent),rows in groups.items():
+        by_pair=defaultdict(list)
+        for row in rows:
+            if row["outcome"]!="truncated":
+                by_pair[row["pair"]].append(1. if row["outcome"]=="win" else .5 if row["outcome"]=="draw" else 0.)
+        complete=[sum(values)/2 for values in by_pair.values() if len(values)==2]
+        counts=Counter(row["outcome"] for row in rows)
+        result.append({"candidate":candidate,"challenge":challenge,"opponent":opponent,
+            "games":len(rows),"outcomes":dict(counts),"pair_interval":interval(complete),
+            "adequate":len(complete)==pairs and counts["truncated"]==0,
+            "agent_errors":sum(row["agent_error"] is not None for row in rows)})
+    return result
+
+
+def main(argv=None):
+    from chess_app.mcts.datasets import load_datasets,split_specs
+    from chess_app.mcts.full_game import pgn_text
+    from chess_app.mcts.learning_protocol import scoped_dataset
+    from chess_app.mcts.parallel_games import GameCollector
+    from chess_app.mcts.run_budget import RunBudget
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run",type=Path,required=True)
+    parser.add_argument("--experiment",type=Path,required=True)
+    parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--candidates",nargs="+",default=["foundation","anchored_heads","sparse_mixed"])
+    parser.add_argument("--opponents",nargs="+",default=["parent","heuristic"])
+    parser.add_argument("--scope",choices=["standard","core-small"],default="standard")
+    parser.add_argument("--variant",choices=["mcts","hybrid"],default="mcts")
+    parser.add_argument("--pairs",type=int,default=8)
+    parser.add_argument("--workers",type=int,default=8)
+    parser.add_argument("--simulations",type=int,default=4096)
+    parser.add_argument("--move-seconds",type=float,default=.1)
+    parser.add_argument("--game-seconds",type=float,default=180.)
+    parser.add_argument("--seconds",type=float,default=3600.)
+    parser.add_argument("--max-plies",type=int,default=1024)
+    parser.add_argument("--weight",type=float,default=.25)
+    parser.add_argument("--seed",type=int,default=2302000000)
+    args=parser.parse_args(argv)
+    if set(args.opponents)-{"parent","heuristic"} or not 0<=args.weight<=1:
+        parser.error("Invalid opponent or blend")
+    if min(args.pairs,args.workers,args.simulations,args.max_plies,args.move_seconds,args.game_seconds,args.seconds)<=0:
+        parser.error("Counts and budgets must be positive")
+    args.output.mkdir(parents=True,exist_ok=False)
+    torch.set_num_threads(1)
+    document,_=scoped_dataset(load_datasets(["Core"]),args.scope,audit=True)
+    specs=split_specs(document,"validation")
+    candidates=[]
+    hashes={}
+    for name in args.candidates:
+        policy=args.run/("initial.pt" if name=="foundation" else "final.pt") if name in ("foundation","stopped") else args.experiment/name/"policy.pt"
+        value=args.experiment/name/"value.pt" if name.startswith("sparse") else None
+        for path in [policy,*([value] if value is not None else [])]:
+            hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+        candidates.append((name,str(policy),str(value) if value else None))
+    atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
+        "checkpoint_hashes":hashes,"scope":"Frozen adaptive development screen; not promotion, Elo or final Core test"})
+    records=[]
+    summary={"completed_tasks":0,"planned_tasks":0,"cells":[],
+        "playing_strength_validated":False,"scope":"No completed research screen yet"}
+    with RunBudget(args.seconds) as budget,GameCollector(args.workers) as collector, \
+            (args.output/"games.jsonl").open("x") as stream,(args.output/"games.pgn").open("x") as pgn:
+        tasks=[]
+        for pair in range(args.pairs):
+            for spec_index,spec in enumerate(specs):
+                for name,policy,value in candidates:
+                    for opponent in args.opponents:
+                        tasks.append(({"policy":policy,"value":value,"weight":args.weight,
+                            "parent":str(args.run/"initial.pt"),"opponent":opponent,"candidate":name,
+                            "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,
+                            "seed":args.seed+spec_index*10000+pair*2,"simulations":args.simulations,
+                            "move_seconds":args.move_seconds,"max_plies":args.max_plies,
+                            "game_seconds":args.game_seconds},budget.deadline))
+        for index,result in collector.run_tasks(play,tasks,budget=budget,label="Research screening pairs"):
+            task=tasks[index][0]
+            for row in result["episodes"]:
+                row.update(candidate=task["candidate"],opponent=task["opponent"],pair=task["pair"],
+                    grammar=task["grammar"],challenged_color=row["color"]=="white")
+                row["winner"]=None if row["outcome"] in ("draw","truncated") else row["challenged_color"] if row["outcome"]=="win" else not row["challenged_color"]
+                if row["agent_error"]:
+                    raise RuntimeError("Experimental agent returned invalid move: "+row["agent_error"])
+                records.append(row)
+                stream.write(json.dumps(row)+"\n")
+                pgn.write(pgn_text(row,event="Frozen research screen"))
+            stream.flush();pgn.flush()
+            summary={"completed_tasks":index+1,"planned_tasks":len(tasks),"cells":summarize(records,args.pairs),
+                "playing_strength_validated":False,"scope":"Adaptive screen; pair intervals uncorrected; no strong-chess claim"}
+            atomic_json(args.output/"progress.json",summary)
+            print("SCREEN",index+1,"/",len(tasks),task["candidate"],task["opponent"],
+                [r["outcome"] for r in result["episodes"]],flush=True)
+        atomic_json(args.output/"summary.json",summary)
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

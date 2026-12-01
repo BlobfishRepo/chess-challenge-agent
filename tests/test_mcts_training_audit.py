@@ -122,3 +122,43 @@ def test_bounded_research_cycle_writes_actual_ablation_evidence(tmp_path):
     assert not summary["playing_strength_validated"]
     with pytest.raises(FileExistsError):
         main(["--run",str(source),"--corpus",str(corpus),"--output",str(output)])
+
+
+def test_sparse_evaluator_preserves_policy_and_recomputes_turn_and_clock_context():
+    from chess_app.mcts.network import EngineKnowledgePolicyValueNet, enable_learned_value, with_value_blend, NeuralEvaluator
+    from chess_app.mcts.research_matches import SparsePolicyEvaluator
+    torch.manual_seed(17)
+    policy=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
+    value=AccumulatorValueNet(width=16)
+    # Nonzero outputs make the incremental/direct comparison meaningful.
+    torch.nn.init.normal_(value.output[-1].weight,std=.1)
+    combined=SparsePolicyEvaluator(policy,value,1.)
+    for fen in [chess.STARTING_FEN,chess.STARTING_FEN.replace(" w "," b "),
+                chess.STARTING_FEN.replace("0 1","80 50")]:
+        game=ChessGame("CHALLENGE()",True,fen)
+        moves=tuple(m.uci() for m in game.compliant_moves())
+        actual_priors,actual_value=combined.evaluate(game,moves)
+        priors,_=NeuralEvaluator(policy).evaluate(game,moves)
+        assert actual_priors==priors
+        observations=tensor_batch([encode_game_observation(game)],"cpu")
+        expected=float(value(observations)[0].detach())
+        assert actual_value==pytest.approx(expected,abs=1e-6)
+    assert combined.cache.full_refreshes==1
+
+
+def test_research_match_screen_runs_actual_frozen_pairs_and_keeps_cutoffs_unresolved(tmp_path):
+    from chess_app.mcts.network import EngineKnowledgePolicyValueNet, enable_learned_value, with_value_blend, save_checkpoint
+    from chess_app.mcts.research_matches import main
+    source=tmp_path/"source"
+    source.mkdir()
+    model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
+    save_checkpoint(source/"initial.pt",model)
+    output=tmp_path/"matches"
+    assert main(["--run",str(source),"--experiment",str(tmp_path),"--output",str(output),
+        "--candidates","foundation","--opponents","parent","--pairs","1","--workers","2",
+        "--simulations","2","--move-seconds",".01","--max-plies","2","--seconds","60"])==0
+    summary=json.loads((output/"summary.json").read_text())
+    assert summary["cells"][0]["outcomes"]=={"truncated":2}
+    assert summary["cells"][0]["pair_interval"]["mean"] is None
+    assert not summary["cells"][0]["adequate"]
+    assert not summary["playing_strength_validated"]
