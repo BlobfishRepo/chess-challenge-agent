@@ -449,3 +449,14 @@ Syzygy advice conservatively skips a position when its current reversible-move
 clock plus rounded DTZ approaches the 50-move boundary. Placement-only WDL
 assumes a fresh zeroing clock. Actual controller history/terminals still govern;
 tablebase estimates never become MCTS proofs.
+
+The first ordinary MCTS RL parent comparison returned two wins, three losses
+and three draws (43.75% points, eight games); no RL gain is established. Keep
+the initial policy as the baseline. A narrower replay experiment uses
+`research_cycle --variants anchored_heads --selection policy
+--ordinary-actor-context`: shared encoders stay frozen, actual MCTS visits and
+terminal outcomes train their separate heads, and teacher replay/parent KL
+anchor the policy. Selection uses reserved visit KL plus reserved teacher KL,
+not auxiliary value error. Checkpoints exceeding the configured teacher-KL
+regression limit are ineligible. This is offline fitting of saved real RL
+experience, not new self-play or a strength claim. Frozen playing checks follow.

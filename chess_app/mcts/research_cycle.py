@@ -128,13 +128,18 @@ def fit_variant(args, name, train, validation, teacher_train, teacher_validation
             score=imitation["objective"]
         elif name!="teacher_refine":
             score+=reserved["all"]["policy_kl"]
+        if getattr(args,'selection','joint')=='policy':
+            score=imitation['policy_kl']+reserved['all']['policy_kl']
         row = {"step": step, "seconds": perf_counter()-start, "objective": score,
             "reserved_value_mse": reserved["all"]["value_mse"],
             "reserved_policy_kl": reserved["all"]["policy_kl"],
             "teacher_policy_kl": imitation["policy_kl"],
             "teacher_top_move_agreement": imitation["teacher_top_move_agreement"]}
         history.append(row)
-        if score < best_score:
+        eligible=(getattr(args,'selection','joint')!='policy' or
+            imitation['policy_kl']<=history[0]['teacher_policy_kl']+getattr(args,'max_teacher_regression',.05))
+        row['teacher_retention_eligible']=eligible
+        if score < best_score and eligible:
             best_score,best_step = score,step
             best = (deepcopy(model.state_dict()), deepcopy(sparse.state_dict()) if sparse is not None else None)
         atomic_json(directory/"progress.json", {"phase":"offline_fit", "variant":name, **row,
@@ -220,13 +225,20 @@ def main(argv=None):
     parser.add_argument("--positions-per-game",type=int,default=32)
     parser.add_argument("--seed",type=int,default=2301000000)
     parser.add_argument("--stratified-split",action="store_true")
+    parser.add_argument("--ordinary-actor-context",action="store_true")
+    parser.add_argument("--selection",choices=['joint','policy'],default='joint',
+        help="Policy selection ignores auxiliary value error when a frozen evaluator will be used")
+    parser.add_argument('--max-teacher-regression',type=float,default=.05)
     parser.add_argument("--variants",nargs="*",default=["joint_uniform","heads_uniform","anchored_heads","sparse_outcomes","sparse_mixed"])
     args=parser.parse_args(argv)
     if min(args.threads,args.updates,args.check_every,args.batch_size,args.positions_per_game)<1:
         parser.error("counts must be positive")
+    if not 0<=args.max_teacher_regression<float('inf'):parser.error('Teacher regression limit must be finite and nonnegative')
     if set(args.variants)-{"joint_uniform","heads_uniform","anchored_heads","sparse_outcomes","sparse_mixed",
             "value_only_mixed","wdl_mixed","wdl_value_only","teacher_refine","residual_value_only","teacher_value_only"}:
         parser.error("Unknown variant")
+    if args.selection=='policy' and set(args.variants)-{'joint_uniform','heads_uniform','anchored_heads'}:
+        parser.error('Policy-only selection requires joint_uniform, heads_uniform or anchored_heads')
     args.output.mkdir(parents=True,exist_ok=False)
     from chess_app.mcts import accumulator_value,training_audit
     atomic_json(args.output/"configuration.json",{
@@ -235,7 +247,8 @@ def main(argv=None):
             for p in [args.run/"experience.jsonl",args.run/"initial.pt",args.corpus]},
         "source_sha256":{str(p):hashlib.sha256(p.read_bytes()).hexdigest()
             for p in [Path(__file__),Path(accumulator_value.__file__),Path(training_audit.__file__)]},
-        "selection":"Reserved outcome MSE + teacher policy KL + visit KL (except teacher_refine). teacher_value_only: reserved teacher objective only. Calibration excluded.",
+        "selection":('Reserved teacher policy KL + visit KL; auxiliary outcome head not used for policy selection or frozen-NNUE search. Calibration excluded.' if args.selection=='policy' else
+            "Reserved outcome MSE + teacher policy KL + visit KL (except teacher_refine). teacher_value_only: reserved teacher objective only. Calibration excluded."),
         "supervision":"Real terminal RL outcomes; recorded MCTS visits; explicitly named offline teacher estimates; no invented cutoff labels",
         "scope":"Adaptive offline development research; fresh matched playing tests required"})
     torch.set_num_threads(args.threads)
@@ -247,6 +260,11 @@ def main(argv=None):
     calibration=[]
     for path in sorted(args.run.glob("value-calibration/check-*/games.jsonl")):
         calibration.extend(load_games(path,positions=args.positions_per_game))
+    if args.ordinary_actor_context:
+        from chess_app.mcts.frozen_rl import canonical_samples
+        for game in [*games,*calibration]:
+            game['samples']=[(canonical_samples([sample])[0],metadata) for sample,metadata in game['samples']]
+        teacher_train,teacher_validation=canonical_samples(teacher_train),canonical_samples(teacher_validation)
     audit={"training":describe(games),"train_split":describe(train),"validation_split":describe(validation),
         "calibration":describe(calibration),"verified_all_saved_labels":True,
         "scope":"All trace histories, turns, policies and labels replayed through authoritative controller; sampled prediction metrics are equal-game means; game-disjoint development split for NEW ablations only: original stopped checkpoints already trained on those games. Not unseen-board or final-test evidence"}

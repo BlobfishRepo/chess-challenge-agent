@@ -159,6 +159,16 @@ def test_bounded_research_cycle_writes_actual_ablation_evidence(tmp_path):
     frozen,_=load_checkpoint(output/"value_only_mixed/policy.pt")
     for key,tensor in model.state_dict().items():
         torch.testing.assert_close(frozen.state_dict()[key],tensor,atol=0,rtol=0)
+    heads=tmp_path/'policy-selection'
+    assert main(['--run',str(source),'--corpus',str(corpus),'--output',str(heads),
+        '--updates','2','--check-every','1','--batch-size','4','--threads','1',
+        '--variants','anchored_heads','--selection','policy','--ordinary-actor-context'])==0
+    selected,_=load_checkpoint(heads/'anchored_heads/policy.pt')
+    for key,tensor in model.state_dict().items():
+        if not key.startswith(('move_head.','value.')):
+            torch.testing.assert_close(selected.state_dict()[key],tensor,atol=0,rtol=0)
+    history=json.loads((heads/'anchored_heads/history.json').read_text())
+    assert all(row['objective']==pytest.approx(row['reserved_policy_kl']+row['teacher_policy_kl']) for row in history)
     with pytest.raises(FileExistsError):
         main(["--run",str(source),"--corpus",str(corpus),"--output",str(output)])
 
