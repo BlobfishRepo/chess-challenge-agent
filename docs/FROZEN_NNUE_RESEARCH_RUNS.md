@@ -23,6 +23,9 @@ Repository: `/common/home/jb2154/chess-challenge-agent`.
 | Fresh hybrid policy confirmation | 1544352 | `mcts-research-20261201-v13/screen-confirm-hybrid` |
 | Full-Core MCTS pilot + evaluation | 1544359 | `mcts-research-20261201-v15/online-full-core-mcts`, `screen-full-core-mcts` |
 | Full-Core hybrid pilot + evaluation | 1544360 | `mcts-research-20261201-v15/online-full-core-hybrid`, `screen-full-core-hybrid` |
+| Direct terminal-return Core pair + evaluation | 1544767 | `mcts-research-20261201-v22/online-full-core-*`, `screen-full-core-*` |
+| Same-role initial-policy controls, both variants | 1544810 | `mcts-research-20261201-v23/screen-initial-core-*` |
+| Fresh ordinary MCTS confirmation, eight color pairs | 1544944 | `mcts-research-20261201-v24/screen-confirm-terminal-mcts` |
 
 Job states change. Inspect current states on the remote server:
 

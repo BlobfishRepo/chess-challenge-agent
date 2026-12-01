@@ -629,3 +629,35 @@ direct policy objective executes on real completed outcomes; it is not yet
 evidence of improved play. Actual rule/color coverage and frozen comparisons
 against the matched starting policy remain required before recommending the
 recipe. Superseded v15 and v21 jobs were cancelled, with their artifacts kept.
+
+Both v22 fits completed their requested 19 rounds with `round_budget`, rather
+than the time or teacher-regression stop. Their measured coverage is:
+
+| Variant | Attempts / completed games | Optimizer updates | Collected actor positions | Active actor optimizer samples | Rule/color cells with terminal outcomes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MCTS | 152 / 102 | 152 | 5,924 | 9,725 | 70 / 100 |
+| Hybrid | 152 / 91 | 152 | 4,562 | 9,721 | 63 / 100 |
+
+Both supplied search-policy targets for all 50 training rules in both colors.
+Terminal outcome coverage is incomplete, as the last column shows. Optimizer
+sample counts include resampling and are not independent games or positions.
+Actual checkpoint audits found zero change in every intended frozen parameter
+and nonzero policy changes (L2 0.37297 / 0.37737). Reserved teacher-policy KL
+finished at 0.723126 / 0.723419. These checks verify the configured learning
+mechanism and retention; they do not establish playing improvement. Complete
+summaries, histories, coverage and checkpoint hashes are preserved in
+[Core training evidence](research_evidence/20261201-core-training-evidence.json).
+
+The MCTS frozen ordinary screen returned one win/one draw against its initial
+policy and two wins against heuristic MCTS, at 128 simulations. This one-pair
+lead warrants fresh confirmation, not promotion. Job 1544944 requests eight
+fresh ordinary color pairs without changing the trained weights or search
+recipe. No further training is scheduled.
+
+A protocol audit identified a necessary Core control: only the candidate is
+challenged, so its raw score against an unconstrained parent is not an equal-role
+head-to-head learning measurement. Job 1544810 repeats both variants' screens
+with their initial policies in exactly the same challenged role. Source,
+resource, condition, seed and budget checks protect the comparison. The
+`policy_comparison` report keeps ordinary results separate, retains all planned
+games and bounds unresolved outcomes. These bounds are not confidence intervals.
