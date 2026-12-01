@@ -83,10 +83,12 @@ def play(task,deadline):
             parent=FrozenNNUEEvaluator(parent,task["parent_nnue"],task.get("nnue_scale",400.))
     config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
         c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
+        solve_tree=task.get("solve_tree",False),minimax_weight=task.get("minimax_weight",0.),
         ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
     # Parent has the same backend; heuristic opponent remains plain MCTS.
     other=config if parent else SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
-        c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False))
+        c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
+        solve_tree=task.get("solve_tree",False),minimax_weight=task.get("minimax_weight",0.))
     def stopped():
         stop=parallel_games._worker_stop
         return perf_counter()>=deadline or (stop is not None and stop.is_set())
@@ -139,6 +141,8 @@ def main(argv=None):
     parser.add_argument("--nnue-scale",type=float,default=400.)
     parser.add_argument("--c-puct",type=float,default=1.5)
     parser.add_argument("--reuse-tree",action="store_true")
+    parser.add_argument("--solve-tree",action="store_true")
+    parser.add_argument("--minimax-weight",type=float,default=0.)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--candidates",nargs="+",default=["foundation","anchored_heads","sparse_mixed"])
     parser.add_argument("--opponents",nargs="+",default=["parent","heuristic"])
@@ -205,6 +209,7 @@ def main(argv=None):
                             "ordinary_actor_context":args.ordinary_actor_context,"symmetric_seeds":args.symmetric_seeds,
                             "nnue":str(args.nnue) if args.nnue else None,"parent_nnue":str(args.parent_nnue) if args.parent_nnue else None,
                             "nnue_scale":args.nnue_scale,"c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
+                            "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
                             "challenge":spec.name,"grammar":spec.text,"pair":pair,"variant":args.variant,
                             "seed":args.seed+spec_index*10000+pair*2,"simulations":args.simulations,
                             "move_seconds":args.move_seconds,"max_plies":args.max_plies,

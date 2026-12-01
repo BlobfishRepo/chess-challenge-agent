@@ -302,3 +302,28 @@ PGNs, selected source/checkpoint hashes, optimizer checkpoints, JSON and CSV
 losses remain available. Its final checkpoint still requires a separate frozen
 playing comparison with the same pretrained backbone on both sides. It does
 not automatically restart or promote the earlier failed learning pipeline.
+
+V6 bounded conversion checks did not repair the issue. On the first four of
+the same reserved cases (eight games), reuse alone (1542947) produced two wins
+and six draws, lower PUCT 0.2 alone (1542948) zero wins/eight draws, combined
+(1542949) one win/seven draws, and hybrid combined (1542950) one win/seven draws.
+These parameters are rejected as a sufficient conversion fix.
+
+The next opt-in MCTS changes preserve exact terminal proofs separately from
+estimated values (MCTS-Solver) and optionally mix implicit minimax estimates
+with Monte Carlo means. Proofs arise only from an actual terminal game or a
+complete minimax child proof. A high NNUE score cannot mark a state solved.
+Tests recursively verify a complete forced-mate witness against every legal
+defence, and ensure solved/reused roots still produce normalized NEW visits.
+References: [MCTS-Solver](https://staff.ru.is/yngvi/pdf/WinandsBS08.pdf),
+[implicit minimax backups](https://arxiv.org/abs/1406.0486).
+
+Another diagnosed defect is teacher-target dilution: the old CP-temperature
+120 softmax gives mate-in-1 and mate-in-5 almost identical probabilities.
+`policy_distillation.py` creates a new corpus with independent CP and mate-move
+temperatures, preserves the original episode split, and samples both mating
+and general positions. Reserved teacher KL plus mate-subset KL selects a policy;
+the value head receives no supervised updates in this fit. These revised KL
+numbers cannot be compared numerically with the old target-distribution KL.
+This is explicitly supervised repair, not RL. Conversion and playing tests
+with frozen NNUE follow before any policy improvement claim.

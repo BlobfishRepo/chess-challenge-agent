@@ -50,6 +50,7 @@ def collect(task,deadline):
     request=GameRequest(**task['request'])
     config=SearchConfig(simulations=task['simulations'],move_seconds=task['move_seconds'],
         c_puct=task.get('c_puct',1.5),reuse_tree=task.get('reuse_tree',False),
+        solve_tree=task.get('solve_tree',False),minimax_weight=task.get('minimax_weight',0.),
         ab_depth=2 if task['variant']=='hybrid' else 0,ab_nodes=128,ab_every=16,ab_seconds=.02)
     agent=RootGuidedMCTSAgent(config,value,seed=request.seed)
     def stopped():
@@ -118,6 +119,7 @@ def fit(args):
     specs=split_specs(document,'train')
     atomic_json(args.output/'configuration.json',{'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         'input_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.policy,args.corpus,args.nnue]},
+        'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),Path(__file__).with_name('search.py'),Path(__file__).with_name('frozen_nnue.py'),Path(__file__).with_name('network.py')]},
         'dataset':document,'opening_audit':audit,'terminal_rewards':'authoritative controller +/-1,0; cutoffs have no outcome label',
         'objective':'MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE',
         'frozen_backbone':'Stockfish18 big NNUE; no gradients; static values only; outcome student not used in search',
@@ -148,7 +150,7 @@ def fit(args):
                 request={'name':spec.name,'grammar':spec.grammar,'color':number%2==0,'seed':args.seed+number,
                     'initial_fen':None,'history':()}
                 tasks.append(({'snapshot':snapshot,'snapshot_sha256':snapshot_hash,'request':request,
-                    **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','c_puct','reuse_tree')},
+                    **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','c_puct','reuse_tree','solve_tree','minimax_weight')},
                     'nnue':str(args.nnue)},budget.deadline))
             for _,(samples,record) in collector.run_tasks(collect,tasks,budget=budget,label=f'Frozen NNUE self-play round {iteration}'):
                 attempts+=1;completed+=record['outcome']=='completed'
@@ -197,10 +199,11 @@ def main(argv=None):
     p.add_argument('--policy-mode',choices=['all','root','heuristic'],default='root')
     p.add_argument('--device',default='cpu')
     p.add_argument('--reuse-tree',action='store_true')
+    p.add_argument('--solve-tree',action='store_true')
     for name,default in [('threads',2),('rounds',4),('games-per-round',8),('workers',8),('simulations',128),
         ('max-plies',768),('updates-per-round',8),('batch-size',64),('replay-games',64),('exploration-plies',12),('patience',2)]:
         p.add_argument('--'+name,type=int,default=default)
-    for name,default in [('seconds',7200.),('game-seconds',600.),('move-seconds',0.),('nnue-scale',400.),('c-puct',1.5),
+    for name,default in [('seconds',7200.),('game-seconds',600.),('move-seconds',0.),('nnue-scale',400.),('c-puct',1.5),('minimax-weight',0.),
         ('learning-rate',2e-5),('teacher-weight',1.),('anchor-weight',1.),('outcome-weight',.1),('max-teacher-regression',.05)]:
         p.add_argument('--'+name,type=float,default=default)
     p.add_argument('--seed',type=int,default=2308000000)

@@ -240,3 +240,11 @@ a separate frozen playing comparison decides whether skill improved. New runs
 save JSON/CSV diagnostics, actual trajectories, PGNs and optimizer checkpoints.
 Optional tree reuse matches complete controller snapshots and histories, and
 counts only new visits in training targets. It is disabled by default.
+
+The research search also has opt-in terminal-proof propagation (MCTS-Solver)
+and an implicit minimax estimate kept separate from visit averages. A proof
+requires actual controller terminal results and the necessary minimax coverage;
+it cannot be inferred from an NNUE score. Production defaults retain stateless,
+plain PUCT while these settings are measured. The mate-aware supervised repair
+in `policy_distillation.py` uses separate centipawn and mate-distance policy
+temperatures, original episode splits and explicit supervised-only attribution.

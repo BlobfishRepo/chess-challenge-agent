@@ -60,6 +60,7 @@ def play(task,deadline):
             value=FrozenNNUEEvaluator(value,task["nnue"],task.get("nnue_scale",400.))
         config=SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"],
             c_puct=task.get("c_puct",1.5),reuse_tree=task.get("reuse_tree",False),
+            solve_tree=task.get("solve_tree",False),minimax_weight=task.get("minimax_weight",0.),
             ab_depth=2 if task["variant"]=="hybrid" else 0,ab_nodes=64,ab_every=16,ab_seconds=.01)
         agent=RootGuidedMCTSAgent(config,value,seed=task["seed"])
         defender=MCTSAgent(SearchConfig(simulations=task["simulations"],move_seconds=task["move_seconds"]),seed=task["seed"])
@@ -115,6 +116,8 @@ def main(argv=None):
     parser.add_argument("--nnue-scale",type=float,default=400.)
     parser.add_argument("--c-puct",type=float,default=1.5)
     parser.add_argument("--reuse-tree",action="store_true")
+    parser.add_argument("--solve-tree",action="store_true")
+    parser.add_argument("--minimax-weight",type=float,default=0.)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--label",default="candidate")
     parser.add_argument("--variant",choices=["mcts","hybrid"],default="mcts")
@@ -136,6 +139,7 @@ def main(argv=None):
     torch.set_num_threads(1)
     atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         "input_sha256":{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.manifest,args.policy,*([args.value] if args.value else []),*([args.nnue] if args.nnue else [])]},
+        "source_sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),Path(__file__).with_name("search.py"),Path(__file__).with_name("frozen_nnue.py")]},
         "cases":selected,"ordinary_actor_context":True,"scope":__doc__})
     records=[]
     with RunBudget(args.seconds) as budget,GameCollector(args.workers) as collector, \
@@ -144,6 +148,7 @@ def main(argv=None):
             "weight":args.weight,"policy_mode":args.policy_mode,"variant":args.variant,
             "nnue":str(args.nnue) if args.nnue else None,"nnue_scale":args.nnue_scale,
             "c_puct":args.c_puct,"reuse_tree":args.reuse_tree,
+            "solve_tree":args.solve_tree,"minimax_weight":args.minimax_weight,
             "simulations":args.simulations,"move_seconds":args.move_seconds,
             "game_seconds":args.game_seconds,"max_plies":args.max_plies,
             "seed":args.seed+i*2},budget.deadline) for i,case in enumerate(selected)]

@@ -84,6 +84,8 @@ class SearchConfig:
     ab_weight: float = .5
     move_seconds: float = 0.
     reuse_tree: bool = False
+    solve_tree: bool = False
+    minimax_weight: float = 0.
 
     def __post_init__(self):
         if (self.ab_depth < 0 or self.ab_nodes < 1 or self.ab_every < 1
@@ -95,6 +97,8 @@ class SearchConfig:
             raise ValueError("simulations and max_depth must be positive")
         if not math.isfinite(self.c_puct) or self.c_puct <= 0:
             raise ValueError("c_puct must be finite and positive")
+        if not math.isfinite(self.minimax_weight) or not 0 <= self.minimax_weight <= 1:
+            raise ValueError("minimax_weight must be in [0,1]")
         if not math.isfinite(self.dirichlet_alpha) or self.dirichlet_alpha <= 0:
             raise ValueError("dirichlet_alpha must be finite and positive")
         if not 0 <= self.noise_fraction <= 1:
@@ -136,6 +140,8 @@ class Node:
     visits: int = 0
     value: float = 0.0
     expanded: bool = False
+    minimax: float | None = None
+    proven: float | None = None
 
 
 @dataclass(frozen=True)
@@ -199,11 +205,36 @@ class MCTSAgent:
     def choose_move(self, state: GameSnapshot) -> str:
         return self.search(from_snapshot(state)).move
 
+    def _update_node(self, node):
+        """Keep estimated minimax separate from proofs and Monte Carlo averages."""
+        if not node.edges:
+            return
+        children = [edge.child for edge in node.edges.values()]
+        if self.config.solve_tree:
+            if any(child is not None and child.proven == -1. for child in children):
+                node.proven = 1.
+            elif all(child is not None and child.proven is not None for child in children):
+                node.proven = max(-child.proven for child in children)
+        estimates = [-child.minimax for child in children if child is not None and child.minimax is not None]
+        if estimates:
+            node.minimax = max(estimates)
+
+    def _edge_value(self, edge):
+        if self.config.solve_tree and edge.child is not None and edge.child.proven is not None:
+            # Exact wins/losses outrank any bounded heuristic estimate.
+            return -2. * edge.child.proven
+        weight = self.config.minimax_weight
+        estimate = -edge.child.minimax if edge.child is not None and edge.child.minimax is not None else edge.q
+        return (1 - weight) * edge.q + weight * estimate
+
     def _expand(self, node: Node) -> float:
         game = node.game
         node.expanded = True
         if game.is_over:
             node.value = terminal_value(game, game.board.turn)
+            node.minimax = node.value
+            if self.config.solve_tree:
+                node.proven = node.value
             return node.value
         moves = tuple(move.uci() for move in game.compliant_moves())
         if not moves:
@@ -233,6 +264,7 @@ class MCTSAgent:
                 if stats["ab_completed_depth"]:
                     value = (1 - self.config.ab_weight) * value + self.config.ab_weight * estimate
         node.value = value
+        node.minimax = value
         return value
 
     def search(self, game: ChessGame, *, temperature: float = 0.0, add_noise: bool = False) -> SearchResult:
@@ -289,6 +321,14 @@ class MCTSAgent:
             if completed_simulations and self._move_deadline is not None and perf_counter() >= self._move_deadline:
                 break
             completed_simulations += 1
+            if root.proven is not None:
+                choices = [edge for edge in root.edges.values() if edge.child is not None
+                           and edge.child.proven is not None and -edge.child.proven == root.proven]
+                edge = min(choices, key=lambda item: item.visits)
+                edge.visits += 1
+                edge.value_sum += root.proven
+                root.visits += 1
+                continue
             if wins:
                 edge = min((root.edges[move] for move in wins), key=lambda item: item.visits)
                 edge.visits += 1
@@ -298,9 +338,9 @@ class MCTSAgent:
             node = root
             path: list[tuple[Node, Edge]] = []
             depth = 0
-            while node.expanded and node.edges and depth < self.config.max_depth:
+            while node.expanded and node.edges and depth < self.config.max_depth and node.proven is None:
                 exploration = self.config.c_puct * math.sqrt(node.visits + 1)
-                move, edge = max(node.edges.items(), key=lambda item: item[1].q +
+                move, edge = max(node.edges.items(), key=lambda item: self._edge_value(item[1]) +
                                  exploration * item[1].prior / (1 + item[1].visits))
                 path.append((node, edge))
                 if edge.child is None:
@@ -310,6 +350,8 @@ class MCTSAgent:
                 node = edge.child
                 depth += 1
             value = self._expand(node) if not node.expanded else node.value
+            if node.proven is not None:
+                value = node.proven
             node.visits += 1
             # Every committed move alternates players. Terminal losses can occur
             # on the opponent's turn too; terminal_value uses the actual winner.
@@ -318,21 +360,27 @@ class MCTSAgent:
                 edge.visits += 1
                 edge.value_sum += value
                 parent.visits += 1
+                if self.config.solve_tree or self.config.minimax_weight:
+                    self._update_node(parent)
         # Policy targets count this search's actual new simulations, even when
         # selection benefits from previously collected visits.
         visits = {move: edge.visits - initial_visits[move] for move, edge in root.edges.items()}
         policy = {move: count / completed_simulations for move, count in visits.items()}
+        proved_wins = [move for move, edge in root.edges.items()
+                       if self.config.solve_tree and edge.child is not None and edge.child.proven == -1.]
         if temperature == 0:
-            move = max(root.edges, key=lambda item: (root.edges[item].visits, root.edges[item].q, root.edges[item].prior))
+            move = max(proved_wins or root.edges, key=lambda item: (root.edges[item].visits, self._edge_value(root.edges[item]), root.edges[item].prior))
         else:
             # Log-space weights remain safe even for very small temperatures.
-            maximum = max(visits.values())
+            selectable = {move: visits[move] for move in proved_wins} if proved_wins else visits
+            maximum = max(selectable.values())
             weights = [math.exp(math.log(count / maximum) / temperature) if count else 0.0
-                       for count in visits.values()]
-            move = self.rng.choices(list(visits), weights=weights)[0]
+                       for count in selectable.values()]
+            move = self.rng.choices(list(selectable), weights=weights)[0]
         value = (sum(edge.value_sum for edge in root.edges.values()) - initial_value_sum) / completed_simulations
         diagnostics.update(self._ab_stats, completed_simulations=completed_simulations,
                            reused_root_visits=sum(initial_visits.values()),
+                           solver_root_proof=int(root.proven is not None),
                            move_seconds=self.config.move_seconds,
                            search_budget_overrun=max(0., perf_counter() - self._move_deadline) if self._move_deadline else 0.)
         shaping_by_move = diagnostics.pop("_shaping_by_move", {})
