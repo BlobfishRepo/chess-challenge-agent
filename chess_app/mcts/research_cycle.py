@@ -90,9 +90,10 @@ def fit_variant(args, name, train, validation, teacher_train, teacher_validation
     torch.manual_seed(args.seed)
     model,_ = load_checkpoint(args.run/"initial.pt", device=args.device)
     reference = deepcopy(model).eval()
-    independent = name.startswith(("sparse","wdl","value_only","residual")) or name=="teacher_refine"
-    sparse = AccumulatorValueNet(grammar_features=name.startswith(("wdl","value_only","residual")) or name=="teacher_refine",
-        head="wdl" if name.startswith("wdl") or name=="teacher_refine" else "scalar",
+    supervised_only=name=="teacher_value_only"
+    independent = name.startswith(("sparse","wdl","value_only","residual")) or name=="teacher_refine" or supervised_only
+    sparse = AccumulatorValueNet(grammar_features=name.startswith(("wdl","value_only","residual")) or name=="teacher_refine" or supervised_only,
+        head="wdl" if name.startswith("wdl") or name=="teacher_refine" or supervised_only else "scalar",
         parameterization="heuristic_residual" if name.startswith("residual") else "direct").to(args.device) if independent else None
     value_only = "value_only" in name
     if name != "joint_uniform":
@@ -123,7 +124,9 @@ def fit_variant(args, name, train, validation, teacher_train, teacher_validation
         reserved = metrics(model, validation, device=args.device, sparse=sparse)
         imitation = teacher_metrics(model, teacher_validation, device=args.device,sparse=sparse)
         score = reserved["all"]["value_mse"]+imitation["policy_kl"]
-        if name!="teacher_refine":
+        if supervised_only:
+            score=imitation["objective"]
+        elif name!="teacher_refine":
             score+=reserved["all"]["policy_kl"]
         row = {"step": step, "seconds": perf_counter()-start, "objective": score,
             "reserved_value_mse": reserved["all"]["value_mse"],
@@ -152,7 +155,7 @@ def fit_variant(args, name, train, validation, teacher_train, teacher_validation
             outcome_loss=sparse.outcome_loss(tensor_batch([s.observation for s in batch],args.device),targets)
         else:
             outcome_loss=(values-targets).square().mean()
-        loss = (0. if value_only else .1 if name=="teacher_refine" else 1.)*ce+outcome_loss
+        loss = (0. if value_only else .1 if name=="teacher_refine" else 1.)*ce+(0. if supervised_only else 1.)*outcome_loss
         if anchored:
             with torch.no_grad():
                 _,_,_,ref_logp,_ = policy_loss(reference,batch,args.device)
@@ -163,9 +166,9 @@ def fit_variant(args, name, train, validation, teacher_train, teacher_validation
             teacher_ce,_,_,_,_ = policy_loss(model,teacher_batch,args.device)
             if not value_only:
                 loss = loss+(1. if name=="teacher_refine" else .5)*teacher_ce
-            if name in ("sparse_mixed","wdl_mixed","value_only_mixed","wdl_value_only","teacher_refine","residual_value_only"):
+            if name in ("sparse_mixed","wdl_mixed","value_only_mixed","wdl_value_only","teacher_refine","residual_value_only","teacher_value_only"):
                 teacher_values = sparse(tensor_batch([s.observation for s in teacher_batch],args.device))
-                loss = loss+.5*(teacher_values-teacher_values.new_tensor([s.value for s in teacher_batch])).square().mean()
+                loss = loss+(1. if supervised_only else .5)*(teacher_values-teacher_values.new_tensor([s.value for s in teacher_batch])).square().mean()
         if not torch.isfinite(loss):
             raise RuntimeError("Nonfinite research loss")
         optimizer.zero_grad(set_to_none=True)
@@ -184,15 +187,18 @@ def fit_variant(args, name, train, validation, teacher_train, teacher_validation
         with (directory/"value.pt").open("xb") as f:
             torch.save({"format":"experimental-piece-square-value-v1", "width":sparse.width,
                 "configuration":{"grammar_features":sparse.grammar_features,"head":sparse.head,
-                    "parameterization":sparse.parameterization},
+                    "parameterization":sparse.parameterization,"king_relative":sparse.king_relative,
+                    "factorized":sparse.factorized},
                 "state_dict":sparse.state_dict()},f)
     result = {"variant":name,"best_step":best_step,"optimizer_updates":args.updates,
         "train":metrics(model,train,device=args.device,sparse=sparse),
         "validation":metrics(model,validation,device=args.device,sparse=sparse),
         "teacher_validation":teacher_metrics(model,teacher_validation,device=args.device,sparse=sparse),
         "policy_updates":not value_only,"value_head":sparse.head if sparse is not None else "legacy",
+        "rl_outcome_updates":not supervised_only,
         "playing_strength_validated":False, "seconds":perf_counter()-start,
-        "scope":"Offline fit on past terminal RL outcomes; teacher supervision explicitly mixed only where named; no new self-play or playing-strength claim"}
+        "scope":("Supervised teacher-value baseline; no RL policy/outcome gradient updates or outcome-based checkpoint selection"
+            if supervised_only else "Offline fit on past terminal RL outcomes; teacher supervision explicitly mixed only where named; no new self-play or playing-strength claim")}
     atomic_json(directory/"history.json",history)
     with (directory/"metrics.csv").open("x",newline="",encoding="utf-8") as f:
         writer=csv.DictWriter(f,fieldnames=list(history[0]));writer.writeheader();writer.writerows(history)
@@ -219,7 +225,7 @@ def main(argv=None):
     if min(args.threads,args.updates,args.check_every,args.batch_size,args.positions_per_game)<1:
         parser.error("counts must be positive")
     if set(args.variants)-{"joint_uniform","heads_uniform","anchored_heads","sparse_outcomes","sparse_mixed",
-            "value_only_mixed","wdl_mixed","wdl_value_only","teacher_refine","residual_value_only"}:
+            "value_only_mixed","wdl_mixed","wdl_value_only","teacher_refine","residual_value_only","teacher_value_only"}:
         parser.error("Unknown variant")
     args.output.mkdir(parents=True,exist_ok=False)
     from chess_app.mcts import accumulator_value,training_audit
@@ -229,7 +235,7 @@ def main(argv=None):
             for p in [args.run/"experience.jsonl",args.run/"initial.pt",args.corpus]},
         "source_sha256":{str(p):hashlib.sha256(p.read_bytes()).hexdigest()
             for p in [Path(__file__),Path(accumulator_value.__file__),Path(training_audit.__file__)]},
-        "selection":"Per-variant sum of reserved outcome MSE and teacher policy KL, plus reserved visit KL except teacher_refine; calibration diagnostic excluded",
+        "selection":"Reserved outcome MSE + teacher policy KL + visit KL (except teacher_refine). teacher_value_only: reserved teacher objective only. Calibration excluded.",
         "supervision":"Real terminal RL outcomes; recorded MCTS visits; explicitly named offline teacher estimates; no invented cutoff labels",
         "scope":"Adaptive offline development research; fresh matched playing tests required"})
     torch.set_num_threads(args.threads)

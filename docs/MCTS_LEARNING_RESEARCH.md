@@ -192,3 +192,48 @@ moves receive zero target probability but no fabricated centipawn scores.
 Calibration/development/final-test games are not ingested. Original teacher
 splits are retained, new whole-game assignments match the RL audit split, and
 board duplicates never cross splits. Estimates remain supervised labels.
+
+## Third iteration: root cost and hybrid checks
+
+Jobs 1542913/1542914 tested root-only policy guidance for ordinary MCTS/hybrid.
+The simple WDL value candidates again failed to beat their matched parent.
+For example, the unchanged-policy/full-WDL candidate scored 21.875% versus
+parent under MCTS and 37.5% under hybrid. It is rejected despite its lower
+outcome MSE. These small screens also show substantial self-match noise under
+short wall-clock budgets, motivating fixed-simulation controls and larger
+matched confirmation before accepting gains.
+
+Focused-teacher job 1542915 completed in approximately seven minutes and added
+2,045 unique labelled positions (the 2,048 request was limited by available
+nonduplicate training states). Combined with the original corpus there are
+10,442 teacher positions: 8,320 training and 2,122 validation. Original corpus
+and experience files remain untouched.
+
+## Fourth iteration: use the recorded action scores
+
+The combined manifest has 235,928 recorded action scores, including 228,068
+from the original 8,192 engine roots. The new value-distillation stage derives
+the resulting child boards rather than discarding those scores. It reserves
+validation roots and all their scored children before admitting training boards,
+deduplicates board states and excludes terminal children. Original root/game
+split assignments are retained. No calibration or Core final-test games are used.
+
+The larger evaluator uses full king-relative piece features with shared
+piece-square factorization during training. Export folds the shared factors into
+the king buckets and tests prediction parity, so inference keeps incremental
+updates. This is a float, HalfKA-inspired implementation, not Stockfish's exact
+network, feature compression, quantization or weights.
+
+Labels are bounded centipawn-score proxies from the CHILD actor's perspective.
+There are 15,621 mate-coded candidate scores in the combined source. A plain
+tanh would flatten their distances. The proxy therefore reserves an upper band
+for forced-mate estimates while keeping their ordering; ordinary scores remain
+below that band. This is supervised conversion guidance, not altered terminal
+rewards. Outcome RL remains separate, and a pure teacher-only WDL comparator
+is available to check which gains actually require RL.
+
+The stage saves numeric sparse-feature data, original manifest hashes,
+position/ranking errors, selected checkpoints, source hashes and fit histories.
+Passing the supervised fit is not promotion. Fresh MCTS, hybrid, and subsequent
+Core experiments are still required before any claim of useful learned search
+or strong chess.

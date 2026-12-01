@@ -82,10 +82,30 @@ invalidates cache use. Checkpoint files contain numeric weights and architecture
 settings; existing policy checkpoint formats remain unchanged.
 
 This is a floating-point, NNUE-inspired prototype. It does not load Stockfish's
-weights, implement its king-relative HalfKAv2 feature set, or provide its
+weights, implement its exact HalfKAv2 feature set, or provide its
 quantized/SIMD evaluator. The [official NNUE documentation](https://github.com/official-stockfish/nnue-pytorch/blob/master/docs/nnue.md)
 explains those substantially more developed designs. Incremental evaluation is
 an efficiency technique, not proof that a model has learned useful chess.
+
+The later distillation prototype adds a full king-relative feature table:
+`(own king square, relative piece color/type/square)`, including kings. This
+provides 49,152 possible features per perspective, with only the pieces present
+active. Training adds a shared piece-square factor to populate rarely seen king
+buckets. Export folds that factor into the king table; incremental inference
+uses the folded table. A king move changes the corresponding perspective's
+feature bucket. The 128-wide evaluator has approximately 6.3 million parameters.
+This is a simple full-bucket HalfKA-inspired design, not Stockfish's current
+compressed implementation.
+
+`value_distillation.py` derives child-position labels from recorded action
+scores: `target(child) = -score_proxy(parent_actor_score_cp)`. Normal scores use
+`0.9*tanh(cp/400)`; recorded mate scores occupy a separate, distance-sensitive
+band above 0.9 so conversion guidance is retained. The negative sign
+accounts for the player change. These bounded search-score proxies are not
+terminal-outcome probabilities. Validation roots and their scored children
+are reserved before any training child is admitted, and terminal children are
+excluded because MCTS evaluates them exactly. Data and error metrics remain
+explicitly supervised. Outcome RL must be measured separately after this stage.
 
 ## Learning and objectives
 
@@ -112,6 +132,8 @@ the independent tower. WDL ablations replace scalar outcome MSE with categorical
 win/draw/loss cross-entropy. Teacher values remain separate supervision; they
 are never described as completed-game rewards. `teacher_refine` chiefly refines
 the teacher policy while fitting the independent tower on actual RL outcomes.
+The `teacher_value_only` comparator has no outcome/policy RL gradients and is
+selected only on reserved teacher imitation, to distinguish supervision from RL.
 
 These are comparisons, not a newly proven default. Exact coefficients, seeds,
 source/input hashes, trainable components, updates and checkpoint selection
@@ -156,6 +178,7 @@ for that model, although a new ablation can reserve whole games from fitting.
 | Independent evaluator | `chess_app/mcts/accumulator_value.py` |
 | Bounded ablation fitting | `chess_app/mcts/research_cycle.py` |
 | Frozen research matches | `chess_app/mcts/research_matches.py` |
+| King-relative teacher value distillation | `chess_app/mcts/value_distillation.py` |
 | Main progression confirmation | `chess_app/mcts/strength_confirmation.py` |
 
 Each experiment creates a new output directory. Existing data and stopped runs

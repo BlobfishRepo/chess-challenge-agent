@@ -13,9 +13,26 @@ def read_progress(root):
         except (OSError,ValueError):
             return default
     results=root/"results"
+    experiments=sorted(p for p in root.glob("mcts-research-*") if p.is_dir())
+    if experiments and not results.exists():
+        children=[(p.name,read_progress(p)) for p in experiments]
+        return {"root":str(root.resolve()),
+            "audit":{name:data["audit"] for name,data in children},
+            "fits":[dict(row,variant=name+"/"+row["variant"]) for name,data in children for row in data["fits"]],
+            "active_fits":[dict(row,variant=name+"/"+row.get("variant","pending"))
+                for name,data in children for row in data["active_fits"]],
+            "screens":{name+"/"+screen:value for name,data in children for screen,value in data["screens"].items()},
+            "scope":"All research iterations; adaptive development, no automatic promotion or Elo claim."}
+    teacher=read(root/"focused-teacher/progress.json",{})
+    children=read(root/"value-distillation/progress.json",{})
+    distillation=read(root/"value-distillation/fit/progress.json",{})
     return {"root":str(root.resolve()),"audit":read(results/"audit.json",{}),
         "fits":read(results/"summary.json",{}).get("variants",[]),
-        "active_fits":[read(p,{}) for p in sorted(results.glob("*/progress.json"))],
+        "active_fits":[read(p,{}) for p in sorted(results.glob("*/progress.json"))]+
+            ([{"variant":"focused_teacher (supervised)","step":teacher.get("new_engine_positions",teacher.get("positions"))}] if teacher else [])+
+            ([{"variant":"child value data (supervised)","step":children.get("positions")}] if children else [])+
+            ([{"variant":"king-relative NNUE (supervised)","step":distillation.get("step",distillation.get("optimizer_updates")),
+               "reserved_value_mse":distillation.get("validation_mse")}] if distillation else []),
         "screens":{p.parent.name:read(p,{}) for p in sorted(root.glob("screen*/progress.json"))},
         "scope":"Adaptive development research. No automatic promotion or Stockfish-level strength claim."}
 
@@ -39,7 +56,7 @@ for(const row of rows){const tr=t.insertRow();for(const v of row){const c=tr.ins
 async function update(){try{const d=await(await fetch('/data.json',{cache:'no-store'})).json();
 document.getElementById('root').textContent=d.root;
 document.getElementById('status').textContent=d.scope+' Updated '+new Date().toLocaleTimeString();
-table('active',['Variant','Updates','Outcome development MSE','Teacher policy KL'],d.active_fits.map(r=>[r.variant,r.step,r.reserved_value_mse,r.teacher_policy_kl]));
+table('active',['Variant','Updates / teacher positions','Outcome development MSE','Teacher policy KL'],d.active_fits.map(r=>[r.variant,r.step,r.reserved_value_mse,r.teacher_policy_kl]));
 table('fits',['Variant','Selected update','Game-disjoint MSE','Saved calibration MSE','Teacher policy KL'],d.fits.map(r=>[r.variant,r.best_step,r.validation?.all?.value_mse,r.calibration_diagnostic?.all?.value_mse,r.teacher_validation?.policy_kl]));
 const rows=[];for(const [screen,data] of Object.entries(d.screens)){for(const r of data.cells??[])rows.push([screen+' '+(data.completed_tasks??0)+'/'+(data.planned_tasks??0),r.candidate,r.challenge,r.opponent,r.games,r.pair_interval?.mean,(r.pair_interval?.low==null?'—':number(r.pair_interval.low)+' to '+number(r.pair_interval.high)),r.adequate?'complete':'pending / unresolved'])}
 table('screens',['Screen','Candidate','Condition','Opponent','Games','Score','Pair interval','Coverage'],rows);

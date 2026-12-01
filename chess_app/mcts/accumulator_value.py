@@ -12,8 +12,17 @@ from torch import nn
 from chess_app.rl.observations import METADATA_SIZE, MAX_REWARD_MACHINE_RULES, REWARD_MACHINE_FEATURES, RM_GLOBAL_SIZE
 
 
+class FeatureAccumulator(nn.Module):
+    """Contiguous feature vectors for sparse king-relative gathering/updating."""
+    def __init__(self,features,width):
+        super().__init__()
+        self.weight=nn.Parameter(torch.empty(features,width))
+        self.bias=nn.Parameter(torch.zeros(width))
+        nn.init.uniform_(self.weight,-.03,.03)
+
+
 class AccumulatorValueNet(nn.Module):
-    def __init__(self, width=128, *, grammar_features=False, head="scalar", parameterization="direct"):
+    def __init__(self, width=128, *, grammar_features=False, head="scalar", parameterization="direct",king_relative=False,factorized=False):
         super().__init__()
         if width < 1 or head not in ("scalar","wdl"):
             raise ValueError("Positive width and scalar/wdl head required")
@@ -22,6 +31,10 @@ class AccumulatorValueNet(nn.Module):
         self.width = width
         self.grammar_features, self.head = grammar_features, head
         self.parameterization=parameterization
+        self.king_relative=king_relative
+        self.factorized=bool(factorized)
+        if factorized and not king_relative:
+            raise ValueError("Feature factorization requires king-relative features")
         from chess_app.mcts.search import PIECE_VALUES
         scores=[]
         for color in (True,False):
@@ -36,7 +49,11 @@ class AccumulatorValueNet(nn.Module):
                     plane.append((1 if color else -1)*(PIECE_VALUES[piece]+position)/8.)
                 scores.append(plane)
         self.register_buffer("heuristic_scores",torch.tensor(scores).reshape(1,12,8,8),persistent=False)
-        self.pieces = nn.Linear(768, width)
+        self.pieces = FeatureAccumulator(49152,width) if king_relative else nn.Linear(768,width)
+        if factorized:
+            self.shared_pieces=nn.Embedding(768,width)
+            nn.init.uniform_(self.shared_pieces.weight,-.03,.03)
+            nn.init.uniform_(self.pieces.weight,-.001,.001)
         size = METADATA_SIZE + MAX_REWARD_MACHINE_RULES*REWARD_MACHINE_FEATURES + RM_GLOBAL_SIZE
         if grammar_features:
             self.grammar_embedding=nn.Embedding(256,8,padding_idx=0)
@@ -53,10 +70,35 @@ class AccumulatorValueNet(nn.Module):
         # Swap colors and mirror ranks; files remain unchanged (castling geometry).
         return torch.cat([board[:,6:12].flip(2), board[:,:6].flip(2)], dim=1)
 
+    @property
+    def feature_table(self):
+        return self.pieces.weight if self.king_relative else self.pieces.weight.t()
+
+    def embeddings(self,ids):
+        result=nn.functional.embedding(ids,self.feature_table)
+        if self.factorized:
+            result=result+self.shared_pieces(ids%768)
+        return result
+
     def accumulators(self, board):
+        if self.king_relative:
+            def sparse(planes):
+                flat=planes.flatten(1)
+                rows,features=flat.nonzero(as_tuple=True)
+                king=planes[:,5].flatten(1).argmax(1)
+                ids=king[rows]*768+features
+                embeddings=self.embeddings(ids)
+                result=self.pieces.bias[None].expand(len(planes),-1).clone()
+                return result.index_add(0,rows,embeddings)
+            return sparse(board[:,:12]),sparse(self.reflected(board))
         white = self.pieces(board[:,:12].flatten(1))
         black = self.pieces(self.reflected(board).flatten(1))
         return white, black
+
+    def accumulate_ids(self, ids):
+        """Padded sparse feature batches for large offline value corpora."""
+        embeddings=self.embeddings(ids.clamp_min(0))
+        return (embeddings*(ids>=0)[...,None]).sum(1)+self.pieces.bias
 
     def logits(self, observations, white, black):
         turn = observations["metadata"][:,0:1].bool()
@@ -95,8 +137,12 @@ class AccumulatorValueNet(nn.Module):
         return self.finish(observations, *self.accumulators(observations["board"]))
 
 
-def feature_ids(board, perspective):
-    return frozenset((int(piece.color != perspective)*6+piece.piece_type-1)*64 +
+def feature_ids(board, perspective, *, king_relative=False):
+    king=board.king(perspective)
+    if king_relative and king is None:
+        raise ValueError("King-relative features require both kings")
+    offset=((king if perspective else king ^ 56)*768) if king_relative else 0
+    return frozenset(offset+(int(piece.color != perspective)*6+piece.piece_type-1)*64 +
                      (square if perspective else square ^ 56)
                      for square, piece in board.piece_map().items())
 
@@ -122,7 +168,7 @@ class AccumulatorCache:
         if key in self.cache:
             self.cache.move_to_end(key)
             return self.cache[key][1]
-        ids = tuple(feature_ids(board, color) for color in (True,False))
+        ids = tuple(feature_ids(board, color,king_relative=self.model.king_relative) for color in (True,False))
         parent = None
         if board.move_stack:
             previous = board.copy(stack=1)
@@ -130,17 +176,17 @@ class AccumulatorCache:
             parent = self.cache.get(previous.board_fen())
         values = []
         for i, active in enumerate(ids):
-            weights = self.model.pieces.weight
             if parent is None:
-                value = self.model.pieces.bias + weights[:,sorted(active)].sum(1)
+                active_tensor=torch.tensor(sorted(active),device=self.model.pieces.weight.device)
+                value = self.model.pieces.bias + self.model.embeddings(active_tensor).sum(0)
             else:
                 old, accumulators = parent
                 added, removed = sorted(active-old[i]), sorted(old[i]-active)
                 value = accumulators[i].clone()
                 if added:
-                    value += weights[:,added].sum(1)
+                    value += self.model.embeddings(torch.tensor(added,device=value.device)).sum(0)
                 if removed:
-                    value -= weights[:,removed].sum(1)
+                    value -= self.model.embeddings(torch.tensor(removed,device=value.device)).sum(0)
             values.append(value)
         result = tuple(values)
         self.cache[key] = ids, result

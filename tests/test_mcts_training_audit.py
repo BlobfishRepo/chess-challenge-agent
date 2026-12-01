@@ -51,9 +51,10 @@ def test_audit_curriculum_cutoff_has_no_invented_value():
     ("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",["e1g1","e8c8"]),
     ("6k1/P7/8/8/8/8/7p/K7 w - - 0 1",["a7a8n","h2h1n"]),
 ])
-def test_incremental_accumulators_equal_full_recomputation(fen,moves):
+@pytest.mark.parametrize("king_relative",[False,True])
+def test_incremental_accumulators_equal_full_recomputation(fen,moves,king_relative):
     torch.manual_seed(3)
-    model=AccumulatorValueNet(width=16).eval()
+    model=AccumulatorValueNet(width=16,king_relative=king_relative).eval()
     cache=AccumulatorCache(model,capacity=8)
     board=chess.Board(fen)
     for uci in [None,*moves]:
@@ -146,11 +147,12 @@ def test_bounded_research_cycle_writes_actual_ablation_evidence(tmp_path):
     assert main(["--run",str(source),"--corpus",str(corpus),"--output",str(output),
         "--updates","2","--check-every","1","--batch-size","4","--threads","1",
         "--variants","joint_uniform","heads_uniform","anchored_heads","sparse_outcomes","sparse_mixed",
-        "value_only_mixed","wdl_mixed","wdl_value_only","teacher_refine","residual_value_only"])==0
+        "value_only_mixed","wdl_mixed","wdl_value_only","teacher_refine","residual_value_only","teacher_value_only"])==0
     audit=json.loads((output/"audit.json").read_text())
     assert audit["verified_all_saved_labels"]
     summary=json.loads((output/"summary.json").read_text())
-    assert len(summary["variants"])==10
+    assert len(summary["variants"])==11
+    assert not next(r for r in summary["variants"] if r["variant"]=="teacher_value_only")["rl_outcome_updates"]
     assert all(row["optimizer_updates"]==2 for row in summary["variants"])
     assert not summary["playing_strength_validated"]
     from chess_app.mcts.network import load_checkpoint
@@ -242,3 +244,14 @@ def test_research_dashboard_serves_live_reports_without_writing_inputs(tmp_path)
         finally:
             dashboard.shutdown();thread.join(timeout=3)
     assert path.read_bytes()==before
+
+
+def test_research_dashboard_aggregates_separate_iterations(tmp_path):
+    from chess_app.mcts.research_reporting import read_progress
+    for name in ("mcts-research-a","mcts-research-b"):
+        results=tmp_path/name/"results"
+        results.mkdir(parents=True)
+        (results/"summary.json").write_text('{"variants":[{"variant":"candidate"}]}')
+    data=read_progress(tmp_path)
+    assert [r["variant"] for r in data["fits"]]==["mcts-research-a/candidate","mcts-research-b/candidate"]
+    assert set(data["audit"])=={"mcts-research-a","mcts-research-b"}
