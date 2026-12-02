@@ -73,9 +73,7 @@ def load_datasets(selectors, registry=DEFAULT_REGISTRY):
 
 def split_specs(document, split, *, baseline=True):
     rows = document["splits"][split]
-    baseline_only_experiment = (document.get("experiment_scope") in {"standard", "core-small"}
-                                and document.get("include_standard_chess") and baseline)
-    if not rows and not baseline_only_experiment:
+    if not rows:
         raise ValueError(f"No registered challenges in the {split} split")
     specs = tuple(ChallengeSpec(row["name"], row["grammar"]) for row in rows)
     if baseline and document.get("include_standard_chess"):

@@ -1,57 +1,8 @@
 # Full-game policy and value training
 
-**Selected architecture:** use [full-Core policy and RM-residual training](CORE_RM_RESIDUAL_TRAINING.md).
-It keeps frozen NNUE and trains the policy plus a zero-start RM correction with
-MCTS directly over all 50 Core training rules, without pilot gates. The older policy/value launchers below
-are historical alternatives, not the selected full-run configuration.
-
-For the current December 1 results, read the
-[research verdict](MCTS_RESEARCH_VERDICT_20261201.md) and
-[architecture README](README_MCTS_ARCHITECTURE.md) first. Frozen NNUE improved
-the value backbone, but the latest policy recipe failed fresh playing
-confirmation. The historical extensive-training commands below are not a
-recommendation to start another long run with that recipe.
-
-For the experiment following the stopped November 30 pilot, use
-[FOUNDATION_RL_TRAINING.md](FOUNDATION_RL_TRAINING.md). It adds supervised engine
-pretraining, reachable ordinary-chess starts, weight transfer within each arm,
-and frozen match confirmation. Improvement in ordinary and challenge chess must
-be demonstrated separately; the recipe does not guarantee either result.
-
-To queue preflight, both ordinary-chess pilots, both small-Core pilots and the
-full-Core training allocations in order, with one persistent dashboard, use
-[LEARNING_PIPELINE.md](LEARNING_PIPELINE.md).
-
-For retraining after the first Core evaluation, start with
-[the v4 residual-value learning pilots](LEARNING_PILOTS.md). They verify playing improvement
-and actual learned-value search before scaling either search variant.
-
-For the new **extensive Core run**, with both neural-MCTS and alpha-beta-assisted
-neural-MCTS arms, eight workers, resumable RL, early stopping, live monitoring,
-and figure exports, use [CORE_EXTENSIVE_REMOTE_TRAINING.md](CORE_EXTENSIVE_REMOTE_TRAINING.md).
-The remainder of this page documents the earlier full-game experiment.
-
-The earlier [evaluation recovery procedure](CORE_EVALUATION_RECOVERY.md) documents
-v2 coverage fixes; the v4 pilot guide supersedes its retraining recipe.
-
 The current launcher trains **both policy and value**. It supersedes the earlier
 policy-only baseline. Existing `full-games-1331755` checkpoints, games, plots and
 its dependent evaluation are preserved; this update does not cancel remote jobs.
-
-The registered **Core** release is selected with `--dataset Core`; see the
-[registered training guide](../chess_app/mcts/README.md#registered-full-game-training).
-The six-condition manifest experiment described below remains available.
-
-Full-game collection now supports `--game-workers 8 --games-per-iteration 8`:
-eight games use one frozen network, then optimization runs after all eight
-return. The Slurm launcher defaults to this arrangement. Override it with
-`MCTS_GAME_WORKERS` and `MCTS_GAMES_PER_UPDATE`; `1` and `2` restore the earlier
-sequential schedule. Direct CLI defaults remain one worker and two games per
-update. Each process uses one CPU thread and its own inference copy on the
-selected device. Eight workers require corresponding CPU and memory capacity;
-GPU inference is not batched across games. Initial held-out cohort collection
-and final evaluation remain sequential. Shared novelty is supported only with
-one worker.
 
 ## What the agent learns
 
@@ -76,7 +27,7 @@ adversarial opponent to trigger a loss deliberately after only 3-4 plies.
 Custom rook rules remain excluded, as requested.
 
 Each 12-game cycle covers the six conditions with SELF as both colors. Both
-sides use the current network, held fixed during each collection round.
+sides use the current network, held fixed during each two-game collection round.
 Self-play has root Dirichlet noise and sampled moves for the first 20 plies,
 then greedy play. Rollouts and novelty remain off. Exact masks enforce rule
 compliance; learning good moves inside the mask is distinct from learning rules.
@@ -169,7 +120,7 @@ the run may finish with a trained value head and **zero neural search share**.
 The allocation is 24 hours; the run has a 22-hour soft budget, including cohort
 collection and recurring checks. Data/model loading occurs before that loop.
 Defaults: 32 simulations per move, depth limit 64, at most 400 plies or 900 seconds
-per training game, eight games per launcher round, two replay epochs, batch size 128,
+per training game, two games per round, two replay epochs, batch size 128,
 learning rate 0.0001. Limits are checked between searches; final update/save/
 figure export can add overhead. The final checkpoint is the fixed training-time
 endpoint, never selected using final-test results.

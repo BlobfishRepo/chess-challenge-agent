@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCTS training diagnostics</title>
+<style>
+  :root{font:15px/1.5 system-ui,sans-serif;color:#1c2d3d;background:#f3f5f8}
+  body{max-width:1300px;margin:auto;padding:28px}h1{font-size:28px;margin:0}h2{font-size:16px;margin:0 0 12px}
+  .subtle{color:#53677a}.cards,.grid{display:grid;gap:16px;margin:22px 0}.cards{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.panel{background:white;border:1px solid #dbe2ea;border-radius:10px;padding:18px}
+  .card strong{display:block;font-size:25px}.panel svg{display:block;width:100%;height:auto;overflow:visible}
+  .legend{font-size:12px;display:flex;gap:18px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px}
+  table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:7px;border-bottom:1px solid #e3e8ee}
+  .scroll{overflow:auto}.notes{font-size:13px}button{padding:8px 14px;background:white;border:1px solid #ccd5df;border-radius:6px;cursor:pointer}
+  @media(max-width:800px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}body{padding:14px}}
+  @media print{body{padding:0;background:white}.panel,.card{break-inside:avoid}button{display:none}.grid{gap:12px}}
+</style>
+<header><h1 id="title">MCTS training diagnostics</h1><div class="subtle" id="subtitle"></div>
+<p class="subtle">Raw iteration summaries. Training fit and game completion do not establish playing strength.</p>
+<button onclick="window.print()">Print dashboard</button> <span class="subtle" id="status">Saved snapshot</span></header>
+<section class="cards" id="cards"></section>
+<section class="grid">
+  <article class="panel"><h2>Fixed teacher-imitation fit</h2><div id="fixed-policy"></div><p class="subtle">Reserved development validation; not a blind final test.</p></article>
+  <article class="panel"><h2>Checkpoint matches against frozen opponents</h2><div id="strength"></div><p class="subtle">Score per attempt; cutoffs earn zero credit. Exported figures include pointwise bounds.</p></article>
+  <article class="panel"><h2>Policy fit on training replay</h2><div id="policy"></div></article>
+  <article class="panel"><h2>Search Q during played games</h2><div id="search-q"></div><p class="subtle">Selected-edge W/N on changing positions, from the player to move. No TD Q-learning.</p></article>
+  <article class="panel"><h2>Model parameter changes</h2><div id="parameter-change"></div><p class="subtle">Distance from initial weights confirms updates, not playing strength.</p></article>
+  <article class="panel"><h2 id="value-title">Value prediction error</h2><div id="value"></div></article>
+  <article class="panel"><h2>Held-out reference-game value error</h2><div id="value-validation"></div><p class="subtle">Frozen-reference game outcomes; equal games within conditions, then equal conditions. Development fit does not establish playing strength.</p></article>
+  <article class="panel"><h2>Neural share of search evaluation</h2><div id="value-blend"></div><p class="subtle">Starts at zero. Development checks can raise the share in 5-point steps, capped at 25%, or reset it to zero.</p></article>
+  <article class="panel"><h2>Mate-in-one development diagnostic</h2><div id="mates"></div></article>
+  <article class="panel"><h2>Self-play completion</h2><div id="completion"></div></article>
+  <article class="panel"><h2>Self-play target balance</h2><div id="targets"></div></article>
+  <article class="panel"><h2>Measured phase time</h2><div id="runtime"></div></article>
+  <article class="panel"><h2 id="rewards-title">Task return and training novelty</h2><div id="rewards"></div><p id="rewards-caption" class="subtle">Separate signals. Terminal mean excludes cutoffs; novelty includes all training trajectories.</p></article>
+  <article class="panel"><h2>Training novelty weight</h2><div id="novelty-weight"></div><p class="subtle">Mean per-game coefficient. Full-game training decays it by elapsed training time; evaluation uses zero.</p></article>
+  <article class="panel"><h2>Reward-machine progress and failures</h2><div id="rm-rewards"></div></article>
+  <article class="panel"><h2>Raw RM transition rewards</h2><div id="rm-transitions"></div><p class="subtle">Monitor diagnostics; these are not directly optimized rewards.</p></article>
+  <article class="panel"><h2>Rollout computation</h2><div id="rollouts"></div></article>
+  <article class="panel"><h2>Structural subgoal completion</h2><div id="subgoal-completion"></div><p class="subtle">Applicable objectives only; safety-only tasks have no denominator.</p></article>
+  <article class="panel"><h2>Shaping guidance along played moves</h2><div id="shaping-return"></div><p class="subtle">Selected-move rollout advice, separate from terminal payoff. Older runs may lack this measurement.</p></article>
+</section>
+<section class="panel"><h2>Training challenges</h2><p class="subtle">Completed episodes include reward-machine terminations. RM losses below count terminations against the challenged side.</p><div class="scroll" id="challenges"></div></section>
+<section class="panel"><h2>Latest checkpoint benchmark</h2><div class="scroll" id="benchmark-table"></div></section>
+<section class="panel"><h2>Final frozen-opponent evaluation</h2><div class="scroll" id="final-evaluation"></div></section>
+<section class="grid"><article class="panel"><h2>Termination reasons</h2><div id="reasons"></div></article>
+<article class="panel"><h2>Scope and provenance</h2><ul class="notes" id="notes"></ul><div class="notes" id="provenance"></div></article></section>
+<script id="run-data" type="application/json">__TRAINING_DATA__</script>
+<script>
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const blue='#2166ac', orange='#df734d', green='#439676', gray='#929daa';
+  const finite = n => typeof n === 'number' && Number.isFinite(n);
+  const fmt = n => finite(n) ? n.toLocaleString(undefined,{maximumFractionDigits:3}) : '—';
+  function lineChart(id, rows, series, unit, bounds) {
+    const width=620,height=240,left=65,right=18,top=15,bottom=42;
+    const points=series.flatMap(s=>rows.map(r=>r[s.key]).filter(finite).map(v=>v*(s.scale||1)));
+    if (!points.length) {document.getElementById(id).textContent='Not recorded yet';return;}
+    const minX=Math.min(...rows.map(r=>r.iteration)),maxX=Math.max(...rows.map(r=>r.iteration));
+    const low=bounds?bounds[0]:Math.min(0,...points), high=bounds?bounds[1]:Math.max(...points)*1.08||1;
+    const x=v=>left+(v-minX)/(maxX-minX||1)*(width-left-right);
+    const y=v=>height-bottom-(v-low)/(high-low||1)*(height-top-bottom);
+    let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(unit)} by iteration">`;
+    for(let i=0;i<=4;i++) {const v=low+(high-low)*i/4;svg+=`<line x1="${left}" y1="${y(v)}" x2="${width-right}" y2="${y(v)}" stroke="#e3e8ee"/><text x="${left-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#53677a">${fmt(v)}</text>`;}
+    for(const s of series) {
+      let segment=[];
+      const flush=()=>{if(segment.length)svg+=`<polyline points="${segment.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2"/>`;segment=[];};
+      for(const r of rows) {if(!finite(r[s.key])){flush();continue;}const value=r[s.key]*(s.scale||1);segment.push(`${x(r.iteration)},${y(value)}`);}
+      flush();
+      for(const r of rows) if(finite(r[s.key])) {const value=r[s.key]*(s.scale||1);svg+=`<circle cx="${x(r.iteration)}" cy="${y(value)}" r="3" fill="${s.color}"><title>Iteration ${r.iteration}: ${esc(s.label)} ${fmt(value)}</title></circle>`;}
+    }
+    svg+=`<text x="${left}" y="${height-18}" font-size="11">${minX}</text><text x="${width-right}" y="${height-18}" text-anchor="end" font-size="11">${maxX}</text><text x="${width/2}" y="${height-3}" text-anchor="middle" font-size="12">Training iteration</text><text x="${left}" y="11" font-size="11">${esc(unit)}</text></svg>`;
+    svg+='<div class="legend">'+series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join('')+'</div>';
+    document.getElementById(id).innerHTML=svg;
+  }
+  function table(id, columns, rows) {
+    document.getElementById(id).innerHTML='<table><thead><tr>'+columns.map(c=>`<th>${esc(c[0])}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+columns.map(c=>`<td>${esc(typeof c[1]==='function'?c[1](r):r[c[1]])}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  function render(data) {
+    const rows=data.iterations, last=rows.at(-1)||{}, config=data.configuration, args=config.arguments||{};
+    document.getElementById('title').textContent=data.run;
+    document.getElementById('subtitle').textContent=`Evaluator: ${data.value_evaluator} · Training seed: ${args.seed??'not recorded'} · Neural search weight: ${last.value_search_weight??config.value_neural_weight??config.value_protocol?.search_weight_initial??'not applicable'} · Initial novelty weight: ${config.exploration?.novelty_weight??'not recorded'}`;
+    const completed=rows.reduce((n,r)=>n+r.completed,0), attempts=last.cumulative_attempts||0;
+    document.getElementById('cards').innerHTML=[['Iterations',rows.length],['Optimizer updates',last.cumulative_updates||0],['Game attempts',attempts],['Completion',attempts?`${fmt(100*completed/attempts)}%`:'—']].map(([label,value])=>`<div class="card"><span class="subtle">${label}</span><strong>${esc(value)}</strong></div>`).join('');
+    document.getElementById('value-title').textContent=data.value_evaluator==='heuristic'?'Fixed heuristic value error — not trained':data.value_evaluator==='unknown'?'Value error — evaluator unknown':'Neural value prediction error';
+    lineChart('policy',rows,config.auxiliary_replay?[{key:'policy_cross_entropy',label:'Weighted objective',color:blue},{key:'full_game_policy_cross_entropy',label:'Full-game targets',color:orange},{key:'auxiliary_policy_cross_entropy',label:'Auxiliary training proofs',color:green}]:[{key:'policy_cross_entropy',label:'Cross-entropy',color:blue},{key:'policy_kl',label:'Target-to-policy KL',color:orange}],'Nats');
+    lineChart('search-q',rows,[{key:'search_q_mean',label:'Mean selected-edge W/N',color:blue}],'Search Q',[-1,1]);
+    lineChart('parameter-change',rows,[{key:'parameter_change_l2',label:'Distance from initial weights',color:blue}],'Parameter L2 distance');
+    const fullGame=config.profile?.startsWith('full-starting-board-');
+    const learnsValue=Boolean(config.value_learning_enabled);
+    const noveltyEnabled=Number(config.exploration?.novelty_weight)>0;
+    document.getElementById('novelty-weight').closest('article').hidden=!noveltyEnabled;
+    lineChart('novelty-weight',rows,[{key:'novelty_weight',label:'Mean per-game novelty weight',color:orange}],'Search-advice coefficient');
+    for(const id of ['fixed-policy','strength','value','mates','targets','rm-transitions','rollouts','subgoal-completion','shaping-return','benchmark-table'])document.getElementById(id).closest('article,section').hidden=fullGame;
+    for(const id of ['value-validation','value-blend'])document.getElementById(id).closest('article').hidden=!learnsValue;
+    if(learnsValue)document.getElementById('value').closest('article').hidden=false;
+    lineChart('value-validation',rows,[{key:'value_validation_neural_mse',label:'Neural value',color:blue},{key:'value_validation_heuristic_mse',label:'Fixed heuristic',color:orange},{key:'value_validation_zero_mse',label:'Always zero',color:green}],'Game/condition-balanced MSE');
+    lineChart('value-blend',rows,[{key:'value_search_weight',label:'Gated neural search share',color:blue,scale:100}],'Percent',[0,100]);
+    if(fullGame&&!noveltyEnabled){document.getElementById('rewards-title').textContent='Self-play terminal return';document.getElementById('rewards-caption').textContent='Completed games only, from the challenged side. Cutoffs are unresolved and excluded.';}
+    if(fullGame)document.getElementById('rollouts').closest('article').hidden=!(config.search?.rollout_policies?.length&&config.search.rollout_weight);
+    for(const id of ['search-q','parameter-change'])document.getElementById(id).closest('article').hidden=!fullGame;
+    table('final-evaluation',[['Configuration','opponent'],['Challenge','challenge'],['Games','games'],['Wins','wins'],['Draws','draws'],['Losses','losses'],['Cutoffs','truncated']],data.evaluations||[]);
+    document.getElementById('final-evaluation').closest('section').hidden=!(data.evaluations||[]).length;
+    const fixedRows=[...rows];
+    if(data.initial_policy_validation)fixedRows.unshift({iteration:0,fixed_train_ce:data.initial_policy_validation.training_reference.cross_entropy,fixed_validation_ce:data.initial_policy_validation.validation.cross_entropy});
+    lineChart('fixed-policy',fixedRows,[{key:'fixed_train_ce',label:'Fixed training reference',color:blue},{key:'fixed_validation_ce',label:'Fixed validation split',color:orange}],'Cross-entropy (nats)');
+    const scoreRows=new Map();
+    for(const r of data.strength||[])if(r.challenge==='all'&&r.benchmark.startsWith('standard-')){if(!scoreRows.has(r.iteration))scoreRows.set(r.iteration,{iteration:r.iteration});scoreRows.get(r.iteration)[r.benchmark]=r.score;}
+    lineChart('strength',[...scoreRows.values()].sort((a,b)=>a.iteration-b.iteration),[{key:'standard-parent',label:'Frozen parent',color:blue},{key:'standard-heuristic',label:'Heuristic MCTS',color:orange}],'Score / attempt',[0,1]);
+    const latest=Math.max(-1,...(data.strength||[]).map(r=>r.iteration));
+    table('benchmark-table',[['Benchmark','benchmark'],['Preset','challenge'],['Wins','wins'],['Draws','draws'],['Losses','losses'],['Cutoffs','truncated'],['Score',r=>fmt(r.score)],['Completion',r=>fmt(100*r.completion_rate)+'%'],['95% lower',r=>fmt(r.lower)],['95% upper',r=>fmt(r.upper)]],(data.strength||[]).filter(r=>r.iteration===latest));
+    lineChart('value',rows,[{key:'value_mse',label:'Training target MSE',color:gray}],'Mean squared error');
+    const mates=[...(finite(data.initial_mate_accuracy)?[{iteration:0,mate_accuracy:data.initial_mate_accuracy}]:[]),...rows];
+    lineChart('mates',mates,[{key:'mate_accuracy',label:'Policy-only mate accuracy',color:blue,scale:100}],'Accuracy (%)',[0,105]);
+    lineChart('completion',rows,[{key:'completed',label:'Completed',color:blue},{key:'truncated',label:'Cutoff',color:orange}],'Game attempts');
+    lineChart('targets',rows,[{key:'target_win',label:'+1 positions',color:green},{key:'target_draw',label:'0 positions',color:gray},{key:'target_loss',label:'−1 positions',color:orange}],'Labelled positions');
+    lineChart('runtime',rows,[{key:'self_play_seconds',label:'Self-play',color:blue,scale:1/60},{key:'optimization_seconds',label:'Optimization',color:orange,scale:1/60},{key:'validation_seconds',label:learnsValue?'Value development check':'Mate diagnostic',color:green,scale:1/60}],'Minutes');
+    lineChart('rewards',rows,fullGame&&!noveltyEnabled?[{key:'terminal_return',label:'Terminal return (completed only)',color:blue}]:[{key:'terminal_return',label:'Terminal return (completed only)',color:blue},{key:'novelty_bonus',label:'Training novelty bonus',color:orange}],'Mean per episode');
+    lineChart('rm-rewards',rows,fullGame?[{key:'rm_failure_rate',label:'RM failure / attempt',color:orange}]:[{key:'progress_final',label:'Final structural progress',color:blue},{key:'rm_failure_rate',label:'RM failure / attempt',color:orange},{key:'progress_gain',label:'Positive progress changes',color:green}],'Episode mean / rate');
+    lineChart('rm-transitions',rows,[{key:'rm_transition_reward',label:'Raw monitor reward sum',color:blue}],'Mean per episode');
+    lineChart('rollouts',rows,[{key:'rollouts_per_decision',label:'Root continuations / decision',color:blue}],'Continuations per decision');
+    lineChart('subgoal-completion',rows,[{key:'subgoal_completion',label:'Completed fraction (applicable tasks)',color:blue}],'Mean completed fraction',[0,1]);
+    lineChart('shaping-return',rows,[{key:'shaping_return',label:'Selected-move rollout advice',color:blue}],'Mean guidance sum / episode');
+    table('challenges',[['Challenge','challenge'],['Attempts','attempts'],['Completed','completed'],['Cutoffs','truncated'],['RM losses','rm_losses'],['Completion',r=>fmt(100*r.completion_rate)+'%']],data.challenges);
+    table('reasons',[['Reason','reason'],['Episodes','count']],Object.entries(data.termination_reasons).map(([reason,count])=>({reason,count})));
+    document.getElementById('notes').innerHTML=[...data.notes,...data.warnings].map(n=>`<li>${esc(n)}</li>`).join('');
+    document.getElementById('provenance').textContent=`Code revision: ${config.code_revision??'not recorded'} | ${fullGame?'Manifest':'Suite'} SHA256: ${config.manifest_sha256??config.suite_sha256??'not recorded'} | Loss aggregation: ${config.loss_aggregation??'legacy batch-mean aggregation'} | Updates appear after each completed training iteration.`;
+  }
+  render(JSON.parse(document.getElementById('run-data').textContent));
+  if(location.protocol.startsWith('http')) setInterval(async()=>{try{const response=await fetch('/data.json',{cache:'no-store'});if(response.ok){render(await response.json());document.getElementById('status').textContent='Live · refreshed '+new Date().toLocaleTimeString();}}catch{}},15000);
+</script>
+</html>

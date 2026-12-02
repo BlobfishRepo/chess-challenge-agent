@@ -19,7 +19,6 @@ import numpy as np
 
 from chess_app.core import ChessGame
 from chess_app.grammar import parse_challenge
-from chess_app.mcts.extensive_state import atomic_json
 from chess_app.mcts.io import suite_fingerprint, write_json
 from chess_app.mcts.knowledge import knowledge_inputs
 from chess_app.mcts.pretrain import load_corpus, save_corpus
@@ -43,7 +42,7 @@ def restore_game(row):
     return game
 
 
-def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=None, seconds=None, top_k=0):
+def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=None):
     """All-legal-move MultiPV targets, always from the current player's perspective.
 
     Vanilla Stockfish cannot assess temporal rules. Refuse constrained games,
@@ -51,29 +50,24 @@ def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=N
     """
     if game.rules:
         raise ValueError("ordinary-chess engine labels cannot represent reward-machine objectives")
-    if nodes < 1 or top_k < 0 or not np.isfinite(temperature_cp) or temperature_cp <= 0:
+    if nodes < 1 or not np.isfinite(temperature_cp) or temperature_cp <= 0:
         raise ValueError("positive nodes and finite positive temperature required")
     board = game.board
     if game.is_over:
         raise ValueError("teacher requires a nonterminal game")
     moves = tuple(game.compliant_moves())
-    requested=min(top_k,len(moves)) if top_k else len(moves)
-    lines = engine.analyse(board, chess.engine.Limit(nodes=nodes, time=seconds), multipv=requested,
+    lines = engine.analyse(board, chess.engine.Limit(nodes=nodes), multipv=len(moves),
                            root_moves=list(moves), game=episode)
     by_move = {line["pv"][0].uci(): line for line in lines if line.get("pv")}
-    if len(by_move)!=requested or not set(by_move).issubset({move.uci() for move in moves}):
-        raise RuntimeError("engine did not evaluate every legal requested root move")
-    scored=[move.uci() for move in moves if move.uci() in by_move]
-    scores = np.asarray([by_move[move]["score"].pov(board.turn).score(mate_score=32000)
-                         for move in scored], dtype=np.float64)
+    if set(by_move) != {move.uci() for move in moves}:
+        raise RuntimeError("engine did not evaluate every legal root move")
+    scores = np.asarray([by_move[move.uci()]["score"].pov(board.turn).score(mate_score=32000)
+                         for move in moves], dtype=np.float64)
     # Preserve mating preferences without allowing an enormous negative exponent.
     logits = np.maximum((scores - scores.max()) / temperature_cp, -40)
-    weights = np.exp(logits)
-    weights /= weights.sum()
-    probabilities=dict(zip(scored,weights.tolist()))
-    policy=np.asarray([probabilities.get(move.uci(),0.) for move in moves])
-    best_move=scored[int(scores.argmax())]
-    best = by_move[best_move]
+    policy = np.exp(logits)
+    policy /= policy.sum()
+    best = by_move[moves[int(scores.argmax())].uci()]
     if "wdl" not in best:
         raise RuntimeError("engine must support and enable UCI_ShowWDL")
     value = 2 * best["wdl"].pov(board.turn).expectation() - 1
@@ -81,15 +75,13 @@ def engine_targets(game, engine, *, nodes=60000, temperature_cp=120.0, episode=N
     base, base_value, features = knowledge_inputs(game, ucis)
     sample = Sample(encode_game_observation(game), [encode_move(move) for move in moves],
                     policy.tolist(), value, base, base_value, features, "teacher_search_estimate")
-    return sample, {"best_move": best_move, "scores_cp": dict(zip(scored, scores.tolist())),
-                    "requested_pv":requested,"legal_moves":len(moves),
-                    "policy_target":"top-k truncated softmax; unscored moves receive zero target mass" if top_k else "all-legal-move softmax",
+    return sample, {"best_move": ucis[int(scores.argmax())], "scores_cp": dict(zip(ucis, scores.tolist())),
                     "depth_min": min(line.get("depth", 0) for line in lines),
                     "depth_max": max(line.get("depth", 0) for line in lines),
                     "nodes_reported": max(line.get("nodes", 0) for line in lines)}
 
 
-def retained_rm_samples(corpus, manifest, *, ordinary_only=False):
+def retained_rm_samples(corpus, manifest):
     """Keep prior exact-RM/tactical labels, with stricter board-only split isolation."""
     train, validation, metadata = load_corpus(corpus)
     rows = json.loads(Path(manifest).read_text(encoding="utf-8"))["positions_index"]
@@ -113,8 +105,6 @@ def retained_rm_samples(corpus, manifest, *, ordinary_only=False):
         entries.append((sample, row, has_rules, key))
     kept, splits, index, assignments = [], [], [], {}
     for sample, row, has_rules, key in entries:
-        if ordinary_only and has_rules:
-            continue
         if row["split"] == "train" and key in reserved_boards:
             continue
         # Ordinary game states receive new engine labels rather than weak targets.
@@ -130,8 +120,7 @@ def retained_rm_samples(corpus, manifest, *, ordinary_only=False):
 
 def generate(args):
     suite = load_suite(args.suite)
-    samples, splits, index, assignments, original = retained_rm_samples(args.rm_corpus, args.rm_manifest,
-        ordinary_only=getattr(args, "ordinary_only", False))
+    samples, splits, index, assignments, original = retained_rm_samples(args.rm_corpus, args.rm_manifest)
     if original["suite_sha256"] != suite_fingerprint(suite):
         raise ValueError("reward-machine corpus and suite differ")
     args.output.mkdir(parents=True, exist_ok=False)
@@ -144,7 +133,7 @@ def generate(args):
         engine.configure({"Threads": args.threads, "Hash": 128, "UCI_ShowWDL": True})
         engine_id = dict(engine.id)
         for episode in range(max(100, args.positions)):
-            if added >= args.positions or perf_counter() - started >= getattr(args, "seconds", float("inf")):
+            if added >= args.positions:
                 break
             split = "validation" if episode % 5 == 4 else "train"
             game = ChessGame("CHALLENGE()", bool(episode % 2))
@@ -155,7 +144,7 @@ def generate(args):
             teacher_color = bool((episode // 3) % 2)
             token = object()
             for ply in range(160):
-                if game.is_over or perf_counter() - started >= getattr(args, "seconds", float("inf")):
+                if game.is_over:
                     break
                 board = game.board
                 moves = tuple(move.uci() for move in game.compliant_moves())
@@ -165,8 +154,7 @@ def generate(args):
                         and not (split == "train" and len(board.piece_map()) == 3
                                  and symmetry_group(board) in forbidden)):
                     sample, target = engine_targets(game, engine, nodes=args.nodes,
-                        temperature_cp=args.temperature_cp, episode=token,
-                        seconds=getattr(args, "position_seconds", None))
+                                                    temperature_cp=args.temperature_cp, episode=token)
                     samples.append(sample)
                     splits.append(split)
                     assignments[key] = split
@@ -178,10 +166,6 @@ def generate(args):
                     added += 1
                     if added % 128 == 0:
                         print(f"engine positions {added}/{args.positions}; {perf_counter()-started:.1f}s", flush=True)
-                        if getattr(args, "progress_path", None):
-                            atomic_json(args.progress_path, {"phase": "generating_teacher_corpus",
-                                "positions": added, "positions_requested": args.positions,
-                                "elapsed_seconds": perf_counter()-started, "rl_verified": False})
                     if added >= args.positions:
                         break
                 if ply < 8 or rng.random() < .05:
@@ -195,14 +179,13 @@ def generate(args):
                     priors, _ = HeuristicEvaluator().evaluate(game, moves)
                     move = max(priors, key=priors.get)
                 game.submit_move(move)
-    if added < getattr(args, "minimum_positions", args.positions) or not {"train", "validation"}.issubset(splits):
+    if added != args.positions or not {"train", "validation"}.issubset(splits):
         raise RuntimeError("insufficient teacher positions")
     metadata = {"format": "knowledge-teacher-corpus-v1", "suite_sha256": suite_fingerprint(suite),
                 "positions": len(samples), "engine_positions": added, "split_counts": dict(Counter(splits)),
                 "source_counts": dict(Counter(row["source"] for row in index)), "seed": args.seed,
                 "engine": engine_id, "engine_sha256": hashlib.sha256(args.engine.read_bytes()).hexdigest(),
                 "engine_nodes": args.nodes, "temperature_cp": args.temperature_cp,
-                "ordinary_only": getattr(args, "ordinary_only", False),
                 "value_target": "Engine WDL expectation or exact-RM MCTS estimate; not terminal game results",
                 "rm_parent_corpus": str(args.rm_corpus.resolve()),
                 "split": "Episode-disjoint, board-only deduplicated across all grammar/SELF contexts; prior validation has priority.",

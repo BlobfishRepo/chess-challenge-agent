@@ -23,19 +23,12 @@ def trajectory_key(record):
     return record["challenge"], record["challenged_color"], tuple(record["moves"])
 
 
-def retain_value_game(pools, name, samples, record, capacity=128, *, sampling="uniform"):
+def retain_value_game(pools, name, samples, record, capacity=128):
     if record["outcome"] != "completed" or not samples:
         return False
     if any(s.value not in (-1., 0., 1.) or s.target_kind != "terminal_outcome" for s in samples):
         raise ValueError("Completed value games require real terminal outcomes")
-    if sampling not in ("uniform", "uniform_and_tail"):
-        raise ValueError("Unknown value replay sampling")
-    selected = spaced_samples(samples)
-    if sampling == "uniform_and_tail":
-        # An explicit 50/50 mixture: uniformly spaced game positions and the
-        # final 32 plies. Repeated positions implement the mixture weights.
-        selected += spaced_samples(samples[-32:])
-    pools.setdefault(name, []).append(selected)
+    pools.setdefault(name, []).append(spaced_samples(samples))
     # Bounded per condition; uniform condition/game/position sampling.
     pools[name] = pools[name][-capacity:]
     return True
@@ -92,8 +85,7 @@ def collect_validation(model, specs, config, args, output, budget, forbidden_gro
 
 
 def gate_decision(report, conditions, *, train_games, previous_weight, cap=.25,
-                  step=.05, min_train_games=24, min_dev_games=12, tolerance=.05,
-                  min_condition_games=0):
+                  step=.05, min_train_games=24, min_dev_games=12, tolerance=.05):
     reasons = []
     if train_games < min_train_games:
         reasons.append("insufficient completed training games")
@@ -103,8 +95,6 @@ def gate_decision(report, conditions, *, train_games, previous_weight, cap=.25,
         reasons.append("fewer than four decisive development games")
     for name in conditions:
         rows = report["by_challenge"].get(name)
-        if min_condition_games and (not rows or rows["games"] < min_condition_games):
-            reasons.append(f"insufficient completed development games for {name}")
         if not rows or min(rows["colors"].values(), default=0) < 1 or len(rows["colors"]) != 2:
             reasons.append(f"missing completed development color coverage: {name}")
         elif rows["neural_mse"] > rows["heuristic_mse"] + tolerance:
@@ -119,7 +109,7 @@ def gate_decision(report, conditions, *, train_games, previous_weight, cap=.25,
 
 
 def check_values(model, cohort, conditions, *, device, train_games, cap=.25,
-                 min_train_games=24, min_dev_games=12, apply_gate=True, min_condition_games=0):
+                 min_train_games=24, min_dev_games=12):
     import torch
     from chess_app.mcts.train import sample_predictions
 
@@ -127,7 +117,6 @@ def check_values(model, cohort, conditions, *, device, train_games, cap=.25,
     proposed = min(cap, previous + .05)
     groups = defaultdict(list)
     bins = defaultdict(list)
-    predictions_all, targets_all = [], []
     was_training = model.training
     model.eval()
     try:
@@ -139,8 +128,6 @@ def check_values(model, cohort, conditions, *, device, train_games, cap=.25,
                 _, values, _, _ = sample_predictions(model, samples, device)
                 values = values.cpu().tolist()
                 targets = [s.value for s in samples]
-                predictions_all.extend(values)
-                targets_all.extend(targets)
                 heuristic = [s.base_value for s in samples]
                 blend = [(1-proposed)*h + proposed*v for h, v in zip(heuristic, values)]
                 mean = lambda xs: sum(xs) / len(xs)
@@ -163,20 +150,7 @@ def check_values(model, cohort, conditions, *, device, train_games, cap=.25,
         aggregation="equal games within each condition, then equal conditions; fixed reference-policy development outcomes",
         calibration=[{"bin": key, "count": len(rows), "prediction": sum(v for v, _ in rows)/len(rows),
                       "outcome": sum(z for _, z in rows)/len(rows)} for key, rows in sorted(bins.items())])
-    if predictions_all:
-        mean = sum(predictions_all) / len(predictions_all)
-        report["prediction_statistics"] = {"positions": len(predictions_all), "mean": mean,
-            "std": (sum((v-mean)**2 for v in predictions_all)/len(predictions_all))**.5,
-            "mean_abs": sum(abs(v) for v in predictions_all)/len(predictions_all),
-            "near_zero_fraction": sum(abs(v) < .05 for v in predictions_all)/len(predictions_all),
-            "target_counts": {str(z): targets_all.count(z) for z in (-1., 0., 1.)}}
-    else:
-        report["prediction_statistics"] = None
-    report["value_parameterization"] = getattr(model, "value_parameterization", "direct")
     report["gate"] = gate_decision(report, conditions, train_games=train_games,
-        previous_weight=previous, cap=cap, min_train_games=min_train_games, min_dev_games=min_dev_games,
-        min_condition_games=min_condition_games)
-    report["gate"]["applied"] = apply_gate
-    if apply_gate:
-        model.value_neural_weight = report["gate"]["weight"]
+        previous_weight=previous, cap=cap, min_train_games=min_train_games, min_dev_games=min_dev_games)
+    model.value_neural_weight = report["gate"]["weight"]
     return report
