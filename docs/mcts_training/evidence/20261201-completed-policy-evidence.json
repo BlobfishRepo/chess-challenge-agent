@@ -1,0 +1,645 @@
+{
+  "scope": "Preserved completed development evidence; not Elo, final Core test, or evidence of our RL playing improvement",
+  "files": [
+    {
+      "path": "mcts-research-20261201-v19/distilled/summary.json",
+      "sha256": "2bb600db8e2cc737d25e8da7f77903acd1132e3ce5b48dadf2c056ae56e4d50d",
+      "data": {
+        "best_epoch": 13,
+        "optimizer_updates": 1872,
+        "train_positions": 26539,
+        "validation_positions": 6386,
+        "baseline_validation": {
+          "samples": 6386,
+          "policy_kl": 1.5552898661454868,
+          "value_mse": 0.37019561728152817,
+          "teacher_top_move_agreement": 0.24068274350140934,
+          "objective": 1.925485483427015,
+          "scope": "Teacher imitation on reserved episodes; not playing strength."
+        },
+        "final_validation": {
+          "samples": 6386,
+          "policy_kl": 1.438544491111691,
+          "value_mse": 0.34242469690229094,
+          "teacher_top_move_agreement": 0.2635452552458503,
+          "objective": 1.780969188013982,
+          "scope": "Teacher imitation on reserved episodes; not playing strength."
+        },
+        "final_retention": {
+          "samples": 2122,
+          "policy_kl": 0.7711190772888011,
+          "value_mse": 0.29002637260933173,
+          "teacher_top_move_agreement": 0.3001885014137606,
+          "objective": 1.0611454498981328,
+          "scope": "Teacher imitation on reserved episodes; not playing strength."
+        },
+        "stop_reason": "round_budget",
+        "seconds": 73.55591142293997,
+        "rl_verified": false,
+        "playing_strength_validated": false,
+        "scope": "Teacher imitation only; frozen matches required"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/teacher-split-audit.json",
+      "sha256": "250296587739580f5b4910819b4efac1d79e4286eb65139e7bcc28923fd1a8cd",
+      "data": {
+        "new_positions": 32925,
+        "train_unique_legal_states": 26535,
+        "validation_unique_legal_states": 6386,
+        "train_validation_legal_state_overlap": 0,
+        "new_training_prior_corpus_legal_state_overlap": 0,
+        "new_validation_prior_corpus_legal_state_overlap": 0,
+        "episode_overlap": 0,
+        "scope": "Read-only stricter audit: canonical legal en-passant state, clocks ignored, colours mirrored",
+        "input_sha256": {
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19/teacher/teacher-manifest.json": "4df2f474666afb22e0300651bc45269346f127f007b8ad2cc0ec01b862e74d45",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v3/focused-teacher/teacher-manifest.json": "cb43dea469599cc257f871adceeb27a41367fb549513399f39c38a201639fba7"
+        }
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/screen-teacher-parent-hybrid/summary.json",
+      "sha256": "7f2b784fbbe54b2a4ebd62e5e349180daef4d26dcccee23330262d58d4f7347d",
+      "data": {
+        "completed_tasks": 8,
+        "planned_tasks": 8,
+        "cells": [
+          {
+            "candidate": "distilled~root",
+            "challenge": "standard",
+            "opponent": "parent",
+            "games": 16,
+            "outcomes": {
+              "win": 7,
+              "loss": 5,
+              "draw": 2,
+              "truncated": 2
+            },
+            "pair_interval": {
+              "pairs": 6,
+              "mean": 0.5833333333333334,
+              "low": 0.028890711255844304,
+              "high": 1.0
+            },
+            "planned_games": 16,
+            "attempt_score_lower": 0.5,
+            "attempt_score_upper": 0.625,
+            "adequate": false,
+            "agent_errors": 0
+          }
+        ],
+        "playing_strength_validated": false,
+        "scope": "Adaptive screen; pair intervals uncorrected; no strong-chess claim"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/screen-teacher-parent-hybrid/configuration.json",
+      "sha256": "a67a5dd698692d15a49dc169ac2d4b1c051a735d3d1914c17e7ddd84ec10170c",
+      "data": {
+        "arguments": {
+          "run": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v9/online-mcts",
+          "experiment": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19",
+          "nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "parent_nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "stockfish": null,
+          "stockfish_nodes": 1000,
+          "tablebase": null,
+          "parent_tablebase": null,
+          "nnue_scale": 400.0,
+          "c_puct": 1.5,
+          "reuse_tree": true,
+          "solve_tree": true,
+          "minimax_weight": 0.25,
+          "fpu_parent": false,
+          "fpu_reduction": 0.2,
+          "output": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v21/screen-teacher-parent-hybrid",
+          "candidates": [
+            "distilled~root"
+          ],
+          "opponents": [
+            "parent"
+          ],
+          "scope": "standard",
+          "variant": "hybrid",
+          "pairs": 8,
+          "workers": 8,
+          "simulations": 256,
+          "move_seconds": 0.0,
+          "game_seconds": 600.0,
+          "seconds": 2400.0,
+          "max_plies": 1536,
+          "weight": 0.25,
+          "parent_policy_mode": "root",
+          "ordinary_actor_context": true,
+          "symmetric_seeds": true,
+          "seed": 2321100000,
+          "extend_checks": false,
+          "ab_mode": "full",
+          "ab_depth": 2,
+          "ab_nodes": 256,
+          "ab_every": 16,
+          "ab_seconds": 0.05,
+          "ab_weight": 0.5,
+          "nnue_prior_weight": 0.0,
+          "nnue_prior_temperature": 0.1,
+          "parent_nnue_prior_weight": null,
+          "nnue_prior_weights": null,
+          "ab_modes": null
+        },
+        "source_sha256": {
+          "research_matches.py": "13003c96bd7e0030df1ab9be4ca3fa4b77ba5083216ec2d95bc48dd7762a850c",
+          "search.py": "1fe401c88b6336d70598e1c2905150f949222ffee124f56ef5211c6dd42fff18",
+          "tactical.py": "4246d51b5e8de9d62d1400f81327ad784cf793401fb909fcf5fe0311c8f06cdd",
+          "frozen_nnue.py": "ccf17cca2a05f92d769a946925ed4b54fdb07bee489eb8f53f04bbe14096ef9f",
+          "syzygy_support.py": "3fd23e7d15d1f0fa98fd772e3ae095c80151e5795abedb6cf3385c5c51f5ec9a",
+          "network.py": "b8d94433b341e7b768e79a296474e306ec9fee5ed4f7ac6d9f348ff64935f1dc",
+          "validation.py": "2a33b282bf9016c36f5e0f0c95454844c34ff1184f860028837b7f64fa42d553",
+          "state.py": "cc8b06b98677d6b2a9a1a8ea5181ca92353c76f566605ad59992092ed82423ae",
+          "knowledge.py": "2d07666f46baf6f8cc78e2f47e1a27cb49b541f3a2f08220fb2dd6efb6d1bd36",
+          "ladder.py": "b091a0e4e3907614ee5e3625bb8cbf9c8bf3bc467fdb200f0abe59d47b87fa46"
+        },
+        "conditions": [
+          {
+            "name": "standard",
+            "grammar": "CHALLENGE()"
+          }
+        ],
+        "checkpoint_hashes": {
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish": "e2f8e50330ce33126c13f8921110619986b66f3b14944e3972975e06ce694926",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19/distilled/policy.pt": "87cb15ff63960cff5a12b201fc548c824e9bd7862102df430b8108a406e7a525"
+        },
+        "scope": "Frozen adaptive development screen; not promotion, Elo or final Core test"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/screen-teacher-parent-mcts/summary.json",
+      "sha256": "d0674290cac41e73bcbad14d8e3e0fb67059510b37a9396c2502a8df5871eca6",
+      "data": {
+        "completed_tasks": 8,
+        "planned_tasks": 8,
+        "cells": [
+          {
+            "candidate": "distilled~root",
+            "challenge": "standard",
+            "opponent": "parent",
+            "games": 16,
+            "outcomes": {
+              "draw": 5,
+              "loss": 9,
+              "win": 2
+            },
+            "pair_interval": {
+              "pairs": 8,
+              "mean": 0.28125,
+              "low": 0.0,
+              "high": 0.7614113956599604
+            },
+            "planned_games": 16,
+            "attempt_score_lower": 0.28125,
+            "attempt_score_upper": 0.28125,
+            "adequate": true,
+            "agent_errors": 0
+          }
+        ],
+        "playing_strength_validated": false,
+        "scope": "Adaptive screen; pair intervals uncorrected; no strong-chess claim"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/screen-teacher-parent-mcts/configuration.json",
+      "sha256": "4059a7375204692105cf01ad3553572128019a7c048ea94022c9745e9825fd33",
+      "data": {
+        "arguments": {
+          "run": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v9/online-mcts",
+          "experiment": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19",
+          "nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "parent_nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "stockfish": null,
+          "stockfish_nodes": 1000,
+          "tablebase": null,
+          "parent_tablebase": null,
+          "nnue_scale": 400.0,
+          "c_puct": 1.5,
+          "reuse_tree": true,
+          "solve_tree": true,
+          "minimax_weight": 0.25,
+          "fpu_parent": false,
+          "fpu_reduction": 0.2,
+          "output": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v21/screen-teacher-parent-mcts",
+          "candidates": [
+            "distilled~root"
+          ],
+          "opponents": [
+            "parent"
+          ],
+          "scope": "standard",
+          "variant": "mcts",
+          "pairs": 8,
+          "workers": 8,
+          "simulations": 256,
+          "move_seconds": 0.0,
+          "game_seconds": 600.0,
+          "seconds": 2400.0,
+          "max_plies": 1536,
+          "weight": 0.25,
+          "parent_policy_mode": "root",
+          "ordinary_actor_context": true,
+          "symmetric_seeds": true,
+          "seed": 2321100000,
+          "extend_checks": false,
+          "ab_mode": "full",
+          "ab_depth": 2,
+          "ab_nodes": 256,
+          "ab_every": 16,
+          "ab_seconds": 0.05,
+          "ab_weight": 0.5,
+          "nnue_prior_weight": 0.0,
+          "nnue_prior_temperature": 0.1,
+          "parent_nnue_prior_weight": null,
+          "nnue_prior_weights": null,
+          "ab_modes": null
+        },
+        "source_sha256": {
+          "research_matches.py": "13003c96bd7e0030df1ab9be4ca3fa4b77ba5083216ec2d95bc48dd7762a850c",
+          "search.py": "1fe401c88b6336d70598e1c2905150f949222ffee124f56ef5211c6dd42fff18",
+          "tactical.py": "4246d51b5e8de9d62d1400f81327ad784cf793401fb909fcf5fe0311c8f06cdd",
+          "frozen_nnue.py": "ccf17cca2a05f92d769a946925ed4b54fdb07bee489eb8f53f04bbe14096ef9f",
+          "syzygy_support.py": "3fd23e7d15d1f0fa98fd772e3ae095c80151e5795abedb6cf3385c5c51f5ec9a",
+          "network.py": "b8d94433b341e7b768e79a296474e306ec9fee5ed4f7ac6d9f348ff64935f1dc",
+          "validation.py": "2a33b282bf9016c36f5e0f0c95454844c34ff1184f860028837b7f64fa42d553",
+          "state.py": "cc8b06b98677d6b2a9a1a8ea5181ca92353c76f566605ad59992092ed82423ae",
+          "knowledge.py": "2d07666f46baf6f8cc78e2f47e1a27cb49b541f3a2f08220fb2dd6efb6d1bd36",
+          "ladder.py": "b091a0e4e3907614ee5e3625bb8cbf9c8bf3bc467fdb200f0abe59d47b87fa46"
+        },
+        "conditions": [
+          {
+            "name": "standard",
+            "grammar": "CHALLENGE()"
+          }
+        ],
+        "checkpoint_hashes": {
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish": "e2f8e50330ce33126c13f8921110619986b66f3b14944e3972975e06ce694926",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19/distilled/policy.pt": "87cb15ff63960cff5a12b201fc548c824e9bd7862102df430b8108a406e7a525"
+        },
+        "scope": "Frozen adaptive development screen; not promotion, Elo or final Core test"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/screen-teacher-stockfish-hybrid/summary.json",
+      "sha256": "aa0a4d3e9606374f61ce0ddb48bd02b4477e329499392160dd7c6f540377d5be",
+      "data": {
+        "completed_tasks": 16,
+        "planned_tasks": 16,
+        "cells": [
+          {
+            "candidate": "distilled~root",
+            "challenge": "standard",
+            "opponent": "stockfish",
+            "games": 16,
+            "outcomes": {
+              "loss": 15,
+              "draw": 1
+            },
+            "pair_interval": {
+              "pairs": 8,
+              "mean": 0.03125,
+              "low": 0.0,
+              "high": 0.5114113956599604
+            },
+            "planned_games": 16,
+            "attempt_score_lower": 0.03125,
+            "attempt_score_upper": 0.03125,
+            "adequate": true,
+            "agent_errors": 0
+          },
+          {
+            "candidate": "foundation~root",
+            "challenge": "standard",
+            "opponent": "stockfish",
+            "games": 16,
+            "outcomes": {
+              "loss": 15,
+              "draw": 1
+            },
+            "pair_interval": {
+              "pairs": 8,
+              "mean": 0.03125,
+              "low": 0.0,
+              "high": 0.5114113956599604
+            },
+            "planned_games": 16,
+            "attempt_score_lower": 0.03125,
+            "attempt_score_upper": 0.03125,
+            "adequate": true,
+            "agent_errors": 0
+          }
+        ],
+        "playing_strength_validated": false,
+        "scope": "Adaptive screen; pair intervals uncorrected; no strong-chess claim"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/screen-teacher-stockfish-hybrid/configuration.json",
+      "sha256": "46a3b6da29a388db052fbda433f86cfd211ccab2457cf25f3f99bd054c6939a2",
+      "data": {
+        "arguments": {
+          "run": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v9/online-mcts",
+          "experiment": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19",
+          "nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "parent_nnue": null,
+          "stockfish": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/stockfish-ladder-18-linux-v1/stockfish",
+          "stockfish_nodes": 1000,
+          "tablebase": null,
+          "parent_tablebase": null,
+          "nnue_scale": 400.0,
+          "c_puct": 1.5,
+          "reuse_tree": true,
+          "solve_tree": true,
+          "minimax_weight": 0.25,
+          "fpu_parent": false,
+          "fpu_reduction": 0.2,
+          "output": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v21/screen-teacher-stockfish-hybrid",
+          "candidates": [
+            "foundation~root",
+            "distilled~root"
+          ],
+          "opponents": [
+            "stockfish"
+          ],
+          "scope": "standard",
+          "variant": "hybrid",
+          "pairs": 8,
+          "workers": 8,
+          "simulations": 256,
+          "move_seconds": 0.0,
+          "game_seconds": 600.0,
+          "seconds": 3000.0,
+          "max_plies": 1536,
+          "weight": 0.25,
+          "parent_policy_mode": "all",
+          "ordinary_actor_context": true,
+          "symmetric_seeds": true,
+          "seed": 2321000000,
+          "extend_checks": false,
+          "ab_mode": "full",
+          "ab_depth": 2,
+          "ab_nodes": 256,
+          "ab_every": 16,
+          "ab_seconds": 0.05,
+          "ab_weight": 0.5,
+          "nnue_prior_weight": 0.0,
+          "nnue_prior_temperature": 0.1,
+          "parent_nnue_prior_weight": null,
+          "nnue_prior_weights": null,
+          "ab_modes": null
+        },
+        "source_sha256": {
+          "research_matches.py": "13003c96bd7e0030df1ab9be4ca3fa4b77ba5083216ec2d95bc48dd7762a850c",
+          "search.py": "1fe401c88b6336d70598e1c2905150f949222ffee124f56ef5211c6dd42fff18",
+          "tactical.py": "4246d51b5e8de9d62d1400f81327ad784cf793401fb909fcf5fe0311c8f06cdd",
+          "frozen_nnue.py": "ccf17cca2a05f92d769a946925ed4b54fdb07bee489eb8f53f04bbe14096ef9f",
+          "syzygy_support.py": "3fd23e7d15d1f0fa98fd772e3ae095c80151e5795abedb6cf3385c5c51f5ec9a",
+          "network.py": "b8d94433b341e7b768e79a296474e306ec9fee5ed4f7ac6d9f348ff64935f1dc",
+          "validation.py": "2a33b282bf9016c36f5e0f0c95454844c34ff1184f860028837b7f64fa42d553",
+          "state.py": "cc8b06b98677d6b2a9a1a8ea5181ca92353c76f566605ad59992092ed82423ae",
+          "knowledge.py": "2d07666f46baf6f8cc78e2f47e1a27cb49b541f3a2f08220fb2dd6efb6d1bd36",
+          "ladder.py": "b091a0e4e3907614ee5e3625bb8cbf9c8bf3bc467fdb200f0abe59d47b87fa46"
+        },
+        "conditions": [
+          {
+            "name": "standard",
+            "grammar": "CHALLENGE()"
+          }
+        ],
+        "checkpoint_hashes": {
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish": "e2f8e50330ce33126c13f8921110619986b66f3b14944e3972975e06ce694926",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/stockfish-ladder-18-linux-v1/stockfish": "7a44d64fd877ee888a5160349827563444e1935ca6c1095d0f8e0859d57101c7",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v9/online-mcts/initial.pt": "dab00483226eb5ff617d8db721e139c313c3db488107f2adb380f5030809f95b",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19/distilled/policy.pt": "87cb15ff63960cff5a12b201fc548c824e9bd7862102df430b8108a406e7a525"
+        },
+        "scope": "Frozen adaptive development screen; not promotion, Elo or final Core test"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/screen-teacher-stockfish-mcts/summary.json",
+      "sha256": "313824b1f330104dd6b57f52fa83c77026c29080aa41bbc7f5f432e38d0f07c4",
+      "data": {
+        "completed_tasks": 16,
+        "planned_tasks": 16,
+        "cells": [
+          {
+            "candidate": "foundation~root",
+            "challenge": "standard",
+            "opponent": "stockfish",
+            "games": 16,
+            "outcomes": {
+              "loss": 15,
+              "win": 1
+            },
+            "pair_interval": {
+              "pairs": 8,
+              "mean": 0.0625,
+              "low": 0.0,
+              "high": 0.5426613956599604
+            },
+            "planned_games": 16,
+            "attempt_score_lower": 0.0625,
+            "attempt_score_upper": 0.0625,
+            "adequate": true,
+            "agent_errors": 0
+          },
+          {
+            "candidate": "distilled~root",
+            "challenge": "standard",
+            "opponent": "stockfish",
+            "games": 16,
+            "outcomes": {
+              "loss": 16
+            },
+            "pair_interval": {
+              "pairs": 8,
+              "mean": 0.0,
+              "low": 0.0,
+              "high": 0.48016139565996035
+            },
+            "planned_games": 16,
+            "attempt_score_lower": 0.0,
+            "attempt_score_upper": 0.0,
+            "adequate": true,
+            "agent_errors": 0
+          }
+        ],
+        "playing_strength_validated": false,
+        "scope": "Adaptive screen; pair intervals uncorrected; no strong-chess claim"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v21/screen-teacher-stockfish-mcts/configuration.json",
+      "sha256": "a1bd7800faad415b709d5c1babcb750e7b510b2e66813418fcff8c4bb58ccbb6",
+      "data": {
+        "arguments": {
+          "run": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v9/online-mcts",
+          "experiment": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19",
+          "nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "parent_nnue": null,
+          "stockfish": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/stockfish-ladder-18-linux-v1/stockfish",
+          "stockfish_nodes": 1000,
+          "tablebase": null,
+          "parent_tablebase": null,
+          "nnue_scale": 400.0,
+          "c_puct": 1.5,
+          "reuse_tree": true,
+          "solve_tree": true,
+          "minimax_weight": 0.25,
+          "fpu_parent": false,
+          "fpu_reduction": 0.2,
+          "output": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v21/screen-teacher-stockfish-mcts",
+          "candidates": [
+            "foundation~root",
+            "distilled~root"
+          ],
+          "opponents": [
+            "stockfish"
+          ],
+          "scope": "standard",
+          "variant": "mcts",
+          "pairs": 8,
+          "workers": 8,
+          "simulations": 256,
+          "move_seconds": 0.0,
+          "game_seconds": 600.0,
+          "seconds": 3000.0,
+          "max_plies": 1536,
+          "weight": 0.25,
+          "parent_policy_mode": "all",
+          "ordinary_actor_context": true,
+          "symmetric_seeds": true,
+          "seed": 2321000000,
+          "extend_checks": false,
+          "ab_mode": "full",
+          "ab_depth": 2,
+          "ab_nodes": 256,
+          "ab_every": 16,
+          "ab_seconds": 0.05,
+          "ab_weight": 0.5,
+          "nnue_prior_weight": 0.0,
+          "nnue_prior_temperature": 0.1,
+          "parent_nnue_prior_weight": null,
+          "nnue_prior_weights": null,
+          "ab_modes": null
+        },
+        "source_sha256": {
+          "research_matches.py": "13003c96bd7e0030df1ab9be4ca3fa4b77ba5083216ec2d95bc48dd7762a850c",
+          "search.py": "1fe401c88b6336d70598e1c2905150f949222ffee124f56ef5211c6dd42fff18",
+          "tactical.py": "4246d51b5e8de9d62d1400f81327ad784cf793401fb909fcf5fe0311c8f06cdd",
+          "frozen_nnue.py": "ccf17cca2a05f92d769a946925ed4b54fdb07bee489eb8f53f04bbe14096ef9f",
+          "syzygy_support.py": "3fd23e7d15d1f0fa98fd772e3ae095c80151e5795abedb6cf3385c5c51f5ec9a",
+          "network.py": "b8d94433b341e7b768e79a296474e306ec9fee5ed4f7ac6d9f348ff64935f1dc",
+          "validation.py": "2a33b282bf9016c36f5e0f0c95454844c34ff1184f860028837b7f64fa42d553",
+          "state.py": "cc8b06b98677d6b2a9a1a8ea5181ca92353c76f566605ad59992092ed82423ae",
+          "knowledge.py": "2d07666f46baf6f8cc78e2f47e1a27cb49b541f3a2f08220fb2dd6efb6d1bd36",
+          "ladder.py": "b091a0e4e3907614ee5e3625bb8cbf9c8bf3bc467fdb200f0abe59d47b87fa46"
+        },
+        "conditions": [
+          {
+            "name": "standard",
+            "grammar": "CHALLENGE()"
+          }
+        ],
+        "checkpoint_hashes": {
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish": "e2f8e50330ce33126c13f8921110619986b66f3b14944e3972975e06ce694926",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/stockfish-ladder-18-linux-v1/stockfish": "7a44d64fd877ee888a5160349827563444e1935ca6c1095d0f8e0859d57101c7",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v9/online-mcts/initial.pt": "dab00483226eb5ff617d8db721e139c313c3db488107f2adb380f5030809f95b",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v19/distilled/policy.pt": "87cb15ff63960cff5a12b201fc548c824e9bd7862102df430b8108a406e7a525"
+        },
+        "scope": "Frozen adaptive development screen; not promotion, Elo or final Core test"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v12/screen-value-ablation/summary.json",
+      "sha256": "d4e504dd8ba981308daec155eb3dbc55352b5c4a146cb0ac3c4ba00840c0f663",
+      "data": {
+        "completed_tasks": 8,
+        "planned_tasks": 8,
+        "cells": [
+          {
+            "candidate": "foundation~root",
+            "challenge": "standard",
+            "opponent": "parent",
+            "games": 16,
+            "outcomes": {
+              "win": 11,
+              "draw": 4,
+              "loss": 1
+            },
+            "pair_interval": {
+              "pairs": 8,
+              "mean": 0.8125,
+              "low": 0.33233860434003965,
+              "high": 1.0
+            },
+            "adequate": true,
+            "agent_errors": 0
+          }
+        ],
+        "playing_strength_validated": false,
+        "scope": "Adaptive screen; pair intervals uncorrected; no strong-chess claim"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v12/screen-value-ablation/configuration.json",
+      "sha256": "a60d03a41258b0a95b126b31266add84a9a6910e20a860464f09fb699aed5957",
+      "data": {
+        "arguments": {
+          "run": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v9/online-mcts",
+          "experiment": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results",
+          "nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "parent_nnue": null,
+          "stockfish": null,
+          "stockfish_nodes": 1000,
+          "tablebase": null,
+          "parent_tablebase": null,
+          "nnue_scale": 400.0,
+          "c_puct": 1.5,
+          "reuse_tree": true,
+          "solve_tree": true,
+          "minimax_weight": 0.25,
+          "fpu_parent": false,
+          "fpu_reduction": 0.2,
+          "output": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v12/screen-value-ablation",
+          "candidates": [
+            "foundation~root"
+          ],
+          "opponents": [
+            "parent"
+          ],
+          "scope": "standard",
+          "variant": "mcts",
+          "pairs": 8,
+          "workers": 8,
+          "simulations": 128,
+          "move_seconds": 0.0,
+          "game_seconds": 300.0,
+          "seconds": 3600.0,
+          "max_plies": 1024,
+          "weight": 0.25,
+          "parent_policy_mode": "root",
+          "ordinary_actor_context": true,
+          "symmetric_seeds": true,
+          "seed": 2312100000,
+          "ab_depth": 2,
+          "ab_nodes": 256,
+          "ab_every": 16,
+          "ab_seconds": 0.05,
+          "ab_weight": 0.5
+        },
+        "checkpoint_hashes": {
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish": "e2f8e50330ce33126c13f8921110619986b66f3b14944e3972975e06ce694926",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v9/online-mcts/initial.pt": "dab00483226eb5ff617d8db721e139c313c3db488107f2adb380f5030809f95b"
+        },
+        "scope": "Frozen adaptive development screen; not promotion, Elo or final Core test"
+      }
+    }
+  ]
+}
