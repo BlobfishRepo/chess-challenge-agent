@@ -191,6 +191,9 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
                   "opening": opening, "moves": moves, "outcome": outcome, "reason": reason,
                   "agent_error": error, "violation_actor": violation_actor,
                   "challenge_satisfied": game.snapshot().challenge_satisfied,
+                  "rm_rules_satisfied": game._monitor.satisfied if game.rules else None,
+                  "rm_failed": bool(game._monitor.failed_rules) if game.rules else None,
+                  "rm_pending_rules": sum(p.pending for p in game._monitor.progress) if game.rules else None,
                   "seconds": perf_counter() - started, "search_statistics": statistics}
         records.append(record)
         if verbose:

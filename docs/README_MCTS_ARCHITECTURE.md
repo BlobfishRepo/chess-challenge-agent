@@ -10,11 +10,13 @@ completed training, matched Core controls and failed fresh policy confirmation.
 
 ## Selected working architecture
 
-Use the [full-Core policy training recipe](CORE_POLICY_FROZEN_NNUE.md): v7
-mate-aware policy, frozen pretrained NNUE, RM-aware MCTS with solver and tree
-reuse, 256 simulations. Train the policy directly on all Core training rules
-without pilot/progression gates. No learned value network or terminal-actor
-objective is trained in this recipe. Alpha-beta remains experimental and is off.
+Use the [RM-residual full-Core recipe](CORE_RM_RESIDUAL_TRAINING.md): v7
+mate-aware policy, frozen pretrained NNUE plus a zero-start independent RM
+correction, and MCTS with solver, tree reuse and 256 simulations. Train directly
+on all Core training rules without pilot/progression gates. The pretrained
+board evaluator stays frozen; only the policy and RM correction learn.
+Terminal-actor PPO and alpha-beta remain off. The previous
+[frozen-value-only recipe](CORE_POLICY_FROZEN_NNUE.md) remains a baseline control.
 The rest of this README also describes historical ablations; their presence
 does not enable them in the selected recipe.
 
@@ -26,6 +28,7 @@ controller remains authoritative. Stockfish search is disabled in the helper.
 | --- | --- |
 | Neural move policy | v7 supervised start, then self-play MCTS visit-target training with teacher replay and an initial-policy KL anchor |
 | Board value | Credited pretrained Stockfish NNUE weights, frozen throughout these experiments |
+| RM value correction | Zero-start residual; actual completed returns and separately labelled TD/counterfactual transitions; ordinary bypass |
 | Auxiliary outcome head | Frozen and unused in the selected recipe; historical experiments trained it on completed-game returns |
 | Constraint legality and outcomes | Authoritative symbolic reward machines and full game history |
 | Optional ordinary endgame advice | Verified frozen 3/4-piece Syzygy tables; all nonempty challenge grammars skip this filter |

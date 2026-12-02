@@ -1,5 +1,11 @@
 # Selected architecture and full-Core policy training
 
+The selected replacement adds a learned RM residual; read
+[CORE_RM_RESIDUAL_TRAINING.md](CORE_RM_RESIDUAL_TRAINING.md) first. The launcher now
+defaults to `CORE_RM_RESIDUAL=1`. Set `CORE_RM_RESIDUAL=0` to reproduce the
+frozen-value-only baseline documented below. Job 1545101 using that baseline
+was stopped cleanly at the user's request before the replacement run.
+
 The selected working baseline is **v7 mate-aware neural policy + our MCTS +
 frozen pretrained Stockfish NNUE + authoritative reward machines**. Full-Core
 policy training proceeds directly; there are no ordinary/small-Core pilot gates

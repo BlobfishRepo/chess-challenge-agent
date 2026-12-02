@@ -85,6 +85,8 @@ td,th{text-align:left;padding:.6rem;border-bottom:1px solid #ddd}small{color:#53
 <small>Reserved teacher KL measures imitation, not playing strength. Blue: new episode holdout; orange: earlier teacher retention.</small></section>
 <section><h2>Self-play policy training</h2><div id="onlineplots"></div>
 <small>Blue: MCTS visit KL (changing targets). Orange: reserved teacher KL (retention). Neither measures playing strength.</small></section>
+<section><h2>RM residual training</h2><div id="rmplots"></div>
+<small>Blue: residual training loss. Orange: mean absolute change from raw NNUE in optimizer batches. Neither measures playing strength.</small></section>
 <section><h2>Selected prediction diagnostics</h2><div id="fits"></div>
 <small>Lower prediction error does not establish stronger play. Calibration is a reused diagnostic.</small></section>
 <section><h2>Frozen playing screens</h2><div id="screens"></div>
@@ -114,6 +116,7 @@ document.getElementById('status').textContent=d.scope+' Updated '+new Date().toL
 table('active',['Variant','Phase','Completed / attempted games','Updates / teacher positions','Teacher policy KL','Unique terminal actor positions','Active terminal actor optimizer samples'],d.active_fits.map(r=>[r.variant,r.phase,r.attempts==null?'':(r.completed??0)+' / '+r.attempts,r.step,r.teacher_policy_kl??r.latest?.reserved_teacher_policy_kl,r.terminal_policy_label_positions,r.active_terminal_policy_observations]));
 teacherplots(d.policy_histories??[]);
 teacherplots((d.online_histories??[]).map(entry=>({variant:entry.variant,history:entry.history.map(r=>({epoch:r.elapsed_seconds/3600,validation:{policy_kl:r.policy_kl},retention:{policy_kl:r.reserved_teacher_policy_kl}}))})), 'onlineplots','Hours');
+teacherplots((d.online_histories??[]).filter(entry=>entry.history.some(r=>Number.isFinite(r.rm_loss))).map(entry=>({variant:entry.variant,history:entry.history.map(r=>({epoch:r.elapsed_seconds/3600,validation:{policy_kl:r.rm_loss},retention:{policy_kl:r.rm_value_change_abs}}))})), 'rmplots','Hours');
 table('fits',['Variant','Selected update','Game-disjoint MSE','Saved calibration MSE','Teacher policy KL'],d.fits.map(r=>[r.variant,r.best_step,r.validation?.all?.value_mse,r.calibration_diagnostic?.all?.value_mse,r.teacher_validation?.policy_kl]));
 const rows=[];for(const [screen,data] of Object.entries(d.screens)){for(const r of data.cells??[])rows.push([screen+' '+(data.completed_tasks??0)+'/'+(data.planned_tasks??0),r.candidate,r.challenge,r.opponent,r.games,r.pair_interval?.mean,(r.attempt_score_lower==null?'—':number(r.attempt_score_lower)+' to '+number(r.attempt_score_upper)),(r.pair_interval?.low==null?'—':number(r.pair_interval.low)+' to '+number(r.pair_interval.high)),r.adequate?'complete':'pending / unresolved'])}
 table('screens',['Screen','Candidate','Condition','Opponent','Games','Complete-pair score','Attempt score bounds (unresolved outcomes)','Pair interval','Coverage'],rows);
@@ -300,10 +303,10 @@ def export_online(root,output):
                 history=[row for row in rows if row['run']==name]
                 hours=[row['elapsed_seconds']/3600 for row in history]
                 for axis,key,title in zip(axes.flat,
-                    ['reserved_teacher_policy_kl','policy_kl','outcome_mse','completed'],
+                    ['reserved_teacher_policy_kl','policy_kl','rm_loss' if any('rm_loss' in r for r in rows) else 'outcome_mse','completed'],
                     ['Reserved teacher KL (retention)','MCTS visit KL (changing targets)',
-                     'Auxiliary outcome MSE (not used in search)','Completed self-play games (not playing strength)']):
-                    axis.plot(hours,[row[key] for row in history],marker='o',label=name)
+                     'RM residual fit loss (not playing strength)' if any('rm_loss' in r for r in rows) else 'Auxiliary outcome MSE (not used in search)','Completed self-play games (not playing strength)']):
+                    axis.plot(hours,[row.get(key) for row in history],marker='o',label=name)
                     axis.set_title(title);axis.set_xlabel('Active training hours');axis.legend(fontsize=8)
             fig.suptitle('Frozen NNUE online RL diagnostics; frozen playing comparisons decide skill')
             for suffix in ('png','svg','pdf'):fig.savefig(output/f'online_learning.{suffix}',dpi=180)
@@ -339,6 +342,8 @@ def export_online(root,output):
                     'adequate':cell['adequate'],'agent_errors':cell['agent_errors'],
                     'planned_games':planned,'attempt_score_lower':points/planned,
                     'attempt_score_upper':(points+unresolved)/planned,
+                    **{key:cell.get(key) for key in ('rm_labelled_completed_games','rm_rules_satisfied_completed',
+                        'rm_rule_satisfaction_rate','rm_failures_completed','challenge_win_rate_lower','challenge_win_rate_upper')},
                     **{key:cell['outcomes'].get(key,0) for key in ('win','draw','loss','truncated')}})
         if matches:
             with (output/'frozen_playing.csv').open('x',newline='',encoding='utf-8') as stream:

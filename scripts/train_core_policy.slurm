@@ -18,6 +18,7 @@ RUN="${CORE_RUN:-$RESEARCH_ROOT/mcts-research-core-policy-${SLURM_JOB_ID}/online
 arguments=(--policy "$POLICY" --corpus "$CORPUS" --nnue "$NNUE" --output "$RUN"
   --seconds "${CORE_SECONDS:-259200}" --workers "${CORE_WORKERS:-8}" --seed "${CORE_SEED:-2361200000}")
 if [[ -n "${CORE_TABLEBASE:-}" ]]; then arguments+=(--tablebase "$CORE_TABLEBASE"); fi
+if [[ "${CORE_RM_RESIDUAL:-1}" == 1 ]]; then arguments+=(--rm-residual); fi
 "$PYTHON_BIN" -B -m chess_app.mcts.core_policy_training "${arguments[@]}" &
 TRAIN_PID=$!
 STOP_REQUESTED=0
@@ -36,6 +37,7 @@ if [[ "$status" == 0 ]]; then
       --variant mcts --simulations 256 --move-seconds 0 --reuse-tree --solve-tree --minimax-weight 0.25
       --workers "${CORE_WORKERS:-8}" --game-seconds 900 --max-plies 1536 --seconds 3600)
     if [[ -n "${CORE_TABLEBASE:-}" ]]; then common+=(--tablebase "$CORE_TABLEBASE" --parent-tablebase "$CORE_TABLEBASE"); fi
+    if [[ "${CORE_RM_RESIDUAL:-1}" == 1 ]]; then common+=(--rm-residual-directory "$RUN"); fi
     # Measurements only: results cannot block training that has already finished.
     "$PYTHON_BIN" -B -m chess_app.mcts.research_matches "${common[@]}" --scope standard --pairs 8 --seed 2371200000 --output "$RUN/screen-standard"
     "$PYTHON_BIN" -B -m chess_app.mcts.research_matches "${common[@]}" --scope core --pairs 2 --seed 2381200000 --output "$RUN/screen-core"

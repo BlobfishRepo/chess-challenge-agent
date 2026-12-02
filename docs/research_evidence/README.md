@@ -36,3 +36,11 @@ not replicate. See the [verdict](../MCTS_RESEARCH_VERDICT_20261201.md).
 See [experiment history](../MCTS_LEARNING_RESEARCH.md),
 [architecture](../README_MCTS_ARCHITECTURE.md), and
 [remote runs](../FROZEN_NNUE_RESEARCH_RUNS.md).
+
+`20261201-core-nnue-calibration{,-configuration,-scope}.json` and its PNG
+preserve audit job 1545136, source `0e16c22`: 3,571 selected positions,
+193 replay-verified completed games and 111 cutoffs without outcome labels.
+Core-only outcome MSE was 0.77584 for raw NNUE, 0.78723 for heuristic and
+0.97761 for zero over 134 completed games. This is policy-dependent rollout
+calibration, not minimax truth or proof of search utility. Remote raw JSONL/CSV
+and vector figures remain in v28. See [the RM-residual architecture](../CORE_RM_RESIDUAL_TRAINING.md).

@@ -109,6 +109,13 @@ def play(task,deadline):
             candidate=FrozenNNUEEvaluator(candidate,task["nnue"],task.get("nnue_scale",400.),**prior_options(task))
         if parent is not None and task.get("parent_nnue"):
             parent=FrozenNNUEEvaluator(parent,task["parent_nnue"],task.get("nnue_scale",400.),**prior_options(task,parent=True))
+    if task.get('rm_residual'):
+        from chess_app.mcts.rm_residual import RMResidualEvaluator,restore
+        blob=Path(task['rm_residual']).read_bytes()
+        document=torch.load(task['policy'],map_location='cpu',weights_only=True)
+        expected=document.get('metadata',{}).get('rm_residual_sha256')
+        if expected and hashlib.sha256(blob).hexdigest()!=expected:raise ValueError('Policy/RM residual checkpoint mismatch')
+        candidate=RMResidualEvaluator(candidate,restore(blob))
     if task.get("tablebase") or task.get("parent_tablebase"):
         from chess_app.mcts.syzygy_support import EndgameEvaluator
         if task.get("tablebase"):candidate=EndgameEvaluator(candidate,task["tablebase"])
@@ -168,12 +175,23 @@ def summarize(records,pairs):
         counts=Counter(row["outcome"] for row in rows)
         points=counts['win']+.5*counts['draw']
         unresolved=2*pairs-sum(counts[key] for key in ('win','draw','loss'))
-        result.append({"candidate":candidate,"challenge":challenge,"opponent":opponent,
+        cell={"candidate":candidate,"challenge":challenge,"opponent":opponent,
             "games":len(rows),"outcomes":dict(counts),"pair_interval":interval(complete),
             'planned_games':2*pairs,'attempt_score_lower':points/(2*pairs),
             'attempt_score_upper':(points+unresolved)/(2*pairs),
             "adequate":len(complete)==pairs and counts["truncated"]==0,
-            "agent_errors":sum(row["agent_error"] is not None for row in rows)})
+            "agent_errors":sum(row["agent_error"] is not None for row in rows)}
+        completed=[row for row in rows if row['outcome'] in ('win','loss','draw')]
+        observed=[row for row in completed if row.get('rm_rules_satisfied') is not None]
+        if observed:
+            satisfied=sum(bool(row['rm_rules_satisfied']) for row in observed)
+            cell.update(rm_labelled_completed_games=len(observed),rm_rules_satisfied_completed=satisfied,
+                rm_rule_satisfaction_rate=satisfied/len(observed),
+                rm_failures_completed=sum(bool(row.get('rm_failed')) for row in observed),
+                challenge_win_rate_lower=counts['win']/(2*pairs),
+                challenge_win_rate_upper=(counts['win']+unresolved)/(2*pairs),
+                rm_metric_scope='Rule satisfaction separate from winning; rate conditions on completed games. Wins are not a forced-win conversion estimate.')
+        result.append(cell)
     return result
 
 
@@ -187,6 +205,7 @@ def main(argv=None):
     parser.add_argument("--run",type=Path,required=True)
     parser.add_argument("--experiment",type=Path,required=True)
     parser.add_argument("--nnue",type=Path)
+    parser.add_argument('--rm-residual-directory',type=Path,help='Matched rm-initial.pt / rm-final.pt sidecars for foundation/stopped candidates')
     parser.add_argument("--parent-nnue",type=Path)
     parser.add_argument("--stockfish",type=Path,help="Separate ordinary-chess opponent executable; never the search-disabled NNUE helper")
     parser.add_argument("--stockfish-nodes",type=int,default=1000)
@@ -231,6 +250,7 @@ def main(argv=None):
         for proposed in args.nnue_prior_weights:
             prior_options({'nnue_prior_weight':proposed,'nnue_prior_temperature':args.nnue_prior_temperature})
     if args.ab_modes is not None and args.variant!='hybrid':parser.error('Tactical mode grid requires --variant hybrid')
+    if args.rm_residual_directory is not None and args.nnue is None:parser.error('RM residual requires frozen NNUE')
     if set(args.opponents)-{"parent","heuristic","stockfish"} or not 0<=args.weight<=1:
         parser.error("Invalid opponent or blend")
     if 'stockfish' in args.opponents and (args.scope!='standard' or args.stockfish is None or not args.stockfish.is_file()):
@@ -255,6 +275,11 @@ def main(argv=None):
             parser.error("Candidate policy mode must be all/root/heuristic")
         combination,_,blend=specification.partition("@")
         policy_name,_,value_name=combination.partition("+")
+        residual_path=None
+        if args.rm_residual_directory is not None:
+            if policy_name not in ('foundation','stopped') or value_name:parser.error('RM sidecars require foundation/stopped without another value sidecar')
+            residual_path=args.rm_residual_directory/('rm-initial.pt' if policy_name=='foundation' else 'rm-final.pt')
+            hashes[str(residual_path)]=hashlib.sha256(residual_path.read_bytes()).hexdigest()
         weight=float(blend) if blend else args.weight
         if not 0<=weight<=1:
             parser.error("Candidate blend must be in [0,1]")
@@ -269,10 +294,10 @@ def main(argv=None):
             label=f'{name} [NNUE prior {nnue_weight:g}]' if args.nnue_prior_weights is not None else name
             for ab_mode in args.ab_modes if args.ab_modes is not None else [args.ab_mode]:
                 mode_label=f'{label} [AB mode {ab_mode}]' if args.ab_modes is not None else label
-                candidates.append((mode_label,str(policy),str(value) if value else None,weight,policy_mode,nnue_weight,ab_mode))
+                candidates.append((mode_label,str(policy),str(value) if value else None,weight,policy_mode,nnue_weight,ab_mode,str(residual_path) if residual_path else None))
     atomic_json(args.output/"configuration.json",{"arguments":{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         'source_sha256':{name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            for name in ('research_matches.py','search.py','tactical.py','frozen_nnue.py','syzygy_support.py',
+            for name in ('research_matches.py','rm_residual.py','search.py','tactical.py','frozen_nnue.py','syzygy_support.py',
                          'network.py','validation.py','state.py','knowledge.py','ladder.py')},
         'conditions':[{'name':spec.name,'grammar':spec.text} for spec in specs],
         "checkpoint_hashes":hashes,"scope":"Frozen adaptive development screen; not promotion, Elo or final Core test"})
@@ -284,11 +309,12 @@ def main(argv=None):
         tasks=[]
         for pair in range(args.pairs):
             for spec_index,spec in enumerate(specs):
-                for name,policy,value,weight,policy_mode,nnue_weight,ab_mode in candidates:
+                for name,policy,value,weight,policy_mode,nnue_weight,ab_mode,residual_path in candidates:
                     for opponent in args.opponents:
                         tasks.append(({"policy":policy,"value":value,"weight":weight,
                             "parent":str(args.run/"initial.pt"),"opponent":opponent,"candidate":name,
                             "policy_mode":policy_mode,"parent_policy_mode":args.parent_policy_mode,
+                            'rm_residual':residual_path,
                             "ordinary_actor_context":args.ordinary_actor_context,"symmetric_seeds":args.symmetric_seeds,
                             "nnue":str(args.nnue) if args.nnue else None,"parent_nnue":str(args.parent_nnue) if args.parent_nnue else None,
                             "stockfish":str(args.stockfish) if args.stockfish else None,"stockfish_nodes":args.stockfish_nodes,

@@ -4,8 +4,8 @@ This work investigates the stopped December 1 foundation/RL experiment. It is
 an experimental audit and ablation harness, not a proven recipe for strong chess.
 The canonical Core dataset and old run outputs are preserved.
 
-**Current architecture decision:** use [v7 policy + frozen NNUE + RM-aware MCTS](CORE_POLICY_FROZEN_NNUE.md)
-for direct full-Core policy training. Pilot/progression gates do not block that
+**Current architecture decision:** use [v7 policy + frozen NNUE + learned RM residual](CORE_RM_RESIDUAL_TRAINING.md)
+with MCTS for direct full-Core training. Pilot/progression gates do not block that
 run. The experiments below remain the evidence record; choosing a full run does
 not change their outcomes or establish playing improvement in advance.
 

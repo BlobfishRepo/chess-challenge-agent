@@ -1,8 +1,9 @@
 """Full-Core self-play policy iteration with frozen NNUE; no pilot gates.
 
 The v7 supervised policy is the starting point. MCTS visit targets train the
-policy, with teacher replay and an initial-policy anchor. No value head or
-terminal-actor objective is optimized. Strength is measured separately.
+policy, with teacher replay and an initial-policy anchor. The legacy value head
+and terminal actor stay off. An optional independent zero-start RM residual
+learns constrained values. Strength is measured separately.
 """
 import argparse
 import json
@@ -27,6 +28,7 @@ def training_arguments(args):
         '--save-latest','--threads','2',
     ])
     if args.tablebase is not None:result.extend(('--tablebase',str(args.tablebase)))
+    if getattr(args,'rm_residual',False):result.append('--rm-residual')
     return result
 
 
@@ -41,6 +43,7 @@ def main(argv=None):
     parser.add_argument('--workers',type=int,default=8)
     parser.add_argument('--seed',type=int,default=2361200000)
     parser.add_argument('--plan-only',action='store_true')
+    parser.add_argument('--rm-residual',action='store_true',help='Train a zero-start RM value correction with legal-prefix counterfactual replay')
     args=parser.parse_args(argv)
     if not 1<=args.workers<=8:parser.error('workers must be between 1 and 8')
     for key in ('policy','corpus','nnue'):
@@ -50,7 +53,7 @@ def main(argv=None):
     if args.output.exists():parser.error('output must be a new directory')
     command=training_arguments(args)
     print(json.dumps({'recipe':'core-policy-frozen-nnue-v1','arguments':command,
-        'training':'Self-play MCTS policy iteration; frozen NNUE; no learned critic or terminal actor',
+        'training':'Self-play MCTS policy iteration; frozen NNUE; '+('zero-start RM residual with completed returns and TD/CRM' if args.rm_residual else 'no learned critic')+'; no terminal actor',
         'stopping':'Time/round budget, scheduler signal, or runtime/nonfinite error; no playing or teacher-loss gate'},indent=2),flush=True)
     if args.plan_only:return 0
     from chess_app.mcts.frozen_rl import main as train

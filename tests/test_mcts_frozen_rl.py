@@ -142,13 +142,22 @@ def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlab
             row['initial_fen']='7k/8/5KQ1/8/8/8/8/8 w - - 0 1'
             return row
         monkeypatch.setattr(module,'training_request',mate_request)
+    if policy_only:
+        original_request=module.training_request
+        def constrained_request(*args,**kwargs):
+            row=original_request(*args,**kwargs)
+            row['grammar']='CHALLENGE(FORBID(CASTLE(T)))'
+            if terminal_start:
+                row.update(grammar='CHALLENGE(FORBID(NOT(EQ(ACTOR(T),SELF))))',color=False,initial_fen=None)
+            return row
+        monkeypatch.setattr(module,'training_request',constrained_request)
     policy=tmp_path/'parent.pt';corpus=tmp_path/'teacher.npz';binary=tmp_path/'native-fixture'
     binary.write_bytes(b'fixture')
     model=with_value_blend(enable_learned_value(EngineKnowledgePolicyValueNet()),0.)
     save_checkpoint(policy,model)
     save_corpus(corpus,[sample(),sample()],['train','validation'],{'format':'knowledge-teacher-corpus-v1'})
     output=tmp_path/'online'
-    extra=(['--trainable','policy','--outcome-weight','0','--no-teacher-stop'] if policy_only else [])
+    extra=(['--trainable','policy','--outcome-weight','0','--no-teacher-stop','--rm-residual'] if policy_only else [])
     # A deliberately failing retention threshold must not stop the full recipe.
     import chess_app.mcts.pretrain as pretrain
     original_measure=pretrain.measure
@@ -165,7 +174,8 @@ def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlab
         '--rounds',str(rounds),'--checkpoint-every','25','--save-latest','--patience','1',*extra])==0
     summary=json.loads((output/'summary.json').read_text())
     assert summary['optimizer_updates']==rounds and summary['attempts']==rounds and summary['completed']==rounds*int(terminal_start)
-    assert summary['terminal_value_observations']==rounds*int(terminal_start and not policy_only) and summary['rl_verified'] is terminal_start
+    assert summary['terminal_value_observations']==rounds*int(terminal_start and not policy_only)
+    assert summary['rl_verified'] is (terminal_start or policy_only)
     assert summary['search_policy_rl_verified'] is terminal_start
     assert summary['terminal_label_positions']==rounds*int(terminal_start) and summary['search_policy_positions']==rounds
     assert summary['playing_strength_validated'] is False
@@ -181,3 +191,8 @@ def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlab
     assert sum(cell['attempts'] for cell in coverage['conditions'].values())==rounds
     assert sum(cell['completed'] for cell in coverage['conditions'].values())==rounds*int(terminal_start)
     if policy_only:assert summary['stop_reason']=='round_budget'
+    if policy_only:
+        assert summary['rm_optimizer_updates']==rounds and summary['rm_transition_rl_verified']
+        from chess_app.mcts.rm_residual import restore
+        assert restore((output/'rm-final.pt').read_bytes()).width==64
+        assert (output/'rm-latest.pt').exists() and (output/'rm-initial.pt').exists()

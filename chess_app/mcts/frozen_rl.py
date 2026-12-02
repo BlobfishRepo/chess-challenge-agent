@@ -68,6 +68,10 @@ def collect(task,deadline):
     model.value_neural_weight=0.
     policy=SparsePolicyEvaluator(model,None,0.,task['policy_mode'],True)
     value=FrozenNNUEEvaluator(policy,task['nnue'],task['nnue_scale'],**prior_options(task))
+    raw_value=value
+    if task.get('rm_snapshot') is not None:
+        from chess_app.mcts.rm_residual import RMResidualEvaluator,restore
+        value=RMResidualEvaluator(value,restore(task['rm_snapshot']))
     if task.get('tablebase'):
         from chess_app.mcts.syzygy_support import EndgameEvaluator
         value=EndgameEvaluator(value,task['tablebase'])
@@ -90,6 +94,13 @@ def collect(task,deadline):
     record.update(challenge=request.name,grammar=request.grammar,
         evaluator='frozen pretrained Stockfish18 big NNUE; own MCTS',
         endgame_tablebase=task.get('tablebase'),policy_snapshot=task['snapshot_sha256'])
+    if task.get('rm_snapshot') is not None:
+        from chess_app.mcts.rm_residual import training_data
+        from chess_app.rl.challenges import ChallengeSpec
+        rows,reports=training_data(record,raw_value,[ChallengeSpec(*s) for s in task['rm_specs']],
+            crm_rules=task['rm_crm_rules'],shaping_scale=task['rm_shaping_scale'])
+        record['rm_replay_reports']=reports
+        return canonical_samples(samples),record,rows
     return canonical_samples(samples),record
 
 
@@ -162,6 +173,14 @@ def fit(args):
     reference=deepcopy(model).eval()
     for p in reference.parameters():p.requires_grad_(False)
     configure_trainable(model,args.trainable)
+    rm_model=rm_target=rm_optimizer=None
+    rm_replay=[];rm_rng=random.Random(args.seed+3100000000)
+    if args.rm_residual:
+        from chess_app.mcts import rm_residual
+        rm_model=rm_residual.RMResidualNet().to(args.device)
+        rm_target=deepcopy(rm_model).eval()
+        for p in rm_target.parameters():p.requires_grad_(False)
+        rm_optimizer=torch.optim.AdamW(rm_model.parameters(),lr=args.rm_learning_rate,weight_decay=1e-4)
     teacher,validation,_=load_corpus(args.corpus)
     teacher,validation=canonical_samples(teacher),canonical_samples(validation)
     document,audit=scoped_dataset(load_datasets(['Core']),args.scope,audit=True)
@@ -170,23 +189,30 @@ def fit(args):
     atomic_json(args.output/'configuration.json',{'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         'input_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.policy,args.corpus,args.nnue,*([args.tablebase/'manifest.json'] if args.tablebase else [])]},
         'source_sha256':{name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            for name in ('frozen_rl.py','core_policy_training.py','search.py','frozen_nnue.py','network.py','train.py','outcome_actor.py')},
+            for name in ('frozen_rl.py','rm_residual.py','core_policy_training.py','search.py','frozen_nnue.py','network.py','train.py','outcome_actor.py')},
         'dataset':document,'opening_audit':audit,'terminal_rewards':'authoritative controller +/-1,0; cutoffs have no outcome label',
-        'objective':'MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE + policy_outcome_weight*fresh terminal mixture PPO',
+        'objective':'MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE + policy_outcome_weight*fresh terminal mixture PPO'+('; independent RM residual: MC MSE + 0.25*TD MSE in potential coordinates' if args.rm_residual else ''),
         'actor_protocol':'disabled' if not args.policy_outcome_weight else 'Conditional frozen MCTS proposal + neural mixture; recorded exact behavior probability; fresh completed games only; MCTS is not differentiated',
         'frozen_backbone':'Stockfish18 big NNUE; no gradients; static values only; outcome student not used in search',
+        'rm_residual':{'enabled':args.rm_residual,'parameterization':'tanh(atanh(raw NNUE)+zero-start RM delta); ordinary bypass',
+            'targets':'Actual completed-game MC returns; factual/counterfactual one-step TD with detached EMA bootstrap',
+            'crm':'Legal-prefix replay under other training grammars; no copied policy targets or source-game terminal labels',
+            'shaping':'gamma=1; terminal potential zero; V_shaped=V_task-Phi; search uses unshaped V_task'},
         'trainable_parameters':sum(p.numel() for p in model.parameters() if p.requires_grad),
+        'rm_trainable_parameters':sum(p.numel() for p in rm_model.parameters()) if rm_model is not None else 0,
         'total_parameters':sum(p.numel() for p in model.parameters()),
         'outcome_gradient_scope':'disabled' if not args.outcome_weight else 'auxiliary head only' if args.value_head_only_grad else 'all trainable policy/value parameters',
         'training_progression':'No playing-strength gates; teacher stopping disabled' if args.no_teacher_stop else 'No playing-strength gates; teacher retention stopping enabled',
         'scope':'Self-play policy iteration; playing results are measured separately and do not block training'})
     optimizer=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=args.learning_rate,weight_decay=1e-4)
     save_checkpoint(args.output/'initial.pt',model)
+    if rm_model is not None:rm_residual.save(args.output/'rm-initial.pt',rm_model)
     baseline=measure(model,validation,device=args.device)
     atomic_json(args.output/'baseline.json',baseline)
     replay=[];history=[];attempts=completed=observations=updates=0;stop_reason=None
     terminal_positions=policy_positions=policy_outcome_observations=active_policy_outcomes=actor_label_positions=0
     search_policy_observations=0
+    rm_updates=rm_mc_samples=rm_td_samples=rm_crm_samples=0
     coverage={}
     def save_coverage():
         atomic_json(args.output/'coverage.json',{'training_rules':[s.name for s in specs if s.text!='CHALLENGE()'],
@@ -203,12 +229,23 @@ def fit(args):
             'policy_outcome_rl_verified':active_policy_outcomes>0 and updates>0,
             'terminal_search_policy_observations':search_policy_observations,
             'search_policy_rl_verified':search_policy_observations>0 and updates>0,
+            'rm_residual_enabled':args.rm_residual,'rm_optimizer_updates':rm_updates,
+            'rm_residual_in_search':args.rm_residual,
+            'rm_mc_samples':rm_mc_samples,'rm_td_samples':rm_td_samples,'rm_crm_samples':rm_crm_samples,
+            'rm_transition_rl_verified':rm_updates>0 and rm_mc_samples+rm_td_samples>0,
             'frozen_backbone_weight':1.,'endgame_tablebase':str(args.tablebase) if args.tablebase else None,
-            'rl_verified':(search_policy_observations>0 or observations>0 or active_policy_outcomes>0) and updates>0,
+            'rl_verified':((search_policy_observations>0 or observations>0 or active_policy_outcomes>0) and updates>0) or (rm_updates>0 and rm_mc_samples+rm_td_samples>0),
             'playing_strength_validated':False,**extra})
     def checkpoint(path,iteration):
+        rm_hash=None
+        if rm_model is not None:
+            blob=rm_residual.snapshot(rm_model);rm_hash=hashlib.sha256(blob).hexdigest()
+            residual_path=path.with_name('rm-'+path.name)
+            with residual_path.open('xb') as stream:stream.write(blob)
+            if path.name.startswith('latest.pt.tmp-'):residual_path.replace(args.output/'rm-latest.pt')
         save_checkpoint(path,model,optimizer=optimizer,metadata={
             'frozen_nnue_sha256':helper_hash,'playing_strength_validated':False,
+            'rm_residual_sha256':rm_hash,
             'iteration':iteration,'attempts':attempts,'completed':completed,'optimizer_updates':updates,
             'resume_scope':'Weights/optimizer snapshot; not a complete replay/RNG resume state'})
     with RunBudget(args.seconds) as budget,GameCollector(args.workers) as collector, \
@@ -219,6 +256,7 @@ def fit(args):
             if budget.training_done:break
             snapshot=freeze_model(model)
             snapshot_hash=hashlib.sha256(snapshot).hexdigest()
+            rm_snapshot=rm_residual.snapshot(rm_model) if rm_model is not None else None
             progress('collecting_training_games',current_round=iteration)
             tasks=[]
             fresh_games=[]
@@ -226,10 +264,15 @@ def fit(args):
                 number=attempts+index
                 request=training_request(number,specs,args.seed,args.ordinary_fraction)
                 tasks.append(({'snapshot':snapshot,'snapshot_sha256':snapshot_hash,'request':request,
+                    'rm_snapshot':rm_snapshot,'rm_specs':[(s.name,s.text) for s in specs] if args.rm_residual else [],
+                    'rm_crm_rules':args.rm_crm_rules,'rm_shaping_scale':args.rm_shaping_scale,
                     **{key:getattr(args,key) for key in ('nnue_scale','policy_mode','variant','simulations','move_seconds','max_plies','game_seconds','exploration_plies','neural_exploration','c_puct','reuse_tree','solve_tree','minimax_weight','extend_checks','fpu_parent','fpu_reduction','ab_mode','ab_depth','ab_nodes','ab_every','ab_seconds','ab_weight')},
                     'nnue':str(args.nnue),'tablebase':str(args.tablebase) if args.tablebase else None,
                     'nnue_prior_weight':args.nnue_prior_weight,'nnue_prior_temperature':args.nnue_prior_temperature},budget.deadline))
-            for task_index,(samples,record) in collector.run_tasks(collect,tasks,budget=budget,label=f'Frozen NNUE self-play round {iteration}'):
+            for task_index,collected in collector.run_tasks(collect,tasks,budget=budget,label=f'Frozen NNUE self-play round {iteration}'):
+                samples,record=collected[:2]
+                if rm_model is not None and collected[2]:
+                    rm_replay.append(collected[2]);rm_replay=rm_replay[-args.replay_games:]
                 attempts+=1;completed+=record['outcome']=='completed'
                 request=tasks[task_index][0]['request']
                 key=request['name']+(' : white' if request['color'] else ' : black')
@@ -253,6 +296,12 @@ def fit(args):
                 anchor_weight=args.anchor_weight,outcome_weight=args.outcome_weight,
                 value_head_only_grad=args.value_head_only_grad,actor_games=fresh_games,
                 policy_outcome_weight=args.policy_outcome_weight,actor_clip=args.actor_clip)
+            if rm_model is not None:
+                rm_losses=rm_residual.update(rm_model,rm_target,rm_optimizer,rm_replay,rng=rm_rng,
+                    steps=args.updates_per_round,batch_size=args.batch_size,device=args.device)
+                losses.update(rm_losses)
+                rm_updates+=rm_losses['rm_updates'];rm_mc_samples+=rm_losses['rm_mc_samples']
+                rm_td_samples+=rm_losses['rm_td_samples'];rm_crm_samples+=rm_losses['rm_crm_samples']
             updates+=losses['updates'];observations+=losses['terminal_value_observations']
             search_policy_observations+=losses['terminal_search_policy_observations']
             policy_outcome_observations+=losses['terminal_policy_observations']
@@ -284,8 +333,11 @@ def fit(args):
     save_coverage()
     summary={'attempts':attempts,'completed':completed,'optimizer_updates':updates,
         'terminal_label_positions':terminal_positions,'search_policy_positions':policy_positions,
-        'terminal_value_observations':observations,'rl_verified':(search_policy_observations>0 or observations>0 or active_policy_outcomes>0) and updates>0,
+        'terminal_value_observations':observations,'rl_verified':((search_policy_observations>0 or observations>0 or active_policy_outcomes>0) and updates>0) or (rm_updates>0 and rm_mc_samples+rm_td_samples>0),
         'terminal_search_policy_observations':search_policy_observations,
+        'rm_residual_enabled':args.rm_residual,'rm_optimizer_updates':rm_updates,
+        'rm_mc_samples':rm_mc_samples,'rm_td_samples':rm_td_samples,'rm_crm_samples':rm_crm_samples,
+        'rm_transition_rl_verified':rm_updates>0 and rm_mc_samples+rm_td_samples>0,
         'search_policy_rl_verified':search_policy_observations>0 and updates>0,
         'terminal_policy_observations':policy_outcome_observations,
         'active_terminal_policy_observations':active_policy_outcomes,
@@ -312,6 +364,10 @@ def main(argv=None):
     p.add_argument('--no-teacher-stop',action='store_true',help='Record teacher regression without ending training')
     p.add_argument('--checkpoint-every',type=int,default=1)
     p.add_argument('--save-latest',action='store_true',help='Atomically refresh latest.pt in this new run after each round')
+    p.add_argument('--rm-residual',action='store_true')
+    p.add_argument('--rm-crm-rules',type=int,default=2)
+    p.add_argument('--rm-shaping-scale',type=float,default=.1)
+    p.add_argument('--rm-learning-rate',type=float,default=1e-4)
     p.add_argument('--value-head-only-grad',action='store_true')
     p.add_argument('--neural-exploration',type=float,default=0.)
     p.add_argument('--policy-outcome-weight',type=float,default=0.)
@@ -338,6 +394,8 @@ def main(argv=None):
             or not 0<args.actor_clip<1):p.error('Invalid terminal actor parameters')
     if args.policy_outcome_weight and not args.neural_exploration:p.error('Terminal actor updates require a positive neural exploration mixture')
     if args.trainable=='policy' and args.outcome_weight:p.error('Policy-only training requires --outcome-weight 0')
+    if args.rm_crm_rules<0 or not math.isfinite(args.rm_shaping_scale) or args.rm_shaping_scale<0 or not math.isfinite(args.rm_learning_rate) or args.rm_learning_rate<=0:
+        p.error('Invalid RM residual parameters')
     prior_options(vars(args))
     if not 0<=args.ordinary_fraction<1:p.error('ordinary-fraction must be in [0,1)')
     search_config(vars(args))

@@ -1,9 +1,9 @@
 # Reward-machine MCTS experiments
 
 For the selected architecture and direct full-Core training, use
-[policy training with frozen NNUE](../../docs/CORE_POLICY_FROZEN_NNUE.md).
-It keeps RM and MCTS, trains the policy through self-play search targets, and
-freezes NNUE and the unused critic. The older launchers below remain available.
+[policy and RM-residual training with frozen NNUE](../../docs/CORE_RM_RESIDUAL_TRAINING.md).
+It keeps RM and MCTS, trains the policy and a zero-start RM correction, and
+freezes NNUE and the unused legacy critic. The older launchers below remain available.
 
 For the matched, resumable **Core self-play RL** experiments (neural MCTS and
 alpha-beta-assisted neural MCTS), use the
