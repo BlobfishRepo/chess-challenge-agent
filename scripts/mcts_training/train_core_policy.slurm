@@ -14,9 +14,14 @@ POLICY="${CORE_POLICY:-$RESEARCH_ROOT/mcts-research-20261201-v7/results/mate_pol
 CORPUS="${CORE_TEACHER:-$RESEARCH_ROOT/mcts-research-20261201-v7/results/mate_policy/teacher.npz}"
 NNUE="${CORE_NNUE:-$RESEARCH_ROOT/mcts-research-20261201-v5/static-helper/src/stockfish}"
 RUN="${CORE_RUN:-$RESEARCH_ROOT/mcts-research-core-policy-${SLURM_JOB_ID}/online-core-policy}"
-"$PYTHON_BIN" -B -c 'import torch; assert torch.cuda.is_available(), "CUDA allocation required"; print(torch.__version__, torch.cuda.get_device_name(0))'
+export CORE_DEVICE="${CORE_DEVICE:-cuda}"
+if [[ -n "${CORE_PIPELINE_CONFIG:-}" ]]; then
+  "$PYTHON_BIN" -B -m chess_app.mcts_training.pipeline --config "$CORE_PIPELINE_CONFIG" check
+fi
+"$PYTHON_BIN" -B -c 'import os, torch; use_cuda = os.environ["CORE_DEVICE"] == "cuda"; assert not use_cuda or torch.cuda.is_available(), "CUDA allocation required"; print(torch.__version__, torch.cuda.get_device_name(0) if use_cuda else "CPU")'
 arguments=(--policy "$POLICY" --corpus "$CORPUS" --nnue "$NNUE" --output "$RUN"
-  --seconds "${CORE_SECONDS:-259200}" --workers "${CORE_WORKERS:-8}" --seed "${CORE_SEED:-2361200000}")
+  --seconds "${CORE_SECONDS:-259200}" --rounds "${CORE_ROUNDS:-100000}" --device "$CORE_DEVICE"
+  --workers "${CORE_WORKERS:-8}" --seed "${CORE_SEED:-2361200000}")
 if [[ -n "${CORE_TABLEBASE:-}" ]]; then arguments+=(--tablebase "$CORE_TABLEBASE"); fi
 if [[ "${CORE_RM_RESIDUAL:-1}" == 1 ]]; then arguments+=(--rm-residual); fi
 "$PYTHON_BIN" -B -m chess_app.mcts_training.core_policy_training "${arguments[@]}" &
@@ -42,6 +47,10 @@ if [[ "$status" == 0 ]]; then
     "$PYTHON_BIN" -B -m chess_app.mcts_training.research_matches "${common[@]}" --scope standard --pairs 8 --seed 2371200000 --output "$RUN/screen-standard"
     "$PYTHON_BIN" -B -m chess_app.mcts_training.research_matches "${common[@]}" --scope core --pairs 2 --seed 2381200000 --output "$RUN/screen-core"
   fi
-  "$PYTHON_BIN" -B -m chess_app.mcts_training.research_reporting --root "$RUN" --online --output "$RUN/figures"
+  if compgen -G "$RUN/iteration-*.json" > /dev/null || [[ -f "$RUN/screen-core/summary.json" ]]; then
+    "$PYTHON_BIN" -B -m chess_app.mcts_training.research_reporting --root "$RUN" --online --output "$RUN/figures"
+  else
+    echo "No completed iterations or playing screens to plot; saved run files remain available."
+  fi
 fi
 exit "$status"
