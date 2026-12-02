@@ -1,5 +1,13 @@
 # Frozen NNUE research runs
 
+**Current full run:** job **1545194**, source `853bccf`, snapshot v29,
+`online-core-rm-policy`. It trains the policy and a zero-start RM residual over
+frozen NNUE, with eight workers, 256 simulations and 72 training hours. No
+playing-strength gates block training. Job 1545101 was stopped cleanly first.
+Audit 1545136 completed with 134 Core and 59 ordinary labelled games. Read
+[the architecture, calibration results and exact live commands](CORE_RM_RESIDUAL_TRAINING.md).
+The new dashboard uses port 8780 on ilab1; the local tunnel uses 18780.
+
 The current experimental path uses our neural policy, MCTS and reward-machine
 controller with a frozen, pretrained Stockfish 18 big NNUE board evaluator.
 The helper's Stockfish search entry points are disabled. The hybrid uses our

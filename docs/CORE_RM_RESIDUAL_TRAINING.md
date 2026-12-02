@@ -124,3 +124,27 @@ Record rule satisfaction separately from challenge wins, RM failures and cutoffs
 Unresolved games remain unresolved. A challenge win rate is not a conversion
 rate from a proved winning position. Ordinary chess is a separate retention
 check. Stockfish is not the constrained-task scoreboard; no ladder is scheduled.
+
+## Current remote run
+
+Job **1545194** was submitted from immutable source `853bccf` in
+`artifacts/mcts/mcts-research-20261201-v29/source`; its initial allocation is
+on `rlab3`. The output is `.../v29/online-core-rm-policy` (the full directory
+name is `mcts-research-20261201-v29`). A live read-only dashboard runs on
+`ilab1.cs.rutgers.edu:8780`, with both self-play policy and RM residual curves.
+
+Remote terminal output:
+
+```bash
+cd ~/chess-challenge-agent
+tail -F artifacts/mcts/mcts-research-20261201-v29/logs/core-rm-policy-1545194.log
+```
+
+Local PowerShell tunnel (keep it open):
+
+```powershell
+ssh -N -o ExitOnForwardFailure=yes -L 18780:127.0.0.1:8780 jb2154@ilab1.cs.rutgers.edu
+```
+
+Open http://localhost:18780. The server performs training and subsequent
+measurements independently; continuous chat polling is unnecessary.
