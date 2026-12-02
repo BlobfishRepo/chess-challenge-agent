@@ -1,0 +1,25 @@
+{
+  "schema": "core-mcts-pipeline-v1",
+  "project_root": "../..",
+  "inputs": {
+    "policy": "training_assets/v7/policy.pt",
+    "corpus": "training_assets/v7/teacher.npz",
+    "nnue": "training_assets/nnue/src/stockfish"
+  },
+  "output_root": "artifacts/mcts",
+  "training": {
+    "seconds": 259200,
+    "rounds": 100000,
+    "workers": 8,
+    "device": "cuda",
+    "seed": 2361200000,
+    "rm_residual": true
+  },
+  "evaluate": true,
+  "slurm": {
+    "account": "root",
+    "partition": "unlimited",
+    "time": "3-03:00:00",
+    "memory": "32G"
+  }
+}

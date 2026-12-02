@@ -2,6 +2,8 @@
 
 Use the [training index](../../docs/MCTS_TRAINING.md) and
 [current recipe](../../docs/mcts_training/TRAINING.md).
+For a fresh machine, use the [partner quickstart](../../docs/mcts_training/PARTNER_QUICKSTART.md)
+and `python -B -m chess_app.mcts_training.pipeline --help`.
 
 This package isolates the training branch's behavior from `chess_app.mcts`,
 which stays identical to main. Its selected entry points are:

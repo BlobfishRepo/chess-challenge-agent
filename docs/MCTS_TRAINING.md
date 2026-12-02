@@ -6,7 +6,10 @@ chess bypasses the residual. Actual controller terminals remain authoritative.
 Training improvement is measured separately; this is not a proven strong-chess
 recipe.
 
-Start with the [training guide](mcts_training/TRAINING.md), then use the
+For an independent setup, start with the [partner quickstart](mcts_training/PARTNER_QUICKSTART.md).
+It provides one configuration and check/run/submit/dashboard commands.
+
+For architecture details, read the [training guide](mcts_training/TRAINING.md), then use the
 [remote run index](mcts_training/REMOTE_RUNS.md) for the existing allocation and
 dashboard. The [frozen-value baseline](mcts_training/BASELINE.md) describes the
 control without the RM residual.
