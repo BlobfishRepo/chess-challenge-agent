@@ -423,6 +423,8 @@ def import_paraphrases(batch, export, response, *, snapshot=None):
                 rejected.append({"example_id": eid, "reason": "duplicate or near duplicate"}); continue
             existing.append(norm); row = dict(src, text=text, text_sha256=text_hash(text), generation_method="llm_paraphrase",
                                                parent_example_id=eid, review_status="needs_review", human_reviewed=False)
+            if src.get("generator_version") == "expanded-profiles-v1":
+                row["new_semantic_target"] = False
             row["example_id"] = "det:" + text_hash(eid + "|" + text)[:24]; accepted.append(row)
     return {"schema": "deterministic-batch-v1", "examples": accepted,
             "report": {"accepted": len(accepted), "pending_review": len(accepted), "rejected": rejected,
@@ -436,12 +438,17 @@ def registry_rows(batch):
     rows = []
     for source in batch["examples"]:
         validation = {"level": "structural"}
-        if source.get("generator_version") == "generic-core-profiles-v1":
+        if source.get("generator_version") in {"generic-core-profiles-v1", "expanded-profiles-v1"}:
             from chess_app.nlp.deterministic_profiles import behavioral_checks
 
             if not source.get("registry_eligible"):
                 raise ValueError("An NLP-only profile target cannot be ingested into the registry")
-            evidence = behavioral_checks(validate_challenge(parse_challenge(source["grammar"])))
+            ast = validate_challenge(parse_challenge(source["grammar"]))
+            if source["generator_version"] == "expanded-profiles-v1":
+                from chess_app.nlp.expanded_profiles import expanded_cases
+                evidence = behavioral_checks(ast, expanded_cases)
+            else:
+                evidence = behavioral_checks(ast)
             if evidence != source.get("behavioral_fixtures"):
                 raise ValueError("Profile fixture evidence failed verification")
             validation = {"level": "evaluator_fixture", "profile_fixture_count": len(evidence)}

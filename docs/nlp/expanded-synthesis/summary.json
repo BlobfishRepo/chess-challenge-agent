@@ -1,0 +1,655 @@
+{
+  "batch_sha256": "b32d32952633c536a8f7f8fba789a9a4d39f3cae550c073b12a2bbf3526e5a3c",
+  "config": {
+    "contrast_quotas": {
+      "actor": 1,
+      "board": 1,
+      "capture_pair": 1,
+      "comparison": 1,
+      "deadline": 1,
+      "displacement": 1,
+      "endpoint": 1,
+      "logic": 1,
+      "motion": 1,
+      "move_group": 1,
+      "occupancy": 1,
+      "piece_role": 1,
+      "polarity": 1,
+      "prior_actor": 1
+    },
+    "target_quotas": {
+      "actor": 9,
+      "board": 8,
+      "both_achievement": 2,
+      "capture_pair": 4,
+      "comparison": 6,
+      "conditional_response": 2,
+      "cumulative_count": 2,
+      "deadline": 6,
+      "displacement": 4,
+      "endpoint": 8,
+      "history_periodic": 2,
+      "logic": 4,
+      "motion": 5,
+      "move_group": 4,
+      "occupancy": 4,
+      "opening_objective": 2,
+      "ordered_milestone": 2,
+      "piece_role": 6,
+      "polarity": 5,
+      "prerequisite": 2,
+      "prior_actor": 4,
+      "quantified_board": 3,
+      "recurring_block": 2,
+      "terminal_comparison": 2,
+      "triggered_deadline": 2
+    },
+    "tiers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "wordings": 2
+  },
+  "contrast_families": [
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        },
+        {
+          "distinguishing_trace": 2,
+          "members": [
+            0,
+            2
+          ]
+        },
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            1,
+            2
+          ]
+        }
+      ],
+      "dimension": "actor",
+      "family_id": "contrast:8a80692bc330d03afaf79568",
+      "members": [
+        "det:32f0a740289531c817b25052",
+        "det:5ef333e0ad1f984a739a46c6",
+        "det:ae08d45039862f417d8cdc53"
+      ],
+      "shared": {
+        "event": "MOVE",
+        "piece": "ROOK",
+        "rule": "FORBID"
+      },
+      "variants": [
+        {
+          "actor": "SELF"
+        },
+        {
+          "actor": "OPP"
+        },
+        {
+          "actor": "BOTH"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        },
+        {
+          "distinguishing_trace": 2,
+          "members": [
+            0,
+            2
+          ]
+        },
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            3
+          ]
+        },
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            1,
+            2
+          ]
+        },
+        {
+          "distinguishing_trace": 2,
+          "members": [
+            1,
+            3
+          ]
+        },
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            2,
+            3
+          ]
+        }
+      ],
+      "dimension": "board",
+      "family_id": "contrast:58538ba1bcdadce479d3c9f7",
+      "members": [
+        "det:ad835ceaef6c5f57f72875b3",
+        "det:4be9fcb53d2edc580e804a42",
+        "det:92b917c7c563ce478a4a909a",
+        "det:1a6dd9efec107d90a1dbe4fc"
+      ],
+      "shared": {
+        "actor": "SELF",
+        "piece": "ROOK",
+        "rule": "AT_END"
+      },
+      "variants": [
+        {
+          "quantifier": "EXISTS",
+          "state": "attacked"
+        },
+        {
+          "quantifier": "EXISTS",
+          "state": "defended"
+        },
+        {
+          "quantifier": "FORALL",
+          "state": "attacked"
+        },
+        {
+          "quantifier": "FORALL",
+          "state": "defended"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "capture_pair",
+      "family_id": "contrast:d81f4335e6d494225e03220e",
+      "members": [
+        "det:776ea9318868c84eff0add1a",
+        "det:bc9eff3560edc48c58f5ff6c"
+      ],
+      "shared": {
+        "actor": "SELF",
+        "piece": "PAWN"
+      },
+      "variants": [
+        {
+          "captured": "PAWN"
+        },
+        {
+          "captured": "KNIGHT"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 2,
+          "members": [
+            0,
+            1
+          ]
+        },
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            2
+          ]
+        },
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            1,
+            2
+          ]
+        }
+      ],
+      "dimension": "comparison",
+      "family_id": "contrast:c26d0476855cf73b4d7d8a84",
+      "members": [
+        "det:af50f13ce96444e703df01ec",
+        "det:1e9ac80f8f8a9352e647f751",
+        "det:f460d7050805ae4ac29c0dac"
+      ],
+      "shared": {
+        "actor": "BOTH",
+        "event": "MOVE",
+        "n": 2,
+        "rule": "AT_END"
+      },
+      "variants": [
+        {
+          "operator": "EQ"
+        },
+        {
+          "operator": "GTE"
+        },
+        {
+          "operator": "LTE"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 1,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "deadline",
+      "family_id": "contrast:09f198b9fe019765529da499",
+      "members": [
+        "det:caf9c69e05aba6583a2c0698",
+        "det:cf607db2cfd5fedd23f9af72"
+      ],
+      "shared": {
+        "actor": "BOTH",
+        "n": 8,
+        "piece": "BISHOP"
+      },
+      "variants": [
+        {
+          "rule": "WITHIN"
+        },
+        {
+          "rule": "WITHIN_AFTER"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "displacement",
+      "family_id": "contrast:2ecb4da31b28019c3336069b",
+      "members": [
+        "det:3758d10f4172c3eb5415c6b4",
+        "det:bc66bbd94c5692e8b014943e"
+      ],
+      "shared": {
+        "actor": "SELF"
+      },
+      "variants": [
+        {
+          "location": [
+            "DELTA_FILE",
+            3
+          ]
+        },
+        {
+          "location": [
+            "DELTA_FILE",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "endpoint",
+      "family_id": "contrast:74e6952bb9dba68e36d59622",
+      "members": [
+        "det:e6964f36d7ff11d367d397a4",
+        "det:2c5737741505d29309f24e00"
+      ],
+      "shared": {
+        "actor": "BOTH",
+        "location": [
+          "COLOR",
+          "DARK"
+        ]
+      },
+      "variants": [
+        {
+          "endpoint": "FROM"
+        },
+        {
+          "endpoint": "TO"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 2,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "logic",
+      "family_id": "contrast:92e76d2cd7dacbd63f4e70bd",
+      "members": [
+        "det:6be7eeaa98f2f7577c2011b8",
+        "det:432cefaccf33acc97cc6fd4b"
+      ],
+      "shared": {
+        "actor": "BOTH",
+        "piece": "ROOK"
+      },
+      "variants": [
+        {
+          "operator": "AND"
+        },
+        {
+          "operator": "OR"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "motion",
+      "family_id": "contrast:653d9094525ec2a9ea978c4c",
+      "members": [
+        "det:bfcb803ac1792f3111ff2446",
+        "det:e2afa8a6ce6e33fb3c7bb338"
+      ],
+      "shared": {
+        "actor": "BOTH"
+      },
+      "variants": [
+        {
+          "mode": "higher-file"
+        },
+        {
+          "mode": "lower-file"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "move_group",
+      "family_id": "contrast:b16f13264343e6b8a7711666",
+      "members": [
+        "det:f1ab1c1fae84ba9345fe587a",
+        "det:f0e55cc081e69af4433e719e"
+      ],
+      "shared": {
+        "actor": "SELF",
+        "rule": "FORBID"
+      },
+      "variants": [
+        {
+          "group": "MINOR"
+        },
+        {
+          "group": "MAJOR"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "occupancy",
+      "family_id": "contrast:3d606f3a5574451a0b19dcbe",
+      "members": [
+        "det:b1746f4329c2d1e7c938a849",
+        "det:c0fbed208a4c5991f5ef9a03"
+      ],
+      "shared": {
+        "actor": "SELF",
+        "rule": "AT_END"
+      },
+      "variants": [
+        {
+          "square": "d4"
+        },
+        {
+          "square": "e5"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "piece_role",
+      "family_id": "contrast:076c56f0a23a6d56d1a6015c",
+      "members": [
+        "det:ab06746e6779e1c77f3b4c58",
+        "det:b960b46b9df2c80b391c3e5a"
+      ],
+      "shared": {
+        "actor": "OPP",
+        "piece": "QUEEN"
+      },
+      "variants": [
+        {
+          "role": "mover"
+        },
+        {
+          "role": "captured"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "polarity",
+      "family_id": "contrast:8cf7472c98d001baca67e0ec",
+      "members": [
+        "det:62033d4b721f6f984ae14772",
+        "det:b824c135c853cd1d1896dddb"
+      ],
+      "shared": {
+        "actor": "BOTH",
+        "event": "EN_PASSANT"
+      },
+      "variants": [
+        {
+          "rule": "ACHIEVE"
+        },
+        {
+          "rule": "FORBID"
+        }
+      ]
+    },
+    {
+      "behavior": [
+        {
+          "distinguishing_trace": 0,
+          "members": [
+            0,
+            1
+          ]
+        }
+      ],
+      "dimension": "prior_actor",
+      "family_id": "contrast:284346967b0eda577a639572",
+      "members": [
+        "det:2879a62053a9db81320f4558",
+        "det:029cd94a0b6c047de3f46be4"
+      ],
+      "shared": {
+        "projection": "FILE"
+      },
+      "variants": [
+        {
+          "previous_actor": "SELF"
+        },
+        {
+          "previous_actor": "OPP"
+        }
+      ]
+    }
+  ],
+  "contrast_wordings": 62,
+  "families": 14,
+  "generator_version": "expanded-profiles-v1",
+  "grid_capacity_before_filtering": {
+    "actor": 96,
+    "board": 64,
+    "both_achievement": 6,
+    "capture_pair": 36,
+    "comparison": 81,
+    "deadline": 108,
+    "displacement": 24,
+    "endpoint": 132,
+    "logic": 36,
+    "motion": 21,
+    "move_group": 12,
+    "occupancy": 8,
+    "piece_role": 30,
+    "polarity": 31,
+    "prior_actor": 4
+  },
+  "gross_attempts": {
+    "actor": 15,
+    "board": 8,
+    "both_achievement": 2,
+    "capture_pair": 4,
+    "comparison": 6,
+    "conditional_response": 6,
+    "cumulative_count": 3,
+    "deadline": 6,
+    "displacement": 4,
+    "endpoint": 10,
+    "history_periodic": 6,
+    "logic": 4,
+    "motion": 7,
+    "move_group": 6,
+    "occupancy": 4,
+    "opening_objective": 3,
+    "ordered_milestone": 4,
+    "piece_role": 8,
+    "polarity": 18,
+    "prerequisite": 4,
+    "prior_actor": 4,
+    "quantified_board": 5,
+    "recurring_block": 2,
+    "terminal_comparison": 2,
+    "triggered_deadline": 9
+  },
+  "holdouts": {
+    "DS000008:test": 10,
+    "DS000008:train": 50,
+    "DS000008:validation": 10,
+    "DS000009:validation": 67
+  },
+  "largest_family_component_targets": 4,
+  "net_targets": {
+    "actor": 9,
+    "board": 8,
+    "both_achievement": 2,
+    "capture_pair": 4,
+    "comparison": 6,
+    "conditional_response": 2,
+    "cumulative_count": 2,
+    "deadline": 6,
+    "displacement": 4,
+    "endpoint": 8,
+    "history_periodic": 2,
+    "logic": 4,
+    "motion": 5,
+    "move_group": 4,
+    "occupancy": 4,
+    "opening_objective": 2,
+    "ordered_milestone": 2,
+    "piece_role": 6,
+    "polarity": 5,
+    "prerequisite": 2,
+    "prior_actor": 4,
+    "quantified_board": 3,
+    "recurring_block": 2,
+    "terminal_comparison": 2,
+    "triggered_deadline": 2
+  },
+  "nlp_only_wordings": 0,
+  "rejections": {
+    "active evaluation overlap": 5,
+    "contrast lacks a distinguishing local trace": 4,
+    "duplicate normalized wording": 22,
+    "existing normalized grammar": 10
+  },
+  "run_id": "expanded-preview-v1",
+  "seed": 2026,
+  "targets_by_tier": {
+    "1": 35,
+    "2": 14,
+    "3": 43,
+    "4": 8
+  },
+  "unique_targets": 100,
+  "wordings": 175
+}

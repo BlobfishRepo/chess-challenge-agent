@@ -77,8 +77,8 @@ def main(argv: list[str] | None = None) -> int:
     generate_cmd.add_argument("--per-family", type=int, default=100); generate_cmd.add_argument("--per-source", type=int, default=10)
     generate_cmd.add_argument("--per-grammar", type=int, default=1); generate_cmd.add_argument("--variants", action="store_true")
     generate_cmd.add_argument("--compose", action="store_true"); generate_cmd.add_argument("--output", type=Path)
-    generate_cmd.add_argument("--profile-plan", choices=("generic-core",),
-                              help="Use the fixed Generic Core family and compound allocation")
+    generate_cmd.add_argument("--profile-plan", choices=("generic-core", "expanded"))
+    generate_cmd.add_argument("--profile-config", type=Path, help="Expanded profile tier and quota configuration")
     generate_cmd.add_argument("--profile-inventory", type=Path)
     generate_cmd.add_argument("--profile-tokenizer", type=Path)
     generate_cmd.add_argument("--profile-run-id")
@@ -143,10 +143,19 @@ def main(argv: list[str] | None = None) -> int:
                     native = Tokenizer.from_file(tokenizer)
                     aware = Tokenizer.from_file(tokenizer)
                     add_grammar_tokens(aware)
-                    result, rejected = generate_generic_core(
-                        snapshot, read_json(_path(args.profile_inventory)), native, aware,
-                        seed=args.seed, run_id=args.profile_run_id)
-                    result["rejected"] = rejected
+                    inventory = read_json(_path(args.profile_inventory))
+                    if args.profile_plan == "expanded":
+                        from chess_app.nlp.expanded_profiles import generate_expanded
+                        if args.profile_config is None:
+                            raise ValueError("Expanded profiles require --profile-config")
+                        result = generate_expanded(
+                            snapshot, inventory, native, aware, seed=args.seed, run_id=args.profile_run_id,
+                            config=read_json(_path(args.profile_config)))
+                    else:
+                        result, rejected = generate_generic_core(
+                            snapshot, inventory, native, aware,
+                            seed=args.seed, run_id=args.profile_run_id)
+                        result["rejected"] = rejected
                 else:
                     result = generate(snapshot, count=args.count, seed=args.seed, families=tuple(args.families.split(",")),
                                       scopes=tuple(args.scopes.split(",")), per_family=args.per_family, per_source=args.per_source,

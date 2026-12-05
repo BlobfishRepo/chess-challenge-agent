@@ -511,10 +511,10 @@ def fixture_cases(rule):
     raise ValueError(f"unsupported fixture: {kind}")
 
 
-def behavioral_checks(ast):
+def behavioral_checks(ast, cases=fixture_cases):
     evidence = []
     for index, rule in enumerate(ast.rules):
-        for label, trace, finish, expected in fixture_cases(rule):
+        for label, trace, finish, expected in cases(rule):
             single = compile_reward_machines(Challenge((rule,)))
             joint = compile_reward_machines(ast)
             for event in trace:

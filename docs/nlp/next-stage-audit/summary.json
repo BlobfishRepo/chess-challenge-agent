@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "selected_run": "generic-core-base-native-30ep-20261205",
+  "selected_epoch": 15,
+  "populations": {
+    "generic_core_train": 599,
+    "generic_core_validation": 67,
+    "core_nlp_validation": 60
+  },
+  "accuracy": {
+    "generic_core_validation": {
+      "correct": 27,
+      "total": 67,
+      "rate": 0.40298507462686567
+    },
+    "core_nlp_validation": {
+      "correct": 9,
+      "total": 60,
+      "rate": 0.15
+    }
+  },
+  "errors": {
+    "category_occurrences": {
+      "incorrect composition of otherwise correct predicates": 78,
+      "incorrect logical operator or negation": 48,
+      "incorrect actor or bilateral scope": 45,
+      "incorrect numerical constant or square": 33,
+      "extraneous requirements": 29,
+      "incorrect moving or captured piece type": 28,
+      "incorrect square, file, rank or geometric relationship": 28,
+      "missing requirements": 27,
+      "incorrect event or board-state predicate": 23,
+      "incorrect top-level rule": 23,
+      "incorrect quantifier or variable binding": 17,
+      "incorrect temporal relationship or deadline": 15,
+      "incorrect piece type or group": 12,
+      "incorrect history reference": 9,
+      "potentially equivalent alternative grammar": 2,
+      "invalid or incomplete output": 2
+    },
+    "primary_categories": {
+      "incorrect actor or bilateral scope": 45,
+      "incorrect moving or captured piece type": 11,
+      "incorrect composition of otherwise correct predicates": 9,
+      "incorrect numerical constant or square": 8,
+      "incorrect event or board-state predicate": 6,
+      "incorrect top-level rule": 4,
+      "incorrect logical operator or negation": 3,
+      "incorrect piece type or group": 2,
+      "invalid or incomplete output": 2,
+      "incorrect square, file, rank or geometric relationship": 1
+    },
+    "by_dataset": {
+      "DS000009": {
+        "incorrect composition of otherwise correct predicates": 34,
+        "incorrect logical operator or negation": 21,
+        "incorrect moving or captured piece type": 16,
+        "incorrect actor or bilateral scope": 15,
+        "extraneous requirements": 13,
+        "missing requirements": 12,
+        "incorrect top-level rule": 10,
+        "incorrect event or board-state predicate": 9,
+        "incorrect square, file, rank or geometric relationship": 6,
+        "incorrect temporal relationship or deadline": 5,
+        "incorrect numerical constant or square": 5,
+        "incorrect piece type or group": 2,
+        "incorrect history reference": 2,
+        "incorrect quantifier or variable binding": 2,
+        "potentially equivalent alternative grammar": 1
+      },
+      "core-nlp": {
+        "incorrect composition of otherwise correct predicates": 44,
+        "incorrect actor or bilateral scope": 30,
+        "incorrect numerical constant or square": 28,
+        "incorrect logical operator or negation": 27,
+        "incorrect square, file, rank or geometric relationship": 22,
+        "extraneous requirements": 16,
+        "incorrect quantifier or variable binding": 15,
+        "missing requirements": 15,
+        "incorrect event or board-state predicate": 14,
+        "incorrect top-level rule": 13,
+        "incorrect moving or captured piece type": 12,
+        "incorrect temporal relationship or deadline": 10,
+        "incorrect piece type or group": 10,
+        "incorrect history reference": 7,
+        "invalid or incomplete output": 2,
+        "potentially equivalent alternative grammar": 1
+      }
+    }
+  },
+  "accuracy_by_complexity": {
+    "DS000009:compositional": {
+      "correct": 7,
+      "total": 29,
+      "rate": 0.2413793103448276
+    },
+    "DS000009:fundamental": {
+      "correct": 15,
+      "total": 28,
+      "rate": 0.5357142857142857
+    },
+    "DS000009:quantified": {
+      "correct": 0,
+      "total": 2,
+      "rate": 0.0
+    },
+    "DS000009:temporal": {
+      "correct": 5,
+      "total": 8,
+      "rate": 0.625
+    },
+    "core-nlp:compositional": {
+      "correct": 1,
+      "total": 9,
+      "rate": 0.1111111111111111
+    },
+    "core-nlp:compound": {
+      "correct": 0,
+      "total": 4,
+      "rate": 0.0
+    },
+    "core-nlp:fundamental": {
+      "correct": 2,
+      "total": 9,
+      "rate": 0.2222222222222222
+    },
+    "core-nlp:quantified": {
+      "correct": 0,
+      "total": 14,
+      "rate": 0.0
+    },
+    "core-nlp:temporal": {
+      "correct": 6,
+      "total": 24,
+      "rate": 0.25
+    }
+  },
+  "cross_run_recurrence": {
+    "generic-core-base-grammar-fixed-30ep-20261205": {
+      "best_epoch": 25,
+      "overlap": 127,
+      "same_exact_outcome": 110,
+      "failed_in_both": 88
+    },
+    "generic-core-base-native-30ep-20261205": {
+      "best_epoch": 15,
+      "overlap": 127,
+      "same_exact_outcome": 127,
+      "failed_in_both": 91
+    },
+    "generic-core-small-grammar-eval5-20261205": {
+      "best_epoch": 10,
+      "overlap": 127,
+      "same_exact_outcome": 91,
+      "failed_in_both": 91
+    },
+    "generic-core-small-grammar-fixed-20261205": {
+      "best_epoch": 10,
+      "overlap": 127,
+      "same_exact_outcome": 100,
+      "failed_in_both": 89
+    },
+    "generic-core-small-native-20261204": {
+      "best_epoch": 10,
+      "overlap": 127,
+      "same_exact_outcome": 106,
+      "failed_in_both": 86
+    }
+  },
+  "method_notes": [
+    "Error labels are deterministic structural heuristics and were manually spot-checked; they are multi-label.",
+    "Structural similarity is Jaccard similarity over grammar lexical tokens; lexical similarity is word-set Jaccard.",
+    "Complexity classes are mutually exclusive precedence labels: temporal, quantified, compound, fundamental, compositional."
+  ]
+}

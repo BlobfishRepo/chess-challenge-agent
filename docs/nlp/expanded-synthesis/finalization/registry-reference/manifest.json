@@ -1,0 +1,39 @@
+{
+  "pipeline_version": 2,
+  "grammar_version": "1.1.0",
+  "artifact": "registry_dataset_reference_v1",
+  "dataset_id": "DS000010",
+  "collection_kind": "training_release",
+  "name": "Expanded Synthesis",
+  "description": "Expanded chess challenge translation with family-disjoint validation.",
+  "purpose": "expanded_synthesis_nlp",
+  "tags": [
+    "nlp",
+    "expanded-synthesis"
+  ],
+  "registry_manifest_hash": "2f31c7cd00d6595152515754310184a8a442c368edbfc60c28c8cb3cef5657b5",
+  "split_strategy": "grouped_by_root_and_grammar",
+  "splits": {
+    "train": {
+      "count": 1030,
+      "legacy_compatibility_count": 0,
+      "status_counts": {
+        "translated": 1030
+      }
+    },
+    "validation": {
+      "count": 114,
+      "legacy_compatibility_count": 0,
+      "status_counts": {
+        "translated": 114
+      }
+    },
+    "test": {
+      "count": 0,
+      "legacy_compatibility_count": 0,
+      "status_counts": {}
+    }
+  },
+  "storage": "ID membership in data/registry/datasets.jsonl; rows resolved in memory",
+  "registry_path": "data/registry"
+}

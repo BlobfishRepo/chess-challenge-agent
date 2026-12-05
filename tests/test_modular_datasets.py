@@ -207,6 +207,22 @@ def test_retired_release_only_protects_when_explicitly_selected(tmp_path):
         list(registry_holdout_rows(snapshot, ["DS000001:test"]))
 
 
+def test_active_training_release_can_protect_only_its_validation():
+    from chess_app.nlp.composition import registry_holdout_rows
+
+    snapshot = _approved_snapshot()
+    release = create_dataset_release(snapshot, seed=1, split_mode="train_validation",
+                                     purpose="expanded_synthesis_nlp")
+    release["generation_config"]["nlp_holdout"] = True
+    snapshot.datasets.append(release)
+    protected = dict(registry_holdout_rows(snapshot))
+    validation_ids = {row["example_id"] for row in release["examples"] if row["split"] == "validation"}
+    assert set(protected) == {release["dataset_id"] + ":validation"}
+    assert {row["example_id"] for row in next(iter(protected.values()))} == validation_ids
+    release["status"] = "retired"
+    assert list(registry_holdout_rows(snapshot)) == []
+
+
 def test_prepared_composition_checks_active_holdouts_before_combining(tmp_path, monkeypatch):
     from chess_app.nlp import composition
     from chess_app.registry.releases import _training_row

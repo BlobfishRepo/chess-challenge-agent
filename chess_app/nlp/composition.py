@@ -159,7 +159,9 @@ def registry_holdout_rows(snapshot, specifications=()):
     if CORE_ID in datasets or any(row.get("purpose") == GENERIC_CORE_PURPOSE for row in datasets.values()):
         specs.extend((f"{CORE_ID}:validation", f"{CORE_ID}:test", f"{CORE_ID}:train"))
     specs.extend(f"{dataset_id}:validation" for dataset_id, dataset in datasets.items()
-                 if dataset.get("purpose") == GENERIC_CORE_PURPOSE
+                 if (dataset.get("purpose") == GENERIC_CORE_PURPOSE
+                     or (dataset.get("collection_kind") == "training_release"
+                         and (dataset.get("generation_config") or {}).get("nlp_holdout") is True))
                  and dataset.get("status") not in {"retired", "superseded", "archived"})
     specs.extend(dataset_id for dataset_id, dataset in datasets.items()
                  if dataset.get("collection_kind") == "evaluation_collection"

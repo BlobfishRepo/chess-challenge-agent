@@ -1,0 +1,78 @@
+{
+  "combined": {
+    "test": 0,
+    "train": 1629,
+    "validation": 241
+  },
+  "dataset_id": "DS000010",
+  "decisions": {
+    "accepted": 279,
+    "corrected": 29,
+    "duplicate": 101,
+    "semantic_rejection": 23
+  },
+  "examples": 1144,
+  "name": "Expanded Synthesis",
+  "published": true,
+  "verification": {
+    "split_replay": "identical",
+    "prepared_reference_verified": true,
+    "tokenized_training_rows": 1629,
+    "tokenized_validation_rows": 241,
+    "optimizer_updates": 0,
+    "regression_tests_passed": 117,
+    "regression_tests_failed": 0,
+    "regression_tests_skipped": 0
+  },
+  "registry_integrity": {
+    "counts": {
+      "annotation_reviews": 140,
+      "annotations": 2204,
+      "artifacts": 10,
+      "challenges": 1720,
+      "datasets": 10,
+      "derived_challenges": 23,
+      "root_challenges": 1697,
+      "runs": 2,
+      "text_variants": 3298,
+      "training_examples": 2206
+    },
+    "errors": [],
+    "valid": true,
+    "warnings": [
+      "exact duplicate text variants: TV000137, TV001408",
+      "AN000128: legacy grammar is not executable: expected ')', found 'end of input' at position 317"
+    ]
+  },
+  "source_sha256": "dd471232262ea2186295c3036ac29fe902803f205782363c169298a66bdd460f",
+  "splits": {
+    "test": {
+      "examples": 0,
+      "families": 0,
+      "targets": 0,
+      "tiers": {}
+    },
+    "train": {
+      "examples": 1030,
+      "families": 95,
+      "targets": 416,
+      "tiers": {
+        "1": 483,
+        "2": 253,
+        "3": 227,
+        "4": 67
+      }
+    },
+    "validation": {
+      "examples": 114,
+      "families": 6,
+      "targets": 38,
+      "tiers": {
+        "1": 22,
+        "2": 4,
+        "3": 82,
+        "4": 6
+      }
+    }
+  }
+}
