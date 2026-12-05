@@ -1,0 +1,19 @@
+# Generic Core manual review preparation
+
+The review sheets contain 249 translation rows, 155 recovered paraphrases, 23 correction cases and 49 reassessment cases. The correction sheet includes the 16 historical cases and seven flagged approved candidates. The reassessment sheet includes the 19 historical leads and unresolved manual-batch cases. Flagged translations appear in both the translation inventory and the correction queue intentionally.
+
+1. Start with the correction queue. Confirm actor, trigger, deadline unit, and any rule assumptions before approving a target. The prior manual-batch outcomes and historical annotation notes are carried into the sheets.
+2. Review translations in challenge and grammar order. Reuse a grammar assessment across identical targets, then check each distinct wording separately. Historical approval is evidence for the version shown. A flag still needs a decision.
+3. Compare each paraphrase with its listed anchor. Review changed actor, temporal, and numeric markers in context. A marker change can be harmless, and an unchanged marker can conceal a meaning change. Token sequence similarity is a triage signal. Favor wording that changes sentence structure without changing the conditions.
+4. Review unsupported cases for exact expressibility before requesting an annotation. When an event triggers an external action, record whether preventing the event captures the intended challenge.
+5. Apply a release selection only after review. Use the balancing analysis to keep representative structures and record registry-only material separately.
+
+The CSVs preserve exact UTF-8 wording and full grammar strings. Stable registry IDs appear wherever they exist. Rows without an example ID are unresolved proposals and need registry identification before any import. The sheet layout is a review format. The related-ID columns preserve overlaps within a wording and grammar group. Token counts include the translated status prefix and EOS.
+
+## Holdout enforcement changes for a later implementation
+
+In `chess_app/nlp/composition.py`, centralize active holdout resolution in `protect_holdouts`. Keep Core validation and test as mandatory inputs. Add an explicit registry-backed designation for active evaluation collections and the published Generic Core validation split. Resolve published splits by immutable dataset ID and split name. Replace blanket protection based on specialized-training purpose with explicit designation where that purpose cannot guarantee active evaluation status. Historical DS000001–DS000007 and pilot split assignments remain reproducibility metadata. Remove them from automatic configuration and report any explicitly supplied retired spec clearly.
+
+Both `compose_training_datasets` and `compose_registry_datasets` should consume the same resolver. Preserve validation supplied for the current composition. The existing same-path exemption applies to selected validation and should never bypass strict checks for a designated active benchmark. Run strict checks on raw training inputs before deduplication. Extend lineage matching to explicit challenge and text-variant IDs and transitive ancestry, alongside existing root, normalized wording, parsed meaning and example lineage keys. Fail closed for unresolved designated benchmarks. Show every matching identity dimension in the diagnostic.
+
+Add regression tests covering a historical validation or test row that can now train, a row with both historical and active membership that must fail, Core overlap through each identity dimension, published Generic Core validation activated only at publication, explicitly designated evaluation collections, missing or empty active splits, and consistent handling through both composition entry points. Confirm that a rejected row cannot disappear through deduplication and that the original release split records round-trip unchanged.

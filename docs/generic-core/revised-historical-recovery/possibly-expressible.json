@@ -1,0 +1,1039 @@
+[
+  {
+    "annotation_id": "AN000001",
+    "challenge_id": "CH000001",
+    "example_id": "EX000001",
+    "generation_method": "manual",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000001",
+    "root_id": "CH000001",
+    "text_variant_id": "TV000001",
+    "wording": "If a piece or a pawn lands on d3, the video goes 3D. Then if a piece or a pawn lands on d2, the video goes 2D. Then if a piece or a pawn lands on d5, the game changes to 5D Chess with Multiverse Time Travel.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "4a2b9fe8ae5a953a133511e4dbd70d25d9b8ebe0341df3df4c1f788a83a398ac",
+      "url": "https://www.youtube.com/watch?v=jg0beSA3lAw",
+      "video_id": "jg0beSA3lAw"
+    },
+    "annotation": {
+      "annotation_id": "AN000001",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000001",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000001",
+      "notes": "Display changes are not loss predicates, and 5D chess changes standard legality. No FORBID approximation.",
+      "provenance": "agent_annotation",
+      "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000001"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Review supported trigger as a prevention rule",
+    "approved": false,
+    "semantic_evidence": "Display changes are not loss predicates, and 5D chess changes standard legality. No FORBID approximation. Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1. ",
+    "semantic_review_signals": [],
+    "external_trigger_review": true
+  },
+  {
+    "annotation_id": "AN000008",
+    "challenge_id": "CH000009",
+    "example_id": "EX000008",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000009",
+    "root_id": "CH000009",
+    "text_variant_id": "TV000009",
+    "wording": "You're hungry. Your pieces and pawns must capture at least one piece and one pawn each before they can check the enemy king.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "bebeef67be151a4a5fe836ce5b91b68f49cde89ff853e2096a63933c6df63add",
+      "url": "https://www.youtube.com/watch?v=s92iTsmbmGg",
+      "video_id": "s92iTsmbmGg"
+    },
+    "annotation": {
+      "annotation_id": "AN000008",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000009",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000009",
+      "notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000009"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for temporal rules, board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. ",
+    "semantic_review_signals": [
+      "temporal rules",
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000022",
+    "challenge_id": "CH000023",
+    "example_id": "EX000022",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000023",
+    "root_id": "CH000023",
+    "text_variant_id": "TV000023",
+    "wording": "If your queen is attacked, you lose. Also your queen must be beyond your pawn rank since move 2.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "eab2cbf479217bb6861d2f9a278d23e37aca34f8809ac1d9aa98e0a0b45711a3",
+      "url": "https://www.youtube.com/watch?v=YEZj2LkoLbY",
+      "video_id": "YEZj2LkoLbY"
+    },
+    "annotation": {
+      "annotation_id": "AN000022",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000023",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000023",
+      "notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000023"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for history and counters, board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. ",
+    "semantic_review_signals": [
+      "history and counters",
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000039",
+    "challenge_id": "CH000042",
+    "example_id": "EX000039",
+    "generation_method": "manual",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000042",
+    "root_id": "CH000042",
+    "text_variant_id": "TV000041",
+    "wording": "If your opponent plays a move that has never been played before, you lose.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "f96e69574099721ef0eefdd52551a5b4a588cf801375a222fd87f8300c620e68",
+      "url": "https://www.youtube.com/watch?v=AJmOh0m7SOo",
+      "video_id": "AJmOh0m7SOo"
+    },
+    "annotation": {
+      "annotation_id": "AN000039",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000042",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000042",
+      "notes": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000041"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for temporal rules",
+    "approved": false,
+    "semantic_evidence": "Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1. Requires external events, clocks, chat, drawing/actions, or altered game rules outside grammar v1. ",
+    "semantic_review_signals": [
+      "temporal rules"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000048",
+    "challenge_id": "CH000051",
+    "example_id": "EX000048",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000051",
+    "root_id": "CH000051",
+    "text_variant_id": "TV000050",
+    "wording": "If a piece or pawn is attacked, it gets immobilized.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "28b3f97ad16bdf0c2ef101faa93ceb3d1d0788b337bf52c85f13a9e4d6d1e461",
+      "url": "https://www.youtube.com/watch?v=UXRt47nw3js",
+      "video_id": "UXRt47nw3js"
+    },
+    "annotation": {
+      "annotation_id": "AN000048",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000051",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000051",
+      "notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000050"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. ",
+    "semantic_review_signals": [
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000060",
+    "challenge_id": "CH000063",
+    "example_id": "EX000060",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000063",
+    "root_id": "CH000063",
+    "text_variant_id": "TV000062",
+    "wording": "Once you develop a piece, not pawn, you must use that piece until it gets captured.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "93ce7aa5ee5cef2962bff5a8054a5e84ad84018b90f5c7fab5a0793d32070d4c",
+      "url": "https://www.youtube.com/watch?v=Tn20oGN8W0Q",
+      "video_id": "Tn20oGN8W0Q"
+    },
+    "annotation": {
+      "annotation_id": "AN000060",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000063",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000063",
+      "notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000062"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for temporal rules",
+    "approved": false,
+    "semantic_evidence": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. ",
+    "semantic_review_signals": [
+      "temporal rules"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000070",
+    "challenge_id": "CH000073",
+    "example_id": "EX000070",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000073",
+    "root_id": "CH000073",
+    "text_variant_id": "TV000072",
+    "wording": "If none of my pieces, and pawns, are attacked, I lose.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "83236f7b5c86ce46d80227137fc7f4782342689aac47896ae7926dbee31de18d",
+      "url": "https://www.youtube.com/watch?v=UY0RB0fWE5A",
+      "video_id": "UY0RB0fWE5A"
+    },
+    "annotation": {
+      "annotation_id": "AN000070",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000073",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000073",
+      "notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000072"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. ",
+    "semantic_review_signals": [
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000073",
+    "challenge_id": "CH000076",
+    "example_id": "EX000073",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000076",
+    "root_id": "CH000076",
+    "text_variant_id": "TV000075",
+    "wording": "You can't move a piece, not pawn, until its brother is dead.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "63ae66923e583baa6ddf8789e5e178800e5b41d13b2c64013a41b1507e7cfbf9",
+      "url": "https://www.youtube.com/watch?v=op_7aETb_uE",
+      "video_id": "op_7aETb_uE"
+    },
+    "annotation": {
+      "annotation_id": "AN000073",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000076",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000076",
+      "notes": "The trigger or operational meaning must be clarified before a faithful rule can be written.",
+      "provenance": "agent_annotation",
+      "reason": "The trigger or operational meaning must be clarified before a faithful rule can be written.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "ambiguous",
+      "text_variant_id": "TV000075"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for temporal rules",
+    "approved": false,
+    "semantic_evidence": "The trigger or operational meaning must be clarified before a faithful rule can be written. The trigger or operational meaning must be clarified before a faithful rule can be written. ",
+    "semantic_review_signals": [
+      "temporal rules"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000078",
+    "challenge_id": "CH000082",
+    "example_id": "EX000078",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000082",
+    "root_id": "CH000082",
+    "text_variant_id": "TV000081",
+    "wording": "If a piece attacks three pieces or pawns at the same time, you lose.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "8070e15616c7756760e4ead4a76a9612b94555a81cca9117ca4c5ca8d62f92a5",
+      "url": "https://www.youtube.com/watch?v=J3qyTyzu_aI",
+      "video_id": "J3qyTyzu_aI"
+    },
+    "annotation": {
+      "annotation_id": "AN000078",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000082",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000082",
+      "notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000081"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. ",
+    "semantic_review_signals": [
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000101",
+    "challenge_id": "CH000105",
+    "example_id": "EX000101",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000105",
+    "root_id": "CH000105",
+    "text_variant_id": "TV000104",
+    "wording": "Chess but, you can only move pawns until you are checked. Additionally, you have to move pawns 2 squares forward on their first move.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "6a36d259445a0090eb116a9e1cb2a4fc6397fd967155ea0a37f649e128f16b5c",
+      "url": "https://www.youtube.com/watch?v=VDB9O38B1D0",
+      "video_id": "VDB9O38B1D0"
+    },
+    "annotation": {
+      "annotation_id": "AN000101",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000105",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000105",
+      "notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000104"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for temporal rules",
+    "approved": false,
+    "semantic_evidence": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. ",
+    "semantic_review_signals": [
+      "temporal rules"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000115",
+    "challenge_id": "CH000120",
+    "example_id": "EX000115",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000120",
+    "root_id": "CH000120",
+    "text_variant_id": "TV000119",
+    "wording": "All pieces, and pawns, must be adjacent all the time. The first move doesn't count.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "5b5832c6786b0943bd0c5a9feb3f1d259226aa67dec8de345a0f6cb3b5d94201",
+      "url": "https://www.youtube.com/watch?v=qmq4kIPCqnI",
+      "video_id": "qmq4kIPCqnI"
+    },
+    "annotation": {
+      "annotation_id": "AN000115",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000120",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000120",
+      "notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000119"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. ",
+    "semantic_review_signals": [
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000117",
+    "challenge_id": "CH000122",
+    "example_id": "EX000117",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000122",
+    "root_id": "CH000122",
+    "text_variant_id": "TV000121",
+    "wording": "If something attacks a knight, you lose.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "79132d2ca6f0573cf6322d0baf7139bab88066f349cd636642dda42ab895764b",
+      "url": "https://www.youtube.com/watch?v=ueanvBvzz58",
+      "video_id": "ueanvBvzz58"
+    },
+    "annotation": {
+      "annotation_id": "AN000117",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000122",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000122",
+      "notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000121"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. ",
+    "semantic_review_signals": [
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000131",
+    "challenge_id": "CH000136",
+    "example_id": "EX000131",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000136",
+    "root_id": "CH000136",
+    "text_variant_id": "TV000135",
+    "wording": "If any piece or pawn is attacked from its back, you lose.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "157ace3d61f5c58dd4f93be7a087c8f23096a1348d2bb692af93cffcfb12b8d2",
+      "url": "https://www.youtube.com/watch?v=rotODlgIce8",
+      "video_id": "rotODlgIce8"
+    },
+    "annotation": {
+      "annotation_id": "AN000131",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000136",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000136",
+      "notes": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000135"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. ",
+    "semantic_review_signals": [
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000151",
+    "challenge_id": "CH000158",
+    "example_id": "EX000151",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000158",
+    "root_id": "CH000158",
+    "text_variant_id": "TV000156",
+    "wording": "You haev to move your piece, not pawn, 3 times before moving another one, not pawn.",
+    "challenge_source": "chess_simp",
+    "root_source": "chess_simp",
+    "root_generation_method": "collected",
+    "challenge_generation_method": "collected",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": {
+      "rough_text_sha256": "335ab7c806e4654064b16bfc41a8995f2235a9bb8e5a2965ba18c0950947736e",
+      "url": "https://www.youtube.com/watch?v=hwU2WY_3UZw",
+      "video_id": "hwU2WY_3UZw"
+    },
+    "annotation": {
+      "annotation_id": "AN000151",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000158",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000158",
+      "notes": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "provenance": "agent_annotation",
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV000156"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for history and counters, temporal rules",
+    "approved": false,
+    "semantic_evidence": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. ",
+    "semantic_review_signals": [
+      "history and counters",
+      "temporal rules"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000419",
+    "challenge_id": "CH001029",
+    "example_id": "EX000419",
+    "generation_method": "agent_annotation",
+    "generation_run_id": null,
+    "identity_evidence": "allocated_historical_independent",
+    "legacy_example_id": "realistic-test:reject:board",
+    "root_id": "CH001029",
+    "text_variant_id": "TV001237",
+    "wording": "I lose if my bishop is undefended after any turn.",
+    "challenge_source": "historical_unresolved",
+    "root_source": "historical_unresolved",
+    "root_generation_method": "agent_annotation",
+    "challenge_generation_method": "agent_annotation",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": null,
+    "annotation": {
+      "annotation_id": "AN000419",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH001029",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "allocated_historical_independent",
+      "legacy_example_id": "realistic-test:reject:board",
+      "notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+      "provenance": "agent_annotation",
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV001237"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "test"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for temporal rules, board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions. Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. ",
+    "semantic_review_signals": [
+      "temporal rules",
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000453",
+    "challenge_id": "CH001029",
+    "example_id": "EX000453",
+    "generation_method": "agent_annotation",
+    "generation_run_id": null,
+    "identity_evidence": "allocated_historical_independent",
+    "legacy_example_id": "realistic-validation:reject:board",
+    "root_id": "CH001029",
+    "text_variant_id": "TV001271",
+    "wording": "I lose whenever an enemy queen attacks my bishop.",
+    "challenge_source": "historical_unresolved",
+    "root_source": "historical_unresolved",
+    "root_generation_method": "agent_annotation",
+    "challenge_generation_method": "agent_annotation",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": null,
+    "annotation": {
+      "annotation_id": "AN000453",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH001029",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "allocated_historical_independent",
+      "legacy_example_id": "realistic-validation:reject:board",
+      "notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+      "provenance": "agent_annotation",
+      "reason": "Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV001271"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "validation"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for board state and quantifiers",
+    "approved": false,
+    "semantic_evidence": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions. Requires board-wide queries, captured-unit information, or comparisons with alternative legal moves outside grammar v1. ",
+    "semantic_review_signals": [
+      "board state and quantifiers"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000462",
+    "challenge_id": "CH001028",
+    "example_id": "EX000462",
+    "generation_method": "agent_annotation",
+    "generation_run_id": null,
+    "identity_evidence": "allocated_historical_independent",
+    "legacy_example_id": "retired-probe:history",
+    "root_id": "CH001028",
+    "text_variant_id": "TV001280",
+    "wording": "Your next move must match your previous move.",
+    "challenge_source": "historical_unresolved",
+    "root_source": "historical_unresolved",
+    "root_generation_method": "agent_annotation",
+    "challenge_generation_method": "agent_annotation",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": null,
+    "annotation": {
+      "annotation_id": "AN000462",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH001028",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "allocated_historical_independent",
+      "legacy_example_id": "retired-probe:history",
+      "notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions. Previously inspected October 24 probe, deliberately retired into training.",
+      "provenance": "agent_annotation",
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV001280"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for history and counters",
+    "approved": false,
+    "semantic_evidence": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions. Previously inspected October 24 probe, deliberately retired into training. Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. ",
+    "semantic_review_signals": [
+      "history and counters"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000466",
+    "challenge_id": "CH001028",
+    "example_id": "EX000466",
+    "generation_method": "developer_seed",
+    "generation_run_id": null,
+    "identity_evidence": "allocated_historical_independent",
+    "legacy_example_id": "seed:history:0",
+    "root_id": "CH001028",
+    "text_variant_id": "TV001284",
+    "wording": "Match your opponent's last move distance.",
+    "challenge_source": "historical_unresolved",
+    "root_source": "historical_unresolved",
+    "root_generation_method": "agent_annotation",
+    "challenge_generation_method": "agent_annotation",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": null,
+    "annotation": {
+      "annotation_id": "AN000466",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH001028",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "allocated_historical_independent",
+      "legacy_example_id": "seed:history:0",
+      "notes": "",
+      "provenance": "developer_seed",
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "review_status": "reference",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV001284"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for history and counters",
+    "approved": false,
+    "semantic_evidence": " Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. ",
+    "semantic_review_signals": [
+      "history and counters"
+    ],
+    "external_trigger_review": false
+  },
+  {
+    "annotation_id": "AN000479",
+    "challenge_id": "CH001028",
+    "example_id": "EX000479",
+    "generation_method": "developer_seed",
+    "generation_run_id": null,
+    "identity_evidence": "allocated_historical_independent",
+    "legacy_example_id": "seed:objective:0",
+    "root_id": "CH001028",
+    "text_variant_id": "TV001297",
+    "wording": "Reach the back rank before move 20.",
+    "challenge_source": "historical_unresolved",
+    "root_source": "historical_unresolved",
+    "root_generation_method": "agent_annotation",
+    "challenge_generation_method": "agent_annotation",
+    "variant_type": "canonical",
+    "source_variant_id": null,
+    "variant_provenance": null,
+    "annotation": {
+      "annotation_id": "AN000479",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH001028",
+      "grammar": null,
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "allocated_historical_independent",
+      "legacy_example_id": "seed:objective:0",
+      "notes": "",
+      "provenance": "developer_seed",
+      "reason": "Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1.",
+      "review_status": "reference",
+      "reviewer": null,
+      "status": "unsupported",
+      "text_variant_id": "TV001297"
+    },
+    "approval_records": [],
+    "superseded_by": [],
+    "membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "category": "possibly-expressible",
+    "audit_reason": "Check current support for temporal rules",
+    "approved": false,
+    "semantic_evidence": " Requires turn history, counters, persistent unit identity, or a temporal objective outside grammar v1. ",
+    "semantic_review_signals": [
+      "temporal rules"
+    ],
+    "external_trigger_review": false
+  }
+]

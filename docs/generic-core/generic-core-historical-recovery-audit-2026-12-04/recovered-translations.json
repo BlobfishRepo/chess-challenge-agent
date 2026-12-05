@@ -1,0 +1,962 @@
+[
+  {
+    "annotation_id": "AN000089",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 13,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),A))))",
+    "challenge_id": "CH000093",
+    "exact_wording": "If a queen lands on the A file, you do a QnA. For example, Qa6 means doing a QnA with 6 questions.",
+    "example_id": "EX000089",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "AND": 1,
+      "EQ": 2,
+      "FILE": 1,
+      "MAN": 1,
+      "TO": 1,
+      "TYPE": 1
+    },
+    "generation_method": "manual",
+    "grammar_aware_tokens": 34,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000002",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "agent_annotation",
+    "reason": "Semantic mismatch: the wording requires an external Q&A action after a queen lands on the A-file, but the historical grammar encodes that event as FORBID (a loss condition). Confirm intended loss semantics or retranslate; do not approve as written.",
+    "recovery_classification": "3. Requires semantic review",
+    "review_status": "needs_review",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000093",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 64,
+    "symbols": {
+      "A": 1,
+      "QUEEN": 1,
+      "T": 2
+    },
+    "text_variant_id": "TV000092",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000163",
+    "annotation_status": "translated",
+    "ast_depth": 5,
+    "ast_size": 9,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+    "challenge_id": "CH000975",
+    "exact_wording": "The challenge fails whenever this is true: you give check.",
+    "example_id": "EX000163",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 1,
+      "AND": 1,
+      "CHECK": 1,
+      "EQ": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 23,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000975",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 50,
+    "symbols": {
+      "SELF": 1,
+      "T": 2
+    },
+    "text_variant_id": "TV000981",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000166",
+    "annotation_status": "translated",
+    "ast_depth": 5,
+    "ast_size": 9,
+    "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+    "challenge_id": "CH000976",
+    "exact_wording": "Before the game ends, this condition must become true at least once: you make a capture.",
+    "example_id": "EX000166",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 1,
+      "AND": 1,
+      "CAPTURE": 1,
+      "EQ": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 23,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000976",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 53,
+    "symbols": {
+      "SELF": 1,
+      "T": 2
+    },
+    "text_variant_id": "TV000984",
+    "top_level_rules": [
+      "ACHIEVE"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000169",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 12,
+    "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))",
+    "challenge_id": "CH000977",
+    "exact_wording": "Before the game ends, this condition must become true at least once: your opponent moves a bishop.",
+    "example_id": "EX000169",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 1,
+      "AND": 1,
+      "EQ": 2,
+      "MAN": 1,
+      "TYPE": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 31,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000977",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 65,
+    "symbols": {
+      "BISHOP": 1,
+      "OPP": 1,
+      "T": 2
+    },
+    "text_variant_id": "TV000987",
+    "top_level_rules": [
+      "ACHIEVE"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000178",
+    "annotation_status": "translated",
+    "ast_depth": 5,
+    "ast_size": 15,
+    "canonical_grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),EQ(MOD(TURN_NUMBER(T),2),0)))",
+    "challenge_id": "CH000980",
+    "exact_wording": "Whenever “you make a capture” becomes true, “the global individual-turn number is even” must become true on your next individual turn; the triggering turn does not count.",
+    "example_id": "EX000178",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 1,
+      "AND": 1,
+      "CAPTURE": 1,
+      "EQ": 2,
+      "MOD": 1,
+      "TURN_NUMBER": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 38,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000980",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 78,
+    "symbols": {
+      "SELF": 1,
+      "T": 3
+    },
+    "text_variant_id": "TV000996",
+    "top_level_rules": [
+      "WHEN"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000181",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 29,
+    "canonical_grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+    "challenge_id": "CH000981",
+    "exact_wording": "If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+    "example_id": "EX000181",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 3,
+      "AND": 4,
+      "CASTLE": 2,
+      "DISTANCE": 1,
+      "EQ": 3,
+      "FROM": 1,
+      "GT": 1,
+      "TO": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 75,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000981",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 142,
+    "symbols": {
+      "OPP": 2,
+      "SELF": 1,
+      "T": 7
+    },
+    "text_variant_id": "TV000999",
+    "top_level_rules": [
+      "SEQUENCE"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000193",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 15,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(GTE(COUNT_MANS(OPP,ROOK),4),AND(EQ(ACTOR(T),SELF),CHECK(T)))))",
+    "challenge_id": "CH000985",
+    "exact_wording": "The challenge fails whenever this is true: (your opponent has at least 4 rooks after the turn) and (you give check).",
+    "example_id": "EX000193",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 1,
+      "AND": 2,
+      "CHECK": 1,
+      "COUNT_MANS": 1,
+      "EQ": 1,
+      "GTE": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 38,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000985",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 83,
+    "symbols": {
+      "OPP": 1,
+      "ROOK": 1,
+      "SELF": 1,
+      "T": 2
+    },
+    "text_variant_id": "TV001011",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000232",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 22,
+    "canonical_grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),8)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))",
+    "challenge_id": "CH000998",
+    "exact_wording": "Before the condition “your opponent moves a bishop” is allowed, “your opponent finishes a move on rank 8” must have occurred on an earlier individual turn; the later event is not required.",
+    "example_id": "EX000232",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 2,
+      "AND": 2,
+      "EQ": 4,
+      "MAN": 1,
+      "RANK": 1,
+      "TO": 1,
+      "TYPE": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 57,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000998",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 104,
+    "symbols": {
+      "BISHOP": 1,
+      "OPP": 2,
+      "T": 4
+    },
+    "text_variant_id": "TV001050",
+    "top_level_rules": [
+      "BEFORE"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000235",
+    "annotation_status": "translated",
+    "ast_depth": 5,
+    "ast_size": 8,
+    "canonical_grammar": "CHALLENGE(ACHIEVE(EQ(MOD(TURN_NUMBER(T),2),0)))",
+    "challenge_id": "CH000999",
+    "exact_wording": "Before the game ends, this condition must become true at least once: the global individual-turn number is even.",
+    "example_id": "EX000235",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "EQ": 1,
+      "MOD": 1,
+      "TURN_NUMBER": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 20,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000999",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 47,
+    "symbols": {
+      "T": 1
+    },
+    "text_variant_id": "TV001053",
+    "top_level_rules": [
+      "ACHIEVE"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000238",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 19,
+    "canonical_grammar": "CHALLENGE(BEFORE(GTE(COUNT_MANS(OPP,PAWN),4),AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))))",
+    "challenge_id": "CH001000",
+    "exact_wording": "Before the condition “your opponent captures with a queen” is allowed, “your opponent has at least 4 pawns after the turn” must have occurred on an earlier individual turn; the later event is not required.",
+    "example_id": "EX000238",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 1,
+      "AND": 1,
+      "CAPTURE": 1,
+      "COUNT_MANS": 1,
+      "EQ": 2,
+      "GTE": 1,
+      "MAN": 1,
+      "TYPE": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 48,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH001000",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 102,
+    "symbols": {
+      "OPP": 2,
+      "PAWN": 1,
+      "QUEEN": 1,
+      "T": 3
+    },
+    "text_variant_id": "TV001056",
+    "top_level_rules": [
+      "BEFORE"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000244",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 23,
+    "canonical_grammar": "CHALLENGE(WITHIN_AFTER(5,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN)),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))",
+    "challenge_id": "CH001002",
+    "exact_wording": "Whenever “you capture with a queen” becomes true, “you have made a capture at least once by this turn” must become true within the following 5 individual plies, excluding the triggering ply.",
+    "example_id": "EX000244",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 2,
+      "AND": 2,
+      "CAPTURE": 2,
+      "EQ": 3,
+      "EVER_OCCURRED": 1,
+      "MAN": 1,
+      "TYPE": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 59,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH001002",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 132,
+    "symbols": {
+      "QUEEN": 1,
+      "SELF": 2,
+      "T": 5
+    },
+    "text_variant_id": "TV001062",
+    "top_level_rules": [
+      "WITHIN_AFTER"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000271",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 19,
+    "canonical_grammar": "CHALLENGE(AT_END(OR(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TO(T),h8)))))",
+    "challenge_id": "CH001011",
+    "exact_wording": "When you win the chess game, your final individual turn must satisfy this condition: (you castle) or (you move to h8).",
+    "example_id": "EX000271",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 2,
+      "AND": 2,
+      "CASTLE": 1,
+      "EQ": 3,
+      "OR": 1,
+      "TO": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 49,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH001011",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 91,
+    "symbols": {
+      "SELF": 2,
+      "T": 4
+    },
+    "text_variant_id": "TV001089",
+    "top_level_rules": [
+      "AT_END"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000304",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 14,
+    "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),2))))",
+    "challenge_id": "CH001022",
+    "exact_wording": "Before the game ends, this condition must become true at least once: your opponent moves farther than 2 squares.",
+    "example_id": "EX000304",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "ACTOR": 1,
+      "AND": 1,
+      "DISTANCE": 1,
+      "EQ": 1,
+      "FROM": 1,
+      "GT": 1,
+      "TO": 1
+    },
+    "generation_method": "synthetic_paraphrase",
+    "grammar_aware_tokens": 36,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000001",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000003",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": false,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "deterministic_synthetic",
+    "reason": "machine-checked translation; current-runtime compatible but unapproved",
+    "recovery_classification": "2. Requires human approval only",
+    "review_status": "machine_checked",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH001022",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 71,
+    "symbols": {
+      "OPP": 1,
+      "T": 3
+    },
+    "text_variant_id": "TV001122",
+    "top_level_rules": [
+      "ACHIEVE"
+    ],
+    "variant_type": "canonical"
+  },
+  {
+    "annotation_id": "AN000520",
+    "annotation_status": "translated",
+    "ast_depth": 6,
+    "ast_size": 13,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),A))))",
+    "challenge_id": "CH000093",
+    "exact_wording": "If a queen lands on the A file, you do a QnA. For example, Qa6 means doing a QnA with 6 questions.",
+    "example_id": "EX000522",
+    "exceeds_agent_512_bytes": false,
+    "exceeds_nlp_384_tokens": null,
+    "functions": {
+      "AND": 1,
+      "EQ": 2,
+      "FILE": 1,
+      "MAN": 1,
+      "TO": 1,
+      "TYPE": 1
+    },
+    "generation_method": "manual_bulk_import",
+    "grammar_aware_tokens": 34,
+    "historical_dataset_membership": [
+      {
+        "dataset_id": "DS000004",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000005",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000006",
+        "split": "train"
+      },
+      {
+        "dataset_id": "DS000007",
+        "split": "train"
+      }
+    ],
+    "human_approved": true,
+    "is_paraphrase": false,
+    "native_flan_t5_tokens": null,
+    "native_token_measurement_status": "unavailable: transformers/tokenizer checkpoint absent locally",
+    "parse_and_validate_ok": true,
+    "provenance": "human_annotation",
+    "reason": "human-approved and current-runtime compatible",
+    "recovery_classification": "1. Ready to retain",
+    "review_status": "approved",
+    "reward_machine_compile_ok": true,
+    "root_id": "CH000093",
+    "rule_count": 1,
+    "serialized_grammar_bytes": 64,
+    "symbols": {
+      "A": 1,
+      "QUEEN": 1,
+      "T": 2
+    },
+    "text_variant_id": "TV000092",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "variant_type": "canonical"
+  }
+]

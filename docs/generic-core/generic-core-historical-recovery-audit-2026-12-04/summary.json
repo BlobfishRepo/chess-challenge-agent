@@ -1,0 +1,614 @@
+{
+  "artifact": "generic_core_historical_recovery_audit_v1",
+  "counts": {
+    "classifications": {
+      "1. Ready to retain": 1,
+      "2. Requires human approval only": 38,
+      "3. Requires semantic review": 1,
+      "5. Unsupported or ambiguous": 99,
+      "6. Excluded due to holdout contamination": 358,
+      "7. Excluded as redundant": 45
+    },
+    "historical_training_examples_considered": 542,
+    "newly_recoverable_root_families": 13,
+    "newly_recoverable_unique_challenges": 13,
+    "protected_canonical_grammars": 101,
+    "protected_roots": 154,
+    "recovered_paraphrase_examples": 26,
+    "recovered_translation_examples": 14,
+    "recovery_by_historical_dataset_nonexclusive": {
+      "DS000001": 36,
+      "DS000002": 1,
+      "DS000003": 36,
+      "DS000004": 38,
+      "DS000005": 38,
+      "DS000006": 38,
+      "DS000007": 39
+    }
+  },
+  "coverage_after": {
+    "ast_depth_distribution": {
+      "count": 120,
+      "max": 12,
+      "mean": 6.58,
+      "min": 4,
+      "p50": 6,
+      "p90": 9,
+      "p95": 9
+    },
+    "ast_size_distribution": {
+      "count": 120,
+      "max": 108,
+      "mean": 25.22,
+      "min": 6,
+      "p50": 20,
+      "p90": 47,
+      "p95": 58
+    },
+    "bilateral_unique_grammars": 28,
+    "byte_length_distribution": {
+      "count": 120,
+      "max": 470,
+      "mean": 134.07,
+      "min": 31,
+      "p50": 108,
+      "p90": 216,
+      "p95": 294
+    },
+    "canonical_examples": 120,
+    "compound_unique_grammars": 15,
+    "function_counts_by_unique_grammar": {
+      "ABS": 2,
+      "ACTOR": 147,
+      "ADD": 6,
+      "AND": 193,
+      "ATTACKED": 6,
+      "CAPTURE": 50,
+      "CAPTURED_TYPE": 27,
+      "CASTLE": 8,
+      "CHECK": 10,
+      "CHECKMATE": 6,
+      "COLOR": 7,
+      "COUNT_EVENTS": 13,
+      "COUNT_MANS": 22,
+      "DEFENDED": 7,
+      "DEFINED": 10,
+      "DELTA_FILE": 2,
+      "DELTA_RANK": 5,
+      "DISTANCE": 28,
+      "EN_PASSANT": 3,
+      "EQ": 329,
+      "EVER_OCCURRED": 10,
+      "EXISTS": 39,
+      "FILE": 42,
+      "FORALL": 1,
+      "FROM": 37,
+      "GT": 18,
+      "GTE": 24,
+      "IN": 18,
+      "LT": 10,
+      "LTE": 10,
+      "MAN": 80,
+      "MANS": 40,
+      "MOD": 24,
+      "NEQ": 13,
+      "NOT": 12,
+      "OR": 24,
+      "PLAYER_TURN_NUMBER": 8,
+      "PREVIOUS_TURN": 25,
+      "RANK": 35,
+      "SQUARE": 64,
+      "SUB": 8,
+      "TO": 73,
+      "TURN_NUMBER": 19,
+      "TYPE": 78
+    },
+    "grammar_aware_token_distribution": {
+      "count": 120,
+      "max": 281,
+      "mean": 64.88,
+      "min": 15,
+      "p50": 52,
+      "p90": 119,
+      "p95": 152
+    },
+    "opp_unique_grammars": 37,
+    "paraphrases": 27,
+    "registered_functions_covered": 44,
+    "registered_functions_missing": [],
+    "registered_functions_total": 44,
+    "root_families": 119,
+    "self_unique_grammars": 104,
+    "single_rule_unique_grammars": 105,
+    "symbol_counts_by_unique_grammar": {
+      "A": 7,
+      "ALL": 4,
+      "B": 5,
+      "BISHOP": 9,
+      "C": 2,
+      "D": 3,
+      "DARK": 1,
+      "E": 3,
+      "F": 3,
+      "G": 5,
+      "H": 4,
+      "KING": 24,
+      "KNIGHT": 13,
+      "LIGHT": 2,
+      "MAJOR": 4,
+      "MINOR": 7,
+      "OPP": 63,
+      "PAWN": 30,
+      "PIECE": 24,
+      "QUEEN": 28,
+      "ROOK": 14,
+      "SELF": 171,
+      "T": 485,
+      "k": 8,
+      "m": 42,
+      "n": 15,
+      "o": 2,
+      "p": 27,
+      "p0": 4,
+      "p1": 4,
+      "q": 8,
+      "r": 5
+    },
+    "temporal_or_historical_unique_grammars": 38,
+    "top_level_rule_counts_by_unique_grammar": {
+      "ACHIEVE": 26,
+      "AT_END": 15,
+      "BEFORE": 5,
+      "EACH_BLOCK": 3,
+      "FORBID": 68,
+      "SEQUENCE": 4,
+      "WHEN": 10,
+      "WITHIN": 2,
+      "WITHIN_AFTER": 5
+    },
+    "training_examples": 147,
+    "unique_canonical_grammars": 120,
+    "unique_challenges": 120
+  },
+  "coverage_before": {
+    "ast_depth_distribution": {
+      "count": 107,
+      "max": 12,
+      "mean": 6.68,
+      "min": 4,
+      "p50": 6,
+      "p90": 9,
+      "p95": 10
+    },
+    "ast_size_distribution": {
+      "count": 107,
+      "max": 108,
+      "mean": 26.35,
+      "min": 6,
+      "p50": 21,
+      "p90": 47,
+      "p95": 59
+    },
+    "bilateral_unique_grammars": 26,
+    "byte_length_distribution": {
+      "count": 107,
+      "max": 470,
+      "mean": 140.25,
+      "min": 31,
+      "p50": 112,
+      "p90": 234,
+      "p95": 317
+    },
+    "canonical_examples": 106,
+    "compound_unique_grammars": 15,
+    "function_counts_by_unique_grammar": {
+      "ABS": 2,
+      "ACTOR": 131,
+      "ADD": 6,
+      "AND": 174,
+      "ATTACKED": 6,
+      "CAPTURE": 45,
+      "CAPTURED_TYPE": 27,
+      "CASTLE": 5,
+      "CHECK": 8,
+      "CHECKMATE": 6,
+      "COLOR": 7,
+      "COUNT_EVENTS": 13,
+      "COUNT_MANS": 20,
+      "DEFENDED": 7,
+      "DEFINED": 10,
+      "DELTA_FILE": 2,
+      "DELTA_RANK": 5,
+      "DISTANCE": 26,
+      "EN_PASSANT": 3,
+      "EQ": 303,
+      "EVER_OCCURRED": 9,
+      "EXISTS": 39,
+      "FILE": 41,
+      "FORALL": 1,
+      "FROM": 35,
+      "GT": 16,
+      "GTE": 22,
+      "IN": 18,
+      "LT": 10,
+      "LTE": 10,
+      "MAN": 75,
+      "MANS": 40,
+      "MOD": 22,
+      "NEQ": 13,
+      "NOT": 12,
+      "OR": 23,
+      "PLAYER_TURN_NUMBER": 8,
+      "PREVIOUS_TURN": 25,
+      "RANK": 34,
+      "SQUARE": 64,
+      "SUB": 8,
+      "TO": 68,
+      "TURN_NUMBER": 17,
+      "TYPE": 73
+    },
+    "grammar_aware_token_distribution": {
+      "count": 107,
+      "max": 281,
+      "mean": 67.8,
+      "min": 15,
+      "p50": 55,
+      "p90": 119,
+      "p95": 156
+    },
+    "opp_unique_grammars": 31,
+    "paraphrases": 1,
+    "registered_functions_covered": 44,
+    "registered_functions_missing": [],
+    "registered_functions_total": 44,
+    "root_families": 106,
+    "self_unique_grammars": 97,
+    "single_rule_unique_grammars": 92,
+    "symbol_counts_by_unique_grammar": {
+      "A": 6,
+      "ALL": 4,
+      "B": 5,
+      "BISHOP": 7,
+      "C": 2,
+      "D": 3,
+      "DARK": 1,
+      "E": 3,
+      "F": 3,
+      "G": 5,
+      "H": 4,
+      "KING": 24,
+      "KNIGHT": 13,
+      "LIGHT": 2,
+      "MAJOR": 4,
+      "MINOR": 7,
+      "OPP": 54,
+      "PAWN": 29,
+      "PIECE": 24,
+      "QUEEN": 25,
+      "ROOK": 13,
+      "SELF": 162,
+      "T": 445,
+      "k": 8,
+      "m": 42,
+      "n": 15,
+      "o": 2,
+      "p": 27,
+      "p0": 4,
+      "p1": 4,
+      "q": 8,
+      "r": 5
+    },
+    "temporal_or_historical_unique_grammars": 33,
+    "top_level_rule_counts_by_unique_grammar": {
+      "ACHIEVE": 22,
+      "AT_END": 14,
+      "BEFORE": 3,
+      "EACH_BLOCK": 3,
+      "FORBID": 65,
+      "SEQUENCE": 3,
+      "WHEN": 9,
+      "WITHIN": 2,
+      "WITHIN_AFTER": 4
+    },
+    "training_examples": 107,
+    "unique_canonical_grammars": 107,
+    "unique_challenges": 107
+  },
+  "generated_at": "2026-12-04",
+  "native_tokenizer_limitation": "Native FLAN-T5 tokenizer unavailable locally; fields are null and no download was attempted.",
+  "recommendations": {
+    "missing_registered_functions": [],
+    "paraphrase_priority": "Prefer semantically dense, compound, temporal/historical, bilateral, and rare-function canonical challenges with zero eligible paraphrases.",
+    "priority_functions": [
+      [
+        "FORALL",
+        1
+      ],
+      [
+        "ABS",
+        2
+      ],
+      [
+        "DELTA_FILE",
+        2
+      ],
+      [
+        "EN_PASSANT",
+        3
+      ],
+      [
+        "DELTA_RANK",
+        5
+      ],
+      [
+        "ADD",
+        6
+      ],
+      [
+        "ATTACKED",
+        6
+      ],
+      [
+        "CHECKMATE",
+        6
+      ],
+      [
+        "COLOR",
+        7
+      ],
+      [
+        "DEFENDED",
+        7
+      ],
+      [
+        "CASTLE",
+        8
+      ],
+      [
+        "PLAYER_TURN_NUMBER",
+        8
+      ],
+      [
+        "SUB",
+        8
+      ],
+      [
+        "CHECK",
+        10
+      ],
+      [
+        "DEFINED",
+        10
+      ],
+      [
+        "EVER_OCCURRED",
+        10
+      ],
+      [
+        "LT",
+        10
+      ],
+      [
+        "LTE",
+        10
+      ],
+      [
+        "NOT",
+        12
+      ],
+      [
+        "COUNT_EVENTS",
+        13
+      ]
+    ],
+    "priority_top_level_rules": [
+      [
+        "WITHIN",
+        2
+      ],
+      [
+        "EACH_BLOCK",
+        3
+      ],
+      [
+        "SEQUENCE",
+        4
+      ],
+      [
+        "BEFORE",
+        5
+      ],
+      [
+        "WITHIN_AFTER",
+        5
+      ]
+    ],
+    "synthetic_target_reassessment": "Recover and review the historical pool first. Use a staged target of 75-100 new canonical synthetic challenges, then recompute; do not commit to the prior ~150 until reviews settle."
+  },
+  "scope": "read-only; no registry/dataset/code changes",
+  "sources": {
+    "prepared_datasets": [
+      {
+        "path": "artifacts/datasets/flan-pilot-baseline-2026/test.json",
+        "rows": 135,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/datasets/flan-pilot-baseline-2026/train.json",
+        "rows": 647,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/datasets/flan-pilot-baseline-2026/validation.json",
+        "rows": 154,
+        "split": "validation"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-combined-v1/test.json",
+        "rows": 31,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-combined-v1/train.json",
+        "rows": 121,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-combined-v1/validation.json",
+        "rows": 31,
+        "split": "validation"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-familiar-native-v1/test.json",
+        "rows": 24,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-familiar-native-v1/train.json",
+        "rows": 49,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-familiar-native-v1/validation.json",
+        "rows": 21,
+        "split": "validation"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v1/test.json",
+        "rows": 31,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v1/train.json",
+        "rows": 169,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v1/validation.json",
+        "rows": 33,
+        "split": "validation"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v2/test.json",
+        "rows": 31,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v2/train.json",
+        "rows": 144,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v2/validation.json",
+        "rows": 33,
+        "split": "validation"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v3/test.json",
+        "rows": 31,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v3/train.json",
+        "rows": 145,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/nlp/.archive/flan-viewer-pairs-v3/validation.json",
+        "rows": 34,
+        "split": "validation"
+      },
+      {
+        "path": "artifacts/nlp/.archive/pilot-v1/dataset/test.json",
+        "rows": 10,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/nlp/.archive/pilot-v1/dataset/train.json",
+        "rows": 30,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/nlp/.archive/pilot-v1/dataset/validation.json",
+        "rows": 9,
+        "split": "validation"
+      },
+      {
+        "path": "artifacts/nlp/.archive/realistic-dataset-v2/test.json",
+        "rows": 37,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/nlp/.archive/realistic-dataset-v2/train.json",
+        "rows": 280,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/nlp/.archive/realistic-dataset-v2/validation.json",
+        "rows": 34,
+        "split": "validation"
+      },
+      {
+        "path": "artifacts/nlp/.archive/synthetic-demo-v4-unseen-structures/test.json",
+        "rows": 21,
+        "split": "test"
+      },
+      {
+        "path": "artifacts/nlp/.archive/synthetic-demo-v4-unseen-structures/train.json",
+        "rows": 105,
+        "split": "train"
+      },
+      {
+        "path": "artifacts/nlp/.archive/synthetic-demo-v4-unseen-structures/validation.json",
+        "rows": 24,
+        "split": "validation"
+      }
+    ],
+    "prior_consolidation": "artifacts/generic-core-consolidation/manual-01-02.json",
+    "registered_datasets": {
+      "DS000001": {
+        "test": 31,
+        "train": 121,
+        "validation": 31
+      },
+      "DS000002": {
+        "test": 37,
+        "train": 280,
+        "validation": 34
+      },
+      "DS000003": {
+        "test": 21,
+        "train": 105,
+        "validation": 24
+      },
+      "DS000004": {
+        "test": 31,
+        "train": 169,
+        "validation": 33
+      },
+      "DS000005": {
+        "test": 31,
+        "train": 144,
+        "validation": 33
+      },
+      "DS000006": {
+        "test": 31,
+        "train": 145,
+        "validation": 34
+      },
+      "DS000007": {
+        "test": 71,
+        "train": 275,
+        "validation": 89
+      }
+    },
+    "registry_files": [
+      "challenges.jsonl",
+      "text_variants.jsonl",
+      "annotations.jsonl",
+      "annotation_reviews.jsonl",
+      "training_examples.jsonl",
+      "datasets.jsonl"
+    ]
+  }
+}
