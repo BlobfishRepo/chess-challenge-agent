@@ -36,6 +36,7 @@ def test_valid_incomplete_prefixes(recognizer, text):
 
 @pytest.mark.parametrize("text", [
     "GARBAGE", "TRANSLATEDX ",
+    "T ", "T ),AND(EQ(T),burger", "AMB reason", "UNSUP\n",
     "TRANSLATED CHALLENGE(FORBID(FROM(T)))",
     "TRANSLATED CHALLENGE(FORBID(NOT(CAPTURE(T),CHECK(T))))",
     "TRANSLATED CHALLENGE(FORBID(CAPTURE(SELF)))",
@@ -86,6 +87,55 @@ def test_byte_limit_uses_serialized_grammar_not_added_token_spacing():
     spaced = "TRANSLATEDCHALLENGE   (   FORBID   (   CAPTURE   (   T   )   )   )"
     assert GrammarPrefixRecognizer(len(grammar)).validate_complete(spaced) == grammar
     assert GrammarPrefixRecognizer(len(grammar) - 1).status(spaced) == (False, False)
+
+
+def test_free_text_reason_bypasses_grammar_cache_without_early_eos():
+    class Tokenizer:
+        eos_token_id = 1
+        pad_token_id = 0
+        unk_token_id = 2
+        pieces = ["<pad>", "</s>", "<unk>", "AMBIGUOUS", " ", "reason", "a word",
+                  "T", "RANSLATED"]
+
+        def __len__(self):
+            return len(self.pieces)
+
+        def convert_ids_to_tokens(self, token_id):
+            return self.pieces[token_id]
+
+        def convert_tokens_to_string(self, tokens):
+            return "".join(tokens)
+
+    adapter = PrefixAllowedTokens(Tokenizer())
+    assert adapter(0, [3]) == [4]
+    assert set(adapter(0, [3, 4])) == {3, 4, 5, 6, 7, 8}
+    assert set(adapter(0, [3, 4, 5])) == {1, 3, 4, 5, 6, 7, 8}
+    assert not adapter.recognizer._status_cache
+    assert not adapter._cache
+    assert adapter(0, [7]) == [8]
+    with pytest.raises(ConstrainedDecodingError, match="invalid constrained prefix"):
+        adapter(0, [7, 4])
+
+
+def test_greedy_tensor_mask_matches_stock_prefix_processor():
+    torch = pytest.importorskip("torch")
+    processors = pytest.importorskip("transformers.generation.logits_process")
+    from chess_app.nlp.constrained_decoding import GreedyGrammarLogitsMask
+
+    class Adapter:
+        _reason_tokens = [3, 4, 5]
+        _reason_tokens_with_eos = [1, 3, 4, 5]
+
+        def __call__(self, batch_id, prefix):
+            return self._reason_tokens_with_eos if len(prefix) > 1 else [4]
+
+    adapter = Adapter()
+    stock = processors.PrefixConstrainedLogitsProcessor(adapter, num_beams=1)
+    optimized = GreedyGrammarLogitsMask(adapter, torch)
+    for prefix in (torch.tensor([[0]]), torch.tensor([[0, 3]])):
+        for scores in (torch.arange(6, dtype=torch.float).unsqueeze(0), torch.full((1, 6), -torch.inf)):
+            assert torch.equal(optimized(prefix, scores), stock(prefix, scores))
+    assert len(optimized._reason_masks) == 1
 
 
 def test_no_valid_next_token_is_explicit_failure():

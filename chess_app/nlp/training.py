@@ -9,6 +9,7 @@ from pathlib import Path
 import platform
 import random
 import subprocess
+from time import perf_counter
 
 from chess_app.nlp.contracts import (GRAMMAR_VERSION, PIPELINE_VERSION, TranslationResult,
                                      meaning_key, model_target, parse_model_output)
@@ -37,6 +38,21 @@ def add_grammar_tokens(tokenizer) -> int:
          "WITHIN", "WITHIN_AFTER", "EACH_BLOCK", "TRANSLATED", "AMBIGUOUS", "UNSUPPORTED"})
     # Single-letter symbols must not split ordinary words such as "The" or "ALLow".
     return tokenizer.add_tokens([AddedToken(token, single_word=True, normalized=False) for token in vocabulary])
+
+
+def resize_grammar_embeddings(model, tokenizer_size: int) -> None:
+    """Preserve the tying actually loaded from the pretrained checkpoint."""
+    inputs = model.get_input_embeddings()
+    if tokenizer_size <= inputs.num_embeddings:
+        return
+    output = model.get_output_embeddings()
+    # FLAN checkpoints can declare tied weights yet store a distinct pretrained
+    # projection. Transformers preserves it at load time, but resize reties
+    # from the configuration unless we reconcile the flag first.
+    if (getattr(model.config, "tie_word_embeddings", False) and output is not None
+            and inputs.weight.data_ptr() != output.weight.data_ptr()):
+        model.config.tie_word_embeddings = False
+    model.resize_token_embeddings(tokenizer_size)
 
 
 def tokenize_examples(rows, tokenizer, max_input_tokens: int, max_output_tokens: int) -> list[dict]:
@@ -125,8 +141,11 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
               max_input_tokens: int, max_output_tokens: int, configuration: dict,
               eval_every_epochs: int = 1, stop_on_perfect: bool = False,
               validation_mode: str = "generation", validation_membership=None,
-              selection_policy="legacy", selection_dataset=None, constrained_validation=True) -> dict:
+              selection_policy="legacy", selection_dataset=None, constrained_validation=True,
+              progress_every: int = 25) -> dict:
     """No test rows enter this function. Save the best epoch by generated validation score."""
+    if progress_every < 0:
+        raise ValueError("Progress interval cannot be negative")
     torch, _, _ = ml_dependencies()
     train_data = tokenize_examples(train_rows, tokenizer, max_input_tokens, max_output_tokens)
     validation_data = tokenize_examples(validation_rows, tokenizer, max_input_tokens, max_output_tokens)
@@ -148,6 +167,10 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
     else:
         raise ValueError("Unknown validation decoding mode")
     for epoch in range(1, epochs + 1):
+        epoch_started = perf_counter()
+        batch_count = math.ceil(len(train_data) / batch_size)
+        if progress_every:
+            print(f"epoch={epoch}/{epochs} phase=train batches={batch_count}", flush=True)
         model.train()
         order = list(range(len(train_data)))
         rng.shuffle(order)
@@ -162,12 +185,29 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
             losses.append(float(loss.detach().cpu()))
+            if progress_every and len(losses) % progress_every == 0:
+                print(f"epoch={epoch}/{epochs} phase=train batch={len(losses)}/{batch_count} "
+                      f"elapsed={perf_counter() - epoch_started:.1f}s", flush=True)
         model.eval()
+        if progress_every:
+            print(f"epoch={epoch}/{epochs} phase=validation_loss "
+                  f"training_elapsed={perf_counter() - epoch_started:.1f}s", flush=True)
         val_loss = validation_token_loss(model, validation_data, tokenizer, torch, batch_size, device)
         report, metrics, by_dataset = None, None, None
         translator.generations.clear()
         if epoch % eval_every_epochs == 0 or epoch == epochs:
-            report = evaluate_examples(validation_rows, translator)
+            decoding_started = perf_counter()
+            if progress_every:
+                print(f"epoch={epoch}/{epochs} phase=validation_decode examples={len(validation_rows)} "
+                      f"mode={validation_mode} constrained={constrained_validation}", flush=True)
+
+            def log_example(index, row):
+                if index == 1 or index % progress_every == 0 or index == len(validation_rows):
+                    print(f"epoch={epoch}/{epochs} phase=validation_decode "
+                          f"starting_example={index}/{len(validation_rows)} id={row['example_id']} "
+                          f"elapsed={perf_counter() - decoding_started:.1f}s", flush=True)
+
+            report = evaluate_examples(validation_rows, translator, progress=log_example if progress_every else None)
             metrics = report["metrics"]
             details = {row["example_id"]: row for row in report["details"]}
             by_dataset = {name: summarize_details([details[eid] for eid in ids])
@@ -208,9 +248,12 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
           allow_agent_labels: bool = False, validation_datasets: list[Path] | None = None,
           dataset_ids: list[str] | None = None, validation_dataset_ids: list[str] | None = None,
           registry_root: Path = Path("data/registry"), protected_holdouts=None,
-          selection_policy="legacy", selection_dataset=None, unconstrained_validation=False) -> dict:
+          selection_policy="legacy", selection_dataset=None, unconstrained_validation=False,
+          progress_every: int = 25) -> dict:
     if tokenizer_mode not in {"native", "grammar"}:
         raise ValueError("tokenizer_mode must be native or grammar")
+    if progress_every < 0:
+        raise ValueError("Progress interval cannot be negative")
     if min(epochs, batch_size, max_input_tokens, max_output_tokens, torch_threads, eval_every_epochs) < 1 or not math.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training sizes must be positive and learning rate must be finite and positive")
     if output.exists():
@@ -266,8 +309,8 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
     tokenizer = tokenizer_class.from_pretrained(model_name, revision=revision, cache_dir=str(cache), local_files_only=local_files_only)
     model = model_class.from_pretrained(model_name, revision=revision, cache_dir=str(cache), local_files_only=local_files_only)
     added_tokens = add_grammar_tokens(tokenizer) if tokenizer_mode == "grammar" else 0
-    if added_tokens and len(tokenizer) > model.get_input_embeddings().num_embeddings:
-        model.resize_token_embeddings(len(tokenizer))
+    if added_tokens:
+        resize_grammar_embeddings(model, len(tokenizer))
     configuration = {"pipeline_version": PIPELINE_VERSION, "grammar_version": GRAMMAR_VERSION,
                      "model_name": model_name, "requested_revision": revision,
                      "resolved_revision": getattr(model.config, "_commit_hash", None),
@@ -281,7 +324,7 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
                      "agent_labels": has_agent_labels, "synthetic_data": has_synthetic,
                      "human_reviewed": not (has_seeds or has_agent_labels or has_synthetic),
                      "tokenizer_mode": tokenizer_mode, "added_tokens": added_tokens,
-                     "eval_every_epochs": eval_every_epochs,
+                     "eval_every_epochs": eval_every_epochs, "progress_every": progress_every,
                      "validation_decoding": {"constrained": not unconstrained_validation, "num_beams": 1, "do_sample": False},
                      "selection_policy": selection_policy, "selection_dataset": selection_dataset,
                      "protected_holdouts": protected_holdouts or [],
@@ -296,4 +339,4 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
                      max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens, configuration=configuration,
                      eval_every_epochs=eval_every_epochs, validation_membership=membership,
                      selection_policy=selection_policy, selection_dataset=selection_dataset,
-                     constrained_validation=not unconstrained_validation)
+                     constrained_validation=not unconstrained_validation, progress_every=progress_every)

@@ -5,6 +5,11 @@ identity, wording variants, grammar translations, provenance, training-example
 links, and immutable release membership. New releases store IDs only; training
 rows are resolved from the registry in memory.
 
+For the current NLP experiments, start with the
+[Generic Core training commands](generic-core/finalization/TRAINING.md).
+Generic Core supplies training and development data. The `core-nlp` view of
+Core supplies separate checkpoint-selection and final-test data.
+
 Published rows may declare `collection_kind` as `training_release` or
 `evaluation_collection`; historical rows without the field remain training
 releases. Evaluation collections use the same stable `EX` membership but keep

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from statistics import mean
-from typing import Protocol
+from typing import Callable, Protocol
 
 from chess_app.grammar import EvaluationContext, evaluate_challenge
 from chess_app.nlp.contracts import TranslationResult, meaning_key
@@ -15,16 +15,17 @@ class Translator(Protocol):
     def translate(self, text: str) -> TranslationResult: ...
 
 
-def evaluate_examples(rows: list[dict], translator: Translator) -> dict:
+def evaluate_examples(rows: list[dict], translator: Translator, *,
+                      progress: Callable[[int, dict], None] | None = None) -> dict:
     if not rows:
         raise ValueError("Cannot evaluate an empty dataset")
     details = []
-    for row in rows:
-        # Registry release resolution authenticates legacy rows against the
-        # canonical registry before adding this marker. Such retained rows may
-        # lack historical move fixtures; report behavior metrics as unavailable
-        # instead of rejecting otherwise valid labels during model evaluation.
-        validate_example(row, allow_registry_legacy=True)
+    for index, row in enumerate(rows, 1):
+        if progress is not None:
+            progress(index, row)
+        # Carry the same registry-only fixture exceptions through evaluation.
+        # Rows without fixtures still contribute to canonical metrics.
+        validate_example(row, allow_registry_legacy=True, allow_registry_nlp_machine_checked=True)
         expected = TranslationResult.from_dict(row["target"])
         prediction = None
         error = None

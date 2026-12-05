@@ -107,6 +107,8 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--torch-threads", type=int, default=1)
     train.add_argument("--tokenizer-mode", choices=("native", "grammar"), default="native")
     train.add_argument("--eval-every-epochs", type=int, default=1)
+    train.add_argument("--progress-every", type=int, default=25,
+                       help="Log every N training batches and validation starts; 0 hides extra progress")
     train.add_argument("--max-input-tokens", type=int, default=256)
     train.add_argument("--max-output-tokens", type=int, default=384)
     train.add_argument("--allow-seed-data", action="store_true")

@@ -24,6 +24,9 @@ end-to-end commands.
 
 [Core (DS000008)](CORE_DATASET_FINAL_CANDIDATE_SELECTION.md) is the current
 chess-agent training release. See [registered full-game training](../chess_app/mcts/README.md#registered-full-game-training)
-for commands using `--dataset Core`. The previous releases DS000001–DS000007 remain
-historical. DS000007 is a possible source for a future parser release, subject
-to review for overlap with Core's validation and test sets.
+for commands using `--dataset Core`. DS000001–DS000007 remain historical releases.
+
+[Generic Core (DS000009)](generic-core/finalization/REPORT.md) is the current NLP
+training release. Use the [training commands](generic-core/finalization/TRAINING.md)
+with the `core-nlp` evaluation view. That view preserves Core's agent membership
+and provides 60 NLP validation and 10 NLP test examples.

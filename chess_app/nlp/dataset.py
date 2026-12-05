@@ -147,6 +147,7 @@ def validate_example(row: Any, *, allow_registry_legacy: bool = False,
         unverified_draft = row["provenance"] in {"human_annotation", "agent_annotation"} and row["review_status"] == "needs_review"
         registry_legacy = allow_registry_legacy and row.get("registry_legacy_compatibility") is True
         registry_nlp_label = (allow_registry_nlp_machine_checked
+                              and row.get("registry_nlp_machine_checked") is True
                               and row["provenance"] == "agent_annotation"
                               and row["review_status"] == "machine_checked"
                               and not fixtures)

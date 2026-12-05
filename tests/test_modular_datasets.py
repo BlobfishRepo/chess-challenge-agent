@@ -147,6 +147,32 @@ def test_live_decoder_policy_and_macro_selection():
     assert selection_score(pooled, datasets, .1, "canonical", "small") == (.1, .5, -.1)
 
 
+def test_published_nlp_labels_pass_evaluation_without_move_fixtures():
+    from pathlib import Path
+    from chess_app.nlp.composition import compose_registry_datasets
+    from chess_app.nlp.contracts import TranslationResult
+    from chess_app.nlp.evaluation import evaluate_examples
+
+    registry = Path(__file__).resolve().parents[1] / "data" / "registry"
+    metadata, splits = compose_registry_datasets(registry, ["DS000009"], ["DS000009", "core-nlp"])
+    rows = splits["validation"]
+    targets = {row["text"]: TranslationResult.from_dict(row["target"]) for row in rows}
+
+    class ReferenceTranslator:
+        def translate(self, text):
+            return targets[text]
+
+    assert len(rows) == 127 and len(metadata["validation_membership"]["core-nlp"]) == 60
+    assert any(row.get("registry_nlp_machine_checked") and not row["fixtures"] for row in rows)
+    report = evaluate_examples(rows, ReferenceTranslator())
+    assert report["metrics"]["canonical_match_rate"] == 1
+
+    row = next(row for row in rows if row.get("registry_nlp_machine_checked"))
+    without_marker = {key: value for key, value in row.items() if key != "registry_nlp_machine_checked"}
+    with pytest.raises(ValueError, match="require both violating and allowed fixtures"):
+        evaluate_examples([without_marker], ReferenceTranslator())
+
+
 def test_explicit_collection_protects_variant_root_without_being_selected(tmp_path):
     snapshot = _approved_snapshot()
     snapshot.annotations[1]["grammar"] = "CHALLENGE(FORBID(CHECK(T)))"

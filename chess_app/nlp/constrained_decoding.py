@@ -8,6 +8,7 @@ final result.
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from dataclasses import dataclass
 import re
 from typing import Iterable
@@ -38,6 +39,7 @@ _NUMBER = re.compile(r"[+-]?(?:\d+\.\d+|\d+)")
 _NUMBER_PREFIX = re.compile(r"[+-]?(?:\d+(?:\.\d*)?)?")
 _SQUARE = re.compile(r"[a-h][1-8]")
 _IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
+_REJECTION_REASON = re.compile(r"^(?:AMBIGUOUS|UNSUPPORTED)(?:\s|$)")
 
 
 @dataclass(frozen=True)
@@ -51,10 +53,13 @@ class _State:
 class GrammarPrefixRecognizer:
     """Recognize prefixes of statically typed Grammar v1.1 model outputs."""
 
+    _CHART_CACHE_LIMIT = 256
+    _STATUS_CACHE_LIMIT = 8192
+
     def __init__(self, max_grammar_bytes: int = MAX_GRAMMAR_BYTES):
         self.max_grammar_bytes = max_grammar_bytes
         self.productions = self._build_productions()
-        self._chart_cache: dict[tuple[str, ...], list[set[_State]]] = {}
+        self._chart_cache: OrderedDict[tuple[str, ...], list[set[_State]]] = OrderedDict()
         self._status_cache: dict[str, tuple[bool, bool]] = {}
 
     def reset_caches(self) -> None:
@@ -156,12 +161,12 @@ class GrammarPrefixRecognizer:
             char = text[position]
             if char in "(),":
                 tokens.append(char); position += 1; continue
-            match = re.match(r"[A-Za-z_][A-Za-z_0-9]*", text[position:])
+            match = _IDENT.match(text, position)
             if match:
                 value = match.group(0); position += len(value)
                 if position == len(text): return tokens, value, "ident"
                 tokens.append(value); continue
-            match = re.match(r"[+-]?(?:\d+\.\d+|\d+)", text[position:])
+            match = _NUMBER.match(text, position)
             if match:
                 value = match.group(0); position += len(value)
                 if position == len(text): return tokens, value, "number"
@@ -208,27 +213,40 @@ class GrammarPrefixRecognizer:
         return True, usable
 
     def _closure(self, states: set[_State], chart: list[set[_State]], index: int) -> set[_State]:
-        changed = True
-        while changed:
-            changed = False
-            for state in tuple(states):
-                if state.dot < len(state.rhs):
-                    symbol = state.rhs[state.dot]
-                    if symbol in self.productions:
-                        for rhs in self.productions[symbol]:
-                            candidate = _State(symbol, rhs, 0, index)
-                            if candidate not in states: states.add(candidate); changed = True
-                else:
-                    for parent in tuple(chart[state.origin]):
-                        if parent.dot < len(parent.rhs) and parent.rhs[parent.dot] == state.lhs:
-                            candidate = _State(parent.lhs, parent.rhs, parent.dot + 1, parent.origin)
-                            if candidate not in states: states.add(candidate); changed = True
+        agenda = list(states)
+        predicted: set[str] = set()
+        nullable: set[str] = set()
+
+        def enqueue(candidate: _State) -> None:
+            if candidate not in states:
+                states.add(candidate)
+                agenda.append(candidate)
+
+        while agenda:
+            state = agenda.pop()
+            if state.dot < len(state.rhs):
+                symbol = state.rhs[state.dot]
+                if symbol in self.productions and symbol not in predicted:
+                    predicted.add(symbol)
+                    for rhs in self.productions[symbol]:
+                        enqueue(_State(symbol, rhs, 0, index))
+                # A waiting state can arrive after its nullable child completed.
+                if symbol in nullable:
+                    enqueue(_State(state.lhs, state.rhs, state.dot + 1, state.origin))
+            else:
+                if state.origin == index:
+                    nullable.add(state.lhs)
+                for parent in tuple(chart[state.origin]):
+                    if parent.dot < len(parent.rhs) and parent.rhs[parent.dot] == state.lhs:
+                        enqueue(_State(parent.lhs, parent.rhs, parent.dot + 1, parent.origin))
         return states
 
     def _chart(self, tokens: list[str]) -> list[set[_State]]:
         key = tuple(tokens)
         cached = self._chart_cache.get(key)
-        if cached is not None: return cached
+        if cached is not None:
+            self._chart_cache.move_to_end(key)
+            return cached
         if not tokens:
             chart: list[set[_State]] = [{_State("ROOT", ("START",), 0, 0)}]
             self._closure(chart[0], chart, 0)
@@ -243,6 +261,8 @@ class GrammarPrefixRecognizer:
             chart.append(following)
             self._closure(chart[-1], chart, index + 1)
         self._chart_cache[key] = chart
+        if len(self._chart_cache) > self._CHART_CACHE_LIMIT:
+            self._chart_cache.popitem(last=False)
         return chart
 
     def _grammar_status(self, grammar: str) -> tuple[bool, bool]:
@@ -286,6 +306,8 @@ class GrammarPrefixRecognizer:
         cached = self._status_cache.get(text)
         if cached is not None: return cached
         result = self._status(text)
+        if len(self._status_cache) >= self._STATUS_CACHE_LIMIT:
+            self._status_cache.clear()
         self._status_cache[text] = result
         return result
 
@@ -298,7 +320,10 @@ class GrammarPrefixRecognizer:
         statuses = ("TRANSLATED", "AMBIGUOUS", "UNSUPPORTED")
         head = leading.split(None, 1)[0]
         if not any(status.startswith(head) for status in statuses): return False, False
-        if head not in {"AMBIGUOUS", "UNSUPPORTED"}: return True, False
+        if head not in {"AMBIGUOUS", "UNSUPPORTED"}:
+            # A partial status must continue immediately. Once whitespace
+            # terminates it, no suffix can turn it into a valid status.
+            return len(leading) == len(head), False
         if len(leading) == len(head): return True, False
         if not leading[len(head)].isspace(): return False, False
         return True, bool(leading[len(head):].strip())
@@ -333,6 +358,9 @@ class PrefixAllowedTokens:
             if fragment: self.fragments[token_id] = fragment
         if not self.fragments:
             raise ValueError("Tokenizer has no usable text tokens for constrained decoding")
+        self._reason_tokens = list(self.fragments)
+        self._reason_tokens_with_eos = [*self._reason_tokens, self.eos_token_id]
+        self._reason_separator_tokens = [tid for tid, text in self.fragments.items() if text[0].isspace()]
         self._trie = _TokenTrieNode()
         for token_id, fragment in self.fragments.items():
             node = self._trie
@@ -361,6 +389,19 @@ class PrefixAllowedTokens:
         ids = input_ids.tolist() if hasattr(input_ids, "tolist") else list(input_ids)
         prefix = self._text(ids)
         self.last_prefix = prefix
+        # Once a rejection status has a separator, its reason is free text.
+        # Do not traverse or cache thousands of vocabulary paths per reason token.
+        if _REJECTION_REASON.match(prefix):
+            head, *reason = prefix.split(None, 1)
+            if reason:
+                allowed = self._reason_tokens_with_eos
+            elif len(prefix) > len(head):
+                allowed = self._reason_tokens
+            else:
+                allowed = self._reason_separator_tokens
+            if not allowed:
+                raise ConstrainedDecodingError("No valid next tokenizer tokens for rejection reason", prefix)
+            return allowed
         cached = self._cache.get(prefix)
         if cached is not None: return cached
         valid, complete = self.recognizer.status(prefix)
@@ -377,7 +418,35 @@ class PrefixAllowedTokens:
         if complete: allowed.append(self.eos_token_id)
         if not allowed:
             raise ConstrainedDecodingError("No valid next tokenizer tokens for grammar prefix", prefix)
-        if len(self._cache) >= 4096:
+        if len(self._cache) >= 256:
             self._cache.pop(next(iter(self._cache)))
         self._cache[prefix] = allowed
         return allowed
+
+
+class GreedyGrammarLogitsMask:
+    """Single-prompt greedy mask with reusable GPU masks for free-text reasons."""
+
+    def __init__(self, constraint, torch):
+        self.constraint = constraint
+        self.torch = torch
+        self._reason_masks = {}
+
+    def __call__(self, input_ids, scores):
+        if input_ids.shape[0] != 1 or scores.shape[0] != 1:
+            raise ValueError("Greedy grammar mask requires one prompt and one beam")
+        allowed = self.constraint(0, input_ids[0])
+        broad = (allowed is self.constraint._reason_tokens
+                 or allowed is self.constraint._reason_tokens_with_eos)
+        key = (len(allowed), scores.device, scores.dtype, scores.shape[-1])
+        mask = self._reason_masks.get(key) if broad else None
+        if mask is None:
+            mask = self.torch.full_like(scores, float("-inf"))
+            indices = self.torch.tensor(allowed, device=scores.device, dtype=self.torch.long)
+            mask.index_fill_(1, indices, 0)
+            if broad:
+                self._reason_masks[key] = mask
+        masked = scores + mask
+        # Match the stock prefix processor's fallback when every allowed
+        # logit is already -inf.
+        return self.torch.where(masked.amax(dim=-1, keepdim=True).isneginf(), mask, masked)

@@ -25,6 +25,23 @@ def test_metric_average_ignores_unavailable_fixture_scores():
     assert _average([None, None]) is None
 
 
+def test_grammar_resize_preserves_loaded_untied_head():
+    from chess_app.nlp.training import resize_grammar_embeddings
+
+    model = T5ForConditionalGeneration(T5Config(vocab_size=32, d_model=16, d_ff=32,
+                                               num_layers=1, num_heads=2, decoder_start_token_id=0))
+    model.set_output_embeddings(torch.nn.Linear(16, 32, bias=False))
+    model.config.tie_word_embeddings = True
+    inputs = model.get_input_embeddings().weight.detach().clone()
+    head = model.get_output_embeddings().weight.detach().clone()
+    resize_grammar_embeddings(model, 35)
+    assert model.get_input_embeddings().num_embeddings == 35
+    assert model.get_output_embeddings().out_features == 35
+    assert model.get_input_embeddings().weight.data_ptr() != model.get_output_embeddings().weight.data_ptr()
+    assert torch.equal(model.get_input_embeddings().weight[:32], inputs)
+    assert torch.equal(model.get_output_embeddings().weight[:32], head)
+
+
 def _tiny_checkpoint(path):
     splitter = pre_tokenizers.Whitespace()
     vocabulary = {"<pad>": 0, "</s>": 1, "<unk>": 2}

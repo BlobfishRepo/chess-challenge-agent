@@ -1,0 +1,237 @@
+{
+  "example_id": "EX000097",
+  "first_status_token_probabilities": {
+    "TRANSLATED": 1.463775788579369e-05,
+    "AMBIGUOUS": 0.0020760369952768087,
+    "UNSUPPORTED": 7.26515099813696e-06
+  },
+  "first_token_top8": [
+    [
+      32111,
+      "CHALLENGE",
+      0.008026286028325558
+    ],
+    [
+      32102,
+      "ACTOR",
+      0.006758558563888073
+    ],
+    [
+      29123,
+      "▁îndrept",
+      0.006028895732015371
+    ],
+    [
+      32118,
+      "DEFENDED",
+      0.004336095415055752
+    ],
+    [
+      27216,
+      "▁organismului",
+      0.004166221711784601
+    ],
+    [
+      32101,
+      "ACHIEVE",
+      0.0040734088979661465
+    ],
+    [
+      31004,
+      "▁sănătos",
+      0.003949635196477175
+    ],
+    [
+      32121,
+      "DELTA_RANK",
+      0.003840565448626876
+    ]
+  ],
+  "archived_validation_status_counts": {
+    "5": {
+      "ambiguous": 127
+    },
+    "10": {
+      "ambiguous": 127
+    }
+  },
+  "prefix_allowed_initial_status_ids": {
+    "TRANSLATED": true,
+    "AMBIGUOUS": true,
+    "UNSUPPORTED": true
+  },
+  "replays": [
+    {
+      "example_id": "EX000097",
+      "seconds": 0.23748239991255105,
+      "constraint_seconds": 0.0,
+      "constraint_calls": 0,
+      "token_ids": [
+        32111,
+        41,
+        32102,
+        41,
+        382,
+        3,
+        201,
+        9853,
+        41,
+        23346,
+        41,
+        32102,
+        41,
+        382,
+        3,
+        201,
+        5647,
+        41,
+        382,
+        3,
+        61,
+        201,
+        6982,
+        61,
+        61,
+        1
+      ],
+      "token_count": 26,
+      "raw": "CHALLENGE (ACTOR (T ),AND (EQ (ACTOR (T ),TO (T )),1)))",
+      "termination": "eos",
+      "status": null,
+      "executable": false,
+      "canonical_exact": false,
+      "mode": "unconstrained"
+    },
+    {
+      "example_id": "EX000097",
+      "seconds": 0.2740208001341671,
+      "constraint_seconds": 0.0029847000259906054,
+      "constraint_calls": 26,
+      "token_ids": [
+        32103,
+        29123,
+        41,
+        9853,
+        41,
+        23346,
+        41,
+        32102,
+        41,
+        382,
+        3,
+        201,
+        20961,
+        3,
+        201,
+        23346,
+        41,
+        5647,
+        41,
+        382,
+        3,
+        201,
+        7318,
+        61,
+        61,
+        1
+      ],
+      "token_count": 26,
+      "raw": "AMBIGUOUS îndrept (AND (EQ (ACTOR (T ),KING ),EQ (TO (T ),2)))",
+      "termination": "eos",
+      "status": "ambiguous",
+      "executable": false,
+      "canonical_exact": false,
+      "mode": "stock"
+    },
+    {
+      "example_id": "EX000097",
+      "seconds": 0.4513497001025826,
+      "constraint_seconds": 0.0033312998712062836,
+      "constraint_calls": 26,
+      "token_ids": [
+        32103,
+        29123,
+        41,
+        9853,
+        41,
+        23346,
+        41,
+        32102,
+        41,
+        382,
+        3,
+        201,
+        20961,
+        3,
+        201,
+        23346,
+        41,
+        5647,
+        41,
+        382,
+        3,
+        201,
+        7318,
+        61,
+        61,
+        1
+      ],
+      "token_count": 26,
+      "raw": "AMBIGUOUS îndrept (AND (EQ (ACTOR (T ),KING ),EQ (TO (T ),2)))",
+      "termination": "eos",
+      "status": "ambiguous",
+      "executable": false,
+      "canonical_exact": false,
+      "mode": "cached"
+    },
+    {
+      "example_id": "EX000097",
+      "seconds": 0.2878205000888556,
+      "constraint_seconds": 0.0024996998254209757,
+      "constraint_calls": 26,
+      "token_ids": [
+        32103,
+        29123,
+        41,
+        9853,
+        41,
+        23346,
+        41,
+        32102,
+        41,
+        382,
+        3,
+        201,
+        20961,
+        3,
+        201,
+        23346,
+        41,
+        5647,
+        41,
+        382,
+        3,
+        201,
+        7318,
+        61,
+        61,
+        1
+      ],
+      "token_count": 26,
+      "raw": "AMBIGUOUS îndrept (AND (EQ (ACTOR (T ),KING ),EQ (TO (T ),2)))",
+      "termination": "eos",
+      "status": "ambiguous",
+      "executable": false,
+      "canonical_exact": false,
+      "mode": "stock"
+    }
+  ],
+  "stock_cached_same_tokens": true,
+  "rejection_mask_microbenchmark": {
+    "iterations": 64,
+    "seconds": {
+      "stock": 0.16461089998483658,
+      "cached": 0.005081400042399764
+    }
+  }
+}

@@ -25,6 +25,8 @@ $genericCoreArgs = @(
 
 The two label flags acknowledge the retained agent-authored labels and existing reference-provenance examples. Neither flag bypasses split or active holdout checks. Constrained decoding is the default. Per-epoch reports separate Generic Core's 67 development examples from Core NLP's 60 validation examples. Core NLP validation canonical exact match is the first checkpoint selection criterion, followed by its status accuracy and pooled validation token loss. The training composition contains no test rows.
 
+The trainer logs each phase and progress every 25 training batches or validation examples. Add `--progress-every 1` to see the ID of each validation example as decoding starts, or `--progress-every 0` for epoch summaries only.
+
 After a run, evaluate its selected checkpoint with the same validation views. Replace the checkpoint path and use a fresh output path if saving the result.
 
 ```powershell

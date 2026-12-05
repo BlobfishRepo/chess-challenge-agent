@@ -62,9 +62,14 @@ class Seq2SeqTranslator:
         encoded = {key: value.to(self.device) for key, value in encoded.items()}
         generation = {"max_new_tokens": self.max_output_tokens, "do_sample": False, "num_beams": 1}
         if use_constraint:
+            from chess_app.nlp.constrained_decoding import GreedyGrammarLogitsMask
+
             constraint = self._constraint()
             constraint.reset()
-            generation["prefix_allowed_tokens_fn"] = constraint
+            mask = getattr(self, "_grammar_logits_mask", None)
+            if mask is None:
+                mask = self._grammar_logits_mask = GreedyGrammarLogitsMask(constraint, self.torch)
+            generation["logits_processor"] = [mask]
         with self.torch.inference_mode():
             output = self.model.generate(**encoded, **generation)
         tokens = output[0].tolist()

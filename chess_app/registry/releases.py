@@ -62,6 +62,8 @@ def _training_row(snapshot: RegistrySnapshot, example: dict[str, Any], *,
     elif provenance == "external_paraphrase":
         row.update(source_category="external_unverified_paraphrase",
                    parent_example_id=example.get("parent_example_id") or example.get("legacy_example_id"))
+    if allow_nlp_machine_checked and provenance == "agent_annotation" and review_status == "machine_checked":
+        row["registry_nlp_machine_checked"] = True
     try:
         return validate_example(row, allow_registry_nlp_machine_checked=allow_nlp_machine_checked)
     except ValueError:
