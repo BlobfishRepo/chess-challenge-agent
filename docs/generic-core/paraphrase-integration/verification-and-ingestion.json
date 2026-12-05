@@ -1,0 +1,1409 @@
+{
+  "batch_id": "20b3ba277d05e51d31713abe0d2e4c9fcfdf19be73cb34853c66e83cca992663",
+  "decisions": [
+    {
+      "source_example_id": "EX000753",
+      "source_annotation_id": "AN000751",
+      "source_text_variant_id": "TV001838",
+      "challenge_id": "CH000282",
+      "root_id": "CH000282",
+      "submitted_wording": "Your knights must remain stationary throughout the game. Capture at least two enemy knights before giving any checks or capturing enemy non-pawn pieces of another type.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),BEFORE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),2),AND(EQ(ACTOR(T),SELF),OR(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),NEQ(CAPTURED_TYPE(T),KNIGHT)),CHECK(T)))),ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),2)))",
+      "grammar_sha256": "6e12821fd5915f46fec54946583bc02278ef2f506c1c8ebf5b67edadd61c8912",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "You may never move one of your knights. You must capture at least two opposing knights during the game. Before those two captures are complete, you may not give check or capture an opposing non-pawn piece other than a knight. The second knight capture cannot give check.",
+      "wording_correction_reason": "State the independent two-capture objective and describe the knight restriction as a move ban. The second knight capture cannot also give check.",
+      "input_native_tokens": 90,
+      "input_grammar_aware_tokens": 86,
+      "registry_mapping": {
+        "import_id": "EX000753",
+        "text_variant_id": "TV002106",
+        "annotation_id": "AN001012",
+        "example_id": "EX001014"
+      }
+    },
+    {
+      "source_example_id": "EX000651",
+      "source_annotation_id": "AN000649",
+      "source_text_variant_id": "TV001793",
+      "challenge_id": "CH001049",
+      "root_id": "CH001049",
+      "submitted_wording": "Complete the following objectives in order: castle your king, then deliver a rook check.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))))",
+      "grammar_sha256": "c0082b236839779ee9ebf076ec2f50f35f24d4cc8ec47fd6b0c1151dfef33c49",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "You must castle, then give check with a rook move on a later turn. A rook move that gives check before you castle does not count and fails the challenge.",
+      "wording_correction_reason": "Specify a rook move that gives check and the failure on an early milestone.",
+      "input_native_tokens": 70,
+      "input_grammar_aware_tokens": 67,
+      "registry_mapping": {
+        "import_id": "EX000651",
+        "text_variant_id": "TV002107",
+        "annotation_id": "AN001013",
+        "example_id": "EX001015"
+      }
+    },
+    {
+      "source_example_id": "EX000507",
+      "source_annotation_id": "AN000505",
+      "source_text_variant_id": "TV001322",
+      "challenge_id": "CH001033",
+      "root_id": "CH001033",
+      "submitted_wording": "You may only take an enemy queen if you've already captured an enemy rook.",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "1dfecebcc91ca28091e85c3cfd193b795a14f6a438c100bf965f911f4672ff21",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "You may only take an enemy queen if you've already captured an enemy rook.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 50,
+      "input_grammar_aware_tokens": 46,
+      "registry_mapping": {
+        "import_id": "EX000507",
+        "text_variant_id": "TV002108",
+        "annotation_id": "AN001014",
+        "example_id": "EX001016"
+      }
+    },
+    {
+      "source_example_id": "EX000508",
+      "source_annotation_id": "AN000506",
+      "source_text_variant_id": "TV001323",
+      "challenge_id": "CH001034",
+      "root_id": "CH001034",
+      "submitted_wording": "Your capture objectives are, in order, an enemy pawn, an enemy knight, and an enemy bishop. Do not complete them out of order.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "grammar_sha256": "6e4c0afedfa346cb1528026a773658ca09474c18eeb689ef3e1052f65eb5a448",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Your capture objectives are, in order, an enemy pawn, an enemy knight, and an enemy bishop. Do not complete them out of order.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 60,
+      "input_grammar_aware_tokens": 56,
+      "registry_mapping": {
+        "import_id": "EX000508",
+        "text_variant_id": "TV002109",
+        "annotation_id": "AN001015",
+        "example_id": "EX001017"
+      }
+    },
+    {
+      "source_example_id": "EX000642",
+      "source_annotation_id": "AN000640",
+      "source_text_variant_id": "TV001784",
+      "challenge_id": "CH001040",
+      "root_id": "CH001040",
+      "submitted_wording": "Castling is a prerequisite for giving check.",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "381535abb83e311d0d735b4183f843c63ce8acee506b8b69afdcd683dee9de3d",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "You may give check only if you castled on an earlier turn.",
+      "wording_correction_reason": "Specify SELF scope and strict earlier-event ordering.",
+      "input_native_tokens": 44,
+      "input_grammar_aware_tokens": 40,
+      "registry_mapping": {
+        "import_id": "EX000642",
+        "text_variant_id": "TV002110",
+        "annotation_id": "AN001016",
+        "example_id": "EX001018"
+      }
+    },
+    {
+      "source_example_id": "EX000643",
+      "source_annotation_id": "AN000641",
+      "source_text_variant_id": "TV001785",
+      "challenge_id": "CH001041",
+      "root_id": "CH001041",
+      "submitted_wording": "You must play a knight move followed at some later point by a rook move, without moving a rook before the knight milestone.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))))",
+      "grammar_sha256": "19f4cea1bd0211cc1f7dca0667e0c50897af27196532dade4457a86e25f4903b",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "You must play a knight move followed at some later point by a rook move, without moving a rook before the knight milestone.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 63,
+      "input_grammar_aware_tokens": 59,
+      "registry_mapping": {
+        "import_id": "EX000643",
+        "text_variant_id": "TV002111",
+        "annotation_id": "AN001017",
+        "example_id": "EX001019"
+      }
+    },
+    {
+      "source_example_id": "EX000706",
+      "source_annotation_id": "AN000704",
+      "source_text_variant_id": "TV001417",
+      "challenge_id": "CH000250",
+      "root_id": "CH000250",
+      "submitted_wording": "Until you have no pawns remaining on the board, you are forbidden from taking enemy material.",
+      "grammar": "CHALLENGE(BEFORE(EQ(COUNT_MANS(SELF,PAWN),0),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "cb39a7af24c9eb0c1442b34f7870002b626002c632d00102aea8dda65412a2b1",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Until you have no pawns remaining on the board, you are forbidden from taking enemy material.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 51,
+      "input_grammar_aware_tokens": 47,
+      "registry_mapping": {
+        "import_id": "EX000706",
+        "text_variant_id": "TV002112",
+        "annotation_id": "AN001018",
+        "example_id": "EX001020"
+      }
+    },
+    {
+      "source_example_id": "EX000238",
+      "source_annotation_id": "AN000238",
+      "source_text_variant_id": "TV001056",
+      "challenge_id": "CH001000",
+      "root_id": "CH001000",
+      "submitted_wording": "Your opponent may capture with a queen only if they previously had four or more pawns remaining after a move by either side.",
+      "grammar": "CHALLENGE(BEFORE(GTE(COUNT_MANS(OPP,PAWN),4),AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))))",
+      "grammar_sha256": "77f7570eef38eff3c559edb26fdcff71f4f4dfe9569ce086b0d880bdeacf9fff",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Your opponent may capture with a queen only if they previously had four or more pawns remaining after a move by either side.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 59,
+      "input_grammar_aware_tokens": 55,
+      "registry_mapping": {
+        "import_id": "EX000238",
+        "text_variant_id": "TV002113",
+        "annotation_id": "AN001019",
+        "example_id": "EX001021"
+      }
+    },
+    {
+      "source_example_id": "EX000232",
+      "source_annotation_id": "AN000232",
+      "source_text_variant_id": "TV001050",
+      "challenge_id": "CH000998",
+      "root_id": "CH000998",
+      "submitted_wording": "Your opponent's bishops cannot move until your opponent has made a move ending on the eighth rank.",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),8)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))",
+      "grammar_sha256": "5ecd2962004e2b5f851ade71a5a2e8e4cb24d97383521d5c0bf9253005333cc4",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Your opponent's bishops cannot move until your opponent has made a move ending on the eighth rank.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 51,
+      "input_grammar_aware_tokens": 47,
+      "registry_mapping": {
+        "import_id": "EX000232",
+        "text_variant_id": "TV002114",
+        "annotation_id": "AN001020",
+        "example_id": "EX001022"
+      }
+    },
+    {
+      "source_example_id": "EX000630",
+      "source_annotation_id": "AN000628",
+      "source_text_variant_id": "TV001389",
+      "challenge_id": "CH000222",
+      "root_id": "CH000222",
+      "submitted_wording": "Whenever the enemy queen moves, respond by moving your king nearer to the square she just landed on.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),LT(DISTANCE(TO(T),TO(PREVIOUS_TURN(T,OPP))),DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP)))))))",
+      "grammar_sha256": "a4d869b0b98d38110ce7a65d4554bfa5afb8b6387b420df6a936c0540be7bf99",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "After every opposing queen move, your next turn must move your king closer to the queen's destination, measured by the larger change in rank or file.",
+      "wording_correction_reason": "State the next-SELF timing and the Chebyshev distance metric.",
+      "input_native_tokens": 62,
+      "input_grammar_aware_tokens": 58,
+      "registry_mapping": {
+        "import_id": "EX000630",
+        "text_variant_id": "TV002115",
+        "annotation_id": "AN001021",
+        "example_id": "EX001023"
+      }
+    },
+    {
+      "source_example_id": "EX000709",
+      "source_annotation_id": "AN000707",
+      "source_text_variant_id": "TV001421",
+      "challenge_id": "CH000254",
+      "root_id": "CH000254",
+      "submitted_wording": "Let the rank of your opponent's destination determine your response: move a pawn for odd ranks and a non-pawn piece for even ranks.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(MOD(RANK(TO(T)),2),0)),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))),WHEN(AND(EQ(ACTOR(T),OPP),EQ(MOD(RANK(TO(T)),2),1)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))))",
+      "grammar_sha256": "4a009497fc9dd8f599780f77569027e650b069648d896d3e16089c4a961cd6a4",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "On your next turn after each opponent move, move a pawn if their destination rank was odd, or a non-pawn piece if it was even.",
+      "wording_correction_reason": "Make the trigger and exact response turn explicit.",
+      "input_native_tokens": 66,
+      "input_grammar_aware_tokens": 62,
+      "registry_mapping": {
+        "import_id": "EX000709",
+        "text_variant_id": "TV002116",
+        "annotation_id": "AN001022",
+        "example_id": "EX001024"
+      }
+    },
+    {
+      "source_example_id": "EX000728",
+      "source_annotation_id": "AN000726",
+      "source_text_variant_id": "TV001442",
+      "challenge_id": "CH000275",
+      "root_id": "CH000275",
+      "submitted_wording": "Keep a running tally of your forward moves. Whenever that tally reaches another multiple of two, your next move must be backward.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),GT(DELTA_RANK(T),0),EQ(MOD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),GT(DELTA_RANK(T),0))),2),0)),AND(EQ(ACTOR(T),SELF),LT(DELTA_RANK(T),0))))",
+      "grammar_sha256": "dac06d72174480cf82ba4e0de63181d470ea755ed2e43e10cfeccfc7db6dda0b",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Keep a running tally of your forward moves. Whenever that tally reaches another multiple of two, your next move must be backward.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 62,
+      "input_grammar_aware_tokens": 58,
+      "registry_mapping": {
+        "import_id": "EX000728",
+        "text_variant_id": "TV002117",
+        "annotation_id": "AN001023",
+        "example_id": "EX001025"
+      }
+    },
+    {
+      "source_example_id": "EX000733",
+      "source_annotation_id": "AN000731",
+      "source_text_variant_id": "TV001448",
+      "challenge_id": "CH000281",
+      "root_id": "CH000281",
+      "submitted_wording": "Losing any of your material obliges you to respond with a queen move ending somewhere on the f-file.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),F))))",
+      "grammar_sha256": "eca464465f7bdfc4d105b899a90e6ce27c741a80ad04739123854c091c5183e6",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "Whenever your opponent makes a capture, your next move must be a queen move that lands on the f-file.",
+      "wording_correction_reason": "Use the actual opposing-capture trigger and exact response turn.",
+      "input_native_tokens": 57,
+      "input_grammar_aware_tokens": 53,
+      "registry_mapping": {
+        "import_id": "EX000733",
+        "text_variant_id": "TV002118",
+        "annotation_id": "AN001024",
+        "example_id": "EX001026"
+      }
+    },
+    {
+      "source_example_id": "EX000812",
+      "source_annotation_id": "AN000810",
+      "source_text_variant_id": "TV001900",
+      "challenge_id": "CH001100-0001",
+      "root_id": "CH001100",
+      "submitted_wording": "If any of your men are threatened after an enemy move, your immediate response must place one of your men on an unattacked square.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,ALL),ATTACKED(m))),AND(EQ(ACTOR(T),SELF),NOT(ATTACKED(MAN(T))))))",
+      "grammar_sha256": "527feff7684b333cf620d9262b3917ff75bdee982c4e48a872b68a0b2bb4f7a5",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "If any of your men are threatened after an enemy move, your immediate response must place one of your men on an unattacked square.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 58,
+      "input_grammar_aware_tokens": 54,
+      "registry_mapping": {
+        "import_id": "EX000812",
+        "text_variant_id": "TV002119",
+        "annotation_id": "AN001025",
+        "example_id": "EX001027"
+      }
+    },
+    {
+      "source_example_id": "EX000536",
+      "source_annotation_id": "AN000534",
+      "source_text_variant_id": "TV000044",
+      "challenge_id": "CH000045",
+      "root_id": "CH000045",
+      "submitted_wording": "Capturing an enemy queen is forbidden. Furthermore, every enemy queen move must be answered with a king move.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "7aa109326bd4102062a4c6325482f2a36cf8fba25bd00da9c491a942dbd82f42",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Capturing an enemy queen is forbidden. Furthermore, every enemy queen move must be answered with a king move.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 54,
+      "input_grammar_aware_tokens": 50,
+      "registry_mapping": {
+        "import_id": "EX000536",
+        "text_variant_id": "TV002120",
+        "annotation_id": "AN001026",
+        "example_id": "EX001028"
+      }
+    },
+    {
+      "source_example_id": "EX000552",
+      "source_annotation_id": "AN000550",
+      "source_text_variant_id": "TV000138",
+      "challenge_id": "CH000139",
+      "root_id": "CH000139",
+      "submitted_wording": "Alternate categories with your opponent: answer a pawn move with a non-pawn move, and answer any non-pawn move with a pawn move.",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))),WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))))",
+      "grammar_sha256": "c5ec885b32e4fd68e2e770d21e05cdb6e546978c7fa682327ffd4defe51e5d23",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Alternate categories with your opponent: answer a pawn move with a non-pawn move, and answer any non-pawn move with a pawn move.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 69,
+      "input_grammar_aware_tokens": 65,
+      "registry_mapping": {
+        "import_id": "EX000552",
+        "text_variant_id": "TV002121",
+        "annotation_id": "AN001027",
+        "example_id": "EX001029"
+      }
+    },
+    {
+      "source_example_id": "EX000652",
+      "source_annotation_id": "AN000650",
+      "source_text_variant_id": "TV001794",
+      "challenge_id": "CH001050",
+      "root_id": "CH001050",
+      "submitted_wording": "Whenever one of your knights takes something, you must play another knight move within your next two turns.",
+      "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+      "grammar_sha256": "5c701b3b54cbb318d804ef8e4915bae3ee051b855660f35ed65e82bb43af9360",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Whenever one of your knights takes something, you must play another knight move within your next two turns.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 51,
+      "input_grammar_aware_tokens": 47,
+      "registry_mapping": {
+        "import_id": "EX000652",
+        "text_variant_id": "TV002122",
+        "annotation_id": "AN001028",
+        "example_id": "EX001030"
+      }
+    },
+    {
+      "source_example_id": "EX000645",
+      "source_annotation_id": "AN000643",
+      "source_text_variant_id": "TV001787",
+      "challenge_id": "CH001043",
+      "root_id": "CH001043",
+      "submitted_wording": "Divide the game into successive ten-full-move blocks. You must play at least one pawn move in each completed block.",
+      "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN)))))",
+      "grammar_sha256": "0cc5f67c85209fea4570c441815365e5163d297e742f5c590e775b1b0109e549",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Divide the game into successive ten-full-move blocks. You must play at least one pawn move in each completed block.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 59,
+      "input_grammar_aware_tokens": 55,
+      "registry_mapping": {
+        "import_id": "EX000645",
+        "text_variant_id": "TV002123",
+        "annotation_id": "AN001029",
+        "example_id": "EX001031"
+      }
+    },
+    {
+      "source_example_id": "EX000646",
+      "source_annotation_id": "AN000644",
+      "source_text_variant_id": "TV001788",
+      "challenge_id": "CH001044",
+      "root_id": "CH001044",
+      "submitted_wording": "Every completed group of eight full moves must include a knight move of your own.",
+      "grammar": "CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))",
+      "grammar_sha256": "40de08c16d45504c929b4a5523c53a39ad4665af9edc8657f0d3a5e94b2d92b9",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Every completed group of eight full moves must include a knight move of your own.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 46,
+      "input_grammar_aware_tokens": 42,
+      "registry_mapping": {
+        "import_id": "EX000646",
+        "text_variant_id": "TV002124",
+        "annotation_id": "AN001030",
+        "example_id": "EX001032"
+      }
+    },
+    {
+      "source_example_id": "EX000559",
+      "source_annotation_id": "AN000557",
+      "source_text_variant_id": "TV000130",
+      "challenge_id": "CH000131",
+      "root_id": "CH000131",
+      "submitted_wording": "Each complete ten-full-move segment of the game must contain an en passant capture performed by you.",
+      "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)))))",
+      "grammar_sha256": "11083706944209312b884ded28fcf25123762d3541e11a8fa95ca0c3c1dd66bd",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Each complete ten-full-move segment of the game must contain an en passant capture performed by you.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 54,
+      "input_grammar_aware_tokens": 50,
+      "registry_mapping": {
+        "import_id": "EX000559",
+        "text_variant_id": "TV002125",
+        "annotation_id": "AN001031",
+        "example_id": "EX001033"
+      }
+    },
+    {
+      "source_example_id": "EX000762",
+      "source_annotation_id": "AN000760",
+      "source_text_variant_id": "TV001847",
+      "challenge_id": "CH001085",
+      "root_id": "CH001085",
+      "submitted_wording": "Spare all opposing queens, but make sure at least one is threatened during every completed group of five full moves.",
+      "grammar": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(EXISTS(m,MANS(OPP,QUEEN),ATTACKED(m)))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "f385258614ef0179df7200eb5919c113e58ddeabe9001f04e7f6b85f9f1d4be7",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "Never capture an opposing queen. In every completed block of five full moves, there must be at least one post-move position in which an opposing queen is under attack.",
+      "wording_correction_reason": "Distinguish capture prevention from keeping all queens on the board and specify post-move timing.",
+      "input_native_tokens": 66,
+      "input_grammar_aware_tokens": 62,
+      "registry_mapping": {
+        "import_id": "EX000762",
+        "text_variant_id": "TV002126",
+        "annotation_id": "AN001032",
+        "example_id": "EX001034"
+      }
+    },
+    {
+      "source_example_id": "EX000274",
+      "source_annotation_id": "AN000274",
+      "source_text_variant_id": "TV001092",
+      "challenge_id": "CH001012",
+      "root_id": "CH001012",
+      "submitted_wording": "Split the game into consecutive groups of eight individual turns. In each completed group, you must either land on d7 or deliver a check at least once.",
+      "grammar": "CHALLENGE(EACH_BLOCK(8,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7)),AND(EQ(ACTOR(T),SELF),CHECK(T))))))",
+      "grammar_sha256": "b3408161c82d78e43b4382873c2d3cfad06ebb132f79a45aa305b40fe398bdd1",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Split the game into consecutive groups of eight individual turns. In each completed group, you must either land on d7 or deliver a check at least once.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 62,
+      "input_grammar_aware_tokens": 58,
+      "registry_mapping": {
+        "import_id": "EX000274",
+        "text_variant_id": "TV002127",
+        "annotation_id": "AN001033",
+        "example_id": "EX001035"
+      }
+    },
+    {
+      "source_example_id": "EX000861",
+      "source_annotation_id": "AN000859",
+      "source_text_variant_id": "TV001953",
+      "challenge_id": "CH001115",
+      "root_id": "CH001115",
+      "submitted_wording": "Divide the game into ten-move rounds, counting a turn by each side as one full move. Every finished round needs a promotion, an en passant capture, or castling by either player.",
+      "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(OR(EN_PASSANT(T),CASTLE(T),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))))",
+      "grammar_sha256": "165a354085b0f0b99b2ebc1f31989aaa5bf88c57f1bf6a9186993ad7d741ed16",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Divide the game into ten-move rounds, counting a turn by each side as one full move. Every finished round needs a promotion, an en passant capture, or castling by either player.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 73,
+      "input_grammar_aware_tokens": 69,
+      "registry_mapping": {
+        "import_id": "EX000861",
+        "text_variant_id": "TV002128",
+        "annotation_id": "AN001034",
+        "example_id": "EX001036"
+      }
+    },
+    {
+      "source_example_id": "EX000658",
+      "source_annotation_id": "AN000656",
+      "source_text_variant_id": "TV001800",
+      "challenge_id": "CH001056",
+      "root_id": "CH001056",
+      "submitted_wording": "By the end of your tenth turn, you must have reached a position after one of your moves where both a friendly knight and a friendly bishop are protected and occupy ranks two through seven.",
+      "grammar": "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),EXISTS(p0,MANS(SELF,KNIGHT),AND(GTE(RANK(SQUARE(p0)),2),LTE(RANK(SQUARE(p0)),7),DEFENDED(p0))),EXISTS(p1,MANS(SELF,BISHOP),AND(GTE(RANK(SQUARE(p1)),2),LTE(RANK(SQUARE(p1)),7),DEFENDED(p1))))))",
+      "grammar_sha256": "26c9e75ffc47a4e9830f0e8d78b6f1f51101bd6df05a49df6bd10e453998e219",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "By the end of your tenth turn, you must have reached a position after one of your moves where both a friendly knight and a friendly bishop are protected and occupy ranks two through seven.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 72,
+      "input_grammar_aware_tokens": 68,
+      "registry_mapping": {
+        "import_id": "EX000658",
+        "text_variant_id": "TV002129",
+        "annotation_id": "AN001035",
+        "example_id": "EX001037"
+      }
+    },
+    {
+      "source_example_id": "EX000752",
+      "source_annotation_id": "AN000750",
+      "source_text_variant_id": "TV001416",
+      "challenge_id": "CH000249",
+      "root_id": "CH000249",
+      "submitted_wording": "Keep every queen of your own safe throughout the game: none may be threatened or taken.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),FORBID(EXISTS(m,MANS(SELF,QUEEN),ATTACKED(m))))",
+      "grammar_sha256": "2ca872a555c3caacf14da5bf0482a4b82d247d5cc53799faabb49ca21849281e",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Keep every queen of your own safe throughout the game: none may be threatened or taken.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 47,
+      "input_grammar_aware_tokens": 43,
+      "registry_mapping": {
+        "import_id": "EX000752",
+        "text_variant_id": "TV002130",
+        "annotation_id": "AN001036",
+        "example_id": "EX001038"
+      }
+    },
+    {
+      "source_example_id": "EX000650",
+      "source_annotation_id": "AN000648",
+      "source_text_variant_id": "TV001792",
+      "challenge_id": "CH001048",
+      "root_id": "CH001048",
+      "submitted_wording": "An allied rook must never be threatened while occupying the a-file, regardless of whose move creates the threat.",
+      "grammar": "CHALLENGE(FORBID(EXISTS(r,MANS(SELF,ROOK),AND(EQ(FILE(SQUARE(r)),A),ATTACKED(r)))))",
+      "grammar_sha256": "fc20b97174333bed4026db4baefbd2403718c95d9a4097880ff3501824491c65",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "An allied rook must never be threatened while occupying the a-file, regardless of whose move creates the threat.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 60,
+      "input_grammar_aware_tokens": 56,
+      "registry_mapping": {
+        "import_id": "EX000650",
+        "text_variant_id": "TV002131",
+        "annotation_id": "AN001037",
+        "example_id": "EX001039"
+      }
+    },
+    {
+      "source_example_id": "EX000666",
+      "source_annotation_id": "AN000664",
+      "source_text_variant_id": "TV001808",
+      "challenge_id": "CH001064",
+      "root_id": "CH001064",
+      "submitted_wording": "Your b-file pawns and g-file pawns cannot both be under threat simultaneously.",
+      "grammar": "CHALLENGE(FORBID(AND(EXISTS(p,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(p)),B),ATTACKED(p))),EXISTS(p,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(p)),G),ATTACKED(p))))))",
+      "grammar_sha256": "fefce69e0ba40dce1a0640d1ab79c0a0a263f98fd72336ca84e725f9b11eeeab",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "After any move, you cannot have both an attacked pawn on the b-file and an attacked pawn on the g-file.",
+      "wording_correction_reason": "Specify existential scope on each file and the post-move observation point.",
+      "input_native_tokens": 61,
+      "input_grammar_aware_tokens": 57,
+      "registry_mapping": {
+        "import_id": "EX000666",
+        "text_variant_id": "TV002132",
+        "annotation_id": "AN001038",
+        "example_id": "EX001040"
+      }
+    },
+    {
+      "source_example_id": "EX000655",
+      "source_annotation_id": "AN000653",
+      "source_text_variant_id": "TV001797",
+      "challenge_id": "CH001053",
+      "root_id": "CH001053",
+      "submitted_wording": "Whenever an enemy piece or pawn attacks one of your knights or bishops, that threatened piece must also have friendly protection.",
+      "grammar": "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,MINOR),AND(ATTACKED(p),NOT(DEFENDED(p))))))",
+      "grammar_sha256": "18a571cba4a5b16cde165aecec3ef8fe8c4ee0df1ac6dc5daefe14130181e8ff",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Whenever an enemy piece or pawn attacks one of your knights or bishops, that threatened piece must also have friendly protection.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 57,
+      "input_grammar_aware_tokens": 53,
+      "registry_mapping": {
+        "import_id": "EX000655",
+        "text_variant_id": "TV002133",
+        "annotation_id": "AN001039",
+        "example_id": "EX001041"
+      }
+    },
+    {
+      "source_example_id": "EX000668",
+      "source_annotation_id": "AN000666",
+      "source_text_variant_id": "TV001810",
+      "challenge_id": "CH001066",
+      "root_id": "CH001066",
+      "submitted_wording": "At victory, retain at least one bishop or knight and ensure that every remaining bishop and knight of yours is protected.",
+      "grammar": "CHALLENGE(AT_END(AND(GT(COUNT_MANS(SELF,MINOR),0),FORALL(p,MANS(SELF,MINOR),DEFENDED(p)))))",
+      "grammar_sha256": "eb42ec9cc7aecc0b88dda5d96e7b57aa11732ec53dbd514971169e411ff1ee8f",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "At victory, retain at least one bishop or knight and ensure that every remaining bishop and knight of yours is protected.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 53,
+      "input_grammar_aware_tokens": 49,
+      "registry_mapping": {
+        "import_id": "EX000668",
+        "text_variant_id": "TV002134",
+        "annotation_id": "AN001040",
+        "example_id": "EX001042"
+      }
+    },
+    {
+      "source_example_id": "EX000750",
+      "source_annotation_id": "AN000748",
+      "source_text_variant_id": "TV000124",
+      "challenge_id": "CH000125",
+      "root_id": "CH000125",
+      "submitted_wording": "Once you've completed your second move, all your surviving queens must remain inside the central sixteen squares for the rest of the game.",
+      "grammar": "CHALLENGE(FORBID(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2))),EXISTS(q,MANS(SELF,QUEEN),OR(EQ(FILE(SQUARE(q)),A),EQ(FILE(SQUARE(q)),B),EQ(FILE(SQUARE(q)),G),EQ(FILE(SQUARE(q)),H),LT(RANK(SQUARE(q)),3),GT(RANK(SQUARE(q)),6))))))",
+      "grammar_sha256": "8b6863cd332d1f37097a5d30d29282ec3bbcc3cc7eb864f4c65f3f87a79db82c",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Once you've completed your second move, all your surviving queens must remain inside the central sixteen squares for the rest of the game.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 59,
+      "input_grammar_aware_tokens": 55,
+      "registry_mapping": {
+        "import_id": "EX000750",
+        "text_variant_id": "TV002135",
+        "annotation_id": "AN001041",
+        "example_id": "EX001043"
+      }
+    },
+    {
+      "source_example_id": "EX000717",
+      "source_annotation_id": "AN000715",
+      "source_text_variant_id": "TV001429",
+      "challenge_id": "CH000262",
+      "root_id": "CH000262",
+      "submitted_wording": "The board gradually floods from your side. After every five completed full moves, another rank becomes flooded, starting with your home rank. You may not move any of your men from flooded squares.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(FROM(T)),COUNT_EVENTS(AND(GT(TURN_NUMBER(T),1),EQ(MOD(TURN_NUMBER(T),10),1))))),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(FROM(T)),SUB(9,COUNT_EVENTS(AND(GT(TURN_NUMBER(T),1),EQ(MOD(TURN_NUMBER(T),10),1))))))))))",
+      "grammar_sha256": "15c16ba0ff37ac3f2080761dcb121d585b6c6705962a5a2f4d36abac649921e1",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "The board gradually floods from your side. After every five completed full moves, another rank becomes flooded, starting with your home rank. You may not move any of your men from flooded squares.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 71,
+      "input_grammar_aware_tokens": 67,
+      "registry_mapping": {
+        "import_id": "EX000717",
+        "text_variant_id": "TV002136",
+        "annotation_id": "AN001042",
+        "example_id": "EX001044"
+      }
+    },
+    {
+      "source_example_id": "EX000740",
+      "source_annotation_id": "AN000738",
+      "source_text_variant_id": "TV001457",
+      "challenge_id": "CH000290",
+      "root_id": "CH000290",
+      "submitted_wording": "Promote three or more of your pawns specifically to bishops. Throughout the game, neither player may capture a bishop.",
+      "grammar": "CHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EXISTS(m,MANS(SELF,BISHOP),EQ(SQUARE(m),TO(T))))),3)),FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "grammar_sha256": "6d6e785a56fed5841437c01476a71bcd01e19005f391cbc536048f49085572d0",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Promote three or more of your pawns specifically to bishops. Throughout the game, neither player may capture a bishop.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 57,
+      "input_grammar_aware_tokens": 53,
+      "registry_mapping": {
+        "import_id": "EX000740",
+        "text_variant_id": "TV002137",
+        "annotation_id": "AN001043",
+        "example_id": "EX001045"
+      }
+    },
+    {
+      "source_example_id": "EX000557",
+      "source_annotation_id": "AN000555",
+      "source_text_variant_id": "TV000091",
+      "challenge_id": "CH000092",
+      "root_id": "CH000092",
+      "submitted_wording": "Your opponent must have castled before you can give check. Your checkmating move must also leave them without any queens, rooks, bishops, or knights.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),OR(GT(COUNT_MANS(OPP,KNIGHT),0),GT(COUNT_MANS(OPP,BISHOP),0),GT(COUNT_MANS(OPP,ROOK),0),GT(COUNT_MANS(OPP,QUEEN),0)))))",
+      "grammar_sha256": "45f8d966cd2905070fd79d0faf91ff51dbde737479dfbe19be4288edc4a1415b",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Your opponent must have castled before you can give check. Your checkmating move must also leave them without any queens, rooks, bishops, or knights.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 68,
+      "input_grammar_aware_tokens": 64,
+      "registry_mapping": {
+        "import_id": "EX000557",
+        "text_variant_id": "TV002138",
+        "annotation_id": "AN001044",
+        "example_id": "EX001046"
+      }
+    },
+    {
+      "source_example_id": "EX000736",
+      "source_annotation_id": "AN000734",
+      "source_text_variant_id": "TV001452",
+      "challenge_id": "CH000285",
+      "root_id": "CH000285",
+      "submitted_wording": "Achieve queen promotion with at least seven of your pawns over the course of the game.",
+      "grammar": "CHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EXISTS(m,MANS(SELF,QUEEN),EQ(SQUARE(m),TO(T))))),7)))",
+      "grammar_sha256": "ac0ab26d50a66510136cc76575d6a5552117ee708f55eb6a082d8fbca0e2cb95",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Achieve queen promotion with at least seven of your pawns over the course of the game.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 51,
+      "input_grammar_aware_tokens": 47,
+      "registry_mapping": {
+        "import_id": "EX000736",
+        "text_variant_id": "TV002139",
+        "annotation_id": "AN001045",
+        "example_id": "EX001047"
+      }
+    },
+    {
+      "source_example_id": "EX000527",
+      "source_annotation_id": "AN000525",
+      "source_text_variant_id": "TV000142",
+      "challenge_id": "CH000143",
+      "root_id": "CH000143",
+      "submitted_wording": "Your king must have landed on a1, a8, h1, and h8 by the time you deliver checkmate.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),NOT(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),a1))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),a8))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),h1))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),h8))))))))",
+      "grammar_sha256": "0d30ab43d9d78199948c5b2e9883f8779979ae7069f2b4bae0440f8e942efcdf",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Your king must have landed on a1, a8, h1, and h8 by the time you deliver checkmate.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 58,
+      "input_grammar_aware_tokens": 54,
+      "registry_mapping": {
+        "import_id": "EX000527",
+        "text_variant_id": "TV002140",
+        "annotation_id": "AN001046",
+        "example_id": "EX001048"
+      }
+    },
+    {
+      "source_example_id": "EX000716",
+      "source_annotation_id": "AN000714",
+      "source_text_variant_id": "TV001831",
+      "challenge_id": "CH000261-0001",
+      "root_id": "CH000261",
+      "submitted_wording": "Follow every pawn move of your own by moving a non-pawn piece onto the square that the pawn just left.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PAWN),OR(NOT(IN(TYPE(MAN(T)),PIECE)),NEQ(TO(T),FROM(PREVIOUS_TURN(T,SELF)))))))",
+      "grammar_sha256": "ec6927d885ebaca043ffc04c359d53d9d27bc04ab616a2ab5e01d18c39e632ff",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "If you take another turn after moving a pawn, you must use a non-pawn piece and land it on the square the pawn left.",
+      "wording_correction_reason": "The next-SELF move is restricted if it exists. A final pawn move creates no pending obligation.",
+      "input_native_tokens": 64,
+      "input_grammar_aware_tokens": 60,
+      "registry_mapping": {
+        "import_id": "EX000716",
+        "text_variant_id": "TV002141",
+        "annotation_id": "AN001047",
+        "example_id": "EX001049"
+      }
+    },
+    {
+      "source_example_id": "EX000634",
+      "source_annotation_id": "AN000632",
+      "source_text_variant_id": "TV001777",
+      "challenge_id": "CH000177-0001",
+      "root_id": "CH000177",
+      "submitted_wording": "Spend your first five turns moving exclusively within files a–d, then your next five within files e–h. Keep alternating between these halves in groups of five personal turns, without crossing their boundaries.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(LT(MOD(SUB(PLAYER_TURN_NUMBER(T),1),10),5),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H))),AND(GTE(MOD(SUB(PLAYER_TURN_NUMBER(T),1),10),5),OR(EQ(FILE(FROM(T)),A),EQ(FILE(FROM(T)),B),EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))))",
+      "grammar_sha256": "d5973587fb8ece2ad1e81bccf735565fb59319f1cdfbdc303db900446ae0622f",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Spend your first five turns moving exclusively within files a–d, then your next five within files e–h. Keep alternating between these halves in groups of five personal turns, without crossing their boundaries.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 73,
+      "input_grammar_aware_tokens": 69,
+      "registry_mapping": {
+        "import_id": "EX000634",
+        "text_variant_id": "TV002142",
+        "annotation_id": "AN001048",
+        "example_id": "EX001050"
+      }
+    },
+    {
+      "source_example_id": "EX000517",
+      "source_annotation_id": "AN000515",
+      "source_text_variant_id": "TV000063",
+      "challenge_id": "CH000064",
+      "root_id": "CH000064",
+      "submitted_wording": "Treat your moves as pairs. The second move of each pair must start on the square where your first move ended.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))",
+      "grammar_sha256": "1632bcece8fd7a376f624e1b2e0294ef15e403d05f8727fae4d102061173aceb",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Treat your moves as pairs. The second move of each pair must start on the square where your first move ended.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 52,
+      "input_grammar_aware_tokens": 48,
+      "registry_mapping": {
+        "import_id": "EX000517",
+        "text_variant_id": "TV002143",
+        "annotation_id": "AN001049",
+        "example_id": "EX001051"
+      }
+    },
+    {
+      "source_example_id": "EX000616",
+      "source_annotation_id": "AN000614",
+      "source_text_variant_id": "TV001375",
+      "challenge_id": "CH000208",
+      "root_id": "CH000208",
+      "submitted_wording": "For each pair of your moves, both moving units must originate from the same file.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FILE(FROM(T)),FILE(FROM(PREVIOUS_TURN(T,SELF)))))))",
+      "grammar_sha256": "1308dae42884a03b9e12086aa081ba8e04884b6594733009b857b845ec5b63f5",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "For each pair of your moves, both moving units must originate from the same file.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 46,
+      "input_grammar_aware_tokens": 42,
+      "registry_mapping": {
+        "import_id": "EX000616",
+        "text_variant_id": "TV002144",
+        "annotation_id": "AN001050",
+        "example_id": "EX001052"
+      }
+    },
+    {
+      "source_example_id": "EX000635",
+      "source_annotation_id": "AN000633",
+      "source_text_variant_id": "TV001778",
+      "challenge_id": "CH000190-0001",
+      "root_id": "CH000190",
+      "submitted_wording": "On your third, sixth, ninth, and every subsequent multiple-of-three turn, copy the type of man your opponent just moved.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),3),0),DEFINED(PREVIOUS_TURN(T,OPP)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))))))",
+      "grammar_sha256": "8cdeacb2c5d621d27b45eb5494333a42a754f2771349c4edf4a2af42b80ddf4e",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "On your third, sixth, ninth, and every subsequent multiple-of-three turn, copy the type of man your opponent just moved.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 57,
+      "input_grammar_aware_tokens": 53,
+      "registry_mapping": {
+        "import_id": "EX000635",
+        "text_variant_id": "TV002145",
+        "annotation_id": "AN001051",
+        "example_id": "EX001053"
+      }
+    },
+    {
+      "source_example_id": "EX000704",
+      "source_annotation_id": "AN000702",
+      "source_text_variant_id": "TV001413",
+      "challenge_id": "CH000246",
+      "root_id": "CH000246",
+      "submitted_wording": "Don't imitate your opponent's last move: choose a different kind of man and start from a square of the opposite color to their starting square.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))),EQ(COLOR(FROM(T)),COLOR(FROM(PREVIOUS_TURN(T,OPP))))))))",
+      "grammar_sha256": "f14bd058d1d3a0a59a7b1c0ce3d40797e9e104e4e34bc32a83492de95fab49db",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Don't imitate your opponent's last move: choose a different kind of man and start from a square of the opposite color to their starting square.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 63,
+      "input_grammar_aware_tokens": 59,
+      "registry_mapping": {
+        "import_id": "EX000704",
+        "text_variant_id": "TV002146",
+        "annotation_id": "AN001052",
+        "example_id": "EX001054"
+      }
+    },
+    {
+      "source_example_id": "EX000718",
+      "source_annotation_id": "AN000716",
+      "source_text_variant_id": "TV001832",
+      "challenge_id": "CH000264-0001",
+      "root_id": "CH000264",
+      "submitted_wording": "Castling is forbidden, and your non-pawn pieces may only move when another friendly non-pawn piece occupies a neighboring square before the move. Diagonal neighbors count.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NOT(EXISTS(m,MANS(SELF,PIECE),AND(NEQ(SQUARE(m),TO(T)),EQ(DISTANCE(SQUARE(m),FROM(T)),1)))))))",
+      "grammar_sha256": "872d3044349252c3252e3ac9d62e71d4c7438eb74a9f8d3058ba48922265bbbc",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "You may not castle. When you move a non-pawn piece, another friendly non-pawn piece must be adjacent to its starting square before it moves, diagonals included.",
+      "wording_correction_reason": "Specify SELF scope. For an ordinary non-pawn move, the post-move query around the origin excluding the mover reconstructs pre-move friendly adjacency.",
+      "input_native_tokens": 67,
+      "input_grammar_aware_tokens": 63,
+      "registry_mapping": {
+        "import_id": "EX000718",
+        "text_variant_id": "TV002147",
+        "annotation_id": "AN001053",
+        "example_id": "EX001055"
+      }
+    },
+    {
+      "source_example_id": "EX000730",
+      "source_annotation_id": "AN000728",
+      "source_text_variant_id": "TV001836",
+      "challenge_id": "CH000276-0001",
+      "root_id": "CH000276",
+      "submitted_wording": "Keep your queens alive. After any capture by either side, one of your queens must be next to the capturing move's destination, unless the capture was performed by your own queen.",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),NOT(OR(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),EXISTS(m,MANS(SELF,QUEEN),EQ(DISTANCE(SQUARE(m),TO(T)),1)))))),FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "568636612557cc1b92b4bb0b0cf630b5a049985015d55742d450e76c8de43650",
+      "status": "corrected",
+      "reason": null,
+      "final_wording": "Never let your opponent capture one of your queens. After a capture by either side, you must have a queen exactly one square away from the destination in any direction, unless your own queen made the capture.",
+      "wording_correction_reason": "State the capture prohibition, exact adjacency and SELF queen exception.",
+      "input_native_tokens": 74,
+      "input_grammar_aware_tokens": 70,
+      "registry_mapping": {
+        "import_id": "EX000730",
+        "text_variant_id": "TV002148",
+        "annotation_id": "AN001054",
+        "example_id": "EX001056"
+      }
+    },
+    {
+      "source_example_id": "EX000663",
+      "source_annotation_id": "AN000661",
+      "source_text_variant_id": "TV001805",
+      "challenge_id": "CH001061",
+      "root_id": "CH001061",
+      "submitted_wording": "Make at least one capture using a pawn. At no point may the enemy have three or more pawns in excess of your own pawn count.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))),FORBID(GT(SUB(COUNT_MANS(OPP,PAWN),COUNT_MANS(SELF,PAWN)),2)))",
+      "grammar_sha256": "c2fd03b82459cfdfd46c7d0a55cadce091dede6e7474115e7a821bd5aaaa7ee3",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Make at least one capture using a pawn. At no point may the enemy have three or more pawns in excess of your own pawn count.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 65,
+      "input_grammar_aware_tokens": 61,
+      "registry_mapping": {
+        "import_id": "EX000663",
+        "text_variant_id": "TV002149",
+        "annotation_id": "AN001055",
+        "example_id": "EX001057"
+      }
+    },
+    {
+      "source_example_id": "EX000662",
+      "source_annotation_id": "AN000660",
+      "source_text_variant_id": "TV001804",
+      "challenge_id": "CH001060",
+      "root_id": "CH001060",
+      "submitted_wording": "Your final winning position must contain at least two friendly rooks, and you must have delivered a rook check at some point during the game.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))),AT_END(GTE(COUNT_MANS(SELF,ROOK),2)))",
+      "grammar_sha256": "86cd57ceb46c71a3b128aaf13f444d87470c5569b3d03cb1da02e6040453a710",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Your final winning position must contain at least two friendly rooks, and you must have delivered a rook check at some point during the game.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 64,
+      "input_grammar_aware_tokens": 60,
+      "registry_mapping": {
+        "import_id": "EX000662",
+        "text_variant_id": "TV002150",
+        "annotation_id": "AN001056",
+        "example_id": "EX001058"
+      }
+    },
+    {
+      "source_example_id": "EX000511",
+      "source_annotation_id": "AN000509",
+      "source_text_variant_id": "TV001326",
+      "challenge_id": "CH001037",
+      "root_id": "CH001037",
+      "submitted_wording": "Take at least one enemy pawn during the game, but do not use a queen to make any captures.",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "grammar_sha256": "9cb1647f72908f19068ddaf164fa61d3fef8dc997163ac7fc54760de2c0c68a3",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Take at least one enemy pawn during the game, but do not use a queen to make any captures.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 54,
+      "input_grammar_aware_tokens": 50,
+      "registry_mapping": {
+        "import_id": "EX000511",
+        "text_variant_id": "TV002151",
+        "annotation_id": "AN001057",
+        "example_id": "EX001059"
+      }
+    },
+    {
+      "source_example_id": "EX000711",
+      "source_annotation_id": "AN000709",
+      "source_text_variant_id": "TV001423",
+      "challenge_id": "CH000256",
+      "root_id": "CH000256",
+      "submitted_wording": "Using your king, capture at least one enemy pawn, knight, bishop, rook, and queen over the course of the game.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "86b78948f0f325fcf4013d4eef8f350b3cb2d99f81d6d8b1507cf2d949246891",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Using your king, capture at least one enemy pawn, knight, bishop, rook, and queen over the course of the game.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 62,
+      "input_grammar_aware_tokens": 58,
+      "registry_mapping": {
+        "import_id": "EX000711",
+        "text_variant_id": "TV002152",
+        "annotation_id": "AN001058",
+        "example_id": "EX001060"
+      }
+    },
+    {
+      "source_example_id": "EX000714",
+      "source_annotation_id": "AN000712",
+      "source_text_variant_id": "TV001427",
+      "challenge_id": "CH000260",
+      "root_id": "CH000260",
+      "submitted_wording": "Both kings must participate in the royal exchange: your king must take an opposing queen, and the opposing king must take one of yours.",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "72a31d3d79cb8fb9be9f88b75b55cf6057cc936474a1fbab4a487be83fb5defc",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Both kings must participate in the royal exchange: your king must take an opposing queen, and the opposing king must take one of yours.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 63,
+      "input_grammar_aware_tokens": 59,
+      "registry_mapping": {
+        "import_id": "EX000714",
+        "text_variant_id": "TV002153",
+        "annotation_id": "AN001059",
+        "example_id": "EX001061"
+      }
+    },
+    {
+      "source_example_id": "EX000540",
+      "source_annotation_id": "AN000538",
+      "source_text_variant_id": "TV000057",
+      "challenge_id": "CH000058",
+      "root_id": "CH000058",
+      "submitted_wording": "Queens are completely off-limits for both sides. Neither player may move a queen or capture one.",
+      "grammar": "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),QUEEN)),FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "682166898d7cd3526d2fbfd43a7bc26ffe5b21d2dbe87c7b39ee971cee5b5a00",
+      "status": "accepted",
+      "reason": null,
+      "final_wording": "Queens are completely off-limits for both sides. Neither player may move a queen or capture one.",
+      "wording_correction_reason": null,
+      "input_native_tokens": 53,
+      "input_grammar_aware_tokens": 49,
+      "registry_mapping": {
+        "import_id": "EX000540",
+        "text_variant_id": "TV002154",
+        "annotation_id": "AN001060",
+        "example_id": "EX001062"
+      }
+    }
+  ],
+  "registry_report": {
+    "batch_id": "20b3ba277d05e51d31713abe0d2e4c9fcfdf19be73cb34853c66e83cca992663",
+    "input_count": 49,
+    "created_count": 49,
+    "reused_count": 0,
+    "invalid_count": 0,
+    "created": [
+      {
+        "import_id": "EX000753",
+        "text_variant_id": "TV002106",
+        "annotation_id": "AN001012",
+        "example_id": "EX001014"
+      },
+      {
+        "import_id": "EX000651",
+        "text_variant_id": "TV002107",
+        "annotation_id": "AN001013",
+        "example_id": "EX001015"
+      },
+      {
+        "import_id": "EX000507",
+        "text_variant_id": "TV002108",
+        "annotation_id": "AN001014",
+        "example_id": "EX001016"
+      },
+      {
+        "import_id": "EX000508",
+        "text_variant_id": "TV002109",
+        "annotation_id": "AN001015",
+        "example_id": "EX001017"
+      },
+      {
+        "import_id": "EX000642",
+        "text_variant_id": "TV002110",
+        "annotation_id": "AN001016",
+        "example_id": "EX001018"
+      },
+      {
+        "import_id": "EX000643",
+        "text_variant_id": "TV002111",
+        "annotation_id": "AN001017",
+        "example_id": "EX001019"
+      },
+      {
+        "import_id": "EX000706",
+        "text_variant_id": "TV002112",
+        "annotation_id": "AN001018",
+        "example_id": "EX001020"
+      },
+      {
+        "import_id": "EX000238",
+        "text_variant_id": "TV002113",
+        "annotation_id": "AN001019",
+        "example_id": "EX001021"
+      },
+      {
+        "import_id": "EX000232",
+        "text_variant_id": "TV002114",
+        "annotation_id": "AN001020",
+        "example_id": "EX001022"
+      },
+      {
+        "import_id": "EX000630",
+        "text_variant_id": "TV002115",
+        "annotation_id": "AN001021",
+        "example_id": "EX001023"
+      },
+      {
+        "import_id": "EX000709",
+        "text_variant_id": "TV002116",
+        "annotation_id": "AN001022",
+        "example_id": "EX001024"
+      },
+      {
+        "import_id": "EX000728",
+        "text_variant_id": "TV002117",
+        "annotation_id": "AN001023",
+        "example_id": "EX001025"
+      },
+      {
+        "import_id": "EX000733",
+        "text_variant_id": "TV002118",
+        "annotation_id": "AN001024",
+        "example_id": "EX001026"
+      },
+      {
+        "import_id": "EX000812",
+        "text_variant_id": "TV002119",
+        "annotation_id": "AN001025",
+        "example_id": "EX001027"
+      },
+      {
+        "import_id": "EX000536",
+        "text_variant_id": "TV002120",
+        "annotation_id": "AN001026",
+        "example_id": "EX001028"
+      },
+      {
+        "import_id": "EX000552",
+        "text_variant_id": "TV002121",
+        "annotation_id": "AN001027",
+        "example_id": "EX001029"
+      },
+      {
+        "import_id": "EX000652",
+        "text_variant_id": "TV002122",
+        "annotation_id": "AN001028",
+        "example_id": "EX001030"
+      },
+      {
+        "import_id": "EX000645",
+        "text_variant_id": "TV002123",
+        "annotation_id": "AN001029",
+        "example_id": "EX001031"
+      },
+      {
+        "import_id": "EX000646",
+        "text_variant_id": "TV002124",
+        "annotation_id": "AN001030",
+        "example_id": "EX001032"
+      },
+      {
+        "import_id": "EX000559",
+        "text_variant_id": "TV002125",
+        "annotation_id": "AN001031",
+        "example_id": "EX001033"
+      },
+      {
+        "import_id": "EX000762",
+        "text_variant_id": "TV002126",
+        "annotation_id": "AN001032",
+        "example_id": "EX001034"
+      },
+      {
+        "import_id": "EX000274",
+        "text_variant_id": "TV002127",
+        "annotation_id": "AN001033",
+        "example_id": "EX001035"
+      },
+      {
+        "import_id": "EX000861",
+        "text_variant_id": "TV002128",
+        "annotation_id": "AN001034",
+        "example_id": "EX001036"
+      },
+      {
+        "import_id": "EX000658",
+        "text_variant_id": "TV002129",
+        "annotation_id": "AN001035",
+        "example_id": "EX001037"
+      },
+      {
+        "import_id": "EX000752",
+        "text_variant_id": "TV002130",
+        "annotation_id": "AN001036",
+        "example_id": "EX001038"
+      },
+      {
+        "import_id": "EX000650",
+        "text_variant_id": "TV002131",
+        "annotation_id": "AN001037",
+        "example_id": "EX001039"
+      },
+      {
+        "import_id": "EX000666",
+        "text_variant_id": "TV002132",
+        "annotation_id": "AN001038",
+        "example_id": "EX001040"
+      },
+      {
+        "import_id": "EX000655",
+        "text_variant_id": "TV002133",
+        "annotation_id": "AN001039",
+        "example_id": "EX001041"
+      },
+      {
+        "import_id": "EX000668",
+        "text_variant_id": "TV002134",
+        "annotation_id": "AN001040",
+        "example_id": "EX001042"
+      },
+      {
+        "import_id": "EX000750",
+        "text_variant_id": "TV002135",
+        "annotation_id": "AN001041",
+        "example_id": "EX001043"
+      },
+      {
+        "import_id": "EX000717",
+        "text_variant_id": "TV002136",
+        "annotation_id": "AN001042",
+        "example_id": "EX001044"
+      },
+      {
+        "import_id": "EX000740",
+        "text_variant_id": "TV002137",
+        "annotation_id": "AN001043",
+        "example_id": "EX001045"
+      },
+      {
+        "import_id": "EX000557",
+        "text_variant_id": "TV002138",
+        "annotation_id": "AN001044",
+        "example_id": "EX001046"
+      },
+      {
+        "import_id": "EX000736",
+        "text_variant_id": "TV002139",
+        "annotation_id": "AN001045",
+        "example_id": "EX001047"
+      },
+      {
+        "import_id": "EX000527",
+        "text_variant_id": "TV002140",
+        "annotation_id": "AN001046",
+        "example_id": "EX001048"
+      },
+      {
+        "import_id": "EX000716",
+        "text_variant_id": "TV002141",
+        "annotation_id": "AN001047",
+        "example_id": "EX001049"
+      },
+      {
+        "import_id": "EX000634",
+        "text_variant_id": "TV002142",
+        "annotation_id": "AN001048",
+        "example_id": "EX001050"
+      },
+      {
+        "import_id": "EX000517",
+        "text_variant_id": "TV002143",
+        "annotation_id": "AN001049",
+        "example_id": "EX001051"
+      },
+      {
+        "import_id": "EX000616",
+        "text_variant_id": "TV002144",
+        "annotation_id": "AN001050",
+        "example_id": "EX001052"
+      },
+      {
+        "import_id": "EX000635",
+        "text_variant_id": "TV002145",
+        "annotation_id": "AN001051",
+        "example_id": "EX001053"
+      },
+      {
+        "import_id": "EX000704",
+        "text_variant_id": "TV002146",
+        "annotation_id": "AN001052",
+        "example_id": "EX001054"
+      },
+      {
+        "import_id": "EX000718",
+        "text_variant_id": "TV002147",
+        "annotation_id": "AN001053",
+        "example_id": "EX001055"
+      },
+      {
+        "import_id": "EX000730",
+        "text_variant_id": "TV002148",
+        "annotation_id": "AN001054",
+        "example_id": "EX001056"
+      },
+      {
+        "import_id": "EX000663",
+        "text_variant_id": "TV002149",
+        "annotation_id": "AN001055",
+        "example_id": "EX001057"
+      },
+      {
+        "import_id": "EX000662",
+        "text_variant_id": "TV002150",
+        "annotation_id": "AN001056",
+        "example_id": "EX001058"
+      },
+      {
+        "import_id": "EX000511",
+        "text_variant_id": "TV002151",
+        "annotation_id": "AN001057",
+        "example_id": "EX001059"
+      },
+      {
+        "import_id": "EX000711",
+        "text_variant_id": "TV002152",
+        "annotation_id": "AN001058",
+        "example_id": "EX001060"
+      },
+      {
+        "import_id": "EX000714",
+        "text_variant_id": "TV002153",
+        "annotation_id": "AN001059",
+        "example_id": "EX001061"
+      },
+      {
+        "import_id": "EX000540",
+        "text_variant_id": "TV002154",
+        "annotation_id": "AN001060",
+        "example_id": "EX001062"
+      }
+    ],
+    "reused": [],
+    "invalid": [],
+    "integrity": {
+      "valid": true,
+      "errors": [],
+      "warnings": [
+        "exact duplicate text variants: TV000137, TV001408",
+        "AN000128: legacy grammar is not executable: expected ')', found 'end of input' at position 317"
+      ],
+      "counts": {
+        "challenges": 1266,
+        "root_challenges": 1243,
+        "derived_challenges": 23,
+        "text_variants": 2154,
+        "annotations": 1060,
+        "annotation_reviews": 140,
+        "training_examples": 1062,
+        "datasets": 8,
+        "runs": 2,
+        "artifacts": 10
+      }
+    }
+  },
+  "prefulfilled_example_id": "EX001013"
+}

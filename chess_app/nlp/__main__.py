@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
                              help="Disable Grammar v1.1 token constraints and use baseline model generation")
     evaluate = commands.add_parser("evaluate", help="Report status, syntax, and behavior metrics")
     evaluate.add_argument("--dataset", type=Path, help="A prepared dataset directory")
-    evaluate.add_argument("--dataset-id", help="A published training release")
+    evaluate.add_argument("--dataset-id", help="A published release ID or the evaluation-only core-nlp projection")
     evaluate.add_argument("--registry-root", type=Path, default=Path("data/registry"))
     evaluate.add_argument("--split", choices=("train", "validation", "test"), default="validation")
     evaluate.add_argument("--seeds", action="store_true", help="Run developer wiring references without a dataset")
@@ -212,10 +212,12 @@ def main(argv: list[str] | None = None) -> int:
             if args.seeds:
                 rows = seed_examples()
             elif args.dataset_id:
-                from chess_app.registry.releases import resolve_dataset_release
+                from chess_app.nlp.composition import resolve_nlp_dataset
                 from chess_app.registry.storage import load_registry
-                manifest, splits = resolve_dataset_release(load_registry(args.registry_root), args.dataset_id)
+                manifest, splits = resolve_nlp_dataset(load_registry(args.registry_root), args.dataset_id)
                 rows = splits[args.split]
+                if not rows:
+                    raise ValueError(f"{args.dataset_id} has no {args.split} examples")
             else:
                 dataset_protocol = read_json(args.dataset / "manifest.json").get("protocol")
                 loader = load_wording_prepared if dataset_protocol == "known_meaning_wording_v1" else load_prepared
@@ -227,6 +229,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.dataset_id:
                 evaluation["dataset_id"] = args.dataset_id
                 evaluation["dataset_manifest_hash"] = manifest["registry_manifest_hash"]
+                if "projection" in manifest:
+                    evaluation["dataset_projection"] = manifest["projection"]
             evaluation["dataset_protocol"] = dataset_protocol
             if args.backend == "openai":
                 from chess_app.nlp.api import PROMPT_VERSION

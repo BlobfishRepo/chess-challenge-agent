@@ -246,9 +246,9 @@ class GrammarPrefixRecognizer:
         return chart
 
     def _grammar_status(self, grammar: str) -> tuple[bool, bool]:
-        try:
-            if len(grammar.encode("ascii")) > self.max_grammar_bytes: return False, False
-        except UnicodeEncodeError:
+        # Added-token decoding inserts formatting spaces that serialization
+        # drops. Charge canonical bytes at completion, not those spaces.
+        if not grammar.isascii() or sum(map(len, grammar.split())) > self.max_grammar_bytes:
             return False, False
         tokens, partial, partial_kind = self._lex(grammar)
         if partial_kind == "bad": return False, False
@@ -293,19 +293,15 @@ class GrammarPrefixRecognizer:
         leading = text.lstrip()
         if not leading:
             return True, False
+        if leading.startswith("TRANSLATED"):
+            return self._grammar_status(leading[len("TRANSLATED"):].lstrip())
         statuses = ("TRANSLATED", "AMBIGUOUS", "UNSUPPORTED")
         head = leading.split(None, 1)[0]
         if not any(status.startswith(head) for status in statuses): return False, False
-        if head != "TRANSLATED":
-            if head not in {"AMBIGUOUS", "UNSUPPORTED"}: return True, False
-            if len(leading) == len(head): return True, False
-            if not leading[len(head)].isspace(): return False, False
-            reason = leading[len(head):].strip()
-            return True, bool(reason)
-        if head != "TRANSLATED": return True, False
+        if head not in {"AMBIGUOUS", "UNSUPPORTED"}: return True, False
         if len(leading) == len(head): return True, False
         if not leading[len(head)].isspace(): return False, False
-        return self._grammar_status(leading[len(head):].lstrip())
+        return True, bool(leading[len(head):].strip())
 
     def validate_complete(self, text: str) -> str:
         valid, complete = self.status(text)

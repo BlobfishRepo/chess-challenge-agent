@@ -53,7 +53,8 @@ def test_real_training_save_load_and_validation_only_selection(tmp_path):
     prepare_dataset(seed_examples(), tmp_path / "dataset")
     result = train(tmp_path / "dataset", tmp_path / "run", model_name=str(tmp_path / "initial"),
                    epochs=1, batch_size=8, seed=7, max_output_tokens=256,
-                   allow_seed_data=True, local_files_only=True)
+                   allow_seed_data=True, local_files_only=True,
+                   registry_root=tmp_path / "isolated-registry")
     assert result["best_epoch"] == 1
     assert result["test_evaluated"] is False
     assert result["last_epoch"] == 1

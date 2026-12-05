@@ -67,7 +67,8 @@ def validate_fixture(case: Any) -> tuple[chess.Board, chess.Move, chess.Color]:
     return board, move, case["self_color"] == "white"
 
 
-def validate_example(row: Any, *, allow_registry_legacy: bool = False) -> dict:
+def validate_example(row: Any, *, allow_registry_legacy: bool = False,
+                     allow_registry_nlp_machine_checked: bool = False) -> dict:
     if not isinstance(row, dict):
         raise ValueError("Examples must be objects")
     for key in ("example_id", "group_id", "text", "text_sha256", "provenance", "review_status"):
@@ -145,9 +146,14 @@ def validate_example(row: Any, *, allow_registry_legacy: bool = False) -> dict:
         synthetic = row["provenance"] in {"deterministic_synthetic", "deterministic_proposal", "external_paraphrase"}
         unverified_draft = row["provenance"] in {"human_annotation", "agent_annotation"} and row["review_status"] == "needs_review"
         registry_legacy = allow_registry_legacy and row.get("registry_legacy_compatibility") is True
+        registry_nlp_label = (allow_registry_nlp_machine_checked
+                              and row["provenance"] == "agent_annotation"
+                              and row["review_status"] == "machine_checked"
+                              and not fixtures)
         if (not synthetic and row["provenance"] != "human_annotation" and not unverified_draft
                 and row.get("human_reviewed") is not True
                 and not registry_legacy
+                and not registry_nlp_label
                 and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}):
             raise ValueError("Translated labels require both violating and allowed fixtures")
         if (row["provenance"] == "human_annotation" or unverified_draft) and fixtures and {case.get("violated") for case in fixtures if isinstance(case, dict)} != {True, False}:
@@ -298,7 +304,7 @@ def load_prepared(path: Path) -> tuple[dict, dict[str, list[dict]]]:
         return load_mixed_baseline(path, manifest)
     if manifest.get("artifact") == "registry_dataset_reference_v1":
         from chess_app.registry.releases import load_dataset_reference
-        return load_dataset_reference(path, manifest)
+        return load_dataset_reference(path, manifest, nlp_machine_checked=True)
     if str(manifest.get("protocol", "")).startswith("synthetic_"):
         from chess_app.nlp.synthetic import load_synthetic_prepared
         return load_synthetic_prepared(path, manifest)

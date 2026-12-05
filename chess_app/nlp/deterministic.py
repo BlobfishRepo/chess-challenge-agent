@@ -15,6 +15,14 @@ from chess_app.grammar import Challenge, FunctionCall as Call, Literal, Rule, Sy
 from chess_app.nlp.contracts import TranslationResult, normalize_text, text_hash
 
 VERSION = "1.0"
+
+
+def generate_generic_core(snapshot, inventory, native, grammar_aware, *, seed, run_id, quotas=None):
+    """Generate the quota-controlled profile batch through the deterministic proposal path."""
+    from chess_app.nlp.deterministic_profiles import generate_profiles
+
+    return generate_profiles(snapshot, inventory, native, grammar_aware,
+                             seed=seed, run_id=run_id, quotas=quotas)
 FAMILIES = ("move_piece", "capture_piece", "destination_rank", "destination_file", "destination_color", "distance", "required_event",
             "move_group", "forbid_event", "end_piece_count", "periodic_move", "event_count", "within_event",
             "before_events", "sequence_events", "when_event", "within_after_event", "each_block_event", "quantified_board",
@@ -427,6 +435,16 @@ def registry_rows(batch):
     validate_batch(batch)
     rows = []
     for source in batch["examples"]:
+        validation = {"level": "structural"}
+        if source.get("generator_version") == "generic-core-profiles-v1":
+            from chess_app.nlp.deterministic_profiles import behavioral_checks
+
+            if not source.get("registry_eligible"):
+                raise ValueError("An NLP-only profile target cannot be ingested into the registry")
+            evidence = behavioral_checks(validate_challenge(parse_challenge(source["grammar"])))
+            if evidence != source.get("behavioral_fixtures"):
+                raise ValueError("Profile fixture evidence failed verification")
+            validation = {"level": "evaluator_fixture", "profile_fixture_count": len(evidence)}
         meaning = "det-meaning:" + text_hash(source["grammar"] + json.dumps(source.get("source"), sort_keys=True))[:24]
         row = {"example_id": source["example_id"], "group_id": meaning, "meaning_id": meaning,
                "text": source["text"], "text_sha256": source["text_sha256"],
@@ -434,7 +452,7 @@ def registry_rows(batch):
                "review_status": "machine_checked", "human_reviewed": False, "reviewer": None,
                "target": TranslationResult("translated", (source["grammar"],)).to_dict(), "fixtures": [],
                "generation": {"recipe_id": source["template_id"], "template_variant": 1 if source.get("parent_example_id") else 0,
-                              "proposal": source}, "validation": {"level": "structural"},
+                              "proposal": source}, "validation": validation,
                "parent_example_id": source.get("parent_example_id")}
         if source.get("source"):
             row["registry_seed"] = {"annotation_id": source["source"]["annotation_id"], "mode": "semantic_modification"}

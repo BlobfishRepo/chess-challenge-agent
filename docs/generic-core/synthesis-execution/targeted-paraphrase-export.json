@@ -1,0 +1,1085 @@
+{
+  "schema": "registry-paraphrase-export-v1",
+  "batch_id": "20b3ba277d05e51d31713abe0d2e4c9fcfdf19be73cb34853c66e83cca992663",
+  "examples": [
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000753",
+      "annotation_id": "AN000751",
+      "challenge_id": "CH000282",
+      "root_id": "CH000282",
+      "text_variant_id": "TV001838",
+      "text": "Chess, but it's No Knight November. You cannot move your knights. You must capture at least two opposing knights, and you cannot capture another opposing non-pawn piece or deliver check before capturing those two knights.",
+      "text_sha256": "669d9be52bf11dee221558e5d3be557519d3457605503dc8b13a74420b69cecf",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),BEFORE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),2),AND(EQ(ACTOR(T),SELF),OR(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),NEQ(CAPTURED_TYPE(T),KNIGHT)),CHECK(T)))),ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),2)))",
+      "grammar_sha256": "6e12821fd5915f46fec54946583bc02278ef2f506c1c8ebf5b67edadd61c8912",
+      "existing_wordings": [
+        "Chess, but it's No Knight November. You cannot move your knights. You must capture at least two opposing knights, and you cannot capture another opposing non-pawn piece or deliver check before capturing those two knights."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Prerequisite must occur on an earlier event. The guarded event is optional unless separately required.",
+        "Counts the current event and its preceding prefix. Preserve counted predicate, actor scope and comparison.",
+        "Require two opposing knight captures independently of movement and ordering rules."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000651",
+      "annotation_id": "AN000649",
+      "challenge_id": "CH001049",
+      "root_id": "CH001049",
+      "text_variant_id": "TV001793",
+      "text": "Castle, then give check with a rook, in that order.",
+      "text_sha256": "a0fb32c1ab7305440c63a1f32012388dcbea3f06263f2562d294ba2e476810e3",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))))",
+      "grammar_sha256": "c0082b236839779ee9ebf076ec2f50f35f24d4cc8ec47fd6b0c1151dfef33c49",
+      "existing_wordings": [
+        "Castle, then give check with a rook, in that order."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "All milestones are required on distinct ordered events. A later outstanding milestone cannot occur early."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000507",
+      "annotation_id": "AN000505",
+      "challenge_id": "CH001033",
+      "root_id": "CH001033",
+      "text_variant_id": "TV001322",
+      "text": "Capture a rook before capturing a queen.",
+      "text_sha256": "72316dac1ce437192b0570baac37f3779e1f5538bf1edff411c6a4f1ddc326af",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "1dfecebcc91ca28091e85c3cfd193b795a14f6a438c100bf965f911f4672ff21",
+      "existing_wordings": [
+        "Capture a rook before capturing a queen."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Prerequisite must occur on an earlier event. The guarded event is optional unless separately required."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000508",
+      "annotation_id": "AN000506",
+      "challenge_id": "CH001034",
+      "root_id": "CH001034",
+      "text_variant_id": "TV001323",
+      "text": "Capture a pawn, then a knight, then a bishop, in that order.",
+      "text_sha256": "df932a3c202db85649ee8944f40040b8db0bf8da0729ca66ee1cc4eac3b88024",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "grammar_sha256": "6e4c0afedfa346cb1528026a773658ca09474c18eeb689ef3e1052f65eb5a448",
+      "existing_wordings": [
+        "Capture a pawn, then a knight, then a bishop, in that order."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "All milestones are required on distinct ordered events. A later outstanding milestone cannot occur early."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000642",
+      "annotation_id": "AN000640",
+      "challenge_id": "CH001040",
+      "root_id": "CH001040",
+      "text_variant_id": "TV001784",
+      "text": "You cannot give check until you've castled.",
+      "text_sha256": "c81a78d45abf1def8d66dbd9b7e0d51c7b6b17984247d95aa8698f1e1b55612a",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "grammar_sha256": "381535abb83e311d0d735b4183f843c63ce8acee506b8b69afdcd683dee9de3d",
+      "existing_wordings": [
+        "You cannot give check until you've castled."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Prerequisite must occur on an earlier event. The guarded event is optional unless separately required."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000643",
+      "annotation_id": "AN000641",
+      "challenge_id": "CH001041",
+      "root_id": "CH001041",
+      "text_variant_id": "TV001785",
+      "text": "Move a knight, then a rook, in that order.",
+      "text_sha256": "e110e5d02df1eedd8b85bdaecb1fecde99f6bfdb5da4dc3f1a1f6fcf78ed51bd",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))))",
+      "grammar_sha256": "19f4cea1bd0211cc1f7dca0667e0c50897af27196532dade4457a86e25f4903b",
+      "existing_wordings": [
+        "Move a knight, then a rook, in that order."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "All milestones are required on distinct ordered events. A later outstanding milestone cannot occur early."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000706",
+      "annotation_id": "AN000704",
+      "challenge_id": "CH000250",
+      "root_id": "CH000250",
+      "text_variant_id": "TV001417",
+      "text": "Your pawns are plotting against you. You need to get rid of them before making any captures.",
+      "text_sha256": "3369a065a8f904e9cc1c170585823fe565636cfe46db3410ec01b5b37f1b88bb",
+      "grammar": "CHALLENGE(BEFORE(EQ(COUNT_MANS(SELF,PAWN),0),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_sha256": "cb39a7af24c9eb0c1442b34f7870002b626002c632d00102aea8dda65412a2b1",
+      "existing_wordings": [
+        "Your pawns are plotting against you. You need to get rid of them before making any captures."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Prerequisite must occur on an earlier event. The guarded event is optional unless separately required."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000238",
+      "annotation_id": "AN000238",
+      "challenge_id": "CH001000",
+      "root_id": "CH001000",
+      "text_variant_id": "TV001056",
+      "text": "Before the condition “your opponent captures with a queen” is allowed, “your opponent has at least 4 pawns after the turn” must have occurred on an earlier individual turn; the later event is not required.",
+      "text_sha256": "081ffbff3efe52a0e09062300769d9b2718d05a9fd5d8ecc0b7415e6334a1a6e",
+      "grammar": "CHALLENGE(BEFORE(GTE(COUNT_MANS(OPP,PAWN),4),AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))))",
+      "grammar_sha256": "77f7570eef38eff3c559edb26fdcff71f4f4dfe9569ce086b0d880bdeacf9fff",
+      "existing_wordings": [
+        "Before the condition “your opponent captures with a queen” is allowed, “your opponent has at least 4 pawns after the turn” must have occurred on an earlier individual turn; the later event is not required.",
+        "Formal challenge requirement: Before the condition “your opponent captures with a queen” is allowed, “your opponent has at least 4 pawns after the turn” must have occurred on an earlier individual turn; the later event is not required.",
+        "Required: Before the condition “your opponent captures with a queen” is allowed, “your opponent has at least 4 pawns after the turn” must have occurred on an earlier individual turn; the later event is not required."
+      ],
+      "existing_paraphrase_count": 2,
+      "semantic_notes": [
+        "Prerequisite must occur on an earlier event. The guarded event is optional unless separately required."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000232",
+      "annotation_id": "AN000232",
+      "challenge_id": "CH000998",
+      "root_id": "CH000998",
+      "text_variant_id": "TV001050",
+      "text": "Before the condition “your opponent moves a bishop” is allowed, “your opponent finishes a move on rank 8” must have occurred on an earlier individual turn; the later event is not required.",
+      "text_sha256": "1b85cdb2724c7211cf099a521f0a7c0059ecccd2d7b8d54ffa6e47e75956b00e",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),8)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))",
+      "grammar_sha256": "5ecd2962004e2b5f851ade71a5a2e8e4cb24d97383521d5c0bf9253005333cc4",
+      "existing_wordings": [
+        "Before the condition “your opponent moves a bishop” is allowed, “your opponent finishes a move on rank 8” must have occurred on an earlier individual turn; the later event is not required.",
+        "Formal challenge requirement: Before the condition “your opponent moves a bishop” is allowed, “your opponent finishes a move on rank 8” must have occurred on an earlier individual turn; the later event is not required.",
+        "Required: Before the condition “your opponent moves a bishop” is allowed, “your opponent finishes a move on rank 8” must have occurred on an earlier individual turn; the later event is not required."
+      ],
+      "existing_paraphrase_count": 2,
+      "semantic_notes": [
+        "Prerequisite must occur on an earlier event. The guarded event is optional unless separately required."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "triggered_deadlines_and_next_turn",
+      "requested_count": 1,
+      "example_id": "EX000630",
+      "annotation_id": "AN000628",
+      "challenge_id": "CH000222",
+      "root_id": "CH000222",
+      "text_variant_id": "TV001389",
+      "text": "Every time your opponent moves their queen, you move your king closer to their queen.",
+      "text_sha256": "dfae34f6a9b44bf47e90184e8506897e4133ddaec9fce9b635d545a7aacc2910",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),LT(DISTANCE(TO(T),TO(PREVIOUS_TURN(T,OPP))),DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP)))))))",
+      "grammar_sha256": "a4d869b0b98d38110ce7a65d4554bfa5afb8b6387b420df6a936c0540be7bf99",
+      "existing_wordings": [
+        "Every time your opponent moves their queen, you move your king closer to their queen."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Response is on the first subsequent SELF move. The triggering event cannot fulfill its own obligation.",
+        "Preserve whose previous turn and whether counters are player-relative rather than global plies.",
+        "Validated Grammar v1.1.0 candidate; pending human approval."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "triggered_deadlines_and_next_turn",
+      "requested_count": 1,
+      "example_id": "EX000709",
+      "annotation_id": "AN000707",
+      "challenge_id": "CH000254",
+      "root_id": "CH000254",
+      "text_variant_id": "TV001421",
+      "text": "If your opponent's move lands on an even-numbered rank, you move a piece; if it lands on an odd-numbered rank, you move a pawn.",
+      "text_sha256": "4dd506bbfbe0ec1632f3dc40100c37587a08dfa2a93129b92c2d118c0c6b75e8",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(MOD(RANK(TO(T)),2),0)),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))),WHEN(AND(EQ(ACTOR(T),OPP),EQ(MOD(RANK(TO(T)),2),1)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))))",
+      "grammar_sha256": "4a009497fc9dd8f599780f77569027e650b069648d896d3e16089c4a961cd6a4",
+      "existing_wordings": [
+        "If your opponent's move lands on an even-numbered rank, you move a piece; if it lands on an odd-numbered rank, you move a pawn."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Response is on the first subsequent SELF move. The triggering event cannot fulfill its own obligation."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "triggered_deadlines_and_next_turn",
+      "requested_count": 1,
+      "example_id": "EX000728",
+      "annotation_id": "AN000726",
+      "challenge_id": "CH000275",
+      "root_id": "CH000275",
+      "text_variant_id": "TV001442",
+      "text": "Chess, but progress is hard. After every two moves forward, you must make one move backward.",
+      "text_sha256": "09241c7f17c25a45d68d73de21ff79e3335a64a9eede24540f1902dda0abfe55",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),GT(DELTA_RANK(T),0),EQ(MOD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),GT(DELTA_RANK(T),0))),2),0)),AND(EQ(ACTOR(T),SELF),LT(DELTA_RANK(T),0))))",
+      "grammar_sha256": "dac06d72174480cf82ba4e0de63181d470ea755ed2e43e10cfeccfc7db6dda0b",
+      "existing_wordings": [
+        "Chess, but progress is hard. After every two moves forward, you must make one move backward."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Response is on the first subsequent SELF move. The triggering event cannot fulfill its own obligation.",
+        "Counts the current event and its preceding prefix. Preserve counted predicate, actor scope and comparison.",
+        "Only forward SELF moves can trigger the obligation. Every second cumulative forward move requires the next SELF move to be backward."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "triggered_deadlines_and_next_turn",
+      "requested_count": 1,
+      "example_id": "EX000733",
+      "annotation_id": "AN000731",
+      "challenge_id": "CH000281",
+      "root_id": "CH000281",
+      "text_variant_id": "TV001448",
+      "text": "Chess, but every time one of your pieces or pawns dies, your queen must immediately visit the F-file to pay her respects.",
+      "text_sha256": "8e4820fea37072e21a55fa151b1322a22ba332db0fa444e620587d45d729273f",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),F))))",
+      "grammar_sha256": "eca464465f7bdfc4d105b899a90e6ce27c741a80ad04739123854c091c5183e6",
+      "existing_wordings": [
+        "Chess, but every time one of your pieces or pawns dies, your queen must immediately visit the F-file to pay her respects."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Response is on the first subsequent SELF move. The triggering event cannot fulfill its own obligation."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "triggered_deadlines_and_next_turn",
+      "requested_count": 1,
+      "example_id": "EX000812",
+      "annotation_id": "AN000810",
+      "challenge_id": "CH001100-0001",
+      "root_id": "CH001100",
+      "text_variant_id": "TV001900",
+      "text": "Chess, but your men are cowards. Whenever your opponent leaves any of your pieces or pawns under attack, your next move must move a piece or pawn to a square where it is not attacked.",
+      "text_sha256": "b25f8c551be2536abb5413da5104a0e5b3f7068b688243908f828ff7a8ca13d8",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,ALL),ATTACKED(m))),AND(EQ(ACTOR(T),SELF),NOT(ATTACKED(MAN(T))))))",
+      "grammar_sha256": "527feff7684b333cf620d9262b3917ff75bdee982c4e48a872b68a0b2bb4f7a5",
+      "existing_wordings": [
+        "Chess, but your men are cowards. Whenever your opponent leaves any of your pieces or pawns under attack, your next move must move a piece or pawn to a square where it is not attacked."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Response is on the first subsequent SELF move. The triggering event cannot fulfill its own obligation.",
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity.",
+        "An exact finite square expansion is possible in principle with 64 WHEN rules, but not as a compact target. The supported reformulation allows moving a different unit."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "triggered_deadlines_and_next_turn",
+      "requested_count": 1,
+      "example_id": "EX000536",
+      "annotation_id": "AN000534",
+      "challenge_id": "CH000045",
+      "root_id": "CH000045",
+      "text_variant_id": "TV000044",
+      "text": "You have to move your king every time your opponent moves their queen. Also you cannot take their queen.",
+      "text_sha256": "8852eb4b2f9816089e25c66a02368c260b15934f348668a42cc7ab2594f8fef7",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "7aa109326bd4102062a4c6325482f2a36cf8fba25bd00da9c491a942dbd82f42",
+      "existing_wordings": [
+        "You have to move your king every time your opponent moves their queen. Also you cannot take their queen."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Response is on the first subsequent SELF move. The triggering event cannot fulfill its own obligation."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "triggered_deadlines_and_next_turn",
+      "requested_count": 1,
+      "example_id": "EX000552",
+      "annotation_id": "AN000550",
+      "challenge_id": "CH000139",
+      "root_id": "CH000139",
+      "text_variant_id": "TV000138",
+      "text": "If your opponent moves a piece, you move a pawn, and vice versa.",
+      "text_sha256": "4eb5c52b8e8d308393c021b6ed59749dde7610e9790b51ce3ac544b5566f5235",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),PIECE)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))),WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN)),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))))",
+      "grammar_sha256": "c5ec885b32e4fd68e2e770d21e05cdb6e546978c7fa682327ffd4defe51e5d23",
+      "existing_wordings": [
+        "If your opponent moves a piece, you move a pawn, and vice versa."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Response is on the first subsequent SELF move. The triggering event cannot fulfill its own obligation."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "triggered_deadlines_and_next_turn",
+      "requested_count": 1,
+      "example_id": "EX000652",
+      "annotation_id": "AN000650",
+      "challenge_id": "CH001050",
+      "root_id": "CH001050",
+      "text_variant_id": "TV001794",
+      "text": "After each knight capture, you have two moves to move any knight again.",
+      "text_sha256": "9249d3be84991b6df40e4c347b363b822b79821736b0cc16924a3116868b5b79",
+      "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+      "grammar_sha256": "5c701b3b54cbb318d804ef8e4915bae3ee051b855660f35ed65e82bb43af9360",
+      "existing_wordings": [
+        "After each knight capture, you have two moves to move any knight again."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Numeric rule windows count individual plies. Triggered windows start after the trigger, and fixed blocks exempt incomplete final blocks."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "recurring_blocks",
+      "requested_count": 1,
+      "example_id": "EX000645",
+      "annotation_id": "AN000643",
+      "challenge_id": "CH001043",
+      "root_id": "CH001043",
+      "text_variant_id": "TV001787",
+      "text": "Move a pawn at least once every ten moves.",
+      "text_sha256": "9fc776a00e8e518027b0018af8635fc012062073237aa9bf1cab0a3e0bdb4df8",
+      "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN)))))",
+      "grammar_sha256": "0cc5f67c85209fea4570c441815365e5163d297e742f5c590e775b1b0109e549",
+      "existing_wordings": [
+        "Move a pawn at least once every ten moves."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Numeric rule windows count individual plies. Triggered windows start after the trigger, and fixed blocks exempt incomplete final blocks."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "recurring_blocks",
+      "requested_count": 1,
+      "example_id": "EX000646",
+      "annotation_id": "AN000644",
+      "challenge_id": "CH001044",
+      "root_id": "CH001044",
+      "text_variant_id": "TV001788",
+      "text": "Move a knight at least once every eight moves.",
+      "text_sha256": "67005c1965bbaf7ec4c4a21d8c02a1fbf650a8621c550dad9750425cd813807a",
+      "grammar": "CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))",
+      "grammar_sha256": "40de08c16d45504c929b4a5523c53a39ad4665af9edc8657f0d3a5e94b2d92b9",
+      "existing_wordings": [
+        "Move a knight at least once every eight moves."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Numeric rule windows count individual plies. Triggered windows start after the trigger, and fixed blocks exempt incomplete final blocks."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "recurring_blocks",
+      "requested_count": 1,
+      "example_id": "EX000559",
+      "annotation_id": "AN000557",
+      "challenge_id": "CH000131",
+      "root_id": "CH000131",
+      "text_variant_id": "TV000130",
+      "text": "You have to do en passant every 10 moves.",
+      "text_sha256": "27e845243b565ec4cc729dfb85e079f3bbf93462fe19dba1a0ee8d0890b63272",
+      "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)))))",
+      "grammar_sha256": "11083706944209312b884ded28fcf25123762d3541e11a8fa95ca0c3c1dd66bd",
+      "existing_wordings": [
+        "You have to do en passant every 10 moves."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Numeric rule windows count individual plies. Triggered windows start after the trigger, and fixed blocks exempt incomplete final blocks.",
+        "Ten full chess moves correspond to twenty global plies."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "recurring_blocks",
+      "requested_count": 1,
+      "example_id": "EX000762",
+      "annotation_id": "AN000760",
+      "challenge_id": "CH001085",
+      "root_id": "CH001085",
+      "text_variant_id": "TV001847",
+      "text": "In every block of five full moves, the enemy queen must be under attack at least once. You cannot capture the enemy queen.",
+      "text_sha256": "94d613fe3b03d4030d92ac863ca17b0fe6b2a47db36085b77028d00e6395b298",
+      "grammar": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(EXISTS(m,MANS(OPP,QUEEN),ATTACKED(m)))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "f385258614ef0179df7200eb5919c113e58ddeabe9001f04e7f6b85f9f1d4be7",
+      "existing_wordings": [
+        "In every block of five full moves, the enemy queen must be under attack at least once. You cannot capture the enemy queen.",
+        "Keep the enemy queens alive and have at least one under attack in each complete block of five full moves.",
+        "Threaten an opposing queen at least once per complete ten-ply block, but never take one."
+      ],
+      "existing_paraphrase_count": 2,
+      "semantic_notes": [
+        "Numeric rule windows count individual plies. Triggered windows start after the trigger, and fixed blocks exempt incomplete final blocks.",
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "recurring_blocks",
+      "requested_count": 1,
+      "example_id": "EX000274",
+      "annotation_id": "AN000274",
+      "challenge_id": "CH001012",
+      "root_id": "CH001012",
+      "text_variant_id": "TV001092",
+      "text": "In every complete nonoverlapping block of 8 individual plies, this condition must become true at least once: (you move to d7) or (you give check). An incomplete final block is exempt.",
+      "text_sha256": "21a1dce0db00149fbd4b94eba7803aa345c9ebdb4e437e4c022cf34f9da54d12",
+      "grammar": "CHALLENGE(EACH_BLOCK(8,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EQ(TO(T),d7)),AND(EQ(ACTOR(T),SELF),CHECK(T))))))",
+      "grammar_sha256": "b3408161c82d78e43b4382873c2d3cfad06ebb132f79a45aa305b40fe398bdd1",
+      "existing_wordings": [
+        "Formal challenge requirement: In every complete nonoverlapping block of 8 individual plies, this condition must become true at least once: (you move to d7) or (you give check). An incomplete final block is exempt.",
+        "In every complete nonoverlapping block of 8 individual plies, this condition must become true at least once: (you move to d7) or (you give check). An incomplete final block is exempt.",
+        "Required: In every complete nonoverlapping block of 8 individual plies, this condition must become true at least once: (you move to d7) or (you give check). An incomplete final block is exempt."
+      ],
+      "existing_paraphrase_count": 2,
+      "semantic_notes": [
+        "Numeric rule windows count individual plies. Triggered windows start after the trigger, and fixed blocks exempt incomplete final blocks."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "recurring_blocks",
+      "requested_count": 1,
+      "example_id": "EX000861",
+      "annotation_id": "AN000859",
+      "challenge_id": "CH001115",
+      "root_id": "CH001115",
+      "text_variant_id": "TV001953",
+      "text": "Chess, but you're feeling extra. Every block of ten full moves must contain at least one of the following from either player: en passant, castling, or promotion.",
+      "text_sha256": "0358495e08ecb8fbdae219b7ad5d334b5ea18eef896309f60741ba9273bf6dcb",
+      "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(OR(EN_PASSANT(T),CASTLE(T),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))))",
+      "grammar_sha256": "165a354085b0f0b99b2ebc1f31989aaa5bf88c57f1bf6a9186993ad7d741ed16",
+      "existing_wordings": [
+        "Chess, but you're feeling extra. Every block of ten full moves must contain at least one of the following from either player: en passant, castling, or promotion.",
+        "Each complete twenty-ply block needs a castle, promotion or en passant by either side.",
+        "Every complete block of ten moves must feature at least one promotion, en passant capture or castle, regardless of who plays it.",
+        "In every ten-full-move block, one player must perform at least one special move: castle, promote or capture en passant."
+      ],
+      "existing_paraphrase_count": 3,
+      "semantic_notes": [
+        "Numeric rule windows count individual plies. Triggered windows start after the trigger, and fixed blocks exempt incomplete final blocks."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "quantified_attack_and_defense",
+      "requested_count": 1,
+      "example_id": "EX000658",
+      "annotation_id": "AN000656",
+      "challenge_id": "CH001056",
+      "root_id": "CH001056",
+      "text_variant_id": "TV001800",
+      "text": "Develop a defended knight and bishop off the back ranks within your first ten moves.",
+      "text_sha256": "5a56c658e7b897fc5b346b4c88e3e538084c7f5c10067e1caca44a58605897f0",
+      "grammar": "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),EXISTS(p0,MANS(SELF,KNIGHT),AND(GTE(RANK(SQUARE(p0)),2),LTE(RANK(SQUARE(p0)),7),DEFENDED(p0))),EXISTS(p1,MANS(SELF,BISHOP),AND(GTE(RANK(SQUARE(p1)),2),LTE(RANK(SQUARE(p1)),7),DEFENDED(p1))))))",
+      "grammar_sha256": "26c9e75ffc47a4e9830f0e8d78b6f1f51101bd6df05a49df6bd10e453998e219",
+      "existing_wordings": [
+        "Develop a defended knight and bishop off the back ranks within your first ten moves."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Numeric rule windows count individual plies. Triggered windows start after the trigger, and fixed blocks exempt incomplete final blocks.",
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "quantified_attack_and_defense",
+      "requested_count": 1,
+      "example_id": "EX000752",
+      "annotation_id": "AN000750",
+      "challenge_id": "CH000249",
+      "root_id": "CH000249",
+      "text_variant_id": "TV001416",
+      "text": "Your queen is Queen Elizabeth II. She must not die or be attacked.",
+      "text_sha256": "9c41bd51be1aaeaf54d8572adb4c120eba74c9d7989b755f94100c577b68458b",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),FORBID(EXISTS(m,MANS(SELF,QUEEN),ATTACKED(m))))",
+      "grammar_sha256": "2ca872a555c3caacf14da5bf0482a4b82d247d5cc53799faabb49ca21849281e",
+      "existing_wordings": [
+        "Your queen is Queen Elizabeth II. She must not die or be attacked."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity.",
+        "Register the unchanged user-selected manual translation."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "quantified_attack_and_defense",
+      "requested_count": 1,
+      "example_id": "EX000650",
+      "annotation_id": "AN000648",
+      "challenge_id": "CH001048",
+      "root_id": "CH001048",
+      "text_variant_id": "TV001792",
+      "text": "Never have any of your rooks on the a-file attacked at any point during the game.",
+      "text_sha256": "e84b88b202c2c1ef4d39a3b1285da0c8890e46e03c063be823d0b0c11872a0b6",
+      "grammar": "CHALLENGE(FORBID(EXISTS(r,MANS(SELF,ROOK),AND(EQ(FILE(SQUARE(r)),A),ATTACKED(r)))))",
+      "grammar_sha256": "fc20b97174333bed4026db4baefbd2403718c95d9a4097880ff3501824491c65",
+      "existing_wordings": [
+        "Never have any of your rooks on the a-file attacked at any point during the game."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "quantified_attack_and_defense",
+      "requested_count": 1,
+      "example_id": "EX000666",
+      "annotation_id": "AN000664",
+      "challenge_id": "CH001064",
+      "root_id": "CH001064",
+      "text_variant_id": "TV001808",
+      "text": "Never have an attacked pawn on both the b-file and the g-file at the same time.",
+      "text_sha256": "67359e16f2a42fb4a287f4f2cbfe71948d4931a4b13058a2de3d3bb2ea21ed3a",
+      "grammar": "CHALLENGE(FORBID(AND(EXISTS(p,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(p)),B),ATTACKED(p))),EXISTS(p,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(p)),G),ATTACKED(p))))))",
+      "grammar_sha256": "fefce69e0ba40dce1a0640d1ab79c0a0a263f98fd72336ca84e725f9b11eeeab",
+      "existing_wordings": [
+        "Never have an attacked pawn on both the b-file and the g-file at the same time."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "quantified_attack_and_defense",
+      "requested_count": 1,
+      "example_id": "EX000655",
+      "annotation_id": "AN000653",
+      "challenge_id": "CH001053",
+      "root_id": "CH001053",
+      "text_variant_id": "TV001797",
+      "text": "Never leave an attacked minor piece undefended.",
+      "text_sha256": "123562e1e18caf02c7aafba15996ef00ffbec7947ee02e91d969af771df46d1e",
+      "grammar": "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,MINOR),AND(ATTACKED(p),NOT(DEFENDED(p))))))",
+      "grammar_sha256": "18a571cba4a5b16cde165aecec3ef8fe8c4ee0df1ac6dc5daefe14130181e8ff",
+      "existing_wordings": [
+        "Never leave an attacked minor piece undefended."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "quantified_attack_and_defense",
+      "requested_count": 1,
+      "example_id": "EX000668",
+      "annotation_id": "AN000666",
+      "challenge_id": "CH001066",
+      "root_id": "CH001066",
+      "text_variant_id": "TV001810",
+      "text": "Win with at least one minor piece, with all surviving minor pieces defended.",
+      "text_sha256": "9fd4b7a40d46ef7c1a2b8e573b6075a13c41f7ceb73955bcb2482b8d3d958e38",
+      "grammar": "CHALLENGE(AT_END(AND(GT(COUNT_MANS(SELF,MINOR),0),FORALL(p,MANS(SELF,MINOR),DEFENDED(p)))))",
+      "grammar_sha256": "eb42ec9cc7aecc0b88dda5d96e7b57aa11732ec53dbd514971169e411ff1ee8f",
+      "existing_wordings": [
+        "Win with at least one minor piece, with all surviving minor pieces defended."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "historical_and_cumulative_counts",
+      "requested_count": 1,
+      "example_id": "EX000750",
+      "annotation_id": "AN000748",
+      "challenge_id": "CH000125",
+      "root_id": "CH000125",
+      "text_variant_id": "TV000124",
+      "text": "Chess, but your queen is always in the center (middle 4x4 squares). Challenge starts on move 2.",
+      "text_sha256": "51b0a0a1d3f950a3060699fc60cba75ad992774eefb3396faee83a3434d8aff0",
+      "grammar": "CHALLENGE(FORBID(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2))),EXISTS(q,MANS(SELF,QUEEN),OR(EQ(FILE(SQUARE(q)),A),EQ(FILE(SQUARE(q)),B),EQ(FILE(SQUARE(q)),G),EQ(FILE(SQUARE(q)),H),LT(RANK(SQUARE(q)),3),GT(RANK(SQUARE(q)),6))))))",
+      "grammar_sha256": "8b6863cd332d1f37097a5d30d29282ec3bbcc3cc7eb864f4c65f3f87a79db82c",
+      "existing_wordings": [
+        "Chess, but your queen is always in the center (middle 4x4 squares). Challenge starts on move 2."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity.",
+        "Preserve whose previous turn and whether counters are player-relative rather than global plies.",
+        "Check own queens after either actor moves, starting with the completed second SELF move."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "historical_and_cumulative_counts",
+      "requested_count": 1,
+      "example_id": "EX000717",
+      "annotation_id": "AN000715",
+      "challenge_id": "CH000262",
+      "root_id": "CH000262",
+      "text_variant_id": "TV001429",
+      "text": "Chess, but the floor is lava. Every five moves, lava rises one rank. Any of your pieces or pawns caught in lava can no longer move.",
+      "text_sha256": "f06f339245db65e630674446a85644b46625d33af6377ab7680ab344216c1388",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(FROM(T)),COUNT_EVENTS(AND(GT(TURN_NUMBER(T),1),EQ(MOD(TURN_NUMBER(T),10),1))))),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(FROM(T)),SUB(9,COUNT_EVENTS(AND(GT(TURN_NUMBER(T),1),EQ(MOD(TURN_NUMBER(T),10),1))))))))))",
+      "grammar_sha256": "15c16ba0ff37ac3f2080761dcb121d585b6c6705962a5a2f4d36abac649921e1",
+      "existing_wordings": [
+        "Chess, but the floor is lava. Every five moves, lava rises one rank. Any of your pieces or pawns caught in lava can no longer move."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Counts the current event and its preceding prefix. Preserve counted predicate, actor scope and comparison.",
+        "Five full moves = ten plies; after each completed block lava rises. Verify length. | Count block-start plies 11, 21, etc. The current event is included, so the lava advances only after a completed ten-ply block."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "historical_and_cumulative_counts",
+      "requested_count": 1,
+      "example_id": "EX000740",
+      "annotation_id": "AN000738",
+      "challenge_id": "CH000290",
+      "root_id": "CH000290",
+      "text_variant_id": "TV001457",
+      "text": "Chess, but you're religious. You must promote at least three pawns into bishops, and you cannot let any bishops die.",
+      "text_sha256": "1dd622c2b9489e74abc29568fa02e9fee34f49d12854bc436ec849311c8f8857",
+      "grammar": "CHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EXISTS(m,MANS(SELF,BISHOP),EQ(SQUARE(m),TO(T))))),3)),FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "grammar_sha256": "6d6e785a56fed5841437c01476a71bcd01e19005f391cbc536048f49085572d0",
+      "existing_wordings": [
+        "Chess, but you're religious. You must promote at least three pawns into bishops, and you cannot let any bishops die."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity.",
+        "Counts the current event and its preceding prefix. Preserve counted predicate, actor scope and comparison.",
+        "Bilateral bishop protection. | Pre-move pawn type plus post-move bishop detects bishop promotion. Bishop capture prevention applies to both sides."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "historical_and_cumulative_counts",
+      "requested_count": 1,
+      "example_id": "EX000557",
+      "annotation_id": "AN000555",
+      "challenge_id": "CH000092",
+      "root_id": "CH000092",
+      "text_variant_id": "TV000091",
+      "text": "You don't check until your opponent is catled, and you don't checkmate until all of their pieces are captured.",
+      "text_sha256": "6be56c4c5ff959ebc0571eff270da3c70c003efb9ebacbb90920331d19c8c6b5",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),OR(GT(COUNT_MANS(OPP,KNIGHT),0),GT(COUNT_MANS(OPP,BISHOP),0),GT(COUNT_MANS(OPP,ROOK),0),GT(COUNT_MANS(OPP,QUEEN),0)))))",
+      "grammar_sha256": "45f8d966cd2905070fd79d0faf91ff51dbde737479dfbe19be4288edc4a1415b",
+      "existing_wordings": [
+        "You don't check until your opponent is catled, and you don't checkmate until all of their pieces are captured."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Replaced PIECE group argument with checks for individual non-pawn piece types (KNIGHT, BISHOP, ROOK, QUEEN). Confirm COUNT_MANS signature and whether the intended rule excludes pawns."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "historical_and_cumulative_counts",
+      "requested_count": 1,
+      "example_id": "EX000736",
+      "annotation_id": "AN000734",
+      "challenge_id": "CH000285",
+      "root_id": "CH000285",
+      "text_variant_id": "TV001452",
+      "text": "You must promote seven pawns into queens.",
+      "text_sha256": "5c0c481805a71921435c824336613e40fa04ac790784968685b8528ad8c8a7c4",
+      "grammar": "CHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EXISTS(m,MANS(SELF,QUEEN),EQ(SQUARE(m),TO(T))))),7)))",
+      "grammar_sha256": "ac0ab26d50a66510136cc76575d6a5552117ee708f55eb6a082d8fbca0e2cb95",
+      "existing_wordings": [
+        "You must promote seven pawns into queens."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity.",
+        "Counts the current event and its preceding prefix. Preserve counted predicate, actor scope and comparison.",
+        "Pre-move pawn type and post-move queen at the destination detect queen promotion."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "historical_and_cumulative_counts",
+      "requested_count": 1,
+      "example_id": "EX000527",
+      "annotation_id": "AN000525",
+      "challenge_id": "CH000143",
+      "root_id": "CH000143",
+      "text_variant_id": "TV000142",
+      "text": "You cannot checkmate until your king visits all four corners of the board.",
+      "text_sha256": "cdecde94c6f577a22e95d5be13180a3d2f384a8383882231fff6edaa85c116aa",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),NOT(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),a1))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),a8))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),h1))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),EQ(TO(T),h8))))))))",
+      "grammar_sha256": "0d30ab43d9d78199948c5b2e9883f8779979ae7069f2b4bae0440f8e942efcdf",
+      "existing_wordings": [
+        "You cannot checkmate until your king visits all four corners of the board."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [],
+      "assumptions": []
+    },
+    {
+      "category": "previous_and_exact_personal_turn",
+      "requested_count": 1,
+      "example_id": "EX000716",
+      "annotation_id": "AN000714",
+      "challenge_id": "CH000261-0001",
+      "root_id": "CH000261",
+      "text_variant_id": "TV001831",
+      "text": "Whenever you move a pawn, your next move must move a non-pawn piece to the square that pawn vacated.",
+      "text_sha256": "33ce455344f4bd73fc0233a77b33f4170e61e5b1df3d7cbf54c948dfc1ea75f2",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PAWN),OR(NOT(IN(TYPE(MAN(T)),PIECE)),NEQ(TO(T),FROM(PREVIOUS_TURN(T,SELF)))))))",
+      "grammar_sha256": "ec6927d885ebaca043ffc04c359d53d9d27bc04ab616a2ab5e01d18c39e632ff",
+      "existing_wordings": [
+        "Whenever you move a pawn, your next move must move a non-pawn piece to the square that pawn vacated."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Preserve whose previous turn and whether counters are player-relative rather than global plies."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "previous_and_exact_personal_turn",
+      "requested_count": 1,
+      "example_id": "EX000634",
+      "annotation_id": "AN000632",
+      "challenge_id": "CH000177-0001",
+      "root_id": "CH000177",
+      "text_variant_id": "TV001777",
+      "text": "On SELF turns 1 through 5, every move must start and end on files A through D. On SELF turns 6 through 10, every move must start and end on files E through H. Continue alternating these left and right halves every five SELF turns.",
+      "text_sha256": "18b8d9cf94b7262e1f01ad08552510002295c5834aee02307edf6879910c7c0e",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(LT(MOD(SUB(PLAYER_TURN_NUMBER(T),1),10),5),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H))),AND(GTE(MOD(SUB(PLAYER_TURN_NUMBER(T),1),10),5),OR(EQ(FILE(FROM(T)),A),EQ(FILE(FROM(T)),B),EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))))",
+      "grammar_sha256": "d5973587fb8ece2ad1e81bccf735565fb59319f1cdfbdc303db900446ae0622f",
+      "existing_wordings": [
+        "On SELF turns 1 through 5, every move must start and end on files A through D. On SELF turns 6 through 10, every move must start and end on files E through H. Continue alternating these left and right halves every five SELF turns."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Preserve whose previous turn and whether counters are player-relative rather than global plies.",
+        "The original top/bottom interpretation needs player orientation; this variant fixes absolute left/right halves and exact phase boundaries. Explicitly authorized derived interpretation."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "previous_and_exact_personal_turn",
+      "requested_count": 1,
+      "example_id": "EX000517",
+      "annotation_id": "AN000515",
+      "challenge_id": "CH000064",
+      "root_id": "CH000064",
+      "text_variant_id": "TV000063",
+      "text": "On every second move, you must move the same piece, or pawn, you moved on the previous move.",
+      "text_sha256": "aeeb0e7a3084a4dd22bc5c8ed83090cd984d2092cf9d0267dda9da7c8429ef65",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))",
+      "grammar_sha256": "1632bcece8fd7a376f624e1b2e0294ef15e403d05f8727fae4d102061173aceb",
+      "existing_wordings": [
+        "On every second move, you must move the same piece, or pawn, you moved on the previous move."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Preserve whose previous turn and whether counters are player-relative rather than global plies."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "previous_and_exact_personal_turn",
+      "requested_count": 1,
+      "example_id": "EX000616",
+      "annotation_id": "AN000614",
+      "challenge_id": "CH000208",
+      "root_id": "CH000208",
+      "text_variant_id": "TV001375",
+      "text": "Chess, but you must commit to a file for two turns. Only pieces and pawns that are currently inside that file can be moved.",
+      "text_sha256": "dba58d4b31889acbddb549edbe7aa80e1ca3886e93a8ca1b2286c5475deb7dc4",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FILE(FROM(T)),FILE(FROM(PREVIOUS_TURN(T,SELF)))))))",
+      "grammar_sha256": "1308dae42884a03b9e12086aa081ba8e04884b6594733009b857b845ec5b63f5",
+      "existing_wordings": [
+        "Chess, but you must commit to a file for two turns. Only pieces and pawns that are currently inside that file can be moved."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Preserve whose previous turn and whether counters are player-relative rather than global plies.",
+        "Validated Grammar v1.1.0 candidate; pending human approval."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "previous_and_exact_personal_turn",
+      "requested_count": 1,
+      "example_id": "EX000635",
+      "annotation_id": "AN000633",
+      "challenge_id": "CH000190-0001",
+      "root_id": "CH000190",
+      "text_variant_id": "TV001778",
+      "text": "On every third SELF turn, move the same piece type that the opponent moved on the immediately preceding turn.",
+      "text_sha256": "8f6bbde65bf54ac6858e90d8644e01ee152660553278d47e0ae9f83a44e9c420",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),3),0),DEFINED(PREVIOUS_TURN(T,OPP)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))))))",
+      "grammar_sha256": "8cdeacb2c5d621d27b45eb5494333a42a754f2771349c4edf4a2af42b80ddf4e",
+      "existing_wordings": [
+        "On every third SELF turn, move the same piece type that the opponent moved on the immediately preceding turn."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Preserve whose previous turn and whether counters are player-relative rather than global plies.",
+        "Geometric mirroring is unavailable, but an explicitly type-matching variant is enforceable. Explicitly authorized derived interpretation."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "previous_and_exact_personal_turn",
+      "requested_count": 1,
+      "example_id": "EX000704",
+      "annotation_id": "AN000702",
+      "challenge_id": "CH000246",
+      "root_id": "CH000246",
+      "text_variant_id": "TV001413",
+      "text": "You're nothing like your opponent. You have to move a different type of piece than they did, from a different color square.",
+      "text_sha256": "d229b57f130abbeb3503620ff9b39fe29b114f7749eeb3c8b01851e70638648c",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))),EQ(COLOR(FROM(T)),COLOR(FROM(PREVIOUS_TURN(T,OPP))))))))",
+      "grammar_sha256": "f14bd058d1d3a0a59a7b1c0ce3d40797e9e104e4e34bc32a83492de95fab49db",
+      "existing_wordings": [
+        "You're nothing like your opponent. You have to move a different type of piece than they did, from a different color square."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Preserve whose previous turn and whether counters are player-relative rather than global plies."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "compound_rules",
+      "requested_count": 1,
+      "example_id": "EX000718",
+      "annotation_id": "AN000716",
+      "challenge_id": "CH000264-0001",
+      "root_id": "CH000264",
+      "text_variant_id": "TV001832",
+      "text": "Your pieces, not pawns, can only move if another allied non-pawn piece is touching them, including diagonally, for encouragement. Castling is not allowed.",
+      "text_sha256": "e62fb0b89418d52f7c17b2d60adffe0d333b68b94b4569ceebc32dccf12008ce",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),NOT(EXISTS(m,MANS(SELF,PIECE),AND(NEQ(SQUARE(m),TO(T)),EQ(DISTANCE(SQUARE(m),FROM(T)),1)))))))",
+      "grammar_sha256": "872d3044349252c3252e3ac9d62e71d4c7438eb74a9f8d3058ba48922265bbbc",
+      "existing_wordings": [
+        "Your pieces, not pawns, can only move if another allied non-pawn piece is touching them, including diagonally, for encouragement. Castling is not allowed."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity.",
+        "Castling explicitly forbidden. | Post-move allied occupancy reconstructs pre-move adjacency after excluding the mover. SELF castling is forbidden so an allied rook cannot also change squares."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "compound_rules",
+      "requested_count": 1,
+      "example_id": "EX000730",
+      "annotation_id": "AN000728",
+      "challenge_id": "CH000276-0001",
+      "root_id": "CH000276",
+      "text_variant_id": "TV001836",
+      "text": "Whenever either player makes a capture, your queen must be adjacent to the capture’s destination square, or must be the piece making the capture herself. Your queen must never be captured.",
+      "text_sha256": "a57643da05d62b51ef4fdef0e632885f65aeca78a924fea09860c771c30bcef1",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),NOT(OR(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),EXISTS(m,MANS(SELF,QUEEN),EQ(DISTANCE(SQUARE(m),TO(T)),1)))))),FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "568636612557cc1b92b4bb0b0cf630b5a049985015d55742d450e76c8de43650",
+      "existing_wordings": [
+        "Whenever either player makes a capture, your queen must be adjacent to the capture’s destination square, or must be the piece making the capture herself. Your queen must never be captured."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Board predicates use the corresponding event post-position. Preserve scope and universal vacuity.",
+        "Original specific line of sight unsupported. | Distinguish adjacency (distance exactly one) from the capturing queen. A capturing pawn that promotes to queen must not qualify as a queen making the capture."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "compound_rules",
+      "requested_count": 1,
+      "example_id": "EX000663",
+      "annotation_id": "AN000661",
+      "challenge_id": "CH001061",
+      "root_id": "CH001061",
+      "text_variant_id": "TV001805",
+      "text": "Capture with a pawn at least once, and never let your opponent outnumber your pawns by more than two.",
+      "text_sha256": "bb32db4cac20139bab5c70941f163ee6675ec71e5da301a9e628c3cbaf7d708a",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))),FORBID(GT(SUB(COUNT_MANS(OPP,PAWN),COUNT_MANS(SELF,PAWN)),2)))",
+      "grammar_sha256": "c2fd03b82459cfdfd46c7d0a55cadce091dede6e7474115e7a821bd5aaaa7ee3",
+      "existing_wordings": [
+        "Capture with a pawn at least once, and never let your opponent outnumber your pawns by more than two."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [],
+      "assumptions": []
+    },
+    {
+      "category": "compound_rules",
+      "requested_count": 1,
+      "example_id": "EX000662",
+      "annotation_id": "AN000660",
+      "challenge_id": "CH001060",
+      "root_id": "CH001060",
+      "text_variant_id": "TV001804",
+      "text": "Give check with a rook at least once, and win with two or more rooks.",
+      "text_sha256": "9ec429b609aed06856e9eb13e134747ae2a4c66154094d517e930929609bd4a7",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))),AT_END(GTE(COUNT_MANS(SELF,ROOK),2)))",
+      "grammar_sha256": "86cd57ceb46c71a3b128aaf13f444d87470c5569b3d03cb1da02e6040453a710",
+      "existing_wordings": [
+        "Give check with a rook at least once, and win with two or more rooks."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [],
+      "assumptions": []
+    },
+    {
+      "category": "compound_rules",
+      "requested_count": 1,
+      "example_id": "EX000511",
+      "annotation_id": "AN000509",
+      "challenge_id": "CH001037",
+      "root_id": "CH001037",
+      "text_variant_id": "TV001326",
+      "text": "Never capture with a queen, and capture at least one pawn before winning.",
+      "text_sha256": "ad34b9ce4ee5eefde0bf94ee9001b0677f08913232bdefec539c53bcd78cfbfd",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "grammar_sha256": "9cb1647f72908f19068ddaf164fa61d3fef8dc997163ac7fc54760de2c0c68a3",
+      "existing_wordings": [
+        "Never capture with a queen, and capture at least one pawn before winning."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [],
+      "assumptions": []
+    },
+    {
+      "category": "compound_rules",
+      "requested_count": 1,
+      "example_id": "EX000711",
+      "annotation_id": "AN000709",
+      "challenge_id": "CH000256",
+      "root_id": "CH000256",
+      "text_variant_id": "TV001423",
+      "text": "The king must capture one of every type of piece or pawn.",
+      "text_sha256": "723182c0cc085abbea029b75bc0624ad7c1b1f6ba755eb08bd27fa340a057703",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "86b78948f0f325fcf4013d4eef8f350b3cb2d99f81d6d8b1507cf2d949246891",
+      "existing_wordings": [
+        "The king must capture one of every type of piece or pawn."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [
+        "Checks each capturable material type. Kings cannot be captured in standard chess."
+      ],
+      "assumptions": []
+    },
+    {
+      "category": "compound_rules",
+      "requested_count": 1,
+      "example_id": "EX000714",
+      "annotation_id": "AN000712",
+      "challenge_id": "CH000260",
+      "root_id": "CH000260",
+      "text_variant_id": "TV001427",
+      "text": "Your king must capture your opponent's queen, and your opponent's king must capture your queen before the game ends.",
+      "text_sha256": "e3bc8880cffcfcbb1541a6b5cea7cdafc9596f9fdab7099344f059b74c0a4249",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "72a31d3d79cb8fb9be9f88b75b55cf6057cc936474a1fbab4a487be83fb5defc",
+      "existing_wordings": [
+        "Your king must capture your opponent's queen, and your opponent's king must capture your queen before the game ends."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [],
+      "assumptions": []
+    },
+    {
+      "category": "compound_rules",
+      "requested_count": 1,
+      "example_id": "EX000540",
+      "annotation_id": "AN000538",
+      "challenge_id": "CH000058",
+      "root_id": "CH000058",
+      "text_variant_id": "TV000057",
+      "text": "No one can move their queens, or eat their opponent's queen.",
+      "text_sha256": "2b3019554d3cf58f7bc5d52eb32c618229138e6162abeb5d55acfabd0a897f61",
+      "grammar": "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),QUEEN)),FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "grammar_sha256": "682166898d7cd3526d2fbfd43a7bc26ffe5b21d2dbe87c7b39ee971cee5b5a00",
+      "existing_wordings": [
+        "No one can move their queens, or eat their opponent's queen."
+      ],
+      "existing_paraphrase_count": 0,
+      "semantic_notes": [],
+      "assumptions": []
+    },
+    {
+      "example_id": "EX001010",
+      "annotation_id": "AN001008",
+      "challenge_id": "CH000981",
+      "root_id": "CH000981",
+      "text_variant_id": "TV002102",
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "text": "Both players must castle, in either order. After both castles, your opponent must make a non-castling move of more than one square before the game ends. Your opponent may not make such a move before both players have castled. Measure distance by the larger change in rank or file.",
+      "text_sha256": "d1f32e30effa048ffbb2949c9d316096a1fb4e3483900c2f3d261683e5caffee",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "grammar_sha256": "46555e5af8d51cb3095fc1cdd0fc38e44302c13f6d67afe08efacc8502e64813",
+      "existing_wordings": [
+        "Both players must castle, in either order. After both castles, your opponent must make a non-castling move of more than one square before the game ends. Your opponent may not make such a move before both players have castled. Measure distance by the larger change in rank or file.",
+        "To complete the challenge, you and your opponent must each castle, and either player can go first. Only after the second castle may your opponent make a non-castling move that changes rank or file by at least two squares. The opponent must make at least one such move before the game ends.",
+        "The two castles are mandatory and can happen in either order. A non-castling opponent move of more than one square before the second castle fails the challenge. After the second castle, the opponent must make a move of that kind before the game ends. Count distance as the greater of the rank and file changes."
+      ],
+      "existing_paraphrase_count": 2,
+      "semantic_notes": [
+        "Both castling events and the later opponent long non-castling move are mandatory. Either player may castle first.",
+        "Any earlier opponent non-castling move of Chebyshev distance greater than one fails immediately. Castling is excluded from that restriction."
+      ],
+      "assumptions": [],
+      "integration_status": "fulfilled",
+      "fulfilled_example_id": "EX001013",
+      "fulfilled_annotation_id": "AN001011"
+    }
+  ]
+}

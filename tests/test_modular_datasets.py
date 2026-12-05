@@ -107,7 +107,7 @@ def test_draft_preview_reports_selected_split_counts(tmp_path):
     assert preview["split_counts"]["train"] + preview["split_counts"]["validation"] == 4
 
 
-def test_core_holdout_guard_rejects_historical_overlap_and_accepts_synthetic_union():
+def test_core_holdout_guard_rejects_historical_overlap_and_core_training():
     from pathlib import Path
     from chess_app.nlp.composition import compose_registry_datasets
 
@@ -115,12 +115,25 @@ def test_core_holdout_guard_rejects_historical_overlap_and_accepts_synthetic_uni
     with pytest.raises(ValueError, match=r"DS000007/EX000594 vs DS000008:validation/EX000594"):
         compose_registry_datasets(registry, ["DS000007"])
 
-    metadata, splits = compose_registry_datasets(
-        registry, ["DS000008", "DS000003"])
-    assert len(splits["train"]) == 155
-    assert len(splits["validation"]) == 34
-    assert {key: len(ids) for key, ids in metadata["validation_membership"].items()} == {
-        "DS000008": 10, "DS000003": 24}
+    with pytest.raises(ValueError, match=r"DS000008:train"):
+        compose_registry_datasets(registry, ["DS000008", "DS000003"])
+
+
+def test_core_nlp_projection_does_not_change_agent_membership():
+    from pathlib import Path
+    from chess_app.mcts.datasets import load_datasets
+    from chess_app.nlp.composition import resolve_nlp_dataset
+
+    registry = Path(__file__).resolve().parents[1] / "data" / "registry"
+    snapshot = load_registry(registry)
+    _, original = resolve_dataset_release(snapshot, "DS000008")
+    manifest, projected = resolve_nlp_dataset(snapshot, "core-nlp")
+    assert projected["train"] == []
+    assert projected["validation"] == original["train"] + original["validation"]
+    assert projected["test"] == original["test"]
+    assert manifest["source_dataset_id"] == "DS000008"
+    assert {k: len(v) for k, v in load_datasets(["Core"], registry)["splits"].items()} == {
+        "train": 50, "validation": 10, "test": 10}
 
 
 def test_live_decoder_policy_and_macro_selection():
@@ -149,3 +162,38 @@ def test_explicit_collection_protects_variant_root_without_being_selected(tmp_pa
     with pytest.raises(ValueError, match=r"EX000001 vs DS000002/EX000002"):
         compose_registry_datasets(registry, [training["dataset_id"]],
                                   protected_holdouts=[collection["dataset_id"]])
+    collection["status"] = "active"
+    write_registry(registry, snapshot)
+    with pytest.raises(ValueError, match=r"EX000001 vs DS000002/EX000002"):
+        compose_registry_datasets(registry, [training["dataset_id"]])
+
+
+def test_retired_release_only_protects_when_explicitly_selected(tmp_path):
+    from chess_app.nlp.composition import registry_holdout_rows
+
+    snapshot = _approved_snapshot()
+    legacy = create_dataset_release(snapshot, seed=1, split_mode="train_validation",
+                                    purpose="specialized_training")
+    snapshot.datasets.append(legacy)
+    assert list(registry_holdout_rows(snapshot)) == []
+    assert dict(registry_holdout_rows(snapshot, ["DS000001:validation"]))["DS000001:validation"]
+    with pytest.raises(ValueError, match="Missing or empty protected split"):
+        list(registry_holdout_rows(snapshot, ["DS000001:test"]))
+
+
+def test_prepared_composition_checks_active_holdouts_before_combining(tmp_path, monkeypatch):
+    from chess_app.nlp import composition
+    from chess_app.registry.releases import _training_row
+
+    snapshot = _approved_snapshot()
+    collection = create_evaluation_collection(snapshot, example_ids=["EX000002"],
+                                              name="Active", evaluation_role="target")
+    collection["status"] = "active"
+    snapshot.datasets.append(collection)
+    registry = tmp_path / "registry"
+    write_registry(registry, snapshot)
+    row = _training_row(snapshot, snapshot.examples[0])
+    monkeypatch.setattr(composition, "_source", lambda path: ({}, {"train": [row], "validation": [], "test": []}))
+    monkeypatch.setattr(composition, "_combine", lambda *args: pytest.fail("deduplication ran before holdout guard"))
+    with pytest.raises(ValueError, match="Protected holdout overlap"):
+        composition.compose_training_datasets([tmp_path / "prepared"], registry_root=registry)

@@ -197,7 +197,8 @@ def ingest_synthetic_rows(snapshot: RegistrySnapshot, rows: list[dict[str, Any]]
                                   "recipe_id": row.get("generation", {}).get("recipe_id"), "run_id": run_id,
                                   "seed_annotation_id": seed_annotation_id, "mode": mode},
                 import_batch=run_id, persist=False)
-            if row.get("generation", {}).get("proposal"):
+            if (row.get("generation", {}).get("proposal")
+                    and not row.get("validation", {}).get("profile_fixture_count")):
                 annotation["provenance"] = "deterministic_proposal"
                 annotation["review_status"] = "needs_review"
             example = result.examples[before]

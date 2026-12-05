@@ -77,6 +77,11 @@ def main(argv: list[str] | None = None) -> int:
     generate_cmd.add_argument("--per-family", type=int, default=100); generate_cmd.add_argument("--per-source", type=int, default=10)
     generate_cmd.add_argument("--per-grammar", type=int, default=1); generate_cmd.add_argument("--variants", action="store_true")
     generate_cmd.add_argument("--compose", action="store_true"); generate_cmd.add_argument("--output", type=Path)
+    generate_cmd.add_argument("--profile-plan", choices=("generic-core",),
+                              help="Use the fixed Generic Core family and compound allocation")
+    generate_cmd.add_argument("--profile-inventory", type=Path)
+    generate_cmd.add_argument("--profile-tokenizer", type=Path)
+    generate_cmd.add_argument("--profile-run-id")
     generate_cmd.add_argument("--apply", action="store_true", help="Write the proposal batch to a new output file")
     for name in ("validate-deterministic", "summarize-deterministic"):
         command = commands.add_parser(name); command.add_argument("path", type=Path)
@@ -125,9 +130,27 @@ def main(argv: list[str] | None = None) -> int:
             _print({"mode": "applied" if args.apply else "dry_run", **report}); return 0
         if args.command in {"generate-deterministic", "export-deterministic-paraphrases", "import-deterministic-paraphrases"}:
             if args.command == "generate-deterministic":
-                result = generate(snapshot, count=args.count, seed=args.seed, families=tuple(args.families.split(",")),
-                                  scopes=tuple(args.scopes.split(",")), per_family=args.per_family, per_source=args.per_source,
-                                  per_grammar=args.per_grammar, variants=args.variants, compose=args.compose)
+                if args.profile_plan:
+                    from tokenizers import Tokenizer
+                    from chess_app.nlp.deterministic import generate_generic_core
+                    from chess_app.nlp.training import add_grammar_tokens
+
+                    if not (args.profile_inventory and args.profile_tokenizer and args.profile_run_id):
+                        raise ValueError("Profile generation requires an inventory, tokenizer and run ID")
+                    if args.variants or args.compose:
+                        raise ValueError("Named profiles specify their own variants and compositions")
+                    tokenizer = str(_path(args.profile_tokenizer))
+                    native = Tokenizer.from_file(tokenizer)
+                    aware = Tokenizer.from_file(tokenizer)
+                    add_grammar_tokens(aware)
+                    result, rejected = generate_generic_core(
+                        snapshot, read_json(_path(args.profile_inventory)), native, aware,
+                        seed=args.seed, run_id=args.profile_run_id)
+                    result["rejected"] = rejected
+                else:
+                    result = generate(snapshot, count=args.count, seed=args.seed, families=tuple(args.families.split(",")),
+                                      scopes=tuple(args.scopes.split(",")), per_family=args.per_family, per_source=args.per_source,
+                                      per_grammar=args.per_grammar, variants=args.variants, compose=args.compose)
             elif args.command == "export-deterministic-paraphrases":
                 result = export_paraphrases(read_json(_path(args.path)), args.count)
             else:

@@ -1,0 +1,473 @@
+{
+  "seed": 20261204,
+  "run_id": "generic-core-det-20261204-v1",
+  "generator_version": "generic-core-profiles-v1",
+  "generated": 125,
+  "coverage": {
+    "quantified_board": {
+      "target": 18,
+      "compound_target": 4,
+      "accepted": 18,
+      "compound": 4,
+      "profiles": {
+        "quantified-at_end": 5,
+        "quantified-achieve": 5,
+        "quantified-within": 4,
+        "board-milestone-and-castling": 4
+      }
+    },
+    "triggered_deadline": {
+      "target": 15,
+      "compound_target": 4,
+      "accepted": 15,
+      "compound": 4,
+      "profiles": {
+        "deadline-event": 6,
+        "deadline-board": 5,
+        "deadline-plus-castling": 4
+      }
+    },
+    "recurring_block": {
+      "target": 13,
+      "compound_target": 3,
+      "accepted": 13,
+      "compound": 3,
+      "profiles": {
+        "block-move": 4,
+        "block-special": 3,
+        "block-board": 3,
+        "recurring-condition-plus-castling": 3
+      }
+    },
+    "ordered_milestone": {
+      "target": 12,
+      "compound_target": 3,
+      "accepted": 12,
+      "compound": 3,
+      "profiles": {
+        "special-then-typed-milestones": 9,
+        "ordered-milestones-and-terminal-board": 3
+      }
+    },
+    "cumulative_count": {
+      "target": 15,
+      "compound_target": 4,
+      "accepted": 15,
+      "compound": 4,
+      "profiles": {
+        "count-board-states": 6,
+        "count-typed-events": 5,
+        "historical-count-and-castling": 4
+      }
+    },
+    "prerequisite": {
+      "target": 10,
+      "compound_target": 3,
+      "accepted": 10,
+      "compound": 3,
+      "profiles": {
+        "typed-prerequisite": 7,
+        "strict-prerequisite-plus-completion": 3
+      }
+    },
+    "conditional_response": {
+      "target": 12,
+      "compound_target": 3,
+      "accepted": 12,
+      "compound": 3,
+      "profiles": {
+        "next-quantified-board": 3,
+        "next-safe-destination": 2,
+        "next-typed-move": 2,
+        "nonmating-check-response": 2,
+        "conditional-board-response-and-castling": 3
+      }
+    },
+    "opening_objective": {
+      "target": 10,
+      "compound_target": 2,
+      "accepted": 10,
+      "compound": 2,
+      "profiles": {
+        "color-relative-opening": 2,
+        "exact-personal-turn": 2,
+        "opening-board": 2,
+        "opening-event": 2,
+        "opening-event-and-board-deadlines": 2
+      }
+    },
+    "terminal_comparison": {
+      "target": 10,
+      "compound_target": 2,
+      "accepted": 10,
+      "compound": 2,
+      "profiles": {
+        "terminal-arithmetic": 4,
+        "terminal-side-comparison": 4,
+        "terminal-arithmetic-and-attack": 1,
+        "terminal-material-and-attack": 1
+      }
+    },
+    "history_periodic": {
+      "target": 10,
+      "compound_target": 2,
+      "accepted": 10,
+      "compound": 2,
+      "profiles": {
+        "prior-origin-or-destination": 4,
+        "periodic-personal-board": 4,
+        "periodic-board-and-castling": 2
+      }
+    }
+  },
+  "rejections": {
+    "no legal transition fixture for requested predicate/actor": 3
+  },
+  "compound": 30,
+  "ingested": 125,
+  "nlp_only_new": 0,
+  "fixture_assertions": 452,
+  "deterministic_replay": true,
+  "paraphrase_targets": {
+    "temporal_prerequisites_and_sequences": 10,
+    "triggered_deadlines_and_next_turn": 8,
+    "recurring_blocks": 6,
+    "quantified_attack_and_defense": 6,
+    "historical_and_cumulative_counts": 6,
+    "previous_and_exact_personal_turn": 6,
+    "compound_rules": 8
+  },
+  "selected_zero_paraphrase": 44,
+  "combined_before": {
+    "examples": 597,
+    "grammars": 240,
+    "root_families": 234,
+    "by_example": {
+      "rules": {
+        "FORBID": 345,
+        "BEFORE": 23,
+        "ACHIEVE": 100,
+        "WHEN": 28,
+        "AT_END": 33,
+        "WITHIN": 32,
+        "WITHIN_AFTER": 27,
+        "SEQUENCE": 14,
+        "EACH_BLOCK": 17
+      },
+      "functions": {
+        "ABS": 14,
+        "ACTOR": 447,
+        "ADD": 5,
+        "AND": 538,
+        "ATTACKED": 17,
+        "CAPTURE": 168,
+        "CAPTURED_TYPE": 51,
+        "CASTLE": 70,
+        "CHECK": 82,
+        "CHECKMATE": 10,
+        "COLOR": 14,
+        "COUNT_EVENTS": 21,
+        "COUNT_MANS": 30,
+        "DEFENDED": 14,
+        "DEFINED": 29,
+        "DELTA_FILE": 16,
+        "DELTA_RANK": 25,
+        "DISTANCE": 62,
+        "EN_PASSANT": 19,
+        "EQ": 552,
+        "EVER_OCCURRED": 12,
+        "EXISTS": 51,
+        "FILE": 57,
+        "FORALL": 9,
+        "FROM": 85,
+        "GT": 48,
+        "GTE": 48,
+        "IN": 101,
+        "LT": 9,
+        "LTE": 14,
+        "MAN": 274,
+        "MANS": 60,
+        "MOD": 50,
+        "NEQ": 35,
+        "NOT": 71,
+        "OR": 94,
+        "PLAYER_TURN_NUMBER": 33,
+        "PREVIOUS_TURN": 31,
+        "RANK": 56,
+        "SQUARE": 35,
+        "SUB": 7,
+        "TO": 158,
+        "TURN_NUMBER": 31,
+        "TYPE": 272
+      },
+      "compound": 48
+    },
+    "by_grammar": {
+      "rules": {
+        "FORBID": 129,
+        "BEFORE": 10,
+        "ACHIEVE": 42,
+        "WHEN": 16,
+        "AT_END": 21,
+        "WITHIN": 11,
+        "WITHIN_AFTER": 10,
+        "SEQUENCE": 6,
+        "EACH_BLOCK": 7
+      },
+      "functions": {
+        "ABS": 3,
+        "ACTOR": 181,
+        "ADD": 5,
+        "AND": 212,
+        "ATTACKED": 10,
+        "CAPTURE": 65,
+        "CAPTURED_TYPE": 29,
+        "CASTLE": 20,
+        "CHECK": 29,
+        "CHECKMATE": 7,
+        "COLOR": 6,
+        "COUNT_EVENTS": 13,
+        "COUNT_MANS": 19,
+        "DEFENDED": 8,
+        "DEFINED": 17,
+        "DELTA_FILE": 5,
+        "DELTA_RANK": 8,
+        "DISTANCE": 29,
+        "EN_PASSANT": 7,
+        "EQ": 217,
+        "EVER_OCCURRED": 8,
+        "EXISTS": 35,
+        "FILE": 22,
+        "FORALL": 3,
+        "FROM": 36,
+        "GT": 22,
+        "GTE": 29,
+        "IN": 33,
+        "LT": 9,
+        "LTE": 9,
+        "MAN": 102,
+        "MANS": 38,
+        "MOD": 24,
+        "NEQ": 19,
+        "NOT": 29,
+        "OR": 36,
+        "PLAYER_TURN_NUMBER": 15,
+        "PREVIOUS_TURN": 19,
+        "RANK": 22,
+        "SQUARE": 26,
+        "SUB": 7,
+        "TO": 64,
+        "TURN_NUMBER": 14,
+        "TYPE": 100
+      },
+      "compound": 28
+    },
+    "lengths": {
+      "native_tokens": {
+        "min": 9,
+        "p50": 50,
+        "p90": 113,
+        "max": 370
+      },
+      "grammar_aware_tokens": {
+        "min": 6,
+        "p50": 41,
+        "p90": 97,
+        "max": 336
+      },
+      "serialized_bytes": {
+        "min": 11,
+        "p50": 79,
+        "p90": 192,
+        "max": 620
+      }
+    }
+  },
+  "combined_after": {
+    "examples": 722,
+    "grammars": 365,
+    "root_families": 359,
+    "by_example": {
+      "rules": {
+        "FORBID": 355,
+        "BEFORE": 33,
+        "ACHIEVE": 134,
+        "WHEN": 40,
+        "AT_END": 58,
+        "WITHIN": 44,
+        "WITHIN_AFTER": 42,
+        "SEQUENCE": 26,
+        "EACH_BLOCK": 30
+      },
+      "functions": {
+        "ABS": 15,
+        "ACTOR": 535,
+        "ADD": 6,
+        "AND": 633,
+        "ATTACKED": 37,
+        "CAPTURE": 197,
+        "CAPTURED_TYPE": 68,
+        "CASTLE": 106,
+        "CHECK": 96,
+        "CHECKMATE": 12,
+        "COLOR": 24,
+        "COUNT_EVENTS": 36,
+        "COUNT_MANS": 40,
+        "DEFENDED": 54,
+        "DEFINED": 33,
+        "DELTA_FILE": 16,
+        "DELTA_RANK": 25,
+        "DISTANCE": 62,
+        "EN_PASSANT": 28,
+        "EQ": 648,
+        "EVER_OCCURRED": 12,
+        "EXISTS": 86,
+        "FILE": 58,
+        "FORALL": 30,
+        "FROM": 87,
+        "GT": 53,
+        "GTE": 56,
+        "IN": 101,
+        "LT": 11,
+        "LTE": 15,
+        "MAN": 317,
+        "MANS": 116,
+        "MOD": 59,
+        "NEQ": 35,
+        "NOT": 87,
+        "OR": 100,
+        "PLAYER_TURN_NUMBER": 41,
+        "PREVIOUS_TURN": 35,
+        "RANK": 65,
+        "SQUARE": 45,
+        "SUB": 11,
+        "TO": 166,
+        "TURN_NUMBER": 33,
+        "TYPE": 313
+      },
+      "compound": 78
+    },
+    "by_grammar": {
+      "rules": {
+        "FORBID": 139,
+        "BEFORE": 20,
+        "ACHIEVE": 76,
+        "WHEN": 28,
+        "AT_END": 46,
+        "WITHIN": 23,
+        "WITHIN_AFTER": 25,
+        "SEQUENCE": 18,
+        "EACH_BLOCK": 20
+      },
+      "functions": {
+        "ABS": 4,
+        "ACTOR": 269,
+        "ADD": 6,
+        "AND": 307,
+        "ATTACKED": 30,
+        "CAPTURE": 94,
+        "CAPTURED_TYPE": 46,
+        "CASTLE": 56,
+        "CHECK": 43,
+        "CHECKMATE": 9,
+        "COLOR": 16,
+        "COUNT_EVENTS": 28,
+        "COUNT_MANS": 29,
+        "DEFENDED": 48,
+        "DEFINED": 21,
+        "DELTA_FILE": 5,
+        "DELTA_RANK": 8,
+        "DISTANCE": 29,
+        "EN_PASSANT": 16,
+        "EQ": 313,
+        "EVER_OCCURRED": 8,
+        "EXISTS": 70,
+        "FILE": 23,
+        "FORALL": 24,
+        "FROM": 38,
+        "GT": 27,
+        "GTE": 37,
+        "IN": 33,
+        "LT": 11,
+        "LTE": 10,
+        "MAN": 145,
+        "MANS": 94,
+        "MOD": 33,
+        "NEQ": 19,
+        "NOT": 45,
+        "OR": 42,
+        "PLAYER_TURN_NUMBER": 23,
+        "PREVIOUS_TURN": 23,
+        "RANK": 31,
+        "SQUARE": 36,
+        "SUB": 11,
+        "TO": 72,
+        "TURN_NUMBER": 16,
+        "TYPE": 141
+      },
+      "compound": 58
+    },
+    "lengths": {
+      "native_tokens": {
+        "min": 9,
+        "p50": 53,
+        "p90": 110,
+        "max": 370
+      },
+      "grammar_aware_tokens": {
+        "min": 6,
+        "p50": 42,
+        "p90": 94,
+        "max": 336
+      },
+      "serialized_bytes": {
+        "min": 11,
+        "p50": 83,
+        "p90": 177,
+        "max": 620
+      }
+    }
+  },
+  "nlp_only_blockers": [
+    {
+      "challenge_id": "CH000253",
+      "local_id": null,
+      "proposal_id": null,
+      "wording": "Chess, but you're a noob. You cannot move pieces or pawns until your opponent has shown you how that material moves.",
+      "serialized_bytes": 602,
+      "reason": "TranslationResult enforces the 512-byte PPO limit when registering and when loading standard NLP targets"
+    },
+    {
+      "challenge_id": "CH001111",
+      "local_id": "B13",
+      "proposal_id": null,
+      "wording": "Chess, but your pieces must pay homage to the king. Whenever you move a non-king piece, at least one of your pieces of the same type must be adjacent to your king within the next six moves.",
+      "serialized_bytes": 620,
+      "reason": "Shared registry and NLP target contract rejects grammars above 512 bytes"
+    },
+    {
+      "challenge_id": "CH001111",
+      "local_id": "B13",
+      "proposal_id": null,
+      "wording": "Whenever you move a knight, bishop, rook or queen, a friendly piece of that type must stand next to your king within six full moves.",
+      "serialized_bytes": 620,
+      "reason": "Shared registry and NLP target contract rejects grammars above 512 bytes"
+    },
+    {
+      "challenge_id": "CH001111",
+      "local_id": "B13",
+      "proposal_id": null,
+      "wording": "Each non-king, non-pawn piece move triggers a twelve-ply deadline for a piece of its type to reach distance one from your king.",
+      "serialized_bytes": 620,
+      "reason": "Shared registry and NLP target contract rejects grammars above 512 bytes"
+    },
+    {
+      "challenge_id": "CH001111",
+      "local_id": "B13",
+      "proposal_id": null,
+      "wording": "Your pieces owe the king homage: after moving one, bring any friendly piece of the same type next to the king within six moves.",
+      "serialized_bytes": 620,
+      "reason": "Shared registry and NLP target contract rejects grammars above 512 bytes"
+    }
+  ]
+}

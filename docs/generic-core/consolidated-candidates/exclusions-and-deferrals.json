@@ -1,0 +1,2107 @@
+[
+  {
+    "annotation_id": "AN000502",
+    "challenge_id": "CH000099",
+    "example_id": "EX000502",
+    "generation_method": "manual_bulk_import",
+    "generation_run_id": null,
+    "identity_evidence": "supplied_id_and_text",
+    "legacy_example_id": "VIEWER0001",
+    "root_id": "CH000099",
+    "text_variant_id": "TV000098",
+    "exact_wording": "If a queen moves further than 1 square, you lose.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000502",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH000099",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "viewer_pairs_v1",
+      "legacy_example_id": "VIEWER0001",
+      "notes": "",
+      "provenance": "human_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "status": "translated",
+      "text_variant_id": "TV000098",
+      "annotation_state": "superseded"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000502",
+        "approval_id": "grammar-review-01-AN000502",
+        "approved_at": "2026-11-17T15:50:54-05:00",
+        "batch_id": "grammar-review-01",
+        "decision": "approved",
+        "grammar_sha256": "2d6ee56c8b107eb624cc6d0b0b673c768d97c5d911d31ab8732908331afdf40b",
+        "review_id": "RV000043",
+        "reviewer": "mimhoff",
+        "text_sha256": "b9504649121d97ada564d96af9eaa8cc1568be880bb70e85058d1893b9b49690"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "test"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "semantic-correction"
+    ],
+    "native_tokens": 58,
+    "grammar_aware_tokens": 51,
+    "serialized_bytes": 94,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "DISTANCE",
+      "EQ",
+      "FROM",
+      "GT",
+      "MAN",
+      "TO",
+      "TYPE"
+    ],
+    "reason": "Conflicts with user-selected target for this challenge"
+  },
+  {
+    "annotation_id": "AN000504",
+    "challenge_id": "CH001032",
+    "example_id": "EX000506",
+    "generation_method": "manual_bulk_import",
+    "generation_run_id": null,
+    "identity_evidence": "provisional_id_collision_new_root",
+    "legacy_example_id": "VIEWER0007",
+    "root_id": "CH001032",
+    "text_variant_id": "TV001321",
+    "exact_wording": "Capture a piece within the first 10 turns.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000504",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH001032",
+      "grammar": "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "viewer_pairs_v1",
+      "legacy_example_id": "VIEWER0007",
+      "notes": "",
+      "provenance": "human_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "status": "translated",
+      "text_variant_id": "TV001321"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000504",
+        "approval_id": "grammar-review-01-AN000504",
+        "approved_at": "2026-11-17T15:50:54-05:00",
+        "batch_id": "grammar-review-01",
+        "decision": "approved",
+        "grammar_sha256": "a64bc66bf4979ea32cd3e0b567741196274aa413b5518ac9e51d1aadde46093b",
+        "review_id": "RV000059",
+        "reviewer": "mimhoff",
+        "text_sha256": "14a66180b4fc9aa572eed91d4cb1320b33aafbaa85efd28079790ca14f4d289a"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "semantic-correction"
+    ],
+    "native_tokens": 35,
+    "grammar_aware_tokens": 28,
+    "serialized_bytes": 55,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+    "top_level_rules": [
+      "WITHIN"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "CAPTURE",
+      "EQ"
+    ],
+    "reason": "Historical target superseded for inclusion by pinned Core interpretation"
+  },
+  {
+    "annotation_id": "AN000508",
+    "challenge_id": "CH001036",
+    "example_id": "EX000510",
+    "generation_method": "manual_bulk_import",
+    "generation_run_id": null,
+    "identity_evidence": "provisional_id_collision_new_root",
+    "legacy_example_id": "VIEWER0011",
+    "root_id": "CH001036",
+    "text_variant_id": "TV001325",
+    "exact_wording": "Whenever your opponent gives check, you must capture a piece within the following 4 turns.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000508",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH001036",
+      "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "viewer_pairs_v1",
+      "legacy_example_id": "VIEWER0011",
+      "notes": "",
+      "provenance": "human_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "status": "translated",
+      "text_variant_id": "TV001325"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000508",
+        "approval_id": "grammar-review-01-AN000508",
+        "approved_at": "2026-11-17T15:50:54-05:00",
+        "batch_id": "grammar-review-01",
+        "decision": "approved",
+        "grammar_sha256": "7fc1f9605cf732ad6844430dfbf3e8ee71a35d4a1a97663ade77106d3e89f4e6",
+        "review_id": "RV000063",
+        "reviewer": "mimhoff",
+        "text_sha256": "a5877ba7bc60143f48ddb1a2b4a16d634be3b58339b44c22d090164e1f3b2a5a"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "semantic-correction"
+    ],
+    "native_tokens": 55,
+    "grammar_aware_tokens": 46,
+    "serialized_bytes": 91,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+    "top_level_rules": [
+      "WITHIN_AFTER"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "CAPTURE",
+      "CHECK",
+      "EQ"
+    ],
+    "reason": "Historical target superseded for inclusion by pinned Core interpretation"
+  },
+  {
+    "annotation_id": "AN000511",
+    "challenge_id": "CH000002",
+    "example_id": "EX000513",
+    "generation_method": "manual_bulk_import",
+    "generation_run_id": null,
+    "identity_evidence": "supplied_id_and_text",
+    "legacy_example_id": "VIEWER0013",
+    "root_id": "CH000002",
+    "text_variant_id": "TV000002",
+    "exact_wording": "When your opponent's piece or pawn lands on a column, you must play a piece or a pawn on the same column.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000511",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH000002",
+      "grammar": "CHALLENGE(WHEN(EQ(ACTOR(T),OPP),AND(EQ(ACTOR(T),SELF),EQ(FILE(FROM(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "viewer_pairs_v1",
+      "legacy_example_id": "VIEWER0013",
+      "notes": "",
+      "provenance": "human_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "status": "translated",
+      "text_variant_id": "TV000002",
+      "annotation_state": "superseded"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000511",
+        "approval_id": "grammar-review-01-AN000511",
+        "approved_at": "2026-11-17T15:50:54-05:00",
+        "batch_id": "grammar-review-01",
+        "decision": "approved",
+        "grammar_sha256": "f7d153c1b595dc29f13652c7706e605e879fcf5a55fefb40d9382dc022f2a3b4",
+        "review_id": "RV000001",
+        "reviewer": "mimhoff",
+        "text_sha256": "5d3bd0efa4bd23dd72dec45841c70906066a9b90d29176e7111a71c11627539c"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000004",
+        "validation"
+      ],
+      [
+        "DS000005",
+        "validation"
+      ],
+      [
+        "DS000006",
+        "validation"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "semantic-correction"
+    ],
+    "native_tokens": 69,
+    "grammar_aware_tokens": 57,
+    "serialized_bytes": 105,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(WHEN(EQ(ACTOR(T),OPP),AND(EQ(ACTOR(T),SELF),EQ(FILE(FROM(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))))))",
+    "top_level_rules": [
+      "WHEN"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "EQ",
+      "FILE",
+      "FROM",
+      "PREVIOUS_TURN",
+      "TO"
+    ],
+    "reason": "Conflicts with user-selected target for this challenge"
+  },
+  {
+    "annotation_id": "AN000520",
+    "challenge_id": "CH000093",
+    "example_id": "EX000522",
+    "generation_method": "manual_bulk_import",
+    "generation_run_id": null,
+    "identity_evidence": "supplied_id_and_text",
+    "legacy_example_id": "VIEWER0041",
+    "root_id": "CH000093",
+    "text_variant_id": "TV000092",
+    "exact_wording": "If a queen lands on the A file, you do a QnA. For example, Qa6 means doing a QnA with 6 questions.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000520",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH000093",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),A))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "viewer_pairs_v1",
+      "legacy_example_id": "VIEWER0041",
+      "notes": "",
+      "provenance": "human_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "status": "translated",
+      "text_variant_id": "TV000092"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000520",
+        "approval_id": "grammar-review-01-AN000520",
+        "approved_at": "2026-11-17T15:50:54-05:00",
+        "batch_id": "grammar-review-01",
+        "decision": "approved",
+        "grammar_sha256": "76513b20bb3e813ebcdb1dc5ce9af17f801f140b04846a36e95c28be3721aece",
+        "review_id": "RV000040",
+        "reviewer": "mimhoff",
+        "text_sha256": "9b2b1c8487fd95ed1d13a28c96ace87119145e06f69c78790c496540f50da267"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "semantic-correction"
+    ],
+    "reason": "Explicit source exclusion"
+  },
+  {
+    "annotation_id": "AN000522",
+    "challenge_id": "CH000125",
+    "example_id": "EX000524",
+    "generation_method": "manual_bulk_import",
+    "generation_run_id": null,
+    "identity_evidence": "supplied_id_and_text",
+    "legacy_example_id": "VIEWER0046",
+    "root_id": "CH000125",
+    "text_variant_id": "TV000124",
+    "exact_wording": "Chess, but your queen is always in the center (middle 4x4 squares). Challenge starts on move 2.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000522",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH000125",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2),EQ(TYPE(MAN(T)),QUEEN),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H),LT(RANK(TO(T)),3),GT(RANK(TO(T)),6)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "viewer_pairs_v1",
+      "legacy_example_id": "VIEWER0046",
+      "notes": "",
+      "provenance": "human_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "status": "translated",
+      "text_variant_id": "TV000124",
+      "annotation_state": "superseded"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000522",
+        "approval_id": "grammar-review-01-AN000522",
+        "approved_at": "2026-11-17T15:50:54-05:00",
+        "batch_id": "grammar-review-01",
+        "decision": "approved",
+        "grammar_sha256": "bc4198f7ed8c2047c09b144c0f3ac7572429e5c49c9cacbccc9b3b1dcea6bd36",
+        "review_id": "RV000047",
+        "reviewer": "mimhoff",
+        "text_sha256": "51b0a0a1d3f950a3060699fc60cba75ad992774eefb3396faee83a3434d8aff0"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "existing_approved_review"
+    ],
+    "native_tokens": 133,
+    "grammar_aware_tokens": 122,
+    "serialized_bytes": 205,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2),EQ(TYPE(MAN(T)),QUEEN),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),G),EQ(FILE(TO(T)),H),LT(RANK(TO(T)),3),GT(RANK(TO(T)),6)))))",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "EQ",
+      "FILE",
+      "GT",
+      "GTE",
+      "LT",
+      "MAN",
+      "OR",
+      "PLAYER_TURN_NUMBER",
+      "RANK",
+      "TO",
+      "TYPE"
+    ],
+    "reason": "Conflicts with user-selected target for this challenge"
+  },
+  {
+    "annotation_id": "AN000544",
+    "challenge_id": "CH000072",
+    "example_id": "EX000546",
+    "generation_method": "manual_bulk_import",
+    "generation_run_id": null,
+    "identity_evidence": "supplied_id_and_text",
+    "legacy_example_id": "VIEWER0034",
+    "root_id": "CH000072",
+    "text_variant_id": "TV000071",
+    "exact_wording": "If a piece, not a pawn, moves from the king's side to the queen's side, you lose.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000544",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH000072",
+      "grammar": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "viewer_pairs_v1",
+      "legacy_example_id": "VIEWER0034",
+      "notes": "",
+      "provenance": "human_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "status": "translated",
+      "text_variant_id": "TV000071"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000544",
+        "approval_id": "grammar-review-01-AN000544",
+        "approved_at": "2026-11-17T15:50:54-05:00",
+        "batch_id": "grammar-review-01",
+        "decision": "approved",
+        "grammar_sha256": "45d8f01ed0a484de52c21bee314349b559ada7dd7beccb23ede3f95284c4500c",
+        "review_id": "RV000033",
+        "reviewer": "mimhoff",
+        "text_sha256": "4f93e3c917ca5b7a975530e831812de644d7f7b84b9ff497483d4262d17dac2d"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000592",
+    "challenge_id": "CH000186",
+    "example_id": "EX000594",
+    "generation_method": "registry_annotation",
+    "generation_run_id": null,
+    "legacy_example_id": null,
+    "root_id": "CH000186",
+    "text_variant_id": "TV001353",
+    "exact_wording": "Every move you make must share a letter, or number, with the previous move.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000592",
+      "annotation_state": "active",
+      "annotator": "ChatGPT",
+      "assumptions": [],
+      "challenge_id": "CH000186",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),AND(NEQ(FILE(TO(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))),NEQ(RANK(TO(T)),RANK(TO(PREVIOUS_TURN(T,OPP))))))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "grammar-batch-126-224",
+      "legacy_example_id": null,
+      "notes": "Validated Grammar v1.1.0 candidate; pending human approval.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "revision_number": 1,
+      "source_reference": {
+        "batch_id": "grammar-batch-126-224",
+        "import_id": "grammar-batch-126-224-CH000186"
+      },
+      "status": "translated",
+      "supersedes_annotation_id": null,
+      "text_variant_id": "TV001353"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000592",
+        "approval_id": "grammar-batch-126-224-approval-AN000592",
+        "approved_at": "2026-11-17T16:29:14-05:00",
+        "batch_id": "grammar-batch-126-224-approval",
+        "decision": "approved",
+        "grammar_sha256": "c0209ea33e65fb12422deb7c401b5c8d2999189fc7feb9f2bc061ed61b9fe0e3",
+        "review_id": "RV000072",
+        "reviewer": "mimhoff",
+        "text_sha256": "da68b132768b4fc369e9a1dffef2a9e13da8d27151acae67d3f7ffa3c0e12bff"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000007",
+        "train"
+      ],
+      [
+        "DS000008",
+        "validation"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000186"
+        ],
+        "protected_examples": [
+          "EX000594"
+        ]
+      },
+      {
+        "dimension": [
+          "example",
+          "EX000594"
+        ],
+        "protected_examples": [
+          "EX000594"
+        ]
+      },
+      {
+        "dimension": [
+          "grammar",
+          [
+            "FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),AND(NEQ(FILE(TO(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))),NEQ(RANK(TO(T)),RANK(TO(PREVIOUS_TURN(T,OPP)))))))"
+          ]
+        ],
+        "protected_examples": [
+          "EX000594"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000186"
+        ],
+        "protected_examples": [
+          "EX000594"
+        ]
+      },
+      {
+        "dimension": [
+          "text",
+          "every move you make must share a letter or number with the previous move"
+        ],
+        "protected_examples": [
+          "EX000594"
+        ]
+      },
+      {
+        "dimension": [
+          "variant",
+          "TV000184"
+        ],
+        "protected_examples": [
+          "EX000594"
+        ]
+      },
+      {
+        "dimension": [
+          "variant",
+          "TV001353"
+        ],
+        "protected_examples": [
+          "EX000594"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000595",
+    "challenge_id": "CH000189",
+    "example_id": "EX000597",
+    "generation_method": "registry_annotation",
+    "generation_run_id": null,
+    "legacy_example_id": null,
+    "root_id": "CH000189",
+    "text_variant_id": "TV001356",
+    "exact_wording": "Chess, but you have tunnel vision. You may only move the pieces, or pawns, that are currently within a 3 tile range from what your opponent just moved.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000595",
+      "annotation_state": "active",
+      "annotator": "ChatGPT",
+      "assumptions": [],
+      "challenge_id": "CH000189",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),GT(DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP))),3))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "grammar-batch-126-224",
+      "legacy_example_id": null,
+      "notes": "Validated Grammar v1.1.0 candidate; pending human approval.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "revision_number": 1,
+      "source_reference": {
+        "batch_id": "grammar-batch-126-224",
+        "import_id": "grammar-batch-126-224-CH000189"
+      },
+      "status": "translated",
+      "supersedes_annotation_id": null,
+      "text_variant_id": "TV001356"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000595",
+        "approval_id": "grammar-batch-126-224-approval-AN000595",
+        "approved_at": "2026-11-17T16:29:14-05:00",
+        "batch_id": "grammar-batch-126-224-approval",
+        "decision": "approved",
+        "grammar_sha256": "630b3accf6cca3a7af6237c3ec858c743fe1bced5f1dc547e78a002104e31a32",
+        "review_id": "RV000074",
+        "reviewer": "mimhoff",
+        "text_sha256": "de038ea5bd630622cd99fb101d9e5034eeab82354391bf4cd606c4dbbe71b2b9"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000007",
+        "train"
+      ],
+      [
+        "DS000008",
+        "validation"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000189"
+        ],
+        "protected_examples": [
+          "EX000597"
+        ]
+      },
+      {
+        "dimension": [
+          "example",
+          "EX000597"
+        ],
+        "protected_examples": [
+          "EX000597"
+        ]
+      },
+      {
+        "dimension": [
+          "grammar",
+          [
+            "FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),GT(DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP))),3)))"
+          ]
+        ],
+        "protected_examples": [
+          "EX000597"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000189"
+        ],
+        "protected_examples": [
+          "EX000597"
+        ]
+      },
+      {
+        "dimension": [
+          "text",
+          "chess but you have tunnel vision you may only move the pieces or pawns that are currently within a 3 tile range from what your opponent just moved"
+        ],
+        "protected_examples": [
+          "EX000597"
+        ]
+      },
+      {
+        "dimension": [
+          "variant",
+          "TV000187"
+        ],
+        "protected_examples": [
+          "EX000597"
+        ]
+      },
+      {
+        "dimension": [
+          "variant",
+          "TV001356"
+        ],
+        "protected_examples": [
+          "EX000597"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000598",
+    "challenge_id": "CH000192",
+    "example_id": "EX000600",
+    "generation_method": "registry_annotation",
+    "generation_run_id": null,
+    "legacy_example_id": null,
+    "root_id": "CH000192",
+    "text_variant_id": "TV001359",
+    "exact_wording": "Chess, but you move to dark squares on odd moves, or move to light squares on even moves.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000598",
+      "annotation_state": "active",
+      "annotator": "ChatGPT",
+      "assumptions": [],
+      "challenge_id": "CH000192",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "grammar-batch-126-224",
+      "legacy_example_id": null,
+      "notes": "Validated Grammar v1.1.0 candidate; pending human approval.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "revision_number": 1,
+      "source_reference": {
+        "batch_id": "grammar-batch-126-224",
+        "import_id": "grammar-batch-126-224-CH000192"
+      },
+      "status": "translated",
+      "supersedes_annotation_id": null,
+      "text_variant_id": "TV001359"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000598",
+        "approval_id": "grammar-batch-126-224-approval-AN000598",
+        "approved_at": "2026-11-17T16:29:14-05:00",
+        "batch_id": "grammar-batch-126-224-approval",
+        "decision": "approved",
+        "grammar_sha256": "39afd48ceed030baef5cc6ae6f6cd824c60f5bda546f2548f060639794aaad50",
+        "review_id": "RV000076",
+        "reviewer": "mimhoff",
+        "text_sha256": "d5d22fc84ee580596b2a47163e8bdfa8ac3c86c83ed0ea4f4b5374146cf09ff3"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000007",
+        "train"
+      ],
+      [
+        "DS000008",
+        "test"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000192"
+        ],
+        "protected_examples": [
+          "EX000600"
+        ]
+      },
+      {
+        "dimension": [
+          "example",
+          "EX000600"
+        ],
+        "protected_examples": [
+          "EX000600"
+        ]
+      },
+      {
+        "dimension": [
+          "grammar",
+          [
+            "FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT)))))"
+          ]
+        ],
+        "protected_examples": [
+          "EX000600"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000192"
+        ],
+        "protected_examples": [
+          "EX000600"
+        ]
+      },
+      {
+        "dimension": [
+          "text",
+          "chess but you move to dark squares on odd moves or move to light squares on even moves"
+        ],
+        "protected_examples": [
+          "EX000600"
+        ]
+      },
+      {
+        "dimension": [
+          "variant",
+          "TV000190"
+        ],
+        "protected_examples": [
+          "EX000600"
+        ]
+      },
+      {
+        "dimension": [
+          "variant",
+          "TV001359"
+        ],
+        "protected_examples": [
+          "EX000600"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000615",
+    "challenge_id": "CH000209",
+    "example_id": "EX000617",
+    "generation_method": "registry_annotation",
+    "generation_run_id": null,
+    "legacy_example_id": null,
+    "root_id": "CH000209",
+    "text_variant_id": "TV001376",
+    "exact_wording": "Chess, but the only piece, or pawn, you can take is the piece, or pawn, your opponent just moved.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000615",
+      "annotation_state": "active",
+      "annotator": "ChatGPT",
+      "assumptions": [],
+      "challenge_id": "CH000209",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "grammar-batch-126-224",
+      "legacy_example_id": null,
+      "notes": "Validated Grammar v1.1.0 candidate; pending human approval.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "revision_number": 1,
+      "source_reference": {
+        "batch_id": "grammar-batch-126-224",
+        "import_id": "grammar-batch-126-224-CH000209"
+      },
+      "status": "translated",
+      "supersedes_annotation_id": null,
+      "text_variant_id": "TV001376"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000615",
+        "approval_id": "grammar-batch-126-224-approval-AN000615",
+        "approved_at": "2026-11-17T16:29:14-05:00",
+        "batch_id": "grammar-batch-126-224-approval",
+        "decision": "approved",
+        "grammar_sha256": "6af48efa2a5c4340b88894ea558f0a2848bb78fb201e174e68bfdff8a5a00c0a",
+        "review_id": "RV000084",
+        "reviewer": "mimhoff",
+        "text_sha256": "39338c209bd4fedeb29d86150e987cc9ed761c947801f0055a8907dd34e2e2b7"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000007",
+        "test"
+      ],
+      [
+        "DS000008",
+        "test"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000209"
+        ],
+        "protected_examples": [
+          "EX000617"
+        ]
+      },
+      {
+        "dimension": [
+          "example",
+          "EX000617"
+        ],
+        "protected_examples": [
+          "EX000617"
+        ]
+      },
+      {
+        "dimension": [
+          "grammar",
+          [
+            "FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T))))))"
+          ]
+        ],
+        "protected_examples": [
+          "EX000617"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000209"
+        ],
+        "protected_examples": [
+          "EX000617"
+        ]
+      },
+      {
+        "dimension": [
+          "text",
+          "chess but the only piece or pawn you can take is the piece or pawn your opponent just moved"
+        ],
+        "protected_examples": [
+          "EX000617"
+        ]
+      },
+      {
+        "dimension": [
+          "variant",
+          "TV000207"
+        ],
+        "protected_examples": [
+          "EX000617"
+        ]
+      },
+      {
+        "dimension": [
+          "variant",
+          "TV001376"
+        ],
+        "protected_examples": [
+          "EX000617"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000556",
+    "challenge_id": "CH000133",
+    "example_id": "EX000558",
+    "generation_method": "manual_bulk_import",
+    "generation_run_id": null,
+    "identity_evidence": "supplied_id_and_text",
+    "legacy_example_id": "VIEWER0049",
+    "root_id": "CH000133",
+    "text_variant_id": "TV000132",
+    "exact_wording": "IF a piece or pawn captures a piece of higher value, you lose.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000556",
+      "annotator": null,
+      "assumptions": [],
+      "challenge_id": "CH000133",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),IN(CAPTURED_TYPE(T),PIECE)),AND(EQ(TYPE(MAN(T)),KNIGHT),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),BISHOP),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": true,
+      "import_batch": "viewer_pairs_v1",
+      "legacy_example_id": "VIEWER0049",
+      "notes": "",
+      "provenance": "human_annotation",
+      "reason": "",
+      "review_status": "approved",
+      "reviewer": "mimhoff",
+      "status": "translated",
+      "text_variant_id": "TV000132",
+      "annotation_state": "superseded"
+    },
+    "approval_records": [
+      {
+        "annotation_id": "AN000556",
+        "approval_id": "grammar-review-01-AN000556",
+        "approved_at": "2026-11-17T15:50:54-05:00",
+        "batch_id": "grammar-review-01",
+        "decision": "approved",
+        "grammar_sha256": "9fae50c68d5f280a4e588994350c3f666efd9413d386e5e48f119ea96ed6ba5e",
+        "review_id": "RV000050",
+        "reviewer": "mimhoff",
+        "text_sha256": "cfe486e987bc9f8f0f8aab904cf908ebe9339c4c71bcb75e2a41da937521ab9d"
+      }
+    ],
+    "historical_membership": [
+      [
+        "DS000006",
+        "validation"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "historical recovery",
+      "recoverable-canonical"
+    ],
+    "native_tokens": 183,
+    "grammar_aware_tokens": 150,
+    "serialized_bytes": 318,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),IN(CAPTURED_TYPE(T),PIECE)),AND(EQ(TYPE(MAN(T)),KNIGHT),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),BISHOP),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "functions": [
+      "AND",
+      "CAPTURE",
+      "CAPTURED_TYPE",
+      "EQ",
+      "IN",
+      "MAN",
+      "OR",
+      "TYPE"
+    ],
+    "reason": "Conflicts with user-selected target for this challenge"
+  },
+  {
+    "annotation_id": "AN000062",
+    "challenge_id": "CH000065",
+    "example_id": "EX000062",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000065",
+    "root_id": "CH000065",
+    "text_variant_id": "TV000064",
+    "exact_wording": "If a player makes a move that undoes their previous move, the video ends.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000062",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000065",
+      "grammar": "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))),EQ(TO(T),FROM(PREVIOUS_TURN(T,ACTOR(T)))))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000065",
+      "notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "needs_review",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000064"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000001",
+        "train"
+      ],
+      [
+        "DS000002",
+        "train"
+      ],
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "semantic-correction"
+    ],
+    "native_tokens": 93,
+    "grammar_aware_tokens": 70,
+    "serialized_bytes": 142,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))),EQ(TO(T),FROM(PREVIOUS_TURN(T,ACTOR(T)))))))",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "DEFINED",
+      "EQ",
+      "FROM",
+      "PREVIOUS_TURN",
+      "TO"
+    ],
+    "reason": "Duplicate normalized wording and grammar"
+  },
+  {
+    "annotation_id": "AN000069",
+    "challenge_id": "CH000072",
+    "example_id": "EX000069",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000072",
+    "root_id": "CH000072",
+    "text_variant_id": "TV000071",
+    "exact_wording": "If a piece, not a pawn, moves from the king's side to the queen's side, you lose.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000069",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000072",
+      "grammar": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000072",
+      "notes": "King's side is files E-H and queen's side A-D, for either player. Only E-H -> A-D moves by non-pawns are forbidden; reverse moves remain allowed.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000071"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000001",
+        "train"
+      ],
+      [
+        "DS000002",
+        "train"
+      ],
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000087",
+    "challenge_id": "CH000091",
+    "example_id": "EX000087",
+    "generation_method": "manual",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000091",
+    "root_id": "CH000091",
+    "text_variant_id": "TV000090",
+    "exact_wording": "If a piece, not pawn, dies, you have to draw it.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000087",
+      "annotator": "Codex",
+      "assumptions": [
+        "Non-chess consequence interpreted as immediate challenge loss"
+      ],
+      "challenge_id": "CH000091",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000091",
+      "notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "needs_review",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000090"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "semantic-correction"
+    ],
+    "native_tokens": 38,
+    "grammar_aware_tokens": 27,
+    "serialized_bytes": 61,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE))))",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "functions": [
+      "AND",
+      "CAPTURE",
+      "CAPTURED_TYPE",
+      "IN"
+    ],
+    "reason": "Duplicate normalized wording and grammar"
+  },
+  {
+    "annotation_id": "AN000088",
+    "challenge_id": "CH000092",
+    "example_id": "EX000088",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000092",
+    "root_id": "CH000092",
+    "text_variant_id": "TV000091",
+    "exact_wording": "You don't check until your opponent is catled, and you don't checkmate until all of their pieces are captured.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000088",
+      "annotator": "Codex",
+      "assumptions": [
+        "Check forbidden until opponent has castled; mate forbidden while opponent has non-pawn pieces. Check EVER_OCCURRED event binding and whether checking move itself can also mate."
+      ],
+      "challenge_id": "CH000092",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),GT(COUNT_MANS(OPP,PIECE),0))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000092",
+      "notes": "Second-pass candidate; NOT parser/semantic validated. Check forbidden until opponent has castled; mate forbidden while opponent has non-pawn pieces. Check EVER_OCCURRED event binding and whether checking move itself can also mate.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "needs_review",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000091"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "semantic-correction"
+    ],
+    "native_tokens": 106,
+    "grammar_aware_tokens": 84,
+    "serialized_bytes": 174,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),GT(COUNT_MANS(OPP,PIECE),0))))",
+    "top_level_rules": [
+      "FORBID",
+      "FORBID"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "CASTLE",
+      "CHECK",
+      "CHECKMATE",
+      "COUNT_MANS",
+      "EQ",
+      "EVER_OCCURRED",
+      "GT",
+      "NOT"
+    ],
+    "reason": "Conflicts with user-selected target for this challenge"
+  },
+  {
+    "annotation_id": "AN000089",
+    "challenge_id": "CH000093",
+    "example_id": "EX000089",
+    "generation_method": "manual",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000093",
+    "root_id": "CH000093",
+    "text_variant_id": "TV000092",
+    "exact_wording": "If a queen lands on the A file, you do a QnA. For example, Qa6 means doing a QnA with 6 questions.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000089",
+      "annotator": "Codex",
+      "assumptions": [
+        "Non-chess consequence interpreted as immediate challenge loss"
+      ],
+      "challenge_id": "CH000093",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),A))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000093",
+      "notes": "Proposed v1.1.0 translation; requires parser and semantic fixture verification.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "needs_review",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000092"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "semantic-correction"
+    ],
+    "reason": "Explicit source exclusion"
+  },
+  {
+    "annotation_id": "AN000090",
+    "challenge_id": "CH000094",
+    "example_id": "EX000090",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000094",
+    "root_id": "CH000094",
+    "text_variant_id": "TV000093",
+    "exact_wording": "If someone moves a bishop, you draw an elephant (lose).",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000090",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000094",
+      "grammar": "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000094",
+      "notes": "The explicit '(lose)' is executable: either player's bishop move triggers SELF's loss.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000093"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000001",
+        "train"
+      ],
+      [
+        "DS000002",
+        "train"
+      ],
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "semantic-correction"
+    ],
+    "native_tokens": 29,
+    "grammar_aware_tokens": 22,
+    "serialized_bytes": 42,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(FORBID(EQ(TYPE(MAN(T)),BISHOP)))",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "functions": [
+      "EQ",
+      "MAN",
+      "TYPE"
+    ],
+    "reason": "Duplicate normalized wording and grammar"
+  },
+  {
+    "annotation_id": "AN000126",
+    "challenge_id": "CH000131",
+    "example_id": "EX000126",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000131",
+    "root_id": "CH000131",
+    "text_variant_id": "TV000130",
+    "exact_wording": "You have to do en passant every 10 moves.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000126",
+      "annotator": "Codex",
+      "assumptions": [
+        "Require SELF en passant at least once in each complete ten-ply block; assumes moves means plies."
+      ],
+      "challenge_id": "CH000131",
+      "grammar": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000131",
+      "notes": "Second-pass candidate; NOT parser/semantic validated. Require SELF en passant at least once in each complete ten-ply block; assumes moves means plies.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "needs_review",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000130"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "semantic-correction"
+    ],
+    "native_tokens": 44,
+    "grammar_aware_tokens": 31,
+    "serialized_bytes": 71,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)))))",
+    "top_level_rules": [
+      "EACH_BLOCK"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "EN_PASSANT",
+      "EQ"
+    ],
+    "reason": "Retired conflicting ten-ply translation"
+  },
+  {
+    "annotation_id": "AN000128",
+    "challenge_id": "CH000133",
+    "example_id": "EX000128",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000133",
+    "root_id": "CH000133",
+    "text_variant_id": "TV000132",
+    "exact_wording": "IF a piece or pawn captures a piece of higher value, you lose.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000128",
+      "annotator": "Codex",
+      "assumptions": [
+        "Material hierarchy pawn<minor<rook<queen; king cannot be captured. Knight and bishop treated equal."
+      ],
+      "challenge_id": "CH000133",
+      "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),IN(CAPTURED_TYPE(T),PIECE)),AND(EQ(TYPE(MAN(T)),KNIGHT),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),BISHOP),OR(EQ(CAPTURED_TYPE(T),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000133",
+      "notes": "Second-pass candidate; NOT parser/semantic validated. Material hierarchy pawn<minor<rook<queen; king cannot be captured. Knight and bishop treated equal.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "needs_review",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000132"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "correction-review",
+      "semantic-correction"
+    ],
+    "reason": "Invalid grammar: expected ')', found 'end of input' at position 317"
+  },
+  {
+    "annotation_id": "AN000334",
+    "challenge_id": "CH000072",
+    "example_id": "EX000334",
+    "generation_method": "agent_annotation",
+    "generation_run_id": null,
+    "identity_evidence": "parent_example_id",
+    "legacy_example_id": "realistic-augmentation:global_kingside_to_queenside:0",
+    "root_id": "CH000072",
+    "text_variant_id": "TV001152",
+    "exact_wording": "A non-pawn moving from files e through h to files a through d loses, for either player.",
+    "variant_type": "paraphrase",
+    "annotation": {
+      "annotation_id": "AN000334",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000072",
+      "grammar": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "parent_example_id",
+      "legacy_example_id": "realistic-augmentation:global_kingside_to_queenside:0",
+      "notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV001152"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000335",
+    "challenge_id": "CH000072",
+    "example_id": "EX000335",
+    "generation_method": "agent_annotation",
+    "generation_run_id": null,
+    "identity_evidence": "parent_example_id",
+    "legacy_example_id": "realistic-augmentation:global_kingside_to_queenside:1",
+    "root_id": "CH000072",
+    "text_variant_id": "TV001153",
+    "exact_wording": "Neither side may transfer a non-pawn from the kingside half to the queenside half.",
+    "variant_type": "paraphrase",
+    "annotation": {
+      "annotation_id": "AN000335",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000072",
+      "grammar": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "parent_example_id",
+      "legacy_example_id": "realistic-augmentation:global_kingside_to_queenside:1",
+      "notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV001153"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000336",
+    "challenge_id": "CH000072",
+    "example_id": "EX000336",
+    "generation_method": "agent_annotation",
+    "generation_run_id": null,
+    "identity_evidence": "parent_example_id",
+    "legacy_example_id": "realistic-augmentation:global_kingside_to_queenside:2",
+    "root_id": "CH000072",
+    "text_variant_id": "TV001154",
+    "exact_wording": "A non-pawn crossing from the e-h files onto an a-d file is forbidden for both colors.",
+    "variant_type": "paraphrase",
+    "annotation": {
+      "annotation_id": "AN000336",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000072",
+      "grammar": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "parent_example_id",
+      "legacy_example_id": "realistic-augmentation:global_kingside_to_queenside:2",
+      "notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV001154"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "train"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000402",
+    "challenge_id": "CH000072",
+    "example_id": "EX000402",
+    "generation_method": "agent_annotation",
+    "generation_run_id": null,
+    "identity_evidence": "parent_example_id",
+    "legacy_example_id": "realistic-test:global_kingside_to_queenside",
+    "root_id": "CH000072",
+    "text_variant_id": "TV001220",
+    "exact_wording": "The forbidden transition for any non-pawn is from a kingside file to a queenside file, regardless of side.",
+    "variant_type": "paraphrase",
+    "annotation": {
+      "annotation_id": "AN000402",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000072",
+      "grammar": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "parent_example_id",
+      "legacy_example_id": "realistic-test:global_kingside_to_queenside",
+      "notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV001220"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "test"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000436",
+    "challenge_id": "CH000072",
+    "example_id": "EX000436",
+    "generation_method": "agent_annotation",
+    "generation_run_id": null,
+    "identity_evidence": "parent_example_id",
+    "legacy_example_id": "realistic-validation:global_kingside_to_queenside",
+    "root_id": "CH000072",
+    "text_variant_id": "TV001254",
+    "exact_wording": "You lose if either actor moves a non-pawn from E-H to A-D; reverse crossings are allowed.",
+    "variant_type": "paraphrase",
+    "annotation": {
+      "annotation_id": "AN000436",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000072",
+      "grammar": "CHALLENGE(FORBID(AND(IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "identity_evidence": "parent_example_id",
+      "legacy_example_id": "realistic-validation:global_kingside_to_queenside",
+      "notes": "AI-authored wording preserving the parent meaning; fixtures reused, not independent new positions.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV001254"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000002",
+        "validation"
+      ],
+      [
+        "DS000007",
+        "train"
+      ]
+    ],
+    "inventory_sources": [
+      "active-holdout"
+    ],
+    "protected_matches": [
+      {
+        "dimension": [
+          "challenge",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      },
+      {
+        "dimension": [
+          "root",
+          "CH000072"
+        ],
+        "protected_examples": [
+          "EX000682"
+        ]
+      }
+    ],
+    "reason": "Active evaluation overlap"
+  },
+  {
+    "annotation_id": "AN000095",
+    "challenge_id": "CH000099",
+    "example_id": "EX000095",
+    "generation_method": "collected",
+    "generation_run_id": null,
+    "legacy_example_id": "CH000099",
+    "root_id": "CH000099",
+    "text_variant_id": "TV000098",
+    "exact_wording": "If a queen moves further than 1 square, you lose.",
+    "variant_type": "canonical",
+    "annotation": {
+      "annotation_id": "AN000095",
+      "annotator": "Codex",
+      "assumptions": [],
+      "challenge_id": "CH000099",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "grammar_version": "1.1.0",
+      "human_reviewed": false,
+      "legacy_example_id": "CH000099",
+      "notes": "Exact turn-local restriction; actor scope follows the complete source text.",
+      "provenance": "agent_annotation",
+      "reason": "",
+      "review_status": "machine_checked",
+      "reviewer": null,
+      "status": "translated",
+      "text_variant_id": "TV000098"
+    },
+    "approval_records": [],
+    "historical_membership": [
+      [
+        "DS000001",
+        "train"
+      ],
+      [
+        "DS000002",
+        "train"
+      ],
+      [
+        "DS000004",
+        "train"
+      ],
+      [
+        "DS000005",
+        "train"
+      ],
+      [
+        "DS000006",
+        "train"
+      ],
+      [
+        "DS000007",
+        "test"
+      ]
+    ],
+    "inventory_sources": [
+      "historical recovery",
+      "recoverable-canonical"
+    ],
+    "native_tokens": 48,
+    "grammar_aware_tokens": 41,
+    "serialized_bytes": 76,
+    "agent_over_512": false,
+    "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),QUEEN),GT(DISTANCE(FROM(T),TO(T)),1))))",
+    "top_level_rules": [
+      "FORBID"
+    ],
+    "functions": [
+      "AND",
+      "DISTANCE",
+      "EQ",
+      "FROM",
+      "GT",
+      "MAN",
+      "TO",
+      "TYPE"
+    ],
+    "reason": "Duplicate normalized wording and grammar"
+  },
+  {
+    "challenge_id": "CH000238",
+    "root_id": "CH000238",
+    "text_variant_id": "TV001405",
+    "annotation_id": null,
+    "example_id": null,
+    "exact_wording": "Chess, but you want vengeance. The first type of piece or pawn your opponent takes must deliver the checkmate.",
+    "variant_type": "canonical",
+    "canonical_grammar": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN),EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),1)))),AND(EQ(TYPE(MAN(T)),KNIGHT),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT),EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),1)))),AND(EQ(TYPE(MAN(T)),BISHOP),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP),EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),1)))),AND(EQ(TYPE(MAN(T)),ROOK),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK),EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),1)))),AND(EQ(TYPE(MAN(T)),QUEEN),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN),EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CAPTURE(T))),1))))))))",
+    "top_level_rules": [
+      "AT_END"
+    ],
+    "functions": [
+      "ACTOR",
+      "AND",
+      "CAPTURE",
+      "CAPTURED_TYPE",
+      "CHECKMATE",
+      "COUNT_EVENTS",
+      "EQ",
+      "EVER_OCCURRED",
+      "MAN",
+      "OR",
+      "TYPE"
+    ],
+    "native_tokens": 467,
+    "grammar_aware_tokens": 385,
+    "serialized_bytes": 838,
+    "agent_over_512": true,
+    "reason": "Deferred under current NLP output budget"
+  }
+]

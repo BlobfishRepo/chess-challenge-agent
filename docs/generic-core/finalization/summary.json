@@ -1,0 +1,404 @@
+{
+  "dataset_id": "DS000009",
+  "name": "Generic Core",
+  "source_candidate_rows": 722,
+  "excluded": 56,
+  "manifest_hash": "c8d44694d574ffef9439a64b838bb13276ec7d7d9764b601077a92cca6dc5c56",
+  "seed": 20261204,
+  "verification": {
+    "regression_tests_passed": 97,
+    "deterministic_membership_replay": true,
+    "training_command_preflights": 4,
+    "standalone_validation_preflights": 2,
+    "transformers_tokenizer_modes_verified": 4,
+    "training_and_validation_rows_verified_per_tokenizer": 726,
+    "core_nlp_validation_count": 60,
+    "core_nlp_test_membership_count": 10,
+    "agent_core_counts": [50, 10, 10],
+    "test_examples_in_training_composition": 0
+  },
+  "splits": {
+    "train": {
+      "examples": 599,
+      "root_families": 289,
+      "unique_grammars": 291,
+      "compound_examples": 77,
+      "compound_grammars": 48,
+      "paraphrases": 276,
+      "rules_by_example": {
+        "WITHIN": 41,
+        "FORBID": 252,
+        "ACHIEVE": 130,
+        "WHEN": 43,
+        "WITHIN_AFTER": 35,
+        "AT_END": 46,
+        "BEFORE": 33,
+        "EACH_BLOCK": 31,
+        "SEQUENCE": 25
+      },
+      "functions_by_example": {
+        "EQ": 535,
+        "AND": 523,
+        "TO": 152,
+        "ACTOR": 451,
+        "GT": 53,
+        "FROM": 88,
+        "DISTANCE": 56,
+        "CHECK": 80,
+        "CAPTURE": 146,
+        "TYPE": 251,
+        "MAN": 256,
+        "TURN_NUMBER": 32,
+        "MOD": 60,
+        "GTE": 55,
+        "COUNT_MANS": 33,
+        "NOT": 83,
+        "IN": 81,
+        "CASTLE": 87,
+        "RANK": 59,
+        "EVER_OCCURRED": 17,
+        "ATTACKED": 35,
+        "MANS": 103,
+        "EXISTS": 75,
+        "OR": 89,
+        "LTE": 12,
+        "FILE": 42,
+        "NEQ": 33,
+        "COLOR": 22,
+        "DELTA_FILE": 13,
+        "ABS": 13,
+        "DELTA_RANK": 23,
+        "CAPTURED_TYPE": 73,
+        "LT": 11,
+        "PREVIOUS_TURN": 34,
+        "DEFINED": 31,
+        "CHECKMATE": 12,
+        "PLAYER_TURN_NUMBER": 40,
+        "EN_PASSANT": 28,
+        "DEFENDED": 48,
+        "SQUARE": 35,
+        "SUB": 8,
+        "COUNT_EVENTS": 39,
+        "ADD": 2,
+        "FORALL": 28
+      },
+      "rules_by_grammar": {
+        "WITHIN": 20,
+        "FORBID": 99,
+        "ACHIEVE": 67,
+        "WHEN": 25,
+        "WITHIN_AFTER": 21,
+        "AT_END": 34,
+        "BEFORE": 16,
+        "EACH_BLOCK": 17,
+        "SEQUENCE": 15
+      },
+      "functions_by_grammar": {
+        "EQ": 249,
+        "AND": 246,
+        "TO": 61,
+        "ACTOR": 218,
+        "GT": 22,
+        "FROM": 32,
+        "DISTANCE": 22,
+        "CHECK": 33,
+        "CAPTURE": 75,
+        "TYPE": 109,
+        "MAN": 113,
+        "TURN_NUMBER": 14,
+        "MOD": 29,
+        "GTE": 29,
+        "COUNT_MANS": 19,
+        "NOT": 38,
+        "IN": 27,
+        "CASTLE": 49,
+        "RANK": 26,
+        "EVER_OCCURRED": 7,
+        "ATTACKED": 25,
+        "MANS": 76,
+        "EXISTS": 54,
+        "OR": 36,
+        "LTE": 6,
+        "FILE": 15,
+        "NEQ": 13,
+        "COLOR": 13,
+        "DELTA_FILE": 2,
+        "ABS": 2,
+        "DELTA_RANK": 5,
+        "CAPTURED_TYPE": 42,
+        "LT": 7,
+        "PREVIOUS_TURN": 18,
+        "DEFINED": 16,
+        "CHECKMATE": 7,
+        "PLAYER_TURN_NUMBER": 19,
+        "EN_PASSANT": 14,
+        "DEFENDED": 42,
+        "SQUARE": 24,
+        "SUB": 6,
+        "COUNT_EVENTS": 26,
+        "ADD": 2,
+        "FORALL": 22
+      },
+      "token_lengths": {
+        "small_native": {
+          "input": {
+            "min": 35,
+            "median": 52,
+            "p90": 75,
+            "max": 137
+          },
+          "output": {
+            "min": 9,
+            "median": 62,
+            "p90": 117,
+            "max": 298
+          }
+        },
+        "small_grammar": {
+          "input": {
+            "min": 29,
+            "median": 46,
+            "p90": 69,
+            "max": 131
+          },
+          "output": {
+            "min": 5,
+            "median": 50,
+            "p90": 98,
+            "max": 278
+          }
+        },
+        "base_native": {
+          "input": {
+            "min": 35,
+            "median": 52,
+            "p90": 75,
+            "max": 137
+          },
+          "output": {
+            "min": 9,
+            "median": 62,
+            "p90": 117,
+            "max": 298
+          }
+        },
+        "base_grammar": {
+          "input": {
+            "min": 29,
+            "median": 46,
+            "p90": 69,
+            "max": 131
+          },
+          "output": {
+            "min": 5,
+            "median": 50,
+            "p90": 98,
+            "max": 278
+          }
+        }
+      },
+      "serialized_bytes": {
+        "min": 11,
+        "median": 99,
+        "p90": 194,
+        "max": 470
+      }
+    },
+    "validation": {
+      "examples": 67,
+      "root_families": 18,
+      "unique_grammars": 19,
+      "compound_examples": 3,
+      "compound_grammars": 3,
+      "paraphrases": 2,
+      "rules_by_example": {
+        "FORBID": 60,
+        "WITHIN": 1,
+        "AT_END": 2,
+        "WITHIN_AFTER": 1,
+        "ACHIEVE": 2,
+        "WHEN": 1,
+        "EACH_BLOCK": 1,
+        "BEFORE": 1,
+        "SEQUENCE": 1
+      },
+      "functions_by_example": {
+        "EQ": 66,
+        "CAPTURE": 45,
+        "AND": 65,
+        "OR": 13,
+        "CHECK": 13,
+        "ACTOR": 57,
+        "TYPE": 33,
+        "MAN": 33,
+        "IN": 11,
+        "CASTLE": 13,
+        "PREVIOUS_TURN": 1,
+        "DELTA_FILE": 1,
+        "DEFINED": 1,
+        "DELTA_RANK": 1,
+        "NEQ": 2,
+        "GTE": 1,
+        "PLAYER_TURN_NUMBER": 1,
+        "NOT": 3,
+        "EVER_OCCURRED": 1,
+        "TURN_NUMBER": 1,
+        "MOD": 1,
+        "SQUARE": 3,
+        "ADD": 2,
+        "FILE": 1,
+        "FROM": 2,
+        "SUB": 2,
+        "RANK": 2,
+        "MANS": 5,
+        "EXISTS": 4,
+        "GT": 1,
+        "COUNT_EVENTS": 1,
+        "LT": 1,
+        "TO": 2,
+        "DISTANCE": 1,
+        "COLOR": 1,
+        "ABS": 1,
+        "COUNT_MANS": 1,
+        "LTE": 1,
+        "DEFENDED": 2,
+        "ATTACKED": 1,
+        "CHECKMATE": 1,
+        "EN_PASSANT": 1,
+        "CAPTURED_TYPE": 1,
+        "FORALL": 1
+      },
+      "rules_by_grammar": {
+        "FORBID": 12,
+        "WITHIN": 1,
+        "AT_END": 2,
+        "WITHIN_AFTER": 1,
+        "ACHIEVE": 2,
+        "WHEN": 1,
+        "EACH_BLOCK": 1,
+        "BEFORE": 1,
+        "SEQUENCE": 1
+      },
+      "functions_by_grammar": {
+        "EQ": 18,
+        "CAPTURE": 7,
+        "AND": 17,
+        "OR": 4,
+        "CHECK": 4,
+        "ACTOR": 16,
+        "TYPE": 11,
+        "MAN": 11,
+        "IN": 3,
+        "CASTLE": 3,
+        "PREVIOUS_TURN": 1,
+        "DELTA_FILE": 1,
+        "DEFINED": 1,
+        "DELTA_RANK": 1,
+        "NEQ": 2,
+        "GTE": 1,
+        "PLAYER_TURN_NUMBER": 1,
+        "NOT": 3,
+        "EVER_OCCURRED": 1,
+        "TURN_NUMBER": 1,
+        "MOD": 1,
+        "SQUARE": 3,
+        "ADD": 2,
+        "FILE": 1,
+        "FROM": 2,
+        "SUB": 2,
+        "RANK": 2,
+        "MANS": 5,
+        "EXISTS": 4,
+        "GT": 1,
+        "COUNT_EVENTS": 1,
+        "LT": 1,
+        "TO": 2,
+        "DISTANCE": 1,
+        "COLOR": 1,
+        "ABS": 1,
+        "COUNT_MANS": 1,
+        "LTE": 1,
+        "DEFENDED": 2,
+        "ATTACKED": 1,
+        "CHECKMATE": 1,
+        "EN_PASSANT": 1,
+        "CAPTURED_TYPE": 1,
+        "FORALL": 1
+      },
+      "token_lengths": {
+        "small_native": {
+          "input": {
+            "min": 33,
+            "median": 42,
+            "p90": 58,
+            "max": 100
+          },
+          "output": {
+            "min": 33,
+            "median": 41,
+            "p90": 89,
+            "max": 190
+          }
+        },
+        "small_grammar": {
+          "input": {
+            "min": 27,
+            "median": 36,
+            "p90": 52,
+            "max": 94
+          },
+          "output": {
+            "min": 26,
+            "median": 34,
+            "p90": 69,
+            "max": 159
+          }
+        },
+        "base_native": {
+          "input": {
+            "min": 33,
+            "median": 42,
+            "p90": 58,
+            "max": 100
+          },
+          "output": {
+            "min": 33,
+            "median": 41,
+            "p90": 89,
+            "max": 190
+          }
+        },
+        "base_grammar": {
+          "input": {
+            "min": 27,
+            "median": 36,
+            "p90": 52,
+            "max": 94
+          },
+          "output": {
+            "min": 26,
+            "median": 34,
+            "p90": 69,
+            "max": 159
+          }
+        }
+      },
+      "serialized_bytes": {
+        "min": 51,
+        "median": 65,
+        "p90": 142,
+        "max": 317
+      }
+    }
+  },
+  "tokenizers": {
+    "small": {
+      "path": "artifacts\\nlp\\01_flan_smallandbase\\flan-pilot-2026-e10\\model-cache\\models--google--flan-t5-small\\snapshots\\0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab\\tokenizer.json",
+      "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+    },
+    "base": {
+      "path": "artifacts\\nlp\\01_flan_smallandbase\\flan-base-pilot-2026-e10\\model-cache\\models--google--flan-t5-base\\snapshots\\7bcac572ce56db69c1ea7c8af255c5d7c9672fc2\\tokenizer.json",
+      "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+    }
+  }
+}

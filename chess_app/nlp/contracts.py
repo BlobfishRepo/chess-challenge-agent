@@ -90,7 +90,9 @@ def model_target(result: TranslationResult) -> str:
 
 
 def parse_model_output(text: str) -> TranslationResult:
-    # Tokenizers may normalize whitespace; the parser still requires CHALLENGE(...).
+    # Adjacent T5 added tokens can decode without their original newline.
+    # Only the unambiguous translated envelope has a fixed following keyword.
+    text = re.sub(r"^(\s*TRANSLATED)(?=CHALLENGE\s*\()", r"\1 ", text)
     match = re.fullmatch(r"\s*(TRANSLATED|AMBIGUOUS|UNSUPPORTED)\s+(.+?)\s*", text, re.DOTALL)
     if not match:
         raise ValueError("Model output must start with TRANSLATED, AMBIGUOUS, or UNSUPPORTED")

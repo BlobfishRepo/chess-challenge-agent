@@ -1,0 +1,876 @@
+{
+  "focus": "CH000981",
+  "excluded_example_ids": [
+    "EX000181",
+    "EX000182",
+    "EX000183"
+  ],
+  "archived_source": "artifacts/nlp/.archive/synthetic-demo-v4/examples.json",
+  "archived_manifest": {
+    "pipeline_version": 2,
+    "grammar_version": "1.1.0",
+    "artifact": "synthetic_examples_v1",
+    "seed": 2026,
+    "config": {
+      "count": 150,
+      "seed": 2026,
+      "paraphrases_per_target": 3,
+      "max_expression_depth": 5,
+      "max_rule_count": 3,
+      "max_temporal_nesting": 1,
+      "max_grammar_bytes": 512,
+      "numeric_min": 2,
+      "numeric_max": 8,
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rule_families": [
+        "FORBID",
+        "ACHIEVE",
+        "AT_END",
+        "BEFORE",
+        "SEQUENCE",
+        "WHEN",
+        "WITHIN",
+        "WITHIN_AFTER",
+        "EACH_BLOCK"
+      ],
+      "operator_families": [
+        "event",
+        "spatial",
+        "numeric",
+        "historical",
+        "quantification",
+        "logical"
+      ],
+      "piece_types": [
+        "PAWN",
+        "KNIGHT",
+        "BISHOP",
+        "ROOK",
+        "QUEEN",
+        "KING"
+      ],
+      "piece_groups": [
+        "MINOR",
+        "MAJOR",
+        "PIECE",
+        "ALL"
+      ],
+      "tier_weights": {},
+      "rule_family_weights": {}
+    },
+    "count": 150,
+    "examples_sha256": "bc49e46fe4c327800895da1f5b313d8e34117a052b987098b80af37db8d071eb",
+    "human_reviewed": false,
+    "coverage": {
+      "examples": 150,
+      "unique_grammar_targets": 50,
+      "unique_texts": 150,
+      "rule_family_distribution": {
+        "ACHIEVE": 54,
+        "AT_END": 6,
+        "BEFORE": 6,
+        "EACH_BLOCK": 3,
+        "FORBID": 45,
+        "SEQUENCE": 3,
+        "WHEN": 6,
+        "WITHIN": 18,
+        "WITHIN_AFTER": 15
+      },
+      "operator_distribution": {
+        "ACTOR": 135,
+        "AND": 135,
+        "ATTACKED": 3,
+        "CAPTURE": 30,
+        "CASTLE": 24,
+        "CHECK": 42,
+        "COUNT_MANS": 12,
+        "DISTANCE": 12,
+        "EQ": 141,
+        "EVER_OCCURRED": 6,
+        "EXISTS": 3,
+        "FROM": 12,
+        "GT": 12,
+        "GTE": 12,
+        "IN": 18,
+        "MAN": 39,
+        "MANS": 3,
+        "MOD": 12,
+        "NOT": 15,
+        "OR": 6,
+        "RANK": 9,
+        "TO": 39,
+        "TURN_NUMBER": 12,
+        "TYPE": 39
+      },
+      "complexity_tier_distribution": {
+        "1": 60,
+        "2": 42,
+        "3": 42,
+        "4": 6
+      },
+      "expression_depth_distribution": {
+        "3": 9,
+        "4": 72,
+        "5": 69
+      },
+      "multi_rule_examples": 6,
+      "validation_level_distribution": {
+        "semantic_sanity": 150
+      },
+      "rejections": {
+        "duplicate grammar target": 6,
+        "expression depth limit": 19,
+        "sequence stage is forced simultaneously by an earlier stage": 1
+      }
+    }
+  },
+  "original_source_rows": [
+    {
+      "example_id": "synthetic:f4f9e9c6a628c5f562fd",
+      "group_id": "meaning:1b9840d94fcfddbd",
+      "meaning_id": "meaning:1b9840d94fcfddbd",
+      "text": "If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+      "text_sha256": "6c0fbbc7c8b6c07ab008e19c38fbda88fba96cb8ec9289f8c2268e7a6e6904a6",
+      "provenance": "deterministic_synthetic",
+      "source_category": "deterministic_synthetic",
+      "review_status": "machine_checked",
+      "human_reviewed": false,
+      "reviewer": null,
+      "target": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "fixtures": [],
+      "generation": {
+        "recipe_id": "sequence:logical_and:actor_castle+actor_castle+actor_distance",
+        "seed": 2026,
+        "target_index": 48,
+        "template_variant": 0,
+        "complexity_tier": 3,
+        "rule_families": [
+          "SEQUENCE"
+        ],
+        "operators": [
+          "ACTOR",
+          "AND",
+          "CASTLE",
+          "DISTANCE",
+          "EQ",
+          "FROM",
+          "GT",
+          "TO"
+        ],
+        "parameters": [
+          "OPP",
+          "SELF",
+          "1"
+        ],
+        "expression_depth": 5,
+        "rule_count": 1,
+        "combination_signature": "SEQUENCE|ACTOR+AND+CASTLE+DISTANCE+EQ+FROM+GT+TO",
+        "structure_signature": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),CASTLE(T))),AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+        "parameter_signature": "OPP+SELF+1"
+      },
+      "validation": {
+        "level": "semantic_sanity",
+        "structural": true,
+        "canonical_round_trip": true,
+        "semantic_sanity": true,
+        "evaluator_fixture": false,
+        "human_reviewed": false
+      },
+      "parent_example_id": null
+    },
+    {
+      "example_id": "synthetic:46ec5c0cf6057b479204",
+      "group_id": "meaning:1b9840d94fcfddbd",
+      "meaning_id": "meaning:1b9840d94fcfddbd",
+      "text": "Required: If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+      "text_sha256": "8f55040760e5088c49a9c5b5d9211d452f6ca5aace81df72482fe3ecae6b862d",
+      "provenance": "deterministic_synthetic",
+      "source_category": "deterministic_synthetic",
+      "review_status": "machine_checked",
+      "human_reviewed": false,
+      "reviewer": null,
+      "target": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "fixtures": [],
+      "generation": {
+        "recipe_id": "sequence:logical_and:actor_castle+actor_castle+actor_distance",
+        "seed": 2026,
+        "target_index": 48,
+        "template_variant": 1,
+        "complexity_tier": 3,
+        "rule_families": [
+          "SEQUENCE"
+        ],
+        "operators": [
+          "ACTOR",
+          "AND",
+          "CASTLE",
+          "DISTANCE",
+          "EQ",
+          "FROM",
+          "GT",
+          "TO"
+        ],
+        "parameters": [
+          "OPP",
+          "SELF",
+          "1"
+        ],
+        "expression_depth": 5,
+        "rule_count": 1,
+        "combination_signature": "SEQUENCE|ACTOR+AND+CASTLE+DISTANCE+EQ+FROM+GT+TO",
+        "structure_signature": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),CASTLE(T))),AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+        "parameter_signature": "OPP+SELF+1"
+      },
+      "validation": {
+        "level": "semantic_sanity",
+        "structural": true,
+        "canonical_round_trip": true,
+        "semantic_sanity": true,
+        "evaluator_fixture": false,
+        "human_reviewed": false
+      },
+      "parent_example_id": "synthetic:f4f9e9c6a628c5f562fd"
+    },
+    {
+      "example_id": "synthetic:5ab471e539f0b3e8f06c",
+      "group_id": "meaning:1b9840d94fcfddbd",
+      "meaning_id": "meaning:1b9840d94fcfddbd",
+      "text": "Formal challenge requirement: If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+      "text_sha256": "47513b4322f97f5b5eb09dc45aa983a2a4577d0140253deae959931f2b981ef6",
+      "provenance": "deterministic_synthetic",
+      "source_category": "deterministic_synthetic",
+      "review_status": "machine_checked",
+      "human_reviewed": false,
+      "reviewer": null,
+      "target": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "fixtures": [],
+      "generation": {
+        "recipe_id": "sequence:logical_and:actor_castle+actor_castle+actor_distance",
+        "seed": 2026,
+        "target_index": 48,
+        "template_variant": 2,
+        "complexity_tier": 3,
+        "rule_families": [
+          "SEQUENCE"
+        ],
+        "operators": [
+          "ACTOR",
+          "AND",
+          "CASTLE",
+          "DISTANCE",
+          "EQ",
+          "FROM",
+          "GT",
+          "TO"
+        ],
+        "parameters": [
+          "OPP",
+          "SELF",
+          "1"
+        ],
+        "expression_depth": 5,
+        "rule_count": 1,
+        "combination_signature": "SEQUENCE|ACTOR+AND+CASTLE+DISTANCE+EQ+FROM+GT+TO",
+        "structure_signature": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),PARAM),CASTLE(T)),AND(EQ(ACTOR(T),PARAM),CASTLE(T))),AND(EQ(ACTOR(T),PARAM),GT(DISTANCE(FROM(T),TO(T)),#))))",
+        "parameter_signature": "OPP+SELF+1"
+      },
+      "validation": {
+        "level": "semantic_sanity",
+        "structural": true,
+        "canonical_round_trip": true,
+        "semantic_sanity": true,
+        "evaluator_fixture": false,
+        "human_reviewed": false
+      },
+      "parent_example_id": "synthetic:f4f9e9c6a628c5f562fd"
+    }
+  ],
+  "historical_registered_examples_scanned": 160,
+  "historical_roots_scanned": 50,
+  "archived_examples_covered_by_registry_scan": 150,
+  "matching_families": {
+    "CH000981": [
+      {
+        "example_id": "EX000181",
+        "annotation_id": "AN000181",
+        "wording": "If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+        "grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "direct_actor_contradiction": true,
+        "optional_sequence_wording": true,
+        "incompatible_runtime_actor": [],
+        "historical_memberships": [
+          [
+            "DS000001",
+            "train"
+          ],
+          [
+            "DS000003",
+            "train"
+          ],
+          [
+            "DS000004",
+            "train"
+          ],
+          [
+            "DS000005",
+            "train"
+          ],
+          [
+            "DS000006",
+            "train"
+          ],
+          [
+            "DS000007",
+            "train"
+          ]
+        ]
+      },
+      {
+        "example_id": "EX000182",
+        "annotation_id": "AN000182",
+        "wording": "Required: If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+        "grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "direct_actor_contradiction": true,
+        "optional_sequence_wording": true,
+        "incompatible_runtime_actor": [],
+        "historical_memberships": [
+          [
+            "DS000001",
+            "train"
+          ],
+          [
+            "DS000003",
+            "train"
+          ],
+          [
+            "DS000004",
+            "train"
+          ],
+          [
+            "DS000005",
+            "train"
+          ],
+          [
+            "DS000006",
+            "train"
+          ],
+          [
+            "DS000007",
+            "train"
+          ]
+        ]
+      },
+      {
+        "example_id": "EX000183",
+        "annotation_id": "AN000183",
+        "wording": "Formal challenge requirement: If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+        "grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "direct_actor_contradiction": true,
+        "optional_sequence_wording": true,
+        "incompatible_runtime_actor": [],
+        "historical_memberships": [
+          [
+            "DS000001",
+            "train"
+          ],
+          [
+            "DS000003",
+            "train"
+          ],
+          [
+            "DS000004",
+            "train"
+          ],
+          [
+            "DS000005",
+            "train"
+          ],
+          [
+            "DS000006",
+            "train"
+          ],
+          [
+            "DS000007",
+            "train"
+          ]
+        ]
+      }
+    ]
+  },
+  "proposed_corrections": [
+    {
+      "rule": "SEQUENCE",
+      "wording": "Both players must castle, in either order. After both castles, your opponent must make a non-castling move of more than one square, measured by the larger change in rank or file. Your opponent may not make such a non-castling move before both players have castled.",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "registry_grammar_duplicates": [],
+      "candidate_grammar_duplicates": [],
+      "active_holdout_conflict": false,
+      "tests": [
+        {
+          "name": "SELF castles first, then OPP, then long non-castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "e1c1",
+            "e8g8",
+            "a2a3",
+            "a8a5"
+          ],
+          "finalized": true,
+          "failed": false,
+          "satisfied": true
+        },
+        {
+          "name": "OPP castles first, then SELF, then long non-castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "a2a3",
+            "e8g8",
+            "e1c1",
+            "a8a5"
+          ],
+          "finalized": true,
+          "failed": false,
+          "satisfied": true
+        },
+        {
+          "name": "long OPP move before either castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "a2a3",
+            "a8a5"
+          ],
+          "finalized": false,
+          "failed": true,
+          "satisfied": false
+        },
+        {
+          "name": "long OPP move after only SELF castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "e1c1",
+            "a8a5"
+          ],
+          "finalized": false,
+          "failed": true,
+          "satisfied": false
+        },
+        {
+          "name": "long OPP move after only OPP castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "a2a3",
+            "e8g8",
+            "a3a4",
+            "a8a5"
+          ],
+          "finalized": false,
+          "failed": true,
+          "satisfied": false
+        },
+        {
+          "name": "castles only at termination",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "e1c1",
+            "e8g8"
+          ],
+          "finalized": true,
+          "failed": true,
+          "satisfied": false
+        },
+        {
+          "name": "neither castle is required by BEFORE at termination",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "a2a3"
+          ],
+          "finalized": true,
+          "failed": true,
+          "satisfied": false
+        }
+      ]
+    },
+    {
+      "rule": "BEFORE",
+      "wording": "Your opponent may make a non-castling move of more than one square only after both players have castled, in either order. Measure distance by the larger change in rank or file. Neither castling nor the long non-castling move is independently required.",
+      "grammar": "CHALLENGE(BEFORE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "registry_grammar_duplicates": [],
+      "candidate_grammar_duplicates": [],
+      "active_holdout_conflict": false,
+      "tests": [
+        {
+          "name": "SELF castles first, then OPP, then long non-castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "e1c1",
+            "e8g8",
+            "a2a3",
+            "a8a5"
+          ],
+          "finalized": true,
+          "failed": false,
+          "satisfied": true
+        },
+        {
+          "name": "OPP castles first, then SELF, then long non-castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "a2a3",
+            "e8g8",
+            "e1c1",
+            "a8a5"
+          ],
+          "finalized": true,
+          "failed": false,
+          "satisfied": true
+        },
+        {
+          "name": "long OPP move before either castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "a2a3",
+            "a8a5"
+          ],
+          "finalized": false,
+          "failed": true,
+          "satisfied": true
+        },
+        {
+          "name": "long OPP move after only SELF castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "e1c1",
+            "a8a5"
+          ],
+          "finalized": false,
+          "failed": true,
+          "satisfied": true
+        },
+        {
+          "name": "long OPP move after only OPP castle",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "a2a3",
+            "e8g8",
+            "a3a4",
+            "a8a5"
+          ],
+          "finalized": false,
+          "failed": true,
+          "satisfied": true
+        },
+        {
+          "name": "castles only at termination",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "e1c1",
+            "e8g8"
+          ],
+          "finalized": true,
+          "failed": false,
+          "satisfied": true
+        },
+        {
+          "name": "neither castle is required by BEFORE at termination",
+          "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+          "moves": [
+            "a2a3"
+          ],
+          "finalized": true,
+          "failed": false,
+          "satisfied": true
+        }
+      ]
+    }
+  ],
+  "quarantined_candidate_rows": [
+    {
+      "annotation_id": "AN000182",
+      "challenge_id": "CH000981",
+      "example_id": "EX000182",
+      "generation_method": "synthetic_paraphrase",
+      "generation_run_id": 2026,
+      "legacy_example_id": "synthetic:46ec5c0cf6057b479204",
+      "root_id": "CH000981",
+      "text_variant_id": "TV001000",
+      "exact_wording": "Required: If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+      "variant_type": "paraphrase",
+      "annotation": {
+        "annotation_id": "AN000182",
+        "annotator": null,
+        "assumptions": [],
+        "challenge_id": "CH000981",
+        "grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "grammar_version": "1.1.0",
+        "human_reviewed": false,
+        "legacy_example_id": "synthetic:46ec5c0cf6057b479204",
+        "notes": "",
+        "provenance": "deterministic_synthetic",
+        "reason": "",
+        "review_status": "machine_checked",
+        "reviewer": null,
+        "status": "translated",
+        "text_variant_id": "TV001000"
+      },
+      "approval_records": [],
+      "historical_membership": [
+        [
+          "DS000001",
+          "train"
+        ],
+        [
+          "DS000003",
+          "train"
+        ],
+        [
+          "DS000004",
+          "train"
+        ],
+        [
+          "DS000005",
+          "train"
+        ],
+        [
+          "DS000006",
+          "train"
+        ],
+        [
+          "DS000007",
+          "train"
+        ]
+      ],
+      "inventory_sources": [
+        "recoverable-paraphrases"
+      ],
+      "native_tokens": 86,
+      "grammar_aware_tokens": 77,
+      "serialized_bytes": 142,
+      "agent_over_512": false,
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "TO"
+      ]
+    },
+    {
+      "annotation_id": "AN000183",
+      "challenge_id": "CH000981",
+      "example_id": "EX000183",
+      "generation_method": "synthetic_paraphrase",
+      "generation_run_id": 2026,
+      "legacy_example_id": "synthetic:5ab471e539f0b3e8f06c",
+      "root_id": "CH000981",
+      "text_variant_id": "TV001001",
+      "exact_wording": "Formal challenge requirement: If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+      "variant_type": "paraphrase",
+      "annotation": {
+        "annotation_id": "AN000183",
+        "annotator": null,
+        "assumptions": [],
+        "challenge_id": "CH000981",
+        "grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "grammar_version": "1.1.0",
+        "human_reviewed": false,
+        "legacy_example_id": "synthetic:5ab471e539f0b3e8f06c",
+        "notes": "",
+        "provenance": "deterministic_synthetic",
+        "reason": "",
+        "review_status": "machine_checked",
+        "reviewer": null,
+        "status": "translated",
+        "text_variant_id": "TV001001"
+      },
+      "approval_records": [],
+      "historical_membership": [
+        [
+          "DS000001",
+          "train"
+        ],
+        [
+          "DS000003",
+          "train"
+        ],
+        [
+          "DS000004",
+          "train"
+        ],
+        [
+          "DS000005",
+          "train"
+        ],
+        [
+          "DS000006",
+          "train"
+        ],
+        [
+          "DS000007",
+          "train"
+        ]
+      ],
+      "inventory_sources": [
+        "recoverable-paraphrases"
+      ],
+      "native_tokens": 86,
+      "grammar_aware_tokens": 77,
+      "serialized_bytes": 142,
+      "agent_over_512": false,
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "TO"
+      ]
+    },
+    {
+      "annotation_id": "AN000181",
+      "challenge_id": "CH000981",
+      "example_id": "EX000181",
+      "generation_method": "synthetic_paraphrase",
+      "generation_run_id": 2026,
+      "legacy_example_id": "synthetic:f4f9e9c6a628c5f562fd",
+      "root_id": "CH000981",
+      "text_variant_id": "TV000999",
+      "exact_wording": "If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+      "variant_type": "canonical",
+      "annotation": {
+        "annotation_id": "AN000181",
+        "annotator": null,
+        "assumptions": [],
+        "challenge_id": "CH000981",
+        "grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "grammar_version": "1.1.0",
+        "human_reviewed": false,
+        "legacy_example_id": "synthetic:f4f9e9c6a628c5f562fd",
+        "notes": "",
+        "provenance": "deterministic_synthetic",
+        "reason": "",
+        "review_status": "machine_checked",
+        "reviewer": null,
+        "status": "translated",
+        "text_variant_id": "TV000999"
+      },
+      "approval_records": [],
+      "historical_membership": [
+        [
+          "DS000001",
+          "train"
+        ],
+        [
+          "DS000003",
+          "train"
+        ],
+        [
+          "DS000004",
+          "train"
+        ],
+        [
+          "DS000005",
+          "train"
+        ],
+        [
+          "DS000006",
+          "train"
+        ],
+        [
+          "DS000007",
+          "train"
+        ]
+      ],
+      "inventory_sources": [
+        "historical recovery",
+        "recoverable-canonical"
+      ],
+      "native_tokens": 86,
+      "grammar_aware_tokens": 77,
+      "serialized_bytes": 142,
+      "agent_over_512": false,
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DISTANCE",
+        "EQ",
+        "FROM",
+        "GT",
+        "TO"
+      ]
+    }
+  ],
+  "withdrawn_paraphrase_target": [
+    {
+      "category": "temporal_prerequisites_and_sequences",
+      "requested_count": 1,
+      "example_id": "EX000181",
+      "annotation_id": "AN000181",
+      "challenge_id": "CH000981",
+      "root_id": "CH000981",
+      "text_variant_id": "TV000999",
+      "text": "If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+      "text_sha256": "6c0fbbc7c8b6c07ab008e19c38fbda88fba96cb8ec9289f8c2268e7a6e6904a6",
+      "grammar": "CHALLENGE(SEQUENCE(AND(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))),AND(EQ(ACTOR(T),OPP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "grammar_sha256": "1b9840d94fcfddbd9d47ae4fb60d43f03bf45c59fef9750cca927092669410ed",
+      "existing_wordings": [
+        "Formal challenge requirement: If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+        "If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored.",
+        "Required: If the following relevant events occur, they must occur in this order: (you castle) and (your opponent castles); then your opponent moves farther than 1 square. Unrelated individual turns are ignored."
+      ],
+      "existing_paraphrase_count": 2,
+      "semantic_notes": [
+        "All milestones are required on distinct ordered events. A later outstanding milestone cannot occur early."
+      ],
+      "assumptions": []
+    }
+  ],
+  "current_candidate_examples": 669,
+  "current_combined_examples": 719
+}

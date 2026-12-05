@@ -1,0 +1,2281 @@
+{
+  "batch": "authored-generic-core-2026-12-04",
+  "canonical_input": 38,
+  "proposed_grammars": 37,
+  "paraphrase_input": 114,
+  "source_sha256": {
+    "authored_challenges.jsonl": "3fd876aaa1440b1b5e04b831f70f7645aa550b017454282b2de5cfb0c9f6e957",
+    "authored_challenges.tsv": "0f5d0d1d4e54d4c359a20fa006efa958149457ddcf964b64af1b92861907c198"
+  },
+  "canonical_outcomes": {
+    "registered": 34,
+    "deferred: NLP token budget": 2,
+    "original preserved; pre-move binding unavailable at practical size": 1,
+    "NLP-only: registry contract blocks annotation": 1
+  },
+  "paraphrase_outcomes": {
+    "included": 96,
+    "Five moves is ambiguous without full-move or ply units.": 1,
+    "Requires the fifth check to be the mating move, narrowing the target.": 1,
+    "Target exceeds NLP token budget.": 6,
+    "Original interpretation only; incompatible with reformulation.": 3,
+    "Allows taking the last pawn with check.": 1,
+    "Explicitly allows taking the last pawn with check.": 1,
+    "Only tests post-move survivors and permits last-pawn capture with check.": 1,
+    "NLP-only compatible wording; annotation blocked": 3,
+    "Reply can imply the opponent responds rather than the capturing player.": 1
+  },
+  "new_candidates": 135,
+  "new_registered_examples": 131,
+  "new_challenge_records": 39,
+  "combined_before": {
+    "examples": 462,
+    "grammars": 204,
+    "roots": 198,
+    "challenges": 204,
+    "by_example": {
+      "rules": {
+        "FORBID": 305,
+        "BEFORE": 11,
+        "ACHIEVE": 72,
+        "WHEN": 16,
+        "AT_END": 22,
+        "WITHIN": 20,
+        "WITHIN_AFTER": 15,
+        "SEQUENCE": 6,
+        "EACH_BLOCK": 6
+      },
+      "functions": {
+        "ABS": 14,
+        "ACTOR": 328,
+        "ADD": 5,
+        "AND": 411,
+        "ATTACKED": 9,
+        "CAPTURE": 137,
+        "CAPTURED_TYPE": 20,
+        "CASTLE": 50,
+        "CHECK": 74,
+        "CHECKMATE": 6,
+        "COLOR": 10,
+        "COUNT_EVENTS": 10,
+        "COUNT_MANS": 25,
+        "DEFENDED": 6,
+        "DEFINED": 13,
+        "DELTA_FILE": 16,
+        "DELTA_RANK": 17,
+        "DISTANCE": 58,
+        "EN_PASSANT": 3,
+        "EQ": 425,
+        "EVER_OCCURRED": 12,
+        "EXISTS": 31,
+        "FILE": 45,
+        "FORALL": 1,
+        "FROM": 73,
+        "GT": 39,
+        "GTE": 40,
+        "IN": 73,
+        "LT": 9,
+        "LTE": 14,
+        "MAN": 206,
+        "MANS": 32,
+        "MOD": 26,
+        "NEQ": 35,
+        "NOT": 42,
+        "OR": 69,
+        "PLAYER_TURN_NUMBER": 9,
+        "PREVIOUS_TURN": 15,
+        "RANK": 40,
+        "SQUARE": 23,
+        "SUB": 7,
+        "TO": 146,
+        "TURN_NUMBER": 19,
+        "TYPE": 205
+      },
+      "compound": 26,
+      "paraphrases": 156
+    },
+    "by_grammar": {
+      "rules": {
+        "FORBID": 118,
+        "BEFORE": 7,
+        "ACHIEVE": 35,
+        "WHEN": 12,
+        "AT_END": 18,
+        "WITHIN": 8,
+        "WITHIN_AFTER": 7,
+        "SEQUENCE": 4,
+        "EACH_BLOCK": 4
+      },
+      "functions": {
+        "ABS": 3,
+        "ACTOR": 149,
+        "ADD": 5,
+        "AND": 178,
+        "ATTACKED": 7,
+        "CAPTURE": 56,
+        "CAPTURED_TYPE": 20,
+        "CASTLE": 15,
+        "CHECK": 26,
+        "CHECKMATE": 6,
+        "COLOR": 5,
+        "COUNT_EVENTS": 10,
+        "COUNT_MANS": 17,
+        "DEFENDED": 6,
+        "DEFINED": 13,
+        "DELTA_FILE": 5,
+        "DELTA_RANK": 6,
+        "DISTANCE": 28,
+        "EN_PASSANT": 3,
+        "EQ": 183,
+        "EVER_OCCURRED": 8,
+        "EXISTS": 29,
+        "FILE": 19,
+        "FORALL": 1,
+        "FROM": 33,
+        "GT": 19,
+        "GTE": 27,
+        "IN": 26,
+        "LT": 9,
+        "LTE": 9,
+        "MAN": 84,
+        "MANS": 30,
+        "MOD": 18,
+        "NEQ": 19,
+        "NOT": 21,
+        "OR": 29,
+        "PLAYER_TURN_NUMBER": 9,
+        "PREVIOUS_TURN": 15,
+        "RANK": 18,
+        "SQUARE": 23,
+        "SUB": 7,
+        "TO": 61,
+        "TURN_NUMBER": 11,
+        "TYPE": 83
+      },
+      "compound": 22,
+      "paraphrases": 51
+    }
+  },
+  "combined_after": {
+    "examples": 597,
+    "grammars": 240,
+    "roots": 234,
+    "challenges": 240,
+    "by_example": {
+      "rules": {
+        "FORBID": 345,
+        "BEFORE": 23,
+        "ACHIEVE": 100,
+        "WHEN": 28,
+        "AT_END": 33,
+        "WITHIN": 32,
+        "WITHIN_AFTER": 27,
+        "SEQUENCE": 14,
+        "EACH_BLOCK": 17
+      },
+      "functions": {
+        "ABS": 14,
+        "ACTOR": 447,
+        "ADD": 5,
+        "AND": 538,
+        "ATTACKED": 17,
+        "CAPTURE": 168,
+        "CAPTURED_TYPE": 51,
+        "CASTLE": 70,
+        "CHECK": 82,
+        "CHECKMATE": 10,
+        "COLOR": 14,
+        "COUNT_EVENTS": 21,
+        "COUNT_MANS": 30,
+        "DEFENDED": 14,
+        "DEFINED": 29,
+        "DELTA_FILE": 16,
+        "DELTA_RANK": 25,
+        "DISTANCE": 62,
+        "EN_PASSANT": 19,
+        "EQ": 552,
+        "EVER_OCCURRED": 12,
+        "EXISTS": 51,
+        "FILE": 57,
+        "FORALL": 9,
+        "FROM": 85,
+        "GT": 48,
+        "GTE": 48,
+        "IN": 101,
+        "LT": 9,
+        "LTE": 14,
+        "MAN": 274,
+        "MANS": 60,
+        "MOD": 50,
+        "NEQ": 35,
+        "NOT": 71,
+        "OR": 94,
+        "PLAYER_TURN_NUMBER": 33,
+        "PREVIOUS_TURN": 31,
+        "RANK": 56,
+        "SQUARE": 35,
+        "SUB": 7,
+        "TO": 158,
+        "TURN_NUMBER": 31,
+        "TYPE": 272
+      },
+      "compound": 48,
+      "paraphrases": 255
+    },
+    "by_grammar": {
+      "rules": {
+        "FORBID": 129,
+        "BEFORE": 10,
+        "ACHIEVE": 42,
+        "WHEN": 16,
+        "AT_END": 21,
+        "WITHIN": 11,
+        "WITHIN_AFTER": 10,
+        "SEQUENCE": 6,
+        "EACH_BLOCK": 7
+      },
+      "functions": {
+        "ABS": 3,
+        "ACTOR": 181,
+        "ADD": 5,
+        "AND": 212,
+        "ATTACKED": 10,
+        "CAPTURE": 65,
+        "CAPTURED_TYPE": 29,
+        "CASTLE": 20,
+        "CHECK": 29,
+        "CHECKMATE": 7,
+        "COLOR": 6,
+        "COUNT_EVENTS": 13,
+        "COUNT_MANS": 19,
+        "DEFENDED": 8,
+        "DEFINED": 17,
+        "DELTA_FILE": 5,
+        "DELTA_RANK": 8,
+        "DISTANCE": 29,
+        "EN_PASSANT": 7,
+        "EQ": 217,
+        "EVER_OCCURRED": 8,
+        "EXISTS": 35,
+        "FILE": 22,
+        "FORALL": 3,
+        "FROM": 36,
+        "GT": 22,
+        "GTE": 29,
+        "IN": 33,
+        "LT": 9,
+        "LTE": 9,
+        "MAN": 102,
+        "MANS": 38,
+        "MOD": 24,
+        "NEQ": 19,
+        "NOT": 29,
+        "OR": 36,
+        "PLAYER_TURN_NUMBER": 15,
+        "PREVIOUS_TURN": 19,
+        "RANK": 22,
+        "SQUARE": 26,
+        "SUB": 7,
+        "TO": 64,
+        "TURN_NUMBER": 14,
+        "TYPE": 100
+      },
+      "compound": 28,
+      "paraphrases": 51
+    }
+  },
+  "authored": [
+    {
+      "local_id": "A1",
+      "submitted_wording": "Your opponent must perform an en passant at any point in the game.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "The opponent has to capture en passant at least once.",
+          "example_id": "EX000755",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Win only after your opponent has played en passant.",
+          "example_id": "EX000756",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "At some point, the other player must make an en passant capture.",
+          "example_id": "EX000757",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001083",
+      "text_variant_id": "TV001839",
+      "identity_created": true,
+      "annotation_id": "AN000752",
+      "example_id": "EX000754",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))",
+      "key": [
+        "ACHIEVE(AND(EN_PASSANT(s:T),EQ(ACTOR(s:T),s:OPP)))"
+      ],
+      "native_tokens": 35,
+      "grammar_aware_tokens": 27,
+      "serialized_bytes": 55,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "ACHIEVE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "EN_PASSANT",
+        "EQ"
+      ]
+    },
+    {
+      "local_id": "A2",
+      "submitted_wording": "After every third individual turn, there must be at least one non-pawn piece under attack.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "After plies 3, 6, 9 and so on, a piece of either side must be threatened.",
+          "example_id": "EX000759",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Every third ply must leave at least one non-pawn unit attacked.",
+          "example_id": "EX000760",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "On every third turn of the game, check that some non-pawn piece is under attack.",
+          "example_id": "EX000761",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001084",
+      "text_variant_id": "TV001843",
+      "identity_created": true,
+      "annotation_id": "AN000756",
+      "example_id": "EX000758",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(MOD(TURN_NUMBER(T),3),0),NOT(OR(EXISTS(m,MANS(SELF,PIECE),ATTACKED(m)),EXISTS(m,MANS(OPP,PIECE),ATTACKED(m)))))))",
+      "key": [
+        "FORBID(AND(EQ(MOD(TURN_NUMBER(s:T),l:3),l:0),NOT(OR(EXISTS(MANS(s:OPP,s:PIECE),ATTACKED(s:bound0)),EXISTS(MANS(s:SELF,s:PIECE),ATTACKED(s:bound0))))))"
+      ],
+      "native_tokens": 91,
+      "grammar_aware_tokens": 65,
+      "serialized_bytes": 137,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "AND",
+        "ATTACKED",
+        "EQ",
+        "EXISTS",
+        "MANS",
+        "MOD",
+        "NOT",
+        "OR",
+        "TURN_NUMBER"
+      ]
+    },
+    {
+      "local_id": "A3",
+      "submitted_wording": "In every block of five full moves, the enemy queen must be under attack at least once. You cannot capture the enemy queen.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Threaten an opposing queen at least once per complete ten-ply block, but never take one.",
+          "example_id": "EX000763",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Every five-move block must include a position with an attacked enemy queen; capturing her is forbidden.",
+          "example_id": null,
+          "disposition": "Five moves is ambiguous without full-move or ply units."
+        },
+        {
+          "index": 3,
+          "wording": "Keep the enemy queens alive and have at least one under attack in each complete block of five full moves.",
+          "example_id": "EX000764",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001085",
+      "text_variant_id": "TV001847",
+      "identity_created": true,
+      "annotation_id": "AN000760",
+      "example_id": "EX000762",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(EXISTS(m,MANS(OPP,QUEEN),ATTACKED(m)))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "key": [
+        "EACH_BLOCK(l:10,ACHIEVE(EXISTS(MANS(s:OPP,s:QUEEN),ATTACKED(s:bound0))))",
+        "FORBID(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(CAPTURED_TYPE(s:T),s:QUEEN)))"
+      ],
+      "native_tokens": 84,
+      "grammar_aware_tokens": 61,
+      "serialized_bytes": 141,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "EACH_BLOCK",
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "ATTACKED",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "EQ",
+        "EXISTS",
+        "MANS"
+      ]
+    },
+    {
+      "local_id": "A4",
+      "submitted_wording": "You must deliver check exactly five times, including checkmate.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Give precisely five checks over the game, counting the mating move.",
+          "example_id": "EX000766",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Your final checkmate must be your fifth check.",
+          "example_id": null,
+          "disposition": "Requires the fifth check to be the mating move, narrowing the target."
+        },
+        {
+          "index": 3,
+          "wording": "Win with a total of exactly five checks, mate included.",
+          "example_id": "EX000767",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001086",
+      "text_variant_id": "TV001850",
+      "identity_created": true,
+      "annotation_id": "AN000763",
+      "example_id": "EX000765",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(AT_END(EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CHECK(T))),5)))",
+      "key": [
+        "AT_END(EQ(COUNT_EVENTS(AND(CHECK(s:T),EQ(ACTOR(s:T),s:SELF))),l:5))"
+      ],
+      "native_tokens": 44,
+      "grammar_aware_tokens": 33,
+      "serialized_bytes": 70,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "AT_END"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "COUNT_EVENTS",
+        "EQ"
+      ]
+    },
+    {
+      "local_id": "A5",
+      "submitted_wording": "You must always move a piece from a different file than on your previous turn.",
+      "notes": "Pawn moves unrestricted; previous move may be a pawn. Confirm intended scope.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Whenever you move a non-pawn piece, its starting file must differ from that of your last move.",
+          "example_id": "EX000769",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Never start a piece move on the same file as your preceding move.",
+          "example_id": "EX000770",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Your non-pawn moves must originate on a different file from your previous turn.",
+          "example_id": "EX000771",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001087",
+      "text_variant_id": "TV001853",
+      "identity_created": true,
+      "annotation_id": "AN000766",
+      "example_id": "EX000768",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(FILE(FROM(T)),FILE(FROM(PREVIOUS_TURN(T,SELF)))))))",
+      "key": [
+        "FORBID(AND(DEFINED(PREVIOUS_TURN(s:T,s:SELF)),EQ(ACTOR(s:T),s:SELF),EQ(FILE(FROM(PREVIOUS_TURN(s:T,s:SELF))),FILE(FROM(s:T))),IN(TYPE(MAN(s:T)),s:PIECE)))"
+      ],
+      "native_tokens": 93,
+      "grammar_aware_tokens": 71,
+      "serialized_bytes": 147,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "DEFINED",
+        "EQ",
+        "FILE",
+        "FROM",
+        "IN",
+        "MAN",
+        "PREVIOUS_TURN",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "A6",
+      "submitted_wording": "You must always move a piece from a different rank than on your previous turn.",
+      "notes": "Pawn moves unrestricted; previous move may be a pawn. Confirm intended scope.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Whenever you move a non-pawn piece, its starting rank must differ from that of your last move.",
+          "example_id": "EX000773",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Never start a piece move on the same rank as your preceding move.",
+          "example_id": "EX000774",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Your non-pawn moves must originate on a different rank from your previous turn.",
+          "example_id": "EX000775",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001088",
+      "text_variant_id": "TV001857",
+      "identity_created": true,
+      "annotation_id": "AN000770",
+      "example_id": "EX000772",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(RANK(FROM(T)),RANK(FROM(PREVIOUS_TURN(T,SELF)))))))",
+      "key": [
+        "FORBID(AND(DEFINED(PREVIOUS_TURN(s:T,s:SELF)),EQ(ACTOR(s:T),s:SELF),EQ(RANK(FROM(PREVIOUS_TURN(s:T,s:SELF))),RANK(FROM(s:T))),IN(TYPE(MAN(s:T)),s:PIECE)))"
+      ],
+      "native_tokens": 93,
+      "grammar_aware_tokens": 71,
+      "serialized_bytes": 147,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "DEFINED",
+        "EQ",
+        "FROM",
+        "IN",
+        "MAN",
+        "PREVIOUS_TURN",
+        "RANK",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "A7",
+      "submitted_wording": "Win the game with fewer points of material than your opponent.",
+      "notes": "Weights 1/3/5/9, king zero; likely exceeds token budget, measure before inclusion.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "At victory, your remaining material must be worth fewer points than theirs.",
+          "example_id": null,
+          "disposition": "Target exceeds NLP token budget."
+        },
+        {
+          "index": 2,
+          "wording": "Checkmate while having strictly fewer material points than the other player.",
+          "example_id": null,
+          "disposition": "Target exceeds NLP token budget."
+        },
+        {
+          "index": 3,
+          "wording": "Finish the game with a material deficit by standard piece values.",
+          "example_id": null,
+          "disposition": "Target exceeds NLP token budget."
+        }
+      ],
+      "challenge_id": "CH001089",
+      "text_variant_id": "TV001861",
+      "identity_created": true,
+      "disposition": "deferred: NLP token budget",
+      "canonical_grammar": "CHALLENGE(AT_END(LT(ADD(ADD(ADD(ADD(COUNT_MANS(SELF,PAWN),COUNT_MANS(SELF,MINOR)),ADD(COUNT_MANS(SELF,MINOR),COUNT_MANS(SELF,MINOR))),ADD(ADD(COUNT_MANS(SELF,ROOK),COUNT_MANS(SELF,ROOK)),ADD(COUNT_MANS(SELF,ROOK),ADD(COUNT_MANS(SELF,ROOK),COUNT_MANS(SELF,ROOK))))),ADD(ADD(ADD(COUNT_MANS(SELF,QUEEN),COUNT_MANS(SELF,QUEEN)),ADD(COUNT_MANS(SELF,QUEEN),COUNT_MANS(SELF,QUEEN))),ADD(ADD(COUNT_MANS(SELF,QUEEN),COUNT_MANS(SELF,QUEEN)),ADD(COUNT_MANS(SELF,QUEEN),ADD(COUNT_MANS(SELF,QUEEN),COUNT_MANS(SELF,QUEEN)))))),ADD(ADD(ADD(ADD(COUNT_MANS(OPP,PAWN),COUNT_MANS(OPP,MINOR)),ADD(COUNT_MANS(OPP,MINOR),COUNT_MANS(OPP,MINOR))),ADD(ADD(COUNT_MANS(OPP,ROOK),COUNT_MANS(OPP,ROOK)),ADD(COUNT_MANS(OPP,ROOK),ADD(COUNT_MANS(OPP,ROOK),COUNT_MANS(OPP,ROOK))))),ADD(ADD(ADD(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN)),ADD(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN))),ADD(ADD(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN)),ADD(COUNT_MANS(OPP,QUEEN),ADD(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN)))))))))",
+      "key": [
+        "AT_END(LT(ADD(ADD(ADD(ADD(COUNT_MANS(s:SELF,s:PAWN),COUNT_MANS(s:SELF,s:MINOR)),ADD(COUNT_MANS(s:SELF,s:MINOR),COUNT_MANS(s:SELF,s:MINOR))),ADD(ADD(COUNT_MANS(s:SELF,s:ROOK),COUNT_MANS(s:SELF,s:ROOK)),ADD(COUNT_MANS(s:SELF,s:ROOK),ADD(COUNT_MANS(s:SELF,s:ROOK),COUNT_MANS(s:SELF,s:ROOK))))),ADD(ADD(ADD(COUNT_MANS(s:SELF,s:QUEEN),COUNT_MANS(s:SELF,s:QUEEN)),ADD(COUNT_MANS(s:SELF,s:QUEEN),COUNT_MANS(s:SELF,s:QUEEN))),ADD(ADD(COUNT_MANS(s:SELF,s:QUEEN),COUNT_MANS(s:SELF,s:QUEEN)),ADD(COUNT_MANS(s:SELF,s:QUEEN),ADD(COUNT_MANS(s:SELF,s:QUEEN),COUNT_MANS(s:SELF,s:QUEEN)))))),ADD(ADD(ADD(ADD(COUNT_MANS(s:OPP,s:PAWN),COUNT_MANS(s:OPP,s:MINOR)),ADD(COUNT_MANS(s:OPP,s:MINOR),COUNT_MANS(s:OPP,s:MINOR))),ADD(ADD(COUNT_MANS(s:OPP,s:ROOK),COUNT_MANS(s:OPP,s:ROOK)),ADD(COUNT_MANS(s:OPP,s:ROOK),ADD(COUNT_MANS(s:OPP,s:ROOK),COUNT_MANS(s:OPP,s:ROOK))))),ADD(ADD(ADD(COUNT_MANS(s:OPP,s:QUEEN),COUNT_MANS(s:OPP,s:QUEEN)),ADD(COUNT_MANS(s:OPP,s:QUEEN),COUNT_MANS(s:OPP,s:QUEEN))),ADD(ADD(COUNT_MANS(s:OPP,s:QUEEN),COUNT_MANS(s:OPP,s:QUEEN)),ADD(COUNT_MANS(s:OPP,s:QUEEN),ADD(COUNT_MANS(s:OPP,s:QUEEN),COUNT_MANS(s:OPP,s:QUEEN))))))))"
+      ],
+      "native_tokens": 552,
+      "grammar_aware_tokens": 402,
+      "serialized_bytes": 990,
+      "agent_over_512": true,
+      "top_level_rules": [
+        "AT_END"
+      ],
+      "functions": [
+        "ADD",
+        "COUNT_MANS",
+        "LT"
+      ]
+    },
+    {
+      "local_id": "A8",
+      "submitted_wording": "Win the game with more points of material than your opponent.",
+      "notes": "Weights 1/3/5/9, king zero; likely exceeds token budget, measure before inclusion.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "At victory, your remaining material must be worth more points than theirs.",
+          "example_id": null,
+          "disposition": "Target exceeds NLP token budget."
+        },
+        {
+          "index": 2,
+          "wording": "Checkmate while having strictly more material points than the other player.",
+          "example_id": null,
+          "disposition": "Target exceeds NLP token budget."
+        },
+        {
+          "index": 3,
+          "wording": "Finish the game with a material advantage by standard piece values.",
+          "example_id": null,
+          "disposition": "Target exceeds NLP token budget."
+        }
+      ],
+      "challenge_id": "CH001090",
+      "text_variant_id": "TV001862",
+      "identity_created": true,
+      "disposition": "deferred: NLP token budget",
+      "canonical_grammar": "CHALLENGE(AT_END(GT(ADD(ADD(ADD(ADD(COUNT_MANS(SELF,PAWN),COUNT_MANS(SELF,MINOR)),ADD(COUNT_MANS(SELF,MINOR),COUNT_MANS(SELF,MINOR))),ADD(ADD(COUNT_MANS(SELF,ROOK),COUNT_MANS(SELF,ROOK)),ADD(COUNT_MANS(SELF,ROOK),ADD(COUNT_MANS(SELF,ROOK),COUNT_MANS(SELF,ROOK))))),ADD(ADD(ADD(COUNT_MANS(SELF,QUEEN),COUNT_MANS(SELF,QUEEN)),ADD(COUNT_MANS(SELF,QUEEN),COUNT_MANS(SELF,QUEEN))),ADD(ADD(COUNT_MANS(SELF,QUEEN),COUNT_MANS(SELF,QUEEN)),ADD(COUNT_MANS(SELF,QUEEN),ADD(COUNT_MANS(SELF,QUEEN),COUNT_MANS(SELF,QUEEN)))))),ADD(ADD(ADD(ADD(COUNT_MANS(OPP,PAWN),COUNT_MANS(OPP,MINOR)),ADD(COUNT_MANS(OPP,MINOR),COUNT_MANS(OPP,MINOR))),ADD(ADD(COUNT_MANS(OPP,ROOK),COUNT_MANS(OPP,ROOK)),ADD(COUNT_MANS(OPP,ROOK),ADD(COUNT_MANS(OPP,ROOK),COUNT_MANS(OPP,ROOK))))),ADD(ADD(ADD(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN)),ADD(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN))),ADD(ADD(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN)),ADD(COUNT_MANS(OPP,QUEEN),ADD(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN)))))))))",
+      "key": [
+        "AT_END(GT(ADD(ADD(ADD(ADD(COUNT_MANS(s:SELF,s:PAWN),COUNT_MANS(s:SELF,s:MINOR)),ADD(COUNT_MANS(s:SELF,s:MINOR),COUNT_MANS(s:SELF,s:MINOR))),ADD(ADD(COUNT_MANS(s:SELF,s:ROOK),COUNT_MANS(s:SELF,s:ROOK)),ADD(COUNT_MANS(s:SELF,s:ROOK),ADD(COUNT_MANS(s:SELF,s:ROOK),COUNT_MANS(s:SELF,s:ROOK))))),ADD(ADD(ADD(COUNT_MANS(s:SELF,s:QUEEN),COUNT_MANS(s:SELF,s:QUEEN)),ADD(COUNT_MANS(s:SELF,s:QUEEN),COUNT_MANS(s:SELF,s:QUEEN))),ADD(ADD(COUNT_MANS(s:SELF,s:QUEEN),COUNT_MANS(s:SELF,s:QUEEN)),ADD(COUNT_MANS(s:SELF,s:QUEEN),ADD(COUNT_MANS(s:SELF,s:QUEEN),COUNT_MANS(s:SELF,s:QUEEN)))))),ADD(ADD(ADD(ADD(COUNT_MANS(s:OPP,s:PAWN),COUNT_MANS(s:OPP,s:MINOR)),ADD(COUNT_MANS(s:OPP,s:MINOR),COUNT_MANS(s:OPP,s:MINOR))),ADD(ADD(COUNT_MANS(s:OPP,s:ROOK),COUNT_MANS(s:OPP,s:ROOK)),ADD(COUNT_MANS(s:OPP,s:ROOK),ADD(COUNT_MANS(s:OPP,s:ROOK),COUNT_MANS(s:OPP,s:ROOK))))),ADD(ADD(ADD(COUNT_MANS(s:OPP,s:QUEEN),COUNT_MANS(s:OPP,s:QUEEN)),ADD(COUNT_MANS(s:OPP,s:QUEEN),COUNT_MANS(s:OPP,s:QUEEN))),ADD(ADD(COUNT_MANS(s:OPP,s:QUEEN),COUNT_MANS(s:OPP,s:QUEEN)),ADD(COUNT_MANS(s:OPP,s:QUEEN),ADD(COUNT_MANS(s:OPP,s:QUEEN),COUNT_MANS(s:OPP,s:QUEEN))))))))"
+      ],
+      "native_tokens": 552,
+      "grammar_aware_tokens": 402,
+      "serialized_bytes": 990,
+      "agent_over_512": true,
+      "top_level_rules": [
+        "AT_END"
+      ],
+      "functions": [
+        "ADD",
+        "COUNT_MANS",
+        "GT"
+      ]
+    },
+    {
+      "local_id": "A9",
+      "submitted_wording": "The opponent's queen must be defended for a cumulative total of at least ten individual turns.",
+      "notes": "Verify historical board evaluation.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Accumulate ten or more plies with an opposing queen defended.",
+          "example_id": "EX000777",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "An enemy queen must be protected in at least ten post-move positions, not necessarily consecutive.",
+          "example_id": "EX000778",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Count every turn ending with a defended enemy queen; reach at least ten.",
+          "example_id": "EX000779",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001091",
+      "text_variant_id": "TV001863",
+      "identity_created": true,
+      "annotation_id": "AN000774",
+      "example_id": "EX000776",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(AT_END(GTE(COUNT_EVENTS(EXISTS(m,MANS(OPP,QUEEN),DEFENDED(m))),10)))",
+      "key": [
+        "AT_END(GTE(COUNT_EVENTS(EXISTS(MANS(s:OPP,s:QUEEN),DEFENDED(s:bound0))),l:10))"
+      ],
+      "native_tokens": 51,
+      "grammar_aware_tokens": 32,
+      "serialized_bytes": 78,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "AT_END"
+      ],
+      "functions": [
+        "COUNT_EVENTS",
+        "DEFENDED",
+        "EXISTS",
+        "GTE",
+        "MANS"
+      ]
+    },
+    {
+      "local_id": "A10",
+      "submitted_wording": "Castle on your 15th move.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Your fifteenth personal turn must be castling.",
+          "example_id": "EX000781",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Perform castling exactly on move fifteen of your own.",
+          "example_id": "EX000782",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "On your 15th turn, make a castle.",
+          "example_id": "EX000783",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001092",
+      "text_variant_id": "TV001867",
+      "identity_created": true,
+      "annotation_id": "AN000778",
+      "example_id": "EX000780",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T),EQ(PLAYER_TURN_NUMBER(T),15))))",
+      "key": [
+        "ACHIEVE(AND(CASTLE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(PLAYER_TURN_NUMBER(s:T),l:15)))"
+      ],
+      "native_tokens": 51,
+      "grammar_aware_tokens": 36,
+      "serialized_bytes": 81,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "ACHIEVE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ",
+        "PLAYER_TURN_NUMBER"
+      ]
+    },
+    {
+      "local_id": "A11",
+      "submitted_wording": "You cannot capture the enemy's bishops or knights.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Never take an opposing minor piece.",
+          "example_id": "EX000785",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Enemy knights and bishops are off limits for captures.",
+          "example_id": "EX000786",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "You may not capture a bishop or knight belonging to your opponent.",
+          "example_id": "EX000787",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001093",
+      "text_variant_id": "TV001871",
+      "identity_created": true,
+      "annotation_id": "AN000782",
+      "example_id": "EX000784",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),MINOR))))",
+      "key": [
+        "FORBID(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),IN(CAPTURED_TYPE(s:T),s:MINOR)))"
+      ],
+      "native_tokens": 47,
+      "grammar_aware_tokens": 37,
+      "serialized_bytes": 79,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "EQ",
+        "IN"
+      ]
+    },
+    {
+      "local_id": "A12",
+      "submitted_wording": "On even-numbered moves, you must move a minor piece if you moved a minor piece on your previous turn, or a major piece if you moved a major piece on your previous turn.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "On your even turns, preserve the previous move’s minor or major piece category if it had one.",
+          "example_id": "EX000789",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "If your preceding move used a minor or major piece, your next even-numbered turn must use that same category.",
+          "example_id": "EX000790",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Every even personal move must match the minor/major classification of your last move, unless that move was a pawn or king.",
+          "example_id": "EX000791",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001094",
+      "text_variant_id": "TV001875",
+      "identity_created": true,
+      "annotation_id": "AN000786",
+      "example_id": "EX000788",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),OR(AND(IN(TYPE(MAN(PREVIOUS_TURN(T,SELF))),MINOR),NOT(IN(TYPE(MAN(T)),MINOR))),AND(IN(TYPE(MAN(PREVIOUS_TURN(T,SELF))),MAJOR),NOT(IN(TYPE(MAN(T)),MAJOR)))))))",
+      "key": [
+        "FORBID(AND(DEFINED(PREVIOUS_TURN(s:T,s:SELF)),EQ(ACTOR(s:T),s:SELF),EQ(MOD(PLAYER_TURN_NUMBER(s:T),l:2),l:0),OR(AND(IN(TYPE(MAN(PREVIOUS_TURN(s:T,s:SELF))),s:MAJOR),NOT(IN(TYPE(MAN(s:T)),s:MAJOR))),AND(IN(TYPE(MAN(PREVIOUS_TURN(s:T,s:SELF))),s:MINOR),NOT(IN(TYPE(MAN(s:T)),s:MINOR))))))"
+      ],
+      "native_tokens": 163,
+      "grammar_aware_tokens": 125,
+      "serialized_bytes": 263,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "DEFINED",
+        "EQ",
+        "IN",
+        "MAN",
+        "MOD",
+        "NOT",
+        "OR",
+        "PLAYER_TURN_NUMBER",
+        "PREVIOUS_TURN",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "A13",
+      "submitted_wording": "Every odd-numbered move of yours must be a pawn move.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "On each odd personal turn, move a pawn.",
+          "example_id": "EX000793",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Your odd-numbered turns are reserved for pawn moves.",
+          "example_id": "EX000794",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Only pawn moves are allowed on your odd turns.",
+          "example_id": "EX000795",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001095",
+      "text_variant_id": "TV001879",
+      "identity_created": true,
+      "annotation_id": "AN000790",
+      "example_id": "EX000792",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NOT(EQ(TYPE(MAN(T)),PAWN)))))",
+      "key": [
+        "FORBID(AND(EQ(ACTOR(s:T),s:SELF),EQ(MOD(PLAYER_TURN_NUMBER(s:T),l:2),l:1),NOT(EQ(TYPE(MAN(s:T)),s:PAWN))))"
+      ],
+      "native_tokens": 67,
+      "grammar_aware_tokens": 51,
+      "serialized_bytes": 103,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "MOD",
+        "NOT",
+        "PLAYER_TURN_NUMBER",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "A14",
+      "submitted_wording": "Every even-numbered move of yours must be a minor piece move.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "On each even personal turn, move a minor piece.",
+          "example_id": "EX000797",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Your even-numbered turns are reserved for minor piece moves.",
+          "example_id": "EX000798",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Only minor piece moves are allowed on your even turns.",
+          "example_id": "EX000799",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001096",
+      "text_variant_id": "TV001883",
+      "identity_created": true,
+      "annotation_id": "AN000794",
+      "example_id": "EX000796",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NOT(IN(TYPE(MAN(T)),MINOR)))))",
+      "key": [
+        "FORBID(AND(EQ(ACTOR(s:T),s:SELF),EQ(MOD(PLAYER_TURN_NUMBER(s:T),l:2),l:0),NOT(IN(TYPE(MAN(s:T)),s:MINOR))))"
+      ],
+      "native_tokens": 67,
+      "grammar_aware_tokens": 51,
+      "serialized_bytes": 104,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "IN",
+        "MAN",
+        "MOD",
+        "NOT",
+        "PLAYER_TURN_NUMBER",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "A15",
+      "submitted_wording": "At least three en passant captures must happen during the game, counting both players.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "There must be three or more en passant captures in total.",
+          "example_id": "EX000801",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Across both sides, accumulate at least three en passant captures before winning.",
+          "example_id": "EX000802",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Win after the players have collectively captured en passant at least three times.",
+          "example_id": "EX000803",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001097",
+      "text_variant_id": "TV001887",
+      "identity_created": true,
+      "annotation_id": "AN000798",
+      "example_id": "EX000800",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(AT_END(GTE(COUNT_EVENTS(EN_PASSANT(T)),3)))",
+      "key": [
+        "AT_END(GTE(COUNT_EVENTS(EN_PASSANT(s:T)),l:3))"
+      ],
+      "native_tokens": 34,
+      "grammar_aware_tokens": 20,
+      "serialized_bytes": 53,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "AT_END"
+      ],
+      "functions": [
+        "COUNT_EVENTS",
+        "EN_PASSANT",
+        "GTE"
+      ]
+    },
+    {
+      "local_id": "A16",
+      "submitted_wording": "Both players must castle before the game ends.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Each side has to castle at least once.",
+          "example_id": "EX000805",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "You and your opponent must both perform castling.",
+          "example_id": "EX000806",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Victory requires a castle by each player.",
+          "example_id": "EX000807",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001098",
+      "text_variant_id": "TV001891",
+      "identity_created": true,
+      "annotation_id": "AN000802",
+      "example_id": "EX000804",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "key": [
+        "ACHIEVE(AND(CASTLE(s:T),EQ(ACTOR(s:T),s:OPP)))",
+        "ACHIEVE(AND(CASTLE(s:T),EQ(ACTOR(s:T),s:SELF)))"
+      ],
+      "native_tokens": 58,
+      "grammar_aware_tokens": 48,
+      "serialized_bytes": 93,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "ACHIEVE",
+        "ACHIEVE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ]
+    },
+    {
+      "local_id": "B1",
+      "submitted_wording": "After you deliver check, you must move your king on the following turn.",
+      "notes": "A mating check cannot create a next-turn obligation.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Whenever you give check, your next turn must be a king move.",
+          "example_id": "EX000809",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Follow each of your checks with a move of your king.",
+          "example_id": "EX000810",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Your next move after checking the opponent must use your king.",
+          "example_id": "EX000811",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001099",
+      "text_variant_id": "TV001895",
+      "identity_created": true,
+      "annotation_id": "AN000806",
+      "example_id": "EX000808",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(CHECKMATE(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))",
+      "key": [
+        "WHEN(AND(CHECK(s:T),EQ(ACTOR(s:T),s:SELF),NOT(CHECKMATE(s:T))),AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:KING)))"
+      ],
+      "native_tokens": 68,
+      "grammar_aware_tokens": 61,
+      "serialized_bytes": 111,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "WHEN"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CHECK",
+        "CHECKMATE",
+        "EQ",
+        "MAN",
+        "NOT",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "B2",
+      "submitted_wording": "Chess, but your men are cowards. If any of your pieces or pawns are under attack after your opponent's move, you must move one of your attacked pieces or pawns on your next turn.",
+      "notes": "An exact finite square expansion is possible in principle with 64 WHEN rules, but not as a compact target. The supported reformulation allows moving a different unit.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Your men are scared: if the opponent leaves any of them threatened, move one of those threatened units next.",
+          "example_id": null,
+          "disposition": "Original interpretation only; incompatible with reformulation."
+        },
+        {
+          "index": 2,
+          "wording": "After an enemy move that leaves your units attacked, choose one of the attacked units to move.",
+          "example_id": null,
+          "disposition": "Original interpretation only; incompatible with reformulation."
+        },
+        {
+          "index": 3,
+          "wording": "Whenever the opponent finishes a turn with one or more of your men under attack, your reply must move one of them.",
+          "example_id": null,
+          "disposition": "Original interpretation only; incompatible with reformulation."
+        }
+      ],
+      "challenge_id": "CH001100",
+      "text_variant_id": "TV001899",
+      "identity_created": true,
+      "disposition": "original preserved; pre-move binding unavailable at practical size",
+      "reformulation": {
+        "challenge_id": "CH001100-0001",
+        "text_variant_id": "TV001900",
+        "annotation_id": "AN000810",
+        "example_id": "EX000812",
+        "wording": "Chess, but your men are cowards. Whenever your opponent leaves any of your pieces or pawns under attack, your next move must move a piece or pawn to a square where it is not attacked.",
+        "canonical_grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,ALL),ATTACKED(m))),AND(EQ(ACTOR(T),SELF),NOT(ATTACKED(MAN(T))))))",
+        "key": [
+          "WHEN(AND(EQ(ACTOR(s:T),s:OPP),EXISTS(MANS(s:SELF,s:ALL),ATTACKED(s:bound0))),AND(EQ(ACTOR(s:T),s:SELF),NOT(ATTACKED(MAN(s:T)))))"
+        ],
+        "native_tokens": 75,
+        "grammar_aware_tokens": 63,
+        "serialized_bytes": 120,
+        "agent_over_512": false,
+        "top_level_rules": [
+          "WHEN"
+        ],
+        "functions": [
+          "ACTOR",
+          "AND",
+          "ATTACKED",
+          "EQ",
+          "EXISTS",
+          "MAN",
+          "MANS",
+          "NOT"
+        ]
+      }
+    },
+    {
+      "local_id": "B3",
+      "submitted_wording": "Chess, but you're flexing your knowledge. You must move a pawn two squares, perform a queenside castle, perform en passant, and then promote a pawn, in that order.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Demonstrate these moves in order: pawn double advance, long castle, en passant, promotion.",
+          "example_id": "EX000814",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "First push a pawn two squares, then castle queenside, then capture en passant, then promote.",
+          "example_id": "EX000815",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Complete the four milestones in sequence: double pawn push, O-O-O, en passant and pawn promotion.",
+          "example_id": "EX000816",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001101",
+      "text_variant_id": "TV001901",
+      "identity_created": true,
+      "annotation_id": "AN000811",
+      "example_id": "EX000813",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(DELTA_RANK(T),2)),AND(EQ(ACTOR(T),SELF),CASTLE(T),EQ(FILE(TO(T)),C)),AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8))))))",
+      "key": [
+        "SEQUENCE(AND(EQ(ACTOR(s:T),s:SELF),EQ(DELTA_RANK(s:T),l:2),EQ(TYPE(MAN(s:T)),s:PAWN)),AND(CASTLE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(FILE(TO(s:T)),s:C)),AND(EN_PASSANT(s:T),EQ(ACTOR(s:T),s:SELF)),AND(AND(EQ(TYPE(MAN(s:T)),s:PAWN),OR(EQ(RANK(TO(s:T)),l:1),EQ(RANK(TO(s:T)),l:8))),EQ(ACTOR(s:T),s:SELF)))"
+      ],
+      "native_tokens": 159,
+      "grammar_aware_tokens": 147,
+      "serialized_bytes": 263,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DELTA_RANK",
+        "EN_PASSANT",
+        "EQ",
+        "FILE",
+        "MAN",
+        "OR",
+        "RANK",
+        "TO",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "B4",
+      "submitted_wording": "Lose your queen within the first four moves.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Have your queen captured in the opening four full moves.",
+          "example_id": "EX000818",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "By the end of move four, the opponent must have taken your queen.",
+          "example_id": "EX000819",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Sacrifice your queen to an enemy capture within eight plies.",
+          "example_id": "EX000820",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001102",
+      "text_variant_id": "TV001905",
+      "identity_created": true,
+      "annotation_id": "AN000815",
+      "example_id": "EX000817",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "key": [
+        "WITHIN(l:8,AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:OPP),EQ(CAPTURED_TYPE(s:T),s:QUEEN)))"
+      ],
+      "native_tokens": 48,
+      "grammar_aware_tokens": 38,
+      "serialized_bytes": 80,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "WITHIN"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "EQ"
+      ]
+    },
+    {
+      "local_id": "B5",
+      "submitted_wording": "Chess, but your pawns are inspiring. Every time one of your pawns moves forward, one of your non-pawn pieces must move forward on your following turn.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Follow every forward pawn move with a forward non-pawn move on your next turn.",
+          "example_id": "EX000822",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Whenever you advance a pawn, advance a piece other than a pawn next.",
+          "example_id": "EX000823",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "A pawn advancing inspires your next move: a non-pawn piece must advance too.",
+          "example_id": "EX000824",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001103",
+      "text_variant_id": "TV001909",
+      "identity_created": true,
+      "annotation_id": "AN000819",
+      "example_id": "EX000821",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),GT(DELTA_RANK(T),0)),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),GT(DELTA_RANK(T),0))))",
+      "key": [
+        "WHEN(AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:PAWN),GT(DELTA_RANK(s:T),l:0)),AND(EQ(ACTOR(s:T),s:SELF),GT(DELTA_RANK(s:T),l:0),IN(TYPE(MAN(s:T)),s:PIECE)))"
+      ],
+      "native_tokens": 93,
+      "grammar_aware_tokens": 79,
+      "serialized_bytes": 147,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "WHEN"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "DELTA_RANK",
+        "EQ",
+        "GT",
+        "IN",
+        "MAN",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "B6",
+      "submitted_wording": "Every time the opponent moves their king, you have two moves to move your own king.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Reply to each enemy king move with a king move of your own within four plies.",
+          "example_id": "EX000826",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Whenever their king moves, move yours within your next two turns.",
+          "example_id": "EX000827",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "You have two personal moves to move your king after each opposing king move.",
+          "example_id": "EX000828",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001104",
+      "text_variant_id": "TV001913",
+      "identity_created": true,
+      "annotation_id": "AN000823",
+      "example_id": "EX000825",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))",
+      "key": [
+        "WITHIN_AFTER(l:4,AND(EQ(ACTOR(s:T),s:OPP),EQ(TYPE(MAN(s:T)),s:KING)),AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:KING)))"
+      ],
+      "native_tokens": 69,
+      "grammar_aware_tokens": 62,
+      "serialized_bytes": 115,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "WITHIN_AFTER"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "B7",
+      "submitted_wording": "After your 20th move, none of the opponent's pieces must be defended.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "On your twentieth turn, leave every enemy non-pawn piece undefended.",
+          "example_id": "EX000830",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "At the end of your 20th move, no opposing piece may be protected.",
+          "example_id": "EX000831",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Reach your twentieth personal move with all enemy non-pawn units undefended.",
+          "example_id": "EX000832",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001105",
+      "text_variant_id": "TV001917",
+      "identity_created": true,
+      "annotation_id": "AN000827",
+      "example_id": "EX000829",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),20),FORALL(m,MANS(OPP,PIECE),NOT(DEFENDED(m))))))",
+      "key": [
+        "ACHIEVE(AND(EQ(ACTOR(s:T),s:SELF),EQ(PLAYER_TURN_NUMBER(s:T),l:20),FORALL(MANS(s:OPP,s:PIECE),NOT(DEFENDED(s:bound0)))))"
+      ],
+      "native_tokens": 73,
+      "grammar_aware_tokens": 51,
+      "serialized_bytes": 114,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "ACHIEVE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "DEFENDED",
+        "EQ",
+        "FORALL",
+        "MANS",
+        "NOT",
+        "PLAYER_TURN_NUMBER"
+      ]
+    },
+    {
+      "local_id": "B8",
+      "submitted_wording": "After your 20th move, all of your pieces and pawns must be on light-colored squares.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Every surviving unit of yours must occupy a light square after your twentieth turn.",
+          "example_id": "EX000834",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "On your 20th personal move, finish with all your men on light squares.",
+          "example_id": "EX000835",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Reach move twenty of your own with no friendly unit on a dark square.",
+          "example_id": "EX000836",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001106",
+      "text_variant_id": "TV001921",
+      "identity_created": true,
+      "annotation_id": "AN000831",
+      "example_id": "EX000833",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),20),FORALL(m,MANS(SELF,ALL),EQ(COLOR(SQUARE(m)),LIGHT)))))",
+      "key": [
+        "ACHIEVE(AND(EQ(ACTOR(s:T),s:SELF),EQ(PLAYER_TURN_NUMBER(s:T),l:20),FORALL(MANS(s:SELF,s:ALL),EQ(COLOR(SQUARE(s:bound0)),s:LIGHT))))"
+      ],
+      "native_tokens": 75,
+      "grammar_aware_tokens": 56,
+      "serialized_bytes": 123,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "ACHIEVE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "COLOR",
+        "EQ",
+        "FORALL",
+        "MANS",
+        "PLAYER_TURN_NUMBER",
+        "SQUARE"
+      ]
+    },
+    {
+      "local_id": "B9",
+      "submitted_wording": "You must take all of your opponent's pawns before you deliver check.",
+      "notes": "Enforce strict before: taking the last pawn with check fails.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Do not give check while any enemy pawn survives after the move.",
+          "example_id": null,
+          "disposition": "Allows taking the last pawn with check."
+        },
+        {
+          "index": 2,
+          "wording": "Clear the opposing pawns before checking; taking the last pawn with check is allowed.",
+          "example_id": null,
+          "disposition": "Explicitly allows taking the last pawn with check."
+        },
+        {
+          "index": 3,
+          "wording": "A checking move must leave the opponent with zero pawns.",
+          "example_id": null,
+          "disposition": "Only tests post-move survivors and permits last-pawn capture with check."
+        }
+      ],
+      "challenge_id": "CH001107",
+      "text_variant_id": "TV001925",
+      "identity_created": true,
+      "annotation_id": "AN000835",
+      "example_id": "EX000837",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),OR(GT(COUNT_MANS(OPP,PAWN),0),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))",
+      "key": [
+        "FORBID(AND(CHECK(s:T),EQ(ACTOR(s:T),s:SELF),OR(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:PAWN)),GT(COUNT_MANS(s:OPP,s:PAWN),l:0))))"
+      ],
+      "native_tokens": 74,
+      "grammar_aware_tokens": 60,
+      "serialized_bytes": 123,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "CHECK",
+        "COUNT_MANS",
+        "EQ",
+        "GT",
+        "OR"
+      ]
+    },
+    {
+      "local_id": "B10",
+      "submitted_wording": "Your opponent must have no minor pieces before you can take any major pieces.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Do not capture a rook or queen while an enemy knight or bishop remains.",
+          "example_id": "EX000839",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Enemy minor pieces must all be gone before you take a major piece.",
+          "example_id": "EX000840",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Only capture opposing major pieces once the opponent has no bishops or knights.",
+          "example_id": "EX000841",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001108",
+      "text_variant_id": "TV001926",
+      "identity_created": true,
+      "annotation_id": "AN000836",
+      "example_id": "EX000838",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),MAJOR),GT(COUNT_MANS(OPP,MINOR),0))))",
+      "key": [
+        "FORBID(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),GT(COUNT_MANS(s:OPP,s:MINOR),l:0),IN(CAPTURED_TYPE(s:T),s:MAJOR)))"
+      ],
+      "native_tokens": 64,
+      "grammar_aware_tokens": 49,
+      "serialized_bytes": 107,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "COUNT_MANS",
+        "EQ",
+        "GT",
+        "IN"
+      ]
+    },
+    {
+      "local_id": "B11",
+      "submitted_wording": "Your opponent must lose their queen before you can capture a pawn.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Taking an enemy pawn is forbidden until you have captured an enemy queen.",
+          "example_id": "EX000843",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Capture a queen before making any pawn capture.",
+          "example_id": "EX000844",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "You may take opposing pawns only after taking an opposing queen.",
+          "example_id": "EX000845",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001109",
+      "text_variant_id": "TV001930",
+      "identity_created": true,
+      "annotation_id": "AN000840",
+      "example_id": "EX000842",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "key": [
+        "BEFORE(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(CAPTURED_TYPE(s:T),s:QUEEN)),AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(CAPTURED_TYPE(s:T),s:PAWN)))"
+      ],
+      "native_tokens": 79,
+      "grammar_aware_tokens": 65,
+      "serialized_bytes": 139,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "BEFORE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "EQ"
+      ]
+    },
+    {
+      "local_id": "B12",
+      "submitted_wording": "Whenever you lose a pawn, you must capture a pawn back within three moves.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "After each enemy capture of your pawn, take an enemy pawn within six plies.",
+          "example_id": "EX000847",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "A lost pawn must be avenged by a pawn capture within your next three turns.",
+          "example_id": "EX000848",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Whenever the opponent takes one of your pawns, capture one of theirs within three full moves.",
+          "example_id": "EX000849",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001110",
+      "text_variant_id": "TV001934",
+      "identity_created": true,
+      "annotation_id": "AN000844",
+      "example_id": "EX000846",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(WITHIN_AFTER(6,AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "key": [
+        "WITHIN_AFTER(l:6,AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:OPP),EQ(CAPTURED_TYPE(s:T),s:PAWN)),AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(CAPTURED_TYPE(s:T),s:PAWN)))"
+      ],
+      "native_tokens": 83,
+      "grammar_aware_tokens": 66,
+      "serialized_bytes": 145,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "WITHIN_AFTER"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "EQ"
+      ]
+    },
+    {
+      "local_id": "B13",
+      "submitted_wording": "Chess, but your pieces must pay homage to the king. Whenever you move a non-king piece, at least one of your pieces of the same type must be adjacent to your king within the next six moves.",
+      "notes": "May exceed token limit; response can occur after either actor move; same piece may satisfy.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Whenever you move a knight, bishop, rook or queen, a friendly piece of that type must stand next to your king within six full moves.",
+          "example_id": null,
+          "disposition": "NLP-only compatible wording; annotation blocked",
+          "text_variant_id": "TV001939"
+        },
+        {
+          "index": 2,
+          "wording": "Each non-king, non-pawn piece move triggers a twelve-ply deadline for a piece of its type to reach distance one from your king.",
+          "example_id": null,
+          "disposition": "NLP-only compatible wording; annotation blocked",
+          "text_variant_id": "TV001940"
+        },
+        {
+          "index": 3,
+          "wording": "Your pieces owe the king homage: after moving one, bring any friendly piece of the same type next to the king within six moves.",
+          "example_id": null,
+          "disposition": "NLP-only compatible wording; annotation blocked",
+          "text_variant_id": "TV001941"
+        }
+      ],
+      "challenge_id": "CH001111",
+      "text_variant_id": "TV001938",
+      "identity_created": true,
+      "disposition": "NLP-only: registry contract blocks annotation",
+      "canonical_grammar": "CHALLENGE(WITHIN_AFTER(12,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),EXISTS(m,MANS(SELF,KNIGHT),EXISTS(k,MANS(SELF,KING),EQ(DISTANCE(SQUARE(m),SQUARE(k)),1)))),WITHIN_AFTER(12,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)),EXISTS(m,MANS(SELF,BISHOP),EXISTS(k,MANS(SELF,KING),EQ(DISTANCE(SQUARE(m),SQUARE(k)),1)))),WITHIN_AFTER(12,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK)),EXISTS(m,MANS(SELF,ROOK),EXISTS(k,MANS(SELF,KING),EQ(DISTANCE(SQUARE(m),SQUARE(k)),1)))),WITHIN_AFTER(12,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),EXISTS(m,MANS(SELF,QUEEN),EXISTS(k,MANS(SELF,KING),EQ(DISTANCE(SQUARE(m),SQUARE(k)),1)))))",
+      "key": [
+        "WITHIN_AFTER(l:12,AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:BISHOP)),EXISTS(MANS(s:SELF,s:BISHOP),EXISTS(MANS(s:SELF,s:KING),EQ(DISTANCE(SQUARE(s:bound0),SQUARE(s:bound1)),l:1))))",
+        "WITHIN_AFTER(l:12,AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:KNIGHT)),EXISTS(MANS(s:SELF,s:KNIGHT),EXISTS(MANS(s:SELF,s:KING),EQ(DISTANCE(SQUARE(s:bound0),SQUARE(s:bound1)),l:1))))",
+        "WITHIN_AFTER(l:12,AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:QUEEN)),EXISTS(MANS(s:SELF,s:QUEEN),EXISTS(MANS(s:SELF,s:KING),EQ(DISTANCE(SQUARE(s:bound0),SQUARE(s:bound1)),l:1))))",
+        "WITHIN_AFTER(l:12,AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:ROOK)),EXISTS(MANS(s:SELF,s:ROOK),EXISTS(MANS(s:SELF,s:KING),EQ(DISTANCE(SQUARE(s:bound0),SQUARE(s:bound1)),l:1))))"
+      ],
+      "native_tokens": 370,
+      "grammar_aware_tokens": 286,
+      "serialized_bytes": 620,
+      "agent_over_512": true,
+      "top_level_rules": [
+        "WITHIN_AFTER",
+        "WITHIN_AFTER",
+        "WITHIN_AFTER",
+        "WITHIN_AFTER"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "DISTANCE",
+        "EQ",
+        "EXISTS",
+        "MAN",
+        "MANS",
+        "SQUARE",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "B14",
+      "submitted_wording": "Whenever you capture a non-pawn piece, you must move one of your pieces of the same type on your following turn.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "After taking an enemy piece other than a pawn, move a friendly piece of that type next.",
+          "example_id": "EX000851",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Your reply on the turn after a piece capture must use the same piece type as the captured unit.",
+          "example_id": null,
+          "disposition": "Reply can imply the opponent responds rather than the capturing player."
+        },
+        {
+          "index": 3,
+          "wording": "Capture a knight, bishop, rook or queen and your next move must use that same kind of piece.",
+          "example_id": "EX000852",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001112",
+      "text_variant_id": "TV001942",
+      "identity_created": true,
+      "annotation_id": "AN000848",
+      "example_id": "EX000850",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),WHEN(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),WHEN(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),WHEN(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+      "key": [
+        "WHEN(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(CAPTURED_TYPE(s:T),s:BISHOP)),AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:BISHOP)))",
+        "WHEN(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(CAPTURED_TYPE(s:T),s:KNIGHT)),AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:KNIGHT)))",
+        "WHEN(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(CAPTURED_TYPE(s:T),s:QUEEN)),AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:QUEEN)))",
+        "WHEN(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:SELF),EQ(CAPTURED_TYPE(s:T),s:ROOK)),AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:ROOK)))"
+      ],
+      "native_tokens": 262,
+      "grammar_aware_tokens": 234,
+      "serialized_bytes": 464,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "WHEN",
+        "WHEN",
+        "WHEN",
+        "WHEN"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "B15",
+      "submitted_wording": "Chess, but you're bad. You must move a pawn from the B-file, then a pawn from the A-file, then a pawn from the D-file, in that order.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Make pawn moves originating on files B, A and D in that order.",
+          "example_id": "EX000854",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "First move a pawn from file B, then from A, then from D.",
+          "example_id": "EX000855",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Complete the BAD sequence of pawn origins: B-file, A-file, D-file.",
+          "example_id": "EX000856",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001113",
+      "text_variant_id": "TV001945",
+      "identity_created": true,
+      "annotation_id": "AN000851",
+      "example_id": "EX000853",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(FROM(T)),B)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(FROM(T)),A)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(FROM(T)),D))))",
+      "key": [
+        "SEQUENCE(AND(EQ(ACTOR(s:T),s:SELF),EQ(FILE(FROM(s:T)),s:B),EQ(TYPE(MAN(s:T)),s:PAWN)),AND(EQ(ACTOR(s:T),s:SELF),EQ(FILE(FROM(s:T)),s:A),EQ(TYPE(MAN(s:T)),s:PAWN)),AND(EQ(ACTOR(s:T),s:SELF),EQ(FILE(FROM(s:T)),s:D),EQ(TYPE(MAN(s:T)),s:PAWN)))"
+      ],
+      "native_tokens": 132,
+      "grammar_aware_tokens": 126,
+      "serialized_bytes": 215,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "FILE",
+        "FROM",
+        "MAN",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "C1",
+      "submitted_wording": "Chess, but the king needs to work out. Every sequence of two consecutive moves of yours must involve at least one king move.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Never make two consecutive personal moves without moving your king.",
+          "example_id": "EX000858",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Every rolling pair of your turns must include a king move.",
+          "example_id": "EX000859",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Your king needs exercise: at least one of any two successive moves of yours must move him.",
+          "example_id": "EX000860",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001114",
+      "text_variant_id": "TV001949",
+      "identity_created": true,
+      "annotation_id": "AN000855",
+      "example_id": "EX000857",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),NOT(EQ(TYPE(MAN(T)),KING)),NOT(EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),KING)))))",
+      "key": [
+        "FORBID(AND(DEFINED(PREVIOUS_TURN(s:T,s:SELF)),EQ(ACTOR(s:T),s:SELF),NOT(EQ(TYPE(MAN(PREVIOUS_TURN(s:T,s:SELF))),s:KING)),NOT(EQ(TYPE(MAN(s:T)),s:KING))))"
+      ],
+      "native_tokens": 90,
+      "grammar_aware_tokens": 71,
+      "serialized_bytes": 146,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "FORBID"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "DEFINED",
+        "EQ",
+        "MAN",
+        "NOT",
+        "PREVIOUS_TURN",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "C2",
+      "submitted_wording": "Chess, but you're feeling extra. Every block of ten full moves must contain at least one of the following from either player: en passant, castling, or promotion.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Each complete twenty-ply block needs a castle, promotion or en passant by either side.",
+          "example_id": "EX000862",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "In every ten-full-move block, one player must perform at least one special move: castle, promote or capture en passant.",
+          "example_id": "EX000863",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Every complete block of ten moves must feature at least one promotion, en passant capture or castle, regardless of who plays it.",
+          "example_id": "EX000864",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001115",
+      "text_variant_id": "TV001953",
+      "identity_created": true,
+      "annotation_id": "AN000859",
+      "example_id": "EX000861",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(OR(EN_PASSANT(T),CASTLE(T),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))))",
+      "key": [
+        "EACH_BLOCK(l:20,ACHIEVE(OR(AND(EQ(TYPE(MAN(s:T)),s:PAWN),OR(EQ(RANK(TO(s:T)),l:1),EQ(RANK(TO(s:T)),l:8))),CASTLE(s:T),EN_PASSANT(s:T))))"
+      ],
+      "native_tokens": 82,
+      "grammar_aware_tokens": 68,
+      "serialized_bytes": 129,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "EACH_BLOCK"
+      ],
+      "functions": [
+        "AND",
+        "CASTLE",
+        "EN_PASSANT",
+        "EQ",
+        "MAN",
+        "OR",
+        "RANK",
+        "TO",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "C3",
+      "submitted_wording": "You must castle before your opponent.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Castle yourself, and do not let the other player castle first.",
+          "example_id": "EX000866",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "You must be the first player to castle.",
+          "example_id": "EX000867",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Perform a castle before any opposing castle occurs.",
+          "example_id": "EX000868",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001116",
+      "text_variant_id": "TV001957",
+      "identity_created": true,
+      "annotation_id": "AN000863",
+      "example_id": "EX000865",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))),BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "key": [
+        "ACHIEVE(AND(CASTLE(s:T),EQ(ACTOR(s:T),s:SELF)))",
+        "BEFORE(AND(CASTLE(s:T),EQ(ACTOR(s:T),s:SELF)),AND(CASTLE(s:T),EQ(ACTOR(s:T),s:OPP)))"
+      ],
+      "native_tokens": 77,
+      "grammar_aware_tokens": 66,
+      "serialized_bytes": 125,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "ACHIEVE",
+        "BEFORE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "EQ"
+      ]
+    },
+    {
+      "local_id": "C4",
+      "submitted_wording": "You must lose your queen before your opponent moves their queen.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Have your queen captured before the enemy makes a queen move.",
+          "example_id": "EX000870",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Your queen must be taken, and their queen cannot move until then.",
+          "example_id": "EX000871",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Lose your queen to an enemy capture before any opposing queen move.",
+          "example_id": "EX000872",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001117",
+      "text_variant_id": "TV001961",
+      "identity_created": true,
+      "annotation_id": "AN000867",
+      "example_id": "EX000869",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),BEFORE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN))))",
+      "key": [
+        "ACHIEVE(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:OPP),EQ(CAPTURED_TYPE(s:T),s:QUEEN)))",
+        "BEFORE(AND(CAPTURE(s:T),EQ(ACTOR(s:T),s:OPP),EQ(CAPTURED_TYPE(s:T),s:QUEEN)),AND(EQ(ACTOR(s:T),s:OPP),EQ(TYPE(MAN(s:T)),s:QUEEN)))"
+      ],
+      "native_tokens": 110,
+      "grammar_aware_tokens": 94,
+      "serialized_bytes": 192,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "ACHIEVE",
+        "BEFORE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CAPTURE",
+        "CAPTURED_TYPE",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "C5",
+      "submitted_wording": "Chess, but you're Magnus Carlsen. You have to swap the starting positions of your king and queen within the first eight moves.",
+      "notes": "Use global ply parity to identify SELF color on own moves. Verify parity convention; promoted queen can satisfy, though promotion within deadline may be possible; original identity not tracked.",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Within eight full moves, put your king on the queen’s starting square and your queen on the king’s starting square simultaneously.",
+          "example_id": "EX000874",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Exchange your king and queen’s original squares by ply sixteen.",
+          "example_id": "EX000875",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Before the opening eight moves are over, your king and queen must occupy each other’s initial squares.",
+          "example_id": "EX000876",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001118",
+      "text_variant_id": "TV001965",
+      "identity_created": true,
+      "annotation_id": "AN000871",
+      "example_id": "EX000873",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(WITHIN(16,AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EXISTS(m,MANS(SELF,KING),EQ(SQUARE(m),d1)),EXISTS(m,MANS(SELF,QUEEN),EQ(SQUARE(m),e1))),AND(EQ(MOD(TURN_NUMBER(T),2),0),EXISTS(m,MANS(SELF,KING),EQ(SQUARE(m),d8)),EXISTS(m,MANS(SELF,QUEEN),EQ(SQUARE(m),e8)))))))",
+      "key": [
+        "WITHIN(l:16,AND(EQ(ACTOR(s:T),s:SELF),OR(AND(EQ(MOD(TURN_NUMBER(s:T),l:2),l:0),EXISTS(MANS(s:SELF,s:KING),EQ(SQUARE(s:bound0),l:'d8')),EXISTS(MANS(s:SELF,s:QUEEN),EQ(SQUARE(s:bound0),l:'e8'))),AND(EQ(MOD(TURN_NUMBER(s:T),l:2),l:1),EXISTS(MANS(s:SELF,s:KING),EQ(SQUARE(s:bound0),l:'d1')),EXISTS(MANS(s:SELF,s:QUEEN),EQ(SQUARE(s:bound0),l:'e1'))))))"
+      ],
+      "native_tokens": 181,
+      "grammar_aware_tokens": 142,
+      "serialized_bytes": 288,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "WITHIN"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "EXISTS",
+        "MANS",
+        "MOD",
+        "OR",
+        "SQUARE",
+        "TURN_NUMBER"
+      ]
+    },
+    {
+      "local_id": "C6",
+      "submitted_wording": "Chess, but you must move your king to the rank immediately in front of your pawns' starting rank within the first three moves.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Within three full moves, move your king to rank three as White or rank six as Black.",
+          "example_id": "EX000878",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Bring your king one rank beyond your pawns’ initial rank by ply six.",
+          "example_id": "EX000879",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Your king must reach the third rank from your side in the first three full moves.",
+          "example_id": "EX000880",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001119",
+      "text_variant_id": "TV001969",
+      "identity_created": true,
+      "annotation_id": "AN000875",
+      "example_id": "EX000877",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),3)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),6))))))",
+      "key": [
+        "WITHIN(l:6,AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:KING),OR(AND(EQ(MOD(TURN_NUMBER(s:T),l:2),l:0),EQ(RANK(TO(s:T)),l:6)),AND(EQ(MOD(TURN_NUMBER(s:T),l:2),l:1),EQ(RANK(TO(s:T)),l:3)))))"
+      ],
+      "native_tokens": 108,
+      "grammar_aware_tokens": 93,
+      "serialized_bytes": 171,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "WITHIN"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "MOD",
+        "OR",
+        "RANK",
+        "TO",
+        "TURN_NUMBER",
+        "TYPE"
+      ]
+    },
+    {
+      "local_id": "C7",
+      "submitted_wording": "Chess, but you're an aggressive beginner. You must move your queen at least once in every block of three full moves.",
+      "notes": "",
+      "paraphrases": [
+        {
+          "index": 1,
+          "wording": "Make at least one queen move in each complete six-ply block.",
+          "example_id": "EX000882",
+          "disposition": "included"
+        },
+        {
+          "index": 2,
+          "wording": "Every three-full-move block must include a move of your queen.",
+          "example_id": "EX000883",
+          "disposition": "included"
+        },
+        {
+          "index": 3,
+          "wording": "Play aggressively: move your queen at least once per complete block of three moves.",
+          "example_id": "EX000884",
+          "disposition": "included"
+        }
+      ],
+      "challenge_id": "CH001120",
+      "text_variant_id": "TV001973",
+      "identity_created": true,
+      "annotation_id": "AN000879",
+      "example_id": "EX000881",
+      "disposition": "registered",
+      "canonical_grammar": "CHALLENGE(EACH_BLOCK(6,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)))))",
+      "key": [
+        "EACH_BLOCK(l:6,ACHIEVE(AND(EQ(ACTOR(s:T),s:SELF),EQ(TYPE(MAN(s:T)),s:QUEEN))))"
+      ],
+      "native_tokens": 49,
+      "grammar_aware_tokens": 39,
+      "serialized_bytes": 79,
+      "agent_over_512": false,
+      "top_level_rules": [
+        "EACH_BLOCK"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "EQ",
+        "MAN",
+        "TYPE"
+      ]
+    }
+  ],
+  "registered_historical_synthetic_roots": 50,
+  "historical_synthetic_memberships": {
+    "DS000001": 150,
+    "DS000002": 8,
+    "DS000003": 150,
+    "DS000004": 151,
+    "DS000005": 151,
+    "DS000006": 151,
+    "DS000007": 160,
+    "DS000008": 0
+  },
+  "registry_example_sources_before": {
+    "chess_simp": 446,
+    "user_authored": 47,
+    "synthetic": 160,
+    "historical_unresolved": 52,
+    "core_audit": 48
+  },
+  "synthesis_budget": {
+    "quantified board states": 18,
+    "triggered deadlines": 15,
+    "recurring block objectives": 13,
+    "ordered milestones": 12,
+    "cumulative event counts": 15,
+    "prerequisite relationships": 10,
+    "conditional responses": 12,
+    "opening objectives": 10,
+    "terminal comparisons": 10,
+    "history and periodic restrictions": 10
+  }
+}

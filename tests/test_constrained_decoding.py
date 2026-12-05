@@ -14,6 +14,7 @@ def recognizer():
 
 @pytest.mark.parametrize("text", [
     "TRANSLATED CHALLENGE(FORBID(CAPTURE(T)))",
+    "TRANSLATEDCHALLENGE (FORBID (CAPTURE(T)))",
     "TRANSLATED CHALLENGE(FORBID(AND(CAPTURE(T),NOT(CHECK(T)))))",
     "TRANSLATED CHALLENGE(WITHIN_AFTER(3,CAPTURE(T),CHECK(T)))",
     "TRANSLATED CHALLENGE(FORBID(EXISTS(m,MANS(SELF,PAWN),ATTACKED(m))))",
@@ -25,7 +26,7 @@ def test_complete_valid_typed_grammar(recognizer, text):
 
 
 @pytest.mark.parametrize("text", [
-    "", "TRANS", "TRANSLATED ", "TRANSLATED CHALL",
+    "", "TRANS", "TRANSLATED ", "TRANSLATED CHALL", "TRANSLATEDCHALL",
     "TRANSLATED CHALLENGE(FORBID(AND(CAPTURE(T),",
     "TRANSLATED CHALLENGE(FORBID(EXISTS(man,MANS(SELF,PAWN),ATTACK",
 ])
@@ -78,6 +79,13 @@ def test_eos_only_for_complete_output():
     complete = incomplete + [8, 9, 10, 11]
     assert 1 in constraint(0, complete)
     assert 12 not in constraint(0, incomplete)
+
+
+def test_byte_limit_uses_serialized_grammar_not_added_token_spacing():
+    grammar = "CHALLENGE(FORBID(CAPTURE(T)))"
+    spaced = "TRANSLATEDCHALLENGE   (   FORBID   (   CAPTURE   (   T   )   )   )"
+    assert GrammarPrefixRecognizer(len(grammar)).validate_complete(spaced) == grammar
+    assert GrammarPrefixRecognizer(len(grammar) - 1).status(spaced) == (False, False)
 
 
 def test_no_valid_next_token_is_explicit_failure():

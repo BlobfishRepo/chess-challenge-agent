@@ -1,0 +1,422 @@
+{
+  "challenge_id": "CH000981",
+  "batch": "generic-core-CH000981-sequence-repair",
+  "grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+  "lengths": {
+    "native_tokens": 112,
+    "grammar_aware_tokens": 91,
+    "serialized_bytes": 187
+  },
+  "corrected_examples": [
+    {
+      "example_id": "EX001010",
+      "challenge_id": "CH000981",
+      "root_id": "CH000981",
+      "text_variant_id": "TV002102",
+      "annotation_id": "AN001008",
+      "generation_method": "registry_annotation",
+      "generation_run_id": null,
+      "legacy_example_id": null,
+      "exact_wording": "Both players must castle, in either order. After both castles, your opponent must make a non-castling move of more than one square before the game ends. Your opponent may not make such a move before both players have castled. Measure distance by the larger change in rank or file.",
+      "variant_type": "canonical",
+      "annotation": {
+        "annotation_id": "AN001008",
+        "challenge_id": "CH000981",
+        "text_variant_id": "TV002102",
+        "grammar_version": "1.1.0",
+        "status": "translated",
+        "grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "assumptions": [],
+        "reason": "",
+        "annotation_state": "active",
+        "supersedes_annotation_id": "AN000181",
+        "revision_number": 2,
+        "review_status": "machine_checked",
+        "human_reviewed": false,
+        "reviewer": null,
+        "provenance": "agent_annotation",
+        "annotator": "Codex",
+        "notes": "User selected mandatory SEQUENCE with either castling order. Opponent long non-castling moves are forbidden before both castles.",
+        "legacy_example_id": null,
+        "source_reference": {
+          "user_decision_batch": "generic-core-CH000981-sequence-repair",
+          "previous_annotation_id": "AN000181"
+        },
+        "import_batch": "generic-core-CH000981-sequence-repair"
+      },
+      "approval_records": [],
+      "historical_membership": [],
+      "inventory_sources": [
+        "generic-core-CH000981-sequence-repair"
+      ],
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DISTANCE",
+        "EQ",
+        "EVER_OCCURRED",
+        "FROM",
+        "GT",
+        "NOT",
+        "TO"
+      ],
+      "agent_over_512": false,
+      "native_tokens": 112,
+      "grammar_aware_tokens": 91,
+      "serialized_bytes": 187
+    },
+    {
+      "example_id": "EX001011",
+      "challenge_id": "CH000981",
+      "root_id": "CH000981",
+      "text_variant_id": "TV002103",
+      "annotation_id": "AN001009",
+      "generation_method": "registry_annotation",
+      "generation_run_id": null,
+      "legacy_example_id": null,
+      "exact_wording": "To complete the challenge, you and your opponent must each castle, and either player can go first. Only after the second castle may your opponent make a non-castling move that changes rank or file by at least two squares. The opponent must make at least one such move before the game ends.",
+      "variant_type": "paraphrase",
+      "annotation": {
+        "annotation_id": "AN001009",
+        "challenge_id": "CH000981",
+        "text_variant_id": "TV002103",
+        "grammar_version": "1.1.0",
+        "status": "translated",
+        "grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "assumptions": [],
+        "reason": "",
+        "annotation_state": "active",
+        "supersedes_annotation_id": "AN000182",
+        "revision_number": 2,
+        "review_status": "machine_checked",
+        "human_reviewed": false,
+        "reviewer": null,
+        "provenance": "agent_annotation",
+        "annotator": "Codex",
+        "notes": "User selected mandatory SEQUENCE with either castling order. Opponent long non-castling moves are forbidden before both castles.",
+        "legacy_example_id": null,
+        "source_reference": {
+          "user_decision_batch": "generic-core-CH000981-sequence-repair",
+          "previous_annotation_id": "AN000182"
+        },
+        "import_batch": "generic-core-CH000981-sequence-repair"
+      },
+      "approval_records": [],
+      "historical_membership": [],
+      "inventory_sources": [
+        "generic-core-CH000981-sequence-repair"
+      ],
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DISTANCE",
+        "EQ",
+        "EVER_OCCURRED",
+        "FROM",
+        "GT",
+        "NOT",
+        "TO"
+      ],
+      "agent_over_512": false,
+      "native_tokens": 112,
+      "grammar_aware_tokens": 91,
+      "serialized_bytes": 187
+    },
+    {
+      "example_id": "EX001012",
+      "challenge_id": "CH000981",
+      "root_id": "CH000981",
+      "text_variant_id": "TV002104",
+      "annotation_id": "AN001010",
+      "generation_method": "registry_annotation",
+      "generation_run_id": null,
+      "legacy_example_id": null,
+      "exact_wording": "The two castles are mandatory and can happen in either order. A non-castling opponent move of more than one square before the second castle fails the challenge. After the second castle, the opponent must make a move of that kind before the game ends. Count distance as the greater of the rank and file changes.",
+      "variant_type": "paraphrase",
+      "annotation": {
+        "annotation_id": "AN001010",
+        "challenge_id": "CH000981",
+        "text_variant_id": "TV002104",
+        "grammar_version": "1.1.0",
+        "status": "translated",
+        "grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "assumptions": [],
+        "reason": "",
+        "annotation_state": "active",
+        "supersedes_annotation_id": "AN000183",
+        "revision_number": 2,
+        "review_status": "machine_checked",
+        "human_reviewed": false,
+        "reviewer": null,
+        "provenance": "agent_annotation",
+        "annotator": "Codex",
+        "notes": "User selected mandatory SEQUENCE with either castling order. Opponent long non-castling moves are forbidden before both castles.",
+        "legacy_example_id": null,
+        "source_reference": {
+          "user_decision_batch": "generic-core-CH000981-sequence-repair",
+          "previous_annotation_id": "AN000183"
+        },
+        "import_batch": "generic-core-CH000981-sequence-repair"
+      },
+      "approval_records": [],
+      "historical_membership": [],
+      "inventory_sources": [
+        "generic-core-CH000981-sequence-repair"
+      ],
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DISTANCE",
+        "EQ",
+        "EVER_OCCURRED",
+        "FROM",
+        "GT",
+        "NOT",
+        "TO"
+      ],
+      "agent_over_512": false,
+      "native_tokens": 112,
+      "grammar_aware_tokens": 91,
+      "serialized_bytes": 187
+    },
+    {
+      "example_id": "EX001013",
+      "challenge_id": "CH000981",
+      "root_id": "CH000981",
+      "text_variant_id": "TV002105",
+      "annotation_id": "AN001011",
+      "generation_method": "registry_annotation",
+      "generation_run_id": null,
+      "legacy_example_id": null,
+      "exact_wording": "Your opponent's first non-castling move that changes rank or file by at least two squares must come after both sides have castled. Both castles and that later move are required before the game ends. Either side may castle first.",
+      "variant_type": "paraphrase",
+      "annotation": {
+        "annotation_id": "AN001011",
+        "challenge_id": "CH000981",
+        "text_variant_id": "TV002105",
+        "grammar_version": "1.1.0",
+        "status": "translated",
+        "grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "assumptions": [],
+        "reason": "",
+        "annotation_state": "active",
+        "supersedes_annotation_id": null,
+        "revision_number": 1,
+        "review_status": "machine_checked",
+        "human_reviewed": false,
+        "reviewer": null,
+        "provenance": "agent_annotation",
+        "annotator": "Codex",
+        "notes": "User selected mandatory SEQUENCE with either castling order. Opponent long non-castling moves are forbidden before both castles.",
+        "legacy_example_id": null,
+        "source_reference": {
+          "user_decision_batch": "generic-core-CH000981-sequence-repair",
+          "previous_annotation_id": null
+        },
+        "import_batch": "generic-core-CH000981-sequence-repair"
+      },
+      "approval_records": [],
+      "historical_membership": [],
+      "inventory_sources": [
+        "generic-core-CH000981-sequence-repair"
+      ],
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DISTANCE",
+        "EQ",
+        "EVER_OCCURRED",
+        "FROM",
+        "GT",
+        "NOT",
+        "TO"
+      ],
+      "agent_over_512": false,
+      "native_tokens": 112,
+      "grammar_aware_tokens": 91,
+      "serialized_bytes": 187
+    }
+  ],
+  "historical_examples": [
+    "EX000181",
+    "EX000182",
+    "EX000183"
+  ],
+  "pinned_release_rows_unchanged": true,
+  "behavioral_checks": [
+    {
+      "name": "SELF castles first, then OPP, then long non-castle",
+      "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+      "moves": [
+        "e1c1",
+        "e8g8",
+        "a2a3",
+        "a8a5"
+      ],
+      "finalized": true,
+      "failed": false,
+      "satisfied": true
+    },
+    {
+      "name": "OPP castles first, then SELF, then long non-castle",
+      "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+      "moves": [
+        "a2a3",
+        "e8g8",
+        "e1c1",
+        "a8a5"
+      ],
+      "finalized": true,
+      "failed": false,
+      "satisfied": true
+    },
+    {
+      "name": "long OPP move before either castle",
+      "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+      "moves": [
+        "a2a3",
+        "a8a5"
+      ],
+      "finalized": false,
+      "failed": true,
+      "satisfied": false
+    },
+    {
+      "name": "long OPP move after only SELF castle",
+      "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+      "moves": [
+        "e1c1",
+        "a8a5"
+      ],
+      "finalized": false,
+      "failed": true,
+      "satisfied": false
+    },
+    {
+      "name": "long OPP move after only OPP castle",
+      "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+      "moves": [
+        "a2a3",
+        "e8g8",
+        "a3a4",
+        "a8a5"
+      ],
+      "finalized": false,
+      "failed": true,
+      "satisfied": false
+    },
+    {
+      "name": "castles only at termination",
+      "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+      "moves": [
+        "e1c1",
+        "e8g8"
+      ],
+      "finalized": true,
+      "failed": true,
+      "satisfied": false
+    },
+    {
+      "name": "neither castle is required by BEFORE at termination",
+      "fen": "r3k2r/8/8/8/8/8/P7/R3K2R w KQkq - 0 1",
+      "moves": [
+        "a2a3"
+      ],
+      "finalized": true,
+      "failed": true,
+      "satisfied": false
+    }
+  ],
+  "duplicate_grammar": false,
+  "active_holdout_conflict": false,
+  "prospective_examples": 723,
+  "paraphrase_batch_id": "20b3ba277d05e51d31713abe0d2e4c9fcfdf19be73cb34853c66e83cca992663",
+  "paraphrase_batch_progress": {
+    "exported_targets": 50,
+    "integrated_in_this_pass": 1,
+    "other_targets_pending": 49,
+    "integrated_anchor_example_id": "EX001010",
+    "integrated_paraphrase": {
+      "example_id": "EX001013",
+      "challenge_id": "CH000981",
+      "root_id": "CH000981",
+      "text_variant_id": "TV002105",
+      "annotation_id": "AN001011",
+      "generation_method": "registry_annotation",
+      "generation_run_id": null,
+      "legacy_example_id": null,
+      "exact_wording": "Your opponent's first non-castling move that changes rank or file by at least two squares must come after both sides have castled. Both castles and that later move are required before the game ends. Either side may castle first.",
+      "variant_type": "paraphrase",
+      "annotation": {
+        "annotation_id": "AN001011",
+        "challenge_id": "CH000981",
+        "text_variant_id": "TV002105",
+        "grammar_version": "1.1.0",
+        "status": "translated",
+        "grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+        "assumptions": [],
+        "reason": "",
+        "annotation_state": "active",
+        "supersedes_annotation_id": null,
+        "revision_number": 1,
+        "review_status": "machine_checked",
+        "human_reviewed": false,
+        "reviewer": null,
+        "provenance": "agent_annotation",
+        "annotator": "Codex",
+        "notes": "User selected mandatory SEQUENCE with either castling order. Opponent long non-castling moves are forbidden before both castles.",
+        "legacy_example_id": null,
+        "source_reference": {
+          "user_decision_batch": "generic-core-CH000981-sequence-repair",
+          "previous_annotation_id": null
+        },
+        "import_batch": "generic-core-CH000981-sequence-repair"
+      },
+      "approval_records": [],
+      "historical_membership": [],
+      "inventory_sources": [
+        "generic-core-CH000981-sequence-repair"
+      ],
+      "canonical_grammar": "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),OPP),NOT(CASTLE(T)),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "top_level_rules": [
+        "SEQUENCE"
+      ],
+      "functions": [
+        "ACTOR",
+        "AND",
+        "CASTLE",
+        "DISTANCE",
+        "EQ",
+        "EVER_OCCURRED",
+        "FROM",
+        "GT",
+        "NOT",
+        "TO"
+      ],
+      "agent_over_512": false,
+      "native_tokens": 112,
+      "grammar_aware_tokens": 91,
+      "serialized_bytes": 187
+    }
+  }
+}

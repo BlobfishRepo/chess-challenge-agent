@@ -1,0 +1,39 @@
+{
+  "pipeline_version": 2,
+  "grammar_version": "1.1.0",
+  "artifact": "registry_dataset_reference_v1",
+  "dataset_id": "DS000009",
+  "collection_kind": "training_release",
+  "name": "Generic Core",
+  "description": "General NLP training and validation for chess challenge translation. Core supplies separate NLP evaluation.",
+  "purpose": "generic_core_nlp",
+  "tags": [
+    "generic-core",
+    "nlp"
+  ],
+  "registry_manifest_hash": "c8d44694d574ffef9439a64b838bb13276ec7d7d9764b601077a92cca6dc5c56",
+  "split_strategy": "grouped_by_root_and_grammar",
+  "splits": {
+    "train": {
+      "count": 599,
+      "legacy_compatibility_count": 7,
+      "status_counts": {
+        "translated": 599
+      }
+    },
+    "validation": {
+      "count": 67,
+      "legacy_compatibility_count": 15,
+      "status_counts": {
+        "translated": 67
+      }
+    },
+    "test": {
+      "count": 0,
+      "legacy_compatibility_count": 0,
+      "status_counts": {}
+    }
+  },
+  "storage": "ID membership in data/registry/datasets.jsonl; rows resolved in memory",
+  "registry_path": "data/registry"
+}

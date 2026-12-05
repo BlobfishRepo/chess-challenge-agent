@@ -16,7 +16,8 @@ from .validation import validate_registry
 REFERENCE_ARTIFACT = "registry_dataset_reference_v1"
 
 
-def _training_row(snapshot: RegistrySnapshot, example: dict[str, Any]) -> dict[str, Any]:
+def _training_row(snapshot: RegistrySnapshot, example: dict[str, Any], *,
+                  allow_nlp_machine_checked: bool = False) -> dict[str, Any]:
     challenges = {row["challenge_id"]: row for row in snapshot.challenges}
     variants = {row["text_variant_id"]: row for row in snapshot.text_variants}
     annotations = {row["annotation_id"]: row for row in snapshot.annotations}
@@ -62,7 +63,7 @@ def _training_row(snapshot: RegistrySnapshot, example: dict[str, Any]) -> dict[s
         row.update(source_category="external_unverified_paraphrase",
                    parent_example_id=example.get("parent_example_id") or example.get("legacy_example_id"))
     try:
-        return validate_example(row)
+        return validate_example(row, allow_registry_nlp_machine_checked=allow_nlp_machine_checked)
     except ValueError:
         # The one-time migration retained legacy identity, text, target, and
         # provenance but some old fixtures/recipe details lived only in the
@@ -77,7 +78,8 @@ def _training_row(snapshot: RegistrySnapshot, example: dict[str, Any]) -> dict[s
         return row
 
 
-def resolve_dataset_release(snapshot: RegistrySnapshot, dataset_id: str) -> tuple[dict, dict[str, list[dict]]]:
+def resolve_dataset_release(snapshot: RegistrySnapshot, dataset_id: str, *,
+                            nlp_machine_checked: bool = False) -> tuple[dict, dict[str, list[dict]]]:
     """Resolve a release's ID membership to transient training rows in memory."""
     integrity = validate_registry(snapshot)
     if not integrity["valid"]: raise ValueError(f"Registry is invalid: {integrity['errors'][:3]}")
@@ -95,7 +97,9 @@ def resolve_dataset_release(snapshot: RegistrySnapshot, dataset_id: str) -> tupl
         if example_id in seen: raise ValueError(f"Duplicate release example: {example_id}")
         if example_id not in examples: raise ValueError(f"Missing registry example: {example_id}")
         seen.add(example_id)
-        splits[split].append(_training_row(snapshot, examples[example_id]))
+        splits[split].append(_training_row(
+            snapshot, examples[example_id],
+            allow_nlp_machine_checked=nlp_machine_checked and release.get("purpose") == "generic_core_nlp"))
     for name in splits: splits[name].sort(key=lambda row: row["example_id"])
     counts = {name: {"count": len(rows),
                      "legacy_compatibility_count": sum(bool(row.get("registry_legacy_compatibility")) for row in rows),
@@ -146,7 +150,8 @@ def write_dataset_reference(output: Path, registry_root: Path, dataset_id: str,
     return reference
 
 
-def load_dataset_reference(path: Path, manifest: dict[str, Any]) -> tuple[dict, dict[str, list[dict]]]:
+def load_dataset_reference(path: Path, manifest: dict[str, Any], *,
+                           nlp_machine_checked: bool = False) -> tuple[dict, dict[str, list[dict]]]:
     if manifest.get("artifact") != REFERENCE_ARTIFACT: raise ValueError("Not a registry dataset reference")
     registry_path = manifest.get("registry_path")
     if not isinstance(registry_path, str) or not registry_path: raise ValueError("Registry reference has no path")
@@ -155,7 +160,8 @@ def load_dataset_reference(path: Path, manifest: dict[str, Any]) -> tuple[dict, 
         repository_root = repository_root.parent
     registry_root = (repository_root / registry_path).resolve()
     if repository_root not in registry_root.parents: raise ValueError("Registry reference escapes the repository")
-    resolved_manifest, splits = resolve_dataset_release(load_registry(registry_root), manifest["dataset_id"])
+    resolved_manifest, splits = resolve_dataset_release(load_registry(registry_root), manifest["dataset_id"],
+                                                       nlp_machine_checked=nlp_machine_checked)
     if resolved_manifest["registry_manifest_hash"] != manifest.get("registry_manifest_hash"):
         raise ValueError("Registry dataset membership changed after reference creation")
     return {**resolved_manifest, "registry_path": registry_path}, splits

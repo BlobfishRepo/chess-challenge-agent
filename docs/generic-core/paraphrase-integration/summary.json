@@ -1,0 +1,51 @@
+{
+  "batch_id": "20b3ba277d05e51d31713abe0d2e4c9fcfdf19be73cb34853c66e83cca992663",
+  "source_sha256": "b4016220f2da07f75291425484b910be99ab3e63eaf02c0b41f55a6ede1b3f8e",
+  "submitted": 49,
+  "imported": 49,
+  "corrected": 11,
+  "rejected": 0,
+  "deferred": 0,
+  "defective_underlying_targets": [],
+  "active_evaluation_collections": [],
+  "input_limit": 256,
+  "max_input_native": 90,
+  "max_input_grammar_aware": 86,
+  "combined_before": {
+    "examples": 723,
+    "grammars": 365,
+    "roots": 359,
+    "compound_grammars": 58,
+    "compound_examples": 78,
+    "paraphrase_examples": 256,
+    "grammars_with_paraphrases": 96,
+    "forbid_examples": 355,
+    "forbid_grammars": 139
+  },
+  "combined_after": {
+    "examples": 772,
+    "grammars": 365,
+    "roots": 359,
+    "compound_grammars": 58,
+    "compound_examples": 94,
+    "paraphrase_examples": 305,
+    "grammars_with_paraphrases": 140,
+    "forbid_examples": 378,
+    "forbid_grammars": 139
+  },
+  "targeted_behavioral_assertions": [
+    "EX000753 second knight capture cannot also give check",
+    "EX000753 one knight capture fails mandatory completion",
+    "EX000716 final pawn move creates no pending objective",
+    "EX000716 next-SELF response f1e2",
+    "EX000716 next-SELF response b1c3",
+    "EX000718 neighbor source-board reconstruction False",
+    "EX000718 neighbor source-board reconstruction True",
+    "EX000718 SELF castle prohibited",
+    "EX000645 incomplete twenty-ply block need not finish",
+    "EX000645 completed twenty-ply block fails without SELF pawn move"
+  ],
+  "registry_integrity": true,
+  "regression_tests_passed": 37,
+  "regression_tests_failed": 0
+}

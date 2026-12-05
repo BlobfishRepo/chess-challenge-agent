@@ -11,7 +11,7 @@ from chess_app.nlp.contracts import GRAMMAR_VERSION, TranslationResult, text_has
 from .datasets import next_prefixed_id
 from .ids import ChallengeIdAllocator, challenge_id_parts
 from .storage import RegistryPaths, RegistrySnapshot, write_jsonl_atomic
-from .validation import validate_registry
+from .validation import is_wording_revision, validate_registry
 
 
 def _next_variant(snapshot: RegistrySnapshot) -> str: return next_prefixed_id(snapshot.text_variants, "text_variant_id", "TV")
@@ -90,8 +90,10 @@ def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
         prior = annotations.get(supersedes_annotation_id)
         if prior is None:
             raise ValueError(f"Unknown superseded annotation: {supersedes_annotation_id}")
-        if prior.get("challenge_id") != challenge_id or prior.get("text_variant_id") != text_variant_id:
-            raise ValueError("A revision must keep the same challenge and text variant")
+        if prior.get("challenge_id") != challenge_id or (
+                prior.get("text_variant_id") != text_variant_id
+                and not is_wording_revision(variants[text_variant_id], prior.get("text_variant_id"))):
+            raise ValueError("A revision must keep the same challenge and text variant or use its explicit wording revision")
         if prior.get("annotation_state") == "superseded":
             raise ValueError("Cannot revise an annotation that is already superseded")
         revision = int(prior.get("revision_number") or 1) + 1
@@ -138,13 +140,14 @@ def revise_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, annotati
                       assumptions: list[str] | None = None, provenance: str,
                       notes: str = "", annotator: str | None = None,
                       source_reference: dict[str, Any] | None = None,
-                      import_batch: str | None = None, persist: bool = True) -> dict:
+                      import_batch: str | None = None, persist: bool = True,
+                      text_variant_id: str | None = None) -> dict:
     """Append a revision while preserving the superseded annotation and examples."""
     prior = next((row for row in snapshot.annotations if row["annotation_id"] == annotation_id), None)
     if prior is None:
         raise ValueError(f"Unknown annotation: {annotation_id}")
     return add_annotation(
-        snapshot, paths, prior["challenge_id"], prior["text_variant_id"], grammar,
+        snapshot, paths, prior["challenge_id"], text_variant_id or prior["text_variant_id"], grammar,
         status=status, reason=reason, assumptions=assumptions, provenance=provenance,
         notes=notes,
         supersedes_annotation_id=annotation_id, annotator=annotator,

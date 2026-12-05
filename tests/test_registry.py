@@ -99,6 +99,29 @@ def test_annotation_revision_preserves_history_and_new_releases_use_active_examp
     assert validate_registry(load_registry(tmp_path))["valid"]
 
 
+def test_annotation_wording_revision_preserves_pinned_text(tmp_path):
+    from chess_app.nlp.contracts import text_hash
+    from chess_app.registry.releases import _training_row
+
+    snapshot = _snapshot()
+    old = dict(snapshot.text_variants[0])
+    pinned = _training_row(snapshot, snapshot.examples[0])
+    new = dict(old, text_variant_id="TV000005", text="Clarified wording",
+               text_sha256=text_hash("Clarified wording"), source_variant_id=old["text_variant_id"])
+    snapshot.text_variants.append(new)
+    with pytest.raises(ValueError, match="explicit wording revision"):
+        revise_annotation(snapshot, RegistryPaths(tmp_path), "AN000001", "CHALLENGE(ACHIEVE(CAPTURE(T)))",
+                          provenance="agent_annotation", text_variant_id=new["text_variant_id"], persist=False)
+    new["generation_method"] = "annotation_wording_revision"
+    revised = revise_annotation(snapshot, RegistryPaths(tmp_path), "AN000001",
+                                "CHALLENGE(ACHIEVE(CAPTURE(T)))", provenance="agent_annotation",
+                                text_variant_id=new["text_variant_id"], persist=False)
+    assert revised["supersedes_annotation_id"] == "AN000001"
+    assert snapshot.text_variants[0] == old
+    assert _training_row(snapshot, snapshot.examples[0]) == pinned
+    assert validate_registry(snapshot)["valid"]
+
+
 def test_revision_validation_rejects_broken_lineage():
     snapshot = _snapshot()
     snapshot.annotations[1].update(

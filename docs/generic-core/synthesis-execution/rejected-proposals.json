@@ -1,0 +1,187 @@
+[
+  {
+    "example_id": "det:5c5b3d87f65460ed8a36c1fc",
+    "text": "Complete these milestones in order on distinct plies: your opponent castles; then you move a knight; then your opponent moves a king. A later outstanding milestone cannot occur ahead of schedule.",
+    "text_sha256": "bbe4a1ad81c52a7a589d6e928a45d16fb9b7f87d1aef76a957d0a3c5bfa209d6",
+    "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))))",
+    "normalized_grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))))",
+    "grammar_sha256": "c1b38c88329434f78497ae2b1f3f9cc1ef3e72c95a5f9a242bc319f738d25371",
+    "generation_method": "synthetic_template",
+    "template_id": "special-then-typed-milestones",
+    "template_version": "generic-core-profiles-v1",
+    "profile_id": "special-then-typed-milestones",
+    "family": "ordered_milestone",
+    "parameters": {
+      "rule": "SEQUENCE",
+      "predicate": "your opponent castles",
+      "response": [
+        "you move a knight",
+        "your opponent moves a king"
+      ],
+      "plies": null
+    },
+    "scope": "PROFILE",
+    "source": null,
+    "parent_example_id": null,
+    "seed": 20261204,
+    "run_id": "generic-core-det-20261204-v1",
+    "generator_version": "generic-core-profiles-v1",
+    "authored_seed_local_ids": [
+      "B3",
+      "B15"
+    ],
+    "authored_seed_provenance": [
+      {
+        "local_id": "B3",
+        "root_id": "CH001101",
+        "challenge_id": "CH001101",
+        "annotation_id": "AN000811",
+        "example_id": "EX000813"
+      },
+      {
+        "local_id": "B15",
+        "root_id": "CH001113",
+        "challenge_id": "CH001113",
+        "annotation_id": "AN000851",
+        "example_id": "EX000853"
+      }
+    ],
+    "human_reviewed": false,
+    "review_status": "machine_checked",
+    "compound": false,
+    "native_tokens": 86,
+    "grammar_aware_tokens": 79,
+    "serialized_bytes": 143,
+    "reason": "no legal transition fixture for requested predicate/actor"
+  },
+  {
+    "example_id": "det:624fddceef33f02948dc64e1",
+    "text": "Complete these milestones in order on distinct plies: your opponent castles; then you move a knight; then your opponent moves a king. A later outstanding milestone cannot occur ahead of schedule. When you win, this must be true: at least one of your non-pawn pieces is attacked and defended.",
+    "text_sha256": "caada736cc995a49c6abc5c18f74217630520750bd59372975f99546b9bd0ec1",
+    "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))),AT_END(EXISTS(m,MANS(SELF,PIECE),AND(ATTACKED(m),DEFENDED(m)))))",
+    "normalized_grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))),AT_END(EXISTS(m,MANS(SELF,PIECE),AND(ATTACKED(m),DEFENDED(m)))))",
+    "grammar_sha256": "227fd8bdb7971172a876630259715226cd7cbf41fd30d96318cb5713f0b2141d",
+    "generation_method": "synthetic_template",
+    "template_id": "ordered-milestones-and-terminal-board",
+    "template_version": "generic-core-profiles-v1",
+    "profile_id": "ordered-milestones-and-terminal-board",
+    "family": "ordered_milestone",
+    "parameters": {
+      "components": [
+        {
+          "rule": "SEQUENCE",
+          "predicate": "your opponent castles",
+          "response": [
+            "you move a knight",
+            "your opponent moves a king"
+          ],
+          "plies": null
+        },
+        {
+          "rule": "AT_END",
+          "predicate": "at least one of your non-pawn pieces is attacked and defended",
+          "response": null,
+          "plies": null
+        }
+      ]
+    },
+    "scope": "PROFILE",
+    "source": null,
+    "parent_example_id": null,
+    "seed": 20261204,
+    "run_id": "generic-core-det-20261204-v1",
+    "generator_version": "generic-core-profiles-v1",
+    "authored_seed_local_ids": [
+      "B3",
+      "B15"
+    ],
+    "authored_seed_provenance": [
+      {
+        "local_id": "B3",
+        "root_id": "CH001101",
+        "challenge_id": "CH001101",
+        "annotation_id": "AN000811",
+        "example_id": "EX000813"
+      },
+      {
+        "local_id": "B15",
+        "root_id": "CH001113",
+        "challenge_id": "CH001113",
+        "annotation_id": "AN000851",
+        "example_id": "EX000853"
+      }
+    ],
+    "human_reviewed": false,
+    "review_status": "machine_checked",
+    "compound": true,
+    "native_tokens": 125,
+    "grammar_aware_tokens": 106,
+    "serialized_bytes": 207,
+    "reason": "no legal transition fixture for requested predicate/actor"
+  },
+  {
+    "example_id": "det:fd3542460d349dddf10903f6",
+    "text": "Complete these milestones in order on distinct plies: your opponent captures en passant; then you move a knight; then your opponent moves a pawn. A later outstanding milestone cannot occur ahead of schedule. When you win, this must be true: all of your minor pieces are defended (also true if there are none).",
+    "text_sha256": "8b3ab3838e140df64840dc16b44858465b66adba5e21548b155a87bd6cc7c8a8",
+    "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN))),AT_END(FORALL(m,MANS(SELF,MINOR),DEFENDED(m))))",
+    "normalized_grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN))),AT_END(FORALL(m,MANS(SELF,MINOR),DEFENDED(m))))",
+    "grammar_sha256": "fa1b2338a55a3cc67a54d45fbd66f5780a7e9ccedbc35c8e4706d136eede69b9",
+    "generation_method": "synthetic_template",
+    "template_id": "ordered-milestones-and-terminal-board",
+    "template_version": "generic-core-profiles-v1",
+    "profile_id": "ordered-milestones-and-terminal-board",
+    "family": "ordered_milestone",
+    "parameters": {
+      "components": [
+        {
+          "rule": "SEQUENCE",
+          "predicate": "your opponent captures en passant",
+          "response": [
+            "you move a knight",
+            "your opponent moves a pawn"
+          ],
+          "plies": null
+        },
+        {
+          "rule": "AT_END",
+          "predicate": "all of your minor pieces are defended (also true if there are none)",
+          "response": null,
+          "plies": null
+        }
+      ]
+    },
+    "scope": "PROFILE",
+    "source": null,
+    "parent_example_id": null,
+    "seed": 20261204,
+    "run_id": "generic-core-det-20261204-v1",
+    "generator_version": "generic-core-profiles-v1",
+    "authored_seed_local_ids": [
+      "B3",
+      "B15"
+    ],
+    "authored_seed_provenance": [
+      {
+        "local_id": "B3",
+        "root_id": "CH001101",
+        "challenge_id": "CH001101",
+        "annotation_id": "AN000811",
+        "example_id": "EX000813"
+      },
+      {
+        "local_id": "B15",
+        "root_id": "CH001113",
+        "challenge_id": "CH001113",
+        "annotation_id": "AN000851",
+        "example_id": "EX000853"
+      }
+    ],
+    "human_reviewed": false,
+    "review_status": "machine_checked",
+    "compound": true,
+    "native_tokens": 116,
+    "grammar_aware_tokens": 99,
+    "serialized_bytes": 194,
+    "reason": "no legal transition fixture for requested predicate/actor"
+  }
+]

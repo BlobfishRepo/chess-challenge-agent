@@ -13,6 +13,13 @@ from .ids import challenge_id_parts
 from .storage import RegistrySnapshot
 
 
+def is_wording_revision(variant: dict[str, Any], prior_variant_id: str | None) -> bool:
+    """An explicit wording revision preserves the original variant as its source."""
+    return (prior_variant_id is not None
+            and variant.get("generation_method") == "annotation_wording_revision"
+            and variant.get("source_variant_id") == prior_variant_id)
+
+
 def _duplicates(rows: list[dict], key: str) -> list[str]:
     counts = Counter(row.get(key) for row in rows)
     return sorted(str(value) for value, count in counts.items() if value is not None and count > 1)
@@ -77,7 +84,9 @@ def validate_registry(snapshot: RegistrySnapshot, repository_root: Path | None =
         if supersedes is not None:
             prior = annotations.get(supersedes)
             if prior is None: errors.append(f"{aid}: missing superseded annotation {supersedes}")
-            elif prior.get("challenge_id") != cid or prior.get("text_variant_id") != vid:
+            elif prior.get("challenge_id") != cid or (
+                    prior.get("text_variant_id") != vid
+                    and not is_wording_revision(variants.get(vid, {}), prior.get("text_variant_id"))):
                 errors.append(f"{aid}: superseded annotation belongs to another challenge or variant")
             elif prior.get("annotation_state") != "superseded":
                 errors.append(f"{aid}: prior annotation {supersedes} is not marked superseded")

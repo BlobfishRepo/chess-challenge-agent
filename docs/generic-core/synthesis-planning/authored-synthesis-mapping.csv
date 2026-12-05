@@ -1,0 +1,39 @@
+﻿local_id,challenge_id,classification,family,implementation,design
+A1,CH001083,parameters,required_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add EN_PASSANT event and controlled wording.
+A2,CH001084,extend,quantified_board + periodic_move,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Post-state EXISTS on both sides, global-ply modulo and required truth."
+A3,CH001085,extend,each_block_event + capture_piece,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Feed board-state predicate into blocks, compose with actor-specific queen-capture prohibition."
+A4,CH001086,parameters,event_count,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add exact-count threshold 5 and count mating checks.
+A5,CH001087,new,previous_origin_relation,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Compare prior SELF origin file, guard undefined prior and scope current non-pawn."
+A6,CH001088,new,previous_origin_relation,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Use rank comparison as a meaningful geometry contrast.
+A7,CH001089,unsuitable,weighted_terminal_material,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Runtime supports explicit sums, but both token budgets fail."
+A8,CH001090,unsuitable,weighted_terminal_material,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Same token limit for inverse comparison.
+A9,CH001091,extend,event_count + quantified_board,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Allow post-state predicates as historical counter operands.
+A10,CH001092,extend,required_event + end_turn_number,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Require special event on exact personal turn rather than winning that turn.
+A11,CH001093,existing,capture_group,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","SELF, MINOR, already directly represented."
+A12,CH001094,new,previous_category_periodic,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Previous SELF type grouping with even personal-turn gate.
+A13,CH001095,extend,periodic_move,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add required type polarity.
+A14,CH001096,extend,periodic_move,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add required group polarity and even personal-turn interval.
+A15,CH001097,parameters,event_count,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add EN_PASSANT and threshold 3.
+A16,CH001098,extend,required_event + composition,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Compose same-family opposite actors, require both events."
+B1,CH001099,extend,when_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add typed king response and nonmating trigger guard.
+B2,CH001100,extend,when_event + quantified_board,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Alternative uses attack trigger and safe destination, original is unsuitable within budget."
+B3,CH001101,extend,sequence_events,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Support four slots, double advances, castling side, en passant and promotion adapters."
+B4,CH001102,extend,within_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add OPP captured-type event and full-move wording.
+B5,CH001103,extend,when_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add actor-relative forward delta and piece group response.
+B6,CH001104,extend,within_after_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Add typed move trigger and response, with asymmetric actors."
+B7,CH001105,extend,quantified_board + end_turn_number,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Universal negated defense at exact personal-turn checkpoint.
+B8,CH001106,extend,quantified_board + end_turn_number,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Universal square-color predicate at a personal-turn checkpoint.
+B9,CH001107,extend,before_events,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Post-move zero material and same-ply capture guard for strict ordering.
+B10,CH001108,extend,capture_group + quantified_board,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Combine major capture with surviving opposing minor count.
+B11,CH001109,extend,before_events,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Expose typed captures as prerequisite and guarded event.
+B12,CH001110,extend,within_after_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Expose typed pawn captures for opposite actors.
+B13,CH001111,extend,within_after_event + quantified_board,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Expand type-dependent adjacency across four triggers; NLP-only contract needed.
+B14,CH001112,extend,when_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Expand response by captured type across four independent rules.
+B15,CH001113,extend,sequence_events,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Three origin-file milestones.
+C1,CH001114,new,previous_turn_rolling_window,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Adjacent personal turns and initialized-history guard.
+C2,CH001115,extend,each_block_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate","Disjunction of castling, en passant and promotion."
+C3,CH001116,extend,before_events + required_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Asymmetric actor race plus mandatory completion.
+C4,CH001117,extend,before_events + required_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Typed capture and opponent queen move with mandatory completion.
+C5,CH001118,new,color_relative_opening_occupancy,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Opening occupancy with paired king/queen squares and color parity.
+C6,CH001119,extend,within_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Color-relative destination rank with king type.
+C7,CH001120,extend,each_block_event,"chess_app/nlp/deterministic.py: render, parameters, filter_reason, generate",Add typed queen move trigger and six-ply blocks.

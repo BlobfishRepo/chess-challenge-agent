@@ -213,7 +213,7 @@ def test_training_refuses_seed_data_before_loading_optional_libraries(tmp_path):
     from chess_app.nlp.training import train
     prepare_dataset(seed_examples(), tmp_path / "dataset")
     with pytest.raises(ValueError, match="allow-seed-data"):
-        train(tmp_path / "dataset", tmp_path / "model")
+        train(tmp_path / "dataset", tmp_path / "model", registry_root=tmp_path / "isolated-registry")
     assert not (tmp_path / "model").exists()
 
 

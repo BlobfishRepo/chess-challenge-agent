@@ -9,6 +9,33 @@ from chess_app.registry.synthetic import ingest_synthetic_rows
 from tests.test_registry import _snapshot
 
 
+def test_generic_core_profile_evidence_and_identity():
+    from types import SimpleNamespace
+
+    from chess_app.nlp.deterministic import generate_generic_core
+    from chess_app.nlp.deterministic_profiles import grammar_identity
+    from chess_app.registry.storage import RegistrySnapshot
+
+    first = "CHALLENGE(ACHIEVE(EXISTS(m,MANS(SELF,QUEEN),AND(ATTACKED(m),DEFENDED(m)))))"
+    second = "CHALLENGE(ACHIEVE(EXISTS(q,MANS(SELF,QUEEN),AND(DEFENDED(q),ATTACKED(q)))))"
+    assert grammar_identity(first) == grammar_identity(second)
+
+    class FixtureTokenizer:
+        def encode(self, text):
+            return SimpleNamespace(ids=list(text.split()))
+
+    tokenizer = FixtureTokenizer()
+    snapshot = RegistrySnapshot()
+    options = dict(seed=20261204, run_id="profile-test", quotas={"triggered_deadline": (4, 2)})
+    a, rejected = generate_generic_core(snapshot, [], tokenizer, tokenizer, **options)
+    b, rejected_again = generate_generic_core(snapshot, [], tokenizer, tokenizer, **options)
+    assert (a, rejected) == (b, rejected_again)
+    assert len(a["examples"]) == 4
+    assert sum(row["compound"] for row in a["examples"]) == 2
+    assert all(row["behavioral_fixtures"] for row in a["examples"])
+    assert all(row["validation"]["profile_fixture_count"] for row in registry_rows(a))
+
+
 @pytest.mark.parametrize("family", FAMILIES)
 @pytest.mark.parametrize("scope", SCOPES)
 def test_families_validate_and_scope(family, scope):
