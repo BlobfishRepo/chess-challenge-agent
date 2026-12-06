@@ -6,6 +6,7 @@ from pathlib import Path
 import math
 
 from chess_app.nlp.contracts import GRAMMAR_VERSION, PIPELINE_VERSION, TranslationResult, parse_model_output
+from chess_app.nlp.io import read_json
 
 
 def parse_target_output(raw: str, representation: str = "grammar") -> TranslationResult:
@@ -16,9 +17,26 @@ def parse_target_output(raw: str, representation: str = "grammar") -> Translatio
             raise ValueError("Expected conservative IR")
         raw = "TRANSLATED " + grammar
     return parse_model_output(raw)
-from chess_app.nlp.io import read_json
-
 PROMPT_PREFIX = "Translate this chess restriction into grammar v1, or classify it as AMBIGUOUS or UNSUPPORTED: "
+
+
+def load_native_tokenizer(tokenizer_class, source, **options):
+    """Read legacy RoBERTa AddedToken objects without changing their IDs."""
+    token_map = Path(source) / "special_tokens_map.json"
+    config = Path(source) / "tokenizer_config.json"
+    if token_map.is_file() and config.is_file() and read_json(config).get("tokenizer_class") == "RobertaTokenizer":
+        from tokenizers import AddedToken
+
+        def convert(value):
+            if isinstance(value, dict):
+                fields = {key: item for key, item in value.items() if key not in {"__type", "special"}}
+                return AddedToken(**fields, special=True)
+            if isinstance(value, list):
+                return [convert(item) for item in value]
+            return value
+
+        options.update({name: convert(value) for name, value in read_json(token_map).items()})
+    return tokenizer_class.from_pretrained(str(source), **options)
 
 
 def ml_dependencies():
@@ -62,7 +80,7 @@ class Seq2SeqTranslator:
         if config.get("prompt_prefix") != PROMPT_PREFIX:
             raise ValueError("Checkpoint prompt format is incompatible")
         self.torch = torch
-        self.tokenizer = tokenizer_class.from_pretrained(str(checkpoint), local_files_only=True)
+        self.tokenizer = load_native_tokenizer(tokenizer_class, checkpoint, local_files_only=True)
         self.model = model_class.from_pretrained(str(checkpoint), local_files_only=True).to(device)
         self.model.eval()
         self.device = device
@@ -91,6 +109,7 @@ class Seq2SeqTranslator:
                 raise ConstrainedDecodingError(top["validation_error"], top["raw_generation"])
             return top["raw_generation"], top["finished"]
         tokens, _ = self._generate_greedy(text, use_constraint)
+        self._last_generated_tokens = len(tokens) - 1
         return self.tokenizer.decode(tokens, skip_special_tokens=True), self.tokenizer.eos_token_id in tokens[1:]
 
     def _encode(self, text):
@@ -195,7 +214,11 @@ class Seq2SeqTranslator:
             return {"raw_generation": error.prefix, "finished": False, "translation": None,
                     "validation_error": str(error), "decoding": "grammar_constrained",
                     "constraint_failure": True}
-        return self._inspect_output(raw, finished, use_constraint)
+        result = self._inspect_output(raw, finished, use_constraint)
+        count = getattr(self, "_last_generated_tokens", None)
+        if count is not None:
+            result.update(generated_tokens=count, truncated=not finished and count >= self.max_output_tokens)
+        return result
 
     def _inspect_output(self, raw, finished, use_constraint):
         result = {"raw_generation": raw, "finished": finished, "translation": None,

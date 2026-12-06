@@ -16,7 +16,8 @@ from chess_app.nlp.contracts import (GRAMMAR_VERSION, PIPELINE_VERSION, Translat
 from chess_app.nlp.dataset import load_prepared
 from chess_app.nlp.evaluation import evaluate_examples, summarize_details
 from chess_app.nlp.io import new_directory, write_json
-from chess_app.nlp.model import PROMPT_PREFIX, Seq2SeqTranslator, input_prompt, ml_dependencies, parse_target_output
+from chess_app.nlp.model import (PROMPT_PREFIX, Seq2SeqTranslator, input_prompt, load_native_tokenizer,
+                                ml_dependencies, parse_target_output)
 
 
 def git_provenance():
@@ -96,7 +97,9 @@ class _LiveTranslator(Seq2SeqTranslator):
         self.generations = {}
 
     def translate(self, text: str) -> TranslationResult:
+        started = perf_counter()
         diagnostic = self.inspect(text)
+        diagnostic["latency_seconds"] = perf_counter() - started
         self.generations[text] = diagnostic
         if diagnostic["validation_error"]:
             raise ValueError(diagnostic["validation_error"])
@@ -147,7 +150,7 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
               eval_every_epochs: int = 1, stop_on_perfect: bool = False,
               validation_mode: str = "generation", validation_membership=None,
               selection_policy="legacy", selection_dataset=None, constrained_validation=True,
-              progress_every: int = 25) -> dict:
+              progress_every: int = 25, save_evaluation_checkpoints: bool = False) -> dict:
     """No test rows enter this function. Save the best epoch by generated validation score."""
     if progress_every < 0:
         raise ValueError("Progress interval cannot be negative")
@@ -175,6 +178,8 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
         raise ValueError("Unknown validation decoding mode")
     for epoch in range(1, epochs + 1):
         epoch_started = perf_counter()
+        if str(device).startswith("cuda"):
+            torch.cuda.reset_peak_memory_stats(device)
         batch_count = math.ceil(len(train_data) / batch_size)
         if progress_every:
             print(f"epoch={epoch}/{epochs} phase=train batches={batch_count}", flush=True)
@@ -224,7 +229,13 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
             if best_score is None or score > best_score:
                 best_score, best_epoch = score, epoch
                 best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
+            if save_evaluation_checkpoints:
+                _save_checkpoint(output / f"checkpoint-{epoch:03d}", model, tokenizer, configuration, epoch, "evaluation")
         history.append({"epoch": epoch, "training_loss": sum(losses) / len(losses),
+                        "optimizer_updates": epoch * batch_count,
+                        "runtime_seconds": perf_counter() - epoch_started,
+                        "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(device)
+                        if str(device).startswith("cuda") else None,
                         "validation_loss": val_loss, "validation": metrics, "validation_by_dataset": by_dataset})
         diagnostic_key = "candidate_scoring" if validation_mode == "known-rules" else "raw_generations"
         write_json(output / f"epoch-{epoch:03d}.json", {"training": history[-1], "validation_report": report,
@@ -256,7 +267,8 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
           dataset_ids: list[str] | None = None, validation_dataset_ids: list[str] | None = None,
           registry_root: Path = Path("data/registry"), protected_holdouts=None,
           selection_policy="legacy", selection_dataset=None, unconstrained_validation=False,
-          progress_every: int = 25, target_representation="grammar") -> dict:
+          progress_every: int = 25, target_representation="grammar",
+          save_evaluation_checkpoints: bool = False) -> dict:
     if target_representation not in {"grammar", "conservative-ir"}:
         raise ValueError("Unknown target representation")
     if target_representation == "conservative-ir" and (not unconstrained_validation or tokenizer_mode != "native"):
@@ -317,12 +329,18 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
     git = git_provenance()
     new_directory(output)
     cache = output / "model-cache"
-    tokenizer = tokenizer_class.from_pretrained(model_name, revision=revision, cache_dir=str(cache), local_files_only=local_files_only)
+    tokenizer = load_native_tokenizer(tokenizer_class, model_name, revision=revision, cache_dir=str(cache),
+                                      local_files_only=local_files_only)
     model = model_class.from_pretrained(model_name, revision=revision, cache_dir=str(cache), local_files_only=local_files_only)
+    # This full-parameter AdamW loop has no mixed-precision optimizer or scaler.
+    # Safely promote an FP16/BF16 pretrained checkpoint before taking updates.
+    model = model.float()
     added_tokens = add_grammar_tokens(tokenizer) if tokenizer_mode == "grammar" else 0
     if added_tokens:
         resize_grammar_embeddings(model, len(tokenizer))
     configuration = {"pipeline_version": PIPELINE_VERSION, "grammar_version": GRAMMAR_VERSION,
+                     "model_family": model.config.model_type,
+                     "parameter_dtype": str(next(model.parameters()).dtype),
                      "model_name": model_name, "requested_revision": revision,
                      "resolved_revision": getattr(model.config, "_commit_hash", None),
                      "git": git, "tokenizer_class": type(tokenizer).__name__,
@@ -351,4 +369,5 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
                      max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens, configuration=configuration,
                      eval_every_epochs=eval_every_epochs, validation_membership=membership,
                      selection_policy=selection_policy, selection_dataset=selection_dataset,
-                     constrained_validation=not unconstrained_validation, progress_every=progress_every)
+                     constrained_validation=not unconstrained_validation, progress_every=progress_every,
+                     save_evaluation_checkpoints=save_evaluation_checkpoints)
