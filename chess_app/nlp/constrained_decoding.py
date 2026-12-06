@@ -9,6 +9,7 @@ final result.
 from __future__ import annotations
 
 from collections import OrderedDict
+from string import ascii_letters, digits
 from dataclasses import dataclass
 import re
 from typing import Iterable
@@ -39,6 +40,8 @@ _NUMBER = re.compile(r"[+-]?(?:\d+\.\d+|\d+)")
 _NUMBER_PREFIX = re.compile(r"[+-]?(?:\d+(?:\.\d*)?)?")
 _SQUARE = re.compile(r"[a-h][1-8]")
 _IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
+_IDENT_CONTINUATION = frozenset(ascii_letters + digits + "_")
+_BINDER_TAIL = re.compile(r"\b(?:EXISTS|FORALL)\s*\(\s*[A-Za-z_][A-Za-z_0-9]*$")
 _REJECTION_REASON = re.compile(r"^(?:AMBIGUOUS|UNSUPPORTED)(?:\s|$)")
 
 
@@ -61,10 +64,14 @@ class GrammarPrefixRecognizer:
         self.productions = self._build_productions()
         self._chart_cache: OrderedDict[tuple[str, ...], list[set[_State]]] = OrderedDict()
         self._status_cache: dict[str, tuple[bool, bool]] = {}
+        self._sealed_lex_cache: dict[str, tuple[str, ...]] = {}
+        self._scope_cache: dict[tuple[str, ...], tuple[bool, set[str]]] = {}
 
     def reset_caches(self) -> None:
         self._chart_cache.clear()
         self._status_cache.clear()
+        self._sealed_lex_cache.clear()
+        self._scope_cache.clear()
 
     @staticmethod
     def _build_productions() -> dict[str, list[tuple[str, ...]]]:
@@ -152,6 +159,26 @@ class GrammarPrefixRecognizer:
         return p
 
     def _lex(self, text: str) -> tuple[list[str], str | None, str | None]:
+        # Trie siblings usually differ only in the last lexeme. A separator
+        # seals everything before it, independently of subsequent characters.
+        split = max(text.rfind(char) for char in "(), \t\n\r") + 1
+        if split < 2:
+            return self._lex_uncached(text)
+        sealed = text[:split]
+        tokens = self._sealed_lex_cache.get(sealed)
+        if tokens is None:
+            scanned, partial, kind = self._lex_uncached(sealed)
+            if kind is not None or partial is not None:
+                return self._lex_uncached(text)
+            tokens = tuple(scanned)
+            if len(self._sealed_lex_cache) >= self._CHART_CACHE_LIMIT:
+                self._sealed_lex_cache.clear()
+            self._sealed_lex_cache[sealed] = tokens
+        suffix, partial, kind = self._lex_uncached(text[split:])
+        return [*tokens, *suffix], partial, kind
+
+    @staticmethod
+    def _lex_uncached(text: str) -> tuple[list[str], str | None, str | None]:
         tokens: list[str] = []
         position = 0
         while position < len(text):
@@ -211,6 +238,14 @@ class GrammarPrefixRecognizer:
             previous = token
         usable = {frame["binding"] for frame in stack if frame["binding"] and frame["argument"] >= 2}
         return True, usable
+
+    def _scoped_variables(self, tokens: list[str]) -> tuple[bool, set[str]]:
+        key = tuple(tokens)
+        if key not in self._scope_cache:
+            if len(self._scope_cache) >= self._CHART_CACHE_LIMIT:
+                self._scope_cache.clear()
+            self._scope_cache[key] = self._variable_context(tokens)
+        return self._scope_cache[key]
 
     def _closure(self, states: set[_State], chart: list[set[_State]], index: int) -> set[_State]:
         agenda = list(states)
@@ -272,7 +307,7 @@ class GrammarPrefixRecognizer:
             return False, False
         tokens, partial, partial_kind = self._lex(grammar)
         if partial_kind == "bad": return False, False
-        variables_valid, active_variables = self._variable_context(tokens)
+        variables_valid, active_variables = self._scoped_variables(tokens)
         if not variables_valid: return False, False
         chart = self._chart(tokens)
         states = chart[-1]
@@ -299,7 +334,7 @@ class GrammarPrefixRecognizer:
         # The final lexeme may already be a complete token with required
         # punctuation still to come.
         exact_chart = self._chart(tokens + [partial])
-        exact_variables_valid, _ = self._variable_context(tokens + [partial])
+        exact_variables_valid, _ = self._scoped_variables(tokens + [partial])
         return bool(exact_chart[-1]) and exact_variables_valid, False
 
     def status(self, text: str) -> tuple[bool, bool]:
@@ -333,6 +368,21 @@ class GrammarPrefixRecognizer:
         if not valid or not complete: raise ValueError("Constrained output is not a complete valid translation")
         result = parse_model_output(text)
         return result.grammar if result.status == "translated" else result.reason
+
+    def binder_extension_budget(self, prefix: str) -> int:
+        """Bytes available for pure identifier extensions of a partial binder."""
+        if not prefix.startswith("TRANSLATED") or not _BINDER_TAIL.search(prefix):
+            return 0
+        grammar = prefix[len("TRANSLATED"):].lstrip()
+        if not grammar.isascii():
+            return 0
+        tokens, partial, kind = self._lex(grammar)
+        if kind != "ident" or not _IDENT.fullmatch(partial) or not self._scoped_variables(tokens)[0]:
+            return 0
+        if not any(state.dot < len(state.rhs) and state.rhs[state.dot] == "#BIND"
+                   for state in self._chart(tokens)[-1]):
+            return 0
+        return max(0, self.max_grammar_bytes - sum(map(len, grammar.split())))
 
 
 class PrefixAllowedTokens:
@@ -407,14 +457,16 @@ class PrefixAllowedTokens:
         valid, complete = self.recognizer.status(prefix)
         if not valid: raise ConstrainedDecodingError("Tokenizer produced an invalid constrained prefix", prefix)
         allowed: list[int] = []
-        stack = [(self._trie, "")]
+        binder_budget = self.recognizer.binder_extension_budget(prefix)
+        stack = [(self._trie, "", bool(binder_budget))]
         while stack:
-            node, suffix = stack.pop()
+            node, suffix, pure_binder = stack.pop()
             if node.token_ids: allowed.extend(node.token_ids)
             for char, child in node.children.items():
                 candidate = suffix + char
-                if self.recognizer.status(prefix + candidate)[0]:
-                    stack.append((child, candidate))
+                extends_binder = pure_binder and char in _IDENT_CONTINUATION and len(candidate) <= binder_budget
+                if extends_binder or self.recognizer.status(prefix + candidate)[0]:
+                    stack.append((child, candidate, extends_binder))
         if complete: allowed.append(self.eos_token_id)
         if not allowed:
             raise ConstrainedDecodingError("No valid next tokenizer tokens for grammar prefix", prefix)
@@ -450,3 +502,31 @@ class GreedyGrammarLogitsMask:
         # Match the stock prefix processor's fallback when every allowed
         # logit is already -inf.
         return self.torch.where(masked.amax(dim=-1, keepdim=True).isneginf(), mask, masked)
+
+
+class BeamGrammarLogitsMask:
+    """Mask each current prefix independently, including reordered beam rows."""
+
+    def __init__(self, constraint, torch):
+        self.constraint = constraint
+        self.torch = torch
+
+    def __call__(self, input_ids, scores):
+        # One host transfer per step. Transformers may pass right-padded rows
+        # from its preallocated beam buffer.
+        prefixes = input_ids.tolist()
+        masked = self.torch.full_like(scores, float("-inf"))
+        for index, prefix in enumerate(prefixes):
+            if self.constraint.eos_token_id in prefix:
+                # A completed row has no valid semantic continuation. Keep
+                # its padding inert when a backend still presents that row.
+                allowed = [self.constraint.eos_token_id]
+            else:
+                try:
+                    allowed = self.constraint(0, prefix)
+                except ConstrainedDecodingError:
+                    # A dead branch must not abort other live branches.
+                    continue
+            indices = self.torch.as_tensor(allowed, dtype=self.torch.long, device=scores.device)
+            masked[index, indices] = scores[index, indices]
+        return masked

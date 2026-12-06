@@ -16,7 +16,7 @@ From the repository root in PowerShell:
 
 ```powershell
 $py = '.\.venv\Scripts\python.exe'
-$report = Get-Content -Raw 'docs/nlp/expanded-synthesis/finalization/summary.json' | ConvertFrom-Json
+$report = Get-Content -Raw 'artifacts/nlp/review-evidence/expanded-synthesis/finalization/summary.json' | ConvertFrom-Json
 $id = $report.dataset_id
 
 # Inspect the release, reproduce its split and validate composition and tokenization.

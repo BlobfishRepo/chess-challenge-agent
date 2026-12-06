@@ -15,6 +15,10 @@ from chess_app.nlp.templates import TemplateTranslator
 
 
 def _translator(args):
+    beam_width = getattr(args, "beam_width", 1)
+    candidate_count = getattr(args, "candidate_count", 1)
+    if args.backend != "seq2seq" and (beam_width != 1 or candidate_count != 1):
+        raise ValueError("Beam options require the seq2seq backend")
     if args.backend == "template":
         return TemplateTranslator()
     if args.backend == "openai":
@@ -30,7 +34,14 @@ def _translator(args):
         return KnownRuleTranslator(args.checkpoint, args.device, args.torch_threads)
     from chess_app.nlp.model import Seq2SeqTranslator
     return Seq2SeqTranslator(args.checkpoint, args.device, args.torch_threads,
-                             constrained_decoding=not getattr(args, "unconstrained_decoding", False))
+                             constrained_decoding=not getattr(args, "unconstrained_decoding", False),
+                             beam_width=beam_width, candidate_count=candidate_count)
+
+
+def _add_beam_options(parser):
+    parser.add_argument("--beam-width", type=int, default=1)
+    parser.add_argument("--candidate-count", type=int, default=1,
+                        help="Ranked hypotheses to retain, up to the beam width")
 
 
 def _add_backend(parser):
@@ -42,6 +53,7 @@ def _add_backend(parser):
     parser.add_argument("--torch-threads", type=int, default=1)
     parser.add_argument("--unconstrained-decoding", action="store_true",
                         help="Disable Grammar v1.1 token constraints and use baseline model generation")
+    _add_beam_options(parser)
 
 
 def _synthetic_rows(path: Path) -> list[dict]:
@@ -71,6 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     interactive.add_argument("--backend", choices=("seq2seq", "known-rules", "intent"), default="seq2seq")
     interactive.add_argument("--unconstrained-decoding", action="store_true",
                              help="Disable Grammar v1.1 token constraints and use baseline model generation")
+    _add_beam_options(interactive)
     evaluate = commands.add_parser("evaluate", help="Report status, syntax, and behavior metrics")
     evaluate.add_argument("--dataset", type=Path, help="A prepared dataset directory")
     evaluate.add_argument("--dataset-id", help="A published release ID or the evaluation-only core-nlp projection")
@@ -177,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.show_raw and args.backend == "template":
                 raise ValueError("--show-raw requires a model backend")
             translator = _translator(args)
-            report = translator.inspect(args.text) if args.show_raw else translator.translate(args.text).to_dict()
+            report = translator.inspect(args.text) if args.show_raw or args.candidate_count > 1 else translator.translate(args.text).to_dict()
             if args.output:
                 write_json(args.output, report)
         elif args.command == "interactive":
@@ -192,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
                 if not text.strip():
                     break
                 try:
-                    candidate = translator.inspect(text) if args.show_raw else translator.translate(text).to_dict()
+                    candidate = translator.inspect(text) if args.show_raw or args.candidate_count > 1 else translator.translate(text).to_dict()
                 except ValueError as error:
                     candidate = {"error": str(error)}
                 print(json.dumps(candidate, indent=2, ensure_ascii=False))
@@ -224,7 +237,12 @@ def main(argv: list[str] | None = None) -> int:
                 dataset_protocol = read_json(args.dataset / "manifest.json").get("protocol")
                 loader = load_wording_prepared if dataset_protocol == "known_meaning_wording_v1" else load_prepared
                 rows = loader(args.dataset)[1][args.split]
-            evaluation = evaluate_examples(rows, _translator(args))
+            translator = _translator(args)
+            if args.beam_width > 1:
+                from chess_app.nlp.beam_evaluation import evaluate_ranked
+                evaluation = evaluate_ranked(translator, rows, width=args.beam_width, count=args.candidate_count)
+            else:
+                evaluation = evaluate_examples(rows, translator)
             evaluation["split"] = "developer_seeds" if args.seeds else args.split
             evaluation["backend"] = args.backend
             evaluation["dataset"] = str(args.dataset) if args.dataset else None

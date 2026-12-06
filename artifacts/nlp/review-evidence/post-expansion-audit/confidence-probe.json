@@ -1,0 +1,162 @@
+[
+  {
+    "example_id": "EX000097",
+    "dimension": "logical connective or negation",
+    "text": "Pacifist challenge: you cannot check or capture.",
+    "reference_output": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))",
+    "stored_raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),NOT(CAPTURE(T))))))",
+    "reference_nll_per_token": 0.04905419796705246,
+    "reference_steps": 41,
+    "blocked_reference_steps": [],
+    "first_retokenized_divergence": {
+      "index": 31,
+      "reference_token": "CAP",
+      "retokenized_prediction_token": "NO",
+      "reference_allowed": true,
+      "reference_rank_among_allowed": 2,
+      "allowed_top_token": "NO",
+      "same_as_retokenized_prediction": true,
+      "top_minus_reference_logit": 1.3164269924163818
+    }
+  },
+  {
+    "example_id": "EX000154",
+    "dimension": "moving versus captured piece",
+    "text": "Only capture with pawns.",
+    "reference_output": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))",
+    "stored_raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+    "reference_nll_per_token": 0.4794439673423767,
+    "reference_steps": 47,
+    "blocked_reference_steps": [],
+    "first_retokenized_divergence": {
+      "index": 14,
+      "reference_token": "EQ",
+      "retokenized_prediction_token": "CAP",
+      "reference_allowed": true,
+      "reference_rank_among_allowed": 2,
+      "allowed_top_token": "CAP",
+      "same_as_retokenized_prediction": true,
+      "top_minus_reference_logit": 3.2483620643615723
+    }
+  },
+  {
+    "example_id": "EX000427",
+    "dimension": "actor",
+    "text": "A pawn of yours taking an enemy unit is a losing action.",
+    "reference_output": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+    "stored_raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))))",
+    "reference_nll_per_token": 0.07551057636737823,
+    "reference_steps": 46,
+    "blocked_reference_steps": [],
+    "first_retokenized_divergence": {
+      "index": 21,
+      "reference_token": "SEL",
+      "retokenized_prediction_token": "OP",
+      "reference_allowed": true,
+      "reference_rank_among_allowed": 2,
+      "allowed_top_token": "OP",
+      "same_as_retokenized_prediction": true,
+      "top_minus_reference_logit": 0.5757465362548828
+    }
+  },
+  {
+    "example_id": "EX000517",
+    "dimension": "history and parity",
+    "text": "On every second move, you must move the same piece, or pawn, you moved on the previous move.",
+    "reference_output": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))",
+    "stored_raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(RANK(FROM(T)),RANK(FROM(PREVIOUS_TURN(T,SELF)))))))",
+    "reference_nll_per_token": 0.18647833168506622,
+    "reference_steps": 93,
+    "blocked_reference_steps": [],
+    "first_retokenized_divergence": {
+      "index": 64,
+      "reference_token": "NE",
+      "retokenized_prediction_token": "EQ",
+      "reference_allowed": true,
+      "reference_rank_among_allowed": 2,
+      "allowed_top_token": "EQ",
+      "same_as_retokenized_prediction": true,
+      "top_minus_reference_logit": 3.704411506652832
+    }
+  },
+  {
+    "example_id": "EX000555",
+    "dimension": "file constant",
+    "text": "Your pieces cannot land on the a-file.",
+    "reference_output": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+    "stored_raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(FILE(TO(T)),C))))",
+    "reference_nll_per_token": 0.47923946380615234,
+    "reference_steps": 54,
+    "blocked_reference_steps": [],
+    "first_retokenized_divergence": {
+      "index": 24,
+      "reference_token": "IN",
+      "retokenized_prediction_token": "EQ",
+      "reference_allowed": true,
+      "reference_rank_among_allowed": 3,
+      "allowed_top_token": "EQ",
+      "same_as_retokenized_prediction": true,
+      "top_minus_reference_logit": 1.2601690292358398
+    }
+  },
+  {
+    "example_id": "EX000602",
+    "dimension": "quantified board condition",
+    "text": "Chess, but your pawns are not allowed to touch any of your opponent's pawns.",
+    "reference_output": "TRANSLATED\nCHALLENGE(FORBID(EXISTS(p,MANS(SELF,PAWN),EXISTS(o,MANS(OPP,PAWN),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1)))))",
+    "stored_raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EXISTS(m,MANS(OPP,PAWN),EQ(DISTANCE(SQUARE(m),SQUARE(m)),1)))))",
+    "reference_nll_per_token": 0.08076952397823334,
+    "reference_steps": 69,
+    "blocked_reference_steps": [],
+    "first_retokenized_divergence": {
+      "index": 12,
+      "reference_token": "E",
+      "retokenized_prediction_token": "AND",
+      "reference_allowed": true,
+      "reference_rank_among_allowed": 2,
+      "allowed_top_token": "AND",
+      "same_as_retokenized_prediction": true,
+      "top_minus_reference_logit": 0.14460128545761108
+    }
+  },
+  {
+    "example_id": "EX000661",
+    "dimension": "terminal rule and mover",
+    "text": "Checkmate with a knight move.",
+    "reference_output": "TRANSLATED\nCHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),CHECKMATE(T))))",
+    "stored_raw_prediction": "TRANSLATED CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+    "reference_nll_per_token": 0.03770056366920471,
+    "reference_steps": 49,
+    "blocked_reference_steps": [],
+    "first_retokenized_divergence": {
+      "index": 37,
+      "reference_token": "),",
+      "retokenized_prediction_token": ")",
+      "reference_allowed": true,
+      "reference_rank_among_allowed": 2,
+      "allowed_top_token": ")",
+      "same_as_retokenized_prediction": true,
+      "top_minus_reference_logit": 1.4735407829284668
+    }
+  },
+  {
+    "example_id": "EX000671",
+    "dimension": "top-level prerequisite",
+    "text": "You cannot castle until you've made a capture.",
+    "reference_output": "TRANSLATED\nCHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+    "stored_raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+    "reference_nll_per_token": 0.14612731337547302,
+    "reference_steps": 52,
+    "blocked_reference_steps": [],
+    "first_retokenized_divergence": {
+      "index": 8,
+      "reference_token": "B",
+      "retokenized_prediction_token": "FO",
+      "reference_allowed": true,
+      "reference_rank_among_allowed": 2,
+      "allowed_top_token": "FO",
+      "same_as_retokenized_prediction": true,
+      "top_minus_reference_logit": 0.3041362762451172
+    }
+  }
+]

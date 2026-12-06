@@ -1,5 +1,7 @@
 # NLP error analysis and next-stage audit
 
+[Prediction errors, complexity tables, and detailed planning notes](../../../artifacts/nlp/review-evidence/next-stage-audit/)
+
 ## Executive finding
 
 The selected FLAN-T5 Base/native checkpoint is syntactically reliable but not semantically reliable. Epoch 15 reproduces **27/67 (40.30%)** exact matches on Generic Core validation and **9/60 (15.00%)** on Core NLP validation; 125/127 outputs are executable. The dominant issue is not grammar production. It is binding familiar concepts to the correct actor, piece role, operator, constant, and clause structure.

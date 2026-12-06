@@ -20,8 +20,11 @@ def main() -> int:
     parser.add_argument("--text", required=True)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--limit", type=int, default=40)
+    parser.add_argument("--beam-width", type=int, default=1)
+    parser.add_argument("--candidate-count", type=int, default=1)
     args = parser.parse_args()
-    translator = Seq2SeqTranslator(args.checkpoint, args.device)
+    translator = Seq2SeqTranslator(args.checkpoint, args.device, beam_width=args.beam_width,
+                                   candidate_count=args.candidate_count)
     profiler = cProfile.Profile()
     profiler.enable()
     result = translator.inspect(args.text, constrained=True)

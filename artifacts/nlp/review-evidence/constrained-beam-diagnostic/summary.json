@@ -1,0 +1,912 @@
+{
+  "checkpoint": "runs\\expanded-synthesis-base-native-30ep-v1\\best",
+  "checkpoint_epoch": 20,
+  "length_penalty": 1.0,
+  "beam_early_stopping": false,
+  "tokenizer_sha256": "2432e8aa83414a69884a5cbd54a68f528c042d1f30780affbefcbb85091f022e",
+  "widths": {
+    "1": {
+      "core-nlp": {
+        "examples": 60,
+        "top1_exact": 11,
+        "oracle_exact": 11,
+        "top1_status_correct": 60,
+        "top1_syntax_valid": 60,
+        "top1_static_valid": 60,
+        "top1_executable": 60,
+        "top1_truncated": 0,
+        "top1_incomplete": 0,
+        "returned_candidates": 60,
+        "candidate_incomplete": 0,
+        "candidate_truncated": 0,
+        "duplicate_executable_candidates": 0,
+        "mean_distinct_executable": 1,
+        "latency_mean_seconds": 1.8644290249999054,
+        "latency_median_seconds": 1.1365621999975701,
+        "latency_p95_seconds": 3.504392500002723,
+        "summed_inference_seconds": 111.86574149999433,
+        "lexical_cache_timing_segments": {
+          "before_optimization": {
+            "measured": {
+              "examples": 60,
+              "latency_mean_seconds": 1.8644290249999054,
+              "latency_median_seconds": 1.1365621999975701,
+              "latency_p95_seconds": 3.504392500002723,
+              "summed_inference_seconds": 111.86574149999433
+            },
+            "same_input_width_one": {
+              "examples": 60,
+              "latency_mean_seconds": 1.8644290249999054,
+              "latency_median_seconds": 1.1365621999975701,
+              "latency_p95_seconds": 3.504392500002723,
+              "summed_inference_seconds": 111.86574149999433
+            }
+          }
+        },
+        "transitions": {
+          "no_reference": 49,
+          "preserved": 11
+        },
+        "mean_search_steps": 67.63333333333334,
+        "mean_distinct_normalized_structures": 1,
+        "top1_repeated_operands": 2,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 0,
+          "shorter": 0,
+          "equal": 0,
+          "longer": 0,
+          "mean_token_length_delta": null,
+          "mean_score_gap": null
+        },
+        "regressions_with_reference_retained": 0,
+        "parity": {
+          "token_ids": 60,
+          "raw_generation": 60,
+          "translation": 60,
+          "status": 60,
+          "syntax_valid": 60,
+          "static_valid": 60,
+          "canonical_match": 60,
+          "finished": 60,
+          "matches_stored_raw": 60,
+          "matches_stored_finished": 60
+        },
+        "legacy_mean_latency_seconds": 0.7988083999997495
+      },
+      "DS000009": {
+        "examples": 67,
+        "top1_exact": 24,
+        "oracle_exact": 24,
+        "top1_status_correct": 66,
+        "top1_syntax_valid": 66,
+        "top1_static_valid": 66,
+        "top1_executable": 66,
+        "top1_truncated": 1,
+        "top1_incomplete": 1,
+        "returned_candidates": 67,
+        "candidate_incomplete": 1,
+        "candidate_truncated": 1,
+        "duplicate_executable_candidates": 0,
+        "mean_distinct_executable": 0.9850746268656716,
+        "latency_mean_seconds": 1.083417883582047,
+        "latency_median_seconds": 0.5858246000025247,
+        "latency_p95_seconds": 2.8375176999979885,
+        "summed_inference_seconds": 72.58899819999715,
+        "lexical_cache_timing_segments": {
+          "before_optimization": {
+            "measured": {
+              "examples": 67,
+              "latency_mean_seconds": 1.083417883582047,
+              "latency_median_seconds": 0.5858246000025247,
+              "latency_p95_seconds": 2.8375176999979885,
+              "summed_inference_seconds": 72.58899819999715
+            },
+            "same_input_width_one": {
+              "examples": 67,
+              "latency_mean_seconds": 1.083417883582047,
+              "latency_median_seconds": 0.5858246000025247,
+              "latency_p95_seconds": 2.8375176999979885,
+              "summed_inference_seconds": 72.58899819999715
+            }
+          }
+        },
+        "transitions": {
+          "no_reference": 43,
+          "preserved": 24
+        },
+        "mean_search_steps": 54.71641791044776,
+        "mean_distinct_normalized_structures": 0.9850746268656716,
+        "top1_repeated_operands": 4,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 0,
+          "shorter": 0,
+          "equal": 0,
+          "longer": 0,
+          "mean_token_length_delta": null,
+          "mean_score_gap": null
+        },
+        "regressions_with_reference_retained": 0,
+        "parity": {
+          "token_ids": 67,
+          "raw_generation": 67,
+          "translation": 67,
+          "status": 67,
+          "syntax_valid": 67,
+          "static_valid": 67,
+          "canonical_match": 67,
+          "finished": 67,
+          "matches_stored_raw": 67,
+          "matches_stored_finished": 67
+        },
+        "legacy_mean_latency_seconds": 0.7731718731342677
+      },
+      "DS000010": {
+        "examples": 114,
+        "top1_exact": 103,
+        "oracle_exact": 103,
+        "top1_status_correct": 114,
+        "top1_syntax_valid": 114,
+        "top1_static_valid": 114,
+        "top1_executable": 114,
+        "top1_truncated": 0,
+        "top1_incomplete": 0,
+        "returned_candidates": 114,
+        "candidate_incomplete": 0,
+        "candidate_truncated": 0,
+        "duplicate_executable_candidates": 0,
+        "mean_distinct_executable": 1,
+        "latency_mean_seconds": 0.7038007833332238,
+        "latency_median_seconds": 0.4883606500006863,
+        "latency_p95_seconds": 1.6413215000029595,
+        "summed_inference_seconds": 80.23328929998752,
+        "lexical_cache_timing_segments": {
+          "before_optimization": {
+            "measured": {
+              "examples": 114,
+              "latency_mean_seconds": 0.7038007833332238,
+              "latency_median_seconds": 0.4883606500006863,
+              "latency_p95_seconds": 1.6413215000029595,
+              "summed_inference_seconds": 80.23328929998752
+            },
+            "same_input_width_one": {
+              "examples": 114,
+              "latency_mean_seconds": 0.7038007833332238,
+              "latency_median_seconds": 0.4883606500006863,
+              "latency_p95_seconds": 1.6413215000029595,
+              "summed_inference_seconds": 80.23328929998752
+            }
+          }
+        },
+        "transitions": {
+          "preserved": 103,
+          "no_reference": 11
+        },
+        "mean_search_steps": 45.85087719298246,
+        "mean_distinct_normalized_structures": 1,
+        "top1_repeated_operands": 0,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 0,
+          "shorter": 0,
+          "equal": 0,
+          "longer": 0,
+          "mean_token_length_delta": null,
+          "mean_score_gap": null
+        },
+        "regressions_with_reference_retained": 0,
+        "parity": {
+          "token_ids": 114,
+          "raw_generation": 114,
+          "translation": 114,
+          "status": 114,
+          "syntax_valid": 114,
+          "static_valid": 114,
+          "canonical_match": 114,
+          "finished": 114,
+          "matches_stored_raw": 114,
+          "matches_stored_finished": 114
+        },
+        "legacy_mean_latency_seconds": 0.5459355035088121
+      }
+    },
+    "3": {
+      "core-nlp": {
+        "examples": 60,
+        "top1_exact": 11,
+        "oracle_exact": 15,
+        "top1_status_correct": 60,
+        "top1_syntax_valid": 60,
+        "top1_static_valid": 60,
+        "top1_executable": 60,
+        "top1_truncated": 0,
+        "top1_incomplete": 0,
+        "returned_candidates": 180,
+        "candidate_incomplete": 0,
+        "candidate_truncated": 0,
+        "duplicate_executable_candidates": 3,
+        "mean_distinct_executable": 2.95,
+        "latency_mean_seconds": 7.703126450000249,
+        "latency_median_seconds": 5.429561700000704,
+        "latency_p95_seconds": 30.202802700001484,
+        "summed_inference_seconds": 462.1875870000149,
+        "lexical_cache_timing_segments": {
+          "before_optimization": {
+            "measured": {
+              "examples": 60,
+              "latency_mean_seconds": 7.703126450000249,
+              "latency_median_seconds": 5.429561700000704,
+              "latency_p95_seconds": 30.202802700001484,
+              "summed_inference_seconds": 462.1875870000149
+            },
+            "same_input_width_one": {
+              "examples": 60,
+              "latency_mean_seconds": 1.8644290249999054,
+              "latency_median_seconds": 1.1365621999975701,
+              "latency_p95_seconds": 3.504392500002723,
+              "summed_inference_seconds": 111.86574149999433
+            }
+          }
+        },
+        "transitions": {
+          "no_reference": 45,
+          "preserved": 11,
+          "lower_rank_recovery": 4
+        },
+        "mean_search_steps": 102.96666666666667,
+        "mean_distinct_normalized_structures": 2.9,
+        "top1_repeated_operands": 1,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 4,
+          "shorter": 0,
+          "equal": 2,
+          "longer": 2,
+          "mean_token_length_delta": 3,
+          "mean_score_gap": 0.036488204495981336
+        },
+        "regressions_with_reference_retained": 0
+      },
+      "DS000009": {
+        "examples": 67,
+        "top1_exact": 26,
+        "oracle_exact": 30,
+        "top1_status_correct": 67,
+        "top1_syntax_valid": 67,
+        "top1_static_valid": 67,
+        "top1_executable": 67,
+        "top1_truncated": 0,
+        "top1_incomplete": 0,
+        "returned_candidates": 201,
+        "candidate_incomplete": 0,
+        "candidate_truncated": 0,
+        "duplicate_executable_candidates": 8,
+        "mean_distinct_executable": 2.8805970149253732,
+        "latency_mean_seconds": 4.356662111940397,
+        "latency_median_seconds": 2.040338499999052,
+        "latency_p95_seconds": 18.142474799999036,
+        "summed_inference_seconds": 291.8963615000066,
+        "lexical_cache_timing_segments": {
+          "before_optimization": {
+            "measured": {
+              "examples": 67,
+              "latency_mean_seconds": 4.356662111940397,
+              "latency_median_seconds": 2.040338499999052,
+              "latency_p95_seconds": 18.142474799999036,
+              "summed_inference_seconds": 291.8963615000066
+            },
+            "same_input_width_one": {
+              "examples": 67,
+              "latency_mean_seconds": 1.083417883582047,
+              "latency_median_seconds": 0.5858246000025247,
+              "latency_p95_seconds": 2.8375176999979885,
+              "summed_inference_seconds": 72.58899819999715
+            }
+          }
+        },
+        "transitions": {
+          "top1_recovery": 2,
+          "no_reference": 37,
+          "preserved": 24,
+          "lower_rank_recovery": 4
+        },
+        "mean_search_steps": 74.40298507462687,
+        "mean_distinct_normalized_structures": 2.8059701492537314,
+        "top1_repeated_operands": 4,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 4,
+          "shorter": 2,
+          "equal": 0,
+          "longer": 2,
+          "mean_token_length_delta": 4,
+          "mean_score_gap": 0.05411952454596758
+        },
+        "regressions_with_reference_retained": 0
+      },
+      "DS000010": {
+        "examples": 114,
+        "top1_exact": 103,
+        "oracle_exact": 112,
+        "top1_status_correct": 114,
+        "top1_syntax_valid": 114,
+        "top1_static_valid": 114,
+        "top1_executable": 114,
+        "top1_truncated": 0,
+        "top1_incomplete": 0,
+        "returned_candidates": 342,
+        "candidate_incomplete": 0,
+        "candidate_truncated": 0,
+        "duplicate_executable_candidates": 36,
+        "mean_distinct_executable": 2.6842105263157894,
+        "latency_mean_seconds": 2.6725051587719353,
+        "latency_median_seconds": 1.35356259999935,
+        "latency_p95_seconds": 8.691044400002284,
+        "summed_inference_seconds": 304.6655881000006,
+        "lexical_cache_timing_segments": {
+          "before_optimization": {
+            "measured": {
+              "examples": 114,
+              "latency_mean_seconds": 2.6725051587719353,
+              "latency_median_seconds": 1.35356259999935,
+              "latency_p95_seconds": 8.691044400002284,
+              "summed_inference_seconds": 304.6655881000006
+            },
+            "same_input_width_one": {
+              "examples": 114,
+              "latency_mean_seconds": 0.7038007833332238,
+              "latency_median_seconds": 0.4883606500006863,
+              "latency_p95_seconds": 1.6413215000029595,
+              "summed_inference_seconds": 80.23328929998752
+            }
+          }
+        },
+        "transitions": {
+          "preserved": 103,
+          "lower_rank_recovery": 9,
+          "no_reference": 2
+        },
+        "mean_search_steps": 61.78947368421053,
+        "mean_distinct_normalized_structures": 2.3596491228070176,
+        "top1_repeated_operands": 0,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 9,
+          "shorter": 0,
+          "equal": 1,
+          "longer": 8,
+          "mean_token_length_delta": 1.7777777777777777,
+          "mean_score_gap": 0.013412815415196948
+        },
+        "regressions_with_reference_retained": 0
+      }
+    },
+    "5": {
+      "core-nlp": {
+        "examples": 60,
+        "top1_exact": 11,
+        "oracle_exact": 15,
+        "top1_status_correct": 60,
+        "top1_syntax_valid": 60,
+        "top1_static_valid": 60,
+        "top1_executable": 60,
+        "top1_truncated": 0,
+        "top1_incomplete": 0,
+        "returned_candidates": 300,
+        "candidate_incomplete": 4,
+        "candidate_truncated": 4,
+        "duplicate_executable_candidates": 4,
+        "mean_distinct_executable": 4.866666666666666,
+        "latency_mean_seconds": 11.558887473333561,
+        "latency_median_seconds": 8.201802050001788,
+        "latency_p95_seconds": 32.12091789999977,
+        "summed_inference_seconds": 693.5332484000137,
+        "lexical_cache_timing_segments": {
+          "before_optimization": {
+            "measured": {
+              "examples": 13,
+              "latency_mean_seconds": 20.92343009230759,
+              "latency_median_seconds": 14.71798630000194,
+              "latency_p95_seconds": 63.53095830000166,
+              "summed_inference_seconds": 272.0045911999987
+            },
+            "same_input_width_one": {
+              "examples": 13,
+              "latency_mean_seconds": 1.8641972384614816,
+              "latency_median_seconds": 1.9614044000009017,
+              "latency_p95_seconds": 3.320741999999882,
+              "summed_inference_seconds": 24.23456409999926
+            },
+            "same_input_width_three": {
+              "examples": 13,
+              "latency_mean_seconds": 8.804088046153852,
+              "latency_median_seconds": 7.65082110000003,
+              "latency_p95_seconds": 32.53349689999959,
+              "summed_inference_seconds": 114.45314460000009
+            }
+          },
+          "enabled": {
+            "measured": {
+              "examples": 47,
+              "latency_mean_seconds": 8.968694834042873,
+              "latency_median_seconds": 5.423432100000355,
+              "latency_p95_seconds": 31.314750199999253,
+              "summed_inference_seconds": 421.528657200015
+            },
+            "same_input_width_one": {
+              "examples": 47,
+              "latency_mean_seconds": 1.8644931361701078,
+              "latency_median_seconds": 1.0180078000012145,
+              "latency_p95_seconds": 7.857595199999196,
+              "summed_inference_seconds": 87.63117739999507
+            },
+            "same_input_width_three": {
+              "examples": 47,
+              "latency_mean_seconds": 7.398605157447124,
+              "latency_median_seconds": 4.988183199999185,
+              "latency_p95_seconds": 30.202802700001484,
+              "summed_inference_seconds": 347.7344424000148
+            }
+          }
+        },
+        "transitions": {
+          "no_reference": 45,
+          "preserved": 11,
+          "lower_rank_recovery": 4
+        },
+        "mean_search_steps": 133.88333333333333,
+        "mean_distinct_normalized_structures": 4.75,
+        "top1_repeated_operands": 1,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 4,
+          "shorter": 0,
+          "equal": 2,
+          "longer": 2,
+          "mean_token_length_delta": 3,
+          "mean_score_gap": 0.03648818517103791
+        },
+        "regressions_with_reference_retained": 0
+      },
+      "DS000009": {
+        "examples": 67,
+        "top1_exact": 26,
+        "oracle_exact": 31,
+        "top1_status_correct": 67,
+        "top1_syntax_valid": 67,
+        "top1_static_valid": 67,
+        "top1_executable": 67,
+        "top1_truncated": 0,
+        "top1_incomplete": 0,
+        "returned_candidates": 335,
+        "candidate_incomplete": 0,
+        "candidate_truncated": 0,
+        "duplicate_executable_candidates": 9,
+        "mean_distinct_executable": 4.865671641791045,
+        "latency_mean_seconds": 5.893228753731276,
+        "latency_median_seconds": 3.144180999999662,
+        "latency_p95_seconds": 23.44520199999897,
+        "summed_inference_seconds": 394.8463264999955,
+        "lexical_cache_timing_segments": {
+          "enabled": {
+            "measured": {
+              "examples": 67,
+              "latency_mean_seconds": 5.893228753731276,
+              "latency_median_seconds": 3.144180999999662,
+              "latency_p95_seconds": 23.44520199999897,
+              "summed_inference_seconds": 394.8463264999955
+            },
+            "same_input_width_one": {
+              "examples": 67,
+              "latency_mean_seconds": 1.083417883582047,
+              "latency_median_seconds": 0.5858246000025247,
+              "latency_p95_seconds": 2.8375176999979885,
+              "summed_inference_seconds": 72.58899819999715
+            },
+            "same_input_width_three": {
+              "examples": 67,
+              "latency_mean_seconds": 4.356662111940397,
+              "latency_median_seconds": 2.040338499999052,
+              "latency_p95_seconds": 18.142474799999036,
+              "summed_inference_seconds": 291.8963615000066
+            }
+          }
+        },
+        "transitions": {
+          "top1_recovery": 2,
+          "no_reference": 36,
+          "preserved": 24,
+          "lower_rank_recovery": 5
+        },
+        "mean_search_steps": 95.23880597014926,
+        "mean_distinct_normalized_structures": 4.567164179104478,
+        "top1_repeated_operands": 4,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 5,
+          "shorter": 2,
+          "equal": 0,
+          "longer": 3,
+          "mean_token_length_delta": 4.8,
+          "mean_score_gap": 0.05102919721975922
+        },
+        "regressions_with_reference_retained": 0
+      },
+      "DS000010": {
+        "examples": 114,
+        "top1_exact": 103,
+        "oracle_exact": 113,
+        "top1_status_correct": 114,
+        "top1_syntax_valid": 114,
+        "top1_static_valid": 114,
+        "top1_executable": 114,
+        "top1_truncated": 0,
+        "top1_incomplete": 0,
+        "returned_candidates": 570,
+        "candidate_incomplete": 0,
+        "candidate_truncated": 0,
+        "duplicate_executable_candidates": 51,
+        "mean_distinct_executable": 4.552631578947368,
+        "latency_mean_seconds": 4.314624385964827,
+        "latency_median_seconds": 3.735718949996226,
+        "latency_p95_seconds": 12.181236300006276,
+        "summed_inference_seconds": 491.8671799999902,
+        "lexical_cache_timing_segments": {
+          "enabled": {
+            "measured": {
+              "examples": 114,
+              "latency_mean_seconds": 4.314624385964827,
+              "latency_median_seconds": 3.735718949996226,
+              "latency_p95_seconds": 12.181236300006276,
+              "summed_inference_seconds": 491.8671799999902
+            },
+            "same_input_width_one": {
+              "examples": 114,
+              "latency_mean_seconds": 0.7038007833332238,
+              "latency_median_seconds": 0.4883606500006863,
+              "latency_p95_seconds": 1.6413215000029595,
+              "summed_inference_seconds": 80.23328929998752
+            },
+            "same_input_width_three": {
+              "examples": 114,
+              "latency_mean_seconds": 2.6725051587719353,
+              "latency_median_seconds": 1.35356259999935,
+              "latency_p95_seconds": 8.691044400002284,
+              "summed_inference_seconds": 304.6655881000006
+            }
+          }
+        },
+        "transitions": {
+          "preserved": 103,
+          "lower_rank_recovery": 10,
+          "no_reference": 1
+        },
+        "mean_search_steps": 72.10526315789474,
+        "mean_distinct_normalized_structures": 3.763157894736842,
+        "top1_repeated_operands": 0,
+        "lower_rank_correct_lengths_vs_top1": {
+          "count": 10,
+          "shorter": 0,
+          "equal": 2,
+          "longer": 8,
+          "mean_token_length_delta": 1.6,
+          "mean_score_gap": 0.01409206697717309
+        },
+        "regressions_with_reference_retained": 0
+      }
+    }
+  },
+  "confidence_recovery": {
+    "EX000517": {
+      "1": null,
+      "3": null,
+      "5": null
+    },
+    "EX000555": {
+      "1": null,
+      "3": null,
+      "5": null
+    },
+    "EX000602": {
+      "1": null,
+      "3": null,
+      "5": null
+    },
+    "EX000661": {
+      "1": null,
+      "3": 2,
+      "5": 2
+    },
+    "EX000671": {
+      "1": null,
+      "3": null,
+      "5": null
+    },
+    "EX000097": {
+      "1": null,
+      "3": 1,
+      "5": 1
+    },
+    "EX000154": {
+      "1": null,
+      "3": null,
+      "5": null
+    },
+    "EX000427": {
+      "1": null,
+      "3": null,
+      "5": null
+    }
+  },
+  "core_error_recovery": {
+    "1": {
+      "actor or ownership": {
+        "baseline_errors": 28,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "normalized structural equivalence": {
+        "baseline_errors": 1,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "reference compound": {
+        "baseline_errors": 6,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "same inventory, different structure": {
+        "baseline_errors": 1,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "geometry": {
+        "baseline_errors": 21,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "history": {
+        "baseline_errors": 11,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "larger AST (possible addition)": {
+        "baseline_errors": 18,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "logic or negation": {
+        "baseline_errors": 24,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "piece-role expression": {
+        "baseline_errors": 21,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "piece type or group": {
+        "baseline_errors": 20,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "smaller AST (possible omission)": {
+        "baseline_errors": 19,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "square, file, rank or color literal": {
+        "baseline_errors": 8,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "event or board predicate": {
+        "baseline_errors": 15,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "numeric comparisons or arithmetic": {
+        "baseline_errors": 24,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "numerical constants": {
+        "baseline_errors": 25,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "quantifiers": {
+        "baseline_errors": 15,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "top-level rule": {
+        "baseline_errors": 13,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "temporal": {
+        "baseline_errors": 6,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      }
+    },
+    "3": {
+      "actor or ownership": {
+        "baseline_errors": 28,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "normalized structural equivalence": {
+        "baseline_errors": 1,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "reference compound": {
+        "baseline_errors": 6,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "same inventory, different structure": {
+        "baseline_errors": 1,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "geometry": {
+        "baseline_errors": 21,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "history": {
+        "baseline_errors": 11,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "larger AST (possible addition)": {
+        "baseline_errors": 18,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "logic or negation": {
+        "baseline_errors": 24,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "piece-role expression": {
+        "baseline_errors": 21,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "piece type or group": {
+        "baseline_errors": 20,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "smaller AST (possible omission)": {
+        "baseline_errors": 19,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "square, file, rank or color literal": {
+        "baseline_errors": 8,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "event or board predicate": {
+        "baseline_errors": 15,
+        "oracle_recovered": 2,
+        "top1_recovered": 0
+      },
+      "numeric comparisons or arithmetic": {
+        "baseline_errors": 24,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "numerical constants": {
+        "baseline_errors": 25,
+        "oracle_recovered": 2,
+        "top1_recovered": 0
+      },
+      "quantifiers": {
+        "baseline_errors": 15,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "top-level rule": {
+        "baseline_errors": 13,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "temporal": {
+        "baseline_errors": 6,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      }
+    },
+    "5": {
+      "actor or ownership": {
+        "baseline_errors": 28,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "normalized structural equivalence": {
+        "baseline_errors": 1,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "reference compound": {
+        "baseline_errors": 6,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "same inventory, different structure": {
+        "baseline_errors": 1,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "geometry": {
+        "baseline_errors": 21,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "history": {
+        "baseline_errors": 11,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "larger AST (possible addition)": {
+        "baseline_errors": 18,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "logic or negation": {
+        "baseline_errors": 24,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "piece-role expression": {
+        "baseline_errors": 21,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "piece type or group": {
+        "baseline_errors": 20,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "smaller AST (possible omission)": {
+        "baseline_errors": 19,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "square, file, rank or color literal": {
+        "baseline_errors": 8,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "event or board predicate": {
+        "baseline_errors": 15,
+        "oracle_recovered": 2,
+        "top1_recovered": 0
+      },
+      "numeric comparisons or arithmetic": {
+        "baseline_errors": 24,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "numerical constants": {
+        "baseline_errors": 25,
+        "oracle_recovered": 2,
+        "top1_recovered": 0
+      },
+      "quantifiers": {
+        "baseline_errors": 15,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "top-level rule": {
+        "baseline_errors": 13,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      },
+      "temporal": {
+        "baseline_errors": 6,
+        "oracle_recovered": 0,
+        "top1_recovered": 0
+      }
+    }
+  }
+}

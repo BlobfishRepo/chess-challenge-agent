@@ -1,0 +1,572 @@
+{
+  "summary": {
+    "baseline": {
+      "changed while incorrect": 6,
+      "same incorrect": 1,
+      "became incorrect": 1,
+      "remained correct": 2,
+      "became correct": 2
+    },
+    "expanded": {
+      "same incorrect": 1,
+      "changed while incorrect": 4,
+      "remained correct": 3,
+      "became correct": 2,
+      "became incorrect": 2
+    }
+  },
+  "results": [
+    {
+      "model": "baseline",
+      "example_id": "EX000097",
+      "dataset": "DS000009",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(CHECKMATE(T)))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(CHECKMATE(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000154",
+      "dataset": "DS000009",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000353",
+      "dataset": "DS000009",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "same incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000427",
+      "dataset": "DS000009",
+      "original_exact": true,
+      "rewrite_exact": false,
+      "transition": "became incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000555",
+      "dataset": "core-nlp",
+      "original_exact": true,
+      "rewrite_exact": true,
+      "transition": "remained correct",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000602",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EXISTS(m,MANS(OPP,PAWN),OR(EQ(FILE(SQUARE(m)),A),EQ(FILE(SQUARE(m)),B),EQ(FILE(SQUARE(m)),G),EQ(FILE(SQUARE(m)),H),LT(RANK(SQUARE(m)),3),GT(RANK(SQUARE(m)),6)))),EQ(RANK(SQUARE(MAN(T))),6)))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EXISTS(m,MANS(OPP,PAWN),OR(EQ(FILE(SQUARE(m)),A),EQ(FILE(SQUARE(m)),B),EQ(FILE(SQUARE(m)),G),EQ(FILE(SQUARE(m)),H),LT(RANK(SQUARE(m)),3),GT(RANK(SQUARE(m)),6)))),EQ(RANK(SQUARE(MAN(T))),6)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000638",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": true,
+      "transition": "became correct",
+      "original_prediction": "CHALLENGE(WITHIN(5,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "raw_generation": "TRANSLATED CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000640",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(AT_END(EQ(COUNT_MANS(SELF,PAWN),0)))",
+      "raw_generation": "TRANSLATED CHALLENGE(AT_END(GT(SUB(COUNT_MANS(SELF,PAWN),0),COUNT_MANS(OPP,PAWN))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(GT(SUB(COUNT_MANS(SELF,PAWN),0),COUNT_MANS(OPP,PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000643",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))))",
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK)))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000646",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": true,
+      "transition": "became correct",
+      "original_prediction": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))",
+      "raw_generation": "TRANSLATED CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000661",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),NOT(EQ(TYPE(MAN(T)),KNIGHT)))))",
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),AND(EQ(ACTOR(T),SELF),CHECK(T)))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),AND(EQ(ACTOR(T),SELF),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "baseline",
+      "example_id": "EX000671",
+      "dataset": "core-nlp",
+      "original_exact": true,
+      "rewrite_exact": true,
+      "transition": "remained correct",
+      "original_prediction": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "raw_generation": "TRANSLATED CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000097",
+      "dataset": "DS000009",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "same incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),NOT(CAPTURE(T))))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),NOT(CAPTURE(T))))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),NOT(CAPTURE(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000154",
+      "dataset": "DS000009",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(TYPE(MAN(T)),KNIGHT)))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(TYPE(MAN(T)),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000353",
+      "dataset": "DS000009",
+      "original_exact": true,
+      "rewrite_exact": true,
+      "transition": "remained correct",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000427",
+      "dataset": "DS000009",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T)))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN)))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000555",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": true,
+      "transition": "became correct",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(FILE(TO(T)),C))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000602",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EXISTS(m,MANS(OPP,PAWN),EQ(DISTANCE(SQUARE(m),SQUARE(m)),1)))))",
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(TO(T)),6))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),GTE(RANK(FROM(T)),3),LTE(RANK(TO(T)),6))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000638",
+      "dataset": "core-nlp",
+      "original_exact": true,
+      "rewrite_exact": true,
+      "transition": "remained correct",
+      "original_prediction": "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "raw_generation": "TRANSLATED CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000640",
+      "dataset": "core-nlp",
+      "original_exact": true,
+      "rewrite_exact": false,
+      "transition": "became incorrect",
+      "original_prediction": "CHALLENGE(AT_END(GTE(COUNT_MANS(SELF,PAWN),1)))",
+      "raw_generation": "TRANSLATED CHALLENGE(AT_END(GT(SUB(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)),1)))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(GT(SUB(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)),1)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000643",
+      "dataset": "core-nlp",
+      "original_exact": true,
+      "rewrite_exact": false,
+      "transition": "became incorrect",
+      "original_prediction": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))))",
+      "raw_generation": "TRANSLATED CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000646",
+      "dataset": "core-nlp",
+      "original_exact": true,
+      "rewrite_exact": true,
+      "transition": "remained correct",
+      "original_prediction": "CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))",
+      "raw_generation": "TRANSLATED CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000661",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": false,
+      "transition": "changed while incorrect",
+      "original_prediction": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+      "raw_generation": "TRANSLATED CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    },
+    {
+      "model": "expanded",
+      "example_id": "EX000671",
+      "dataset": "core-nlp",
+      "original_exact": false,
+      "rewrite_exact": true,
+      "transition": "became correct",
+      "original_prediction": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "raw_generation": "TRANSLATED CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "grammar_constrained",
+      "constraint_failure": false
+    }
+  ]
+}

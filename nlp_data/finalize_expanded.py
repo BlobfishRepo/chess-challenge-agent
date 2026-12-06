@@ -27,8 +27,8 @@ from chess_app.registry.validation import validate_registry
 from nlp_data.publish_generic_core import append_release, read
 from nlp_data.review_expanded_run import write
 
-SOURCE = Path("docs/nlp/expanded-synthesis/full-run")
-OUTPUT = Path("docs/nlp/expanded-synthesis/finalization")
+SOURCE = Path("artifacts/nlp/review-evidence/expanded-synthesis/full-run")
+OUTPUT = Path("artifacts/nlp/review-evidence/expanded-synthesis/finalization")
 INBOX = Path("data_collection/inbox/expanded_paraphrases.json")
 REGISTRY = Path("data/registry")
 TOKENIZER = Path("runs/generic-core-base-native-30ep-20261205/best/tokenizer.json")

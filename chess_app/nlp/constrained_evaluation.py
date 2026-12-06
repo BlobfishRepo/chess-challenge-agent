@@ -10,7 +10,7 @@ from typing import Any, Iterable
 from chess_app.grammar import challenge_text, parse_challenge, validate_challenge
 from chess_app.nlp.contracts import TranslationResult
 
-_TRANSLATED = re.compile(r"\s*TRANSLATED\s+(.+?)\s*", re.DOTALL)
+_TRANSLATED = re.compile(r"\s*TRANSLATED(?:\s+|(?=CHALLENGE\s*\())(.+?)\s*", re.DOTALL)
 
 
 def _assess(raw: str, expected: str) -> dict[str, Any]:

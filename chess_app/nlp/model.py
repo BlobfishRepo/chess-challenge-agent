@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import math
 
 from chess_app.nlp.contracts import GRAMMAR_VERSION, PIPELINE_VERSION, TranslationResult, parse_model_output
 from chess_app.nlp.io import read_json
@@ -25,9 +26,17 @@ def input_prompt(text: str) -> str:
     return PROMPT_PREFIX + text.strip()
 
 
+def validate_beam_options(beam_width: int, candidate_count: int, constrained: bool) -> None:
+    if beam_width < 1 or not 1 <= candidate_count <= beam_width:
+        raise ValueError("Require 1 <= candidate count <= beam width")
+    if beam_width > 1 and not constrained:
+        raise ValueError("Beam generation requires constrained decoding")
+
+
 class Seq2SeqTranslator:
     def __init__(self, checkpoint: Path, device: str = "cpu", torch_threads: int = 1,
-                 constrained_decoding: bool = True):
+                 constrained_decoding: bool = True, *, beam_width: int = 1, candidate_count: int = 1):
+        validate_beam_options(beam_width, candidate_count, constrained_decoding)
         if torch_threads < 1:
             raise ValueError("torch_threads must be positive")
         torch, model_class, tokenizer_class = ml_dependencies()
@@ -45,6 +54,8 @@ class Seq2SeqTranslator:
         self.max_input_tokens = config["max_input_tokens"]
         self.max_output_tokens = config["max_output_tokens"]
         self.constrained_decoding = constrained_decoding
+        self.beam_width = beam_width
+        self.candidate_count = candidate_count
         self._prefix_constraint = None
 
     def _constraint(self):
@@ -56,12 +67,25 @@ class Seq2SeqTranslator:
     def generate_text(self, text: str, *, constrained: bool | None = None) -> tuple[str, bool]:
         """Return actual model text and completion state, including invalid output."""
         use_constraint = getattr(self, "constrained_decoding", True) if constrained is None else constrained
+        if getattr(self, "beam_width", 1) > 1:
+            top = self.inspect_candidates(text, constrained=use_constraint)[0]
+            if top["constraint_failure"]:
+                from chess_app.nlp.constrained_decoding import ConstrainedDecodingError
+                raise ConstrainedDecodingError(top["validation_error"], top["raw_generation"])
+            return top["raw_generation"], top["finished"]
+        tokens, _ = self._generate_greedy(text, use_constraint)
+        return self.tokenizer.decode(tokens, skip_special_tokens=True), self.tokenizer.eos_token_id in tokens[1:]
+
+    def _encode(self, text):
         encoded = self.tokenizer(input_prompt(text), return_tensors="pt", truncation=False)
         if encoded["input_ids"].shape[-1] > self.max_input_tokens:
             raise ValueError("Input exceeds checkpoint token limit; no text was truncated")
-        encoded = {key: value.to(self.device) for key, value in encoded.items()}
+        return {key: value.to(self.device) for key, value in encoded.items()}
+
+    def _generate_greedy(self, text, constrained, *, scored=False):
+        encoded = self._encode(text)
         generation = {"max_new_tokens": self.max_output_tokens, "do_sample": False, "num_beams": 1}
-        if use_constraint:
+        if constrained:
             from chess_app.nlp.constrained_decoding import GreedyGrammarLogitsMask
 
             constraint = self._constraint()
@@ -70,11 +94,69 @@ class Seq2SeqTranslator:
             if mask is None:
                 mask = self._grammar_logits_mask = GreedyGrammarLogitsMask(constraint, self.torch)
             generation["logits_processor"] = [mask]
+        if scored:
+            generation.update(return_dict_in_generate=True, output_logits=True)
         with self.torch.inference_mode():
             output = self.model.generate(**encoded, **generation)
-        tokens = output[0].tolist()
-        finished = self.tokenizer.eos_token_id in tokens[1:]
-        return self.tokenizer.decode(tokens, skip_special_tokens=True), finished
+            if scored:
+                ids = output.sequences[0]
+                if len(output.logits):
+                    logits = self.torch.stack(output.logits)[:, 0, :].float()
+                    chosen = logits.log_softmax(-1).gather(1, ids[1:, None])
+                    score = float(chosen.mean())
+                    if not math.isfinite(score):
+                        score = None
+                else:
+                    score = None
+                return ids.tolist(), score
+        return output[0].tolist(), None
+
+    def inspect_candidates(self, text: str, *, beam_width: int | None = None,
+                           candidate_count: int | None = None, constrained: bool | None = None) -> list[dict]:
+        """Return raw ranked hypotheses and validity without consulting references."""
+        from chess_app.nlp.constrained_decoding import BeamGrammarLogitsMask, ConstrainedDecodingError
+
+        width = getattr(self, "beam_width", 1) if beam_width is None else beam_width
+        count = getattr(self, "candidate_count", 1) if candidate_count is None else candidate_count
+        use_constraint = self.constrained_decoding if constrained is None else constrained
+        validate_beam_options(width, count, use_constraint)
+        if width == 1:
+            try:
+                tokens, score = self._generate_greedy(text, use_constraint, scored=True)
+            except ConstrainedDecodingError as error:
+                return [self._candidate([], None, use_constraint, error=error)]
+            return [self._candidate(tokens, score, use_constraint)]
+
+        constraint = self._constraint()
+        constraint.reset()
+        with self.torch.inference_mode():
+            output = self.model.generate(
+                **self._encode(text), num_beams=width, num_return_sequences=count,
+                max_new_tokens=self.max_output_tokens, do_sample=False,
+                length_penalty=1.0, early_stopping=False,
+                logits_processor=[BeamGrammarLogitsMask(constraint, self.torch)],
+                return_dict_in_generate=True, output_scores=True,
+            )
+        # Transformers reserves very negative scores for empty beam slots.
+        candidates = [dict(self._candidate(ids, score, True), search_steps=len(output.scores))
+                      for ids, score in zip(output.sequences.tolist(), output.sequences_scores.tolist())
+                      if math.isfinite(score) and score > -1e8]
+        if not candidates:
+            candidates = [self._candidate([], None, True,
+                          error=ConstrainedDecodingError("No finite constrained beam survived"))]
+        return candidates
+
+    def _candidate(self, tokens, score, constrained, *, error=None):
+        eos = self.tokenizer.eos_token_id
+        finished = eos in tokens[1:]
+        if finished:
+            tokens = tokens[:tokens.index(eos, 1) + 1]
+        raw = error.prefix if error else self.tokenizer.decode(tokens, skip_special_tokens=True)
+        diagnostic = self._inspect_output(raw, finished, constrained)
+        if error:
+            diagnostic.update(validation_error=str(error), constraint_failure=True)
+        return {**diagnostic, "token_ids": tokens, "sequence_score": score,
+                "truncated": not finished and len(tokens) - 1 >= self.max_output_tokens}
 
     def translate(self, text: str, *, constrained: bool | None = None) -> TranslationResult:
         raw, finished = self.generate_text(text) if constrained is None else self.generate_text(text, constrained=constrained)
@@ -85,6 +167,9 @@ class Seq2SeqTranslator:
     def inspect(self, text: str, *, constrained: bool | None = None) -> dict:
         """Expose generation errors for review without accepting invalid grammar."""
         use_constraint = getattr(self, "constrained_decoding", True) if constrained is None else constrained
+        if getattr(self, "beam_width", 1) > 1:
+            candidates = self.inspect_candidates(text, constrained=use_constraint)
+            return {**candidates[0], "candidates": candidates}
         try:
             raw, finished = self.generate_text(text) if constrained is None else self.generate_text(text, constrained=use_constraint)
         except ValueError as error:
@@ -93,6 +178,10 @@ class Seq2SeqTranslator:
             return {"raw_generation": error.prefix, "finished": False, "translation": None,
                     "validation_error": str(error), "decoding": "grammar_constrained",
                     "constraint_failure": True}
+        return self._inspect_output(raw, finished, use_constraint)
+
+    @staticmethod
+    def _inspect_output(raw, finished, use_constraint):
         result = {"raw_generation": raw, "finished": finished, "translation": None,
                   "validation_error": None,
                   "decoding": "grammar_constrained" if use_constraint else "unconstrained",
