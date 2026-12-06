@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=core-stockfish
 #SBATCH --array=0-2
-#SBATCH --cpus-per-task=12
 #SBATCH --mem=16G
 #SBATCH --time=3-00:00:00
 #SBATCH --signal=B:USR1@300
@@ -22,6 +21,6 @@ stockfish="${CORE_STOCKFISH:-$research/stockfish-ladder-18-linux-v1/stockfish}"
 "$python_bin" -B -c 'import matplotlib'
 exec "$python_bin" -B -m chess_app.mcts_training.core_stockfish_eval \
   --mode "$mode" --output "$output/$mode" --run "$run" --nnue "$nnue" --stockfish "$stockfish" \
-  --trained "${CORE_EVAL_TRAINED:-final}" --workers "${SLURM_CPUS_PER_TASK:-12}" \
+  --trained "${CORE_EVAL_TRAINED:-final}" --workers "${CORE_EVAL_WORKERS:-12}" \
   --pairs "${CORE_EVAL_PAIRS:-1}" --standard-pairs "${CORE_EVAL_STANDARD_PAIRS:-10}" \
   --seconds "${CORE_EVAL_SECONDS:-250000}"

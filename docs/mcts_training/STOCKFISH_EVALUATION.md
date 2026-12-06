@@ -43,9 +43,9 @@ export CORE_EVAL_ROOT="$HOME/chess-challenge-agent/artifacts/mcts/core-stockfish
 sbatch --account=root --partition=unlimited scripts/mcts_training/evaluate_core_stockfish.slurm
 ```
 
-Each array task requests 12 CPUs and runs up to 12 games at once. Set
-`--cpus-per-task` on `sbatch` to choose another worker count. Use
-`--dependency=afterok:<training-job-id>` if training still needs to finish.
+Each array task runs up to 12 games at once. Export `CORE_EVAL_WORKERS` to
+choose another worker count. Rutgers rejects requests that specify a CPU count
+in Slurm. Use `--dependency=afterok:<training-job-id>` if training still needs to finish.
 If the official Stockfish binary is missing, use the pinned install command in
 the [ordinary ladder guide](../../chess_app/mcts/README.md) or set
 `CORE_STOCKFISH` to an installed Stockfish 18 binary.
