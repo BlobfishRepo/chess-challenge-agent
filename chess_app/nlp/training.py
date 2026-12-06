@@ -16,7 +16,7 @@ from chess_app.nlp.contracts import (GRAMMAR_VERSION, PIPELINE_VERSION, Translat
 from chess_app.nlp.dataset import load_prepared
 from chess_app.nlp.evaluation import evaluate_examples, summarize_details
 from chess_app.nlp.io import new_directory, write_json
-from chess_app.nlp.model import PROMPT_PREFIX, Seq2SeqTranslator, input_prompt, ml_dependencies
+from chess_app.nlp.model import PROMPT_PREFIX, Seq2SeqTranslator, input_prompt, ml_dependencies, parse_target_output
 
 
 def git_provenance():
@@ -55,18 +55,23 @@ def resize_grammar_embeddings(model, tokenizer_size: int) -> None:
     model.resize_token_embeddings(tokenizer_size)
 
 
-def tokenize_examples(rows, tokenizer, max_input_tokens: int, max_output_tokens: int) -> list[dict]:
+def tokenize_examples(rows, tokenizer, max_input_tokens: int, max_output_tokens: int,
+                      target_representation="grammar") -> list[dict]:
     """Fail on unknown target tokens, lossy round trips, and length overflow."""
     encoded = []
     for row in rows:
         target = TranslationResult.from_dict(row["target"])
         input_ids = tokenizer(input_prompt(row["text"]), truncation=False)["input_ids"]
-        labels = tokenizer(model_target(target), truncation=False)["input_ids"]
+        output = model_target(target)
+        if target_representation == "conservative-ir" and target.status == "translated":
+            from chess_app.nlp.grounding_ir import encode
+            output = "TRANSLATED " + encode(target.rules[0])
+        labels = tokenizer(output, truncation=False)["input_ids"]
         if len(input_ids) > max_input_tokens or len(labels) > max_output_tokens:
             raise ValueError(f"Token limit exceeded for {row['example_id']}; no truncation is allowed")
         if tokenizer.unk_token_id is not None and tokenizer.unk_token_id in labels:
             raise ValueError(f"Unknown target tokens for {row['example_id']}; use a lossless tokenizer")
-        recovered = parse_model_output(tokenizer.decode(labels, skip_special_tokens=True))
+        recovered = parse_target_output(tokenizer.decode(labels, skip_special_tokens=True), target_representation)
         if meaning_key(recovered) != meaning_key(target):
             raise ValueError(f"Lossy target-tokenizer round trip for {row['example_id']}")
         encoded.append({"input_ids": input_ids, "attention_mask": [1] * len(input_ids), "labels": labels})
@@ -147,8 +152,9 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
     if progress_every < 0:
         raise ValueError("Progress interval cannot be negative")
     torch, _, _ = ml_dependencies()
-    train_data = tokenize_examples(train_rows, tokenizer, max_input_tokens, max_output_tokens)
-    validation_data = tokenize_examples(validation_rows, tokenizer, max_input_tokens, max_output_tokens)
+    representation = configuration.get("target_representation", "grammar")
+    train_data = tokenize_examples(train_rows, tokenizer, max_input_tokens, max_output_tokens, representation)
+    validation_data = tokenize_examples(validation_rows, tokenizer, max_input_tokens, max_output_tokens, representation)
     if not train_data or not validation_data or eval_every_epochs < 1:
         raise ValueError("Nonempty training/evaluation data and a positive evaluation interval are required")
     model.to(device)
@@ -164,6 +170,7 @@ def fit_model(model, tokenizer, train_rows, validation_rows, *, output: Path, ep
     elif validation_mode == "generation":
         translator = _LiveTranslator(model, tokenizer, torch, device, max_input_tokens, max_output_tokens,
                                      constrained_validation)
+        translator.target_representation = representation
     else:
         raise ValueError("Unknown validation decoding mode")
     for epoch in range(1, epochs + 1):
@@ -249,7 +256,11 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
           dataset_ids: list[str] | None = None, validation_dataset_ids: list[str] | None = None,
           registry_root: Path = Path("data/registry"), protected_holdouts=None,
           selection_policy="legacy", selection_dataset=None, unconstrained_validation=False,
-          progress_every: int = 25) -> dict:
+          progress_every: int = 25, target_representation="grammar") -> dict:
+    if target_representation not in {"grammar", "conservative-ir"}:
+        raise ValueError("Unknown target representation")
+    if target_representation == "conservative-ir" and (not unconstrained_validation or tokenizer_mode != "native"):
+        raise ValueError("Conservative IR requires native tokenizer and unconstrained greedy validation")
     if tokenizer_mode not in {"native", "grammar"}:
         raise ValueError("tokenizer_mode must be native or grammar")
     if progress_every < 0:
@@ -324,6 +335,7 @@ def train(dataset: Path | list[Path] | None, output: Path, *, model_name: str = 
                      "agent_labels": has_agent_labels, "synthetic_data": has_synthetic,
                      "human_reviewed": not (has_seeds or has_agent_labels or has_synthetic),
                      "tokenizer_mode": tokenizer_mode, "added_tokens": added_tokens,
+                     "target_representation": target_representation,
                      "eval_every_epochs": eval_every_epochs, "progress_every": progress_every,
                      "validation_decoding": {"constrained": not unconstrained_validation, "num_beams": 1, "do_sample": False},
                      "selection_policy": selection_policy, "selection_dataset": selection_dataset,

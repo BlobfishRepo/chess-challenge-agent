@@ -6,6 +6,16 @@ from pathlib import Path
 import math
 
 from chess_app.nlp.contracts import GRAMMAR_VERSION, PIPELINE_VERSION, TranslationResult, parse_model_output
+
+
+def parse_target_output(raw: str, representation: str = "grammar") -> TranslationResult:
+    if representation == "conservative-ir" and raw.lstrip().startswith("TRANSLATED"):
+        from chess_app.nlp.grounding_ir import compile_ir, encode
+        grammar = compile_ir(raw.lstrip()[len("TRANSLATED"):].strip())
+        if "".join(raw.lstrip()[len("TRANSLATED"):].split()) != encode(grammar):
+            raise ValueError("Expected conservative IR")
+        raw = "TRANSLATED " + grammar
+    return parse_model_output(raw)
 from chess_app.nlp.io import read_json
 
 PROMPT_PREFIX = "Translate this chess restriction into grammar v1, or classify it as AMBIGUOUS or UNSUPPORTED: "
@@ -42,6 +52,11 @@ class Seq2SeqTranslator:
         torch, model_class, tokenizer_class = ml_dependencies()
         torch.set_num_threads(torch_threads)
         config = read_json(checkpoint / "nlp_configuration.json")
+        self.target_representation = config.get("target_representation", "grammar")
+        if self.target_representation not in {"grammar", "conservative-ir"}:
+            raise ValueError("Unknown target representation")
+        if self.target_representation == "conservative-ir" and (constrained_decoding or beam_width != 1):
+            raise ValueError("Conservative IR currently requires unconstrained greedy decoding")
         if config.get("pipeline_version") != PIPELINE_VERSION or config.get("grammar_version") != GRAMMAR_VERSION:
             raise ValueError("Incompatible NLP checkpoint")
         if config.get("prompt_prefix") != PROMPT_PREFIX:
@@ -59,6 +74,8 @@ class Seq2SeqTranslator:
         self._prefix_constraint = None
 
     def _constraint(self):
+        if getattr(self, "target_representation", "grammar") != "grammar":
+            raise ValueError("Conservative IR currently requires unconstrained greedy decoding")
         if self._prefix_constraint is None:
             from chess_app.nlp.constrained_decoding import PrefixAllowedTokens
             self._prefix_constraint = PrefixAllowedTokens(self.tokenizer)
@@ -162,7 +179,7 @@ class Seq2SeqTranslator:
         raw, finished = self.generate_text(text) if constrained is None else self.generate_text(text, constrained=constrained)
         if not finished:
             raise ValueError("Generation did not finish with EOS; possible truncated grammar")
-        return parse_model_output(raw)
+        return parse_target_output(raw, getattr(self, "target_representation", "grammar"))
 
     def inspect(self, text: str, *, constrained: bool | None = None) -> dict:
         """Expose generation errors for review without accepting invalid grammar."""
@@ -180,8 +197,7 @@ class Seq2SeqTranslator:
                     "constraint_failure": True}
         return self._inspect_output(raw, finished, use_constraint)
 
-    @staticmethod
-    def _inspect_output(raw, finished, use_constraint):
+    def _inspect_output(self, raw, finished, use_constraint):
         result = {"raw_generation": raw, "finished": finished, "translation": None,
                   "validation_error": None,
                   "decoding": "grammar_constrained" if use_constraint else "unconstrained",
@@ -189,7 +205,7 @@ class Seq2SeqTranslator:
         try:
             if not finished:
                 raise ValueError("Generation did not finish with EOS; possible truncated grammar")
-            result["translation"] = parse_model_output(raw).to_dict()
+            result["translation"] = parse_target_output(raw, getattr(self, "target_representation", "grammar")).to_dict()
         except ValueError as error:
             result["validation_error"] = str(error)
         return result

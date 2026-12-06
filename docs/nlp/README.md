@@ -1,9 +1,13 @@
 # NLP experiment index
 
-Start with the [beam diagnostic](constrained-beam-diagnostic/REPORT.md) for the latest decoding decision, the [post-expansion audit](post-expansion-audit/REPORT.md) for model behavior, or the [training plan](expanded-synthesis/finalization/training-plan.md) for training and evaluation commands.
+Start with the [alternative model investigation](alternative-model-investigation/REPORT.md) for the proposed next pilot. The [post-expansion audit](post-expansion-audit/REPORT.md) summarizes the persistent translation errors, and the [Expanded Synthesis training plan](expanded-synthesis/finalization/training-plan.md) documents the historical baseline setup.
 
 | Experiment | Report | Evidence and reproduction inputs |
 |---|---|---|
+| Alternative pretrained models | [Shortlist and pilot plan](alternative-model-investigation/REPORT.md) | [Candidate comparison](alternative-model-investigation/candidate-comparison.csv) |
+| Conservative IR pilot | [Matched results](conservative-ir-pilot/REPORT.md) | [Checkpoint metrics](conservative-ir-pilot/checkpoint-comparison.csv) and [paired predictions](conservative-ir-pilot/prediction-comparison.csv) |
+| Grounding and IR feasibility | [Findings](grounding-ir-feasibility/REPORT.md) | [Grounding and representation metrics](grounding-ir-feasibility/summary.json) and [round trips](grounding-ir-feasibility/round-trip-results.json) |
+| Natural-language adaptation | [Matched results](natural-language-adaptation/REPORT.md) | [Checkpoint metrics](natural-language-adaptation/checkpoint-comparison.csv) and [sampling breakdown](natural-language-adaptation/summary.json) |
 | Constrained beam search | [Results](constrained-beam-diagnostic/REPORT.md) | [Predictions, timings, and scripts](../../artifacts/nlp/review-evidence/constrained-beam-diagnostic/) |
 | Post-expansion comparison | [Results](post-expansion-audit/REPORT.md) | [Paired predictions, probes, and detailed analysis](../../artifacts/nlp/review-evidence/post-expansion-audit/) |
 | Expanded Synthesis publication | [Release and training preflight](expanded-synthesis/finalization/REPORT.md) | [Split manifest, registry reference, and ingestion record](../../artifacts/nlp/review-evidence/expanded-synthesis/finalization/) |

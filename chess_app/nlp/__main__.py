@@ -113,6 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--model", default="google/flan-t5-small")
     train.add_argument("--revision", default="main")
     train.add_argument("--epochs", type=int, default=10)
+    train.add_argument("--target-representation", choices=("grammar", "conservative-ir"), default="grammar")
     train.add_argument("--batch-size", type=int, default=4)
     train.add_argument("--learning-rate", type=float, default=3e-4)
     train.add_argument("--seed", type=int, default=0)

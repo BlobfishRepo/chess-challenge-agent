@@ -153,7 +153,9 @@ Registry composition and existing holdout enforcement produced exactly 599 DS000
 
 Adaptation used 80% Generic Core. Control used the original 36.77% share. Generic Core draws included synthetic examples, so the mixture change only partially isolates natural wording. The adaptation arm resumed from saved update-200 state after a reporting failure.
 
-See the [checkpoint metrics](checkpoint-comparison.csv), [paired predictions](prediction-comparison.csv), [sampling breakdown](sampling-analysis.md), [error analysis](error-analysis.md), [training dynamics](training-dynamics.md), and [machine-readable summary](summary.json).
+Adaptation drew 953 Generic Core examples and 247 Expanded Synthesis examples across 1,200 exposures. Control drew 457 and 743, respectively. The paired predictions document corrections and regressions at the selected trained checkpoints.
+
+See the [checkpoint metrics](checkpoint-comparison.csv), [paired predictions](prediction-comparison.csv), and [machine-readable summary](summary.json). The full exposure counts and provenance breakdown are in the summary. Per-update loss histories are in the training run artifacts.
 
 ## Reproducible PowerShell commands
 
@@ -178,7 +180,6 @@ Evaluation runs as part of training. The report builder reads the saved evaluati
             f"- Unique canonical dataset-target pairs: {x['unique_targets']}",
             f"- Unique examples: {x['unique_examples']}", f"- Provenance exposures: {x['provenance_exposures']}", ""]
     sampling += ["Counts include repetitions. The provenance record demonstrates that Generic Core includes deterministic synthetic, agent-annotation, human-annotation, external unverified paraphrase, and developer-seed sources; it is not an all-human natural-language population."]
-    (output / "sampling-analysis.md").write_text("\n".join(sampling) + "\n", encoding="utf-8")
 
     transitions = Counter((row["population"], row["adaptation_transition"], row["control_transition"]) for row in rows)
     categories = defaultdict(Counter)
@@ -191,7 +192,6 @@ Evaluation runs as part of training. The report builder reads the saved evaluati
     error += ["", "## Automated structural categories", "", "These are lexical/structural tags, kept distinct from verified semantic interpretation.", "", "| Category | Corrected | Regressed | Persistent failures |", "|---|---:|---:|---:|"]
     error += [f"| {cat} | {counts['corrected']} | {counts['regressed']} | {counts['persistent-failure']} |" for cat, counts in sorted(categories.items())]
     error += ["", "The paired row-level predictions in `prediction-comparison.csv` identify every corrected, regressed, shared, unique, and persistent case. The experiment did not include an independently validated natural-wording or unseen-subtree label, so apparent category changes must not be interpreted as verified semantic recovery."]
-    (output / "error-analysis.md").write_text("\n".join(error) + "\n", encoding="utf-8")
 
     dynamics = ["# Training dynamics", "", "| Arm | Update | Mean training loss through update | Pooled validation token loss | Evaluation seconds |", "|---|---:|---:|---:|---:|"]
     for arm in ARMS:
@@ -201,7 +201,9 @@ Evaluation runs as part of training. The report builder reads the saved evaluati
             e = evaluations[arm][update]
             dynamics.append(f"| {arm} | {update} | {mean} | {e['pooled_teacher_forced_loss']:.6f} | {e['runtime_seconds']:.1f} |")
     dynamics += ["", "Validation loss increased in both arms despite improvements on the two training-distribution validation populations. Core NLP exact match did not improve beyond baseline. Each scheduled trained checkpoint includes model/tokenizer files; `training-state.pt` contains the latest optimizer and RNG state for exact continuation from the last completed scheduled update."]
-    (output / "training-dynamics.md").write_text("\n".join(dynamics) + "\n", encoding="utf-8")
+    with (output / "REPORT.md").open("a", encoding="utf-8") as stream:
+        for section in (sampling, error, dynamics):
+            stream.write("\n" + "\n".join(section).replace("# ", "## ", 1) + "\n")
     return 0
 
 
