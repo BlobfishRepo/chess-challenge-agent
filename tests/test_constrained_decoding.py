@@ -210,3 +210,21 @@ def test_translator_uses_constraints_by_default_and_allows_opt_out():
     assert calls == [None, False]
     assert default_report["decoding"] == "grammar_constrained"
     assert baseline_report["decoding"] == "unconstrained"
+def test_greedy_mask_ignores_causal_prompt_and_padding():
+    import pytest
+    torch = pytest.importorskip("torch")
+    from chess_app.nlp.constrained_decoding import GreedyGrammarLogitsMask
+
+    class Constraint:
+        _reason_tokens = []
+        _reason_tokens_with_eos = []
+
+        def __call__(self, batch_id, ids):
+            assert batch_id == 0
+            return [1] if ids.tolist() == [] else [2] if ids.tolist() == [1] else [3]
+
+    mask = GreedyGrammarLogitsMask(Constraint(), torch, prompt_width=3)
+    scores = torch.zeros(1, 4)
+    assert mask(torch.tensor([[0, 99, 98]]), scores).argmax().item() == 1
+    assert mask(torch.tensor([[0, 99, 98, 1]]), scores).argmax().item() == 2
+    assert mask(torch.tensor([[0, 97, 96]]), scores).argmax().item() == 1

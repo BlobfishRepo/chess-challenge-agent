@@ -20,6 +20,37 @@ from chess_app.nlp.training import make_batch, tokenize_examples, train
 from chess_app.nlp.evaluation import _average
 
 
+class _CharacterChatTokenizer:
+    eos_token_id = 0
+    chat_template = "native-test-template"
+
+    def apply_chat_template(self, messages, *, tokenize, add_generation_prompt):
+        assert tokenize is False and add_generation_prompt is True
+        return "<system>" + messages[0]["content"] + "<user>" + messages[1]["content"] + "<assistant>"
+
+    def __call__(self, text, *, add_special_tokens=False, truncation=False):
+        assert add_special_tokens is False and truncation is False
+        return {"input_ids": [ord(character) for character in text]}
+
+    def decode(self, ids, *, skip_special_tokens=True):
+        assert skip_special_tokens is True
+        return "".join(chr(value) for value in ids if value)
+
+
+def test_causal_tokenization_masks_prompt_and_preserves_target():
+    from chess_app.nlp.causal import tokenize_causal_examples
+
+    row = seed_examples()[0]
+    encoded = tokenize_causal_examples([row], _CharacterChatTokenizer(), 2048, 512)[0]
+    boundary = encoded["prompt_tokens"]
+    assert boundary > 0
+    assert encoded["labels"][:boundary] == [-100] * boundary
+    assert encoded["labels"][boundary:] == encoded["input_ids"][boundary:]
+    assert encoded["labels"][-1] == _CharacterChatTokenizer.eos_token_id
+    with pytest.raises(ValueError, match="Sequence limit"):
+        tokenize_causal_examples([row], _CharacterChatTokenizer(), 10, 512)
+
+
 def test_metric_average_ignores_unavailable_fixture_scores():
     assert _average([None, 1.0, None, 0.0]) == .5
     assert _average([None, None]) is None

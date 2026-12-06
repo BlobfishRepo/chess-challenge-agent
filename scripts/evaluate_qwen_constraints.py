@@ -1,0 +1,87 @@
+"""Replay the Qwen pilot validation with completion-only grammar constraints."""
+
+import argparse
+from collections import Counter
+from pathlib import Path
+from statistics import mean, median, quantiles
+
+from chess_app.nlp.causal import CausalTranslator
+from chess_app.nlp.composition import compose_registry_datasets
+from chess_app.nlp.contracts import TranslationResult, model_target
+from chess_app.nlp.evaluation import evaluate_examples, summarize_details
+from chess_app.nlp.io import read_json, write_json
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("--epochs", nargs="+", type=int, default=[5, 10])
+    args = parser.parse_args()
+    config = read_json(args.run / "configuration.json")["dataset_composition"]
+    composition, splits = compose_registry_datasets(Path("data/registry"), ["DS000009", "DS000010"],
+                                                     ["DS000009", "DS000010", "core-nlp"])
+    for key in ("combined_train_sha256", "combined_validation_sha256", "validation_membership"):
+        if composition[key] != config[key]:
+            raise ValueError(f"Pilot dataset mismatch: {key}")
+    for epoch in args.epochs:
+        output = args.run / f"constrained-{epoch:03d}.json"
+        if output.exists():
+            raise ValueError(f"Output already exists: {output}")
+        old = read_json(args.run / f"epoch-{epoch:03d}.json")
+        baseline = {row["example_id"]: row for row in old["validation_report"]["details"]}
+        translator = CausalTranslator(args.run / f"checkpoint-{epoch:03d}", "cuda", constrained=True)
+        torch = translator.torch
+        constraint = translator.constraint
+        targets = {model_target(TranslationResult.from_dict(row["target"]))
+                   for split in ("train", "validation") for row in splits[split]}
+        for target in sorted(targets):
+            ids = translator.tokenizer(target, add_special_tokens=False)["input_ids"]
+            prefix = ""
+            constraint.reset()
+            for token in ids:
+                fragment = constraint.fragments[token]
+                if any(not constraint.recognizer.status(prefix + fragment[:end])[0]
+                       for end in range(1, len(fragment) + 1)):
+                    raise ValueError(f"Reference continuation rejected: {prefix + fragment!r}")
+                prefix += fragment
+            if prefix != translator.tokenizer.decode(ids, skip_special_tokens=True):
+                raise ValueError(f"Tokenizer fragment mismatch: {target}")
+            constraint.recognizer.validate_complete(prefix)
+        print(f"Epoch {epoch}: verified {len(targets)} distinct reference targets", flush=True)
+        torch.cuda.reset_peak_memory_stats()
+        report = evaluate_examples(splits["validation"], translator, progress=lambda i, _: (
+            print(f"Epoch {epoch}: example {i}/241", flush=True) if i % 25 == 1 else None))
+        details = {row["example_id"]: row for row in report["details"]}
+        populations = {}
+        for name, ids in {**config["validation_membership"], "combined": list(details)}.items():
+            rows = [details[item] for item in ids]
+            raw = [translator.generations[row["text"]] for row in rows]
+            latencies = [item["latency_seconds"] for item in raw]
+            transitions = Counter()
+            targets = {}
+            for row in rows:
+                prior = baseline[row["example_id"]]
+                def label(item):
+                    if item["canonical_match"]:
+                        return "exact"
+                    return "executable_incorrect" if item["actual_status"] == "translated" else "invalid_or_rejected"
+                transitions[f"{label(prior)} -> {label(row)}"] += 1
+                targets.setdefault(tuple(row["expected"]["rules"]), []).append(row["canonical_match"])
+            populations[name] = {**summarize_details(rows), "transitions": dict(transitions),
+                "target_macro_exact": mean(map(mean, targets.values())),
+                "truncations": sum(item["truncated"] for item in raw),
+                "constraint_failures": sum(item.get("constraint_failure", False) for item in raw),
+                "mean_tokens": mean(item["generated_tokens"] for item in raw),
+                "latency_seconds": {"mean": mean(latencies), "median": median(latencies),
+                                    "p95": quantiles(latencies, n=100, method="inclusive")[94]}}
+        write_json(output, {"epoch": epoch, "populations": populations, "validation_report": report,
+                           "raw_generations": translator.generations,
+                           "peak_allocated_bytes": torch.cuda.max_memory_allocated(),
+                           "peak_reserved_bytes": torch.cuda.max_memory_reserved()})
+        print(f"Saved {output}", flush=True)
+        del translator, constraint
+        torch.cuda.empty_cache()
+
+
+if __name__ == "__main__":
+    main()

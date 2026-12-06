@@ -25,7 +25,11 @@ def _translator(args):
         from chess_app.nlp.api import OpenAITranslator
         return OpenAITranslator(args.api_model, timeout=args.api_timeout)
     if args.checkpoint is None:
-        raise ValueError("The seq2seq backend requires --checkpoint")
+        raise ValueError("The model backend requires --checkpoint")
+    if args.backend == "causal":
+        from chess_app.nlp.causal import CausalTranslator
+        return CausalTranslator(args.checkpoint, args.device, args.torch_threads,
+                                constrained=not args.unconstrained_decoding)
     if args.backend == "intent":
         from chess_app.nlp.intent import IntentTranslator
         return IntentTranslator(args.checkpoint, args.device, args.torch_threads)
@@ -45,7 +49,7 @@ def _add_beam_options(parser):
 
 
 def _add_backend(parser):
-    parser.add_argument("--backend", choices=("template", "seq2seq", "known-rules", "intent", "openai"), default="template")
+    parser.add_argument("--backend", choices=("template", "seq2seq", "causal", "known-rules", "intent", "openai"), default="template")
     parser.add_argument("--api-model", default="", help="Available OpenAI model ID supporting Structured Outputs")
     parser.add_argument("--api-timeout", type=float, default=60, help="Timeout in seconds for each API request")
     parser.add_argument("--checkpoint", type=Path)
@@ -111,11 +115,13 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--registry-root", type=Path, default=Path("data/registry"))
     train.add_argument("--output", type=Path, required=True)
     train.add_argument("--model", default="google/flan-t5-small")
+    train.add_argument("--architecture", choices=("seq2seq", "causal"), default="seq2seq")
     train.add_argument("--revision", default="main")
     train.add_argument("--epochs", type=int, default=10)
     train.add_argument("--save-evaluation-checkpoints", action="store_true")
     train.add_argument("--target-representation", choices=("grammar", "conservative-ir"), default="grammar")
     train.add_argument("--batch-size", type=int, default=4)
+    train.add_argument("--gradient-accumulation-steps", type=int, default=1)
     train.add_argument("--learning-rate", type=float, default=3e-4)
     train.add_argument("--seed", type=int, default=0)
     train.add_argument("--device", default="cpu")
@@ -133,6 +139,11 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--selection-policy", choices=("legacy", "canonical", "macro-canonical"), default="legacy")
     train.add_argument("--selection-dataset", help="Validation dataset ID or prepared dataset path")
     train.add_argument("--unconstrained-validation", action="store_true", help="Replay historical greedy validation without grammar constraints")
+    train.add_argument("--warmup-ratio", type=float, default=0.03)
+    train.add_argument("--lora-rank", type=int, default=16)
+    train.add_argument("--lora-alpha", type=int, default=32)
+    train.add_argument("--lora-dropout", type=float, default=0.05)
+    train.add_argument("--gradient-checkpointing", action="store_true")
     generate = commands.add_parser("generate-synthetic", help="Generate deterministic Grammar v1.1 synthetic examples")
     generate.add_argument("--config", type=Path)
     generate.add_argument("--count", type=int)
@@ -262,10 +273,17 @@ def main(argv: list[str] | None = None) -> int:
                 write_json(args.output, evaluation)
             report = {"metrics": evaluation["metrics"], "limitations": evaluation["limitations"]}
         elif args.command == "train":
-            from chess_app.nlp.training import train as train_model
             options = vars(args).copy()
             options.pop("command")
             options["model_name"] = options.pop("model")
+            architecture = options.pop("architecture")
+            if architecture == "causal":
+                from chess_app.nlp.causal import train_causal as train_model
+            else:
+                from chess_app.nlp.training import train as train_model
+                for name in ("gradient_accumulation_steps", "warmup_ratio", "lora_rank", "lora_alpha",
+                             "lora_dropout", "gradient_checkpointing"):
+                    options.pop(name)
             report = train_model(**options)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))

@@ -388,7 +388,7 @@ class GrammarPrefixRecognizer:
 class PrefixAllowedTokens:
     """SentencePiece-aware ``prefix_allowed_tokens_fn`` adapter."""
 
-    def __init__(self, tokenizer, recognizer: GrammarPrefixRecognizer | None = None):
+    def __init__(self, tokenizer, recognizer: GrammarPrefixRecognizer | None = None, *, block_special=False):
         if tokenizer.eos_token_id is None:
             raise ValueError("Constrained decoding requires a tokenizer EOS token")
         self.tokenizer = tokenizer
@@ -397,6 +397,8 @@ class PrefixAllowedTokens:
         self.ignored_ids = {value for value in (tokenizer.pad_token_id, getattr(tokenizer, "decoder_start_token_id", None))
                             if value is not None}
         self.blocked_ids = self.ignored_ids | {self.eos_token_id}
+        if block_special:
+            self.blocked_ids.update(tokenizer.all_special_ids)
         if tokenizer.unk_token_id is not None: self.blocked_ids.add(int(tokenizer.unk_token_id))
         self.fragments: dict[int, str] = {}
         for token_id in range(len(tokenizer)):
@@ -479,15 +481,17 @@ class PrefixAllowedTokens:
 class GreedyGrammarLogitsMask:
     """Single-prompt greedy mask with reusable GPU masks for free-text reasons."""
 
-    def __init__(self, constraint, torch):
+    def __init__(self, constraint, torch, *, prompt_width=0):
         self.constraint = constraint
         self.torch = torch
+        self.prompt_width = prompt_width
         self._reason_masks = {}
 
     def __call__(self, input_ids, scores):
         if input_ids.shape[0] != 1 or scores.shape[0] != 1:
             raise ValueError("Greedy grammar mask requires one prompt and one beam")
-        allowed = self.constraint(0, input_ids[0])
+        self.completion_length = input_ids.shape[1] - self.prompt_width
+        allowed = self.constraint(0, input_ids[0, self.prompt_width:])
         broad = (allowed is self.constraint._reason_tokens
                  or allowed is self.constraint._reason_tokens_with_eos)
         key = (len(allowed), scores.device, scores.dtype, scores.shape[-1])
