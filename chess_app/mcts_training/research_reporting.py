@@ -4,6 +4,22 @@ import csv
 import json
 from pathlib import Path
 
+from chess_app.mcts_training.core_stockfish_report import MODES as STOCKFISH_MODES
+
+
+def read_stockfish_progress(root):
+    if root is None:
+        return []
+    results = []
+    for mode in STOCKFISH_MODES:
+        directory = root / mode
+        try:
+            row = json.loads((directory / "progress.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            row = {"mode": mode, "status": "waiting", "cells": []}
+        results.append(row)
+    return results
+
 
 def read_progress(root):
     root=Path(root)
@@ -80,6 +96,7 @@ HTML="""<!doctype html><meta charset="utf-8"><title>MCTS learning research</titl
 section{background:white;padding:1.3rem;border-radius:14px;margin:1rem 0}table{border-collapse:collapse;width:100%}
 td,th{text-align:left;padding:.6rem;border-bottom:1px solid #ddd}small{color:#536679}pre{white-space:pre-wrap}</style>
 <h1>MCTS learning research</h1><p id="root"></p><p id="status">Loading…</p>
+<section id="stockfish" hidden><h2>Core evaluation vs Stockfish</h2><div id="stockfish-results"></div></section>
 <section><h2>Training and data progress</h2><div id="active"></div></section>
 <section><h2>Teacher policy learning</h2><div id="teacherplots"></div>
 <small>Reserved teacher KL measures imitation, not playing strength. Blue: new episode holdout; orange: earlier teacher retention.</small></section>
@@ -97,6 +114,22 @@ const number=x=>typeof x==='number'?x.toFixed(4):x??'—';
 function table(target,headers,rows){const node=document.getElementById(target);node.replaceChildren();
 const t=document.createElement('table'),head=t.insertRow();for(const h of headers){const c=document.createElement('th');c.textContent=h;head.append(c)}
 for(const row of rows){const tr=t.insertRow();for(const v of row){const c=tr.insertCell();c.textContent=number(v)}}node.append(t)}
+const evalTitles={'candidate-only':'Only our agent constrained','both-constrained':'Both players constrained','standard':'Ordinary chess'};
+function stockfishResults(runs){const section=document.getElementById('stockfish');section.hidden=!runs.length;
+const target=document.getElementById('stockfish-results');
+const opened=new Map([...target.querySelectorAll('details')].map(e=>[e.dataset.mode,e.open]));target.replaceChildren();
+for(const run of runs){const details=document.createElement('details');details.dataset.mode=run.mode;
+details.open=opened.get(run.mode)??(run.mode==='candidate-only');
+const summary=document.createElement('summary');summary.style.padding='.6rem 0';
+summary.textContent=evalTitles[run.mode]+' · '+run.status+(run.planned?' · '+run.recorded+' / '+run.planned+' recorded · '+run.truncated+' cutoffs':'');
+details.append(summary);target.append(details);
+if(run.planned){const bar=document.createElement('progress');bar.max=run.planned;bar.value=run.recorded;
+bar.setAttribute('aria-label',evalTitles[run.mode]+' games recorded');bar.style.width='min(100%, 30rem)';details.append(bar,document.createElement('br'))}
+if(run.status==='complete'){const link=document.createElement('a');link.href='/stockfish/'+run.mode+'/outcomes.pdf';link.textContent='Download outcome chart';details.append(link)}
+for(const split of new Set(run.cells.map(row=>row.split))){const label=document.createElement('h3');label.textContent=split==='standard'?'Ordinary chess':split[0].toUpperCase()+split.slice(1);
+const cell=document.createElement('div');cell.id='stockfish-'+run.mode+'-'+split;details.append(label,cell);
+table(cell.id,['Stockfish','Checkpoint','Recorded','Wins','Draws','Losses','Cutoffs','Score¹','Rule losses (ours / theirs)'],run.cells.filter(r=>r.split===split).map(r=>[r.opponent,r.candidate,(r.planned-r.pending)+' / '+r.planned,r.win,r.draw,r.loss,r.truncated,r.score==null?'—':(100*r.score).toFixed(1)+'%',r.candidate_rule_losses+' / '+r.opponent_rule_losses]));}
+if(run.cells.length){const note=document.createElement('small');note.textContent='¹ Score from games with a result. Cutoffs remain unresolved.';details.append(note)}}}
 function teacherplots(histories,targetId='teacherplots',xLabel='Epoch'){const target=document.getElementById(targetId);target.replaceChildren();
 if(!histories.length){target.textContent='Waiting for policy-fit measurements';return}
 const ns='http://www.w3.org/2000/svg';
@@ -113,6 +146,7 @@ target.append(svg)}}
 async function update(){try{const d=await(await fetch('/data.json',{cache:'no-store'})).json();
 document.getElementById('root').textContent=d.root;
 document.getElementById('status').textContent=d.scope+' Updated '+new Date().toLocaleTimeString();
+stockfishResults(d.stockfish??[]);
 table('active',['Variant','Phase','Completed / attempted games','Updates / teacher positions','Teacher policy KL','Unique terminal actor positions','Active terminal actor optimizer samples'],d.active_fits.map(r=>[r.variant,r.phase,r.attempts==null?'':(r.completed??0)+' / '+r.attempts,r.step,r.teacher_policy_kl??r.latest?.reserved_teacher_policy_kl,r.terminal_policy_label_positions,r.active_terminal_policy_observations]));
 teacherplots(d.policy_histories??[]);
 teacherplots((d.online_histories??[]).map(entry=>({variant:entry.variant,history:entry.history.map(r=>({epoch:r.elapsed_seconds/3600,validation:{policy_kl:r.policy_kl},retention:{policy_kl:r.reserved_teacher_policy_kl}}))})), 'onlineplots','Hours');
@@ -126,15 +160,27 @@ update();setInterval(update,10000);
 </script>"""
 
 
-def server(root,port):
+def server(root,port,eval_root=None):
     from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path not in ("/","/data.json"):
-                self.send_error(404);return
-            data=json.dumps(read_progress(root),allow_nan=False).encode() if self.path=="/data.json" else HTML.encode()
+            if self.path == "/data.json":
+                payload = dict(read_progress(root), stockfish=read_stockfish_progress(eval_root))
+                data, content_type = json.dumps(payload, allow_nan=False).encode(), "application/json"
+            elif self.path == "/":
+                data, content_type = HTML.encode(), "text/html; charset=utf-8"
+            elif eval_root is not None and self.path in {f"/stockfish/{mode}/outcomes.pdf" for mode in STOCKFISH_MODES}:
+                _, _, mode, filename = self.path.split("/")
+                try:
+                    data, content_type = (eval_root / mode / filename).read_bytes(), "application/pdf"
+                except OSError:
+                    self.send_error(404)
+                    return
+            else:
+                self.send_error(404)
+                return
             self.send_response(200)
-            self.send_header("Content-Type","application/json" if self.path=="/data.json" else "text/html; charset=utf-8")
+            self.send_header("Content-Type", content_type)
             self.send_header("Cache-Control","no-store")
             self.end_headers();self.wfile.write(data)
         def log_message(self,*_):
@@ -442,9 +488,10 @@ def main(argv=None):
     parser.add_argument("--online",action="store_true",help="Export online RL histories and frozen playing comparisons")
     parser.add_argument('--teacher',action='store_true',help='Export policy-only teacher learning/retention curves')
     parser.add_argument("--port",type=int,default=8778)
+    parser.add_argument("--eval-root", type=Path, help="Live Core Stockfish evaluation output root")
     args=parser.parse_args(argv)
     if args.serve:
-        with server(args.root,args.port) as dashboard:
+        with server(args.root, args.port, args.eval_root) as dashboard:
             print(f"Read-only research dashboard: http://127.0.0.1:{dashboard.server_port}",flush=True)
             try:
                 dashboard.serve_forever()

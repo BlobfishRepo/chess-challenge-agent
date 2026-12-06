@@ -11,6 +11,7 @@ from typing import Protocol
 import chess
 
 from chess_app.core import ChessGame, GameSnapshot
+from chess_app.mcts_training.mirrored_game import MirroredChallengeGame
 from chess_app.mcts_training.state import clone_game, from_snapshot, terminal_value
 
 PIECE_VALUES = {chess.PAWN: 1.0, chess.KNIGHT: 3.2, chess.BISHOP: 3.3,
@@ -322,7 +323,8 @@ class MCTSAgent:
         # Its cost is included in timing. Network-only evaluation omits this scan.
         wins = []
         diagnostics = {"rollouts": 0, "rollout_plies": 0, "rollout_terminals": 0, "rollout_rm_failures": 0}
-        probe_rules = bool(root.game.rules) and root.game.challenged_color != color
+        probe_rules = bool(root.game.rules) and (root.game.challenged_color != color
+                                               or isinstance(root.game, MirroredChallengeGame))
         probe_board = root.game.board
         for move, edge in root.edges.items():
             if not probe_rules:

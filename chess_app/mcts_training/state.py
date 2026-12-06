@@ -7,6 +7,7 @@ import chess
 
 from chess_app.core import ChessGame, GameSnapshot
 from chess_app.grammar.reward_machine import RewardMachine
+from chess_app.mcts_training.mirrored_game import MirroredChallengeGame
 
 
 class _SearchRewardMachine(RewardMachine):
@@ -62,6 +63,8 @@ def clone_game(game: ChessGame) -> ChessGame:
     Historical events and ASTs are shared read-only, as in ChessGame itself.
     Monitor machines, board stacks, and appendable lists are independent.
     """
+    if isinstance(game, MirroredChallengeGame):
+        return game.clone_for_search(clone_game)
     result = copy(game)
     if type(game) is ChessGame:
         result = _SearchGame.__new__(_SearchGame)

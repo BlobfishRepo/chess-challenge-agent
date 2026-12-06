@@ -100,9 +100,12 @@ def summarize_search(records):
 def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material", games: int = 40,
                      max_plies: int = 200, seed: int = 100000, opening_plies: int = 4,
                      fen: str | None = None, verbose: bool = True, max_seconds: float = 60.0,
-                     opponent_factory=None, stop_requested=None, opening_sequences=None) -> dict:
-    if games < 2 or games % 2:
+                     opponent_factory=None, stop_requested=None, opening_sequences=None,
+                     candidate_color=None, both_constrained=False, allow_terminal_start=False) -> dict:
+    if candidate_color is None and (games < 2 or games % 2):
         raise ValueError("games must be even and at least two for paired colors")
+    if candidate_color is not None and games != 1:
+        raise ValueError("An explicit candidate color requires one game")
     if max_plies < 1 or opening_plies < 0 or not math.isfinite(max_seconds) or max_seconds <= 0:
         raise ValueError("max_plies must be positive; opening_plies must be nonnegative")
     if opening_sequences is not None:
@@ -114,9 +117,13 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
             break
         pair = episode // 2
         challenge = challenges[pair % len(challenges)]
-        color = chess.WHITE if episode % 2 == 0 else chess.BLACK
-        game = ChessGame(challenge.challenge, color, fen)
-        if game.is_over:
+        color = (chess.WHITE if episode % 2 == 0 else chess.BLACK) if candidate_color is None else candidate_color
+        if both_constrained:
+            from chess_app.mcts_training.mirrored_game import MirroredChallengeGame
+            game = MirroredChallengeGame(challenge.challenge, color, fen)
+        else:
+            game = ChessGame(challenge.challenge, color, fen)
+        if game.is_over and not allow_terminal_start:
             raise ValueError("evaluation setup ends before play")
         # Standard-game pairs share the same reproducible legal opening.
         # Challenge games start with complete monitor history and no book moves.
@@ -140,7 +147,7 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
         error = None
         violation_actor = None
         started = perf_counter()
-        cutoff = "time_limit"
+        cutoff = "ply_limit"
         statistics = {actor: {"decisions": 0, "simulations": 0, "seconds": 0.}
                       for actor in ("candidate", "opponent")}
         for _ in range(max_plies):
@@ -171,7 +178,8 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
                 if move not in allowed:
                     raise ValueError(f"move {move} is outside the allowed moves")
                 result = game.submit_move(move)
-                moves.append(move)
+                if result.committed:
+                    moves.append(move)
                 if result.result and result.result.reason == TerminationReason.CHALLENGE_VIOLATION:
                     violation_actor = "candidate" if actor == color else "opponent"
             except (ValueError, RuntimeError) as exc:
@@ -195,6 +203,11 @@ def evaluate_matches(candidate_factory, challenges, *, opponent: str = "material
                   "rm_failed": bool(game._monitor.failed_rules) if game.rules else None,
                   "rm_pending_rules": sum(p.pending for p in game._monitor.progress) if game.rules else None,
                   "seconds": perf_counter() - started, "search_statistics": statistics}
+        if both_constrained:
+            record["rule_losers"] = game.rule_losers
+            record["opponent_rm_rules_satisfied"] = game.opponent._monitor.satisfied
+        elif reason in {"challenge_violation", "no_compliant_moves"}:
+            record["rule_losers"] = ("candidate",)
         records.append(record)
         if verbose:
             print(f"vs {opponent} {episode + 1}/{games} {record['color']} {challenge.name}: "

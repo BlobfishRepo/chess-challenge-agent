@@ -149,7 +149,13 @@ def pgn_text(record, *, event):
     game.headers["Event"] = event
     game.headers["Challenge"] = record["challenge"]
     game.headers["Grammar"] = record["grammar"]
-    game.headers["ChallengedColor"] = chess.COLOR_NAMES[record["challenged_color"]]
+    if "mode" in record:
+        game.headers["ConstraintMode"] = record["mode"]
+        game.headers["CandidateColor"] = record["color"]
+        game.headers["ChallengedColor"] = {"standard": "none", "both-constrained": "both"}.get(
+            record["mode"], record["color"])
+    else:
+        game.headers["ChallengedColor"] = chess.COLOR_NAMES[record["challenged_color"]]
     if record["outcome"] in {"truncated"}:
         result = "*"
     elif record.get("winner") is None:

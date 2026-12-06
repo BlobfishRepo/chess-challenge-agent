@@ -14,6 +14,8 @@ For architecture details, read the [training guide](mcts_training/TRAINING.md), 
 dashboard. The [frozen-value baseline](mcts_training/BASELINE.md) describes the
 control without the RM residual.
 
+For the full Core benchmark, see the [Stockfish evaluation and live dashboard](mcts_training/STOCKFISH_EVALUATION.md).
+
 | Location | Purpose |
 | --- | --- |
 | `chess_app/mcts_training/` | Isolated training, search, evaluation and reporting code |
