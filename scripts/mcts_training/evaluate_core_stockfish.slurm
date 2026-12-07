@@ -18,9 +18,18 @@ run="${CORE_RUN:-$research/mcts-research-20261201-v29/online-core-rm-policy}"
 nnue="${CORE_NNUE:-$research/mcts-research-20261201-v5/static-helper/src/stockfish}"
 stockfish="${CORE_STOCKFISH:-$research/stockfish-ladder-18-linux-v1/stockfish}"
 
+extra=()
+if [[ "${CORE_EVAL_POLICY_ONLY:-0}" == 1 ]]; then
+  if [[ "$mode" != candidate-only ]]; then
+    echo 'Policy-only evaluation requires submitting with --array=0.' >&2
+    exit 2
+  fi
+  extra+=(--policy-only)
+fi
+
 "$python_bin" -B -c 'import matplotlib'
 exec "$python_bin" -B -m chess_app.mcts_training.core_stockfish_eval \
   --mode "$mode" --output "$output/$mode" --run "$run" --nnue "$nnue" --stockfish "$stockfish" \
   --trained "${CORE_EVAL_TRAINED:-final}" --workers "${CORE_EVAL_WORKERS:-12}" \
   --pairs "${CORE_EVAL_PAIRS:-1}" --standard-pairs "${CORE_EVAL_STANDARD_PAIRS:-10}" \
-  --seconds "${CORE_EVAL_SECONDS:-250000}"
+  --seconds "${CORE_EVAL_SECONDS:-250000}" "${extra[@]}"

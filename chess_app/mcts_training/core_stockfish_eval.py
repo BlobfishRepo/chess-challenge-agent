@@ -99,7 +99,10 @@ def make_plan(args):
     conditions = [dict(row, split=split) for split in SPLITS for row in dataset["splits"][split]]
     if Counter(row["split"] for row in conditions) != {"train": 50, "validation": 10, "test": 10}:
         raise ValueError("Core DS000008 must resolve to 50 train, 10 validation and 10 test rules")
-    if args.mode == "standard":
+    if args.policy_only:
+        conditions = [dict(row, seed_index=index) for index, row in enumerate(conditions)
+                      if row["split"] == "test"]
+    elif args.mode == "standard":
         conditions = [{"name": "standard", "split": "standard", "grammar": "CHALLENGE()"}]
     with chess.engine.SimpleEngine.popen_uci(str(args.stockfish), timeout=30) as engine:
         elo = engine.options["UCI_Elo"]
@@ -118,12 +121,13 @@ def make_plan(args):
         hashes[str(policy)] = file_hash(policy)
         metadata = torch.load(policy, map_location="cpu", weights_only=True).get("metadata", {})
         expected = metadata.get("rm_residual_sha256")
-        if expected or residual.is_file():
-            hashes[str(residual)] = file_hash(residual)
-            if label == "Trained" and hashes[str(residual)] != expected:
-                raise ValueError(f"Policy/RM residual checkpoint mismatch: {policy}")
-        elif label == "Trained" and candidates[0]["residual"]:
-            raise ValueError(f"Missing trained RM residual: {residual}")
+        if not args.policy_only:
+            if expected or residual.is_file():
+                hashes[str(residual)] = file_hash(residual)
+                if label == "Trained" and hashes[str(residual)] != expected:
+                    raise ValueError(f"Policy/RM residual checkpoint mismatch: {policy}")
+            elif label == "Trained" and candidates[0]["residual"]:
+                raise ValueError(f"Missing trained RM residual: {residual}")
         if metadata.get("frozen_nnue_sha256") not in (None, hashes[str(args.nnue)]):
             raise ValueError("Frozen NNUE helper does not match the checkpoint")
         candidates.append({"label": label, "policy": str(policy),
@@ -135,7 +139,8 @@ def make_plan(args):
                *sorted((package / "grammar").glob("*.py")), package / "core/game.py",
                package / "rl/observations.py"]
     pairs = args.standard_pairs if args.mode == "standard" else args.pairs
-    return {"mode": args.mode, "dataset": dataset["datasets"][0], "conditions": conditions, "pairs": pairs,
+    return {"mode": args.mode, "policy_only": args.policy_only,
+            "dataset": dataset["datasets"][0], "conditions": conditions, "pairs": pairs,
             "candidates": candidates, "rungs": rungs, "options": options, "seed": args.seed,
             "engine": {"id": engine_id, "uci_elo_min": elo.min, "uci_elo_max": elo.max, "options": BASE_OPTIONS},
             "input_hashes": hashes, "source_hashes": {path.relative_to(package).as_posix(): file_hash(path) for path in sources}}
@@ -144,7 +149,7 @@ def make_plan(args):
 def schedule(plan):
     by_split = defaultdict(list)
     for index, condition in enumerate(plan["conditions"]):
-        by_split[condition["split"]].append((index, condition))
+        by_split[condition["split"]].append((condition.get("seed_index", index), condition))
     conditions = [item for group in zip_longest(*by_split.values()) for item in group if item is not None]
     for pair in range(plan["pairs"]):
         for condition_index, condition in conditions:
@@ -220,6 +225,8 @@ def run(plan, output, workers, seconds):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=MODES, required=True)
+    parser.add_argument("--policy-only", action="store_true",
+                        help="Compare initial and final policies on the one-sided Core test split with both RM residuals off")
     for name in ("run", "nnue", "stockfish", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--registry", type=Path, default=Path("data/registry"))
@@ -235,6 +242,8 @@ def main(argv=None):
     parser.add_argument("--seed", type=int, default=2461206000)
     parser.add_argument("--plan-only", action="store_true")
     args = parser.parse_args(argv)
+    if args.policy_only and args.mode != "candidate-only":
+        parser.error("--policy-only requires --mode candidate-only")
     if min(args.pairs, args.standard_pairs, args.workers, args.simulations, args.nodes,
            args.game_seconds, args.max_plies, args.seconds) < 1 or args.seed < 0:
         parser.error("Counts and budgets must be positive and seed nonnegative")

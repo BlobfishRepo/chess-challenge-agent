@@ -28,7 +28,8 @@ def progress(plan, records, status, workers):
                 **counts(grouped[split, rung["label"], candidate["label"]], 2 * plan["pairs"] * n)}
                for split, n in rule_counts.items() for rung in plan["rungs"] for candidate in plan["candidates"]]
     planned = sum(cell["planned"] for cell in by_rung)
-    return {"mode": plan["mode"], "status": status, "workers": workers, "rules_by_split": dict(rule_counts),
+    return {"mode": plan["mode"], "policy_only": plan.get("policy_only", False),
+            "status": status, "workers": workers, "rules_by_split": dict(rule_counts),
             "recorded": len(records), **counts(records, planned), "cells": by_rung}
 
 
@@ -70,7 +71,8 @@ def export(plan, records, output):
     palette = {"win": "#247a73", "draw": "#a4b9cb", "loss": "#bd534c", "truncated": "#ead2a1"}
     splits = list(dict.fromkeys(cell["split"] for cell in cells))
     figure, axes = plt.subplots(len(splits), 1, figsize=(9, 3.2 * len(splits) + 1.25), squeeze=False)
-    figure.suptitle(titles[plan["mode"]], fontsize=17, fontweight="bold", y=.97)
+    title = "Only our agent constrained · Rule value adjustment off" if plan.get("policy_only") else titles[plan["mode"]]
+    figure.suptitle(title, fontsize=17, fontweight="bold", y=.97)
     figure.text(.5, .925 if len(splits) > 1 else .88,
                 "Left hatched bar: initial checkpoint     •     Right solid bar: trained checkpoint",
                 ha="center", color="#3d5161", fontsize=10)

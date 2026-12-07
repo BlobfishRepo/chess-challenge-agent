@@ -121,7 +121,7 @@ const opened=new Map([...target.querySelectorAll('details')].map(e=>[e.dataset.m
 for(const run of runs){const details=document.createElement('details');details.dataset.mode=run.mode;
 details.open=opened.get(run.mode)??(run.mode==='candidate-only');
 const summary=document.createElement('summary');summary.style.padding='.6rem 0';
-summary.textContent=evalTitles[run.mode]+' · '+run.status+(run.planned?' · '+run.recorded+' / '+run.planned+' recorded · '+run.truncated+' cutoffs':'');
+summary.textContent=evalTitles[run.mode]+(run.policy_only?' · Rule value adjustment off':'')+' · '+run.status+(run.planned?' · '+run.recorded+' / '+run.planned+' recorded · '+run.truncated+' cutoffs':'');
 details.append(summary);target.append(details);
 if(run.planned){const bar=document.createElement('progress');bar.max=run.planned;bar.value=run.recorded;
 bar.setAttribute('aria-label',evalTitles[run.mode]+' games recorded');bar.style.width='min(100%, 30rem)';details.append(bar,document.createElement('br'))}

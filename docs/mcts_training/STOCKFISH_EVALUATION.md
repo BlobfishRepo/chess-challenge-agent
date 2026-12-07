@@ -82,3 +82,31 @@ outcomes, score, and rule losses by checkpoint, split, and Stockfish setting.
 As each setup finishes it exports `outcomes.png`, `outcomes.pdf`, CSV summaries,
 and game histories in JSONL and PGN to its own output directory. The dashboard
 links to each completed PDF.
+
+## Compare the policies with the rule value adjustment off
+
+This follow-up plays 240 games against the same six Stockfish settings. Both
+checkpoints use frozen NNUE and the same MCTS and rule enforcement. The learned
+rule value adjustment is off for both checkpoints. The schedule preserves the
+ten held-out test rules, seeds, and color pairings from the original one-sided
+evaluation. Compare the two policies in this run to isolate the policy update.
+Compare its trained row with the original trained row to assess the effect of
+the learned adjustment on the final policy.
+
+Fetch the updated branch into a second checkout. The original evaluation verifies
+its source hashes on resume, so keep its checkout and output path for that run.
+
+```bash
+cd "$HOME/core-stockfish-eval-git"
+git fetch origin mcts-core-stockfish-eval
+git worktree add --detach "$HOME/core-stockfish-policy-git" FETCH_HEAD
+cd "$HOME/core-stockfish-policy-git"
+export CORE_EVAL_ROOT="$HOME/chess-challenge-agent/artifacts/mcts/core-stockfish-policy-v29"
+CORE_EVAL_POLICY_ONLY=1 sbatch --account=root --partition=unlimited \
+  --array=0 --job-name=core-stockfish-policy scripts/mcts_training/evaluate_core_stockfish.slurm
+```
+
+The score tables and figures are saved under `$CORE_EVAL_ROOT/candidate-only`.
+Start a second dashboard with the same `--root`, `--eval-root "$CORE_EVAL_ROOT"`,
+and `--serve --port 8782` to view this run while the original dashboard stays on
+8781. Forward `18782:127.0.0.1:8782` from your local machine.

@@ -1,9 +1,12 @@
+from pathlib import Path
 from types import SimpleNamespace
 
 import chess
+import torch
 
 from chess_app.core import TerminationReason
-from chess_app.mcts_training.core_stockfish_eval import StockfishOpponent, schedule
+from chess_app.mcts_training.core_stockfish_eval import StockfishOpponent, make_plan, schedule
+from chess_app.mcts_training.ladder import file_hash
 from chess_app.mcts_training.mirrored_game import MirroredChallengeGame
 from chess_app.mcts_training.state import clone_game
 from chess_app.rl.challenges import PRESETS
@@ -61,3 +64,43 @@ def test_schedule_matches_colors_and_checkpoints_on_the_same_seed():
         ("Initial", chess.WHITE, 50), ("Initial", chess.BLACK, 50),
         ("Trained", chess.WHITE, 50), ("Trained", chess.BLACK, 50),
     ]
+
+
+def test_policy_only_matches_full_test_schedule_without_loading_residuals(tmp_path, monkeypatch):
+    class Engine:
+        id = {"name": "Stockfish fixture"}
+        options = {"UCI_Elo": SimpleNamespace(min=1320, max=3190)}
+
+        def configure(self, options):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            pass
+
+    monkeypatch.setattr(chess.engine.SimpleEngine, "popen_uci", lambda *_args, **_kwargs: Engine())
+    for name in ("nnue", "stockfish", "rm-initial.pt", "rm-final.pt"):
+        (tmp_path / name).write_text(name)
+    torch.save({}, tmp_path / "initial.pt")
+    torch.save({"metadata": {"rm_residual_sha256": file_hash(tmp_path / "rm-final.pt")}}, tmp_path / "final.pt")
+    args = SimpleNamespace(registry=Path("data/registry"), mode="candidate-only", policy_only=False,
+                           nnue=tmp_path / "nnue", stockfish=tmp_path / "stockfish", run=tmp_path, trained="final",
+                           nodes=5000, simulations=256, game_seconds=900, max_plies=1536, pairs=1, seed=50)
+    full_plan = make_plan(args)
+    assert all(candidate["residual"] for candidate in full_plan["candidates"])
+    # The checkpoint can still advertise its original sidecar. The diagnostic never opens either one.
+    (tmp_path / "rm-final.pt").write_text("Unusable residual")
+    args.policy_only = True
+    diagnostic = make_plan(args)
+    assert all(candidate["residual"] is None for candidate in diagnostic["candidates"])
+    assert all(not name.endswith(("rm-final.pt", "rm-initial.pt")) for name in diagnostic["input_hashes"])
+
+    def setups(plan):
+        return [(game_id, condition["name"], candidate["policy"], rung, color, seed, options)
+                for game_id, _, condition, candidate, rung, _, color, seed, options in schedule(plan)
+                if condition["split"] == "test"]
+
+    assert setups(diagnostic) == setups(full_plan)
+    assert len(setups(diagnostic)) == 240
