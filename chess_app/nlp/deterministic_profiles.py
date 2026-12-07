@@ -530,7 +530,7 @@ def behavioral_checks(ast, cases=fixture_cases):
                              "history": [[event_details(h) for h in e.history] for e in trace],
                              "compound_checked": len(ast.rules) > 1})
     if len(ast.rules) > 1:
-        trace = compound_witness(ast)
+        trace = compound_witness(ast, cases)
         evidence.append({"rule": "all", "case": "joint local completion",
                          "expected_failure": False, "finalized": True,
                          "events": [event_details(e) for e in trace],
@@ -539,7 +539,7 @@ def behavioral_checks(ast, cases=fixture_cases):
     return evidence
 
 
-def compound_witness(ast):
+def compound_witness(ast, cases=fixture_cases):
     """Find a trace that completes all rules using locally legal transition fixtures."""
     def passes(trace):
         monitor = compile_reward_machines(ast)
@@ -549,12 +549,17 @@ def compound_witness(ast):
         return not monitor.failed_rules
 
     left, right = ast.rules
+    if left.kind == right.kind == "FORBID":
+        trace = (event_witness(call("NOT", call("OR", left.expression, right.expression)), True),)
+        if passes(trace):
+            return trace
     if left.kind == right.kind == "AT_END":
         combined = call("AND", left.args[0], right.args[0])
         trace = (event_witness(combined, True, chess.WHITE),)
         if passes(trace):
             return trace
-    first, second = (fixture_cases(rule)[0][1] for rule in (left, right))
+    first, second = (next(trace for _, trace, _, failure in cases(rule) if not failure)
+                     for rule in (left, right))
     options = [first, second, first + second, second + first]
     for events in options:
         for reschedule in (False, True):

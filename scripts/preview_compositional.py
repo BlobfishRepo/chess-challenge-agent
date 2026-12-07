@@ -22,7 +22,7 @@ from chess_app.registry.storage import load_registry
 from chess_app.registry.synthetic import ingest_synthetic_rows
 
 
-def split_preview(rows, *, existing_shapes=(), familiar_goal=15, compositional_goal=15):
+def split_preview(rows, *, existing_shapes=(), existing_operators=(), familiar_goal=15, compositional_goal=15):
     groups = defaultdict(list)
     for row in rows:
         groups[row["abstract_structure"]].append(row)
@@ -50,7 +50,7 @@ def split_preview(rows, *, existing_shapes=(), familiar_goal=15, compositional_g
         if any(row["abstract_structure"] in existing_shapes for row in group):
             continue
         remaining = [row for row in train if row not in group]
-        known = {op for row in remaining for op in row["operators"]}
+        known = set(existing_operators) | {op for row in remaining for op in row["operators"]}
         if all(set(row["operators"]) <= known for row in group):
             train = remaining
             held.extend(group)
@@ -60,13 +60,11 @@ def split_preview(rows, *, existing_shapes=(), familiar_goal=15, compositional_g
         singleton = next((row for row in reversed(available) if not row.get("contrast_family")), None)
         familiar_structure = len(available) > 1 or (available and available[0]["abstract_structure"] in existing_shapes)
         if familiar_structure and singleton is not None and len(familiar) < familiar_goal:
-            familiar.append(singleton)
-            train.remove(singleton)
-    # Check again after assigning familiar holdouts.
-    known = {op for row in train for op in row["operators"]}
-    if any(set(row["operators"]) - known for row in held):
-        train.extend(familiar)
-        familiar.clear()
+            known = set(existing_operators) | {op for row in train if row is not singleton
+                                               for op in row["operators"]}
+            if all(set(row["operators"]) <= known for row in held):
+                familiar.append(singleton)
+                train.remove(singleton)
     return {name: [row["id"] for row in items] for name, items in
             (("train", train), ("familiar_validation", familiar), ("compositional_validation", held))}
 

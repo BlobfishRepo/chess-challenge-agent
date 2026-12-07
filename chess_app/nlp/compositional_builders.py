@@ -110,13 +110,14 @@ def quantified_relation(rng, *, mixed=False, geometry=False, current=False):
                                     _call(axis, _call("SQUARE", inner))),
                              f"m and n occupy the same {axis.lower()}")
     else:
-        relation = condition(rng.choice(("LTE", "GT")),
-            (_call("DISTANCE", _call("SQUARE", outer), _call("SQUARE", inner)), Literal(rng.randint(1, 3))),
-            "the distance between m and n satisfies the stated bound")
+        comparison, limit = rng.choice(("LTE", "GT")), rng.randint(1, 3)
+        relation = condition(comparison,
+            (_call("DISTANCE", _call("SQUARE", outer), _call("SQUARE", inner)), Literal(limit)),
+            f"m and n are {'at most' if comparison == 'LTE' else 'more than'} {limit} king steps apart")
     if current:
         relation = combine("AND", relation, condition(
-            "EQ", (_call("TYPE", _call("MAN", T)), _call("TYPE", outer)),
-            "the currently moved piece has the same type as m"))
+            "EQ", (_call("FILE", _call("TO", T)), _call("FILE", _call("SQUARE", outer))),
+            "the current destination shares a file with m"))
     inner_q = quantifier(inner_kind, inner, "OPP", second, relation)
     return quantifier(outer_kind, outer, "SELF", first, inner_q)
 

@@ -1,0 +1,50 @@
+{
+  "removed": [
+    {
+      "id": "CP-35fd4ff3fd25f1d2",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))",
+      "reason": "forbids the only successful SELF victory"
+    },
+    {
+      "id": "CP-50bd2165d3a48870",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))",
+      "reason": "duplicates the SELF victory condition"
+    },
+    {
+      "id": "CP-2c78080c25f21761",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CHECKMATE(T))))",
+      "reason": "opponent checkmate already prevents SELF victory"
+    }
+  ],
+  "review_flags": {
+    "CP-f20d65ad09641a23": [
+      "qualified_opponent_mate_restriction_already_implied_by_victory"
+    ]
+  },
+  "fixture_outcome_mismatches": {},
+  "replayed_member_fixtures": 4954,
+  "replayed_contrast_families": 142,
+  "split_counts": {
+    "train": 1488,
+    "familiar_validation": 131,
+    "compositional_validation": 128
+  },
+  "protected_key_count": 1658,
+  "population": 1747,
+  "structures": 519,
+  "counting_comparison": {
+    "members": [
+      "CP-460e0d1e5cdd8800",
+      "CP-b50c3d1267c13043"
+    ],
+    "thresholds": [
+      3,
+      3
+    ],
+    "observed_count": 4,
+    "completed": [
+      true,
+      false
+    ]
+  }
+}

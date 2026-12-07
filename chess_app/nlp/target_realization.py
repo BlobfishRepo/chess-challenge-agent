@@ -38,7 +38,8 @@ def import_target_wordings(export, response, *, near_duplicate_threshold=.92):
     """Validate a response without changing registry or split membership."""
     sources = {row["target_id"]: row for row in export["targets"]}
     accepted, rejected, flags = [], [], []
-    seen = set()
+    seen = {normalized_wording(text) for row in sources.values()
+            for text in (row.get("controlled_description"), row.get("natural_deterministic")) if text}
     for item in response.get("targets", []):
         target = sources.get(item.get("target_id"))
         if target is None:
@@ -62,6 +63,7 @@ def import_target_wordings(export, response, *, near_duplicate_threshold=.92):
                              "wording_sha256": text_hash(wording), "training_eligible": False,
                              "review_status": "pending_semantic_review",
                              "contrast_family": target.get("contrast_family"),
+                             "contrast_memberships": target.get("contrast_memberships", []),
                              "provisional_split": target.get("provisional_split"),
                              "provenance": {"schema": response.get("schema"),
                                             "batch_id": response.get("batch_id")}})

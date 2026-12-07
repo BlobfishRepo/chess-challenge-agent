@@ -42,8 +42,8 @@ def _actor_is(expression, actor):
     """Return true when an expression conjunctively fixes ACTOR(T)."""
     if _call(expression, "EQ"):
         left, right = expression.args
-        return ((_call(left, "ACTOR") and isinstance(right, Symbol) and right.name == actor) or
-                (_call(right, "ACTOR") and isinstance(left, Symbol) and left.name == actor))
+        return any(_call(a, "ACTOR") and a.args == (Symbol("T"),) and b == Symbol(actor)
+                   for a, b in ((left, right), (right, left)))
     return _call(expression, "AND") and any(_actor_is(arg, actor) for arg in expression.args)
 
 
@@ -59,14 +59,22 @@ def _contains_positive(expression, name, negated=False):
 def _mandatory_expressions(rule):
     if rule.kind in {"ACHIEVE", "AT_END", "WITHIN"}:
         return rule.args[-1:]
-    if rule.kind in {"BEFORE", "SEQUENCE"}:
+    if rule.kind == "SEQUENCE":
         return rule.args
-    if rule.kind in {"WHEN", "WITHIN_AFTER"}:
-        return rule.args[-1:]
     if rule.kind == "EACH_BLOCK":
         nested = rule.args[-1]
         return _mandatory_expressions(nested) if isinstance(nested, Rule) else ()
     return ()
+
+
+def _requires_current_mate(expression):
+    if _call(expression, "CHECKMATE"):
+        return expression.args == (Symbol("T"),)
+    if _call(expression, "AND"):
+        return any(map(_requires_current_mate, expression.args))
+    if _call(expression, "OR"):
+        return all(map(_requires_current_mate, expression.args))
+    return False
 
 
 def compatibility_findings(challenge):
@@ -80,7 +88,7 @@ def compatibility_findings(challenge):
         if rule.kind == "FORBID":
             forbidden.extend((index, expression) for expression in rule.args)
         for expression in expressions:
-            if _contains_positive(expression, "CHECKMATE") and _actor_is(expression, "OPP"):
+            if _requires_current_mate(expression) and _actor_is(expression, "OPP"):
                 findings.append(CompatibilityFinding(
                     "error", "mandatory_opponent_checkmate", index,
                     "SELF must win, but this mandatory condition requires OPP to deliver checkmate."))
@@ -88,9 +96,9 @@ def compatibility_findings(challenge):
                 findings.append(CompatibilityFinding(
                     "warning", "unscoped_mandatory_checkmate", index,
                     "Mandatory checkmate is not explicitly scoped to SELF."))
-        if rule.kind in {"SEQUENCE", "BEFORE"}:
+        if rule.kind == "SEQUENCE":
             terminal = next((position for position, expression in enumerate(rule.args)
-                             if _contains_positive(expression, "CHECKMATE")), None)
+                             if _requires_current_mate(expression)), None)
             if terminal is not None and terminal < len(rule.args) - 1:
                 findings.append(CompatibilityFinding(
                     "error", "required_event_after_checkmate", index,

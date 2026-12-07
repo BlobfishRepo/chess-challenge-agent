@@ -38,7 +38,8 @@ def cases(rule):
     expr = rule.expression
     if historical:
         hit = event_witness(historical[0].args[0], True)
-        histories = [tuple(with_index(hit, i + 1) for i in range(count)) for count in range(6)]
+        offset = 1 if hit.actor == chess.WHITE else 2
+        histories = [tuple(with_index(hit, 2*i + offset) for i in range(count)) for count in range(6)]
     else:
         prior = prior_events[0]
         from chess_app.nlp.synthetic import _call
@@ -48,11 +49,14 @@ def cases(rule):
                 hit = event_witness(_call(prior.name, Symbol("T")), True, color)
             except ValueError:
                 continue
-            histories.append((with_index(hit, 1),))
+            histories.append((with_index(hit, 1 if color == chess.WHITE else 2),))
     probes = {}
     for history in histories:
         for event in legal_events():
-            event = with_index(event, len(history) + 1, history)
+            ply = history[-1].turn_index + 1 if history else 1
+            if (ply % 2 == 1) != (event.actor == chess.WHITE):
+                ply += 1
+            event = with_index(event, ply, history)
             truth = bool(evaluate_expression(expr, event, validate=False))
             probes.setdefault(truth, event)
             if len(probes) == 2:
@@ -163,6 +167,8 @@ def export_targets(rows):
          "generation_family": row.get("family"), "complexity": row.get("complexity", {}),
          "contrast_family": row.get("contrast_family"),
          "contrast_factor": row.get("contrast_factor"),
+         "contrast_memberships": row.get("contrast_memberships", []),
+         "provenance": row.get("provenance"),
          "provisional_split": row.get("provisional_split"),
          "requested_natural_wordings": 3}
         for row in ordered]}
