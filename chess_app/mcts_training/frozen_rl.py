@@ -173,6 +173,8 @@ def fit(args):
     reference=deepcopy(model).eval()
     for p in reference.parameters():p.requires_grad_(False)
     configure_trainable(model,args.trainable)
+    frozen_search_snapshot=freeze_model(reference) if args.frozen_search_policy else None
+    protocol='fixed_search_teacher' if args.frozen_search_policy else 'online_self_play'
     rm_model=rm_target=rm_optimizer=None
     rm_replay=[];rm_rng=random.Random(args.seed+3100000000)
     if args.rm_residual:
@@ -189,8 +191,9 @@ def fit(args):
     atomic_json(args.output/'configuration.json',{'arguments':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},
         'input_sha256':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [args.policy,args.corpus,args.nnue,*([args.tablebase/'manifest.json'] if args.tablebase else [])]},
         'source_sha256':{name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            for name in ('frozen_rl.py','rm_residual.py','core_policy_training.py','search.py','frozen_nnue.py','network.py','train.py','outcome_actor.py')},
-        'dataset':document,'opening_audit':audit,'terminal_rewards':'authoritative controller +/-1,0; cutoffs have no outcome label',
+            for name in ('frozen_rl.py','rm_residual.py','core_policy_training.py','search.py','tactical.py','frozen_nnue.py','network.py','train.py','outcome_actor.py')},
+        'dataset':document,'opening_audit':audit,'training_protocol':protocol,
+        'terminal_rewards':'authoritative controller +/-1,0; cutoffs have no outcome label',
         'objective':'MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE + policy_outcome_weight*fresh terminal mixture PPO'+('; independent RM residual: MC MSE + 0.25*TD MSE in potential coordinates' if args.rm_residual else ''),
         'actor_protocol':'disabled' if not args.policy_outcome_weight else 'Conditional frozen MCTS proposal + neural mixture; recorded exact behavior probability; fresh completed games only; MCTS is not differentiated',
         'frozen_backbone':'Stockfish18 big NNUE; no gradients; static values only; outcome student not used in search',
@@ -220,6 +223,7 @@ def fit(args):
     started=perf_counter();bad_checks=0
     def progress(phase,**extra):
         atomic_json(args.output/'progress.json',{'phase':phase,'variant':args.variant,'iteration':len(history),
+            'training_protocol':protocol,
             'attempts':attempts,'completed':completed,'optimizer_updates':updates,
             'terminal_label_positions':terminal_positions,'search_policy_positions':policy_positions,
             'terminal_value_observations':observations,'elapsed_seconds':perf_counter()-started,
@@ -228,13 +232,13 @@ def fit(args):
             'terminal_policy_label_positions':actor_label_positions,
             'policy_outcome_rl_verified':active_policy_outcomes>0 and updates>0,
             'terminal_search_policy_observations':search_policy_observations,
-            'search_policy_rl_verified':search_policy_observations>0 and updates>0,
+            'search_policy_rl_verified':not args.frozen_search_policy and search_policy_observations>0 and updates>0,
             'rm_residual_enabled':args.rm_residual,'rm_optimizer_updates':rm_updates,
             'rm_residual_in_search':args.rm_residual,
             'rm_mc_samples':rm_mc_samples,'rm_td_samples':rm_td_samples,'rm_crm_samples':rm_crm_samples,
             'rm_transition_rl_verified':rm_updates>0 and rm_mc_samples+rm_td_samples>0,
             'frozen_backbone_weight':1.,'endgame_tablebase':str(args.tablebase) if args.tablebase else None,
-            'rl_verified':((search_policy_observations>0 or observations>0 or active_policy_outcomes>0) and updates>0) or (rm_updates>0 and rm_mc_samples+rm_td_samples>0),
+            'rl_verified':not args.frozen_search_policy and (((search_policy_observations>0 or observations>0 or active_policy_outcomes>0) and updates>0) or (rm_updates>0 and rm_mc_samples+rm_td_samples>0)),
             'playing_strength_validated':False,**extra})
     def checkpoint(path,iteration):
         rm_hash=None
@@ -254,7 +258,7 @@ def fit(args):
         csv_writer=None
         for iteration in range(1,args.rounds+1):
             if budget.training_done:break
-            snapshot=freeze_model(model)
+            snapshot=frozen_search_snapshot if frozen_search_snapshot is not None else freeze_model(model)
             snapshot_hash=hashlib.sha256(snapshot).hexdigest()
             rm_snapshot=rm_residual.snapshot(rm_model) if rm_model is not None else None
             progress('collecting_training_games',current_round=iteration)
@@ -284,7 +288,8 @@ def fit(args):
                 terminal_positions+=sum(s.value is not None and s.target_kind=='terminal_outcome' for s in samples)
                 actor_label_positions+=sum(s.value is not None and s.target_kind=='terminal_outcome' and s.actor_info is not None for s in samples)
                 stream.write(json.dumps(record)+'\n');stream.flush()
-                pgn.write(pgn_text(record,event='Frozen NNUE online MCTS RL'));pgn.flush()
+                event='Fixed search teacher' if args.frozen_search_policy else 'Frozen NNUE online MCTS RL'
+                pgn.write(pgn_text(record,event=event));pgn.flush()
                 if samples:replay.append(samples);fresh_games.append(samples)
                 replay=replay[-args.replay_games:]
                 progress('collecting_training_games',current_round=iteration)
@@ -331,14 +336,14 @@ def fit(args):
         stop_reason=stop_reason or budget.reason
     checkpoint(args.output/'final.pt',len(history))
     save_coverage()
-    summary={'attempts':attempts,'completed':completed,'optimizer_updates':updates,
+    summary={'attempts':attempts,'completed':completed,'optimizer_updates':updates,'training_protocol':protocol,
         'terminal_label_positions':terminal_positions,'search_policy_positions':policy_positions,
-        'terminal_value_observations':observations,'rl_verified':((search_policy_observations>0 or observations>0 or active_policy_outcomes>0) and updates>0) or (rm_updates>0 and rm_mc_samples+rm_td_samples>0),
+        'terminal_value_observations':observations,'rl_verified':not args.frozen_search_policy and (((search_policy_observations>0 or observations>0 or active_policy_outcomes>0) and updates>0) or (rm_updates>0 and rm_mc_samples+rm_td_samples>0)),
         'terminal_search_policy_observations':search_policy_observations,
         'rm_residual_enabled':args.rm_residual,'rm_optimizer_updates':rm_updates,
         'rm_mc_samples':rm_mc_samples,'rm_td_samples':rm_td_samples,'rm_crm_samples':rm_crm_samples,
         'rm_transition_rl_verified':rm_updates>0 and rm_mc_samples+rm_td_samples>0,
-        'search_policy_rl_verified':search_policy_observations>0 and updates>0,
+        'search_policy_rl_verified':not args.frozen_search_policy and search_policy_observations>0 and updates>0,
         'terminal_policy_observations':policy_outcome_observations,
         'active_terminal_policy_observations':active_policy_outcomes,
         'terminal_policy_label_positions':actor_label_positions,
@@ -364,6 +369,8 @@ def main(argv=None):
     p.add_argument('--no-teacher-stop',action='store_true',help='Record teacher regression without ending training')
     p.add_argument('--checkpoint-every',type=int,default=1)
     p.add_argument('--save-latest',action='store_true',help='Atomically refresh latest.pt in this new run after each round')
+    p.add_argument('--frozen-search-policy',action='store_true',
+                   help='Keep the initial policy fixed in games that produce search targets')
     p.add_argument('--rm-residual',action='store_true')
     p.add_argument('--rm-crm-rules',type=int,default=2)
     p.add_argument('--rm-shaping-scale',type=float,default=.1)
@@ -388,6 +395,8 @@ def main(argv=None):
     from chess_app.mcts_training.frozen_nnue import add_prior_arguments,prior_options
     add_prior_arguments(p)
     args=p.parse_args(argv)
+    if args.frozen_search_policy and (args.rm_residual or args.neural_exploration or args.policy_outcome_weight or args.outcome_weight):
+        p.error('A fixed search teacher requires frozen values and visit targets without neural behavior mixing')
     import math
     if (not math.isfinite(args.neural_exploration) or not 0<=args.neural_exploration<=1
             or not math.isfinite(args.policy_outcome_weight) or args.policy_outcome_weight<0

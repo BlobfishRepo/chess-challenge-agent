@@ -113,6 +113,8 @@ def make_plan(args):
     rungs = [{"label": label, "elo": elo.min, "p": p} for label, p in
              (("Min / 50%", .5), ("Min / 75%", .75), ("Min / 90%", .9))]
     rungs += [{"label": str(rating), "elo": rating, "p": 1.} for rating in (elo.min, 1500, 1800)]
+    if getattr(args, "uci_elo_only", False):
+        rungs = [dict(rung, schedule_index=index) for index, rung in enumerate(rungs) if rung["p"] == 1.]
     hashes = {str(path): file_hash(path) for path in (args.nnue, args.stockfish)}
     candidates = []
     for label, stem in (("Initial", "initial"), ("Trained", args.trained)):
@@ -157,7 +159,8 @@ def schedule(plan):
             for rung_index, rung in enumerate(plan["rungs"]):
                 for candidate_index, candidate in enumerate(plan["candidates"]):
                     for color in (chess.WHITE, chess.BLACK):
-                        game_id = f"{pair:04d}-{condition_index:03d}-{rung_index}-{candidate_index}-{int(color)}"
+                        original_rung = rung.get("schedule_index", rung_index)
+                        game_id = f"{pair:04d}-{condition_index:03d}-{original_rung}-{candidate_index}-{int(color)}"
                         yield (game_id, plan["mode"], condition, candidate, rung, pair, color, seed, plan["options"])
 
 
@@ -227,6 +230,7 @@ def main(argv=None):
     parser.add_argument("--mode", choices=MODES, required=True)
     parser.add_argument("--policy-only", action="store_true",
                         help="Compare initial and final policies on the one-sided Core test split with both RM residuals off")
+    parser.add_argument("--uci-elo-only", action="store_true", help="Evaluate the three Elo settings without random mixing")
     for name in ("run", "nnue", "stockfish", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--registry", type=Path, default=Path("data/registry"))

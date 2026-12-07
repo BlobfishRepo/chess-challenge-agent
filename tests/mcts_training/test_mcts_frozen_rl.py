@@ -123,9 +123,10 @@ def test_requests_use_registered_grammar_and_balance_both_colors_for_all_conditi
     assert not game.is_over and len(game.board.piece_map())==32
 
 
-@pytest.mark.parametrize('terminal_start',[False,True])
-@pytest.mark.parametrize('policy_only',[False,True])
-def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlabelled(tmp_path,monkeypatch,terminal_start,policy_only):
+@pytest.mark.parametrize('terminal_start,policy_only,frozen_teacher', [
+    (False,False,False),(True,False,False),(False,True,False),(True,True,False),(True,False,True),
+])
+def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlabelled(tmp_path,monkeypatch,terminal_start,policy_only,frozen_teacher):
     import json
     from chess_app.mcts_training.frozen_rl import main
     from chess_app.mcts_training.network import save_checkpoint
@@ -158,6 +159,8 @@ def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlab
     save_corpus(corpus,[sample(),sample()],['train','validation'],{'format':'knowledge-teacher-corpus-v1'})
     output=tmp_path/'online'
     extra=(['--trainable','policy','--outcome-weight','0','--no-teacher-stop','--rm-residual'] if policy_only else [])
+    if frozen_teacher:
+        extra=['--trainable','policy','--outcome-weight','0','--no-teacher-stop','--frozen-search-policy']
     # A deliberately failing retention threshold must not stop the full recipe.
     import chess_app.mcts_training.pretrain as pretrain
     original_measure=pretrain.measure
@@ -167,19 +170,26 @@ def test_complete_online_run_verifies_actual_terminal_rl_and_keeps_cutoffs_unlab
         result['policy_kl']=float(len(checks));checks.append(result)
         return result
     monkeypatch.setattr(pretrain,'measure',measure)
-    rounds=2 if policy_only else 1
+    rounds=2 if policy_only or frozen_teacher else 1
     assert main(['--policy',str(policy),'--corpus',str(corpus),'--nnue',str(binary),'--output',str(output),
         '--workers','1','--threads','1','--rounds','1','--games-per-round','1','--simulations','1',
         '--max-plies','1','--updates-per-round','1','--batch-size','1','--seconds','30','--game-seconds','10',
         '--rounds',str(rounds),'--checkpoint-every','25','--save-latest','--patience','1',*extra])==0
     summary=json.loads((output/'summary.json').read_text())
     assert summary['optimizer_updates']==rounds and summary['attempts']==rounds and summary['completed']==rounds*int(terminal_start)
-    assert summary['terminal_value_observations']==rounds*int(terminal_start and not policy_only)
-    assert summary['rl_verified'] is (terminal_start or policy_only)
-    assert summary['search_policy_rl_verified'] is terminal_start
+    assert summary['terminal_value_observations']==rounds*int(terminal_start and not policy_only and not frozen_teacher)
+    assert summary['rl_verified'] is ((terminal_start or policy_only) and not frozen_teacher)
+    assert summary['search_policy_rl_verified'] is (terminal_start and not frozen_teacher)
     assert summary['terminal_label_positions']==rounds*int(terminal_start) and summary['search_policy_positions']==rounds
     assert summary['playing_strength_validated'] is False
-    record=json.loads((output/'experience.jsonl').read_text().splitlines()[0])
+    records=[json.loads(line) for line in (output/'experience.jsonl').read_text().splitlines()]
+    record=records[0]
+    if frozen_teacher:
+        from chess_app.mcts_training.network import load_checkpoint
+        assert len({row['policy_snapshot'] for row in records}) == 1
+        initial,_=load_checkpoint(output/'initial.pt')
+        final,_=load_checkpoint(output/'final.pt')
+        assert any(not torch.equal(initial.state_dict()[key], tensor) for key,tensor in final.state_dict().items())
     if terminal_start:
         assert record['outcome']=='completed' and record['trace'][0]['value_target']==1.
     else:

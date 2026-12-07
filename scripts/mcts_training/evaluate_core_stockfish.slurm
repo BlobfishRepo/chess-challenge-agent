@@ -19,6 +19,7 @@ nnue="${CORE_NNUE:-$research/mcts-research-20261201-v5/static-helper/src/stockfi
 stockfish="${CORE_STOCKFISH:-$research/stockfish-ladder-18-linux-v1/stockfish}"
 
 extra=()
+if [[ "${CORE_EVAL_UCI_ELO_ONLY:-0}" == 1 ]]; then extra+=(--uci-elo-only); fi
 if [[ "${CORE_EVAL_POLICY_ONLY:-0}" == 1 ]]; then
   if [[ "$mode" != candidate-only ]]; then
     echo 'Policy-only evaluation requires submitting with --array=0.' >&2

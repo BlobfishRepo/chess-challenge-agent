@@ -104,3 +104,11 @@ def test_policy_only_matches_full_test_schedule_without_loading_residuals(tmp_pa
 
     assert setups(diagnostic) == setups(full_plan)
     assert len(setups(diagnostic)) == 240
+    args.uci_elo_only = True
+    short_plan = make_plan(args)
+    short_setups = [(game_id, name, policy, rung["label"], color, seed, options)
+                    for game_id, name, policy, rung, color, seed, options in setups(short_plan)]
+    assert short_setups == [(game_id, name, policy, rung["label"], color, seed, options)
+                            for game_id, name, policy, rung, color, seed, options in setups(diagnostic)
+                            if rung["p"] == 1.]
+    assert len(short_setups) == 120
