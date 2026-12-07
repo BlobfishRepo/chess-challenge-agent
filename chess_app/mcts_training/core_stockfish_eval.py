@@ -2,7 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from functools import lru_cache
 from itertools import zip_longest
 import json
@@ -73,12 +73,18 @@ def play_game(task, deadline):
     config = SearchConfig(simulations=options["simulations"], move_seconds=0, reuse_tree=True,
                           solve_tree=True, minimax_weight=.25)
     openings = [OPENINGS[pair % len(OPENINGS)][1].split()] if mode == "standard" else None
-    with chess.engine.SimpleEngine.popen_uci(options["stockfish"], timeout=30) as engine:
-        engine.configure({**BASE_OPTIONS, "UCI_Elo": rung["elo"]})
+    with ExitStack() as resources:
+        if rung.get("kind") == "mcts-rollout":
+            from chess_app.mcts_training.rollout_opponent import rollout_opponent
+            opponent_factory = lambda player_seed: rollout_opponent(rung, player_seed)
+        else:
+            engine = resources.enter_context(chess.engine.SimpleEngine.popen_uci(options["stockfish"], timeout=30))
+            engine.configure({**BASE_OPTIONS, "UCI_Elo": rung["elo"]})
+            opponent_factory = lambda player_seed: StockfishOpponent(engine, options["nodes"], rung["p"], player_seed)
         result = evaluate_matches(
             lambda _: RootGuidedMCTSAgent(config, model, seed=seed),
             (ChallengeSpec(condition["name"], condition["grammar"]),),
-            opponent=rung["label"], opponent_factory=lambda _: StockfishOpponent(engine, options["nodes"], rung["p"], seed),
+            opponent=rung["label"], opponent_factory=opponent_factory,
             games=1, candidate_color=color, both_constrained=mode == "both-constrained", allow_terminal_start=True,
             seed=seed, max_plies=options["max_plies"], max_seconds=options["game_seconds"],
             stop_requested=stopped, verbose=False, opening_sequences=openings,
@@ -180,7 +186,7 @@ def lock_output(output):
         yield
 
 
-def run(plan, output, workers, seconds):
+def run(plan, output, workers, seconds, *, selected_tasks=None, export_results=True):
     output.mkdir(parents=True, exist_ok=True)
     with lock_output(output):
         config_path = output / "configuration.json"
@@ -191,7 +197,7 @@ def run(plan, output, workers, seconds):
             atomic_json(config_path, plan)
         games = output / "games"
         games.mkdir(exist_ok=True)
-        tasks = list(schedule(plan))
+        tasks = list(schedule(plan)) if selected_tasks is None else selected_tasks
         records = []
         pending = []
         for task in tasks:
@@ -215,7 +221,7 @@ def run(plan, output, workers, seconds):
                         print(f"{plan['mode']}: {len(records)}/{len(tasks)} games recorded", flush=True)
                         updated = perf_counter()
             complete = len(records) == len(tasks)
-            if complete:
+            if complete and export_results:
                 export(plan, records, output)
         except Exception:
             atomic_json(output / "progress.json", progress(plan, records, "error", workers))

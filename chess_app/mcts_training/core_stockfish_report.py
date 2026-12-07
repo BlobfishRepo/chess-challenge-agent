@@ -24,8 +24,10 @@ def progress(plan, records, status, workers):
     grouped = defaultdict(list)
     for row in records:
         grouped[row["split"], row["opponent"], row["candidate"]].append(row)
+    planned_counts = plan.get("planned_by_rung", {})
     by_rung = [{"split": split, "opponent": rung["label"], "candidate": candidate["label"],
-                **counts(grouped[split, rung["label"], candidate["label"]], 2 * plan["pairs"] * n)}
+                **counts(grouped[split, rung["label"], candidate["label"]],
+                         planned_counts.get(split, {}).get(rung["label"], 0) if planned_counts else 2 * plan["pairs"] * n)}
                for split, n in rule_counts.items() for rung in plan["rungs"] for candidate in plan["candidates"]]
     planned = sum(cell["planned"] for cell in by_rung)
     return {"mode": plan["mode"], "policy_only": plan.get("policy_only", False),
