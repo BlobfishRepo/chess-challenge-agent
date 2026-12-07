@@ -1,8 +1,8 @@
 # Constrained beam diagnostic
 
-[Evidence directory](../../../artifacts/nlp/review-evidence/constrained-beam-diagnostic/) · [Latency analysis](../../../artifacts/nlp/review-evidence/constrained-beam-diagnostic/latency-analysis.md) · [Machine-readable summary](../../../artifacts/nlp/review-evidence/constrained-beam-diagnostic/summary.json)
+[Evidence directory](../../../artifacts/diagnostics/nlp/constrained-beam-diagnostic/) · [Latency analysis](../../../artifacts/diagnostics/nlp/constrained-beam-diagnostic/latency-analysis.md) · [Machine-readable summary](../../../artifacts/diagnostics/nlp/constrained-beam-diagnostic/summary.json)
 
-The [raw ranked predictions](../../../artifacts/nlp/review-evidence/constrained-beam-diagnostic/predictions.jsonl) have SHA-256 `bbb13dba8fd80447f8b2524db5443079baee98400e162e0a3ec8613b1a43e57f`.
+The [raw ranked predictions](../../../artifacts/diagnostics/nlp/constrained-beam-diagnostic/predictions.jsonl) have SHA-256 `bbb13dba8fd80447f8b2524db5443079baee98400e162e0a3ec8613b1a43e57f`.
 
 Core top-1 stayed at 11/60 at every width. Widths three and five each reached 15/60 oracle. On the 47 Core inputs measured with the lexical cache at width five, p95 was 31.31 s versus 30.20 s for width three on those inputs. That comparison uses different cache policies. Keep greedy as the interactive default.
 
@@ -80,13 +80,13 @@ $text = 'You cannot castle until you have made a capture.'
 & $py -B -m chess_app.nlp translate $text --backend seq2seq --checkpoint $checkpoint --device cuda --show-raw --beam-width 3 --candidate-count 3
 
 # Beam diagnostic across all three unchanged validation populations
-& $py -B -m artifacts.nlp.review-evidence.constrained-beam-diagnostic.run_diagnostic --device cuda --output 'artifacts/nlp/review-evidence/constrained-beam-diagnostic-replay'
+& $py -B -m artifacts.diagnostics.nlp.constrained-beam-diagnostic.run_diagnostic --device cuda --output 'artifacts/diagnostics/nlp/constrained-beam-diagnostic-replay'
 
 # Continue a diagnostic from its existing complete prediction rows
-& $py -B -m artifacts.nlp.review-evidence.constrained-beam-diagnostic.run_diagnostic --device cuda --resume
+& $py -B -m artifacts.diagnostics.nlp.constrained-beam-diagnostic.run_diagnostic --device cuda --resume
 
 # Regenerate machine-readable reports from the stored predictions
-& $py -B -m artifacts.nlp.review-evidence.constrained-beam-diagnostic.run_diagnostic --report-only
+& $py -B -m artifacts.diagnostics.nlp.constrained-beam-diagnostic.run_diagnostic --report-only
 
 # Profile prefix handling and model generation for a single input
 & $py -B scripts/profile_constrained_decoding.py --checkpoint $checkpoint --text $text --device cuda --beam-width 3 --candidate-count 3

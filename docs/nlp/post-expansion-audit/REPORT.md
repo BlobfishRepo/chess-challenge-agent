@@ -1,6 +1,6 @@
 # Post-expansion comparative prediction audit
 
-[Paired predictions, confidence probes, and experiment plan](../../../artifacts/nlp/review-evidence/post-expansion-audit/)
+[Paired predictions, confidence probes, and experiment plan](../../../artifacts/diagnostics/nlp/post-expansion-audit/)
 
 Expanded training improved Core NLP from **9/60 to 11/60**, while Generic Core moved from **27/67 to 24/67**. Shared-validation exact matches fell from 36/127 to 35/127. Expanded Synthesis validation reached **103/114** at the selected epoch and **112/114** at epoch 15. The synthesis results establish generalization to held-out targets and contrast families within the generation distribution. Their transfer to Core is limited.
 
@@ -25,4 +25,4 @@ Implement a small constrained beam diagnostic next, using widths 1, 3 and 5 on t
 
 The paired CSV contains all 127 shared validation rows with original wording, registered identity, both saved predictions, statuses and heuristic flags. The structural CSV covers all 241 expanded evaluation rows, with reproducible neighboring training IDs. The summary contains all 30 loss entries per run and the six saved generation evaluations per run. Findings use validation artifacts and bounded local diagnostics. Core test was outside the audit. The audit does not establish arbitrary semantic equivalence or prove that a suggested intervention will improve Core.
 
-Reproduce the descriptive artifacts from the repository root with `.\.venv\Scripts\python.exe -B -m artifacts.nlp.review-evidence.post-expansion-audit.build_audit`. The sibling `probe_confidence` and `probe_wording` modules reproduce the bounded diagnostics with cached checkpoints. Both local loads reported that shared and output embeddings were present with different values and explicitly retained the separate tensors. The diagnostic code left checkpoint files intact.
+Reproduce the descriptive artifacts from the repository root with `.\.venv\Scripts\python.exe -B -m artifacts.diagnostics.nlp.post-expansion-audit.build_audit`. The sibling `probe_confidence` and `probe_wording` modules reproduce the bounded diagnostics with cached checkpoints. Both local loads reported that shared and output embeddings were present with different values and explicitly retained the separate tensors. The diagnostic code left checkpoint files intact.

@@ -6,20 +6,30 @@ from chess_app.grammar import Challenge, Literal, Rule, Symbol
 from chess_app.nlp.compositional import combine, geometry, requirement as paired_requirement, scoped
 from chess_app.nlp.synthetic import Condition, _call, _render_rule
 
-VERSION = "compositional-refinement-v1"
+VERSION = "compositional-synthesis-final-v1"
 PIECES = ("PAWN", "KNIGHT", "BISHOP", "ROOK", "QUEEN")
 T = Symbol("T")
 
 # Preview limits are independent of the number of candidates investigated.
 FAMILIES = {
-    "predicates": {"piece_roles": 6, "movement": 4, "event_board": 4, "material": 3,
-                   "negation": 4, "three_way": 4},
-    "quantification": {"nested_relationship": 12, "independent_quantifiers": 5,
-                       "quantified_event": 4, "quantified_deadline": 4},
-    "history": {"previous_piece": 4, "previous_event": 3, "occurrence": 3, "event_count": 4,
-                "BEFORE": 3, "SEQUENCE": 3, "WHEN": 3, "WITHIN": 2, "WITHIN_AFTER": 3, "EACH_BLOCK": 2},
-    "compound": {"final_and_achievement": 5, "deadline_and_restriction": 5, "three_rules": 5},
-    "fundamental": {"special_events": 5},
+    "predicates": {"piece_roles": 100, "movement": 100, "event_board": 100, "material": 100,
+                   "negation": 100, "three_way": 100},
+    "quantification": {"nested_relationship": 56, "nested_mixed_quantifiers": 56,
+                       "independent_quantifiers": 56, "quantified_event": 56,
+                       "quantified_deadline": 56, "quantified_geometry": 55,
+                       "quantified_current_piece": 55, "quantified_history": 55,
+                       "quantified_final": 55},
+    "history": {"previous_piece": 40, "previous_event": 40, "occurrence": 40, "event_count": 40,
+                "BEFORE": 40, "SEQUENCE": 40, "WHEN": 40, "WITHIN": 40,
+                "WITHIN_AFTER": 40, "EACH_BLOCK": 40},
+    "compound": {"final_and_achievement": 24, "deadline_and_restriction": 24,
+                 "multiple_restrictions": 23, "multiple_achievements": 23,
+                 "mixed_actor_restrictions": 23, "history_and_event": 23,
+                 "quantified_and_event": 23, "quantified_and_history": 23,
+                 "final_and_restriction": 23, "final_and_temporal": 23,
+                 "multiple_temporal": 23, "three_rules": 23,
+                 "four_rules": 23},
+    "fundamental": {"special_events": 200},
 }
 CAPACITY_GOALS = dict(zip(FAMILIES, (600, 500, 400, 300, 200)))
 
@@ -88,6 +98,34 @@ def related(rng):
     return quantifier(rng.choice(("EXISTS", "FORALL")), outer, "SELF", first, nested)
 
 
+def quantified_relation(rng, *, mixed=False, geometry=False, current=False):
+    """Build nested relationships in which every introduced variable is used."""
+    outer, inner = Symbol("m"), Symbol("n")
+    first, second = rng.sample(PIECES, 2)
+    outer_kind = rng.choice(("EXISTS", "FORALL"))
+    inner_kind = rng.choice(("EXISTS", "FORALL")) if mixed else outer_kind
+    if geometry:
+        axis = rng.choice(("FILE", "RANK", "COLOR"))
+        relation = condition("EQ", (_call(axis, _call("SQUARE", outer)),
+                                    _call(axis, _call("SQUARE", inner))),
+                             f"m and n occupy the same {axis.lower()}")
+    else:
+        relation = condition(rng.choice(("LTE", "GT")),
+            (_call("DISTANCE", _call("SQUARE", outer), _call("SQUARE", inner)), Literal(rng.randint(1, 3))),
+            "the distance between m and n satisfies the stated bound")
+    if current:
+        relation = combine("AND", relation, condition(
+            "EQ", (_call("TYPE", _call("MAN", T)), _call("TYPE", outer)),
+            "the currently moved piece has the same type as m"))
+    inner_q = quantifier(inner_kind, inner, "OPP", second, relation)
+    return quantifier(outer_kind, outer, "SELF", first, inner_q)
+
+
+def compound(*results):
+    return (Challenge(tuple(rule for result in results for rule in result[0].rules)),
+            " ".join(result[1] for result in results), None)
+
+
 def guarded_history(rng, *, compare_piece):
     owner = rng.choice(("SELF", "OPP"))
     subject = "your previous move" if owner == "SELF" else "your opponent's previous move"
@@ -145,9 +183,16 @@ def generate(rng, family):
         item = combine("AND", moving, negate(rng.choice((event("CAPTURE"), combine("OR", check, captured)))))
     elif family == "three_way":
         item = combine("AND", moving, rng.choice((check, event("CAPTURE"))), spatial)
-    elif family in {"nested_relationship", "independent_quantifiers", "quantified_event", "quantified_deadline"}:
+    elif family in {"nested_relationship", "nested_mixed_quantifiers", "independent_quantifiers",
+                    "quantified_event", "quantified_deadline", "quantified_geometry",
+                    "quantified_current_piece", "quantified_history", "quantified_final"}:
         if family == "nested_relationship":
             return requirement(kind, scoped(actor, related(rng)))
+        if family in {"nested_mixed_quantifiers", "quantified_geometry", "quantified_current_piece"}:
+            item = quantified_relation(rng, mixed=family == "nested_mixed_quantifiers",
+                                       geometry=family == "quantified_geometry",
+                                       current=family == "quantified_current_piece")
+            return requirement(kind, scoped(actor, item))
         q1 = quantifier("EXISTS", Symbol("m"), "SELF", piece,
                         condition("DEFENDED", (Symbol("m"),), "m is defended after the move"))
         if family == "independent_quantifiers":
@@ -158,6 +203,10 @@ def generate(rng, family):
             item = combine("AND", rng.choice((check, captured)), q1)
         if family == "quantified_deadline":
             return temporal("WITHIN", (scoped("SELF", item),), rng.randrange(10, 41, 2))
+        if family == "quantified_history":
+            item = combine("AND", q1, guarded_history(rng, compare_piece=False))
+        if family == "quantified_final":
+            return temporal("AT_END", (q1,))
     elif family in {"previous_piece", "previous_event"}:
         item = combine("AND", guarded_history(rng, compare_piece=family == "previous_piece"),
                        rng.choice((captured, check, moving)))
@@ -180,7 +229,10 @@ def generate(rng, family):
             first = scoped("SELF", capture(piece))
         n = rng.randrange(4, 31, 2)
         return temporal(family, (second,) if family in {"WITHIN", "EACH_BLOCK"} else (first, second), n)
-    elif family in {"final_and_achievement", "deadline_and_restriction", "three_rules"}:
+    elif family in {"final_and_achievement", "deadline_and_restriction", "multiple_restrictions",
+                    "multiple_achievements", "mixed_actor_restrictions", "history_and_event",
+                    "quantified_and_event", "quantified_and_history", "final_and_restriction",
+                    "final_and_temporal", "multiple_temporal", "three_rules", "four_rules"}:
         safe = scoped("SELF", rng.choice((event("CASTLE"), combine("AND", moving, check), combine("AND", moving, captured))))
         achievement = scoped("SELF", capture(other))
         if family == "final_and_achievement":
@@ -189,14 +241,45 @@ def generate(rng, family):
             results = (left, right)
         elif family == "deadline_and_restriction":
             results = (requirement("FORBID", safe), temporal("WITHIN", (achievement,), rng.randrange(8, 41, 2)))
-        else:
+        elif family == "multiple_restrictions":
+            results = (requirement("FORBID", scoped("SELF", combine("AND", moving, event("CHECK")))),
+                       requirement("FORBID", scoped("SELF", capture(other))))
+        elif family == "multiple_achievements":
+            results = (requirement("ACHIEVE", scoped("SELF", capture(piece))),
+                       requirement("ACHIEVE", scoped("SELF", combine("AND", piece_role(other), event("CHECK")))))
+        elif family == "mixed_actor_restrictions":
+            results = (requirement("FORBID", scoped("SELF", combine("AND", moving, event("CHECK")))),
+                       requirement("FORBID", scoped("OPP", capture(other))))
+        elif family == "history_and_event":
+            results = (requirement("ACHIEVE", scoped("SELF", guarded_history(rng, compare_piece=True))),
+                       requirement("ACHIEVE", scoped("SELF", capture(other))))
+        elif family in {"quantified_and_event", "quantified_and_history"}:
+            q = scoped("SELF", quantified_relation(rng, mixed=True, geometry=True))
+            other_condition = (scoped("SELF", capture(other)) if family == "quantified_and_event" else
+                               scoped("SELF", guarded_history(rng, compare_piece=False)))
+            results = (requirement("ACHIEVE", q), requirement("ACHIEVE", other_condition))
+        elif family == "final_and_restriction":
+            results = (temporal("AT_END", (material(piece, "GT"),)),
+                       requirement("FORBID", scoped("SELF", combine("AND", moving, event("CHECK")))))
+        elif family == "final_and_temporal":
+            results = (temporal("AT_END", (material(piece, "GT"),)),
+                       temporal("WITHIN", (achievement,), rng.randrange(10, 31, 2)))
+        elif family == "multiple_temporal":
+            results = (temporal("WITHIN", (scoped("SELF", capture(piece)),), rng.randrange(8, 17, 2)),
+                       temporal("SEQUENCE", (scoped("SELF", capture(other)),
+                                             scoped("SELF", combine("AND", piece_role(piece), event("CHECK"))))))
+        elif family == "three_rules":
             return (Challenge((Rule("FORBID", (scoped("SELF", event("CASTLE")).expression,)),
                                Rule("ACHIEVE", (achievement.expression,)),
                                Rule("AT_END", (material(piece, "GT").expression,)))),
                     f"Never castle. Capture at least one {other.lower()}. Win with more surviving "
                     f"{piece.lower()}s than your opponent.", None)
-        return Challenge(tuple(rule for result in results for rule in result[0].rules)), " ".join(
-            result[1] for result in results), None
+        else:
+            results = (requirement("FORBID", scoped("SELF", event("CASTLE"))),
+                       requirement("ACHIEVE", scoped("SELF", capture(piece))),
+                       temporal("WITHIN", (scoped("SELF", capture(other)),), rng.randrange(10, 25, 2)),
+                       temporal("AT_END", (material(piece, "GT"),)))
+        return compound(*results)
     else:
         special = rng.choice(("CASTLE", "EN_PASSANT", "CHECKMATE"))
         item = event(special)

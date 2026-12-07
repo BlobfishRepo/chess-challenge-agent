@@ -1,10 +1,19 @@
-# Versioned NLP data and results
+# NLP model runs and historical evidence
 
 The authoritative classification and lifecycle catalog is
 [`data/nlp/catalog.json`](../../data/nlp/catalog.json). Registry-backed releases
-contain only ID references and may be written to fresh directories at this
-root. All tracked self-contained datasets and superseded experiment evidence
-are preserved under [`.archive`](.archive/).
+contain only ID references and belong under [datasets](../datasets/). Keep
+checkpoints, tokenizers, and run-associated metrics and predictions here.
+Existing historical datasets and model evidence are preserved under
+[`.archive`](.archive/).
+
+Keep synthesis inventories, fixtures, and realization batches under
+[`artifacts/synthesis/`](../synthesis/). Use versioned `final-vN` directories
+for compositional baselines and keep resumable intermediate files inside the
+relevant run. Standalone NLP diagnostics belong under
+[`artifacts/diagnostics/nlp/`](../diagnostics/nlp/). Use a temporary workspace
+for disposable previews and debugging replays. Keep permanent instructions
+in a README or under `docs/`.
 
 The repository keeps the inputs and evidence needed to inspect the current
 translation work. Saved model checkpoints and historical experiment output

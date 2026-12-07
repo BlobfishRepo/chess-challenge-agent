@@ -115,7 +115,7 @@ def timing(rows):
 
 
 def report(output):
-    audit = importlib.import_module("artifacts.nlp.review-evidence.post-expansion-audit.build_audit")
+    audit = importlib.import_module("artifacts.diagnostics.nlp.post-expansion-audit.build_audit")
     previous = read(OUT.parent / "post-expansion-audit/confidence-probe.json")
     probe_ids = {row["example_id"] for row in previous}
     groups = defaultdict(list)

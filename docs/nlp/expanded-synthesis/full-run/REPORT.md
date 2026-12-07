@@ -1,6 +1,6 @@
 # Full expanded synthesis run
 
-[Proposal batch, paraphrase export, and review notes](../../../../artifacts/nlp/review-evidence/expanded-synthesis/full-run/)
+[Proposal batch, paraphrase export, and review notes](../../../../artifacts/synthesis/expanded-synthesis/full-run/)
 
 The final batch contains **454 new normalized semantic targets, 836 wordings, and 101 complete contrastive families**. Fundamental and basic composition together account for 307 targets (67.6%), up from 49% in the limited preview. The run attempted 607 target specifications. It used seed 2026 and run ID `expanded-first-pass`.
 
@@ -35,7 +35,7 @@ Run from the repository root in PowerShell. Use fresh output paths. For byte-for
 
 ```powershell
 $py = '.\.venv\Scripts\python.exe'
-$source = 'artifacts/nlp/review-evidence/expanded-synthesis/full-run'
+$source = 'artifacts/synthesis/expanded-synthesis/full-run'
 $out = 'expanded-first-pass-reproduction'
 $inventory = 'docs/generic-core/consolidated-candidates/candidate-inventory.json'
 $tokenizer = 'runs/generic-core-base-native-30ep-20261205/best/tokenizer.json'

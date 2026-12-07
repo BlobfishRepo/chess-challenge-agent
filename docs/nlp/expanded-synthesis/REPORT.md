@@ -1,6 +1,6 @@
 # Expanded deterministic synthesis
 
-[Preview evidence and generation configuration](../../../artifacts/nlp/review-evidence/expanded-synthesis/)
+[Preview evidence and generation configuration](../../../artifacts/synthesis/expanded-synthesis/)
 
 The limited preview produced **100 new normalized targets, 175 wordings, and 14 complete contrastive families**. Contrast families account for 62 of those wordings. The preview exercised all configured families and all four tiers. Two independent runs produced byte-identical proposal batches.
 
@@ -16,7 +16,7 @@ From the repository root in PowerShell, choose fresh output paths. The generatio
 
 ```powershell
 $py = '.\.venv\Scripts\python.exe'
-$docs = 'artifacts/nlp/review-evidence/expanded-synthesis'
+$docs = 'artifacts/synthesis/expanded-synthesis'
 $inventory = 'docs/generic-core/consolidated-candidates/candidate-inventory.json'
 $tokenizer = 'runs/generic-core-base-native-30ep-20261205/best/tokenizer.json'
 

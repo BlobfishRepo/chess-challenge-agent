@@ -8,11 +8,11 @@ Start with the [alternative model investigation](alternative-model-investigation
 | Conservative IR pilot | [Matched results](conservative-ir-pilot/REPORT.md) | [Checkpoint metrics](conservative-ir-pilot/checkpoint-comparison.csv) and [paired predictions](conservative-ir-pilot/prediction-comparison.csv) |
 | Grounding and IR feasibility | [Findings](grounding-ir-feasibility/REPORT.md) | [Grounding and representation metrics](grounding-ir-feasibility/summary.json) and [round trips](grounding-ir-feasibility/round-trip-results.json) |
 | Natural-language adaptation | [Matched results](natural-language-adaptation/REPORT.md) | [Checkpoint metrics](natural-language-adaptation/checkpoint-comparison.csv) and [sampling breakdown](natural-language-adaptation/summary.json) |
-| Constrained beam search | [Results](constrained-beam-diagnostic/REPORT.md) | [Predictions, timings, and scripts](../../artifacts/nlp/review-evidence/constrained-beam-diagnostic/) |
-| Post-expansion comparison | [Results](post-expansion-audit/REPORT.md) | [Paired predictions, probes, and detailed analysis](../../artifacts/nlp/review-evidence/post-expansion-audit/) |
-| Expanded Synthesis publication | [Release and training preflight](expanded-synthesis/finalization/REPORT.md) | [Split manifest, registry reference, and ingestion record](../../artifacts/nlp/review-evidence/expanded-synthesis/finalization/) |
-| Expanded synthesis generation | [Infrastructure](expanded-synthesis/REPORT.md) and [full run](expanded-synthesis/full-run/REPORT.md) | [Preview](../../artifacts/nlp/review-evidence/expanded-synthesis/) and [full run](../../artifacts/nlp/review-evidence/expanded-synthesis/full-run/) |
-| Initial error audit | [Results](next-stage-audit/REPORT.md) | [Prediction errors and planning notes](../../artifacts/nlp/review-evidence/next-stage-audit/) |
+| Constrained beam search | [Results](constrained-beam-diagnostic/REPORT.md) | [Predictions, timings, and scripts](../../artifacts/diagnostics/nlp/constrained-beam-diagnostic/) |
+| Post-expansion comparison | [Results](post-expansion-audit/REPORT.md) | [Paired predictions, probes, and detailed analysis](../../artifacts/diagnostics/nlp/post-expansion-audit/) |
+| Expanded Synthesis publication | [Release and training preflight](expanded-synthesis/finalization/REPORT.md) | [Split manifest, registry reference, and ingestion record](../../artifacts/synthesis/expanded-synthesis/finalization/) |
+| Expanded synthesis generation | [Infrastructure](expanded-synthesis/REPORT.md) and [full run](expanded-synthesis/full-run/REPORT.md) | [Preview](../../artifacts/synthesis/expanded-synthesis/) and [full run](../../artifacts/synthesis/expanded-synthesis/full-run/) |
+| Initial error audit | [Results](next-stage-audit/REPORT.md) | [Prediction errors and planning notes](../../artifacts/diagnostics/nlp/next-stage-audit/) |
 | Grammar-aware debugging | [Report and probes](grammar-aware-debugging/REPORT.md) | Stored alongside the report |
 
 The evidence directories retain the detailed working notes and machine-readable outputs. The reports above are the entry points for decisions and commands.

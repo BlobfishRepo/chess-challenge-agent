@@ -1,6 +1,6 @@
 # Expanded Synthesis finalization
 
-[Training plan](training-plan.md) · [Split, review, and publication evidence](../../../../artifacts/nlp/review-evidence/expanded-synthesis/finalization/)
+[Training plan](training-plan.md) · [Split, review, and publication evidence](../../../../artifacts/synthesis/expanded-synthesis/finalization/)
 
 The inbox contained 432 proposed paraphrases for 216 source targets. The export batch, source IDs, grammar hashes and source text hashes matched. The inbox file was preserved. Its response envelope was adapted to the existing paraphrase importer after verification.
 

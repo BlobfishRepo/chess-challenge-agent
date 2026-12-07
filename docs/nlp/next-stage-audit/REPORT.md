@@ -1,6 +1,6 @@
 # NLP error analysis and next-stage audit
 
-[Prediction errors, complexity tables, and detailed planning notes](../../../artifacts/nlp/review-evidence/next-stage-audit/)
+[Prediction errors, complexity tables, and detailed planning notes](../../../artifacts/diagnostics/nlp/next-stage-audit/)
 
 ## Executive finding
 

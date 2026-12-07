@@ -200,14 +200,27 @@ def requirement(kind, condition):
 
 
 def select(candidates, training_structures, training_patterns, quotas):
+    """Coverage-aware deterministic selection with structural diminishing returns.
+
+    ``candidates`` may be keyed by category or generation family.  Quotas are
+    applied to the same keys. Contrastive pairs are selected atomically.
+    """
     known_shapes, known_patterns = set(training_structures), set(training_patterns)
+    shape_counts = Counter()
+    family_counts = Counter()
     selected = []
     for category, quota in quotas.items():
         pool = list(candidates[category])
         remaining = quota
         while remaining and pool:
-            best = max(pool, key=lambda row: (row["shape"] not in known_shapes,
-                                             len(row["patterns"] - known_patterns)))
+            best = max(pool, key=lambda row: (
+                row["shape"] not in known_shapes,
+                len(row["patterns"] - known_patterns),
+                -shape_counts[row["shape"]],
+                -family_counts[row.get("family", category)],
+                -row.get("complexity", {}).get("nodes", 0),
+                row.get("id", repr(row["shape"])),
+            ))
             pool.remove(best)
             group = [best]
             pair_key = best.get("contrast_key")
@@ -225,6 +238,8 @@ def select(candidates, training_structures, training_patterns, quotas):
                 selected.append(row)
                 known_shapes.add(row["shape"])
                 known_patterns.update(row["patterns"])
+                shape_counts[row["shape"]] += 1
+                family_counts[row.get("family", category)] += 1
             remaining -= len(group)
     return selected
 

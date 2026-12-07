@@ -19,7 +19,9 @@ from chess_app.nlp.deterministic import registry_rows
 from chess_app.nlp.deterministic_profiles import (behavioral_checks, event_details, event_witness,
     fixture_cases, grammar_identity, legal_events, normalized_wording, with_index)
 from chess_app.nlp.io import new_directory, read_json, write_json
+from chess_app.nlp.semantic_compatibility import semantic_compatibility
 from chess_app.nlp.synthetic import _depth, _walk
+from chess_app.nlp.target_realization import batch_targets
 from chess_app.registry.storage import load_registry
 from chess_app.registry.synthetic import ingest_synthetic_rows
 from scripts.preview_compositional import split_preview
@@ -138,12 +140,32 @@ def wording_metadata(row):
             "natural_wording_role": "natural_deterministic" if row.get("natural_deterministic") else None}
 
 
+def prompt_text(tokenizer, wording):
+    """Use the model's native chat prompt when present, otherwise plain seq2seq input."""
+    try:
+        return format_prompt(tokenizer, wording)
+    except ValueError as error:
+        if "chat template" not in str(error):
+            raise
+        return wording
+
+
 def export_targets(rows):
-    return {"schema": "target-paraphrases-v1", "targets": [
+    ordered = sorted(rows, key=lambda row: (row.get("contrast_family") or "~" + row["id"], row["id"]))
+    return {"schema": "target-realization-export-v1", "generator_version": VERSION, "targets": [
         {"target_id": row["id"], "grammar": row["grammar"], "grammar_sha256": text_hash(row["grammar"]),
          **wording_metadata(row), "semantic_tree": row["semantic_tree"],
-         "contrast_family": row.get("contrast_family"), "requested_natural_wordings": 3}
-        for row in rows]}
+         "semantic_annotations": {"category": row.get("category"),
+                                  "secondary_categories": row.get("secondary_categories", []),
+                                  "operators": row.get("operators", [])},
+         "semantic_notes": row.get("semantic_notes", []),
+         "verification": row.get("verification_detail", {"scope": row.get("verification")}),
+         "generation_family": row.get("family"), "complexity": row.get("complexity", {}),
+         "contrast_family": row.get("contrast_family"),
+         "contrast_factor": row.get("contrast_factor"),
+         "provisional_split": row.get("provisional_split"),
+         "requested_natural_wordings": 3}
+        for row in ordered]}
 
 
 def coverage(grammars, known_shapes=(), known_patterns=()):
@@ -160,7 +182,7 @@ def coverage(grammars, known_shapes=(), known_patterns=()):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--original", type=Path, default=Path("artifacts/nlp/review-evidence/compositional-preview-v3"))
+    parser.add_argument("--original", type=Path, default=Path("artifacts/synthesis/compositional/.archive/compositional-preview-v3"))
     parser.add_argument("--tokenizer", type=Path, required=True)
     parser.add_argument("--budget", type=int, default=180, help="Attempts per generation family")
     parser.add_argument("--seed", type=int, default=20261207)
@@ -207,6 +229,13 @@ def main():
             failures[family]["typed_or_depth"] += 1
             continue
         stages[family]["typed"] += 1
+        compatibility = semantic_compatibility(ast)
+        if compatibility["status"] == "rejected":
+            for finding in compatibility["findings"]:
+                if finding["severity"] == "error":
+                    failures[family]["semantic:" + finding["code"]] += 1
+            continue
+        stages[family]["semantic_compatibility_pass"] += 1
         identity = grammar_identity(grammar)
         if identity in identities or identity in encountered:
             failures[family]["normalized_duplicate"] += 1
@@ -222,7 +251,7 @@ def main():
             failures[family]["holdout"] += 1
             continue
         stages[family]["holdout_pass"] += 1
-        prompt_len = max(len(tokenizer.encode(format_prompt(tokenizer, text), add_special_tokens=False))
+        prompt_len = max(len(tokenizer.encode(prompt_text(tokenizer, text), add_special_tokens=False))
                          for text in (controlled, natural) if text)
         completion_len = len(tokenizer.encode(model_target(target), add_special_tokens=False)) + 1
         if prompt_len + 384 > 512 or completion_len > 384:
@@ -256,6 +285,9 @@ def main():
                "novel_structure": shape not in known_shapes, "novel_subtrees": sorted(map(repr, subtrees - known_patterns)),
                "agent_bytes": len(grammar), "prompt_tokens": prompt_len, "completion_tokens": completion_len,
                "verification": "evaluator_discovered_local_trace", "fixtures": fixtures,
+               "verification_detail": {"behavioral": "locally_witnessed",
+                   "complete_reachable_game": False, "compatibility": compatibility},
+               "semantic_notes": [item["detail"] for item in compatibility["findings"]],
                "provenance": {"version": VERSION, "seed": args.seed, "attempt": attempt}}
         row.update(wording_metadata(row))
         pools[family].append(row)
@@ -270,14 +302,26 @@ def main():
                 row.pop(key, None)
     # Ingestion compatibility uses a transient controlled-description projection.
     # The projection is never exported as a training input.
-    proposals = [
-        {"example_id": row["id"], "grammar": row["grammar"], "normalized_grammar": row["grammar"],
-         "grammar_sha256": text_hash(row["grammar"]), "text": row["controlled_description"],
-         "text_sha256": text_hash(row["controlled_description"]), "scope": "composed",
-         "template_id": row["family"], "generator_version": VERSION, "generation_method": "synthetic_template"}
-        for row in selected if row["agent_bytes"] <= 512]
+    proposals, projected_wordings = [], set()
+    for row in selected:
+        normalized = normalized_wording(row["controlled_description"])
+        if row["agent_bytes"] > 512 or normalized in projected_wordings:
+            continue
+        projected_wordings.add(normalized)
+        proposals.append(
+            {"example_id": row["id"], "grammar": row["grammar"], "normalized_grammar": row["grammar"],
+             "grammar_sha256": text_hash(row["grammar"]), "text": row["controlled_description"],
+             "text_sha256": text_hash(row["controlled_description"]), "scope": "composed",
+             "template_id": row["family"], "generator_version": VERSION,
+             "generation_method": "synthetic_template"})
     _, dry_run = ingest_synthetic_rows(snapshot, registry_rows({"schema": "deterministic-batch-v1",
                                                                 "examples": proposals}), run_id=VERSION)
+    split = split_preview(selected, existing_shapes={repr(shape) for shape in known_shapes},
+                          familiar_goal=max(15, round(len(selected) * .075)),
+                          compositional_goal=max(15, round(len(selected) * .075)))
+    assignment = {identifier: name for name, identifiers in split.items() for identifier in identifiers}
+    for row in selected:
+        row["provisional_split"] = assignment[row["id"]]
     metrics = {
         "seed": args.seed, "budget": args.budget, "training_sha256": manifest["combined_train_sha256"],
         "historical_counts": {"training_structures": len(historical["training_inventory"]["structures"]),
@@ -297,7 +341,7 @@ def main():
         "eligible_contrast_pairs": pair_counts,
         "selected_contrast_pairs": Counter(factor for _, factor in {
             (row["contrast_family"], row["contrast_factor"]) for row in selected if row.get("contrast_family")}),
-        "split": split_preview(selected, existing_shapes={repr(shape) for shape in known_shapes}, familiar_goal=12),
+        "split": split,
         "capacity_split_prototype": split_preview(
             [{**row, "contrast_family": row.get("contrast_key")} for items in pools.values() for row in items],
             existing_shapes={repr(shape) for shape in known_shapes}, familiar_goal=150, compositional_goal=150),
@@ -311,10 +355,26 @@ def main():
     for row in selected:
         for key in ("shape", "patterns", "contrast_key", "contrast_variant"):
             row.pop(key, None)
+    target_export = export_targets(selected)
+    batches = batch_targets(target_export, 100)
+    # Deterministic review sample favors complex, compound, quantified and contrastive targets.
+    review_sample = sorted(selected, key=lambda row: (
+        row["category"] in {"compound", "quantification"}, bool(row.get("contrast_family")),
+        row["complexity"]["tier"], row["novel_structure"], row["id"]), reverse=True)[:50]
+    write_json(args.output / "selected-targets.json", selected)
     write_json(args.output / "preview.json", selected)
     write_json(args.output / "candidate-inventory.json", compact_inventory)
     write_json(args.output / "metrics.json", metrics)
-    write_json(args.output / "paraphrase-targets.json", export_targets(selected))
+    write_json(args.output / "target-realization-export.json", target_export)
+    write_json(args.output / "paraphrase-targets.json", target_export)
+    write_json(args.output / "review-sample.json", review_sample)
+    write_json(args.output / "batch-manifest.json", {
+        "schema": "target-realization-batches-v1", "batch_size": 100,
+        "batches": [{"batch_index": batch["batch_index"], "batch_id": batch["batch_id"],
+                     "target_count": len(batch["targets"])} for batch in batches]})
+    (args.output / "batches").mkdir()
+    for batch in batches:
+        write_json(args.output / "batches" / f"batch-{batch['batch_index']:03d}.json", batch)
     print({key: metrics[key] for key in ("category_selected", "category_eligible", "selected_contrast_pairs")})
 
 
