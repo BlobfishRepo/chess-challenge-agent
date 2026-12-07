@@ -1,6 +1,6 @@
 import json
 
-from chess_app.mcts_training.research_reporting import read_progress
+from chess_app.mcts_training.research_reporting import read_progress, read_stockfish_progress
 
 
 def test_live_teacher_progress_and_policy_history_aggregate_without_losing_phase(tmp_path):
@@ -41,3 +41,32 @@ def test_full_policy_run_has_live_loss_history_and_nested_post_training_matches(
     assert data['online_histories'][0]['history'][0]['policy_kl']==.4
     assert data['screens']['mcts-research-full/online-core-policy/screen-standard']['completed_tasks']==1
     assert (run/'iteration-0001.json').read_bytes()==before
+
+
+def test_final_dashboard_keeps_unstarted_shards_in_the_denominator(tmp_path):
+    from chess_app.mcts_training.final_core_dashboard import latest_figures
+
+    benchmark = {"design": "crossed", "shards_per_mode": 2, "plan": {
+        "conditions": [{"split": "validation"}, {"split": "test"}],
+        "pairs": 2, "rungs": [{"label": "1320"}], "candidates": [{"label": "Trained"}],
+        "options": {}, "seed": 8,
+    }}
+    (tmp_path / 'benchmark.json').write_text(json.dumps(benchmark))
+    shard = tmp_path / 'shards/candidate-only/00'
+    shard.mkdir(parents=True)
+    (shard / 'progress.json').write_text(json.dumps({"status": "running", "cells": [
+        {"split": "validation", "opponent": "1320", "candidate": "Trained", "planned": 2,
+         "win": 1, "loss": 1, "candidate_rule_losses": 1},
+        {"split": "test", "opponent": "1320", "candidate": "Trained", "planned": 2, "truncated": 1},
+    ]}))
+    report = tmp_path / 'training-report-first'
+    report.mkdir()
+    value = report / 'value-calibration.pdf'
+    value.write_bytes(b'%PDF-fixture')
+    assert latest_figures(tmp_path)['/final/value-calibration.pdf'] == value
+    one, both, ordinary = read_stockfish_progress(tmp_path)
+    assert (one['recorded'], one['planned'], one['truncated'], one['status']) == (3, 8, 1, 'running')
+    validation, test = one['cells']
+    assert (validation['planned'], validation['pending'], validation['score']) == (4, 2, .5)
+    assert (test['planned'], test['pending'], test['score']) == (4, 3, None)
+    assert both['status'] == 'waiting' and ordinary['planned'] == 4

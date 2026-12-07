@@ -98,3 +98,22 @@ cutoffs. Run the report command again for a new set of figures after retries.
 For the report, show rule failures and unresolved games beside match score.
 Compare the one-sided test and both-constrained test before drawing conclusions
 about how well the final agent follows rules when its opponent plays freely.
+
+## Watch validation and test games live
+
+Use a separate checkout containing the dashboard update if the match array was
+started from the original benchmark commit. The match workers verify the hashes
+of their source files, so keep the original match checkout for retries.
+On the login host where you want to serve the dashboard:
+
+```bash
+"$HOME/chess-five-gpu-env-20261119/bin/python" -B \
+  -m chess_app.mcts_training.research_reporting \
+  --root "$CORE_FINAL_ROOT/training" --eval-root "$CORE_FINAL_ROOT" --serve --port 8786
+```
+
+Forward `18786:127.0.0.1:8786` to that host and open `http://localhost:18786`.
+Expand a constraint setup to see Train, Validation, and Test separately. The
+dashboard reads saved shard progress every ten seconds. Links to the policy,
+frozen value, and match figures appear when the corresponding report jobs
+write them.
