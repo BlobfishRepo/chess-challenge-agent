@@ -66,3 +66,39 @@ For live results, run the dashboard from this checkout with
 `--root "$experiment" --eval-root "$CORE_EVAL_ROOT" --serve --port 8783`, and
 forward `18783:127.0.0.1:8783` from your local shell. Results are under
 `$CORE_EVAL_ROOT/candidate-only`.
+
+## Run the outcome-driven RL version
+
+Set `CORE_TRAIN_MODE=rl` at submission to train from actual wins, draws and
+losses. The policy starts from the same Initial checkpoint. Eight workers use
+the current policy frozen within each round, tactical MCTS, and a 10% neural
+move mixture on positions where the result is not already solved. The update
+uses PPO clipping on the recorded behavior probabilities and terminal returns
+from fresh, completed games. MCTS visit targets, teacher replay, and the
+initial-policy anchor remain in the loss. Stockfish NNUE stays frozen and the
+learned rule value adjustment stays off.
+
+This is a separate run from the fixed teacher experiment. The launcher saves
+its files either way, and the dependent evaluation runs only if at least one
+active terminal policy update was recorded. Look for
+`policy_outcome_rl_verified` and `active_terminal_policy_observations` in
+`summary.json`. These fields verify that the RL loss was used. Playing strength
+still comes from the separate matches.
+
+```bash
+research="$HOME/chess-challenge-agent/artifacts/mcts"
+experiment=$(mktemp -d "$research/mcts-research-tactical-rl.XXXXXX") &&
+export CORE_RUN="$experiment/online-core-tactical-rl" CORE_EVAL_ROOT="$experiment/eval" &&
+train=$(CORE_TRAIN_MODE=rl sbatch --parsable --account=root --partition=unlimited \
+  --job-name=core-tactical-rl scripts/mcts_training/train_core_tactical_teacher.slurm) &&
+train=${train%%;*} &&
+echo "Training job: $train | Outputs: $experiment" &&
+CORE_EVAL_POLICY_ONLY=1 CORE_EVAL_UCI_ELO_ONLY=1 CORE_EVAL_SECONDS=10200 \
+  sbatch --account=root --partition=unlimited --time=03:00:00 --array=0 \
+  --dependency="afterok:$train" --job-name=core-stockfish-tactical-rl \
+  scripts/mcts_training/evaluate_core_stockfish.slurm
+```
+
+This keeps the 12-hour training and 3-hour evaluation limits and uses the same
+120-game benchmark described above. A dashboard can point at this experiment
+with `--root "$experiment" --eval-root "$CORE_EVAL_ROOT" --serve --port 8784`.

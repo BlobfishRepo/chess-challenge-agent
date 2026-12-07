@@ -110,6 +110,30 @@ def test_terminal_actor_uses_only_fresh_completed_behavior_not_replayed_or_cutof
     assert math.isfinite(fresh['terminal_policy_loss'])
 
 
+@pytest.mark.parametrize('observed', [False, True])
+def test_required_outcome_rl_gates_success_on_active_actor_observations(monkeypatch, tmp_path, observed):
+    from chess_app.mcts_training import frozen_rl
+
+    def fit(args):
+        assert args.policy_outcome_weight == .5 and args.neural_exploration == .1
+        args.output.mkdir()
+        (args.output / 'summary.json').write_text('{}')
+        return {'policy_outcome_rl_verified': observed}
+
+    monkeypatch.setattr(frozen_rl, 'fit', fit)
+    output = tmp_path / 'trial'
+    argv = ['--policy', 'initial.pt', '--corpus', 'teacher.npz', '--nnue', 'stockfish', '--output', str(output),
+            '--trainable', 'policy', '--outcome-weight', '0', '--neural-exploration', '.1',
+            '--policy-outcome-weight', '.5', '--require-policy-outcome-rl']
+    if observed:
+        assert frozen_rl.main(argv) == 0
+    else:
+        with pytest.raises(SystemExit) as error:
+            frozen_rl.main(argv)
+        assert error.value.code == 2
+    assert (output / 'summary.json').is_file()
+
+
 def test_requests_use_registered_grammar_and_balance_both_colors_for_all_conditions():
     from chess_app.rl.challenges import ChallengeSpec
     from chess_app.mcts_training.parallel_games import GameRequest,request_game

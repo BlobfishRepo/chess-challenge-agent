@@ -378,6 +378,8 @@ def main(argv=None):
     p.add_argument('--value-head-only-grad',action='store_true')
     p.add_argument('--neural-exploration',type=float,default=0.)
     p.add_argument('--policy-outcome-weight',type=float,default=0.)
+    p.add_argument('--require-policy-outcome-rl', action='store_true',
+                   help='Save the run but return failure if no active terminal policy update was observed')
     p.add_argument('--actor-clip',type=float,default=.2)
     p.add_argument('--device',default='cpu')
     p.add_argument('--reuse-tree',action='store_true')
@@ -402,6 +404,8 @@ def main(argv=None):
             or not math.isfinite(args.policy_outcome_weight) or args.policy_outcome_weight<0
             or not 0<args.actor_clip<1):p.error('Invalid terminal actor parameters')
     if args.policy_outcome_weight and not args.neural_exploration:p.error('Terminal actor updates require a positive neural exploration mixture')
+    if args.require_policy_outcome_rl and not args.policy_outcome_weight:
+        p.error('--require-policy-outcome-rl requires a positive --policy-outcome-weight')
     if args.trainable=='policy' and args.outcome_weight:p.error('Policy-only training requires --outcome-weight 0')
     if args.rm_crm_rules<0 or not math.isfinite(args.rm_shaping_scale) or args.rm_shaping_scale<0 or not math.isfinite(args.rm_learning_rate) or args.rm_learning_rate<=0:
         p.error('Invalid RM residual parameters')
@@ -413,7 +417,9 @@ def main(argv=None):
         p.error('Counts and budgets must be positive')
     if min(args.move_seconds,args.exploration_plies,args.teacher_weight,args.anchor_weight,args.outcome_weight,args.max_teacher_regression)<0:
         p.error('Loss weights and optional budgets must be nonnegative')
-    fit(args)
+    summary=fit(args)
+    if args.require_policy_outcome_rl and not summary['policy_outcome_rl_verified']:
+        p.exit(2, f'No active terminal policy updates recorded. Run files saved to {args.output}.\n')
     return 0
 
 
