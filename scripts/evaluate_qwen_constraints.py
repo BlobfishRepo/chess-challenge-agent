@@ -10,27 +10,86 @@ from chess_app.nlp.composition import compose_registry_datasets
 from chess_app.nlp.contracts import TranslationResult, model_target
 from chess_app.nlp.evaluation import evaluate_examples, summarize_details
 from chess_app.nlp.io import read_json, write_json
+from chess_app.registry.releases import _training_row
+from chess_app.registry.storage import RegistryPaths, RegistrySnapshot, read_jsonl
+
+
+def recorded_validation(run, config, membership, epochs):
+    """Recover the selected examples from the original validation artifacts."""
+    selected = {example_id for ids in membership.values() for example_id in ids}
+    reference = None
+    for epoch in epochs:
+        details = read_json(run / f"epoch-{epoch:03d}.json")["validation_report"]["details"]
+        rows = {}
+        for row in details:
+            example_id = row["example_id"]
+            if example_id not in selected:
+                continue
+            if example_id in rows:
+                raise ValueError(f"Duplicate validation example {example_id} at epoch {epoch}")
+            rows[example_id] = {
+                "example_id": example_id, "group_id": row["group_id"],
+                "text": row["text"], "target": row["expected"],
+                "fixtures": [{key: value for key, value in case.items()
+                              if key not in {"correct", "predicted_violated"}}
+                             for case in row["fixtures"]],
+            }
+        if set(rows) != selected or (reference is not None and reference != rows):
+            raise ValueError(f"Recorded validation membership or labels differ at epoch {epoch}")
+        reference = rows
+    paths = RegistryPaths(Path(config.get("registry_path", "data/registry")))
+    examples = {row["example_id"]: row for row in read_jsonl(paths.examples)
+                if row["example_id"] in selected}
+
+    def referenced(path, key):
+        ids = {row[key] for row in examples.values()}
+        return [row for row in read_jsonl(path) if row[key] in ids]
+
+    snapshot = RegistrySnapshot(
+        challenges=referenced(paths.challenges, "challenge_id"),
+        text_variants=referenced(paths.text_variants, "text_variant_id"),
+        annotations=referenced(paths.annotations, "annotation_id"),
+    )
+    validation_rows = []
+    for example_id in sorted(selected):
+        row = _training_row(snapshot, examples[example_id], allow_nlp_machine_checked=True)
+        if any(row[key] != value for key, value in reference[example_id].items()):
+            raise ValueError(f"Registry row differs from recorded validation example {example_id}")
+        validation_rows.append(row)
+    return validation_rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--epochs", nargs="+", type=int, default=[5, 10])
+    parser.add_argument("--population", nargs="+", help="Evaluate only these recorded validation populations")
+    parser.add_argument("--output-dir", type=Path, help="Save new evaluation files separately from training")
     args = parser.parse_args()
     run_config = read_json(args.run / "configuration.json")
     config = run_config["dataset_composition"]
-    train_ids = [source["dataset_id"] for source in config["training_sources"]]
-    validation_ids = [source["dataset_id"] for source in config["validation_sources"]]
-    composition, splits = compose_registry_datasets(
-        Path(config.get("registry_path", "data/registry")), train_ids, validation_ids)
-    for key in ("combined_train_sha256", "combined_validation_sha256", "validation_membership"):
-        if composition[key] != config[key]:
-            raise ValueError(f"Pilot dataset mismatch: {key}")
     membership = run_config.get("validation_generation_membership", config["validation_membership"])
-    generation_ids = {example_id for ids in membership.values() for example_id in ids}
-    validation_rows = [row for row in splits["validation"] if row["example_id"] in generation_ids]
+    if args.population:
+        if not set(args.population) <= membership.keys() or not args.output_dir:
+            parser.error("--population requires recorded validation names and --output-dir")
+        membership = {name: membership[name] for name in args.population}
+        validation_rows = recorded_validation(args.run, config, membership, args.epochs)
+        reference_rows = validation_rows
+    else:
+        train_ids = [source["dataset_id"] for source in config["training_sources"]]
+        validation_ids = [source["dataset_id"] for source in config["validation_sources"]]
+        composition, splits = compose_registry_datasets(
+            Path(config.get("registry_path", "data/registry")), train_ids, validation_ids)
+        for key in ("combined_train_sha256", "combined_validation_sha256", "validation_membership"):
+            if composition[key] != config[key]:
+                raise ValueError(f"Pilot dataset mismatch: {key}")
+        generation_ids = {example_id for ids in membership.values() for example_id in ids}
+        validation_rows = [row for row in splits["validation"] if row["example_id"] in generation_ids]
+        reference_rows = splits["train"] + splits["validation"]
+    output_dir = args.output_dir or args.run
+    output_dir.mkdir(parents=True, exist_ok=True)
     for epoch in args.epochs:
-        output = args.run / f"constrained-{epoch:03d}.json"
+        output = output_dir / f"constrained-{epoch:03d}.json"
         if output.exists():
             raise ValueError(f"Output already exists: {output}")
         old = read_json(args.run / f"epoch-{epoch:03d}.json")
@@ -38,8 +97,7 @@ def main():
         translator = CausalTranslator(args.run / f"checkpoint-{epoch:03d}", "cuda", constrained=True)
         torch = translator.torch
         constraint = translator.constraint
-        targets = {model_target(TranslationResult.from_dict(row["target"]))
-                   for split in ("train", "validation") for row in splits[split]}
+        targets = {model_target(TranslationResult.from_dict(row["target"])) for row in reference_rows}
         for target in sorted(targets):
             ids = translator.tokenizer(target, add_special_tokens=False)["input_ids"]
             prefix = ""

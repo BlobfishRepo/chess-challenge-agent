@@ -61,6 +61,10 @@ __pycache__/
 /artifacts/nlp/.archive/pilot-v1/*
 !/artifacts/nlp/.archive/pilot-v1/dataset/
 
+# Local Qwen model weights and optimizer state for compositional synthesis runs
+/artifacts/synthesis/compositional/*/qwen-*/**/adapter_model.safetensors
+/artifacts/synthesis/compositional/*/qwen-*/**/trainer-state.pt
+
 # Local Google Sheets configuration and service-account credentials
 data_collection/google_sheets.local.json
 data_collection/settings.local.json
