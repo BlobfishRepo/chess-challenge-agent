@@ -1,0 +1,2480 @@
+{
+  "metadata": {
+    "source_audit": "targeted-nlp-training-data-audit.json",
+    "preferred_checkpoint": "Compositional Qwen epoch 5",
+    "purpose": "Staged pilot for manual review",
+    "timing_targets_reviewed": 20,
+    "timing_existing_wordings_reviewed": 60,
+    "new_targets": 21,
+    "new_wordings": 63,
+    "generated_by": "Direct natural-language composition for the pilot; staged clarification suffixes for separately identified existing timing text.",
+    "runtime_references": [
+      "chess_app/grammar/reward_machine.py:83",
+      "chess_app/grammar/reward_machine.py:102",
+      "chess_app/grammar/reward_machine.py:149",
+      "chess_app/grammar/evaluator.py:118",
+      "chess_app/grammar/evaluator.py:197",
+      "chess_app/core/game.py:91",
+      "chess_app/core/game.py:168"
+    ]
+  },
+  "existing_timing_review": [
+    {
+      "frozen_target_id": "CP-08c6f2bd89d40d24",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),LTE(PLAYER_TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX002279",
+          "existing_wording": "Capture an enemy queen by your fourth move.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture an enemy queen by your fourth move. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture an enemy queen by your fourth move. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002280",
+          "existing_wording": "You get four turns of your own to take a queen. The fourth still counts.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "You get four turns of your own to take a queen. The fourth still counts. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "You get four turns of your own to take a queen. The fourth still counts. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002281",
+          "existing_wording": "One of your opening four turns has to be a capture of an enemy queen.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "One of your opening four turns has to be a capture of an enemy queen. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "One of your opening four turns has to be a capture of an enemy queen. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),4),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 7,
+          "failure_ply": 7,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 8,
+          "failure_ply": 8,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-0e5d444d35835543",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),LTE(PLAYER_TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX002336",
+          "existing_wording": "Take an enemy pawn within your first six moves.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take an enemy pawn within your first six moves. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take an enemy pawn within your first six moves. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002337",
+          "existing_wording": "By the end of your sixth turn, you need to have captured a pawn.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "By the end of your sixth turn, you need to have captured a pawn. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "By the end of your sixth turn, you need to have captured a pawn. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002338",
+          "existing_wording": "Don't let six of your own moves go by without picking off an opposing pawn.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Strong deadline wording.",
+          "proposed_hard_wording": "Don't let six of your own moves go by without picking off an opposing pawn. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Don't let six of your own moves go by without picking off an opposing pawn. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),6),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 11,
+          "failure_ply": 11,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 12,
+          "failure_ply": 12,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-15ffd936320a07ae",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),LTE(PLAYER_TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX002423",
+          "existing_wording": "Capture an enemy bishop by the fourth move you play.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture an enemy bishop by the fourth move you play. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture an enemy bishop by the fourth move you play. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002424",
+          "existing_wording": "You've got four turns of your own to take a bishop, including turn four itself.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "You've got four turns of your own to take a bishop, including turn four itself. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "You've got four turns of your own to take a bishop, including turn four itself. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002425",
+          "existing_wording": "Make one of your first four turns a capture of an opposing bishop.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Make one of your first four turns a capture of an opposing bishop. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Make one of your first four turns a capture of an opposing bishop. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),4),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 7,
+          "failure_ply": 7,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 8,
+          "failure_ply": 8,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-18368b4d6e5681cd",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),LTE(TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX002444",
+          "existing_wording": "Take a pawn by ply four.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take a pawn by ply four. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take a pawn by ply four. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002445",
+          "existing_wording": "Pick off a pawn before the fifth move of the game, counting each side's move as one.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Pick off a pawn before the fifth move of the game, counting each side's move as one. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Pick off a pawn before the fifth move of the game, counting each side's move as one. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002446",
+          "existing_wording": "Among the opening four individual moves there must be a capture by you of an opposing pawn.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Among the opening four individual moves there must be a capture by you of an opposing pawn. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Among the opening four individual moves there must be a capture by you of an opposing pawn. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 3,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 4,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "standard_opening_feasibility_through_ply_4": {
+          "white": [
+            "g1h3",
+            "g7g5",
+            "h3g5"
+          ],
+          "black": [
+            "g1h3",
+            "g8h6",
+            "g2g4",
+            "h6g4"
+          ]
+        }
+      },
+      "matching_registry_grammars": [
+        {
+          "example_id": "EX004418",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX004419",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX004420",
+          "memberships": [
+            "DS000011/train"
+          ]
+        }
+      ],
+      "staged_status": "deduplicate_existing_training",
+      "staging_disposition": "Reuse the existing hard training grammar. Consider only new wordings after publication guards."
+    },
+    {
+      "frozen_target_id": "CP-193dcb1041c065ce",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),LTE(TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX002459",
+          "existing_wording": "Capture a rook by the sixth ply.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture a rook by the sixth ply. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture a rook by the sixth ply. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002460",
+          "existing_wording": "Before the game reaches its seventh individual move, an enemy rook has to have been taken by you.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Before the game reaches its seventh individual move, an enemy rook has to have been taken by you. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Before the game reaches its seventh individual move, an enemy rook has to have been taken by you. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002461",
+          "existing_wording": "Count your opponent's moves as well as yours. You have through move six on that count to take a rook.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Count your opponent's moves as well as yours. You have through move six on that count to take a rook. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Count your opponent's moves as well as yours. You have through move six on that count to take a rook. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 5,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 6,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [
+        {
+          "example_id": "EX006302",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX006303",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX006304",
+          "memberships": [
+            "DS000011/train"
+          ]
+        }
+      ],
+      "staged_status": "deduplicate_existing_training",
+      "staging_disposition": "Reuse the existing hard training grammar. Consider only new wordings after publication guards."
+    },
+    {
+      "frozen_target_id": "CP-31818d26793f585b",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),LTE(PLAYER_TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX002777",
+          "existing_wording": "Capture a rook by the sixth move you play.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture a rook by the sixth move you play. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture a rook by the sixth move you play. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002778",
+          "existing_wording": "Take an opposing rook on one of your opening six turns.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Take an opposing rook on one of your opening six turns. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take an opposing rook on one of your opening six turns. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX002779",
+          "existing_wording": "You've got until the end of your sixth turn to pick off a rook.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "You've got until the end of your sixth turn to pick off a rook. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "You've got until the end of your sixth turn to pick off a rook. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),6),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 11,
+          "failure_ply": 11,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 12,
+          "failure_ply": 12,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-501fa9a6b9d607ce",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),LTE(TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX003194",
+          "existing_wording": "Take an enemy bishop by the sixth ply.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take an enemy bishop by the sixth ply. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take an enemy bishop by the sixth ply. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003195",
+          "existing_wording": "Count the opening moves for both sides together. One of the first six must be you taking an opposing bishop.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Count the opening moves for both sides together. One of the first six must be you taking an opposing bishop. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Count the opening moves for both sides together. One of the first six must be you taking an opposing bishop. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003196",
+          "existing_wording": "You have through the sixth individual move of the game to capture a bishop yourself.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "You have through the sixth individual move of the game to capture a bishop yourself. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "You have through the sixth individual move of the game to capture a bishop yourself. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 5,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 6,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [
+        {
+          "example_id": "EX006161",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX006162",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX006163",
+          "memberships": [
+            "DS000011/train"
+          ]
+        }
+      ],
+      "staged_status": "deduplicate_existing_training",
+      "staging_disposition": "Reuse the existing hard training grammar. Consider only new wordings after publication guards."
+    },
+    {
+      "frozen_target_id": "CP-60ec8bd33202354e",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),LTE(TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX003419",
+          "existing_wording": "Capture an enemy bishop by the fourth ply of the game.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture an enemy bishop by the fourth ply of the game. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture an enemy bishop by the fourth ply of the game. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003420",
+          "existing_wording": "Before either side plays the fifth individual move, you need to have taken a bishop.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Before either side plays the fifth individual move, you need to have taken a bishop. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Before either side plays the fifth individual move, you need to have taken a bishop. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003421",
+          "existing_wording": "Count the opening four moves one player at a time. A bishop has to be taken by you during that stretch.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Count the opening four moves one player at a time. A bishop has to be taken by you during that stretch. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Count the opening four moves one player at a time. A bishop has to be taken by you during that stretch. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 3,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 4,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "standard_opening_feasibility_through_ply_4": {
+          "white": null,
+          "black": [
+            "g2g3",
+            "d7d6",
+            "f1h3",
+            "c8h3"
+          ]
+        },
+        "standard_opening_feasibility_note": "No qualifying capture exists through ply four for every SELF color from the ordinary starting position. The old terminal-credit target has the same eligibility limitation. Preserve this grammar for an appropriate custom FEN or revise the cutoff and wording for symmetric ordinary play."
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks.",
+      "standard_start_disposition": "Requires capture feasibility review before inclusion for both colors"
+    },
+    {
+      "frozen_target_id": "CP-6a19832962487373",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),LTE(TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX003536",
+          "existing_wording": "Capture an opposing rook by the fourth ply.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture an opposing rook by the fourth ply. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture an opposing rook by the fourth ply. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003537",
+          "existing_wording": "One of the opening four individual moves must be your move taking a rook. Count the other player's moves too.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "One of the opening four individual moves must be your move taking a rook. Count the other player's moves too. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "One of the opening four individual moves must be your move taking a rook. Count the other player's moves too. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003538",
+          "existing_wording": "You need to take a rook before the fifth move on the combined count of both sides' moves.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "You need to take a rook before the fifth move on the combined count of both sides' moves. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "You need to take a rook before the fifth move on the combined count of both sides' moves. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 3,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 4,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "standard_opening_feasibility_through_ply_4": {
+          "white": null,
+          "black": [
+            "h2h4",
+            "d7d6",
+            "h1h3",
+            "c8h3"
+          ]
+        },
+        "standard_opening_feasibility_note": "No qualifying capture exists through ply four for every SELF color from the ordinary starting position. The old terminal-credit target has the same eligibility limitation. Preserve this grammar for an appropriate custom FEN or revise the cutoff and wording for symmetric ordinary play."
+      },
+      "matching_registry_grammars": [
+        {
+          "example_id": "EX004937",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX004938",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX004939",
+          "memberships": [
+            "DS000011/train"
+          ]
+        }
+      ],
+      "staged_status": "deduplicate_existing_training",
+      "staging_disposition": "Reuse the existing hard training grammar. Consider only new wordings after publication guards.",
+      "standard_start_disposition": "Requires capture feasibility review before inclusion for both colors"
+    },
+    {
+      "frozen_target_id": "CP-6c81b899786d750e",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),LTE(PLAYER_TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX003584",
+          "existing_wording": "Take a pawn by your fourth turn.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take a pawn by your fourth turn. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take a pawn by your fourth turn. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003585",
+          "existing_wording": "You have to take an enemy pawn in one of your first four moves.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "You have to take an enemy pawn in one of your first four moves. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "You have to take an enemy pawn in one of your first four moves. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003586",
+          "existing_wording": "Your fourth turn is your last chance to capture an enemy pawn.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Strong deadline wording.",
+          "proposed_hard_wording": "Your fourth turn is your last chance to capture an enemy pawn. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Your fourth turn is your last chance to capture an enemy pawn. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),4),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 7,
+          "failure_ply": 7,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 8,
+          "failure_ply": 8,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-764fa254da11a3df",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),LTE(TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX003779",
+          "existing_wording": "Take an enemy pawn within the game's first six plies.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take an enemy pawn within the game's first six plies. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take an enemy pawn within the game's first six plies. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003780",
+          "existing_wording": "Among the opening six individual moves, counting both players, you must take an enemy pawn.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Among the opening six individual moves, counting both players, you must take an enemy pawn. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Among the opening six individual moves, counting both players, you must take an enemy pawn. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX003781",
+          "existing_wording": "Count every move from the start, including the other player's. You need to take a pawn before move seven in that count.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Count every move from the start, including the other player's. You need to take a pawn before move seven in that count. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Count every move from the start, including the other player's. You need to take a pawn before move seven in that count. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 5,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 6,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [
+        {
+          "example_id": "EX003902",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX003903",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX003904",
+          "memberships": [
+            "DS000011/train"
+          ]
+        }
+      ],
+      "staged_status": "deduplicate_existing_training",
+      "staging_disposition": "Reuse the existing hard training grammar. Consider only new wordings after publication guards."
+    },
+    {
+      "frozen_target_id": "CP-82a93dfa4c96ef38",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),LTE(PLAYER_TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX004049",
+          "existing_wording": "Take a knight no later than your sixth move.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take a knight no later than your sixth move. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take a knight no later than your sixth move. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX004050",
+          "existing_wording": "You have six turns of your own to capture an enemy knight, including the sixth itself.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "You have six turns of your own to capture an enemy knight, including the sixth itself. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "You have six turns of your own to capture an enemy knight, including the sixth itself. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX004051",
+          "existing_wording": "One of your first six plays must remove an opposing knight by capturing it.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "One of your first six plays must remove an opposing knight by capturing it. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "One of your first six plays must remove an opposing knight by capturing it. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),6),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 11,
+          "failure_ply": 11,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 12,
+          "failure_ply": 12,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-87b8dd849973dfc0",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),LTE(PLAYER_TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX004142",
+          "existing_wording": "Take an enemy bishop by your sixth move.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take an enemy bishop by your sixth move. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take an enemy bishop by your sixth move. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX004143",
+          "existing_wording": "The limit is six turns of your own, and on one of them you must capture a bishop.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Strong deadline wording.",
+          "proposed_hard_wording": "The limit is six turns of your own, and on one of them you must capture a bishop. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "The limit is six turns of your own, and on one of them you must capture a bishop. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX004144",
+          "existing_wording": "Make sure you've picked off an opposing bishop when you finish your sixth turn or earlier.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Make sure you've picked off an opposing bishop when you finish your sixth turn or earlier. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Make sure you've picked off an opposing bishop when you finish your sixth turn or earlier. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),6),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 11,
+          "failure_ply": 11,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 12,
+          "failure_ply": 12,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-8bdcc98ea53f7e63",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),LTE(TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX004262",
+          "existing_wording": "Capture an enemy queen by the fourth ply of the game.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture an enemy queen by the fourth ply of the game. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture an enemy queen by the fourth ply of the game. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX004263",
+          "existing_wording": "Take a queen before the fifth individual move is played, counting both sides' moves from the start.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take a queen before the fifth individual move is played, counting both sides' moves from the start. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take a queen before the fifth individual move is played, counting both sides' moves from the start. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX004264",
+          "existing_wording": "Look at the first four moves in the game record, with each side's move counted separately. One of yours must take a queen.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Look at the first four moves in the game record, with each side's move counted separately. One of yours must take a queen. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Look at the first four moves in the game record, with each side's move counted separately. One of yours must take a queen. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 3,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 4,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "standard_opening_feasibility_through_ply_4": {
+          "white": null,
+          "black": [
+            "e2e3",
+            "g8h6",
+            "d1g4",
+            "h6g4"
+          ]
+        },
+        "standard_opening_feasibility_note": "No qualifying capture exists through ply four for every SELF color from the ordinary starting position. The old terminal-credit target has the same eligibility limitation. Preserve this grammar for an appropriate custom FEN or revise the cutoff and wording for symmetric ordinary play."
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks.",
+      "standard_start_disposition": "Requires capture feasibility review before inclusion for both colors"
+    },
+    {
+      "frozen_target_id": "CP-b2f5e7cdba19d37c",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),LTE(TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX005105",
+          "existing_wording": "Take a queen by the sixth individual move of the game.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take a queen by the sixth individual move of the game. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take a queen by the sixth individual move of the game. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX005106",
+          "existing_wording": "Count your opponent's moves and yours together. You have through move six on that count to capture an enemy queen.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Count your opponent's moves and yours together. You have through move six on that count to capture an enemy queen. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Count your opponent's moves and yours together. You have through move six on that count to capture an enemy queen. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX005107",
+          "existing_wording": "Among the opening six plies, there must be a move of yours that takes an opposing queen.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Among the opening six plies, there must be a move of yours that takes an opposing queen. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Among the opening six plies, there must be a move of yours that takes an opposing queen. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 5,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 6,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [
+        {
+          "example_id": "EX005243",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX005244",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX005245",
+          "memberships": [
+            "DS000011/train"
+          ]
+        }
+      ],
+      "staged_status": "deduplicate_existing_training",
+      "staging_disposition": "Reuse the existing hard training grammar. Consider only new wordings after publication guards."
+    },
+    {
+      "frozen_target_id": "CP-c02bcbf86b6182c7",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),LTE(TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX005486",
+          "existing_wording": "Take a knight no later than the sixth ply.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take a knight no later than the sixth ply. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take a knight no later than the sixth ply. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX005487",
+          "existing_wording": "The opening six moves, yours and your opponent's counted together, must include you taking a knight.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "The opening six moves, yours and your opponent's counted together, must include you taking a knight. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "The opening six moves, yours and your opponent's counted together, must include you taking a knight. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX005488",
+          "existing_wording": "Capture an opposing knight before either player makes the seventh individual move, counting every move from the start.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 6, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture an opposing knight before either player makes the seventh individual move, counting every move from the start. If you still haven't made that capture after the game's sixth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture an opposing knight before either player makes the seventh individual move, counting every move from the start. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 5,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 6,
+          "failure_ply": 6,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [
+        {
+          "example_id": "EX006050",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX006051",
+          "memberships": [
+            "DS000011/train"
+          ]
+        },
+        {
+          "example_id": "EX006052",
+          "memberships": [
+            "DS000011/train"
+          ]
+        }
+      ],
+      "staged_status": "deduplicate_existing_training",
+      "staging_disposition": "Reuse the existing hard training grammar. Consider only new wordings after publication guards."
+    },
+    {
+      "frozen_target_id": "CP-cc754c47eb90fccb",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 6,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),LTE(PLAYER_TURN_NUMBER(T),6))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX005807",
+          "existing_wording": "Take a queen by the sixth move you play.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take a queen by the sixth move you play. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take a queen by the sixth move you play. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX005808",
+          "existing_wording": "Your sixth turn is your last chance to capture an opposing queen.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Strong deadline wording.",
+          "proposed_hard_wording": "Your sixth turn is your last chance to capture an opposing queen. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Your sixth turn is your last chance to capture an opposing queen. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX005809",
+          "existing_wording": "Pick off a queen in one of your first six turns, regardless of how many moves the other side has made.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your sixth move if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Pick off a queen in one of your first six turns, regardless of how many moves the other side has made. If you still haven't made that capture after your sixth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Pick off a queen in one of your first six turns, regardless of how many moves the other side has made. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),6),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 11,
+          "failure_ply": 11,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 12,
+          "failure_ply": 12,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-ccab4cb4d9daeb3b",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),LTE(PLAYER_TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX005813",
+          "existing_wording": "Capture an opposing rook by your fourth move.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Capture an opposing rook by your fourth move. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Capture an opposing rook by your fourth move. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX005814",
+          "existing_wording": "You get through the end of your fourth turn to pick off an enemy rook.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "You get through the end of your fourth turn to pick off an enemy rook. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "You get through the end of your fourth turn to pick off an enemy rook. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX005815",
+          "existing_wording": "Make one of your first four plays a capture of a rook.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Make one of your first four plays a capture of a rook. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Make one of your first four plays a capture of a rook. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),4),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 7,
+          "failure_ply": 7,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 8,
+          "failure_ply": 8,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-f58b6af4510e4efb",
+      "clock": "TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),LTE(TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX007127",
+          "existing_wording": "Take an opposing knight within the first four plies.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take an opposing knight within the first four plies. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take an opposing knight within the first four plies. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX007128",
+          "existing_wording": "Before either player makes the fifth individual move, you must capture an enemy knight.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Before either player makes the fifth individual move, you must capture an enemy knight. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Before either player makes the fifth individual move, you must capture an enemy knight. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX007129",
+          "existing_wording": "Count every move from the start, including your opponent's. One of the first four must be your move taking a knight.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of action 4, counting both players' moves separately if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Count every move from the start, including your opponent's. One of the first four must be your move taking a knight. If you still haven't made that capture after the game's fourth individual move, counting both players separately, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Count every move from the start, including your opponent's. One of the first four must be your move taking a knight. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 3,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 4,
+          "failure_ply": 4,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "standard_opening_feasibility_through_ply_4": {
+          "white": [
+            "e2e3",
+            "b8a6",
+            "f1a6"
+          ],
+          "black": [
+            "g1h3",
+            "h7h6",
+            "h3g5",
+            "h6g5"
+          ]
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    },
+    {
+      "frozen_target_id": "CP-fae92ae29d4321a4",
+      "clock": "PLAYER_TURN_NUMBER",
+      "inclusive_cutoff": 4,
+      "existing_grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),LTE(PLAYER_TURN_NUMBER(T),4))))",
+      "existing_realizations": [
+        {
+          "example_id": "EX007289",
+          "existing_wording": "Take an opposing knight within your first four moves.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Ordinary cutoff wording, interpreted as hard per brief.",
+          "proposed_hard_wording": "Take an opposing knight within your first four moves. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Take an opposing knight within your first four moves. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX007290",
+          "existing_wording": "Your fourth turn is the deadline for picking off an enemy knight.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Strong deadline wording.",
+          "proposed_hard_wording": "Your fourth turn is the deadline for picking off an enemy knight. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Your fourth turn is the deadline for picking off an enemy knight. You can play on if you miss that window, but a win won't clear the challenge."
+        },
+        {
+          "example_id": "EX007291",
+          "existing_wording": "Make one of your opening four turns a capture of a knight.",
+          "review": "Describes a mandatory capture window in ordinary challenge language. It does not explicitly allow continuation after a miss.",
+          "staged_wording_change": "Clarify that the challenge fails at the end of your fourth move if no qualifying capture has occurred.",
+          "wording_strength": "Event-window wording also permits a terminal eligibility reading. Make timing explicit.",
+          "proposed_hard_wording": "Make one of your opening four turns a capture of a knight. If you still haven't made that capture after your fourth move, the challenge fails right there.",
+          "proposed_terminal_eligibility_wording": "Make one of your opening four turns a capture of a knight. You can play on if you miss that window, but a win won't clear the challenge."
+        }
+      ],
+      "proposed_hard_deadline_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),4),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))))))",
+      "proposed_change": "Stage the hard-enforcement version for all three existing wordings. Preserve this original grammar as a distinct terminal-credit concept under separately labeled future examples.",
+      "eligibility_variant_template": "A win counts only if you made the specified capture inside the opening window. If you missed it, you may still finish the game, but the challenge cannot be cleared.",
+      "verification": {
+        "parse_static_compile": "passed",
+        "white": {
+          "last_eligible_self_ply": 7,
+          "failure_ply": 7,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        },
+        "black": {
+          "last_eligible_self_ply": 8,
+          "failure_ply": 8,
+          "checks": [
+            "qualifying boundary capture accepted",
+            "no premature failure on preceding ply",
+            "miss fails immediately only for staged grammar",
+            "old grammar fails at terminal on miss",
+            "earlier qualifying hit survives finalization",
+            "opponent capture does not satisfy self event"
+          ],
+          "method": "runtime monitor using legal move contexts and isolated counters"
+        }
+      },
+      "matching_registry_grammars": [],
+      "staged_status": "novel_in_checked_scope",
+      "staging_disposition": "Candidate hard-deadline grammar pending final holdout checks."
+    }
+  ],
+  "contrastive_families": [
+    {
+      "family_id": "initial",
+      "title": "First deadline or eligibility window",
+      "distinction": "Bishop arrival on b5 without check. Compare a symmetric third-self-move cutoff, a seven-ply cutoff, and terminal eligibility.",
+      "targets": [
+        {
+          "id": "initial/self3",
+          "grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(TO(T),b5),NOT(CHECK(T))))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),3),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(TO(T),b5),NOT(CHECK(T)))))))))",
+          "realizations": [
+            "Move a bishop to b5 without giving check by the end of your third move, or lose immediately.",
+            "Get a bishop onto b5 in your first three turns. It has to get there without checking the king, and your third turn is your deadline.",
+            "Three moves of your own to put a bishop on b5 without check. Miss the last one and it's over."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "initial/global7",
+          "grammar": "CHALLENGE(WITHIN(7,AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(TO(T),b5),NOT(CHECK(T))))))",
+          "realizations": [
+            "Move a bishop to b5 without giving check by the end of move seven, counting both players' moves separately, or lose immediately.",
+            "The first seven actions of the game are your window, no matter who plays them. One must be your bishop landing on b5 without check.",
+            "Get a bishop to b5 quietly by ply seven. If you haven't done it at that point, the challenge ends."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "initial/credit3",
+          "grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(TO(T),b5),NOT(CHECK(T)))),LTE(PLAYER_TURN_NUMBER(T),3))))",
+          "realizations": [
+            "To qualify for the win, move a bishop to b5 without giving check by the end of your third move. Missing it does not stop play.",
+            "Play the game out as usual, but a win only counts if one of your first three turns was a bishop move to b5 that didn't give check.",
+            "An early quiet bishop trip to b5 is your ticket to a valid win. Only your first three moves count for the ticket, though the game can continue if you miss it."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        }
+      ],
+      "runtime_fixtures": [
+        {
+          "fixture_id": "initial/self3True",
+          "passed": true,
+          "observation": "Legal opening from the standard position reaches quiet Bb5 on the third own move."
+        },
+        {
+          "fixture_id": "initial/global7True",
+          "passed": true,
+          "observation": "Legal opening from the standard position reaches quiet Bb5 on the third own move."
+        },
+        {
+          "fixture_id": "initial/credit3True",
+          "passed": true,
+          "observation": "Legal opening from the standard position reaches quiet Bb5 on the third own move."
+        },
+        {
+          "fixture_id": "miss_True",
+          "passed": true,
+          "observation": "A missed personal deadline fails on the third SELF turn, the eligibility variant waits for finalization, and global deadline fails at ply seven."
+        },
+        {
+          "fixture_id": "initial/self3False",
+          "passed": true,
+          "observation": "Legal opening from the standard position reaches quiet Bb5 on the third own move."
+        },
+        {
+          "fixture_id": "initial/global7False",
+          "passed": true,
+          "observation": "Legal opening from the standard position reaches quiet Bb5 on the third own move."
+        },
+        {
+          "fixture_id": "initial/credit3False",
+          "passed": true,
+          "observation": "Legal opening from the standard position reaches quiet Bb5 on the third own move."
+        },
+        {
+          "fixture_id": "miss_False",
+          "passed": true,
+          "observation": "A missed personal deadline fails on the third SELF turn, the eligibility variant waits for finalization, and global deadline fails at ply seven."
+        },
+        {
+          "fixture_id": "legal_move_filter",
+          "passed": true,
+          "observation": "Real game filters a legal nonqualifying move on the last eligible self turn and admits a qualifying move."
+        }
+      ]
+    },
+    {
+      "family_id": "blocks",
+      "title": "Recurring fixed blocks",
+      "distinction": "The same quiet dark-square knight move in consecutive blocks. Two-round blocks, three global actions, and five global actions separate unit and odd/even boundaries.",
+      "targets": [
+        {
+          "id": "blocks/rounds2",
+          "grammar": "CHALLENGE(EACH_BLOCK(4,ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),EQ(COLOR(TO(T)),DARK),NOT(CHECK(T)))))))",
+          "realizations": [
+            "Move a knight to a dark square without check at least once in each complete block of two moves per side.",
+            "Break the game into rounds of two turns for you and two for them. One quiet knight landing on a dark square is required in each finished round.",
+            "In every full four-action stretch of the schedule, starting from the opening, put a knight on a dark square without checking. Ignore a short last stretch."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "blocks/global3",
+          "grammar": "CHALLENGE(EACH_BLOCK(3,ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),EQ(COLOR(TO(T)),DARK),NOT(CHECK(T)))))))",
+          "realizations": [
+            "Move a knight to a dark square without check at least once in each complete block of three individual moves, counting both players.",
+            "Take the game record in groups of three entries. Every full group needs a knight of yours landing on a dark square without a check.",
+            "Quiet knight to a dark square in moves 1–3, again in 4–6, and so on. Count both sides and ignore a leftover short group."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "blocks/global5",
+          "grammar": "CHALLENGE(EACH_BLOCK(5,ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),EQ(COLOR(TO(T)),DARK),NOT(CHECK(T)))))))",
+          "realizations": [
+            "Move a knight to a dark square without check at least once in each complete block of five individual moves, counting both players.",
+            "Split the score sheet into batches of five actions. In every finished batch, land one of your knights quietly on a dark square.",
+            "One quiet knight landing on dark in each five-ply block, from the start. An unfinished block at the end doesn't count."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        }
+      ],
+      "runtime_fixtures": [
+        {
+          "fixture_id": "global3True",
+          "passed": true,
+          "observation": "A complete missing block fails; an unmatched incomplete final block passes; a qualifying own knight move in the block prevents failure."
+        },
+        {
+          "fixture_id": "rounds2True",
+          "passed": true,
+          "observation": "A complete missing block fails; an unmatched incomplete final block passes; a qualifying own knight move in the block prevents failure."
+        },
+        {
+          "fixture_id": "global5True",
+          "passed": true,
+          "observation": "A complete missing block fails; an unmatched incomplete final block passes; a qualifying own knight move in the block prevents failure."
+        },
+        {
+          "fixture_id": "global3False",
+          "passed": true,
+          "observation": "A complete missing block fails; an unmatched incomplete final block passes; a qualifying own knight move in the block prevents failure."
+        },
+        {
+          "fixture_id": "rounds2False",
+          "passed": true,
+          "observation": "A complete missing block fails; an unmatched incomplete final block passes; a qualifying own knight move in the block prevents failure."
+        },
+        {
+          "fixture_id": "global5False",
+          "passed": true,
+          "observation": "A complete missing block fails; an unmatched incomplete final block passes; a qualifying own knight move in the block prevents failure."
+        }
+      ]
+    },
+    {
+      "family_id": "opponent_trigger",
+      "title": "Response after opponent bishop moves",
+      "distinction": "Trigger is a light-square opponent bishop arrival. Response is a horizontal self rook move. Next SELF, second SELF, and four global actions. Last eligible reply is the same for the two windows, but expiration differs.",
+      "targets": [
+        {
+          "id": "opponent_trigger/next",
+          "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP),EQ(COLOR(TO(T)),LIGHT)),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),EQ(RANK(FROM(T)),RANK(TO(T)))))))",
+          "realizations": [
+            "After every opposing bishop move to a light square, slide a rook sideways on your very next turn.",
+            "When their bishop lands on light, answer straight away with a horizontal rook move.",
+            "A light-square bishop move by them means your immediate reply must be a rook moving along its rank."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "opponent_trigger/self2",
+          "grammar": "CHALLENGE(WITHIN_AFTER(3,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP),EQ(COLOR(TO(T)),LIGHT)),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),EQ(RANK(FROM(T)),RANK(TO(T)))))))",
+          "realizations": [
+            "After every opposing bishop move to a light square, slide a rook sideways on one of your next two turns. Miss the second reply and lose.",
+            "If their bishop lands on light, you've got two chances of your own to move a rook along its rank. The second is the deadline.",
+            "Answer a light-square bishop landing with a horizontal rook move. You can wait one of your turns, but not two."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "opponent_trigger/global4",
+          "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP),EQ(COLOR(TO(T)),LIGHT)),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),EQ(RANK(FROM(T)),RANK(TO(T)))))))",
+          "realizations": [
+            "After every opposing bishop move to a light square, slide a rook sideways within the next four individual moves by either side.",
+            "Their bishop lands on a light square: start the count on the following action, counting both players. One of the next four actions must be your rook moving along a rank.",
+            "When their bishop reaches light, you have four plies after that move to make a horizontal rook move. The trigger itself doesn't count."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        }
+      ],
+      "runtime_fixtures": [
+        {
+          "fixture_id": "trigger_responses_True",
+          "passed": true,
+          "observation": "Legal trigger and response moves with isolated counter fixtures: next-self miss fails, second-self deadline is inclusive, global expiration uses the specified ply, and terminal pending response fails."
+        },
+        {
+          "fixture_id": "trigger_responses_False",
+          "passed": true,
+          "observation": "Legal trigger and response moves with isolated counter fixtures: next-self miss fails, second-self deadline is inclusive, global expiration uses the specified ply, and terminal pending response fails."
+        },
+        {
+          "fixture_id": "stacked_triggers",
+          "passed": true,
+          "observation": "Two independent trigger deadlines coexist; an eligible response at the earlier boundary discharges both. Uses isolated legal event snapshots."
+        }
+      ]
+    },
+    {
+      "family_id": "self_trigger",
+      "title": "Response after own dark-square pawn capture",
+      "distinction": "Trigger is a self pawn capture onto a dark square. Response is a self bishop arriving on a light square. Next self turn, second self turn, or three global actions.",
+      "targets": [
+        {
+          "id": "self_trigger/next",
+          "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T),EQ(COLOR(TO(T)),DARK))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(COLOR(TO(T)),LIGHT)))))",
+          "realizations": [
+            "After each pawn capture of yours on a dark square, move a bishop to a light square on your next turn.",
+            "Take something with a pawn onto dark and your following move has to put a bishop on light.",
+            "A pawn of yours captures onto dark? On your very next turn, land a bishop on light."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "self_trigger/self2",
+          "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T),EQ(COLOR(TO(T)),DARK))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(COLOR(TO(T)),LIGHT)))))",
+          "realizations": [
+            "After each pawn capture of yours on a dark square, move a bishop to a light square on one of your next two turns.",
+            "When your pawn takes onto dark, play a bishop to a light square before you've taken two more turns of your own, or on the second.",
+            "Dark-square pawn capture, then a light-square bishop move. You get two of your own turns to make the bishop move."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "self_trigger/global3",
+          "grammar": "CHALLENGE(WITHIN_AFTER(3,AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T),EQ(COLOR(TO(T)),DARK))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(COLOR(TO(T)),LIGHT)))))",
+          "realizations": [
+            "After each pawn capture of yours on a dark square, move a bishop to a light square within the next three individual moves, counting both sides.",
+            "When your pawn takes onto dark, count three actions starting with their reply. Your bishop has to reach a light square during that count.",
+            "A pawn capture onto dark starts a three-ply clock. Get one of your bishops onto light before it runs out."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        }
+      ],
+      "runtime_fixtures": [
+        {
+          "fixture_id": "trigger_responses_True",
+          "passed": true,
+          "observation": "Legal trigger and response moves with isolated counter fixtures: next-self miss fails, second-self deadline is inclusive, global expiration uses the specified ply, and terminal pending response fails."
+        },
+        {
+          "fixture_id": "trigger_responses_False",
+          "passed": true,
+          "observation": "Legal trigger and response moves with isolated counter fixtures: next-self miss fails, second-self deadline is inclusive, global expiration uses the specified ply, and terminal pending response fails."
+        },
+        {
+          "fixture_id": "stacked_triggers",
+          "passed": true,
+          "observation": "Two independent trigger deadlines coexist; an eligible response at the earlier boundary discharges both. Uses isolated legal event snapshots."
+        }
+      ]
+    },
+    {
+      "family_id": "material",
+      "title": "Material threshold",
+      "distinction": "Keep the same joint self material threshold, varied only by observation time.",
+      "targets": [
+        {
+          "id": "material/once",
+          "grammar": "CHALLENGE(ACHIEVE(AND(GTE(COUNT_MANS(SELF,PAWN),2),GT(COUNT_MANS(SELF,ROOK),0))))",
+          "realizations": [
+            "After at least one move, have a rook and at least two pawns left.",
+            "Find one position after either side plays where you've still got a rook and a pair of pawns or more.",
+            "At some point after play starts, you need a rook on the board and no fewer than two of your pawns. They don't have to survive to the end."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "material/persistent",
+          "grammar": "CHALLENGE(FORBID(NOT(AND(GTE(COUNT_MANS(SELF,PAWN),2),GT(COUNT_MANS(SELF,ROOK),0)))))",
+          "realizations": [
+            "After every move, have a rook and at least two pawns left.",
+            "Never drop below two pawns or lose your last rook, even on the other player's turn.",
+            "A rook and a pair of pawns are your minimum stock. Stay at or above that line after both sides' moves."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "material/victory",
+          "grammar": "CHALLENGE(AT_END(AND(GTE(COUNT_MANS(SELF,PAWN),2),GT(COUNT_MANS(SELF,ROOK),0))))",
+          "realizations": [
+            "When you win, have a rook and at least two pawns left.",
+            "Finish the winning move with at least two of your pawns and a rook still on the board.",
+            "You can scrape by with less earlier, but at victory you need a surviving rook and two pawns or more."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        }
+      ],
+      "runtime_fixtures": [
+        {
+          "fixture_id": "actual_win_True",
+          "passed": true,
+          "observation": "Early satisfaction is reached from a normal starting position and actual python-chess mate with the required final board state is compliant for both colors."
+        },
+        {
+          "fixture_id": "actual_win_False",
+          "passed": true,
+          "observation": "Early satisfaction is reached from a normal starting position and actual python-chess mate with the required final board state is compliant for both colors."
+        },
+        {
+          "fixture_id": "reversal_True",
+          "passed": true,
+          "observation": "Opposing capture can reverse the board predicate (using legal isolated snapshots). The latch survives, the invariant fails, and the terminal condition does not credit the earlier state. An empty qualifying set cannot satisfy once."
+        },
+        {
+          "fixture_id": "reversal_False",
+          "passed": true,
+          "observation": "Opposing capture can reverse the board predicate (using legal isolated snapshots). The latch survives, the invariant fails, and the terminal condition does not credit the earlier state. An empty qualifying set cannot satisfy once."
+        }
+      ]
+    },
+    {
+      "family_id": "location",
+      "title": "Edge-file rook",
+      "distinction": "Same existential board position with one rook on either outside file.",
+      "targets": [
+        {
+          "id": "location/once",
+          "grammar": "CHALLENGE(ACHIEVE(EXISTS(r,MANS(SELF,ROOK),OR(EQ(FILE(SQUARE(r)),A),EQ(FILE(SQUARE(r)),H)))))",
+          "realizations": [
+            "After at least one move, have a rook on the a-file or h-file.",
+            "Get a post-move position with one of your rooks on an outside file. It can leave again later.",
+            "At some point after a move by either side, one of your rooks has to be on a or h."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "location/persistent",
+          "grammar": "CHALLENGE(FORBID(NOT(EXISTS(r,MANS(SELF,ROOK),OR(EQ(FILE(SQUARE(r)),A),EQ(FILE(SQUARE(r)),H))))))",
+          "realizations": [
+            "After every move, have a rook on the a-file or h-file.",
+            "Keep a rook on an outside file all game. You can swap which rook does the job.",
+            "Never end any move, yours or theirs, without one of your rooks somewhere on a or h."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "location/victory",
+          "grammar": "CHALLENGE(AT_END(EXISTS(r,MANS(SELF,ROOK),OR(EQ(FILE(SQUARE(r)),A),EQ(FILE(SQUARE(r)),H)))))",
+          "realizations": [
+            "When you win, have a rook on the a-file or h-file.",
+            "Leave a rook of yours on an outside file in the final winning position.",
+            "At checkmate, one of your rooks needs to be on a or h. It doesn't have to be there earlier."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        }
+      ],
+      "runtime_fixtures": [
+        {
+          "fixture_id": "actual_win_True",
+          "passed": true,
+          "observation": "Early satisfaction is reached from a normal starting position and actual python-chess mate with the required final board state is compliant for both colors."
+        },
+        {
+          "fixture_id": "actual_win_False",
+          "passed": true,
+          "observation": "Early satisfaction is reached from a normal starting position and actual python-chess mate with the required final board state is compliant for both colors."
+        },
+        {
+          "fixture_id": "reversal_True",
+          "passed": true,
+          "observation": "Opposing capture can reverse the board predicate (using legal isolated snapshots). The latch survives, the invariant fails, and the terminal condition does not credit the earlier state. An empty qualifying set cannot satisfy once."
+        },
+        {
+          "fixture_id": "reversal_False",
+          "passed": true,
+          "observation": "Opposing capture can reverse the board predicate (using legal isolated snapshots). The latch survives, the invariant fails, and the terminal condition does not credit the earlier state. An empty qualifying set cannot satisfy once."
+        }
+      ]
+    },
+    {
+      "family_id": "defense",
+      "title": "A defended knight on a b- or g-file",
+      "distinction": "Same existential witness with location and defense. Empty set never satisfies it.",
+      "targets": [
+        {
+          "id": "defense/once",
+          "grammar": "CHALLENGE(ACHIEVE(EXISTS(n,MANS(SELF,KNIGHT),AND(OR(EQ(FILE(SQUARE(n)),B),EQ(FILE(SQUARE(n)),G)),DEFENDED(n)))))",
+          "realizations": [
+            "After at least one move, have a defended knight on the b-file or g-file.",
+            "Find one post-move position with a knight of yours sitting on b or g and backed up by a friendly man.",
+            "You need a moment after either side plays when one of your knights is on b or g and has protection. The protection can go away later."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "defense/persistent",
+          "grammar": "CHALLENGE(FORBID(NOT(EXISTS(n,MANS(SELF,KNIGHT),AND(OR(EQ(FILE(SQUARE(n)),B),EQ(FILE(SQUARE(n)),G)),DEFENDED(n))))))",
+          "realizations": [
+            "After every move, have a defended knight on the b-file or g-file.",
+            "Never be without a protected knight on b or g after either side plays. It can be a different knight later.",
+            "Keep at least one knight both on b or g and under friendly protection throughout play. Losing all your knights breaks the rule."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        },
+        {
+          "id": "defense/victory",
+          "grammar": "CHALLENGE(AT_END(EXISTS(n,MANS(SELF,KNIGHT),AND(OR(EQ(FILE(SQUARE(n)),B),EQ(FILE(SQUARE(n)),G)),DEFENDED(n)))))",
+          "realizations": [
+            "When you win, have a defended knight on the b-file or g-file.",
+            "Leave a knight protected on b or g in the position that wins the game.",
+            "At the finish, at least one surviving knight of yours needs to be both on b or g and defended. Earlier positions don't count."
+          ],
+          "verification": [
+            "parsed",
+            "statically validated",
+            "compiled reward machines",
+            "family runtime fixtures passed",
+            "exact grammar and normalized wording screened"
+          ]
+        }
+      ],
+      "runtime_fixtures": [
+        {
+          "fixture_id": "actual_win_True",
+          "passed": true,
+          "observation": "Early satisfaction is reached from a normal starting position and actual python-chess mate with the required final board state is compliant for both colors."
+        },
+        {
+          "fixture_id": "actual_win_False",
+          "passed": true,
+          "observation": "Early satisfaction is reached from a normal starting position and actual python-chess mate with the required final board state is compliant for both colors."
+        },
+        {
+          "fixture_id": "reversal_True",
+          "passed": true,
+          "observation": "Opposing capture can reverse the board predicate (using legal isolated snapshots). The latch survives, the invariant fails, and the terminal condition does not credit the earlier state. An empty qualifying set cannot satisfy once."
+        },
+        {
+          "fixture_id": "reversal_False",
+          "passed": true,
+          "observation": "Opposing capture can reverse the board predicate (using legal isolated snapshots). The latch survives, the invariant fails, and the terminal condition does not credit the earlier state. An empty qualifying set cannot satisfy once."
+        }
+      ]
+    }
+  ],
+  "actor_ownership_piece_role_coverage": {
+    "method": "Effective training only. Match single FORBID conditions after flattening AND and stripping at most one current-actor guard. Piece-role swaps retain the actor and other conditions. History counts are proxies based on cross-turn FROM/TO or TYPE comparisons anywhere.",
+    "same_condition_self_vs_opponent": {
+      "distinct_condition_keys": 145,
+      "examples": [
+        {
+          "OPP": {
+            "example_id": "EX000364",
+            "wording": "A checking turn by your opponent causes you to lose.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+          },
+          "SELF": {
+            "example_id": "EX000163",
+            "wording": "The challenge fails whenever this is true: you give check.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+          },
+          "unguarded": {
+            "example_id": "EX002159",
+            "wording": "You lose if this occurs: either player gives check.",
+            "grammar": "CHALLENGE(FORBID(CHECK(T)))"
+          }
+        },
+        {
+          "OPP": {
+            "example_id": "EX000250",
+            "wording": "The challenge fails whenever this is true: your opponent moves a major piece.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MAJOR))))"
+          },
+          "SELF": {
+            "example_id": "EX001676",
+            "wording": "You lose if this occurs: you move a major piece.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),MAJOR))))"
+          },
+          "unguarded": {
+            "example_id": "EX002112",
+            "wording": "You lose if this occurs: either player moves a major piece.",
+            "grammar": "CHALLENGE(FORBID(IN(TYPE(MAN(T)),MAJOR)))"
+          }
+        },
+        {
+          "OPP": {
+            "example_id": "EX000268",
+            "wording": "The challenge fails whenever this is true: your opponent finishes a move on rank 2.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),2))))"
+          },
+          "SELF": {
+            "example_id": "EX002091",
+            "wording": "You lose if this occurs: you move to rank 2.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),2))))"
+          },
+          "unguarded": {
+            "example_id": "EX001511",
+            "wording": "You lose if this occurs: either player moves to rank 2.",
+            "grammar": "CHALLENGE(FORBID(EQ(RANK(TO(T)),2)))"
+          }
+        }
+      ]
+    },
+    "same_condition_self_opp_unguarded": {
+      "distinct_condition_keys": 68,
+      "examples": [
+        {
+          "OPP": {
+            "example_id": "EX000364",
+            "wording": "A checking turn by your opponent causes you to lose.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+          },
+          "SELF": {
+            "example_id": "EX000163",
+            "wording": "The challenge fails whenever this is true: you give check.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+          },
+          "unguarded": {
+            "example_id": "EX002159",
+            "wording": "You lose if this occurs: either player gives check.",
+            "grammar": "CHALLENGE(FORBID(CHECK(T)))"
+          }
+        },
+        {
+          "OPP": {
+            "example_id": "EX000250",
+            "wording": "The challenge fails whenever this is true: your opponent moves a major piece.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),IN(TYPE(MAN(T)),MAJOR))))"
+          },
+          "SELF": {
+            "example_id": "EX001676",
+            "wording": "You lose if this occurs: you move a major piece.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),MAJOR))))"
+          },
+          "unguarded": {
+            "example_id": "EX002112",
+            "wording": "You lose if this occurs: either player moves a major piece.",
+            "grammar": "CHALLENGE(FORBID(IN(TYPE(MAN(T)),MAJOR)))"
+          }
+        },
+        {
+          "OPP": {
+            "example_id": "EX000268",
+            "wording": "The challenge fails whenever this is true: your opponent finishes a move on rank 2.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),2))))"
+          },
+          "SELF": {
+            "example_id": "EX002091",
+            "wording": "You lose if this occurs: you move to rank 2.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(RANK(TO(T)),2))))"
+          },
+          "unguarded": {
+            "example_id": "EX001511",
+            "wording": "You lose if this occurs: either player moves to rank 2.",
+            "grammar": "CHALLENGE(FORBID(EQ(RANK(TO(T)),2)))"
+          }
+        }
+      ]
+    },
+    "state_conditions_unguarded_vs_actor": {
+      "distinct_condition_keys": 0,
+      "examples": []
+    },
+    "swapped_moving_and_captured_types": {
+      "distinct_pairs": 22,
+      "examples": [
+        [
+          {
+            "example_id": "EX002176",
+            "wording": "You lose if this occurs: either player captures a pawn with a knight.",
+            "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),KNIGHT),EQ(CAPTURED_TYPE(T),PAWN))))"
+          },
+          {
+            "example_id": "EX001554",
+            "wording": "You lose if this occurs: either player captures a knight with a pawn.",
+            "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),EQ(CAPTURED_TYPE(T),KNIGHT))))"
+          }
+        ],
+        [
+          {
+            "example_id": "EX001199",
+            "wording": "You lose if this occurs: your opponent captures a pawn with a bishop.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(TYPE(MAN(T)),BISHOP),EQ(CAPTURED_TYPE(T),PAWN)))))"
+          },
+          {
+            "example_id": "EX003647",
+            "wording": "Your opponent must never capture a bishop with a pawn.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),PAWN),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))"
+          }
+        ],
+        [
+          {
+            "example_id": "EX001268",
+            "wording": "You lose if this occurs: your opponent captures a pawn with a knight.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(TYPE(MAN(T)),KNIGHT),EQ(CAPTURED_TYPE(T),PAWN)))))"
+          },
+          {
+            "example_id": "EX002144",
+            "wording": "You lose if this occurs: your opponent captures a knight with a pawn.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),EQ(CAPTURED_TYPE(T),KNIGHT)))))"
+          }
+        ],
+        [
+          {
+            "example_id": "EX002140",
+            "wording": "You lose if this occurs: your opponent captures a knight with a bishop.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(TYPE(MAN(T)),BISHOP),EQ(CAPTURED_TYPE(T),KNIGHT)))))"
+          },
+          {
+            "example_id": "EX002834",
+            "wording": "Your opponent may never take one of your bishops with a knight.",
+            "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),KNIGHT),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))"
+          }
+        ]
+      ]
+    },
+    "history_comparison_proxies": {
+      "from_to_candidates_by_population": {
+        "DS000009": 4,
+        "DS000010": 0,
+        "DS000011": 0,
+        "DS000012": 0,
+        "DS000013": 0
+      },
+      "type_candidates_by_population": {
+        "DS000009": 5,
+        "DS000010": 0,
+        "DS000011": 177,
+        "DS000012": 0,
+        "DS000013": 0
+      },
+      "from_to_examples": [
+        {
+          "example_id": "EX000543",
+          "wording": "If a player makes a move that undoes their previous move, the video ends.",
+          "grammar": "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))),EQ(TO(T),FROM(PREVIOUS_TURN(T,ACTOR(T)))))))"
+        },
+        {
+          "example_id": "EX000551",
+          "wording": "If your opponent moves a piece or pawn twice in a row, you lose.",
+          "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(FROM(T),TO(PREVIOUS_TURN(T,OPP))))))"
+        },
+        {
+          "example_id": "EX000716",
+          "wording": "Whenever you move a pawn, your next move must move a non-pawn piece to the square that pawn vacated.",
+          "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PAWN),OR(NOT(IN(TYPE(MAN(T)),PIECE)),NEQ(TO(T),FROM(PREVIOUS_TURN(T,SELF)))))))"
+        }
+      ],
+      "type_examples": [
+        {
+          "example_id": "EX000562",
+          "wording": "You have to move the same piece or pawn as your opponent did last move.",
+          "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))))))"
+        },
+        {
+          "example_id": "EX000635",
+          "wording": "On every third SELF turn, move the same piece type that the opponent moved on the immediately preceding turn.",
+          "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),3),0),DEFINED(PREVIOUS_TURN(T,OPP)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))))))"
+        },
+        {
+          "example_id": "EX000704",
+          "wording": "You're nothing like your opponent. You have to move a different type of piece than they did, from a different color square.",
+          "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))),EQ(COLOR(FROM(T)),COLOR(FROM(PREVIOUS_TURN(T,OPP))))))))"
+        }
+      ]
+    },
+    "suggested_optional_families": [
+      {
+        "focus": "Hold ownership constant and contrast checking a board-state rule after either side, after SELF only, or after OPP only.",
+        "size": 3
+      },
+      {
+        "focus": "Contrast the same mover, a different mover of the same type, and unrestricted identity with the same type, with independently chosen content and defined history.",
+        "size": 3
+      }
+    ],
+    "recommendation": "No additional actor or role targets constructed. Prioritize a matched identity and board-state scope contrast after checking this narrower candidate set.",
+    "ownership_and_event_scope": "The exact actor matches retain ownership within predicates. No unguarded/guarded match with board-state calls was found by the strict single-FORBID screen; conditional settings with board-state logic still exist. The role reversal pairs keep actor fixed while switching moving and captured type. Cross-turn FROM/TO counts are only location-continuity proxies, not a persistent piece ID."
+  },
+  "validation": {
+    "status": "pilot verified within checked scope; publication gate pending",
+    "syntax_static_compile": {
+      "proposed_hard_deadlines": 20,
+      "pilot": 21
+    },
+    "runtime_fixtures": {
+      "pilot_named_cases": 33,
+      "timing_target_color_cases": 40,
+      "fixture_scope": "Positive standard openings and genuine legal mating states plus isolated legal-event monitor snapshots. These are feasibility witnesses and boundary checks, not a search for complete winning lines from the initial position for every pilot target."
+    },
+    "feasibility_notes": [
+      "All three persistent predicates hold in the normal opening after at least one legal move from either color, and have an actual compliant mate witness in a constructed position.",
+      "Temporal families have legal trigger/satisfaction witnesses. Fixed blocks are global and non-overlapping; incomplete final blocks are exempt.",
+      "Self and opponent trigger windows use distinct matching offsets. After an opponent action, the second self reply is at t+3. After a self action, it is at t+4.",
+      "The personal hard deadline pairs WITHIN(2*N,event) with a SELF nth-turn guard testing EVER_OCCURRED(event), which includes the candidate move. White cannot postpone failure to Black's reply. On SELF, an incompatible move is filtered or rejected; if no compliant move exists the controller may terminate before a rejected move commits.",
+      "At-end predicates are checked on the self-winning position; a missed terminal condition can make an otherwise legal mate noncompliant."
+    ],
+    "pilot_collision_screen": {
+      "known_rows_searched": 7111,
+      "registry_releases": [
+        "DS000009",
+        "DS000010",
+        "DS000011",
+        "DS000012",
+        "DS000013"
+      ],
+      "core_nlp": "Existing 60 validation references only",
+      "grammar_collisions": 0,
+      "normalized_wording_collisions": 0,
+      "notes": "Comparison uses repository parsed grammar identity and normalized wording. The new pilot has no existing IDs, parent lineage, or root assignments. Do not derive registry provenance from the validation cases.",
+      "held_out_compositional_structure_check": "All 21 pilot grammars and all 20 proposed timing grammars are distinct in structure from the 128 held-out compositional targets, using the existing structure function."
+    },
+    "staged_timing_target_screen": {
+      "novel_in_checked_scope": 13,
+      "deduplicate_existing_training": 7
+    },
+    "staged_timing_wording_collisions": [],
+    "protected_holdout_gate": "No protected Core NLP test records were resolved or evaluated. The complete registry publication gate, including protected test filtering and approved lineage checks, was not run. Run that gate under the established publication workflow before ingestion; manual review and semantic near-overlap checks also remain pending.",
+    "unchanged": "No training, inference, registration, publishing, or changes to existing artifacts or runtime.",
+    "standard_start_short_cutoff_check": {
+      "method": "Exhaustively enumerated legal prefixes of at most four plies from the ordinary board, for the five existing global-four capture targets only. This small opening screen does not search full games.",
+      "legal_move_paths_by_depth": {
+        "1": 20,
+        "2": 400,
+        "3": 8902,
+        "4": 197281
+      },
+      "piece_types_missing_a_color": [
+        "BISHOP",
+        "ROOK",
+        "QUEEN"
+      ],
+      "interpretation": "The rewrite changes detection time, not the set of eligible captures. The search checked feasibility for both old and staged versions."
+    }
+  },
+  "expansion_and_training": {
+    "pilot_unweighted_share_percent_after_addition": 1.023,
+    "corrections": "Review disposition first. There are 13 novel hard-grammar candidates in checked scope and seven matches to existing training targets. Draft terminal-credit alternatives keep the old concept available without silently changing existing releases.",
+    "recommendation": "Start with the validated pilot and reviewed corrections. If extending, target 40–60 independent contrast targets total (120–180 direct realizations), including the 21 here but counting existing-target wording fixes separately. Prefer new timing parity, trigger overlap, actor-versus-owner scope, same-physical-man history, and material reversal families over a fourth or fifth wording of the same target. Add narrow families only when their matched alternative is missing.",
+    "sampling": "In a full 6,093-row mixture, 63 additional rows are about 1.02%. After semantically distinct coverage is in place, moderate targeted oversampling can be more efficient than redundant paraphrases. About 3× weight for 63 additional rows corresponds to about 3% of a weighted 6,093+189 mixture. Treat weights as an experiment with fixed replay composition, not as evidence of benefit.",
+    "warm_start": "Prefer a short, explicitly authorized trial from compositional epoch 5 given the approximately five-hour full-run cost. Start a fresh optimizer at a lower learning rate than the original 1e-4; compare after a short pass over a fixed replay mix. A candidate starting mixture is 63 pilot rows plus approved corrections and roughly 600–1,200 stratified replay examples from all three sources, with at most moderate repeat exposure for rare fixes. Use Core NLP validation and existing independent validation populations to assess regressions.",
+    "tradeoff": "Warm-start can test whether corrections help within the project timeline, but risks overfitting the targeted examples or forgetting broader skills and does not isolate data effects. A fresh run is the cleaner ablation and may avoid inherited biases, but costs substantially more. Reserve it for an inconclusive or regressive corrective trial, or when the goal is measuring the data intervention independently.",
+    "decision_gate": "Review the staged content and authorize release before training. Select using prespecified validation checks that cover both correction categories and unrelated behavior. The pilot's small size and use of Core NLP validation to motivate categories limit claims of independent generalization."
+  }
+}
