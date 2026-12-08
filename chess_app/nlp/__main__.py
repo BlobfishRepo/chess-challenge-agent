@@ -144,6 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--lora-alpha", type=int, default=32)
     train.add_argument("--lora-dropout", type=float, default=0.05)
     train.add_argument("--gradient-checkpointing", action="store_true")
+    train.add_argument("--smoke-generation-per-dataset", type=int,
+                       help="In one-epoch causal smoke runs, limit generated validation predictions per population")
     generate = commands.add_parser("generate-synthetic", help="Generate deterministic Grammar v1.1 synthetic examples")
     generate.add_argument("--config", type=Path)
     generate.add_argument("--count", type=int)
@@ -282,7 +284,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 from chess_app.nlp.training import train as train_model
                 for name in ("gradient_accumulation_steps", "warmup_ratio", "lora_rank", "lora_alpha",
-                             "lora_dropout", "gradient_checkpointing"):
+                             "lora_dropout", "gradient_checkpointing", "smoke_generation_per_dataset"):
                     options.pop(name)
             report = train_model(**options)
     except (OSError, ValueError, KeyError, TypeError) as error:

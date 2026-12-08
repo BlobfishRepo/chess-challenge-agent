@@ -18,8 +18,12 @@ GENERIC_CORE_PURPOSE = "generic_core_nlp"
 
 
 def resolve_nlp_dataset(snapshot, selector):
-    """Project Core's immutable memberships into an evaluation-only NLP view."""
+    """Resolve a release or project immutable evaluation membership for NLP."""
     if selector.casefold() != CORE_NLP:
+        dataset = next((row for row in snapshot.datasets if row["dataset_id"] == selector), None)
+        if dataset and dataset.get("collection_kind") == "evaluation_collection":
+            manifest, rows = resolve_evaluation_collection(snapshot, selector)
+            return manifest, {"train": [], "validation": rows, "test": []}
         return resolve_dataset_release(snapshot, selector, nlp_machine_checked=True)
     manifest, splits = resolve_dataset_release(snapshot, CORE_ID)
     if tuple(len(splits[name]) for name in ("train", "validation", "test")) != (50, 10, 10):
@@ -288,6 +292,8 @@ def compose_registry_datasets(registry_root: Path, dataset_ids: Sequence[str],
     if snapshot is None:
         snapshot = load_registry(registry_root)
     loaded = [(Path(dataset_id), *resolve_nlp_dataset(snapshot, dataset_id)) for dataset_id in dataset_ids]
+    if any(manifest.get("collection_kind") == "evaluation_collection" for _, manifest, _ in loaded):
+        raise ValueError("Evaluation collections cannot be used as training sources")
     validation_loaded = loaded if validation_dataset_ids is None else [
         (Path(dataset_id), *resolve_nlp_dataset(snapshot, dataset_id)) for dataset_id in validation_dataset_ids]
     training_entries = [(path, manifest, splits["train"]) for path, manifest, splits in loaded]

@@ -1,0 +1,1043 @@
+{
+  "batches": 18,
+  "targets": 1747,
+  "accepted_wordings": 5241,
+  "rejected_wordings": 0,
+  "targets_by_split": {
+    "train": 1488,
+    "compositional_validation": 128,
+    "familiar_validation": 131
+  },
+  "accepted_wordings_by_split": {
+    "train": 4464,
+    "compositional_validation": 384,
+    "familiar_validation": 393
+  },
+  "intact_contrast_families": 142,
+  "distinct_three_word_openings": 917,
+  "most_frequent_openings": [
+    [
+      "you need a",
+      357
+    ],
+    [
+      "at least once",
+      181
+    ],
+    [
+      "the opponent must",
+      126
+    ],
+    [
+      "take an enemy",
+      105
+    ],
+    [
+      "your opponent must",
+      97
+    ],
+    [
+      "if the other",
+      92
+    ],
+    [
+      "capture an enemy",
+      86
+    ],
+    [
+      "you need to",
+      83
+    ],
+    [
+      "you need an",
+      83
+    ],
+    [
+      "finish one turn",
+      82
+    ],
+    [
+      "whenever the opponent",
+      68
+    ],
+    [
+      "look for a",
+      65
+    ],
+    [
+      "never give check",
+      65
+    ],
+    [
+      "win without castling",
+      49
+    ],
+    [
+      "one of your",
+      48
+    ]
+  ],
+  "masked_pair_method": "Pilot masking; character trigram set Dice >= 0.80, exact matches included.",
+  "categories": {
+    "within_target": {
+      "possible_pairs": 5241,
+      "exact_masked_pairs": 0,
+      "near_masked_pairs": 0,
+      "exact_rate": 0.0,
+      "near_rate": 0.0
+    },
+    "same_contrast_component": {
+      "possible_pairs": 1485,
+      "exact_masked_pairs": 24,
+      "near_masked_pairs": 83,
+      "exact_rate": 0.01616161616161616,
+      "near_rate": 0.05589225589225589
+    },
+    "cross_batch": {
+      "possible_pairs": 12960468,
+      "exact_masked_pairs": 879,
+      "near_masked_pairs": 8946,
+      "exact_rate": 6.782162495983941e-05,
+      "near_rate": 0.0006902528519803451
+    },
+    "unrelated_same_batch": {
+      "possible_pairs": 764226,
+      "exact_masked_pairs": 227,
+      "near_masked_pairs": 1331,
+      "exact_rate": 0.0002970325531976143,
+      "near_rate": 0.0017416314022291835
+    }
+  },
+  "cross_batch_normalized_duplicate_groups": 0,
+  "cross_batch_normalized_duplicate_pairs": 0,
+  "cross_batch_normalized_duplicate_examples": [],
+  "repetitive_patterns": [
+    {
+      "masked_wording": "play a PIECE move that neither gives check nor takes a PIECE",
+      "unrelated_pairs": 28,
+      "examples": [
+        {
+          "batch": 3,
+          "target_id": "CP-0c2d8c32531be675",
+          "wording": "Play a pawn move that neither gives check nor takes a rook."
+        },
+        {
+          "batch": 4,
+          "target_id": "CP-1cd56aa9b6c16c1e",
+          "wording": "Play a queen move that neither gives check nor takes a pawn."
+        },
+        {
+          "batch": 4,
+          "target_id": "CP-266519d6d2025872",
+          "wording": "Play a bishop move that neither gives check nor takes a queen."
+        },
+        {
+          "batch": 4,
+          "target_id": "CP-2d16916b1aaf5fb1",
+          "wording": "Play a pawn move that neither gives check nor takes a bishop."
+        }
+      ]
+    },
+    {
+      "masked_wording": "take an enemy PIECE and win with more PIECE than the opponent",
+      "unrelated_pairs": 28,
+      "examples": [
+        {
+          "batch": 11,
+          "target_id": "CP-adaddca19657370b",
+          "wording": "Take an enemy queen and win with more rooks than the opponent."
+        },
+        {
+          "batch": 11,
+          "target_id": "CP-b85ec9d4dd1eebfc",
+          "wording": "Take an enemy knight and win with more queens than the opponent."
+        },
+        {
+          "batch": 12,
+          "target_id": "CP-c1f90d8c0548e9b4",
+          "wording": "Take an enemy knight and win with more pawns than the opponent."
+        },
+        {
+          "batch": 12,
+          "target_id": "CP-c3e8a5b31d352454",
+          "wording": "Take an enemy bishop and win with more rooks than the opponent."
+        }
+      ]
+    },
+    {
+      "masked_wording": "you need both a PIECE taken during the game and a lead in PIECE in the final winning position",
+      "unrelated_pairs": 28,
+      "examples": [
+        {
+          "batch": 10,
+          "target_id": "CP-9e94c793b7ef3883",
+          "wording": "You need both a pawn taken during the game and a lead in rooks in the final winning position."
+        },
+        {
+          "batch": 11,
+          "target_id": "CP-b85ec9d4dd1eebfc",
+          "wording": "You need both a knight taken during the game and a lead in queens in the final winning position."
+        },
+        {
+          "batch": 12,
+          "target_id": "CP-c3e8a5b31d352454",
+          "wording": "You need both a bishop taken during the game and a lead in rooks in the final winning position."
+        },
+        {
+          "batch": 13,
+          "target_id": "CP-c8cac4be1ad9c8fb",
+          "wording": "You need both a bishop taken during the game and a lead in knights in the final winning position."
+        }
+      ]
+    },
+    {
+      "masked_wording": "don t play a PIECE move that leaves the opposing king out of check and takes no PIECE",
+      "unrelated_pairs": 21,
+      "examples": [
+        {
+          "batch": 4,
+          "target_id": "CP-148d716780cc598f",
+          "wording": "Don't play a pawn move that leaves the opposing king out of check and takes no bishop."
+        },
+        {
+          "batch": 10,
+          "target_id": "CP-9f68f7a2d7acc7c5",
+          "wording": "Don't play a bishop move that leaves the opposing king out of check and takes no rook."
+        },
+        {
+          "batch": 11,
+          "target_id": "CP-b049e61ca491588c",
+          "wording": "Don't play a pawn move that leaves the opposing king out of check and takes no knight."
+        },
+        {
+          "batch": 13,
+          "target_id": "CP-d0b598791fc52e02",
+          "wording": "Don't play a knight move that leaves the opposing king out of check and takes no pawn."
+        }
+      ]
+    },
+    {
+      "masked_wording": "you must never take a PIECE with a PIECE",
+      "unrelated_pairs": 15,
+      "examples": [
+        {
+          "batch": 1,
+          "target_id": "CP-26e62a7e8a1853a5",
+          "wording": "You must never take a bishop with a queen."
+        },
+        {
+          "batch": 2,
+          "target_id": "CP-9c1f4a284dcdb848",
+          "wording": "You must never take a pawn with a queen."
+        },
+        {
+          "batch": 2,
+          "target_id": "CP-c4769c4a6534a713",
+          "wording": "You must never take a knight with a pawn."
+        },
+        {
+          "batch": 3,
+          "target_id": "CP-f3e1871b412eb9cd",
+          "wording": "You must never take a bishop with a rook."
+        }
+      ]
+    },
+    {
+      "masked_wording": "whenever the opponent gives check on a PIECE move take an enemy PIECE on your very next turn",
+      "unrelated_pairs": 15,
+      "examples": [
+        {
+          "batch": 4,
+          "target_id": "CP-160460c9bb1cf88d",
+          "wording": "Whenever the opponent gives check on a rook move, take an enemy bishop on your very next turn."
+        },
+        {
+          "batch": 5,
+          "target_id": "CP-33b03ad3abed7aab",
+          "wording": "Whenever the opponent gives check on a bishop move, take an enemy rook on your very next turn."
+        },
+        {
+          "batch": 5,
+          "target_id": "CP-47b946788ab6c458",
+          "wording": "Whenever the opponent gives check on a queen move, take an enemy bishop on your very next turn."
+        },
+        {
+          "batch": 5,
+          "target_id": "CP-4f8588a746b0105e",
+          "wording": "Whenever the opponent gives check on a rook move, take an enemy queen on your very next turn."
+        }
+      ]
+    },
+    {
+      "masked_wording": "win without castling after taking an enemy PIECE and finishing with more PIECE than the opponent",
+      "unrelated_pairs": 15,
+      "examples": [
+        {
+          "batch": 8,
+          "target_id": "CP-7d14875d8c80e317",
+          "wording": "Win without castling, after taking an enemy pawn and finishing with more bishops than the opponent."
+        },
+        {
+          "batch": 9,
+          "target_id": "CP-8f2acbf3102218bf",
+          "wording": "Win without castling, after taking an enemy rook and finishing with more pawns than the opponent."
+        },
+        {
+          "batch": 10,
+          "target_id": "CP-a55ef20f33fb1353",
+          "wording": "Win without castling, after taking an enemy knight and finishing with more rooks than the opponent."
+        },
+        {
+          "batch": 13,
+          "target_id": "CP-d25629944193adef",
+          "wording": "Win without castling, after taking an enemy bishop and finishing with more rooks than the opponent."
+        }
+      ]
+    },
+    {
+      "masked_wording": "never give check on a PIECE move and never let the opponent capture N of your PIECE",
+      "unrelated_pairs": 15,
+      "examples": [
+        {
+          "batch": 8,
+          "target_id": "CP-84aa66552e50a4ee",
+          "wording": "Never give check on a rook move, and never let the opponent capture one of your bishops."
+        },
+        {
+          "batch": 10,
+          "target_id": "CP-a43d46c2079c01a5",
+          "wording": "Never give check on a bishop move, and never let the opponent capture one of your pawns."
+        },
+        {
+          "batch": 12,
+          "target_id": "CP-c128e83326d83168",
+          "wording": "Never give check on a queen move, and never let the opponent capture one of your knights."
+        },
+        {
+          "batch": 14,
+          "target_id": "CP-d365ae7e9bb680a0",
+          "wording": "Never give check on a knight move, and never let the opponent capture one of your bishops."
+        }
+      ]
+    },
+    {
+      "masked_wording": "the opponent must make a PIECE move that neither gives check nor takes a PIECE",
+      "unrelated_pairs": 15,
+      "examples": [
+        {
+          "batch": 8,
+          "target_id": "CP-89967fc9561dfb6d",
+          "wording": "The opponent must make a bishop move that neither gives check nor takes a queen."
+        },
+        {
+          "batch": 10,
+          "target_id": "CP-a8a16414ad5fd5e8",
+          "wording": "The opponent must make a bishop move that neither gives check nor takes a knight."
+        },
+        {
+          "batch": 11,
+          "target_id": "CP-b75b30d2af46cd3c",
+          "wording": "The opponent must make a rook move that neither gives check nor takes a pawn."
+        },
+        {
+          "batch": 13,
+          "target_id": "CP-c6e0e9a9c67851f9",
+          "wording": "The opponent must make a rook move that neither gives check nor takes a bishop."
+        }
+      ]
+    },
+    {
+      "masked_wording": "the opponent must never take N of your PIECE if a PIECE of yours is defended afterward",
+      "unrelated_pairs": 15,
+      "examples": [
+        {
+          "batch": 8,
+          "target_id": "CP-84794d3683fd398a",
+          "wording": "The opponent must never take one of your pawns if a knight of yours is defended afterward."
+        },
+        {
+          "batch": 11,
+          "target_id": "CP-ae2600104727cba0",
+          "wording": "The opponent must never take one of your bishops if a knight of yours is defended afterward."
+        },
+        {
+          "batch": 12,
+          "target_id": "CP-bb0ff58e8d787b77",
+          "wording": "The opponent must never take one of your rooks if a pawn of yours is defended afterward."
+        },
+        {
+          "batch": 12,
+          "target_id": "CP-c2e315d8f1736d92",
+          "wording": "The opponent must never take one of your knights if a bishop of yours is defended afterward."
+        }
+      ]
+    },
+    {
+      "masked_wording": "get a PIECE among your captures at victory your surviving PIECE count must exceed theirs",
+      "unrelated_pairs": 15,
+      "examples": [
+        {
+          "batch": 10,
+          "target_id": "CP-9e94c793b7ef3883",
+          "wording": "Get a pawn among your captures. At victory, your surviving rook count must exceed theirs."
+        },
+        {
+          "batch": 11,
+          "target_id": "CP-b85ec9d4dd1eebfc",
+          "wording": "Get a knight among your captures. At victory, your surviving queen count must exceed theirs."
+        },
+        {
+          "batch": 13,
+          "target_id": "CP-cd1b7471b51ca2e0",
+          "wording": "Get a rook among your captures. At victory, your surviving pawn count must exceed theirs."
+        },
+        {
+          "batch": 13,
+          "target_id": "CP-cf3872f79128c90e",
+          "wording": "Get a rook among your captures. At victory, your surviving bishop count must exceed theirs."
+        }
+      ]
+    },
+    {
+      "masked_wording": "never take a PIECE with a PIECE",
+      "unrelated_pairs": 12,
+      "examples": [
+        {
+          "batch": 1,
+          "target_id": "CP-06dc0812c278ec0c",
+          "wording": "Never take a pawn with a knight."
+        },
+        {
+          "batch": 1,
+          "target_id": "CP-dcda6e1c95164304",
+          "wording": "Never take a knight with a pawn."
+        },
+        {
+          "batch": 2,
+          "target_id": "CP-4cece51fe902f12d",
+          "wording": "Never take a pawn with a rook."
+        },
+        {
+          "batch": 2,
+          "target_id": "CP-d9477ba595542283",
+          "wording": "Never take a rook with a pawn."
+        }
+      ]
+    }
+  ],
+  "per_batch": {
+    "1": {
+      "targets": 98,
+      "accepted_wordings": 294,
+      "distinct_openings": 194,
+      "most_frequent_openings": [
+        [
+          "your opponent must",
+          11
+        ],
+        [
+          "never move a",
+          7
+        ],
+        [
+          "at least once",
+          7
+        ],
+        [
+          "capture an enemy",
+          7
+        ],
+        [
+          "you need a",
+          6
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_same_contrast_component": 30,
+        "exact_same_contrast_component": 7,
+        "near_unrelated_same_batch": 44,
+        "exact_unrelated_same_batch": 7
+      },
+      "possible_within_batch_pairs": 43071,
+      "overall_near_pair_rate": 0.0017180933806969887
+    },
+    "2": {
+      "targets": 99,
+      "accepted_wordings": 297,
+      "distinct_openings": 192,
+      "most_frequent_openings": [
+        [
+          "your opponent must",
+          11
+        ],
+        [
+          "you need to",
+          10
+        ],
+        [
+          "take an enemy",
+          9
+        ],
+        [
+          "one of your",
+          7
+        ],
+        [
+          "you need a",
+          5
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_same_contrast_component": 36,
+        "exact_same_contrast_component": 12,
+        "near_unrelated_same_batch": 76,
+        "exact_unrelated_same_batch": 9
+      },
+      "possible_within_batch_pairs": 43956,
+      "overall_near_pair_rate": 0.002548002548002548
+    },
+    "3": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 187,
+      "most_frequent_openings": [
+        [
+          "your opponent must",
+          13
+        ],
+        [
+          "you need a",
+          8
+        ],
+        [
+          "one of your",
+          8
+        ],
+        [
+          "you need to",
+          7
+        ],
+        [
+          "after one of",
+          6
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_same_contrast_component": 17,
+        "exact_same_contrast_component": 5,
+        "near_unrelated_same_batch": 40,
+        "exact_unrelated_same_batch": 9
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0012709030100334449
+    },
+    "4": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 161,
+      "most_frequent_openings": [
+        [
+          "your opponent must",
+          24
+        ],
+        [
+          "you need a",
+          19
+        ],
+        [
+          "you need to",
+          9
+        ],
+        [
+          "if the other",
+          9
+        ],
+        [
+          "never give check",
+          8
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 39,
+        "exact_unrelated_same_batch": 14
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0008695652173913044
+    },
+    "5": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 130,
+      "most_frequent_openings": [
+        [
+          "your opponent must",
+          26
+        ],
+        [
+          "at least once",
+          15
+        ],
+        [
+          "you need a",
+          13
+        ],
+        [
+          "you need to",
+          13
+        ],
+        [
+          "at some point",
+          12
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 154,
+        "exact_unrelated_same_batch": 80
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0034336677814938684
+    },
+    "6": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 169,
+      "most_frequent_openings": [
+        [
+          "at least one",
+          14
+        ],
+        [
+          "at least once",
+          12
+        ],
+        [
+          "the opponent must",
+          10
+        ],
+        [
+          "capture a knight",
+          9
+        ],
+        [
+          "after one of",
+          7
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 57,
+        "exact_unrelated_same_batch": 20
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0012709030100334449
+    },
+    "7": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 166,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          19
+        ],
+        [
+          "at least once",
+          10
+        ],
+        [
+          "the opponent must",
+          8
+        ],
+        [
+          "if the other",
+          8
+        ],
+        [
+          "take an enemy",
+          8
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 24,
+        "exact_unrelated_same_batch": 2
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0005351170568561873
+    },
+    "8": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 157,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          19
+        ],
+        [
+          "the opponent must",
+          10
+        ],
+        [
+          "at least once",
+          8
+        ],
+        [
+          "you need to",
+          7
+        ],
+        [
+          "look for a",
+          6
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 36,
+        "exact_unrelated_same_batch": 7
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.000802675585284281
+    },
+    "9": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 163,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          25
+        ],
+        [
+          "at least once",
+          12
+        ],
+        [
+          "take an enemy",
+          8
+        ],
+        [
+          "if the other",
+          8
+        ],
+        [
+          "the opponent must",
+          8
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 29,
+        "exact_unrelated_same_batch": 5
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0006465997770345596
+    },
+    "10": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 163,
+      "most_frequent_openings": [
+        [
+          "the opponent must",
+          19
+        ],
+        [
+          "you need a",
+          18
+        ],
+        [
+          "at least once",
+          10
+        ],
+        [
+          "within the first",
+          8
+        ],
+        [
+          "if the other",
+          8
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 51,
+        "exact_unrelated_same_batch": 2
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.001137123745819398
+    },
+    "11": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 146,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          25
+        ],
+        [
+          "at least once",
+          17
+        ],
+        [
+          "the opponent must",
+          11
+        ],
+        [
+          "take an enemy",
+          10
+        ],
+        [
+          "capture an enemy",
+          8
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 82,
+        "exact_unrelated_same_batch": 8
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0018283166109253066
+    },
+    "12": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 136,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          31
+        ],
+        [
+          "at least once",
+          16
+        ],
+        [
+          "the opponent must",
+          13
+        ],
+        [
+          "you need an",
+          12
+        ],
+        [
+          "finish one turn",
+          11
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 59,
+        "exact_unrelated_same_batch": 5
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0013154960981047938
+    },
+    "13": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 129,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          25
+        ],
+        [
+          "whenever the opponent",
+          11
+        ],
+        [
+          "take an enemy",
+          8
+        ],
+        [
+          "win without castling",
+          8
+        ],
+        [
+          "capture an enemy",
+          8
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 124,
+        "exact_unrelated_same_batch": 12
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.002764771460423634
+    },
+    "14": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 141,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          28
+        ],
+        [
+          "at least once",
+          14
+        ],
+        [
+          "you need an",
+          12
+        ],
+        [
+          "whenever the opponent",
+          8
+        ],
+        [
+          "take an enemy",
+          8
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 94,
+        "exact_unrelated_same_batch": 10
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0020958751393534004
+    },
+    "15": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 137,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          29
+        ],
+        [
+          "take an enemy",
+          11
+        ],
+        [
+          "at least once",
+          11
+        ],
+        [
+          "whenever the opponent",
+          9
+        ],
+        [
+          "if the other",
+          8
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 172,
+        "exact_unrelated_same_batch": 6
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.003835005574136009
+    },
+    "16": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 130,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          36
+        ],
+        [
+          "finish one turn",
+          12
+        ],
+        [
+          "at least once",
+          11
+        ],
+        [
+          "the opponent must",
+          8
+        ],
+        [
+          "look for a",
+          6
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 101,
+        "exact_unrelated_same_batch": 17
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0022519509476031214
+    },
+    "17": {
+      "targets": 100,
+      "accepted_wordings": 300,
+      "distinct_openings": 116,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          35
+        ],
+        [
+          "at least once",
+          14
+        ],
+        [
+          "finish one turn",
+          12
+        ],
+        [
+          "the opponent must",
+          11
+        ],
+        [
+          "never give check",
+          9
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 112,
+        "exact_unrelated_same_batch": 11
+      },
+      "possible_within_batch_pairs": 44850,
+      "overall_near_pair_rate": 0.0024972129319955406
+    },
+    "18": {
+      "targets": 50,
+      "accepted_wordings": 150,
+      "distinct_openings": 78,
+      "most_frequent_openings": [
+        [
+          "you need a",
+          16
+        ],
+        [
+          "the opponent must",
+          7
+        ],
+        [
+          "finish one turn",
+          7
+        ],
+        [
+          "take an enemy",
+          6
+        ],
+        [
+          "at least once",
+          5
+        ]
+      ],
+      "within_batch_pairs": {
+        "near_unrelated_same_batch": 37,
+        "exact_unrelated_same_batch": 3
+      },
+      "possible_within_batch_pairs": 11175,
+      "overall_near_pair_rate": 0.0033109619686800896
+    }
+  },
+  "semantic_corrections": {
+    "CP-5003c8bfebd2f7ce": "Removed an unintended requirement that the two achievements occur on separate turns.",
+    "CP-5cf22d58c1dc4b63": "Expressed the final comparison at victory.",
+    "CP-5f73937ceafcc845": "Expressed the final comparison at victory.",
+    "CP-615bfd7f0eed6d95": "Expressed the final comparison at victory.",
+    "CP-d896bfb1799ce72b": "Reworded a normalized duplicate found across batches 002 and 014.",
+    "CP-53e900700491d86d": "Clarified that an early or simultaneous checking move fails the mandatory sequence.",
+    "CP-55b658c9a25f637e": "Clarified that an early or simultaneous checking move fails the mandatory sequence.",
+    "CP-5b11a6a2914aa450": "Clarified that an early or simultaneous checking move fails the mandatory sequence.",
+    "CP-6042b71ed54bf9c4": "Clarified that an early or simultaneous checking move fails the mandatory sequence."
+  },
+  "scope": "Frozen batch responses only. Accepted counts are per-batch import dry-run counts, not evidence of semantic equivalence or global deduplication.",
+  "human_review_targets": 120
+}

@@ -189,13 +189,15 @@ def train_causal(dataset=None, output: Path | None = None, *, model_name, revisi
                  selection_policy="canonical", selection_dataset="core-nlp", unconstrained_validation=True,
                  progress_every=25, target_representation="grammar", save_evaluation_checkpoints=False,
                  warmup_ratio=.03, lora_rank=16, lora_alpha=32, lora_dropout=.05,
-                 gradient_checkpointing=False):
+                 gradient_checkpointing=False, smoke_generation_per_dataset=None):
     if dataset or validation_datasets or not dataset_ids:
         raise ValueError("Causal training currently requires registry --dataset-id inputs")
     if tokenizer_mode != "native" or target_representation != "grammar" or not unconstrained_validation:
         raise ValueError("Causal training requires native tokenization, grammar targets, and unconstrained validation")
     if output is None or output.exists():
         raise ValueError("Select a new causal training output directory")
+    if smoke_generation_per_dataset is not None and (epochs != 1 or smoke_generation_per_dataset < 1):
+        raise ValueError("Smoke generation limits require one epoch and a positive example count")
     from chess_app.nlp.composition import compose_registry_datasets
     composition, splits = compose_registry_datasets(registry_root, dataset_ids, validation_dataset_ids,
                                                      protected_holdouts=protected_holdouts or ())
@@ -234,6 +236,11 @@ def train_causal(dataset=None, output: Path | None = None, *, model_name, revisi
     train_data = tokenize_causal_examples(splits["train"], tokenizer, max_sequence_tokens, max_output_tokens)
     validation_data = tokenize_causal_examples(splits["validation"], tokenizer, max_sequence_tokens, max_output_tokens)
     membership = composition.get("validation_membership", {})
+    generation_rows = splits["validation"]
+    if smoke_generation_per_dataset is not None:
+        membership = {key: ids[:smoke_generation_per_dataset] for key, ids in membership.items()}
+        generation_ids = {example_id for ids in membership.values() for example_id in ids}
+        generation_rows = [row for row in generation_rows if row["example_id"] in generation_ids]
     updates_per_epoch = math.ceil(math.ceil(len(train_data) / batch_size) / gradient_accumulation_steps)
     total_updates = updates_per_epoch * epochs
     optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=learning_rate)
@@ -255,6 +262,8 @@ def train_causal(dataset=None, output: Path | None = None, *, model_name, revisi
         "trainable_parameters": trainable, "total_parameters": total,
         "selection_policy": selection_policy, "selection_dataset": selection_dataset,
         "validation_decoding": {"constrained": False, "num_beams": 1, "do_sample": False},
+        "validation_generation_membership": membership,
+        "smoke_generation_per_dataset": smoke_generation_per_dataset,
         "dataset_composition": deepcopy(composition), "git": git_provenance(),
         "python": platform.python_version(),
         "packages": {name: version(name) for name in ("torch", "transformers", "tokenizers", "peft")}}
@@ -284,7 +293,7 @@ def train_causal(dataset=None, output: Path | None = None, *, model_name, revisi
             translator=CausalTranslator.__new__(CausalTranslator)
             translator.model,translator.tokenizer,translator.torch,translator.device=model,tokenizer,torch,device
             translator.max_sequence_tokens,translator.max_output_tokens=max_sequence_tokens,max_output_tokens
-            translator.generations={}; report=evaluate_examples(splits["validation"], translator)
+            translator.generations={}; report=evaluate_examples(generation_rows, translator)
             raw_generations = translator.generations
             metrics=report["metrics"]; details={row["example_id"]:row for row in report["details"]}
             by_dataset={name:summarize_details([details[eid] for eid in ids]) for name,ids in membership.items()}

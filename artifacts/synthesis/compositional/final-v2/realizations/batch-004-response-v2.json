@@ -1,0 +1,906 @@
+{
+  "schema": "target-realization-response-v1",
+  "batch_id": "78a5f481d93420e3bcb4c8938bbefa04fce6e068d64ac4b062ea011fbdc16279",
+  "targets": [
+    {
+      "target_id": "CP-0fad7f7a8166e9cb",
+      "grammar_sha256": "0fad7f7a8166e9cb8e082d260c22c3fab24deddb305db267fe469c1b430c1cd7",
+      "wordings": [
+        "Play at least one queen move that isn't a capture.",
+        "Move a queen to an empty square sometime before you win.",
+        "You need a turn when a queen of yours moves and nothing gets taken."
+      ]
+    },
+    {
+      "target_id": "CP-0fceb204529fe74d",
+      "grammar_sha256": "0fceb204529fe74d8315f99ee789f2a7ebc72c1c02b7bb08b328db2f1b2e74b1",
+      "wordings": [
+        "Never give check on a pawn move, and never capture a bishop.",
+        "Keep your checks to moves with pieces other than pawns. Enemy bishops must also go uncaptured by your side.",
+        "Your pawns can move only without giving check. Regardless of what you move, you may not take a bishop."
+      ]
+    },
+    {
+      "target_id": "CP-0fd47784fadfb43e",
+      "grammar_sha256": "0fd47784fadfb43ebd74df24cf3ad4a667556a136dea01fa4227899302d5baff",
+      "wordings": [
+        "You may take an opposing pawn only after you've captured a rook.",
+        "Until you've picked off an enemy rook, opposing pawns are off limits as captures.",
+        "If you take a pawn, there must already be a rook among your earlier captures."
+      ]
+    },
+    {
+      "target_id": "CP-0fe501f5e7a05cf9",
+      "grammar_sha256": "0fe501f5e7a05cf976fb1fb812852b7d3867407f946c51c5e7b9282f79e4153b",
+      "wordings": [
+        "At least once, finish a turn with more knights than your opponent has.",
+        "You need a knight-count advantage in at least one position immediately after you move.",
+        "Look at the positions after your own moves. Your surviving knights must outnumber theirs in one of those positions."
+      ]
+    },
+    {
+      "target_id": "CP-10119015f0f77807",
+      "grammar_sha256": "10119015f0f77807b3b9a6e03d25ecf00efea961c511c79be4ee0f2f73aa4f19",
+      "wordings": [
+        "Capture an enemy rook and give check on a knight move. These can happen separately.",
+        "You need to pick off a rook before you win. You also need to play a knight move that puts the other king in check.",
+        "One of your moves must take a rook, and one must be a check played with a knight. A single move can meet both conditions."
+      ]
+    },
+    {
+      "target_id": "CP-10248c6ac1455a70",
+      "grammar_sha256": "10248c6ac1455a70e1332fa1e9dcc7228b42ffe97482349ca7f82a54892f2efe",
+      "wordings": [
+        "Your opponent must move a pawn from the c-file at least once.",
+        "Wait for the other side to play a pawn that's sitting somewhere on file c.",
+        "You need to see an enemy pawn move beginning on the c-file, whether or not the pawn changes files."
+      ]
+    },
+    {
+      "target_id": "CP-104ff24e64ce7046",
+      "grammar_sha256": "104ff24e64ce70469f22f1f295aa772e4f7d89cfb06eb1719ac560f9ff9dfc99",
+      "wordings": [
+        "Never give check on a rook move that lands on the e-file.",
+        "Your rook can move onto the e-file only if that move leaves the opposing king out of check.",
+        "If you play a checking move with a rook, its destination must be on a file other than e."
+      ]
+    },
+    {
+      "target_id": "CP-1098636c144a0228",
+      "grammar_sha256": "1098636c144a0228676ae0e74b6f2a4003564c175e48184e20ad1f0473e43303",
+      "wordings": [
+        "Every opposing queen move must give check or capture a pawn of yours, or do both.",
+        "The other side can play a queen without checking you only if that move takes one of your pawns.",
+        "An enemy queen move breaks the challenge if your king is left out of check and the move takes no pawn."
+      ]
+    },
+    {
+      "target_id": "CP-10e2e07f27f1a00a",
+      "grammar_sha256": "10e2e07f27f1a00ab054d23df48a3fdcfb8c180e2d615ad4cd58d3dd060bf384",
+      "wordings": [
+        "Your opponent must never give check on a move that leaves you with more knights than they have.",
+        "If the other player checks you, their knight count afterward has to be at least as high as yours.",
+        "A check against you spoils the challenge whenever you still lead in surviving knights after the checking move."
+      ]
+    },
+    {
+      "target_id": "CP-113f38be7ac32da6",
+      "grammar_sha256": "113f38be7ac32da6e1a1bd8b886638af67353880586fa989aaaab5f923bbecb8",
+      "wordings": [
+        "Your opponent must move a rook onto rank two at least once.",
+        "Win after seeing an opposing rook land on the second rank.",
+        "Look for a move by the other side with a rook as the mover and a square on rank two as the destination."
+      ]
+    },
+    {
+      "target_id": "CP-11435ac640ff7b92",
+      "grammar_sha256": "11435ac640ff7b92a8554002573b02d9e458c22dc12c1eb417ab3d9ae69ce2ad",
+      "wordings": [
+        "Give check at least once on a move that leaves you with more rooks than the opponent.",
+        "You need a checking move after which your surviving rooks outnumber theirs.",
+        "In the resulting position after at least one check you give, count the rooks. Your side must have more."
+      ]
+    },
+    {
+      "target_id": "CP-1175326696e380fc",
+      "grammar_sha256": "1175326696e380fcb7711f50f91a61e9ab99ce4f66612fe19f69c52584873c1e",
+      "wordings": [
+        "Every bishop move you play must give check or capture a knight, or do both.",
+        "If your bishop move doesn't put the other king in check, it has to take an enemy knight.",
+        "Don't move a bishop unless the move either leaves the king in check or removes an opposing knight as its capture."
+      ]
+    },
+    {
+      "target_id": "CP-126b231a336cdcb3",
+      "grammar_sha256": "126b231a336cdcb3db28d1fd9d4fe85db33403e3f00e055fd08424d7d160f0bb",
+      "wordings": [
+        "Never give check on a rook move, and never let the opponent take one of your pawns.",
+        "Keep your checks to moves that don't use a rook. On the other side's turns, any capture of a pawn of yours breaks the challenge.",
+        "You have two restrictions throughout the game: your rooks must never make a checking move, and none of your pawns may be captured by the other player."
+      ]
+    },
+    {
+      "target_id": "CP-12c2b4a7aeba7ffa",
+      "grammar_sha256": "12c2b4a7aeba7ffa6d80069d527e070ed6fcc4fb1c4c8c6462872a36a620844f",
+      "wordings": [
+        "Never finish one of your turns with fewer pawns than the opponent.",
+        "After each of your moves, count the remaining pawns. You need at least as many as the other side.",
+        "A move of yours is off limits if the resulting board gives the opponent a lead in pawn count."
+      ]
+    },
+    {
+      "target_id": "CP-1308520296149b10",
+      "grammar_sha256": "1308520296149b103aa49840d8ea09d18d3c72914f05231ef6934749e467d717",
+      "wordings": [
+        "After each of your moves, every knight of yours on the file you just played to must be adjacent to every enemy pawn, counting diagonals.",
+        "Don't make a move that leaves a knight of yours on its destination file more than one king step from any opposing pawn.",
+        "For the position after each of your turns, check your knights on that move's landing file. If one of them is farther than one geometric king step from an enemy pawn, the challenge fails."
+      ]
+    },
+    {
+      "target_id": "CP-13a361b7bff02cea",
+      "grammar_sha256": "13a361b7bff02ceae15d22a856037ab6117c76e1db764ba918d86638b02593a8",
+      "wordings": [
+        "Never take a knight on a move that leaves you with more pawns than the opponent.",
+        "If you capture an enemy knight, the other side must have at least as many pawns as you in the resulting position.",
+        "Any capture of a knight breaks the challenge if your surviving pawns outnumber theirs after the move."
+      ]
+    },
+    {
+      "target_id": "CP-148d716780cc598f",
+      "grammar_sha256": "148d716780cc598f68e78286ad4a3547558a6ad569f510c8705c4cfedea7c872",
+      "wordings": [
+        "Every pawn move you play must give check or take a bishop, or do both.",
+        "A pawn of yours can move without checking only if it captures an enemy bishop.",
+        "Don't play a pawn move that leaves the opposing king out of check and takes no bishop."
+      ]
+    },
+    {
+      "target_id": "CP-1497a5d1162b0c65",
+      "grammar_sha256": "1497a5d1162b0c65e20848a067f6651a7b599f2eebe8872897431c2be141e44b",
+      "wordings": [
+        "Finish one of your turns with at least one enemy queen still in play and a rook of yours on the same color of square as every enemy queen. Also give check and play another turn of your own afterward.",
+        "At some point after you move, you need a rook whose square color matches that of all the opponent's remaining queens, with at least one opposing queen present. Separately, on one of your turns, your own immediately previous move must have been a check.",
+        "You'll need two milestones. End one turn with a friendly rook matching the square color of every opposing queen, and make sure there's an opposing queen left in that position. On a turn that may be the same or different, play immediately after a check in the record of your own moves."
+      ]
+    },
+    {
+      "target_id": "CP-159196edc74411a9",
+      "grammar_sha256": "159196edc74411a93f094076c7018b249bcc381d952d2289f7a0106ed0e6d772",
+      "wordings": [
+        "Give check on a pawn move that starts on dark.",
+        "Find a pawn on a dark square that you can move to leave the other king in check.",
+        "You need one checking move on which the pawn you play begins on a dark square."
+      ]
+    },
+    {
+      "target_id": "CP-160460c9bb1cf88d",
+      "grammar_sha256": "160460c9bb1cf88d145c882d37cbf6af2b19260527c07ef808495c5281b4ea47",
+      "wordings": [
+        "Whenever the opponent gives check on a rook move, take an enemy bishop on your very next turn.",
+        "If the other player moves a rook and checks you, your immediate reply has to capture a bishop.",
+        "Answer every check played with an opposing rook by capturing a bishop on the following move."
+      ]
+    },
+    {
+      "target_id": "CP-17cd7fff70ace3a6",
+      "grammar_sha256": "17cd7fff70ace3a6b8db6bf98869b52194a1c0a32d0b7ccea5447cd7b26610c9",
+      "wordings": [
+        "Take a rook on a move that leaves you ahead in knights.",
+        "When you capture an enemy rook, you need to have more surviving knights than your opponent on at least one such occasion.",
+        "Get a rook among your captures while ending that very turn with a numerical advantage in knights."
+      ]
+    },
+    {
+      "target_id": "CP-17ea892a185294b2",
+      "grammar_sha256": "17ea892a185294b2190862e50d8e2745658144c43b0bbf917d36bae5236f4820",
+      "wordings": [
+        "Your opponent must move a rook onto rank six at least once.",
+        "Win after seeing an enemy rook land somewhere on the sixth rank.",
+        "You need one opposing rook move whose destination is on rank six."
+      ]
+    },
+    {
+      "target_id": "CP-1822c45623018f98",
+      "grammar_sha256": "1822c45623018f985367c50c3d1637508face07bff4774f0df92f594e2bea12e",
+      "wordings": [
+        "Never give check on a rook move, and don't lose a queen to an opposing capture.",
+        "Keep your checking moves free of rook moves; your opponent must also never take a queen of yours.",
+        "Two things spoil the run: moving a rook and giving check on that move, or having the other player capture your queen."
+      ]
+    },
+    {
+      "target_id": "CP-185edbce7c88a09c",
+      "grammar_sha256": "185edbce7c88a09c93188cad3866f38f409baeb19249b1868181c9e71482f76e",
+      "wordings": [
+        "Don't deliver checkmate with a move ending on the seventh rank.",
+        "When you mate the king, your move must land somewhere other than rank seven.",
+        "Any square on the seventh rank is off limits as the destination of your mating move."
+      ]
+    },
+    {
+      "target_id": "CP-1877b93e7577c47e",
+      "grammar_sha256": "1877b93e7577c47e147586aaecfaf006f5655059a4147f20f420ca650cd50b45",
+      "wordings": [
+        "Capture an enemy pawn and, at some point, switch moving piece types between consecutive turns of your own.",
+        "You need a pawn among your captures. Also play a move with a different type of piece or pawn from the one you moved on your previous turn.",
+        "Before winning, record both a capture of a pawn and a change of mover type from one of your turns to the next; these need not coincide."
+      ]
+    },
+    {
+      "target_id": "CP-188e644c0542960d",
+      "grammar_sha256": "188e644c0542960d1fc27f2c5c582b517bb54514f36bdde12ebe97ea144e462a",
+      "wordings": [
+        "Take a pawn with a knight.",
+        "One of your knights has to pick off an enemy pawn during the game.",
+        "Make at least one knight move that removes an opposing pawn by capture."
+      ]
+    },
+    {
+      "target_id": "CP-190e838e6cb49f86",
+      "grammar_sha256": "190e838e6cb49f8619e2689876cd1aede5266ab10ec11c147d127f394d444f50",
+      "wordings": [
+        "Whenever the opponent checks you on a knight move, take an enemy rook on your next turn.",
+        "If their knight move leaves your king in check, your immediate reply must capture a rook.",
+        "Answer every opposing checking move made with a knight by taking a rook straight away."
+      ]
+    },
+    {
+      "target_id": "CP-194ce9996eff2a59",
+      "grammar_sha256": "194ce9996eff2a5907aaa909d010d28344a2f365cf108fe6cae68f0aa2e05a2d",
+      "wordings": [
+        "Your opponent must give check on a queen move ending on the e-file.",
+        "You need to face a check on a turn when the enemy queen moves to file e.",
+        "At least once, the other player must move a queen onto the e-file and leave your king in check with that same move."
+      ]
+    },
+    {
+      "target_id": "CP-19697edad2b2df74",
+      "grammar_sha256": "19697edad2b2df749da4d2c19049ca275706f304b504458a3674706f960feb8e",
+      "wordings": [
+        "Make a capture with a pawn starting on rank five.",
+        "Pick off enemy material using a pawn that was on the fifth rank before moving.",
+        "One of your captures must be played with a pawn from a square on rank five."
+      ]
+    },
+    {
+      "target_id": "CP-19da0821a880d808",
+      "grammar_sha256": "19da0821a880d80829baa93013e8f4553adb7e01911e568962dc8c47cc1c6716",
+      "wordings": [
+        "Your opponent must play a knight move that neither checks you nor takes a queen of yours.",
+        "Wait for an enemy knight move that leaves your king out of check and your queens uncaptured on that turn.",
+        "You need a move by the other player with a knight, no check, and no queen captured; taking other material is fine."
+      ]
+    },
+    {
+      "target_id": "CP-19f3be55211d68a4",
+      "grammar_sha256": "19f3be55211d68a4445ab8e6ed3496396db4e67885b724e9f05db9e6287b7209",
+      "wordings": [
+        "Finish one of your turns with fewer bishops than your opponent.",
+        "At some point after you play, the other side must have a numerical lead in surviving bishops.",
+        "You need a position immediately following your own move where your bishop count is lower than theirs."
+      ]
+    },
+    {
+      "target_id": "CP-1a87acc12b3c136e",
+      "grammar_sha256": "1a87acc12b3c136e4c6a22a9f30f622a973224f4da014b8187789577db754c4a",
+      "wordings": [
+        "After an opponent move, you must at some point have fewer pawns than they do.",
+        "Let the other side finish a turn with a lead in surviving pawns at least once.",
+        "One of the positions reached just after your opponent plays must contain more enemy pawns than friendly ones."
+      ]
+    },
+    {
+      "target_id": "CP-1adb6f96e58421c8",
+      "grammar_sha256": "1adb6f96e58421c8b688ab37991da15756376e6a0185334fb770a6c8ac814283",
+      "wordings": [
+        "Never move a knight from the fourth rank.",
+        "A knight sitting on rank four cannot be the piece you choose to move.",
+        "Rule out any knight move of yours whose starting square lies on rank four."
+      ]
+    },
+    {
+      "target_id": "CP-1b0125aa0e17b9f9",
+      "grammar_sha256": "1b0125aa0e17b9f98ceb414358e08b4a249a571bd5b345f2e3ecbf1c52c2dd63",
+      "wordings": [
+        "Your opponent must never give check on consecutive turns of their own.",
+        "If the other player checks you, their next move must not be another check.",
+        "Two successive enemy moves that both leave your king in check break the challenge."
+      ]
+    },
+    {
+      "target_id": "CP-1b2d17a9594f3623",
+      "grammar_sha256": "1b2d17a9594f3623666ca6a2bc6f3c11ad425707d31a210bcaa488598830529e",
+      "wordings": [
+        "Never end your turn with all your rooks and all enemy bishops sharing a single file while both types remain on the board.",
+        "If you still have a rook and your opponent still has a bishop, don't leave every one of those rooks and bishops lined up on the same file after you move.",
+        "A move of yours fails the challenge if there is at least one friendly rook and one opposing bishop left and every such piece occupies the same file."
+      ]
+    },
+    {
+      "target_id": "CP-1b579b706222bb95",
+      "grammar_sha256": "1b579b706222bb95e681ec185f69eeb793882fecef5e818e1381235f01901114",
+      "wordings": [
+        "Your opponent must never capture with a bishop landing on the b-file.",
+        "An enemy bishop can move to file b only if it takes nothing on that move.",
+        "Whenever the other player uses a bishop to capture, its destination must be outside the b-file."
+      ]
+    },
+    {
+      "target_id": "CP-1ba91783de105f54",
+      "grammar_sha256": "1ba91783de105f54cfa2803eb125e257e2c2b1f303ae265f9d2f7c4e67b2df65",
+      "wordings": [
+        "Never give check on two consecutive turns of your own.",
+        "After checking the king, make sure your next move isn't another check.",
+        "Leave at least one non-checking move of yours between any two checks you give."
+      ]
+    },
+    {
+      "target_id": "CP-1bba0593315b5b0a",
+      "grammar_sha256": "1bba0593315b5b0a73b72ea244b471ca77cd119b1d72987dc8f8c2b680c3a78e",
+      "wordings": [
+        "Your opponent must capture something with a pawn that lands on a light square.",
+        "You need to lose material to an enemy pawn whose capturing move finishes on light.",
+        "At least one opposing pawn move must both take something and end on a light square."
+      ]
+    },
+    {
+      "target_id": "CP-1bc6180f31f4610b",
+      "grammar_sha256": "1bc6180f31f4610b4e683d8734077daff2efd5ea59bd4e8f773bb9b5918317dd",
+      "wordings": [
+        "Win without castling, take an enemy queen, and finish with more rooks than your opponent.",
+        "Keep your king from castling throughout the game. Capture a queen along the way and make sure you have a rook-count advantage in the winning position.",
+        "Three requirements: no castling by you, at least one opposing queen captured by you, and a strictly higher surviving rook count when you win."
+      ]
+    },
+    {
+      "target_id": "CP-1bee138ce17012b2",
+      "grammar_sha256": "1bee138ce17012b2781fa7c2258a94a2dbbb4038d240e4f270dc29bce9fffa65",
+      "wordings": [
+        "Whenever your opponent takes one of your pawns, capture an enemy queen on your next move.",
+        "Every pawn you lose to an opposing capture must be answered immediately by taking a queen.",
+        "If the other side captures a pawn of yours, your very next turn has to remove an opposing queen by capture."
+      ]
+    },
+    {
+      "target_id": "CP-1c8d21e765cfb7f2",
+      "grammar_sha256": "1c8d21e765cfb7f2b4e645cbe76f3fd89a37452d1c557d010d1dbbae43c688b6",
+      "wordings": [
+        "You need to lose a knight on an opponent move that leaves at least one of your pawns defended.",
+        "When the other player captures a knight of yours, at least one friendly pawn must be protected in the resulting position on one such occasion.",
+        "Find a turn by the opponent where they take your knight and, afterward, you still have a pawn guarded by your own side."
+      ]
+    },
+    {
+      "target_id": "CP-1cd56aa9b6c16c1e",
+      "grammar_sha256": "1cd56aa9b6c16c1e628d522359743c16eb7c048a95ca1eecb0078f30e4983eb0",
+      "wordings": [
+        "Play a queen move that neither gives check nor takes a pawn.",
+        "Find a turn with your queen as the mover, the enemy king out of check afterward, and no opposing pawn captured.",
+        "You need one queen move without check; it may capture material, but not a pawn."
+      ]
+    },
+    {
+      "target_id": "CP-1d437169560bae0e",
+      "grammar_sha256": "1d437169560bae0e4a50ef17bf8ac3a31bd0accc57838ec5b2359f1c652990f2",
+      "wordings": [
+        "Your opponent's queens must never travel more than two squares in a single move.",
+        "Keep every enemy queen move to a distance of at most two squares along its rank, file or diagonal.",
+        "An opposing queen sliding three or more squares at once spoils the challenge."
+      ]
+    },
+    {
+      "target_id": "CP-1d4c9860a9e89d27",
+      "grammar_sha256": "1d4c9860a9e89d27b59d206526b902a8680801635ed9a13c5e6d15dabc1a8af4",
+      "wordings": [
+        "Don't take an enemy knight until you've captured an enemy queen.",
+        "Knights are off limits as captures while you have yet to take a queen.",
+        "Every opposing knight you capture must be preceded by a capture of a queen by you."
+      ]
+    },
+    {
+      "target_id": "CP-1e24e04ba781e3cd",
+      "grammar_sha256": "1e24e04ba781e3cd79a6c71e22dab60bef65ace751fee6a73d728f271d097120",
+      "wordings": [
+        "Never let an opponent move end with fewer knights on your side than on theirs.",
+        "After every turn the other player takes, your surviving knight count must be at least equal to theirs.",
+        "An enemy move breaks the challenge if the resulting board gives them a lead in knights."
+      ]
+    },
+    {
+      "target_id": "CP-1ebb9e1acfe0d973",
+      "grammar_sha256": "1ebb9e1acfe0d9737ece72e130890d166795c6e4b9ae8d08a9438d2ae07f961e",
+      "wordings": [
+        "Your opponent must not take a queen of yours on a move that leaves you ahead in rooks.",
+        "If you lose a queen to a capture, your surviving rook count afterward cannot exceed the other player's.",
+        "A capture of your queen spoils the run whenever you still have more rooks than the opponent in the resulting position."
+      ]
+    },
+    {
+      "target_id": "CP-1f53d3445b8fd8b8",
+      "grammar_sha256": "1f53d3445b8fd8b83e9e6939b221d1fa243d91152edfb7129a91a9c224eb22d8",
+      "wordings": [
+        "Never move a queen more than one square at a time.",
+        "Your queens may travel only to adjacent squares, including diagonally.",
+        "Treat every queen move of yours spanning two or more squares as a challenge failure."
+      ]
+    },
+    {
+      "target_id": "CP-2050edaa0f0cff79",
+      "grammar_sha256": "2050edaa0f0cff794cabc75fc3ddf8f2f8c3150d4dc1111a07916faa5143f7e3",
+      "wordings": [
+        "Your opponent must check you at least once while leaving you with more knights than they have.",
+        "You need a check against your king after which your surviving knights outnumber theirs.",
+        "On one opposing checking move, the resulting board must show a knight-count advantage for your side."
+      ]
+    },
+    {
+      "target_id": "CP-209c26dcfa25b96b",
+      "grammar_sha256": "209c26dcfa25b96b2f86f37350995842845b8b156eb97455dbc09dce69fb64e4",
+      "wordings": [
+        "Move a rook at some point after the opponent has captured one of your rooks.",
+        "Once you've lost a rook to an enemy capture, you need to play a rook move sometime later.",
+        "Before winning, make a move with a rook when the record of opposing moves already includes a capture of one of your rooks."
+      ]
+    },
+    {
+      "target_id": "CP-20ab7e4f58b76da4",
+      "grammar_sha256": "20ab7e4f58b76da418f08302711bdacefc9eb4e2d023df87b33febf736c9b9e2",
+      "wordings": [
+        "Never capture with a rook landing on rank four.",
+        "Your rook can finish on the fourth rank only if it takes nothing on that move.",
+        "When using a rook to take enemy material, choose a destination outside the fourth rank."
+      ]
+    },
+    {
+      "target_id": "CP-20fb9104971a5f6f",
+      "grammar_sha256": "20fb9104971a5f6f000b834859ab25a1bb5e103c3d9652affda7ca7bb636a13d",
+      "wordings": [
+        "Never give check on your next turn after making a capture.",
+        "If you take something, the next move you play must leave the opposing king out of check.",
+        "A checking move breaks the challenge if your immediately preceding move of your own was a capture."
+      ]
+    },
+    {
+      "target_id": "CP-212991cf087d2163",
+      "grammar_sha256": "212991cf087d2163644bbde4418fedc6c35149510fe3b655394a129bb1c9b999",
+      "wordings": [
+        "Your opponent must take one of your rooks with a pawn.",
+        "Win after an enemy pawn has captured a rook of yours.",
+        "You need a move by the other player where a pawn does the taking and a rook is lost from your side."
+      ]
+    },
+    {
+      "target_id": "CP-2152ea0ba5c5c535",
+      "grammar_sha256": "2152ea0ba5c5c53534e8e319fd8f46c224431b6074b5231adeeec9cf09bfac2a",
+      "wordings": [
+        "Give check on a move that leaves you ahead in bishops.",
+        "At least one of your checks must end with more surviving bishops on your side than on the opponent's.",
+        "Find a checking move after which your bishop count exceeds theirs."
+      ]
+    },
+    {
+      "target_id": "CP-21f952727fb09c01",
+      "grammar_sha256": "21f952727fb09c01e2de269c33220993e95a4fad03fa693d942e34bf5c43c6d1",
+      "wordings": [
+        "Move a pawn from the h-file at least once.",
+        "Play a pawn that is sitting somewhere on file h.",
+        "One of your pawn moves must begin on the h-file, regardless of where it lands."
+      ]
+    },
+    {
+      "target_id": "CP-220fe7668c1befb2",
+      "grammar_sha256": "220fe7668c1befb256f9678ee636ce909d239c776757b80409757bb44fc9169b",
+      "wordings": [
+        "Give check on a bishop move ending on the g-file.",
+        "You need a move that takes your bishop to file g and leaves the opposing king in check.",
+        "At least once, the bishop you move on a checking turn must finish somewhere on the g-file."
+      ]
+    },
+    {
+      "target_id": "CP-2234d8e3c48e9598",
+      "grammar_sha256": "2234d8e3c48e9598353e9e3aa46f650c825122868f0a1558c5d8000f48f76221",
+      "wordings": [
+        "Never give check on a queen move, and never take an enemy knight.",
+        "Keep all your checking moves to movers other than queens. You must also leave opposing knights uncaptured by your side.",
+        "Two restrictions apply throughout: no queen move giving check, and no capture of a knight by you."
+      ]
+    },
+    {
+      "target_id": "CP-22f753555a67a948",
+      "grammar_sha256": "22f753555a67a94851aa1d33fcc2c21b302e2b9f26884e782cc6658f635c8d78",
+      "wordings": [
+        "Your opponent must check you on a move that leaves at least one of your knights defended.",
+        "You need to face a check with a friendly knight still under friendly protection in the resulting position.",
+        "At least one enemy checking move must end with one of your surviving knights guarded by your own side."
+      ]
+    },
+    {
+      "target_id": "CP-23211586aa3c4d54",
+      "grammar_sha256": "23211586aa3c4d54412b5e4cbe5ad299e5639339d535172d44fd0f1acf056b9d",
+      "wordings": [
+        "Every pawn move by your opponent must be a capture.",
+        "The other player may move a pawn only when it takes something.",
+        "An enemy pawn advancing without capturing breaks the challenge."
+      ]
+    },
+    {
+      "target_id": "CP-246802b71dd8cdf0",
+      "grammar_sha256": "246802b71dd8cdf05fecd6d52913a5af6225b7e4dcfb334aab99f5fe4b81771e",
+      "wordings": [
+        "Your opponent must move a rook at least four squares in one go.",
+        "You need to see an enemy rook slide farther than three squares along a rank or file.",
+        "Win after the other side has played a rook move spanning four or more squares."
+      ]
+    },
+    {
+      "target_id": "CP-24926dd4e6df5619",
+      "grammar_sha256": "24926dd4e6df561959e13c65eb2104effb76477d213795fc9e467da04a11a48b",
+      "wordings": [
+        "Finish one of your turns with all your bishops and all enemy rooks on a single rank, with at least one of each left. Also play a turn immediately after the opponent checks you.",
+        "You need a position after your move where every surviving friendly bishop and opposing rook shares the same rank and neither group is empty. Separately, make a reply to an enemy check at least once.",
+        "Two milestones are required, and may coincide: end a turn with your remaining bishops and their remaining rooks all lined up on one rank, both types present; and play a move following a check by the opponent."
+      ]
+    },
+    {
+      "target_id": "CP-24f63c4d8fd45754",
+      "grammar_sha256": "24f63c4d8fd45754207af4947a09a62c802ceec949ef564c47077643c73aec2e",
+      "wordings": [
+        "Never answer an opponent's check with a check of your own.",
+        "If the other player checks you, your immediate reply must not check their king.",
+        "A checking move of yours is forbidden whenever the preceding enemy move gave check."
+      ]
+    },
+    {
+      "target_id": "CP-24fda37ebdbe4783",
+      "grammar_sha256": "24fda37ebdbe47837dce62649c56512eea928169f0e27bf27979976e29bd9e8b",
+      "wordings": [
+        "Win with more queens than your opponent without ever giving check on a queen move.",
+        "Your final surviving queen count must exceed theirs, and none of your queen moves may give check.",
+        "Keep your queens out of all checking moves and finish the winning game with a numerical advantage in queens."
+      ]
+    },
+    {
+      "target_id": "CP-25aa9dbbc925a59b",
+      "grammar_sha256": "25aa9dbbc925a59be24c66d4e75fb51821833b6db021e48c06b0975c352c6f6e",
+      "wordings": [
+        "After you capture en passant, your opponent must not reply with a queen move.",
+        "An enemy queen move spoils the challenge if your immediately preceding turn was an en passant capture.",
+        "Whenever you take a pawn en passant, the other player's next move must use something other than a queen."
+      ]
+    },
+    {
+      "target_id": "CP-25bb97f4a13b7255",
+      "grammar_sha256": "25bb97f4a13b72553238299506a60940966c856a59435c702d43622c43899110",
+      "wordings": [
+        "Whenever the opponent takes one of your knights, capture an enemy pawn on your next move.",
+        "Answer every loss of a knight to an opposing capture by taking a pawn immediately.",
+        "If the other player captures a knight of yours, your very next turn must remove an opposing pawn by capture."
+      ]
+    },
+    {
+      "target_id": "CP-2648f71e7f57a17e",
+      "grammar_sha256": "2648f71e7f57a17e869630ff69f5d2e1b4a502eda01f6f896d19b027f1fd8795",
+      "wordings": [
+        "Your opponent must never capture with a pawn starting on the a-file.",
+        "An enemy pawn on file a may move only without taking anything.",
+        "A capture by the other side breaks the challenge if the mover is a pawn whose starting square lies on the a-file."
+      ]
+    },
+    {
+      "target_id": "CP-26588adebf567efc",
+      "grammar_sha256": "26588adebf567efcc3c71fda58514ea8233a96d98a8264a43c27b2fcf07114a1",
+      "wordings": [
+        "Capture an enemy knight and give check on a queen move, whether on the same turn or different ones.",
+        "Get a knight among your captures. You also need a checking move made with a queen.",
+        "Before winning, make sure you've taken a knight and played a queen move that leaves the opposing king in check; one move can cover both."
+      ]
+    },
+    {
+      "target_id": "CP-266519d6d2025872",
+      "grammar_sha256": "266519d6d2025872807928e724eb89c16e6ff350959c3629156be4794b001ff6",
+      "wordings": [
+        "Play a bishop move that neither gives check nor takes a queen.",
+        "You need one turn with a bishop as the mover, no check, and no enemy queen captured.",
+        "Find a non-checking bishop move; taking other material is fine as long as you don't take a queen."
+      ]
+    },
+    {
+      "target_id": "CP-26bcebdb1ffb7a6f",
+      "grammar_sha256": "26bcebdb1ffb7a6f437def86bfd8a2fce14fc3a3fd5591827b1182585951c69d",
+      "wordings": [
+        "Your opponent must castle queenside at least once.",
+        "Win after seeing the other player castle with their king landing on the c-file.",
+        "You need an opposing castling move that finishes with the king on file c."
+      ]
+    },
+    {
+      "target_id": "CP-26c14527fbf6b595",
+      "grammar_sha256": "26c14527fbf6b595989557313f709a22befeb657b335143b18df4ff0fb14a226",
+      "wordings": [
+        "Never move a rook from the b-file.",
+        "A rook of yours sitting on file b cannot be the piece you move.",
+        "All your rook moves must start on files other than b."
+      ]
+    },
+    {
+      "target_id": "CP-26cfb27d06c9423e",
+      "grammar_sha256": "26cfb27d06c9423e43211443dc7b9be2c032e2e37cf232fe48ef89fb57ddf76d",
+      "wordings": [
+        "Take an enemy bishop and give check on a pawn move at some point.",
+        "You need a bishop among your captures as well as a checking move played with a pawn. They can be separate turns.",
+        "Before you win, record both a capture of a bishop and a pawn move that checks the king; doing both together also works."
+      ]
+    },
+    {
+      "target_id": "CP-27f8cfab8e0f2807",
+      "grammar_sha256": "27f8cfab8e0f2807c0376902c01ae7edb3b2c1ed3be384db075b6703e40f24c9",
+      "wordings": [
+        "Your opponent must check you on a move using the same type of piece or pawn you just moved.",
+        "At least once, the other player's reply to your move must give check and match your mover's type.",
+        "You need an enemy checking move where the mover is of the same type as the piece or pawn on your immediately preceding turn."
+      ]
+    },
+    {
+      "target_id": "CP-2804775530ab2360",
+      "grammar_sha256": "2804775530ab2360015b7eeafc66d2cc9d79cc05f9ad7547ad88fe0940d777e8",
+      "wordings": [
+        "Capture a rook on your next turn after an en passant capture of your own.",
+        "Take a pawn en passant, then pick off an enemy rook the next time you get to play.",
+        "On at least one pair of successive turns of yours, capture en passant first and capture a rook second."
+      ]
+    },
+    {
+      "target_id": "CP-28baba337b64ae65",
+      "grammar_sha256": "28baba337b64ae65c992a4cee46efd3d8d19a5f4f61c4e5507dbd602c358dec2",
+      "wordings": [
+        "Move a rook on your next turn after castling.",
+        "Castle, then choose a rook as the mover the next time you play.",
+        "You need a rook move immediately following a castling move in the record of your own turns."
+      ]
+    },
+    {
+      "target_id": "CP-29235c51a02962c7",
+      "grammar_sha256": "29235c51a02962c704c923f5a5776f05585fcb56d5307ca89e34391b6ce9f917",
+      "wordings": [
+        "Your opponent must never give check on a bishop move starting on a light square.",
+        "An enemy bishop sitting on light may move only if that move doesn't check your king.",
+        "Whenever the other player checks you on a bishop move, that bishop must have started on dark."
+      ]
+    },
+    {
+      "target_id": "CP-29632ab99742a728",
+      "grammar_sha256": "29632ab99742a728c4981a9039a3f64d380f19bc5f5f92e70b7637f6a3e2104a",
+      "wordings": [
+        "Play a pawn move once you've captured an enemy pawn, or capture an enemy pawn with that very pawn move.",
+        "You need a turn with a pawn as the mover by the end of which you've taken at least one opposing pawn during the game.",
+        "Make a pawn move when your tally of captured enemy pawns, including the current move, is at least one."
+      ]
+    },
+    {
+      "target_id": "CP-296514fed9c1cfc5",
+      "grammar_sha256": "296514fed9c1cfc59762e7f194d3a7ed5119e33de553ade9625d96a6cee3ae78",
+      "wordings": [
+        "Finish one of your turns with all your queens and all enemy rooks sharing a single file, with at least one of each still in play.",
+        "After you move, there must at some point be one file containing every surviving friendly queen and opposing rook, neither group empty.",
+        "Get to a position immediately after your own turn where you still have a queen, the opponent still has a rook, and all those queens and rooks line up on the same file."
+      ]
+    },
+    {
+      "target_id": "CP-2a0f7643a75a12de",
+      "grammar_sha256": "2a0f7643a75a12decfdb59c82264ec0d137b1e5beece314f585db8fc05de16e0",
+      "wordings": [
+        "After an opponent move, you must at some point have more bishops than they do.",
+        "You need one of the other player's turns to end with a bishop-count advantage for your side.",
+        "Look at the surviving bishops immediately after the opponent plays; yours must outnumber theirs on at least one occasion."
+      ]
+    },
+    {
+      "target_id": "CP-2a4078482c87d2fc",
+      "grammar_sha256": "2a4078482c87d2fc66244267e083459ec37b088e8cb6ae816e0e158f27d9f202",
+      "wordings": [
+        "Never reply to an opposing en passant capture with a bishop move.",
+        "If the other player takes a pawn en passant, choose something other than a bishop on your next turn.",
+        "A bishop move of yours breaks the challenge whenever the opponent's immediately preceding move was en passant."
+      ]
+    },
+    {
+      "target_id": "CP-2aea34d2c7a9f357",
+      "grammar_sha256": "2aea34d2c7a9f357253a297f3acfa69af46e81cfd3f532ba49db3b2deed96548",
+      "wordings": [
+        "Move a pawn immediately after your opponent castles at least once.",
+        "You need a turn where you play a pawn in reply to an enemy castling move.",
+        "Wait for the other side to castle and respond with a pawn move on at least one occasion."
+      ]
+    },
+    {
+      "target_id": "CP-2aef7f795d27f59c",
+      "grammar_sha256": "2aef7f795d27f59ca243f0adf0314d7d7d37064c1a9a778eb1ef9e6722fb638d",
+      "wordings": [
+        "Give check on a move that leaves you ahead in knights.",
+        "At least one of your checks must end with more surviving knights on your side than on theirs.",
+        "Find a checking move after which your knight count exceeds the opponent's."
+      ]
+    },
+    {
+      "target_id": "CP-2b4c6540e3c8b4cb",
+      "grammar_sha256": "2b4c6540e3c8b4cb2b52c729671c4d45465e3108ae2c583cd46ffa7721a19359",
+      "wordings": [
+        "If you move a bishop after the opponent has played, their preceding move must also have used a bishop.",
+        "Never reply to a non-bishop move by the opponent with a bishop of your own.",
+        "A bishop move of yours is forbidden when the other player's last move exists and was made with a different type of piece or pawn."
+      ]
+    },
+    {
+      "target_id": "CP-2c060079e2f83cea",
+      "grammar_sha256": "2c060079e2f83cea7d81803942475022dc526bdbb3048cc005e01fb80da9215a",
+      "wordings": [
+        "Never capture a knight in immediate reply to an opposing en passant capture.",
+        "If the opponent takes en passant, your next move must not take an enemy knight.",
+        "An enemy knight is off limits as a capture on the turn directly after the other player captures en passant."
+      ]
+    },
+    {
+      "target_id": "CP-2cac6aadbed641a6",
+      "grammar_sha256": "2cac6aadbed641a62de8776f5e40bd0762db96f6c5c1f151e36d0234fefad05b",
+      "wordings": [
+        "Your opponent must never reply to one of your checks with a knight move.",
+        "Whenever you check the king, the other player's next move must use something other than a knight.",
+        "An enemy knight move breaks the challenge if your immediately preceding turn gave check."
+      ]
+    },
+    {
+      "target_id": "CP-2cafbb5e5f75979e",
+      "grammar_sha256": "2cafbb5e5f75979e75798323112835e7e998f875ca0879dd2b70127a301dadaa",
+      "wordings": [
+        "Your opponent must check you at least once while leaving you ahead in queens.",
+        "You need a check against your king after which your surviving queens outnumber theirs.",
+        "On one enemy checking move, the resulting board must contain more queens on your side than on the other side."
+      ]
+    },
+    {
+      "target_id": "CP-2cea2b80900abc5d",
+      "grammar_sha256": "2cea2b80900abc5d5d6d7da34f1f73088f2369e5a85831ad596d027679142d1c",
+      "wordings": [
+        "Your opponent must make at least one pawn move without capturing.",
+        "You need to see an enemy pawn advance without taking anything.",
+        "Win after the other player has played a non-capturing pawn move."
+      ]
+    },
+    {
+      "target_id": "CP-2d16916b1aaf5fb1",
+      "grammar_sha256": "2d16916b1aaf5fb166dd6bd04a6914137ba151ef90f645ac1b0ae2df9e0f9673",
+      "wordings": [
+        "Play a pawn move that neither gives check nor takes a bishop.",
+        "You need one turn with a pawn as the mover, no check, and no enemy bishop captured.",
+        "Find a non-checking pawn move; it can take material, provided it doesn't take a bishop."
+      ]
+    },
+    {
+      "target_id": "CP-2d334ecffe29e482",
+      "grammar_sha256": "2d334ecffe29e48233527d9bd75a57c0bca29837b76aa56b8209cc3eadf2c662",
+      "wordings": [
+        "Give check on your next turn after capturing en passant.",
+        "Take a pawn en passant, then check the king the next time you play.",
+        "You need a checking move immediately following an en passant capture in the record of your own turns."
+      ]
+    },
+    {
+      "target_id": "CP-2d3c0eb523c0e856",
+      "grammar_sha256": "2d3c0eb523c0e856a5b5d24f2f81e5744bdf04c6e37f91ba2bf56869660ccbec",
+      "wordings": [
+        "Finish one of your turns with a rook sharing a rank with every remaining enemy pawn, with at least one enemy pawn left. Also capture an enemy pawn sometime.",
+        "You need a position after you move where an opposing pawn still exists and one of your rooks is on the same rank as all opposing pawns. Separately, take a pawn at least once.",
+        "Before winning, capture a pawn and end a turn with one friendly rook lined up horizontally with all surviving enemy pawns, of which there must be at least one. These milestones can coincide."
+      ]
+    },
+    {
+      "target_id": "CP-2d7931f396d484e1",
+      "grammar_sha256": "2d7931f396d484e1a2ad694cd31bf3b5db53e100a53bfaef580938c813780033",
+      "wordings": [
+        "Never give check on a knight move, and never lose a rook to an enemy capture.",
+        "Keep your checking moves free of knight moves; the other player must also never take a rook of yours.",
+        "Two things spoil the challenge: moving a knight and giving check on that move, or having an opposing move capture your rook."
+      ]
+    },
+    {
+      "target_id": "CP-2deecb872c53b11f",
+      "grammar_sha256": "2deecb872c53b11f72e2c2c936c839067852151795b3dd9c78e48358515f2e19",
+      "wordings": [
+        "Win with more queens than your opponent and capture at least one enemy rook along the way.",
+        "Your final surviving queen count must exceed theirs. You also need a rook among your captures.",
+        "Take a rook sometime during the game, then make sure the winning position contains more friendly queens than opposing ones."
+      ]
+    },
+    {
+      "target_id": "CP-2e02bf77e96ed115",
+      "grammar_sha256": "2e02bf77e96ed115c2ccd1626ce5c08283a1f14391175eb5482a7a68b747d8c0",
+      "wordings": [
+        "Your opponent must not take a knight on their next turn after castling.",
+        "If the other player castles, the next move they play must not capture one of your knights.",
+        "Losing a knight to an enemy capture breaks the challenge if the opponent's preceding move of their own was castling."
+      ]
+    },
+    {
+      "target_id": "CP-2e3d1ccc4ce6a39e",
+      "grammar_sha256": "2e3d1ccc4ce6a39ec05fb7ec0d50c746ba8c7d0a7ed0f41a7060b82057927e89",
+      "wordings": [
+        "Your opponent must not take a pawn of yours on a move that leaves you ahead in queens.",
+        "If you lose a pawn to a capture, your surviving queen count afterward cannot exceed the other player's.",
+        "An enemy capture of a pawn spoils the run whenever the resulting position still gives your side more queens than theirs."
+      ]
+    },
+    {
+      "target_id": "CP-2e551aa84dae085e",
+      "grammar_sha256": "2e551aa84dae085e3169d64dd8d161215d2849462adb4854bf42fdebb9f4b25b",
+      "wordings": [
+        "Reply to an opposing castling move with a turn that leaves at least one of your bishops defended.",
+        "You need to finish a move immediately after the other player castles with a friendly bishop under friendly protection.",
+        "At least once, the opponent must castle and your very next move must end with one of your surviving bishops guarded by your own side."
+      ]
+    },
+    {
+      "target_id": "CP-2f0456c778481e3c",
+      "grammar_sha256": "2f0456c778481e3c1a45babae6ba7fc3085c4d593714fdb889221b3bb838eaed",
+      "wordings": [
+        "Your opponent must not take a rook of yours on a move that leaves you ahead in pawns.",
+        "If you lose a rook to an enemy capture, the other side must have at least as many surviving pawns as you afterward.",
+        "A capture of your rook breaks the challenge whenever the resulting board gives you a numerical lead in pawns."
+      ]
+    },
+    {
+      "target_id": "CP-2f22aa71ef93f542",
+      "grammar_sha256": "2f22aa71ef93f542d2c30f1f5e66f4b620db21048586f792dd8f9bfc771f6e71",
+      "wordings": [
+        "Whenever the opponent takes one of your bishops, capture an enemy rook on your next move.",
+        "Answer every loss of a bishop to an opposing capture by taking a rook immediately.",
+        "If the other player captures a bishop of yours, your very next turn must remove an opposing rook by capture."
+      ]
+    },
+    {
+      "target_id": "CP-2f3513b69184ad49",
+      "grammar_sha256": "2f3513b69184ad49f7e89c440c148f8d7c2c308495290940d84f8fe79002ed06",
+      "wordings": [
+        "Capture an enemy queen on a move using a different type of piece or pawn from the one you moved on your previous turn.",
+        "You need a queen capture that also changes your mover type relative to your immediately preceding move.",
+        "Take a queen at least once on a turn where you switch from the type of piece or pawn you played on your last turn."
+      ]
+    },
+    {
+      "target_id": "CP-2fa832fd74fa4420",
+      "grammar_sha256": "2fa832fd74fa4420c66bab2811fbd6da6051283692fc1ec87d7f4320457d335e",
+      "wordings": [
+        "Every knight move you play must be a capture.",
+        "Move a knight only when it takes something.",
+        "A quiet move with one of your knights breaks the challenge."
+      ]
+    },
+    {
+      "target_id": "CP-301f2b1adecfc1a1",
+      "grammar_sha256": "301f2b1adecfc1a1261d9e474b886782f744551e82e38ededa4703040ed939f9",
+      "wordings": [
+        "Never capture with a knight landing on a light square.",
+        "Your knights may land on light only on moves that take nothing.",
+        "When a knight of yours takes enemy material, its destination must be dark."
+      ]
+    },
+    {
+      "target_id": "CP-304c8496fde3cf15",
+      "grammar_sha256": "304c8496fde3cf15b869707be3159e7e73b1cee112baa768323a155ec6a045e2",
+      "wordings": [
+        "Never move a knight from the g-file.",
+        "A knight sitting on file g cannot be the piece you choose to move.",
+        "All your knight moves must begin on files other than g."
+      ]
+    },
+    {
+      "target_id": "CP-305df2cc87194c33",
+      "grammar_sha256": "305df2cc87194c3399c9e6173ab0999684e1a6222b45e229b852d05a3007a9e0",
+      "wordings": [
+        "Castle at least once with your king landing on a dark square.",
+        "You need a castling move that finishes with your king on dark.",
+        "Before winning, perform castling in the direction that puts your king on a dark square."
+      ]
+    }
+  ]
+}

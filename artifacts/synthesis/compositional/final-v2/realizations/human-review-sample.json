@@ -1,0 +1,1931 @@
+{
+  "target_count": 120,
+  "targets": [
+    {
+      "batch_number": 1,
+      "target_id": "CP-0ad3a44cb2f8f5c1",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals ROOK) and ((this move captures) and ((captured piece type of this move) equals QUEEN)))).",
+      "wordings": [
+        "You must never capture a queen with a rook.",
+        "If you're going to take a queen, use something other than a rook.",
+        "Keep your rooks from taking any enemy queen throughout the game."
+      ],
+      "contrast_family": "component-CP-0ad3a44cb2f8f5c1",
+      "contrast_memberships": [
+        {
+          "id": "contrast-CP-1d0d9226a0c610a7",
+          "factor": "actor"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 1,
+      "target_id": "CP-1d0d9226a0c610a7",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals your opponent) and (((type of (moving piece of this move)) equals ROOK) and ((this move captures) and ((captured piece type of this move) equals QUEEN)))).",
+      "wordings": [
+        "Your opponent must never capture a queen with a rook.",
+        "Win without losing a queen to an enemy rook.",
+        "A capture of one of your queens breaks the challenge if an opposing rook makes it."
+      ],
+      "contrast_family": "component-CP-0ad3a44cb2f8f5c1",
+      "contrast_memberships": [
+        {
+          "id": "contrast-CP-1d0d9226a0c610a7",
+          "factor": "actor"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 1,
+      "target_id": "CP-137521ce6f62218b",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),CAPTURE(T),EQ(COLOR(TO(T)),DARK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals KNIGHT) and (this move captures) and ((square color of (destination of this move)) equals dark))).",
+      "wordings": [
+        "Make at least one capture with a knight that lands on a dark square.",
+        "Find a dark landing square for one of your knight moves and take something on that very move.",
+        "A knight of yours needs to end a capture on dark at some point."
+      ],
+      "contrast_family": "component-CP-137521ce6f62218b",
+      "contrast_memberships": [
+        {
+          "id": "polarity-CP-137521ce6f62218b-CP-90671689e04c760b",
+          "factor": "polarity"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 1,
+      "target_id": "CP-90671689e04c760b",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),CAPTURE(T),EQ(COLOR(TO(T)),DARK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals KNIGHT) and (this move captures) and ((square color of (destination of this move)) equals dark))).",
+      "wordings": [
+        "Never make a capture with a knight that lands on a dark square.",
+        "When a knight of yours lands on dark, the move can't be a capture.",
+        "You can still take with a knight, provided the capture finishes on light."
+      ],
+      "contrast_family": "component-CP-137521ce6f62218b",
+      "contrast_memberships": [
+        {
+          "id": "polarity-CP-137521ce6f62218b-CP-90671689e04c760b",
+          "factor": "polarity"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 1,
+      "target_id": "CP-1e106ee978a3ab58",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),QUEEN),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals your opponent) and (((type of (moving piece of this move)) equals QUEEN) and ((this move captures) and ((captured piece type of this move) equals BISHOP)))).",
+      "wordings": [
+        "Your opponent must never take a bishop with a queen.",
+        "Keep your bishops from being captured by any enemy queen.",
+        "You can lose bishops and still meet the challenge, as long as none is taken by a queen."
+      ],
+      "contrast_family": "component-CP-1e106ee978a3ab58",
+      "contrast_memberships": [
+        {
+          "id": "contrast-CP-1e106ee978a3ab58",
+          "factor": "actor"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 1,
+      "target_id": "CP-26e62a7e8a1853a5",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals QUEEN) and ((this move captures) and ((captured piece type of this move) equals BISHOP)))).",
+      "wordings": [
+        "You must never take a bishop with a queen.",
+        "If you capture an enemy bishop, use anything except a queen.",
+        "Win without any of your queens picking off a bishop."
+      ],
+      "contrast_family": "component-CP-1e106ee978a3ab58",
+      "contrast_memberships": [
+        {
+          "id": "contrast-CP-1e106ee978a3ab58",
+          "factor": "actor"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 1,
+      "target_id": "CP-274bc6115efd06cd",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))) then (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "Take both an enemy queen and an enemy bishop. Your first capture of either type has to be of a queen.",
+        "The first time you capture either of those two types, it must be a queen. You'll still need to take a bishop later.",
+        "You need both captures to win, and the bishop must not be taken before you've taken a queen."
+      ],
+      "contrast_family": "component-CP-274bc6115efd06cd",
+      "contrast_memberships": [
+        {
+          "id": "temporal_order-CP-b8db0f90333904bc-CP-274bc6115efd06cd",
+          "factor": "temporal_order"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 1,
+      "target_id": "CP-b8db0f90333904bc",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) then (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))).",
+      "wordings": [
+        "Take both an enemy bishop and an enemy queen. Your first capture of either type has to be of a bishop.",
+        "The bishop capture comes first. Taking a queen too early, or never taking one at all, fails the challenge.",
+        "You need to take an enemy queen at some point, but the first one you take has to come after a bishop capture."
+      ],
+      "contrast_family": "component-CP-274bc6115efd06cd",
+      "contrast_memberships": [
+        {
+          "id": "temporal_order-CP-b8db0f90333904bc-CP-274bc6115efd06cd",
+          "factor": "temporal_order"
+        },
+        {
+          "id": "temporal_obligation-CP-d5ad3947a45a671d-CP-b8db0f90333904bc",
+          "factor": "temporal_obligation"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 1,
+      "target_id": "CP-d5ad3947a45a671d",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. If (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))) occurs, (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) must have occurred on a strictly earlier ply.",
+      "wordings": [
+        "You're allowed to take a queen only once you've captured a bishop.",
+        "An enemy queen is off limits until you've taken an opposing bishop.",
+        "Any time you take a queen, there must already be a bishop among your earlier captures."
+      ],
+      "contrast_family": "component-CP-274bc6115efd06cd",
+      "contrast_memberships": [
+        {
+          "id": "temporal_obligation-CP-d5ad3947a45a671d-CP-b8db0f90333904bc",
+          "factor": "temporal_obligation"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 2,
+      "target_id": "CP-415cc535f7a00e9d",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) then (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "Capture both an enemy knight and an enemy bishop, with the knight taken first.",
+        "A bishop is off limits until you've captured a knight. You still have to take a bishop later.",
+        "You need both types among your captures. If your first capture of either kind takes a bishop, the challenge fails."
+      ],
+      "contrast_family": "component-CP-415cc535f7a00e9d",
+      "contrast_memberships": [
+        {
+          "id": "temporal_order-CP-415cc535f7a00e9d-CP-65db310712bde054",
+          "factor": "temporal_order"
+        },
+        {
+          "id": "temporal_obligation-CP-ad60cc46cb41d28b-CP-415cc535f7a00e9d",
+          "factor": "temporal_obligation"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 2,
+      "target_id": "CP-65db310712bde054",
+      "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) then (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "Capture both an enemy knight and an enemy bishop, with the bishop taken first.",
+        "Take an opposing bishop before you take any knights, and don't finish without taking a knight too.",
+        "The first of those two types to fall to one of your captures must be a bishop. The knight can come on any later turn."
+      ],
+      "contrast_family": "component-CP-415cc535f7a00e9d",
+      "contrast_memberships": [
+        {
+          "id": "temporal_order-CP-415cc535f7a00e9d-CP-65db310712bde054",
+          "factor": "temporal_order"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 2,
+      "target_id": "CP-ad60cc46cb41d28b",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. If (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) occurs, (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) must have occurred on a strictly earlier ply.",
+      "wordings": [
+        "You can take an enemy bishop only after you've captured an enemy knight.",
+        "Leave every opposing bishop alone as a capture until you have taken a knight.",
+        "Any bishop you take must have a knight among your earlier captures."
+      ],
+      "contrast_family": "component-CP-415cc535f7a00e9d",
+      "contrast_memberships": [
+        {
+          "id": "temporal_obligation-CP-ad60cc46cb41d28b-CP-415cc535f7a00e9d",
+          "factor": "temporal_obligation"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 3,
+      "target_id": "CP-07a01fae28cc85da",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,BISHOP),0),FORALL(m,MANS(SELF,BISHOP),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type BISHOP) exceeds 0) and (every m among (surviving pieces of you, type BISHOP) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by you before this move) exists) and ((last move by you before this move) gives check))).",
+      "wordings": [
+        "Finish a turn with your surviving bishops and the opposing knights all on one rank, with at least one of each still in play. You also need to give check and then play your next turn.",
+        "After you move, there must at some point be a single rank containing every surviving bishop of yours and every surviving opposing knight, with both types present. Separately, give check on a turn and play another turn of your own afterward.",
+        "You need two milestones, which may coincide. One of your moves must end with your bishops and the opposing knights all on the same rank and neither side missing its required type. On one of your turns, your immediately preceding move of your own must have been a check."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 3,
+      "target_id": "CP-0a25f504abb652ff",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,BISHOP),EXISTS(n,MANS(OPP,PAWN),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CAPTURE(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type BISHOP) satisfies (some n among (surviving pieces of your opponent, type PAWN) satisfies ((rank of (square of m)) equals (rank of (square of n)))))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) captures))).",
+      "wordings": [
+        "After one of your moves, a bishop of yours must share a rank with an enemy pawn. You must also play immediately after an opposing capture at least once.",
+        "Find a position after you play with a friendly bishop and an enemy pawn on the same rank. Separately, on at least one turn, the move you're responding to must have taken something.",
+        "You need both a turn that ends with one of your bishops on the same rank as an opposing pawn and a turn that follows a capture by the opponent. One turn can meet both conditions."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 3,
+      "target_id": "CP-0ddc3492dfdb89dd",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),2),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type ROOK) exceeds 0) and (every n among (surviving pieces of your opponent, type ROOK) satisfies (((distance in king steps between (square of m) and (square of n)) is at most 2) and ((file of (destination of this move)) equals (file of (square of m)))), including when the collection is empty)), including when the collection is empty))).",
+      "wordings": [
+        "Finish one of your turns with at least one friendly knight and at least one enemy rook. All your knights must be on your move's destination file, and each must be within two king steps of every enemy rook.",
+        "Pick a turn ending with every surviving knight of yours on the file where your move landed. Both sides need to have their relevant pieces left, and no knight of yours can be more than two king steps from any opposing rook.",
+        "After one of your moves, you still need knights and your opponent still needs rooks. All those knights must sit on your move's landing file, and for each knight and enemy rook the larger of their file and rank separations must be at most two."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 3,
+      "target_id": "CP-abb0bc3f18063fbe",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EQ(COLOR(FROM(T)),LIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals QUEEN) and ((square color of (origin of this move)) equals light))).",
+      "wordings": [
+        "Make at least one queen move from a light square.",
+        "You need to move a queen while it's sitting on light.",
+        "Look through your queen moves. At least one must begin on a light square."
+      ],
+      "contrast_family": "component-CP-abb0bc3f18063fbe",
+      "contrast_memberships": [
+        {
+          "id": "contrast-CP-df58f89066eac512",
+          "factor": "endpoint"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 3,
+      "target_id": "CP-df58f89066eac512",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EQ(COLOR(TO(T)),LIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals QUEEN) and ((square color of (destination of this move)) equals light))).",
+      "wordings": [
+        "Make at least one queen move to a light square.",
+        "Give one of your queens a light landing square sometime in the game.",
+        "You need a position just after one of your queen moves where the queen that moved is on light."
+      ],
+      "contrast_family": "component-CP-abb0bc3f18063fbe",
+      "contrast_memberships": [
+        {
+          "id": "contrast-CP-df58f89066eac512",
+          "factor": "endpoint"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 3,
+      "target_id": "CP-f58b6af4510e4efb",
+      "grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),LTE(TURN_NUMBER(T),4))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying ((((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) and ((global ply number of this move) is at most 4)).",
+      "wordings": [
+        "Take an opposing knight within the first four plies.",
+        "Before either player makes the fifth individual move, you must capture an enemy knight.",
+        "Count every move from the start, including your opponent's. One of the first four must be your move taking a knight."
+      ],
+      "contrast_family": "component-CP-f58b6af4510e4efb",
+      "contrast_memberships": [
+        {
+          "id": "turn_scope-CP-f58b6af4510e4efb-CP-fae92ae29d4321a4",
+          "factor": "turn_scope"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 3,
+      "target_id": "CP-fae92ae29d4321a4",
+      "grammar": "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),LTE(PLAYER_TURN_NUMBER(T),4))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying ((((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) and ((actor's personal move number of this move) is at most 4)).",
+      "wordings": [
+        "Take an opposing knight within your first four moves.",
+        "Your fourth turn is the deadline for picking off an enemy knight.",
+        "Make one of your opening four turns a capture of a knight."
+      ],
+      "contrast_family": "component-CP-f58b6af4510e4efb",
+      "contrast_memberships": [
+        {
+          "id": "turn_scope-CP-f58b6af4510e4efb-CP-fae92ae29d4321a4",
+          "factor": "turn_scope"
+        }
+      ],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 4,
+      "target_id": "CP-126b231a336cdcb3",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),CHECK(T)))),FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals ROOK) and (this move gives check))). Forbid every ply satisfying (((actor of this move) equals your opponent) and ((this move captures) and ((captured piece type of this move) equals PAWN))).",
+      "wordings": [
+        "Never give check on a rook move, and never let the opponent take one of your pawns.",
+        "Keep your checks to moves that don't use a rook. On the other side's turns, any capture of a pawn of yours breaks the challenge.",
+        "You have two restrictions throughout the game: your rooks must never make a checking move, and none of your pawns may be captured by the other player."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 4,
+      "target_id": "CP-1497a5d1162b0c65",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type ROOK) satisfies (((surviving piece count for your opponent, type QUEEN) exceeds 0) and (every n among (surviving pieces of your opponent, type QUEEN) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by you before this move) exists) and ((last move by you before this move) gives check))).",
+      "wordings": [
+        "Finish one of your turns with at least one enemy queen still in play and a rook of yours on the same color of square as every enemy queen. Also give check and play another turn of your own afterward.",
+        "At some point after you move, you need a rook whose square color matches that of all the opponent's remaining queens, with at least one opposing queen present. Separately, on one of your turns, your own immediately previous move must have been a check.",
+        "You'll need two milestones. End one turn with a friendly rook matching the square color of every opposing queen, and make sure there's an opposing queen left in that position. On a turn that may be the same or different, play immediately after a check in the record of your own moves."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 4,
+      "target_id": "CP-1a87acc12b3c136e",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),LT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and ((surviving piece count for you, type PAWN) is below (surviving piece count for your opponent, type PAWN))).",
+      "wordings": [
+        "After an opponent move, you must at some point have fewer pawns than they do.",
+        "Let the other side finish a turn with a lead in surviving pawns at least once.",
+        "One of the positions reached just after your opponent plays must contain more enemy pawns than friendly ones."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 4,
+      "target_id": "CP-24926dd4e6df5619",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,BISHOP),0),FORALL(m,MANS(SELF,BISHOP),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type BISHOP) exceeds 0) and (every m among (surviving pieces of you, type BISHOP) satisfies (((surviving piece count for your opponent, type ROOK) exceeds 0) and (every n among (surviving pieces of your opponent, type ROOK) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) gives check))).",
+      "wordings": [
+        "Finish one of your turns with all your bishops and all enemy rooks on a single rank, with at least one of each left. Also play a turn immediately after the opponent checks you.",
+        "You need a position after your move where every surviving friendly bishop and opposing rook shares the same rank and neither group is empty. Separately, make a reply to an enemy check at least once.",
+        "Two milestones are required, and may coincide: end a turn with your remaining bishops and their remaining rooks all lined up on one rank, both types present; and play a move following a check by the opponent."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 4,
+      "target_id": "CP-2a0f7643a75a12de",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and ((surviving piece count for you, type BISHOP) exceeds (surviving piece count for your opponent, type BISHOP))).",
+      "wordings": [
+        "After an opponent move, you must at some point have more bishops than they do.",
+        "You need one of the other player's turns to end with a bishop-count advantage for your side.",
+        "Look at the surviving bishops immediately after the opponent plays; yours must outnumber theirs on at least one occasion."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 5,
+      "target_id": "CP-312e6d1977234d35",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type ROOK) exceeds 0) and (every m among (surviving pieces of you, type ROOK) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "Finish one of your turns with all your rooks and all enemy knights on squares of a single color, with both groups present. Also capture a bishop sometime.",
+        "You need a bishop among your captures and a position after your move where every surviving friendly rook and enemy knight occupies the same color of square. Neither group can be empty.",
+        "At some point after you play, have at least one rook and face at least one knight, with all those rooks and knights on light squares or all on dark squares. Taking an opposing bishop is a separate requirement."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 5,
+      "target_id": "CP-39d4493e9cca544d",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. After each trigger (((actor of this move) equals your opponent) and ((this move captures) and ((captured piece type of this move) equals BISHOP))), require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) on your next move.",
+      "wordings": [
+        "Whenever your opponent captures a bishop of yours, take an enemy knight on your next move.",
+        "Answer every loss of a bishop to an opposing capture by immediately taking a knight.",
+        "If they capture your bishop, your very next turn must remove one of their knights."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 5,
+      "target_id": "CP-3dd85848e372fc5d",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),EXISTS(n,MANS(OPP,ROOK),EQ(RANK(SQUARE(m)),RANK(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CASTLE(PREVIOUS_TURN(T,SELF))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (some n among (surviving pieces of your opponent, type ROOK) satisfies ((rank of (square of m)) equals (rank of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by you before this move) exists) and ((last move by you before this move) castles))).",
+      "wordings": [
+        "Finish one of your turns with at least one knight and every friendly knight sharing a rank with some enemy rook. Also castle and play another turn afterward.",
+        "You need a position after your move where your surviving knights each have an opposing rook on their rank, not necessarily the same rook, and you still have a knight. Separately, make a move on your next turn after castling.",
+        "At some point after you play, every knight you have left must line up horizontally with at least one enemy rook, with at least one knight present. You must also castle and get another move of your own afterward."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 5,
+      "target_id": "CP-4800c183105523cf",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),AT_END(GT(COUNT_MANS(SELF,ROOK),COUNT_MANS(OPP,ROOK))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals PAWN))). On the final winning move require ((surviving piece count for you, type ROOK) exceeds (surviving piece count for your opponent, type ROOK)).",
+      "wordings": [
+        "Win without castling, capture a pawn, and finish with more rooks than your opponent.",
+        "You must take an enemy pawn during the game and have the rook-count advantage at victory. Castling is off limits.",
+        "Keep your king uncastled throughout the game; claim at least one opposing pawn and outnumber their rooks when you win."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 5,
+      "target_id": "CP-484143f01e93cb7f",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),EXISTS(n,MANS(OPP,ROOK),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),EN_PASSANT(PREVIOUS_TURN(T,SELF))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (some n among (surviving pieces of your opponent, type ROOK) satisfies ((square color of (square of m)) equals (square color of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by you before this move) exists) and ((last move by you before this move) captures en passant))).",
+      "wordings": [
+        "Finish one of your turns with at least one knight and every friendly knight matching the square color of some enemy rook. Also capture en passant and play another turn afterward.",
+        "You need a position after your move where each surviving knight of yours has an opposing rook on a square of the same color, not necessarily the same rook, and you still have a knight. Separately, play a move on your next turn after taking en passant.",
+        "At some point after you play, every knight you have left must have an enemy rook on its square color, with at least one knight present. You must also take en passant and get another move of your own afterward."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 5,
+      "target_id": "CP-4c821a592f24491f",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),LTE(DISTANCE(SQUARE(m),SQUARE(n)),2))))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((distance in king steps between (square of m) and (square of n)) is at most 2), including when the collection is empty)), including when the collection is empty))).",
+      "wordings": [
+        "Finish one of your turns with at least one friendly pawn and one enemy knight, and every friendly pawn within two king steps of every enemy knight.",
+        "At some point after you play, all your surviving pawns must be no more than two geometric king steps from all opposing knights. Neither group may be empty.",
+        "You need a position after your move with pawns of yours and knights of theirs still present, where every pawn-knight pair differs by at most two files and at most two ranks."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "familiar_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 5,
+      "target_id": "CP-4cb23054a590e2ab",
+      "grammar": "CHALLENGE(WITHIN(14,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 14 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) at least once. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) then (((actor of this move) equals you) and (((type of (moving piece of this move)) equals BISHOP) and (this move gives check))).",
+      "wordings": [
+        "Capture a bishop within the first fourteen individual moves, counting both players. Also take a knight before giving any check on a bishop move, and eventually give such a check.",
+        "You have through ply fourteen to take an enemy bishop. A separate mandatory sequence is to capture a knight and later check with a bishop move; checking with a bishop move too early fails.",
+        "Get an opposing bishop among your captures in the opening fourteen plies. You must also capture a knight and subsequently play a checking bishop move, never playing one before that knight capture."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-5003c8bfebd2f7ce",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type ROOK) exceeds 0) and (every n among (surviving pieces of your opponent, type ROOK) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) castles))).",
+      "wordings": [
+        "On one of your turns, have a knight sharing its square color with every remaining enemy rook, with at least one enemy rook present. On a turn of yours, your opponent's preceding turn must have been castling.",
+        "Win after meeting two conditions. Finish a turn with a knight of yours on the same square color as every enemy rook, with at least one rook left on their side. Also play immediately after the opponent castles; the same turn can meet both conditions.",
+        "At some point after you move, a knight of yours must match the square color of each enemy rook, with enemy rooks still on the board. Also make a move after an opponent turn on which they castled."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": [
+        "Removed an unintended requirement that the two achievements occur on separate turns."
+      ]
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-50bdcec0f84bf3ec",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,BISHOP),EXISTS(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type BISHOP) satisfies (some n among (surviving pieces of your opponent, type KNIGHT) satisfies ((rank of (square of m)) equals (rank of (square of n)))))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) gives check))).",
+      "wordings": [
+        "After one of your moves, a bishop of yours and an enemy knight must occupy the same rank. Also take a turn after your opponent's most recent turn gave check.",
+        "Arrange for one of your bishops to line up horizontally with an opposing knight after you move; separately, make a move immediately following an opponent turn that delivered check.",
+        "Win with both events occurring: a position after your turn where your bishop shares a rank with their knight, and a turn of yours whose preceding opponent turn was a checking move."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-5190dc42dcfc9a7e",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type ROOK) exceeds 0) and (every m among (surviving pieces of you, type ROOK) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "After one of your turns, every surviving rook of yours must share a file with every enemy knight; at least one rook and knight must remain. Also capture an enemy bishop.",
+        "Arrange a position after you move where all your rooks and all opposing knights occupy the same file, with both groups nonempty, and take an enemy bishop.",
+        "On one of your moves, leave at least one rook of yours and one opposing knight, with each rook aligned by file with each knight; also capture a bishop."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-525c1daf5d01166a",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type ROOK) exceeds 0) and (every m among (surviving pieces of you, type ROOK) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by you before this move) exists) and ((last move by you before this move) captures))).",
+      "wordings": [
+        "After a move of yours, every rook you have must share a file with every opposing bishop, with at least one of each; also make a move when your preceding turn was a capture.",
+        "Get all your remaining rooks and all enemy bishops onto a common file after your turn, without either set being empty, and play a turn after your own preceding turn was a capture.",
+        "On a turn of yours, leave one or more rooks and enemy bishops, every rook on the same file as every bishop; you must also take a turn after a previous turn of yours on which you captured something."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-53e900700491d86d",
+      "grammar": "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 10 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) at least once. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) then (((actor of this move) equals you) and (((type of (moving piece of this move)) equals BISHOP) and (this move gives check))).",
+      "wordings": [
+        "Capture an enemy bishop within the first ten individual moves, counting both sides. Also take a knight on a strictly earlier turn than your first checking bishop move. You need both stages.",
+        "By ply ten, take an opposing bishop. Separately, capture a knight and later give check on a bishop move. Any checking bishop move before or during that first capture of a knight fails.",
+        "Get a bishop among your captures by move ten on the combined count. Don't check with a bishop move until you've taken an enemy knight, then make at least one such checking move."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "Clarified that an early or simultaneous checking move fails the mandatory sequence."
+      ]
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-55b658c9a25f637e",
+      "grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 8 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) at least once. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))) then (((actor of this move) equals you) and (((type of (moving piece of this move)) equals BISHOP) and (this move gives check))).",
+      "wordings": [
+        "Capture an enemy bishop within the first eight plies. Also take a queen and later give check on a bishop move. Any checking bishop move before or during the first capture of a queen fails.",
+        "By the eighth individual move, counting both players, you must have taken a bishop. Your first check on a bishop move must be strictly after you take a queen, and you must play that check.",
+        "Take a bishop by move eight on the combined count. Don't give check on a bishop move until you've captured a queen, then give at least one such check."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "Clarified that an early or simultaneous checking move fails the mandatory sequence."
+      ]
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-562578e414a79ec1",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type ROOK) exceeds 0) and (every n among (surviving pieces of your opponent, type ROOK) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "After one of your moves, all surviving friendly knights and enemy rooks must share a rank, with both groups present. Also capture a knight.",
+        "Take an enemy knight and, at some point after your own turn, have at least one knight and one opposing rook remaining, all on the same rank.",
+        "Win after capturing a knight and achieving a position on your turn where every friendly knight and every hostile rook occupies one common rank, neither group empty."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-59af86dfb630c480",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "Capture a knight and achieve a position after your move where all your remaining pawns and all enemy knights share one file, with both groups nonempty.",
+        "At some point on your turn, line up every surviving friendly pawn and opposing knight on a common file, retaining at least one of each. You must also take a knight.",
+        "Win having taken an enemy knight and having ended a turn with at least one pawn and one hostile knight, all such pieces occupying the same file."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-5b11a6a2914aa450",
+      "grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 8 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) at least once. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) then (((actor of this move) equals you) and (((type of (moving piece of this move)) equals BISHOP) and (this move gives check))).",
+      "wordings": [
+        "Capture a bishop within the first eight plies. Also take a knight and later give check on a bishop move, with no checking bishop move before or during the first capture of a knight.",
+        "By the eighth individual move, counting both players, take an enemy bishop. You also need your first check on a bishop move to come strictly after a capture of an enemy knight.",
+        "Take a bishop by move eight on the combined count. Don't give check on a bishop move until you've taken a knight, then make at least one such checking move."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "Clarified that an early or simultaneous checking move fails the mandatory sequence."
+      ]
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-5b9144eded994452",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),EXISTS(n,MANS(OPP,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),EN_PASSANT(PREVIOUS_TURN(T,SELF))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (some n among (surviving pieces of your opponent, type BISHOP) satisfies ((square color of (square of m)) equals (square color of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by you before this move) exists) and ((last move by you before this move) captures en passant))).",
+      "wordings": [
+        "After one of your moves, have at least one pawn and ensure each surviving pawn shares its square color with some enemy bishop. Also make a move following your own en passant capture.",
+        "Play a turn immediately after taking en passant, and at some point end your turn with pawns remaining, each on the same color as at least one opposing bishop.",
+        "Win after following up an en passant capture with another turn and achieving a post-move position where every friendly pawn has a matching-color enemy bishop, with at least one friendly pawn present."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-5c219b449b7eac56",
+      "grammar": "CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. In each complete non-overlapping block of 16 global plies: Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "Capture a knight in every complete block of sixteen plies.",
+        "Divide the game into successive groups of sixteen individual turns; take an enemy knight in each full group.",
+        "Every nonoverlapping sixteen-move interval, counting both players' turns, must contain a knight capture by you; ignore any unfinished final interval."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-5cf22d58c1dc4b63",
+      "grammar": "CHALLENGE(AT_END(GT(COUNT_MANS(SELF,ROOK),COUNT_MANS(OPP,ROOK))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. On the final winning move require ((surviving piece count for you, type ROOK) exceeds (surviving piece count for your opponent, type ROOK)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "Capture a knight and finish with more rooks than the opponent.",
+        "Win with a superior surviving rook count, having taken at least one enemy knight.",
+        "When you win, your rooks must outnumber theirs, and you must have taken an enemy knight during the game."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "Expressed the final comparison at victory."
+      ]
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-5f73937ceafcc845",
+      "grammar": "CHALLENGE(AT_END(GT(COUNT_MANS(SELF,KNIGHT),COUNT_MANS(OPP,KNIGHT))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. On the final winning move require ((surviving piece count for you, type KNIGHT) exceeds (surviving piece count for your opponent, type KNIGHT)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals ROOK))).",
+      "wordings": [
+        "Capture a rook and finish with more knights than your opponent.",
+        "Win with a superior knight count, having taken at least one enemy rook.",
+        "Finish your win with more surviving knights than the other player, having captured a rook during the game."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "Expressed the final comparison at victory."
+      ]
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-6042b71ed54bf9c4",
+      "grammar": "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 10 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) at least once. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))) then (((actor of this move) equals you) and (((type of (moving piece of this move)) equals BISHOP) and (this move gives check))).",
+      "wordings": [
+        "Capture an enemy bishop within ten plies. Also take a queen on a strictly earlier turn than your first check played with a bishop. Both milestones are required.",
+        "By the tenth individual move, counting both players, take a bishop. Separately, take a queen and later give check on a bishop move. Any checking bishop move before or during that first capture of a queen fails.",
+        "Take a bishop by move ten on the combined count. Don't check with a bishop move until you've captured a queen, then make at least one such checking move."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "Clarified that an early or simultaneous checking move fails the mandatory sequence."
+      ]
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-615bfd7f0eed6d95",
+      "grammar": "CHALLENGE(AT_END(GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. On the final winning move require ((surviving piece count for you, type BISHOP) exceeds (surviving piece count for your opponent, type BISHOP)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "Capture a knight and finish with more bishops than the opponent.",
+        "Win with a superior surviving bishop count, having taken at least one enemy knight.",
+        "When you win, you must outnumber the opponent in surviving bishops and have captured an enemy knight during the game."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "Expressed the final comparison at victory."
+      ]
+    },
+    {
+      "batch_number": 6,
+      "target_id": "CP-6a6a07d62ce7d413",
+      "grammar": "CHALLENGE(EACH_BLOCK(18,ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. In each complete non-overlapping block of 18 global plies: Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "Capture a knight in every complete block of eighteen plies.",
+        "Divide the game into successive groups of eighteen individual turns; take an enemy knight in each full group.",
+        "Every nonoverlapping eighteen-move interval counting both players' turns must contain a knight capture by you; ignore any unfinished final interval."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 7,
+      "target_id": "CP-6cc3bb50423ccd76",
+      "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. In each complete non-overlapping block of 20 global plies: Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals PAWN))).",
+      "wordings": [
+        "Take an enemy pawn in every complete block of twenty plies, counted from the start.",
+        "Split the game's individual moves into consecutive groups of twenty. Each full group must include you capturing a pawn; ignore any short final group.",
+        "You need a pawn taken by you in moves 1–20, again in 21–40, and so on for each full set of twenty moves by either side combined."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 7,
+      "target_id": "CP-6d4f3cc5c46659f1",
+      "grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),CHECK(T)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 12 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) at least once. Require these milestones on distinct plies in order, with no later milestone early: (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) then (((actor of this move) equals you) and (((type of (moving piece of this move)) equals KNIGHT) and (this move gives check))).",
+      "wordings": [
+        "Take a knight within the first twelve plies. Also take a bishop and later give check on a knight move, with no checking knight move before that bishop capture.",
+        "Counting both sides, capture an enemy knight by the twelfth individual move. Separately, you must capture a bishop before any knight move of yours gives check, and one of your knight moves must eventually give check.",
+        "You need an enemy knight taken by move twelve on the combined move count. Also take a bishop and later give check on a knight move. Any checking knight move before you take a bishop fails."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 7,
+      "target_id": "CP-6e69ca14deda3b38",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))).",
+      "wordings": [
+        "Finish one of your turns with all your surviving pawns and all enemy bishops on a single file, with at least one of each present. Also capture an enemy queen at some point.",
+        "At some point after you move, every pawn of yours must share a file with every opposing bishop, and neither group can be empty. You also need to take a queen.",
+        "Take an enemy queen before you win. On a turn that may be the same or different, end with a file containing every pawn you have left and every opposing bishop, with both types still on the board."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 7,
+      "target_id": "CP-717113b2430f3804",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),EXISTS(n,MANS(OPP,KNIGHT),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CAPTURE(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (some n among (surviving pieces of your opponent, type KNIGHT) satisfies ((file of (square of m)) equals (file of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) captures))).",
+      "wordings": [
+        "Finish a turn with at least one pawn left and an enemy knight on the file of each surviving pawn. Also respond to an opposing capture at least once.",
+        "You need a position after your move where you still have pawns, and every surviving pawn shares its file with some opposing knight. Separately, play a turn immediately after the opponent captures something.",
+        "At some point after you play, each of your remaining pawns needs a knight from the other side on its file, with at least one pawn still in play. You also need one of your turns to follow a capture by the opponent; it may be the same turn."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 7,
+      "target_id": "CP-7332d6e4c9e8bab3",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "Finish one of your turns with every surviving knight of yours and every enemy bishop on the same color of square, with at least one of each present. Also take an enemy bishop at some point.",
+        "Capture a bishop before you win. On a turn that may be the same or different, end with knights of yours and opposing bishops still in play, all standing on squares of one color.",
+        "You need both an opposing bishop among your captures and a position just after you move where each of your knights matches the square color of every enemy bishop. Both groups must be nonempty in that position."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 7,
+      "target_id": "CP-754eeff776b68a7f",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,BISHOP),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type BISHOP) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) gives check))).",
+      "wordings": [
+        "After one of your moves, a friendly bishop must match the square color of every enemy knight, with at least one enemy knight left. Also play immediately after an opposing check at least once.",
+        "You need a turn replying to check. Separately, find a position just after you play with an enemy knight still on the board and one of your bishops on the same square color as all their knights.",
+        "Leave a bishop of yours on a square of the color shared by all remaining enemy knights, with at least one knight still present, at the end of one of your turns. A turn of yours must also immediately follow a check by the opponent; that may be the same turn."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 7,
+      "target_id": "CP-7b5e21c3761ff5fe",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),PAWN),NOT(OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and (((type of (moving piece of this move)) equals PAWN) and (not ((this move gives check) or ((this move captures) and ((captured piece type of this move) equals QUEEN)))))).",
+      "wordings": [
+        "The opponent must make a pawn move that neither checks you nor takes a queen.",
+        "You need a turn where the other player moves a pawn, leaves your king out of check, and captures no queen of yours.",
+        "Wait for an opposing pawn move that gives no check and doesn't take any of your queens. Capturing other material is fine."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 7,
+      "target_id": "CP-7b73e2eab41ffaa4",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,QUEEN),0),FORALL(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),LTE(DISTANCE(SQUARE(m),SQUARE(n)),3))))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type QUEEN) exceeds 0) and (every m among (surviving pieces of you, type QUEEN) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((distance in king steps between (square of m) and (square of n)) is at most 3), including when the collection is empty)), including when the collection is empty))).",
+      "wordings": [
+        "Never end your turn with every friendly queen within three geometric king steps of every opposing bishop while both groups are present.",
+        "If you finish a turn with at least one queen of yours and one bishop of theirs, there has to be a queen and bishop from those groups more than three king steps apart.",
+        "A move of yours fails if both types remain on the board and no friendly queen and enemy bishop are separated by more than three squares in king-step distance."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "familiar_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 8,
+      "target_id": "CP-7d4225ccc2fba14f",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),WITHIN(18,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),AT_END(GT(COUNT_MANS(SELF,KNIGHT),COUNT_MANS(OPP,KNIGHT))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))). By global ply 18 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))) at least once. On the final winning move require ((surviving piece count for you, type KNIGHT) exceeds (surviving piece count for your opponent, type KNIGHT)).",
+      "wordings": [
+        "Never castle. Take a queen within the first eighteen plies, capture a knight at some point, and finish your win ahead in knights.",
+        "You need an enemy queen taken by move eighteen on the combined move count and an enemy knight taken sometime during the game. Win with more knights left than the opponent and without castling.",
+        "Stay away from castling all game. Among the opening eighteen individual moves, counting both sides, you must take a queen. You must also take a knight before winning, and your final knight count has to exceed theirs."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 8,
+      "target_id": "CP-7fe8c9c77457b56a",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,BISHOP),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type BISHOP) satisfies (((surviving piece count for your opponent, type ROOK) exceeds 0) and (every n among (surviving pieces of your opponent, type ROOK) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) castles))).",
+      "wordings": [
+        "After one of your moves, a bishop of yours must share a file with every enemy rook, with at least one enemy rook left. Also reply to an opponent's castling move at least once.",
+        "You need a turn immediately after the opponent castles. Separately, end one of your turns with one of your bishops on the file occupied by all their surviving rooks, and at least one rook still present.",
+        "Find a position just after you play where a single friendly bishop lines up on the same file as every opposing rook, with an opposing rook in play. You must also play immediately after the opponent castles; that can be the same turn."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 8,
+      "target_id": "CP-82c2752c44818b96",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,QUEEN),EXISTS(n,MANS(SELF,ROOK),LTE(DISTANCE(SQUARE(m),SQUARE(n)),2))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type QUEEN) satisfies (some n among (surviving pieces of you, type ROOK) satisfies ((distance in king steps between (square of m) and (square of n)) is at most 2)))).",
+      "wordings": [
+        "Never finish one of your turns with a queen of yours within two geometric king steps of a rook of yours.",
+        "After each move you play, every friendly queen and friendly rook must be more than two king steps apart.",
+        "A turn fails if it leaves one of your queens and one of your rooks no more than two files and two ranks apart."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 8,
+      "target_id": "CP-82f2cd65da77e2ea",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),WITHIN(10,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),AT_END(GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))). By global ply 10 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))) at least once. On the final winning move require ((surviving piece count for you, type BISHOP) exceeds (surviving piece count for your opponent, type BISHOP)).",
+      "wordings": [
+        "Never castle. Capture a queen within ten plies, take a bishop sometime during the game, and win with more bishops than the opponent.",
+        "Take an enemy queen by the tenth individual move, counting both players. You also must capture a bishop and finish your win ahead in surviving bishops, without ever castling.",
+        "Keep castling off your move list. An enemy queen must fall to you among the first ten moves on the combined count, a bishop must fall to you at some point, and your bishop count must exceed theirs at victory."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 8,
+      "target_id": "CP-8302266eddfc09d5",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type ROOK) exceeds 0) and (every m among (surviving pieces of you, type ROOK) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) gives check))).",
+      "wordings": [
+        "Finish one turn with all your rooks and all opposing bishops sharing one file, with at least one of each left. Also play immediately after a check from the other side at least once.",
+        "You need a reply to an enemy check. Separately, find a position just after a move of yours where both types remain and every friendly rook shares a file with every opposing bishop.",
+        "End at least one of your turns with a single file holding every surviving rook of yours and every enemy bishop, with neither group empty. On a turn that can be the same or different, answer a check by playing your reply."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 8,
+      "target_id": "CP-85f7defd9d3ac85b",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),CAPTURE(T),EQ(RANK(FROM(T)),6)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals KNIGHT) and (this move captures) and ((rank of (origin of this move)) equals 6))).",
+      "wordings": [
+        "Make a capture with a knight starting on rank six.",
+        "At least once, use a knight sitting on the sixth rank to take enemy material.",
+        "Find a turn where one of your knights sets out from rank six and captures something."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "familiar_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 8,
+      "target_id": "CP-89373e32f1019791",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))),CHECK(T)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and ((((last move by you before this move) exists) and ((last move by you before this move) gives check)) and (this move gives check))).",
+      "wordings": [
+        "Give check on two consecutive turns of your own.",
+        "You need one of your checks to come immediately after another in the record of your own moves.",
+        "Check the opposing king, then give check again the very next time you get to play."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 9,
+      "target_id": "CP-90b84495eae8f20a",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(GT(COUNT_MANS(SELF,QUEEN),0),FORALL(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),GT(DISTANCE(SQUARE(m),SQUARE(n)),1))))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals your opponent) and (((surviving piece count for you, type QUEEN) exceeds 0) and (every m among (surviving pieces of you, type QUEEN) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((distance in king steps between (square of m) and (square of n)) exceeds 1), including when the collection is empty)), including when the collection is empty))).",
+      "wordings": [
+        "After each enemy move, if your queens and their bishops both remain, at least one friendly queen must be adjacent to an opposing bishop, including diagonally.",
+        "An opposing turn fails if both groups are present and every one of your queens is more than one geometric king step from every enemy bishop afterward.",
+        "Whenever the other player finishes a move with a bishop left and you still have a queen, some friendly queen and enemy bishop must be at most one file and one rank apart."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "familiar_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 9,
+      "target_id": "CP-94319185db7f8664",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals your opponent) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type ROOK) exceeds 0) and (every n among (surviving pieces of your opponent, type ROOK) satisfies ((distance in king steps between (square of m) and (square of n)) is at most 1), including when the collection is empty)), including when the collection is empty))).",
+      "wordings": [
+        "After the opponent moves, never have every friendly knight adjacent to every enemy rook while both groups are present. Diagonals count.",
+        "If you still have knights after an opposing move and they still have rooks, some friendly knight and enemy rook must be more than one geometric king step apart.",
+        "An enemy turn fails if both groups survive and each of your knights is at most one file and one rank away from every opposing rook."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "familiar_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 9,
+      "target_id": "CP-9608ca5ebd86ba57",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type QUEEN) satisfies (((surviving piece count for your opponent, type ROOK) exceeds 0) and (every n among (surviving pieces of your opponent, type ROOK) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) gives check))).",
+      "wordings": [
+        "After one of your moves, a queen of yours must share a file with every opposing rook, with at least one enemy rook left. Also reply to a check at least once.",
+        "You need a turn answering a check. Separately, end one of your turns with a single friendly queen on the file of all surviving enemy rooks; there must be a rook still in play on their side.",
+        "Find a position just after you play where one of your queens lines up on the same file as every opposing rook, and there is at least one rook to line up with. You must also play immediately after an enemy check, on that turn or another."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 9,
+      "target_id": "CP-993ca6f176e1f202",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,QUEEN),0),FORALL(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type QUEEN) exceeds 0) and (every m among (surviving pieces of you, type QUEEN) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))).",
+      "wordings": [
+        "Finish one turn with all your queens and all opposing bishops on the same file, with at least one of each still in play. Also capture an enemy queen sometime.",
+        "Take a queen before you win. On a turn that may be the same or different, end with one file holding all your surviving queens and all their bishops. Both groups have to be present.",
+        "You need a queen among your captures and a position just after you play where every friendly queen shares a file with every enemy bishop, with neither group empty."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 9,
+      "target_id": "CP-9a012b71f2b16c0d",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,BISHOP),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type BISHOP) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "After one of your moves, a bishop of yours must share a rank with every opposing knight, with at least one enemy knight left. Also take an enemy bishop sometime.",
+        "Capture a bishop before victory. On a turn that can be the same or different, leave one friendly bishop on the rank of all remaining opposing knights, with a knight still in play on their side.",
+        "You need a bishop among your captures and a position just after you play where a single friendly bishop and all enemy knights sit on the same rank. Their knight group can't be empty."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 9,
+      "target_id": "CP-9b0873ea45eda5d2",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),WITHIN(24,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),AT_END(GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))). By global ply 24 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals PAWN))) at least once. On the final winning move require ((surviving piece count for you, type BISHOP) exceeds (surviving piece count for your opponent, type BISHOP)).",
+      "wordings": [
+        "Never castle. Take a pawn within the first twenty-four plies, capture a bishop sometime, and win with more bishops than the opponent.",
+        "Capture an enemy pawn by move twenty-four counting both players, and take a bishop before you win. You must never castle and must finish with more bishops than the other side.",
+        "Win without castling and with a lead in surviving bishops. Along the way take a bishop and capture a pawn during the opening twenty-four individual moves on the combined count."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 10,
+      "target_id": "CP-a2963011756de1a4",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,QUEEN),EXISTS(n,MANS(SELF,BISHOP),LTE(DISTANCE(SQUARE(m),SQUARE(n)),3))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type QUEEN) satisfies (some n among (surviving pieces of you, type BISHOP) satisfies ((distance in king steps between (square of m) and (square of n)) is at most 3)))).",
+      "wordings": [
+        "Never finish a turn with any queen of yours within three geometric king steps of one of your bishops.",
+        "After each move you play, all friendly queen–bishop pairs must be more than three squares apart in king-step distance.",
+        "A move fails if it leaves one of your queens and one of your bishops at most three files and three ranks apart."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "familiar_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 10,
+      "target_id": "CP-a2ac672977211e3c",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),WITHIN(20,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),AT_END(GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))). By global ply 20 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) at least once. On the final winning move require ((surviving piece count for you, type BISHOP) exceeds (surviving piece count for your opponent, type BISHOP)).",
+      "wordings": [
+        "Never castle. Take an enemy knight within twenty plies, capture a bishop sometime, and win with more bishops than the opponent.",
+        "Capture a knight by the twentieth individual move, counting both players, and get a bishop among your captures before you win. You must never castle and must finish ahead in bishop count.",
+        "Win without castling and with your surviving bishops outnumbering theirs. Along the way, take a bishop and capture a knight in the first twenty moves on the combined count."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 10,
+      "target_id": "CP-a396155bba0af537",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))),EQ(TYPE(MAN(T)),ROOK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and ((((last move by you before this move) exists) and ((last move by you before this move) gives check)) and ((type of (moving piece of this move)) equals ROOK))).",
+      "wordings": [
+        "At least once, the opponent must answer your check with a rook move.",
+        "Give check and have the opposing side move a rook in immediate reply.",
+        "You need an enemy rook move that directly follows a check you gave."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 10,
+      "target_id": "CP-a9d518561f9bca48",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "Finish one turn with all your pawns and all enemy knights on the same rank, with at least one of each left. Also capture an enemy knight sometime.",
+        "Take a knight before you win. On a turn that may be the same or different, leave every surviving pawn of yours and every opposing knight on one rank, with neither group empty.",
+        "You need a knight among your captures and a position just after you move where each friendly pawn shares a rank with every enemy knight. Both groups must be present in that position."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 10,
+      "target_id": "CP-ab98d15893600621",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),GT(DISTANCE(SQUARE(m),SQUARE(n)),3))))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((distance in king steps between (square of m) and (square of n)) exceeds 3), including when the collection is empty)), including when the collection is empty))).",
+      "wordings": [
+        "After every move you play, if your knights and their bishops both remain, at least one such knight and bishop must be within three geometric king steps of each other.",
+        "A move fails if both groups are present and every friendly knight is more than three king steps from every enemy bishop afterward.",
+        "Whenever you finish a turn with knights left and the opponent still has bishops, some friendly knight and opposing bishop must be at most three files and three ranks apart."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "familiar_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 11,
+      "target_id": "CP-b5d2bfdf1a1a18db",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),KNIGHT),NOT(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),2))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and (((type of (moving piece of this move)) equals KNIGHT) and (not ((number of plies through this one satisfying (((actor of this move) equals your opponent) and ((this move captures) and ((captured piece type of this move) equals KNIGHT)))) is at least 2)))).",
+      "wordings": [
+        "The opponent must make a knight move that ends with them having captured fewer than two of your knights.",
+        "You need an enemy knight move with at most one of your knights among their captures through the end of that move.",
+        "Look for a knight move by the other side while their tally of your knights taken is still below two after the move."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 11,
+      "target_id": "CP-b8119bd83e022bbf",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "Finish one turn with all your pawns and all enemy bishops on the same rank, with at least one of each present. Also take an enemy bishop sometime.",
+        "Capture a bishop before you win. On a turn that may be the same or different, end with a single rank containing every surviving pawn of yours and every enemy bishop. Neither group can be empty.",
+        "You need a bishop among your captures and a position just after you play where each of your pawns shares a rank with every opposing bishop, with both groups still in play."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 11,
+      "target_id": "CP-ba0460cd017ed643",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type ROOK) exceeds 0) and (every m among (surviving pieces of you, type ROOK) satisfies (((surviving piece count for your opponent, type QUEEN) exceeds 0) and (every n among (surviving pieces of your opponent, type QUEEN) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals ROOK))).",
+      "wordings": [
+        "Finish one turn with all your rooks and all enemy queens on the same square color, with at least one of each present. Also take an enemy rook sometime.",
+        "Capture a rook before you win. On a turn that may be the same or different, end with your rooks and the opposing queens all on light or all on dark, with neither group empty.",
+        "You need a rook among your captures and a position just after you move where every friendly rook matches the square color of every enemy queen, with both groups still represented."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-bc376906f009ab4e",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),AT_END(GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))). By global ply 12 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) at least once. On the final winning move require ((surviving piece count for you, type BISHOP) exceeds (surviving piece count for your opponent, type BISHOP)).",
+      "wordings": [
+        "Never castle. Take a knight within twelve plies, capture a bishop sometime, and win with more bishops than the opponent.",
+        "Capture an enemy knight by the twelfth individual move, counting both players, and take a bishop before victory. Never castle, and make sure your bishops outnumber theirs when you win.",
+        "Win without castling and with a lead in surviving bishops. Along the way you need a bishop among your captures and a knight taken in the opening twelve moves on the combined count."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-bc51ad6df02ded37",
+      "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. After each trigger (((actor of this move) equals your opponent) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))), require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) on your next move.",
+      "wordings": [
+        "Whenever the opponent takes a knight of yours, capture an enemy bishop on your very next turn.",
+        "If the other player takes one of your knights, answer immediately by capturing a bishop.",
+        "Every loss of a knight to an opposing capture requires a reply that takes an enemy bishop."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-bdd3dd1069454068",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type ROOK) exceeds 0) and (every m among (surviving pieces of you, type ROOK) satisfies (some n among (surviving pieces of your opponent, type KNIGHT) satisfies ((rank of (square of m)) equals (rank of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))).",
+      "wordings": [
+        "Finish one turn with at least one rook left and an enemy knight on the rank of each surviving rook. Also capture an opposing queen sometime.",
+        "Take a queen before you win. On a turn that may be the same or different, every rook you still have must share its rank with some enemy knight, and you must still have a rook.",
+        "You need a queen among your captures and a position just after you move with friendly rooks still in play, each with an opposing knight on its rank."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-bef26191f43370b7",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,PAWN),0),FORALL(n,MANS(OPP,PAWN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),EN_PASSANT(PREVIOUS_TURN(T,SELF))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type ROOK) exceeds 0) and (every m among (surviving pieces of you, type ROOK) satisfies (((surviving piece count for your opponent, type PAWN) exceeds 0) and (every n among (surviving pieces of your opponent, type PAWN) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by you before this move) exists) and ((last move by you before this move) captures en passant))).",
+      "wordings": [
+        "Finish one turn with all your rooks and all enemy pawns on the same square color, at least one of each present. Also take en passant and play another turn of your own afterward.",
+        "You need a position after a move of yours where both groups survive and each friendly rook matches the square color of every opposing pawn. Separately, one of your turns must follow an en passant capture in the record of your own moves.",
+        "End a turn with rooks of yours and pawns of theirs still in play, all standing on a single square color. On a turn that may be the same or different, play immediately after en passant in your own move record."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-bf0c6f4a80da7bbf",
+      "grammar": "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),AND(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),EXISTS(m,MANS(SELF,KNIGHT),DEFENDED(m))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 20 inclusive require (((actor of this move) equals you) and (((this move captures) and ((captured piece type of this move) equals QUEEN)) and (some m among (surviving pieces of you, type KNIGHT) satisfies (m is defended)))) at least once.",
+      "wordings": [
+        "By ply twenty, take a queen on a move that leaves a knight of yours defended.",
+        "Within the first twenty individual moves, counting both sides, capture an enemy queen and have a guarded knight immediately after that move.",
+        "Before move twenty-one on the combined count, you need a queen taken by you and a protected friendly knight on the resulting board."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "63 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-c03cb255ded2f3ed",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(CASTLE(T),EQ(COLOR(TO(T)),LIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and ((this move castles) and ((square color of (destination of this move)) equals light))).",
+      "wordings": [
+        "The opponent must castle with their king landing on a light square.",
+        "You need to see an enemy castle where the king ends up on light.",
+        "Win after the other side has made a castling move that sends their king onto a light square."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "compositional_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-c0e1081444aa842f",
+      "grammar": "CHALLENGE(WITHIN_AFTER(10,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Within 10 plies after each trigger (((actor of this move) equals your opponent) and ((this move captures) and ((captured piece type of this move) equals BISHOP))), require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) on a later ply.",
+      "wordings": [
+        "Whenever the opponent takes one of your bishops, take an enemy knight within the next ten plies.",
+        "Each time one of your bishops falls to an enemy capture, you have through the tenth subsequent individual move by either side to capture a knight.",
+        "Each opposing capture of a bishop of yours starts a deadline. Take a knight on one of the following ten individual moves, counting both sides and starting after the capture."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-c1fafd99c665157f",
+      "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Within 4 plies after each trigger (((actor of this move) equals your opponent) and (((type of (moving piece of this move)) equals BISHOP) and (this move gives check))), require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) on a later ply.",
+      "wordings": [
+        "Whenever the opponent gives check on a bishop move, take an enemy knight within the next four plies.",
+        "After any check played with an opposing bishop, you have through the fourth subsequent individual move by either side to capture a knight.",
+        "Each enemy bishop move that checks you starts a deadline. Take a knight on one of the following four individual moves, counting both sides and starting after the check."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "64 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 12,
+      "target_id": "CP-c4621d16bca0fc7f",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,BISHOP),0),FORALL(m,MANS(SELF,BISHOP),EXISTS(n,MANS(OPP,PAWN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type BISHOP) exceeds 0) and (every m among (surviving pieces of you, type BISHOP) satisfies (some n among (surviving pieces of your opponent, type PAWN) satisfies ((square color of (square of m)) equals (square color of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "Finish one turn with at least one bishop left and an enemy pawn matching the square color of each surviving bishop. Also take an enemy bishop sometime.",
+        "Capture a bishop before you win. On a turn that may be the same or different, each bishop you still have must share its square color with some opposing pawn, and you must still have a bishop.",
+        "You need a bishop among your captures and a position just after you play with friendly bishops still in play, each with an enemy pawn on its square color."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 13,
+      "target_id": "CP-c744fa713217b6d6",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),EXISTS(n,MANS(OPP,KNIGHT),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),EN_PASSANT(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (some n among (surviving pieces of your opponent, type KNIGHT) satisfies ((file of (square of m)) equals (file of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) captures en passant))).",
+      "wordings": [
+        "Finish one turn with at least one pawn left and an enemy knight on the file of each surviving pawn. Also reply to opposing en passant at least once.",
+        "You need a turn immediately after the other side captures en passant. Separately, end a move with pawns of yours still in play and each of them sharing a file with some enemy knight.",
+        "At least once after you play, every friendly pawn must have an opposing knight on its file and at least one pawn must remain. One of your turns must also directly follow an enemy en passant capture, whether or not it is the same turn."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 13,
+      "target_id": "CP-c8d36ff50b3b3103",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),WITHIN(10,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),AT_END(GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))). By global ply 10 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) at least once. On the final winning move require ((surviving piece count for you, type BISHOP) exceeds (surviving piece count for your opponent, type BISHOP)).",
+      "wordings": [
+        "Never castle. Take a knight within ten plies, capture a bishop sometime, and win with more bishops than the opponent.",
+        "Capture an enemy knight by the tenth individual move, counting both players, and take a bishop before victory. Never castle, and finish ahead in surviving bishops.",
+        "Win without castling and with your bishops outnumbering theirs. Along the way, take a bishop and capture a knight in the first ten moves on the combined count."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 13,
+      "target_id": "CP-c9b738fb1918ce00",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))).",
+      "wordings": [
+        "Finish one turn with all your pawns and all enemy bishops on the same square color, at least one of each present. Also take an enemy queen sometime.",
+        "Capture a queen before you win. On a turn that may be the same or different, end with your remaining pawns and the opposing bishops all on light or all on dark. Neither group can be empty.",
+        "You need a queen among your captures and a board just after you move where every friendly pawn matches the square color of every enemy bishop, with both groups still represented."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 13,
+      "target_id": "CP-cb34700dcb0116b3",
+      "grammar": "CHALLENGE(WITHIN_AFTER(30,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Within 30 plies after each trigger (((actor of this move) equals your opponent) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))), require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) on a later ply.",
+      "wordings": [
+        "Whenever the opponent takes a knight of yours, take an enemy bishop within the next thirty plies.",
+        "Each loss of a knight to an enemy capture gives you through the thirtieth subsequent individual move to capture a bishop, counting both sides.",
+        "Each opposing capture of your knight starts a deadline. Take a bishop on one of the next thirty individual moves, starting after the capture."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 13,
+      "target_id": "CP-cf54ee55e46ea87d",
+      "grammar": "CHALLENGE(WITHIN(36,AND(EQ(ACTOR(T),SELF),AND(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),EXISTS(m,MANS(SELF,KNIGHT),DEFENDED(m))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 36 inclusive require (((actor of this move) equals you) and (((this move captures) and ((captured piece type of this move) equals ROOK)) and (some m among (surviving pieces of you, type KNIGHT) satisfies (m is defended)))) at least once.",
+      "wordings": [
+        "By ply thirty-six, take a rook on a move that leaves one of your knights defended.",
+        "Within the first thirty-six individual moves, counting both sides, capture an enemy rook and leave a guarded knight after that very move.",
+        "Before move thirty-seven on the combined count, you need a rook taken by you and a protected friendly knight in the resulting position."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "63 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 14,
+      "target_id": "CP-d61dbd5542c99987",
+      "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. If (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals PAWN))) occurs, (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))) must have occurred on a strictly earlier ply.",
+      "wordings": [
+        "You may take an enemy pawn only after you've captured an enemy queen.",
+        "Opposing pawns are off limits as captures until you've taken a queen.",
+        "Every pawn you take must have an opposing queen among your earlier captures."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 14,
+      "target_id": "CP-d657f34459cd8dee",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type QUEEN) exceeds 0) and (every n among (surviving pieces of your opponent, type QUEEN) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))).",
+      "wordings": [
+        "Finish one turn with all your knights and all enemy queens on one file, with at least one of each present. Also take an enemy knight at some point.",
+        "Capture a knight before you win. On a turn that can be the same or different, leave all your surviving knights and all their queens lined up on the same file, with neither group empty.",
+        "You need a knight among your captures and a position just after you play where every friendly knight shares a file with every opposing queen, with both groups still represented."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 14,
+      "target_id": "CP-d6feaf9935066e22",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type PAWN) exceeds 0) and (every m among (surviving pieces of you, type PAWN) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "Finish one turn with all your pawns and all enemy knights on the same rank, with at least one of each present. Also take an enemy bishop sometime.",
+        "Capture a bishop before you win. On a turn that may be the same or different, leave all remaining pawns of yours and knights of theirs on one rank, with neither group empty.",
+        "You need a bishop among your captures and a position just after you play where each friendly pawn shares a rank with every opposing knight, with both groups still in play."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 14,
+      "target_id": "CP-d896bfb1799ce72b",
+      "grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 6 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) at least once.",
+      "wordings": [
+        "Capture an opposing bishop before the seventh ply begins.",
+        "Count both players' individual moves from the start. You have through move six to capture a bishop.",
+        "Among the opening six moves on the combined count, one must be your capture of a bishop."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "Reworded a normalized duplicate found across batches 002 and 014."
+      ]
+    },
+    {
+      "batch_number": 14,
+      "target_id": "CP-d90d8d0e51c4a15b",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,QUEEN),0),FORALL(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type QUEEN) exceeds 0) and (every m among (surviving pieces of you, type QUEEN) satisfies (((surviving piece count for your opponent, type ROOK) exceeds 0) and (every n among (surviving pieces of your opponent, type ROOK) satisfies ((file of (square of m)) equals (file of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals ROOK))).",
+      "wordings": [
+        "Finish one turn with all your queens and all opposing rooks on one file, with at least one of each present. Also take an enemy rook sometime.",
+        "Capture a rook before you win. On a turn that may be the same or different, leave all your queens lined up on the same file as all their rooks, with neither group empty.",
+        "You need a rook among your captures and a position just after you play where each friendly queen shares a file with every enemy rook, with both groups still in play."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 14,
+      "target_id": "CP-daa07d296b4fd114",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EXISTS(m,MANS(SELF,ROOK),DEFENDED(m)),EXISTS(n,MANS(OPP,KNIGHT),ATTACKED(n))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and ((some m among (surviving pieces of you, type ROOK) satisfies (m is defended)) and (some n among (surviving pieces of your opponent, type KNIGHT) satisfies (n is attacked)))).",
+      "wordings": [
+        "Never finish a turn with both a defended rook of yours and an enemy knight under attack.",
+        "If you have a protected rook after your move, none of their knights may be attacked.",
+        "A move fails if the resulting position has your side guarding one of its rooks while attacking an opposing knight."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 14,
+      "target_id": "CP-dad32002a2c348a6",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EXISTS(m,MANS(SELF,PAWN),DEFENDED(m)),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF)))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals your opponent) and ((some m among (surviving pieces of you, type PAWN) satisfies (m is defended)) and (((last move by you before this move) exists) and ((last move by you before this move) captures)))).",
+      "wordings": [
+        "After you capture something, the opponent's immediate reply must leave none of your pawns defended.",
+        "If your preceding turn was a capture, you can't have a guarded pawn after the other side responds.",
+        "An enemy move fails if it follows a capture you made and leaves at least one of your pawns under friendly protection."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 14,
+      "target_id": "CP-dc2f6959e991e8ec",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),WITHIN(16,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),AT_END(GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))). By global ply 16 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))) at least once. On the final winning move require ((surviving piece count for you, type BISHOP) exceeds (surviving piece count for your opponent, type BISHOP)).",
+      "wordings": [
+        "Never castle. Take a knight within sixteen plies, capture a bishop sometime, and win with more bishops than the opponent.",
+        "Capture an enemy knight by the sixteenth individual move, counting both sides, and take a bishop before victory. Never castle and finish with more surviving bishops than the other side.",
+        "Win without castling and with a lead in bishop count. Along the way you need a bishop among your captures and a knight taken in the opening sixteen moves on the combined count."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 15,
+      "target_id": "CP-dfbeaaa69962b2fe",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type BISHOP) exceeds 0) and (every n among (surviving pieces of your opponent, type BISHOP) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))).",
+      "wordings": [
+        "Finish one turn with a knight of yours matching the square color of every enemy bishop, with at least one enemy bishop left. Also take an enemy bishop sometime.",
+        "Capture a bishop before you win. On a turn that may be the same or different, leave a single friendly knight on the square color shared by all their bishops, with a bishop still in play on their side.",
+        "You need a bishop among your captures and a board just after you move where one of your knights and all enemy bishops are all on light or all on dark. Their bishop group cannot be empty."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 15,
+      "target_id": "CP-e1be18dfd555deed",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CAPTURE(PREVIOUS_TURN(T,OPP))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and ((((last move by your opponent before this move) exists) and ((last move by your opponent before this move) captures)) and ((this move captures) and ((captured piece type of this move) equals BISHOP)))).",
+      "wordings": [
+        "Take a bishop in immediate reply to an opposing capture at least once.",
+        "You need a turn where the other player has just taken something and your response captures a bishop.",
+        "One of your captures of an enemy bishop has to come directly after a capture by the opponent."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 15,
+      "target_id": "CP-e45f90e3180e56a4",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),EXISTS(n,MANS(OPP,PAWN),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (some n among (surviving pieces of your opponent, type PAWN) satisfies ((file of (square of m)) equals (file of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) castles))).",
+      "wordings": [
+        "Finish one turn with at least one knight left and an enemy pawn on the file of each surviving knight. Also reply to opposing castling at least once.",
+        "You need a turn just after the other side castles. Separately, end a move with friendly knights still in play and each of them sharing a file with some opposing pawn.",
+        "At least once after you play, each of your remaining knights must have an enemy pawn on its file, and you must still have at least one knight. One of your turns must also directly follow an opposing castle; it may be the same turn."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 15,
+      "target_id": "CP-e5ea03131f4b04cf",
+      "grammar": "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),AND(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),EXISTS(m,MANS(SELF,KNIGHT),DEFENDED(m))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 20 inclusive require (((actor of this move) equals you) and (((this move captures) and ((captured piece type of this move) equals ROOK)) and (some m among (surviving pieces of you, type KNIGHT) satisfies (m is defended)))) at least once.",
+      "wordings": [
+        "By ply twenty, take a rook on a move that leaves one of your knights defended.",
+        "Within the first twenty individual moves, counting both sides, capture an enemy rook and have a guarded knight immediately afterward.",
+        "Before move twenty-one on the combined count, you need a rook taken by you and a protected friendly knight on the resulting board."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "70 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 15,
+      "target_id": "CP-e5fd4c6023c285c0",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),NOT(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),3))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals BISHOP) and (not ((number of plies through this one satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP)))) is at least 3)))).",
+      "wordings": [
+        "You may move a bishop only if you've captured at least three enemy bishops by the end of that move.",
+        "A bishop move is allowed once you've taken three opposing bishops, or if it makes the third capture itself.",
+        "Whenever you play a bishop, your tally of enemy bishops taken must be at least three afterward."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 16,
+      "target_id": "CP-e915734495d8a1fc",
+      "grammar": "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),AND(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),EXISTS(m,MANS(SELF,ROOK),DEFENDED(m))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 20 inclusive require (((actor of this move) equals you) and (((this move captures) and ((captured piece type of this move) equals QUEEN)) and (some m among (surviving pieces of you, type ROOK) satisfies (m is defended)))) at least once.",
+      "wordings": [
+        "By ply twenty, take a queen on a move that leaves one of your rooks defended.",
+        "Within the first twenty individual moves, counting both sides, capture an enemy queen and have a guarded rook afterward.",
+        "Before move twenty-one on the combined count, you need a queen taken by you and a protected friendly rook on the resulting board."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "71 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 16,
+      "target_id": "CP-ea896122a4fd3841",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,PAWN),0),FORALL(n,MANS(OPP,PAWN),LTE(DISTANCE(SQUARE(m),SQUARE(n)),2))))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and (((surviving piece count for you, type KNIGHT) exceeds 0) and (every m among (surviving pieces of you, type KNIGHT) satisfies (((surviving piece count for your opponent, type PAWN) exceeds 0) and (every n among (surviving pieces of your opponent, type PAWN) satisfies ((distance in king steps between (square of m) and (square of n)) is at most 2), including when the collection is empty)), including when the collection is empty))).",
+      "wordings": [
+        "After one enemy turn, have at least one friendly knight and one enemy pawn left, with every knight of yours within two geometric king steps of every opposing pawn.",
+        "You need a position just after their move where both groups are present and each knight of yours is at most two files and two ranks from each enemy pawn.",
+        "Find a turn by the other side ending with knights of yours and pawns of theirs still in play, and no such knight–pawn pairing more than two squares apart in king-step distance."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "familiar_validation",
+      "review_flags": []
+    },
+    {
+      "batch_number": 16,
+      "target_id": "CP-ef12f84d6f996fa8",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,BISHOP),0),FORALL(m,MANS(SELF,BISHOP),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type BISHOP) exceeds 0) and (every m among (surviving pieces of you, type BISHOP) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))).",
+      "wordings": [
+        "Finish one turn with all your bishops and all enemy knights on the same rank, with at least one of each present. Also take an enemy queen sometime.",
+        "Capture a queen before you win. On a turn that may be the same or different, leave all surviving friendly bishops and opposing knights on one rank, with neither group empty.",
+        "You need a queen among your captures and a position just after you play where every friendly bishop shares a rank with every enemy knight, with both groups still represented."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 16,
+      "target_id": "CP-ef241a01b338c2d9",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),EN_PASSANT(PREVIOUS_TURN(T,OPP))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (some m among (surviving pieces of you, type QUEEN) satisfies (((surviving piece count for your opponent, type KNIGHT) exceeds 0) and (every n among (surviving pieces of your opponent, type KNIGHT) satisfies ((rank of (square of m)) equals (rank of (square of n))), including when the collection is empty)))). Require at least one ply satisfying (((actor of this move) equals you) and (((last move by your opponent before this move) exists) and ((last move by your opponent before this move) captures en passant))).",
+      "wordings": [
+        "Finish one turn with a friendly queen sharing a rank with every enemy knight, with at least one enemy knight left. Also reply to opposing en passant at least once.",
+        "You need a turn immediately after the other side takes en passant. Separately, end a move with one of your queens on the rank of all their surviving knights, with a knight still in play on their side.",
+        "Find a board just after you move where a single friendly queen and all enemy knights share a rank and the opposing knight group is nonempty. You must also play immediately after an enemy en passant capture, on that turn or another."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 17,
+      "target_id": "CP-f19b42356928c73b",
+      "grammar": "CHALLENGE(WITHIN_AFTER(16,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Within 16 plies after each trigger (((actor of this move) equals your opponent) and ((this move captures) and ((captured piece type of this move) equals QUEEN))), require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals ROOK))) on a later ply.",
+      "wordings": [
+        "Whenever the opponent takes one of your queens, capture an enemy rook within the next sixteen plies.",
+        "Each loss of a queen to an enemy capture gives you through the sixteenth subsequent individual move to take a rook, counting both players.",
+        "Each opposing capture of a queen of yours starts a deadline. Take a rook on one of the following sixteen individual moves, starting after the capture."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 17,
+      "target_id": "CP-f2c62ab3ad08b209",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),WITHIN(10,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),AT_END(GT(COUNT_MANS(SELF,QUEEN),COUNT_MANS(OPP,QUEEN))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals QUEEN))). By global ply 10 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) at least once. On the final winning move require ((surviving piece count for you, type QUEEN) exceeds (surviving piece count for your opponent, type QUEEN)).",
+      "wordings": [
+        "Never castle. Take a bishop within ten plies, capture a queen sometime, and win with more queens than the opponent.",
+        "Capture an enemy bishop by the tenth individual move, counting both players, and take a queen before victory. Never castle and finish ahead in surviving queens.",
+        "Win without castling and with your queens outnumbering theirs. Along the way you need a queen among your captures and a bishop taken in the opening ten moves on the combined count."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 17,
+      "target_id": "CP-f332aad3a7488d62",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T),EQ(FILE(FROM(T)),C)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and (((type of (moving piece of this move)) equals BISHOP) and (this move gives check) and ((file of (origin of this move)) equals C))).",
+      "wordings": [
+        "The opponent must give check on a bishop move that starts on the c-file.",
+        "You need the other side to move a bishop off file c and put your king in check with the same move.",
+        "One of the checks you face must come on a turn whose moving piece is a bishop and whose starting square lies on the c-file."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 17,
+      "target_id": "CP-f489538ca611cb4e",
+      "grammar": "CHALLENGE(WITHIN_AFTER(10,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),KNIGHT),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Within 10 plies after each trigger (((actor of this move) equals your opponent) and (((type of (moving piece of this move)) equals KNIGHT) and (this move gives check))), require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals ROOK))) on a later ply.",
+      "wordings": [
+        "Whenever the opponent gives check on a knight move, take an enemy rook within the next ten plies.",
+        "After any check played with an opposing knight, you have through the tenth subsequent individual move by either side to capture a rook.",
+        "Each enemy knight move that checks you starts a deadline. Take a rook on one of the following ten individual moves, counting both sides and starting after the check."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "65 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 17,
+      "target_id": "CP-f50d569c67bc18c1",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,BISHOP),0),FORALL(m,MANS(SELF,BISHOP),EXISTS(n,MANS(OPP,ROOK),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type BISHOP) exceeds 0) and (every m among (surviving pieces of you, type BISHOP) satisfies (some n among (surviving pieces of your opponent, type ROOK) satisfies ((square color of (square of m)) equals (square color of (square of n)))), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals PAWN))).",
+      "wordings": [
+        "Finish one turn with at least one bishop left and an enemy rook matching the square color of each surviving bishop. Also take an opposing pawn sometime.",
+        "Capture a pawn before you win. On a turn that can be the same or different, you must still have bishops, and each must stand on the same square color as some enemy rook.",
+        "You need a pawn among your captures and a position immediately after you play where you have bishops left and each one has an opposing rook on a matching square color."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 17,
+      "target_id": "CP-f57d8ff314591b44",
+      "grammar": "CHALLENGE(WITHIN(32,AND(EQ(ACTOR(T),SELF),AND(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),EXISTS(m,MANS(SELF,BISHOP),DEFENDED(m))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 32 inclusive require (((actor of this move) equals you) and (((this move captures) and ((captured piece type of this move) equals ROOK)) and (some m among (surviving pieces of you, type BISHOP) satisfies (m is defended)))) at least once.",
+      "wordings": [
+        "By ply thirty-two, take a rook on a move that leaves one of your bishops defended.",
+        "Within the first thirty-two individual moves, counting both sides, capture an enemy rook and have a guarded bishop immediately afterward.",
+        "Before move thirty-three on the combined count, you need a rook captured by you and a protected friendly bishop on the resulting board."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "63 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 17,
+      "target_id": "CP-f58ad927b14d90ad",
+      "grammar": "CHALLENGE(AT_END(GT(COUNT_MANS(SELF,KNIGHT),COUNT_MANS(OPP,KNIGHT))),WITHIN(20,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. On the final winning move require ((surviving piece count for you, type KNIGHT) exceeds (surviving piece count for your opponent, type KNIGHT)). By global ply 20 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals ROOK))) at least once.",
+      "wordings": [
+        "Take an enemy rook within twenty plies and win with more knights than the opponent.",
+        "Capture a rook by the twentieth individual move, counting both players. At victory, your surviving knights must outnumber theirs.",
+        "You need a rook taken by you among the opening twenty moves on the combined count, plus a lead in knights in the final winning position."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "64 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 17,
+      "target_id": "CP-f84953fbba08c3cf",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),CHECK(T),EQ(RANK(TO(T)),4)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((type of (moving piece of this move)) equals QUEEN) and (this move gives check) and ((rank of (destination of this move)) equals 4))).",
+      "wordings": [
+        "Give check on a queen move that lands on rank four.",
+        "Find a turn where you move a queen onto the fourth rank and put the opposing king in check with the same move.",
+        "One of your checks must be played with a queen whose destination is on rank four."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 18,
+      "target_id": "CP-fb67f84e6f85a9f8",
+      "grammar": "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),AND(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),EXISTS(m,MANS(SELF,BISHOP),DEFENDED(m))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. By global ply 20 inclusive require (((actor of this move) equals you) and (((this move captures) and ((captured piece type of this move) equals ROOK)) and (some m among (surviving pieces of you, type BISHOP) satisfies (m is defended)))) at least once.",
+      "wordings": [
+        "By ply twenty, take a rook on a move that leaves one of your bishops defended.",
+        "Within the first twenty individual moves, counting both sides, capture an enemy rook and have a guarded bishop immediately afterward.",
+        "Before move twenty-one on the combined count, you need a rook taken by you and a protected friendly bishop on the resulting board."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "75 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 18,
+      "target_id": "CP-fc7c9c0ac2c1b952",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,PAWN),0),FORALL(n,MANS(OPP,PAWN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals you) and (((surviving piece count for you, type ROOK) exceeds 0) and (every m among (surviving pieces of you, type ROOK) satisfies (((surviving piece count for your opponent, type PAWN) exceeds 0) and (every n among (surviving pieces of your opponent, type PAWN) satisfies ((square color of (square of m)) equals (square color of (square of n))), including when the collection is empty)), including when the collection is empty))). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals ROOK))).",
+      "wordings": [
+        "Finish one turn with all your rooks and all enemy pawns on the same square color, with at least one of each present. Also take an enemy rook sometime.",
+        "Capture a rook before you win. On a turn that may be the same or different, end with your rooks and their pawns all on light or all on dark, with neither group empty.",
+        "You need a rook among your captures and a position just after you move where every friendly rook matches the square color of every opposing pawn, with both groups still represented."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 18,
+      "target_id": "CP-fcca0a5a1e1d3a1d",
+      "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),EN_PASSANT(PREVIOUS_TURN(T,OPP))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Require at least one ply satisfying (((actor of this move) equals your opponent) and ((((last move by your opponent before this move) exists) and ((last move by your opponent before this move) captures en passant)) and ((this move captures) and ((captured piece type of this move) equals PAWN)))).",
+      "wordings": [
+        "At least once, the opponent must take a pawn of yours on their next turn after capturing en passant.",
+        "Look for two successive turns of the other player's own: en passant first, followed by a capture of one of your pawns.",
+        "You need an enemy capture of your pawn that follows an en passant capture immediately in their own move record."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    },
+    {
+      "batch_number": 18,
+      "target_id": "CP-fe42d5cf796b7ffe",
+      "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),KNIGHT),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Within 4 plies after each trigger (((actor of this move) equals your opponent) and (((type of (moving piece of this move)) equals KNIGHT) and (this move gives check))), require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) on a later ply.",
+      "wordings": [
+        "Whenever the opponent gives check on a knight move, take an enemy bishop within the next four plies.",
+        "After any check played with an opposing knight, you have through the fourth subsequent individual move by either side to capture a bishop.",
+        "Each enemy knight move that checks you starts a deadline. Take a bishop on one of the following four individual moves, counting both sides and starting after the check."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": [
+        "65 cross-batch masked near-match pairs."
+      ]
+    },
+    {
+      "batch_number": 18,
+      "target_id": "CP-fe668afaa022b449",
+      "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),WITHIN(10,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),AT_END(GT(COUNT_MANS(SELF,KNIGHT),COUNT_MANS(OPP,KNIGHT))))",
+      "controlled_description": "Win. Evaluate board predicates after the referenced move. Forbid every ply satisfying (((actor of this move) equals you) and (this move castles)). Require at least one ply satisfying (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals KNIGHT))). By global ply 10 inclusive require (((actor of this move) equals you) and ((this move captures) and ((captured piece type of this move) equals BISHOP))) at least once. On the final winning move require ((surviving piece count for you, type KNIGHT) exceeds (surviving piece count for your opponent, type KNIGHT)).",
+      "wordings": [
+        "Never castle. Take a bishop within ten plies, capture a knight sometime, and win with more knights than the opponent.",
+        "Capture an enemy bishop by the tenth individual move, counting both sides, and take a knight before victory. Never castle and finish with more surviving knights than the other side.",
+        "Win without castling and with a lead in knights. Along the way you need a knight among your captures and a bishop taken in the opening ten moves on the combined count."
+      ],
+      "contrast_family": null,
+      "contrast_memberships": [],
+      "provisional_split": "train",
+      "review_flags": []
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "workflow": {
+    "composition": "Directly compose wordings from frozen batches when requested, following batch 007.",
+    "validation": "Review the wording against the grammar and run the non-mutating realization importer before finalizing.",
+    "finalized_response_pattern": "realizations/batch-NNN-response-v2.json",
+    "historical_exports": "refinement-exports/ contains preliminary handoff material. Use finalized_response_path entries to select completed responses."
+  },
+  "population_review": {
+    "audit_path": "realizations/population-audit.json",
+    "human_review_sample_path": "realizations/human-review-sample.json",
+    "status": "published_machine_reviewed",
+    "publication_path": "realizations/publication.json",
+    "post_audit_encoding_repairs": 35
+  },
+  "deferred_cleanup": {
+    "status": "executed_with_one_retained_checkpoint",
+    "removed_files": 53,
+    "retained_checkpoint": "realizations/batch-014-group-03.partial.json",
+    "retention_reason": "The checkpoint contains the pre-audit wording of a corrected cross-batch duplicate.",
+    "run_after": "All 18 batches have a validated finalized_response_path and the population audit and review sample are saved.",
+    "candidates": [
+      {
+        "pattern": "refinement-exports/batch-*-refinement.json",
+        "condition": "Delete only exports whose corresponding batch is finalized and whose frozen source remains available."
+      },
+      {
+        "pattern": "refinement-exports/refinement-manifest.json",
+        "condition": "Delete after the preliminary refinement exports have been retired."
+      },
+      {
+        "pattern": "realizations/batch-*-group-*.partial.json",
+        "condition": "Delete only checkpoints whose target entries match the corresponding finalized response and which no active batch references."
+      },
+      {
+        "pattern": "realizations/batch-004-returned-80.json",
+        "condition": "Delete after confirming every entry is preserved in the finalized batch 004 response."
+      }
+    ],
+    "retain": [
+      "Frozen batch inputs",
+      "Finalized responses and completion manifest",
+      "Original batch 001 pilot and its validation evidence",
+      "Population audit and human review sample"
+    ]
+  },
+  "batches": [
+    {
+      "batch_number": 1,
+      "batch_id": "4809ebfe448c9aaeba61b690208b68a50f0cea342dca35d54c0fd32777aba065",
+      "expected_target_count": 98,
+      "completed_target_count": 98,
+      "generated_wording_count": 294,
+      "accepted_wording_count": 294,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 10,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-001-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 92,
+        "compositional_validation": 6
+      }
+    },
+    {
+      "batch_number": 2,
+      "batch_id": "c90e419bc30fcf2cdc19a1e04f0a11f5fe9f55875864e473300f0ea94b12c959",
+      "expected_target_count": 99,
+      "completed_target_count": 99,
+      "generated_wording_count": 297,
+      "accepted_wording_count": 297,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 12,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-002-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 99
+      }
+    },
+    {
+      "batch_number": 3,
+      "batch_id": "5e95016caf89a702bf4771e930f14b7955164b7f49e8446361d98e86a52765b5",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 5,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-003-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 92,
+        "familiar_validation": 4,
+        "compositional_validation": 4
+      }
+    },
+    {
+      "batch_number": 4,
+      "batch_id": "78a5f481d93420e3bcb4c8938bbefa04fce6e068d64ac4b062ea011fbdc16279",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 5,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-004-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 73,
+        "familiar_validation": 8,
+        "compositional_validation": 19
+      }
+    },
+    {
+      "batch_number": 5,
+      "batch_id": "5fd5f49d47fed023b4d80dcb38f01fbf583063631a10c495c0e49c52a9a168e7",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 46,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-005-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 74,
+        "compositional_validation": 13,
+        "familiar_validation": 13
+      }
+    },
+    {
+      "batch_number": 6,
+      "batch_id": "27734e1dbf03128c478c0860b8f50be9b01dac9e862a1d1375956bfa14440aa4",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 19,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-006-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "familiar_validation": 7,
+        "compositional_validation": 13,
+        "train": 80
+      }
+    },
+    {
+      "batch_number": 7,
+      "batch_id": "5edc706d5fb77b74d15fcb82ddfe9a1a573331cd0543b2b84c04248a5c01faca",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 2,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-007-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 77,
+        "familiar_validation": 10,
+        "compositional_validation": 13
+      }
+    },
+    {
+      "batch_number": 8,
+      "batch_id": "8893f0a1e8b93e6ba5687b0c1687587ee10d7151e663c143ccd15e45dcfee2f4",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 6,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-008-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 79,
+        "compositional_validation": 15,
+        "familiar_validation": 6
+      }
+    },
+    {
+      "batch_number": 9,
+      "batch_id": "c73ade1dbe2c66a12aa112aca95ac7b5db45da578168246f354d593b6b99d32d",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 5,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-009-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 82,
+        "familiar_validation": 8,
+        "compositional_validation": 10
+      }
+    },
+    {
+      "batch_number": 10,
+      "batch_id": "209fdd188405dc082500ff54c2099a63a00be60bbf111fa5b25a736ad6f65b1b",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 2,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-010-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 75,
+        "compositional_validation": 13,
+        "familiar_validation": 12
+      }
+    },
+    {
+      "batch_number": 11,
+      "batch_id": "8f4793759b677713ad8399e9dd3d4ccb5d270fff7beb76a4a64a526d8f24f261",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 5,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-011-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 82,
+        "compositional_validation": 8,
+        "familiar_validation": 10
+      }
+    },
+    {
+      "batch_number": 12,
+      "batch_id": "d6f089b8ec4e380e35147dda47bd2cc2da62b75da42cbfdfb2c769c243bfae4e",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 0,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-012-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 76,
+        "compositional_validation": 14,
+        "familiar_validation": 10
+      }
+    },
+    {
+      "batch_number": 13,
+      "batch_id": "78a10cd18905303b05b78d4e5f458149ab510fec2a26214bd5ae4527a4333f2d",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 15,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-013-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 94,
+        "familiar_validation": 6
+      }
+    },
+    {
+      "batch_number": 14,
+      "batch_id": "48d9c07c721906ef3626474e7c8fa8a7f63eae8fb9d14cac58418d5031468e59",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 19,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-014-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 93,
+        "familiar_validation": 7
+      }
+    },
+    {
+      "batch_number": 15,
+      "batch_id": "4da7792374f9f5fc728b85a08f24f61bcb8aa69b180affecdd9cc9632c1d8ee1",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 19,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-015-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 97,
+        "familiar_validation": 3
+      }
+    },
+    {
+      "batch_number": 16,
+      "batch_id": "e733cc31bcd58f9713c0c5a99aa1ba99f3251c478179af7c2dd0ad4482e7909a",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 16,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-016-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 90,
+        "familiar_validation": 10
+      }
+    },
+    {
+      "batch_number": 17,
+      "batch_id": "56d9172e604f0736f8996db1e20b39180a4c6a8561ae1e1701977e9b65047a7c",
+      "expected_target_count": 100,
+      "completed_target_count": 100,
+      "generated_wording_count": 300,
+      "accepted_wording_count": 300,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 16,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-017-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "familiar_validation": 11,
+        "train": 89
+      }
+    },
+    {
+      "batch_number": 18,
+      "batch_id": "57a265211a4d9bab1a59cd9a18175cd3c14bec95cf493c109db1283a4bd0f504",
+      "expected_target_count": 50,
+      "completed_target_count": 50,
+      "generated_wording_count": 150,
+      "accepted_wording_count": 150,
+      "rejected_wording_count": 0,
+      "advisory_near_duplicate_count": 7,
+      "unresolved_semantic_concerns": [],
+      "finalized_response_path": "artifacts/synthesis/compositional/final-v2/realizations/batch-018-response-v2.json",
+      "completion_status": "complete",
+      "targets_by_provisional_split": {
+        "train": 44,
+        "familiar_validation": 6
+      }
+    }
+  ]
+}

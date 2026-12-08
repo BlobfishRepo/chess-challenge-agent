@@ -17,12 +17,18 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--epochs", nargs="+", type=int, default=[5, 10])
     args = parser.parse_args()
-    config = read_json(args.run / "configuration.json")["dataset_composition"]
-    composition, splits = compose_registry_datasets(Path("data/registry"), ["DS000009", "DS000010"],
-                                                     ["DS000009", "DS000010", "core-nlp"])
+    run_config = read_json(args.run / "configuration.json")
+    config = run_config["dataset_composition"]
+    train_ids = [source["dataset_id"] for source in config["training_sources"]]
+    validation_ids = [source["dataset_id"] for source in config["validation_sources"]]
+    composition, splits = compose_registry_datasets(
+        Path(config.get("registry_path", "data/registry")), train_ids, validation_ids)
     for key in ("combined_train_sha256", "combined_validation_sha256", "validation_membership"):
         if composition[key] != config[key]:
             raise ValueError(f"Pilot dataset mismatch: {key}")
+    membership = run_config.get("validation_generation_membership", config["validation_membership"])
+    generation_ids = {example_id for ids in membership.values() for example_id in ids}
+    validation_rows = [row for row in splits["validation"] if row["example_id"] in generation_ids]
     for epoch in args.epochs:
         output = args.run / f"constrained-{epoch:03d}.json"
         if output.exists():
@@ -49,11 +55,12 @@ def main():
             constraint.recognizer.validate_complete(prefix)
         print(f"Epoch {epoch}: verified {len(targets)} distinct reference targets", flush=True)
         torch.cuda.reset_peak_memory_stats()
-        report = evaluate_examples(splits["validation"], translator, progress=lambda i, _: (
-            print(f"Epoch {epoch}: example {i}/241", flush=True) if i % 25 == 1 else None))
+        report = evaluate_examples(validation_rows, translator, progress=lambda i, _: (
+            print(f"Epoch {epoch}: example {i}/{len(validation_rows)}", flush=True)
+            if i % 25 == 1 else None))
         details = {row["example_id"]: row for row in report["details"]}
         populations = {}
-        for name, ids in {**config["validation_membership"], "combined": list(details)}.items():
+        for name, ids in {**membership, "combined": list(details)}.items():
             rows = [details[item] for item in ids]
             raw = [translator.generations[row["text"]] for row in rows]
             latencies = [item["latency_seconds"] for item in raw]
@@ -73,7 +80,8 @@ def main():
                 "constraint_failures": sum(item.get("constraint_failure", False) for item in raw),
                 "mean_tokens": mean(item["generated_tokens"] for item in raw),
                 "latency_seconds": {"mean": mean(latencies), "median": median(latencies),
-                                    "p95": quantiles(latencies, n=100, method="inclusive")[94]}}
+                                    "p95": (quantiles(latencies, n=100, method="inclusive")[94]
+                                            if len(latencies) > 1 else latencies[0])}}
         write_json(output, {"epoch": epoch, "populations": populations, "validation_report": report,
                            "raw_generations": translator.generations,
                            "peak_allocated_bytes": torch.cuda.max_memory_allocated(),

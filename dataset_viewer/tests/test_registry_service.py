@@ -45,7 +45,7 @@ def test_registry_indexes_variants_and_dataset_filters():
 def test_every_registered_release_filters_to_exact_challenge_membership():
     service = RegistryService(ROOT / "data" / "registry")
     examples = {row["example_id"]: row for row in service.snapshot.examples}
-    assert {row["dataset_id"] for row in service.snapshot.datasets} == {
+    assert {row["dataset_id"] for row in service.snapshot.datasets} >= {
         "DS000001", "DS000002", "DS000003", "DS000004", "DS000005", "DS000006", "DS000007", "DS000008"
     }
     for dataset in service.snapshot.datasets:

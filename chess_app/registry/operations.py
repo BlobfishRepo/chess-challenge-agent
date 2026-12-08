@@ -59,8 +59,11 @@ def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
                    notes: str = "",
                    supersedes_annotation_id: str | None = None,
                    annotator: str | None = None, source_reference: dict[str, Any] | None = None,
-                   import_batch: str | None = None, persist: bool = True) -> dict:
+                   import_batch: str | None = None, persist: bool = True,
+                   defer_snapshot_validation: bool = False) -> dict:
     """Create one annotation and its training-example link as a single operation."""
+    if persist and defer_snapshot_validation:
+        raise ValueError("Persisted annotations require immediate snapshot validation")
     challenges = {row["challenge_id"]: row for row in snapshot.challenges}
     if challenge_id not in challenges:
         raise ValueError(f"Unknown challenge: {challenge_id}")
@@ -121,8 +124,8 @@ def add_annotation(snapshot: RegistrySnapshot, paths: RegistryPaths, challenge_i
         prior["annotation_state"] = "superseded"
     snapshot.annotations.append(record)
     snapshot.examples.append(example)
-    integrity = validate_registry(snapshot)
-    if not integrity["valid"]:
+    integrity = None if defer_snapshot_validation else validate_registry(snapshot)
+    if integrity is not None and not integrity["valid"]:
         snapshot.annotations.pop(); snapshot.examples.pop()
         if prior is not None and prior_state_marker is not None:
             existed, value = prior_state_marker
