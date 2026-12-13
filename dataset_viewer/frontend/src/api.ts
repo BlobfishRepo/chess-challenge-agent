@@ -1,7 +1,7 @@
 import type { BatchJob, ChallengeRow, Checkpoint, Dataset, DatasetDraft, Detail, DraftPreview, InferenceResult, RuntimeCapabilities } from './types';
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`/dataset-api${path}`, options);
+  const response = await fetch(`${import.meta.env.VITE_DATASET_API_PREFIX ?? ''}${path}`, options);
   if (!response.ok) { let message = `${response.status} ${response.statusText}`; try { message = (await response.json()).detail ?? message; } catch {} throw new Error(message); }
   return response.json() as Promise<T>;
 }

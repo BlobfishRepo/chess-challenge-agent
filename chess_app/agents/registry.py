@@ -121,3 +121,64 @@ agent_registry.register(AgentDefinition(
     ),
     factory=_mcts_factory,
 ))
+
+
+def _rollout_factory(parameters: dict[str, Any], seed: int | None) -> MoveSelector:
+    from chess_app.mcts_training.rollout_opponent import rollout_opponent
+
+    simulations, plies = int(parameters.get("simulations", 32)), int(parameters.get("plies", 8))
+    if not (1 <= simulations <= 100000 and 1 <= plies <= 256):
+        raise ValueError("Rollout MCTS requires 1–100000 simulations and 1–256 rollout plies")
+    return rollout_opponent({"simulations": simulations, "plies": plies}, seed)
+
+
+agent_registry.register(AgentDefinition(
+    type="rollout-mcts", label="Rollout MCTS", description="Uniform priors with sampled continuations.",
+    parameters=(AgentParameter("simulations", "integer"), AgentParameter("plies", "integer")),
+    factory=_rollout_factory,
+))
+
+
+def _stockfish_factory(parameters: dict[str, Any], seed: int | None, *, stochastic=False) -> MoveSelector:
+    import chess.engine
+    from chess_app.mcts_training.core_stockfish_eval import StockfishOpponent
+
+    executable = os.environ.get("CHESS_STOCKFISH")
+    if not executable:
+        raise ValueError("Set CHESS_STOCKFISH to an ordinary Stockfish executable")
+    skill = int(parameters.get("skill", 10))
+    nodes = int(parameters.get("nodes", 10000))
+    probability = float(parameters.get("probability", .75)) if stochastic else 1.
+    if not (0 <= skill <= 20 and 1 <= nodes <= 1000000 and 0 <= probability <= 1):
+        raise ValueError("Stockfish requires skill 0–20, 1–1000000 nodes and probability 0–1")
+    engine = chess.engine.SimpleEngine.popen_uci(executable, timeout=15)
+    try:
+        options = {"Skill Level": skill}
+        if parameters.get("elo") is not None:
+            options = {"UCI_LimitStrength": True, "UCI_Elo": int(parameters["elo"])}
+        engine.configure(options)
+    except BaseException:
+        engine.close()
+        raise
+
+    class StockfishAgent(StockfishOpponent):
+        def close(self):
+            engine.quit()
+
+    return StockfishAgent(engine, nodes, probability, seed)
+
+
+if os.environ.get("CHESS_STOCKFISH"):
+    engine_parameters = (AgentParameter("skill", "integer"), AgentParameter("nodes", "integer"),
+                         AgentParameter("elo", "integer"))
+    agent_registry.register(AgentDefinition(
+        type="stockfish", label="Stockfish", description="Ordinary UCI Stockfish with a bounded search.",
+        parameters=engine_parameters,
+        factory=_stockfish_factory,
+    ))
+    agent_registry.register(AgentDefinition(
+        type="stochastic-stockfish", label="Stochastic Stockfish",
+        description="Mixes engine-selected moves with random compliant moves.",
+        parameters=engine_parameters + (AgentParameter("probability", "number"),),
+        factory=lambda parameters, seed: _stockfish_factory(parameters, seed, stochastic=True),
+    ))

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import logging
 import threading
 from contextlib import AsyncExitStack, asynccontextmanager
 from concurrent.futures import ThreadPoolExecutor
@@ -11,15 +13,17 @@ from typing import Any, Literal
 from uuid import uuid4
 
 import chess
+import chess.engine
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from chess_app.agents import agent_registry
 from chess_app.core import ChessGame
-from chess_app.grammar import ParseError, ValidationError
+from chess_app.grammar import ParseError, ValidationError, parse_challenge, expression_text
 from chess_app.orchestration.runner import run_match
 from chess_app.web.persistence import BatchStore
+from chess_app.web.analysis import AnalysisJobs, continuation, position
 
 
 class AgentConfig(BaseModel):
@@ -29,12 +33,17 @@ class AgentConfig(BaseModel):
 
 class BatchRequest(BaseModel):
     challenge: str
-    challenged_color: Literal["white", "black"]
+    challenged_color: Literal["white", "black", "both", "neither"]
     white_agent: AgentConfig
     black_agent: AgentConfig
     game_count: int = Field(default=8, ge=1, le=100)
     seed: int | None = None
     max_plies: int = Field(default=500, ge=1, le=5000)
+    alternate_colors: bool = False
+    natural_language: str | None = Field(default=None, max_length=10000)
+    challenge_id: str | None = Field(default=None, pattern=r"^CH\d{6}(?:-\d{4})?$")
+    original_prediction: str | None = Field(default=None, max_length=10000)
+    parser_checkpoint: str | None = Field(default=None, max_length=200)
 
 
 class AnalysisMoveRequest(BaseModel):
@@ -46,6 +55,13 @@ class EvaluationRequest(BaseModel):
     fen: str
     challenge: str = ""
     challenged_color: Literal["white", "black"] | None = None
+
+
+class ContinuationRequest(BaseModel):
+    game_id: str
+    ply: int = Field(ge=0)
+    moves: list[str] = Field(default_factory=list, max_length=256)
+    agent: AgentConfig | None = None
 
 
 def _now() -> str:
@@ -62,28 +78,59 @@ class BatchManager:
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="chess-batches")
         self.lock = threading.RLock()
         self.cancelled: set[str] = set()
+        self.active: set[str] = set()
+        self.live: dict[str, dict[str, Any]] = {}
+
+    def visible(self, batch: dict[str, Any]) -> dict[str, Any]:
+        with self.lock:
+            if batch["id"] in self.live:
+                batch = {**batch, "live_game": self.live[batch["id"]]}
+            if batch["status"] in {"queued", "running", "cancelling"} and batch["id"] not in self.active:
+                return {**batch, "status": "interrupted"}
+        return batch
 
     def create(self, request: BatchRequest) -> dict[str, Any]:
         config = request.model_dump()
         challenged_key = f"{request.challenged_color}_agent"
         for key in ("white_agent", "black_agent"):
-            if config[key]["type"] == "ppo" and key != challenged_key:
+            if config[key]["type"] == "ppo" and key != challenged_key and request.challenged_color != "both":
                 raise ValueError("Reward-machine PPO can only be assigned to the challenged color")
-        ChessGame(request.challenge, _color(request.challenged_color))
+        ChessGame(request.challenge, chess.WHITE)
         for key in ("white_agent", "black_agent"):
-            agent_registry.create(config[key], seed=request.seed)
+            agent = agent_registry.create(config[key], seed=request.seed)
+            close = getattr(agent, "close", None)
+            if callable(close):
+                close()
         batch = {
             "id": str(uuid4()), "created_at": _now(), "updated_at": _now(),
             "status": "queued", "completed_games": 0, "games": [],
             **config,
         }
-        self.store.save(batch)
-        self.executor.submit(self._run, batch["id"])
+        with self.lock:
+            self.store.save(batch)
+            self.active.add(batch["id"])
+        future = self.executor.submit(self._run, batch["id"])
+        def forget(completed):
+            with self.lock:
+                self.active.discard(batch["id"])
+                self.cancelled.discard(batch["id"])
+                self.live.pop(batch["id"], None)
+                if error := completed.exception():
+                    logging.getLogger(__name__).error("Batch worker failed", exc_info=error)
+                    failed = self.store.load(batch["id"])
+                    failed.update(status="error", error=str(error), updated_at=_now())
+                    self.store.save(failed)
+        future.add_done_callback(forget)
         return batch
 
     def _run(self, batch_id: str) -> None:
         with self.lock:
             batch = self.store.load(batch_id)
+            if batch_id in self.cancelled:
+                batch["status"] = "cancelled"
+                batch["updated_at"] = _now()
+                self.store.save(batch)
+                return
             batch["status"] = "running"
             batch["updated_at"] = _now()
             self.store.save(batch)
@@ -95,19 +142,47 @@ class BatchManager:
                     self.store.save(batch)
                     return
             game_seed = None if batch["seed"] is None else batch["seed"] + index * 2
+            assignment = batch["challenged_color"]
+            swapped = batch.get("alternate_colors", False) and index % 2 == 1
+            if swapped:
+                assignment = {"white": "black", "black": "white"}.get(assignment, assignment)
+            white, black = batch["white_agent"], batch["black_agent"]
+            if swapped:
+                white, black = black, white
+
+            def publish(record):
+                # Match records append immutable entries, so copy the changing lists only.
+                snapshot = {**record, "colors_swapped": swapped}
+                for field in ("moves", "challenge_progress_by_ply", "black_challenge_progress_by_ply"):
+                    if snapshot[field] is not None:
+                        snapshot[field] = list(snapshot[field])
+                with self.lock:
+                    self.live[batch_id] = snapshot
+
+            def stopped():
+                with self.lock:
+                    return batch_id in self.cancelled
+
             game = run_match(
-                challenge=batch["challenge"], challenged_color=_color(batch["challenged_color"]),
-                white_config=batch["white_agent"], black_config=batch["black_agent"],
+                challenge=batch["challenge"],
+                challenged_color=None if assignment == "neither" else _color(assignment),
+                both_constrained=assignment == "both",
+                white_config=white, black_config=black,
                 seed=game_seed, max_plies=batch["max_plies"], batch_id=batch_id,
+                on_progress=publish, should_stop=stopped,
             )
             with self.lock:
+                self.live.pop(batch_id, None)
+                game["colors_swapped"] = swapped
                 batch["games"].append(game)
-                batch["completed_games"] = len(batch["games"])
+                batch["completed_games"] = sum(item["status"] != "cancelled" for item in batch["games"])
                 batch["aggregate_results"] = self._aggregate(batch["games"])
+                if batch_id in self.cancelled:
+                    batch["status"] = "cancelling"
                 batch["updated_at"] = _now()
                 self.store.save(batch)
         with self.lock:
-            batch["status"] = "complete"
+            batch["status"] = "cancelled" if batch_id in self.cancelled else "complete"
             batch["updated_at"] = _now()
             self.store.save(batch)
 
@@ -118,23 +193,27 @@ class BatchManager:
             if game["winner"] == "white": result["white_wins"] += 1
             elif game["winner"] == "black": result["black_wins"] += 1
             elif game["result"] == "1/2-1/2": result["draws"] += 1
-            if game["termination_reason"] == "challenge_violation": result["violations"] += 1
+            if game["termination_reason"] in {"challenge_violation", "no_compliant_moves"}: result["violations"] += 1
             if game["status"] in {"incomplete", "error"}: result["incomplete_or_errors"] += 1
         return result
 
     def cancel(self, batch_id: str) -> dict[str, Any]:
-        batch = self.store.load(batch_id)
-        if batch["status"] in {"queued", "running"}:
-            self.cancelled.add(batch_id)
-            batch["status"] = "cancelling"
-            batch["updated_at"] = _now()
-            self.store.save(batch)
-        return batch
+        with self.lock:
+            batch = self.store.load(batch_id)
+            if batch_id not in self.active:
+                return self.visible(batch)
+            if batch["status"] in {"queued", "running"}:
+                self.cancelled.add(batch_id)
+                batch["status"] = "cancelling"
+                batch["updated_at"] = _now()
+                self.store.save(batch)
+            return self.visible(batch)
 
 
 def create_app(*, storage_path: Path | None = None) -> FastAPI:
     store = BatchStore(storage_path or Path("generated_games") / "batches")
     manager = BatchManager(store)
+    analysis_jobs = AnalysisJobs()
     dataset_app = None
     try:
         from dataset_viewer.backend.api import create_app as create_dataset_app
@@ -162,11 +241,13 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
     def chess_checkpoints() -> list[dict[str, Any]]:
         from chess_app.agents.mcts_agent import default_nnue_path
 
-        checkpoint = Path("artifacts/mcts/final-agent/final-agent.pt").resolve()
+        root = Path(__file__).resolve().parents[2]
+        catalog = json.loads((root / "checkpoints/chess/catalog.json").read_text(encoding="utf-8"))
+        checkpoint = (root / catalog["checkpoint"]).resolve()
         nnue = default_nnue_path()
         if not checkpoint.is_file():
             return []
-        return [{"id": "final-core-20261207", "name": "Final Core agent",
+        return [{"id": catalog["id"], "name": catalog["name"],
                  "path": str(checkpoint), "nnue": str(nnue), "available": nnue.is_file(),
                  "blocker": None if nnue.is_file() else
                     "Frozen Stockfish 18 NNUE helper with frozen_eval is not installed."}]
@@ -174,8 +255,15 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
     @app.post("/api/challenges/validate")
     def validate_challenge(payload: dict[str, Any]) -> dict[str, Any]:
         try:
-            game = ChessGame(str(payload.get("challenge", "")), chess.WHITE)
-            return {"valid": True, "rule_count": len(game.rules)}
+            text = str(payload.get("challenge", ""))
+            game = ChessGame(text, chess.WHITE)
+            def node(item):
+                if hasattr(item, "args"):
+                    return {"text": getattr(item, "kind", None) or item.name,
+                            "children": [node(child) for child in item.args]}
+                return {"text": expression_text(item)}
+            return {"valid": True, "rule_count": len(game.rules),
+                    "rules": [node(rule) for rule in parse_challenge(text).rules]}
         except (ParseError, ValidationError, ValueError) as exc:
             return {"valid": False, "error": str(exc)}
 
@@ -183,26 +271,32 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
     def create_batch(request: BatchRequest) -> dict[str, Any]:
         try:
             return manager.create(request)
-        except (ParseError, ValidationError, ValueError) as exc:
+        except (ParseError, ValidationError, ValueError, OSError, chess.engine.EngineError) as exc:
             raise HTTPException(422, str(exc)) from exc
 
     @app.get("/api/batches")
     def list_batches() -> list[dict[str, Any]]:
-        return store.list()
+        with manager.lock:
+            return [manager.visible(batch) for batch in store.list()]
 
     @app.get("/api/batches/{batch_id}")
     def get_batch(batch_id: str) -> dict[str, Any]:
         try:
-            return store.load(batch_id)
+            with manager.lock:
+                return manager.visible(store.load(batch_id))
         except (FileNotFoundError, ValueError) as exc:
             raise HTTPException(404, "batch not found") from exc
 
     @app.get("/api/games/{game_id}")
     def get_game(game_id: str) -> dict[str, Any]:
-        for batch in store.list():
-            for game in batch.get("games", []):
-                if game.get("id") == game_id:
-                    return game
+        with manager.lock:
+            for batch in store.list():
+                live = manager.visible(batch).get("live_game")
+                if live and live["id"] == game_id:
+                    return live
+                for game in batch.get("games", []):
+                    if game.get("id") == game_id:
+                        return game
         raise HTTPException(404, "game not found")
 
     @app.post("/api/batches/{batch_id}/cancel")
@@ -225,6 +319,53 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
                     "legal_moves": [item.uci() for item in board.legal_moves]}
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
+
+    @app.post("/api/analysis/position")
+    def analyze_position(request: ContinuationRequest):
+        try:
+            game, mirrored = continuation(get_game(request.game_id), request.ply, request.moves)
+            return position(game, mirrored, request.ply + len(request.moves))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post("/api/analysis/jobs", status_code=202)
+    def start_analysis(request: ContinuationRequest):
+        try:
+            if request.agent is None:
+                raise ValueError("Select an analysis agent")
+            game, mirrored = continuation(get_game(request.game_id), request.ply, request.moves)
+            return analysis_jobs.create(game, mirrored, request.agent.model_dump())
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post("/api/analysis/move-values")
+    def move_values(request: ContinuationRequest):
+        try:
+            game, _ = continuation(get_game(request.game_id), request.ply, request.moves)
+            turn = "white" if game.board.turn else "black"
+            if game.is_over:
+                return {"turn": turn, "moves": []}
+            agent = agent_registry.create({"type": "mcts-checkpoint", "parameters": {}})
+            try:
+                return {"turn": turn, "moves": agent.estimate_moves(game)}
+            finally:
+                agent.close()
+        except (ValueError, OSError, RuntimeError, ImportError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get("/api/analysis/jobs/{job_id}")
+    def analysis_status(job_id: str):
+        try:
+            return analysis_jobs.get(job_id)
+        except KeyError as exc:
+            raise HTTPException(404, "Analysis job not found") from exc
+
+    @app.post("/api/analysis/jobs/{job_id}/cancel")
+    def cancel_analysis(job_id: str):
+        try:
+            return analysis_jobs.cancel(job_id)
+        except KeyError as exc:
+            raise HTTPException(404, "Analysis job not found") from exc
 
     @app.post("/api/evaluations")
     def evaluate(_: EvaluationRequest) -> dict[str, Any]:

@@ -93,6 +93,8 @@ class CausalTranslator:
         if config.get("model_family") != "causal-lora" or config.get("prompt_template") != CAUSAL_SYSTEM_PROMPT:
             raise ValueError("Incompatible causal checkpoint")
         base = config.get("base_model_snapshot") or config["model_name"]
+        if Path(base).is_absolute() and not Path(base).is_dir():
+            base = config["model_name"]
         self.tokenizer = tokenizer_class.from_pretrained(str(checkpoint), local_files_only=True)
         dtype = torch.bfloat16 if config.get("precision") == "bf16" and str(device).startswith("cuda") else torch.float32
         base_model = model_class.from_pretrained(base, local_files_only=True, dtype=dtype)

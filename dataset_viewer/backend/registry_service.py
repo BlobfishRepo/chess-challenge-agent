@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from difflib import SequenceMatcher
 from pathlib import Path
 import re
 from typing import Any, Iterable
@@ -12,6 +13,33 @@ from chess_app.registry.drafts import eligible_examples
 
 
 _NUMERIC_QUERY = re.compile(r"^(?:CH)?0*(\d{1,6})(?:-0*(\d{1,4}))?$", re.IGNORECASE)
+_ID_QUERY = re.compile(r"(?:ch)?[0-9]*(?:-[0-9]*)?", re.IGNORECASE)
+_WORD = re.compile(r"[^\W_]+")
+_COMMON = frozenset("a an the to of in on and or is are you your do must with".split())
+
+
+def _word_similarity(query: str, word: str) -> float:
+    if query == word:
+        return 1.
+    if len(query) >= 2 and word.startswith(query):
+        return .86
+    if len(query) >= 3 and query in word:
+        return .78
+    if min(len(query), len(word)) < 4 or abs(len(query) - len(word)) > 3:
+        return 0.
+    ratio = SequenceMatcher(None, query, word).ratio()
+    return .8 * ratio if ratio >= .75 else 0.
+
+
+def _text_relevance(phrase: str, keywords: list[str], text: str, words: set[str]) -> float:
+    if phrase == text:
+        return 4.
+    if phrase in text:
+        return 3.
+    matches = [max((_word_similarity(query, word) for word in words), default=0.)
+               for query in keywords]
+    coverage = sum(matches) / len(matches)
+    return coverage * 2 if coverage >= .4 and any(matches) else 0.
 
 
 def active_annotations(annotations: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -93,6 +121,83 @@ class RegistryService:
                 example = examples.get(member.get("example_id"))
                 if example:
                     self.memberships_by_challenge[example["challenge_id"]].append(membership)
+        self._gameplay_catalog = self._build_gameplay_catalog(examples)
+
+    def _build_gameplay_catalog(self, examples: dict[str, dict]):
+        # Exclude entire test families, even when a sibling or the same challenge
+        # appears in another release's training split.
+        protected_roots = set()
+        for dataset in self.snapshot.datasets:
+            for member in dataset.get("examples", []):
+                if member.get("split") == "test":
+                    example = examples.get(member.get("example_id"), {})
+                    cid = example.get("challenge_id") or member.get("challenge_id")
+                    if cid:
+                        protected_roots.add(challenge_id_parts(cid)[0])
+        catalog = []
+        for cid, record in self.challenges.items():
+            if record["root_id"] in protected_roots:
+                continue
+            text = (record.get("challenge_text") or "").strip()
+            if not text:
+                continue
+            primary_ids = {item["text_variant_id"] for item in self.variants[cid]
+                           if item.get("variant_type") == "canonical" and item.get("text", "").strip() == text}
+            annotations = active_annotations(row for row in self.annotations_by_challenge[cid]
+                                             if row.get("text_variant_id") in primary_ids)
+            reference = None
+            for row in sorted(annotations, key=lambda item: (
+                    item.get("review_status") != "approved", item.get("annotation_id") or "")):
+                if row.get("status") != "translated" or not row.get("grammar"):
+                    continue
+                try:
+                    reference = challenge_text(validate_challenge(parse_challenge(row["grammar"])))
+                except (TypeError, ValueError):
+                    continue
+                break
+            words = _WORD.findall(text.casefold())
+            catalog.append(({"challenge_id": cid, "text": text,
+                             "has_valid_translation": reference is not None,
+                             "reference_grammar": reference},
+                            " ".join(words), set(words)))
+        return tuple(catalog)
+
+    def gameplay_challenges(self, query: str = "", *, offset: int = 0, limit: int = 30,
+                            grammar_only: bool = True) -> dict:
+        query = query.strip().casefold()
+        id_query = bool(query and _ID_QUERY.fullmatch(query))
+        normalized = normalize_challenge_search(query) if id_query else None
+        exact = "-".join(part for part in normalized if part).casefold() if normalized else None
+        tokens = _WORD.findall(query)
+        keywords = [token for token in tokens if token not in _COMMON] or tokens
+        phrase = " ".join(tokens)
+        ranked = []
+        for item, text, words in self._gameplay_catalog:
+            if grammar_only and not item["has_valid_translation"]:
+                continue
+            cid = item["challenge_id"].casefold()
+            supported = int(item["has_valid_translation"])
+            if not query:
+                rank = (0, 0, supported)
+            elif id_query and query not in {"-", "ch-"}:
+                fragment = query.removeprefix("ch")
+                if cid == exact or cid == query:
+                    rank = (3, 0, supported)
+                elif fragment in cid.removeprefix("ch") or (exact and cid.startswith(exact + "-")):
+                    rank = (2, int(cid.removeprefix("ch").startswith(fragment)), supported)
+                else:
+                    continue
+            elif keywords and (relevance := _text_relevance(phrase, keywords, text, words)):
+                rank = (1, relevance + .2 * supported, supported)
+            else:
+                continue
+            ranked.append((rank, text or item["text"].casefold(), item))
+        ranked.sort(key=lambda row: (*(-value for value in row[0]), row[2]["challenge_id"]))
+        unique = {}
+        for _, wording, item in ranked:
+            unique.setdefault(wording, item)
+        rows = list(unique.values())
+        return {"count": len(rows), "items": rows[offset:offset + limit]}
 
     def datasets(self) -> list[dict[str, Any]]:
         return [{"dataset_id": row["dataset_id"], "created_at": row.get("created_at"),

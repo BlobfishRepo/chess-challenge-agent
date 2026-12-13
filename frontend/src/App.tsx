@@ -1,42 +1,267 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { App as DatasetViewer } from '../../dataset_viewer/frontend/src/App';
+import viewer from '../../dataset_viewer/frontend/src/styles.css?raw';
+import enhancements from '../../dataset_viewer/frontend/src/viewer-improvements.css?raw';
+import responsive from '../../dataset_viewer/frontend/src/reward-responsive.css?raw';
 import { api } from './api';
+import { ChallengeEditor } from './ChallengeEditor';
+import { AgentSettings, agentConfig, agentDefaults as player } from './AgentSettings';
 import { GameViewer } from './GameViewer';
-import type { AgentDefinition, Batch, ChessCheckpoint, GameRecord, NLPCheckpoint } from './types';
+import { GameplayChallengeBrowser } from './GameplayChallengeBrowser';
+import type { AgentDefinition, Batch, ChessCheckpoint, NLPCheckpoint } from './types';
 
-const DEFAULT_CHALLENGE = 'CHALLENGE(FORBID(AND(EQ(ACTOR(T), SELF), CAPTURE(T))))';
+const tabs = ['Gameplay', 'Runs', 'Dataset & NLP'] as const;
+const viewerCSS = [viewer, enhancements, responsive].join('\n')
+  .replaceAll(':root', ':scope').replace(/\bbody\s*\{/g, ':scope{');
+const active = (status: string) => ['queued', 'running', 'cancelling'].includes(status);
 
-function GameplayApp() {
-  const [agents, setAgents] = useState<AgentDefinition[]>([]), [batches, setBatches] = useState<Batch[]>([]);
-  const [chessCps, setChessCps] = useState<ChessCheckpoint[]>([]), [nlpCps, setNlpCps] = useState<NLPCheckpoint[]>([]);
-  const [chessCp, setChessCp] = useState(''), [nlpCp, setNlpCp] = useState('');
-  const [natural, setNatural] = useState(''), [challenge, setChallenge] = useState(DEFAULT_CHALLENGE);
-  const [white, setWhite] = useState('random'), [black, setBlack] = useState('random');
-  const [color, setColor] = useState<'white'|'black'>('white'), [selected, setSelected] = useState<Batch|null>(null);
-  const [game, setGame] = useState<GameRecord|null>(null), [message, setMessage] = useState(''), [busy, setBusy] = useState(false);
+export default function App() {
+  const [tab, setTab] = useState<typeof tabs[number]>('Gameplay');
+  const [agents, setAgents] = useState<AgentDefinition[]>([]);
+  const [chess, setChess] = useState<ChessCheckpoint[]>([]);
+  const [parsers, setParsers] = useState<NLPCheckpoint[]>([]);
+  const [parser, setParser] = useState('');
+  const [players, setPlayers] = useState([player(true), player(false)]);
+  const [natural, setNatural] = useState('You may not capture any pieces.');
+  const [challengeId, setChallengeId] = useState<string | null>(null);
+  const [browserOpen, setBrowserOpen] = useState(false);
+  const [grammar, setGrammar] = useState('CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))');
+  const [prediction, setPrediction] = useState('');
+  const [referenceGrammar, setReferenceGrammar] = useState<{ id: string; grammar: string } | null>(null);
+  const [editorRevision, setEditorRevision] = useState(0);
+  const [translationSource, setTranslationSource] = useState<{ text: string; parser: string }>();
+  const [status, setStatus] = useState('');
+  const [operation, setOperation] = useState<'translating' | 'submitting' | null>(null);
+  const busy = operation !== null;
+  const [runs, setRuns] = useState<Batch[]>([]);
+  const [selected, setSelected] = useState('');
+  const [count, setCount] = useState(4);
+  const [maxPlies, setMaxPlies] = useState(100);
+  const [seed, setSeed] = useState('');
+  const [alternate, setAlternate] = useState(false);
+  const [valid, setValid] = useState<boolean | null>(null);
+  const run = runs.find(item => item.id === selected) ?? runs[0];
+  const runId = run?.id;
+  const runActive = !!run && active(run.status);
+  const [gameId, setGameId] = useState('');
+  const game = run?.games.find(item => item.id === gameId) ?? run?.live_game ?? run?.games.at(-1);
+  const firstAgentWins = run?.games.filter(item =>
+    item.winner === (item.colors_swapped ? 'black' : 'white')).length ?? 0;
+  const firstAgentLosses = run?.games.filter(item =>
+    item.winner === (item.colors_swapped ? 'white' : 'black')).length ?? 0;
 
-  useEffect(() => { Promise.all([api.agents(), api.batches(), api.chessCheckpoints(), api.nlpCheckpoints()]).then(([a,b,c,n]) => {
-    setAgents(a); setBatches(b); setChessCps(c); setChessCp(c[0]?.id ?? ''); setNlpCps(n);
-    setNlpCp(n.find(item => item.recommended)?.checkpoint_id ?? n[0]?.checkpoint_id ?? '');
-  }).catch(error => setMessage(error.message)); }, []);
-  useEffect(() => { if (!selected || !['queued','running'].includes(selected.status)) return;
-    const timer = window.setInterval(() => void api.batch(selected.id).then(setSelected), 750); return () => clearInterval(timer); }, [selected]);
+  function report(error: unknown) { setValid(false); setStatus((error as Error).message); }
+  useEffect(() => {
+    void api.agents().then(items => {
+      setAgents(items);
+      if (items.some(item => item.type === 'stockfish')) {
+        setPlayers(current => [current[0], { ...current[1], type: 'stockfish' }]);
+      }
+    }).catch(report);
+    void api.nlpCheckpoints().then(items => {
+      setParsers(items);
+      setParser(items.find(item => item.checkpoint_id === 'corrective-qwen-checkpoint-003')?.checkpoint_id
+        ?? items.find(item => item.recommended)?.checkpoint_id ?? '');
+    }).catch(report);
+    void api.chessCheckpoints().then(items => {
+      setChess(items);
+      const final = items.find(item => item.id === 'final-core-20261207' && item.available);
+      if (final) setPlayers(current => [
+        { ...current[0], type: 'mcts-checkpoint', checkpoint: final.id },
+        { ...current[1], checkpoint: final.id },
+      ]);
+    }).catch(report);
+  }, []);
+  useEffect(() => {
+    if (tab !== 'Runs') return;
+    let current = true;
+    void api.batches().then(items => { if (current) setRuns(items); }).catch(report);
+    return () => { current = false; };
+  }, [tab]);
+  useEffect(() => {
+    if (tab !== 'Runs' || !runId || !runActive) return;
+    let current = true;
+    let timer: number;
+    async function refresh(id: string) {
+      try {
+        const batch = await api.batch(id);
+        if (current) setRuns(items => items.map(item => item.id === batch.id ? batch : item));
+      } catch (error) {
+        if (current) report(error);
+      } finally {
+        if (current) timer = window.setTimeout(() => void refresh(id), 650);
+      }
+    }
+    void refresh(runId);
+    return () => { current = false; clearTimeout(timer); };
+  }, [tab, runId, runActive]);
 
-  async function translate() { setBusy(true); setMessage(''); try { const result = await api.translate(nlpCp, natural);
-    if (!result.grammar_valid) throw new Error(result.validation_error ?? 'Invalid generated grammar');
-    setChallenge(result.predicted_grammar); setMessage('Constrained parser produced valid grammar.');
-  } catch (error) { setMessage((error as Error).message); } finally { setBusy(false); } }
-  const parameters = (type:string) => { const cp=chessCps.find(item=>item.id===chessCp); return type==='mcts-checkpoint'&&cp ? {checkpoint:cp.path,nnue:cp.nnue,device:'cpu',simulations:64}:{}; };
-  async function submit(event:FormEvent) { event.preventDefault(); setBusy(true); setMessage(''); try {
-    const valid=await api.validateChallenge(challenge); if(!valid.valid) throw new Error(valid.error);
-    const batch=await api.createBatch({challenge,challenged_color:color,white_agent:{type:white,parameters:parameters(white)},black_agent:{type:black,parameters:parameters(black)},game_count:1,max_plies:500,seed:2026});
-    setSelected(batch); setBatches(await api.batches());
-  } catch(error){setMessage((error as Error).message)} finally{setBusy(false)} }
-  if(game) return <GameViewer game={game} onBack={()=>setGame(null)}/>;
-  const usesMcts=white==='mcts-checkpoint'||black==='mcts-checkpoint', selectedCp=chessCps.find(item=>item.id===chessCp);
-  return <main className="page"><header className="masthead"><div className="brand-mark">♞</div><div><span className="eyebrow">Rutgers · Chess Challenges</span><h1>Constraint Game Lab</h1></div></header>
-    <div className="dashboard-grid"><form className="config card" onSubmit={submit}><h2>Challenge pipeline</h2><label>Natural language<textarea value={natural} onChange={e=>setNatural(e.target.value)} rows={3}/></label><label>Parser checkpoint<select value={nlpCp} onChange={e=>setNlpCp(e.target.value)}><option value="">No parser checkpoint found</option>{nlpCps.map(cp=><option key={cp.checkpoint_id} value={cp.checkpoint_id}>{cp.display_name}</option>)}</select></label><button type="button" className="ghost" disabled={busy||!nlpCp||!natural} onClick={()=>void translate()}>Translate with constrained decoding</button><label>Compiled grammar<textarea value={challenge} onChange={e=>setChallenge(e.target.value)} rows={4}/></label><div className="two-col"><label>White agent<select value={white} onChange={e=>setWhite(e.target.value)}>{agents.map(a=><option key={a.type} value={a.type}>{a.label}</option>)}</select></label><label>Black agent<select value={black} onChange={e=>setBlack(e.target.value)}>{agents.map(a=><option key={a.type} value={a.type}>{a.label}</option>)}</select></label></div>{usesMcts&&<label>Chess checkpoint<select value={chessCp} onChange={e=>setChessCp(e.target.value)}>{chessCps.map(cp=><option key={cp.id} value={cp.id}>{cp.name}{cp.available?'':' (helper missing)'}</option>)}</select><small>{selectedCp?.blocker}</small></label>}<label>Challenged color<select value={color} onChange={e=>setColor(e.target.value as 'white'|'black')}><option value="white">White</option><option value="black">Black</option></select></label>{message&&<p>{message}</p>}<button className="primary" disabled={busy}>Run challenge</button></form>
-      <section className="workspace card"><h2>Runs</h2>{selected&&<><p><strong>{selected.status}</strong> · {selected.completed_games}/{selected.game_count}</p>{selected.games.map(item=><button className="ghost" key={item.id} onClick={()=>setGame(item)}>Replay {item.result??item.status}</button>)}</>}<div className="batch-list">{batches.map(item=><button key={item.id} onClick={()=>setSelected(item)}>{new Date(item.created_at).toLocaleString()} · {item.status}</button>)}</div></section></div></main>;
+  async function validate() {
+    const result = await api.validateChallenge(grammar);
+    if (!result.valid) throw new Error(result.error ?? 'Invalid grammar');
+    setValid(true);
+    setStatus(`Compiled ${result.rule_count} rule(s).`);
+  }
+  async function translate() {
+    setOperation('translating');
+    setStatus('');
+    try {
+      const result = await api.translate(parser, natural);
+      if (!result.grammar_valid) throw new Error(result.validation_error ?? 'Parser returned invalid grammar.');
+      setPrediction(result.predicted_grammar);
+      setReferenceGrammar(null);
+      setEditorRevision(revision => revision + 1);
+      setTranslationSource({ text: natural, parser });
+      setGrammar(result.predicted_grammar);
+      setValid(true);
+      setStatus('Prediction compiled successfully.');
+    } catch (error) { report(error); } finally { setOperation(null); }
+  }
+  function selectRun(id: string) {
+    setSelected(id);
+    setGameId('');
+  }
+  async function submit() {
+    if (busy) return;
+    setOperation('submitting');
+    try {
+      await validate();
+      const [white, black] = players;
+      const assignment = white.challenged ? (black.challenged ? 'both' : 'white')
+        : (black.challenged ? 'black' : 'neither');
+      const batch = await api.createBatch({ challenge: grammar, challenged_color: assignment,
+        white_agent: agentConfig(white, chess), black_agent: agentConfig(black, chess),
+        game_count: count, max_plies: maxPlies, alternate_colors: alternate,
+        seed: seed === '' ? null : Number(seed), natural_language: translationSource?.text ?? (natural.trim() || null),
+        original_prediction: prediction || null, parser_checkpoint: translationSource?.parser ?? null,
+        challenge_id: challengeId });
+      setRuns(current => [batch, ...current]);
+      selectRun(batch.id);
+      setStatus('');
+      setTab('Runs');
+    } catch (error) { report(error); } finally { setOperation(null); }
+  }
+
+  return <>
+    <header className="site-header"><h1>Challenge-Aware Chess</h1><nav aria-label="Main navigation">
+      {tabs.map(item => <button key={item} aria-current={tab === item ? 'page' : undefined}
+        onClick={() => { setTab(item); setStatus(''); }}>{item}</button>)}
+    </nav></header>
+    <div hidden={tab !== 'Dataset & NLP'} className="dataset-scope">
+      <style>{`@scope (.dataset-scope) { ${viewerCSS} }`}</style>
+      <DatasetViewer/>
+    </div>
+    <div hidden={tab !== 'Gameplay'}>
+      <form className="play-workspace" onSubmit={event => { event.preventDefault(); void submit(); }}>
+        <section className="work-panel">
+          <h2>Challenge</h2>
+          <div className="challenge-input-heading">
+            <label htmlFor="gameplay-natural-language">Natural-language challenge</label>
+            <button type="button" disabled={busy} onClick={() => setBrowserOpen(true)}>Browse challenges</button>
+          </div>
+          <textarea id="gameplay-natural-language" rows={3} value={natural} onChange={event => setNatural(event.target.value)}/>
+          {challengeId && <p className="challenge-reference">Reference <code>{challengeId}</code>
+            <button type="button" onClick={() => setChallengeId(null)}>Clear reference</button></p>}
+          <label>Parser checkpoint<select value={parser} onChange={event => setParser(event.target.value)}>
+            <option value="">Select a parser</option>
+            {parsers.map(item => <option key={item.checkpoint_id} value={item.checkpoint_id}>{item.display_name}</option>)}
+          </select></label>
+          <button type="button" disabled={busy || !parser || !natural.trim()} onClick={() => void translate()}>
+            {operation === 'translating' ? 'Translating…' : 'Translate challenge'}
+          </button>
+          {operation === 'translating' && <div className="operation-progress">
+            <progress aria-label="Translation in progress"/>
+            <small role="status">Waiting for the parser to return grammar.</small>
+          </div>}
+          {prediction && <details><summary>Original model prediction</summary><pre>{prediction}</pre></details>}
+          {referenceGrammar && <p className="checkpoint-note">{grammar === referenceGrammar.grammar
+            ? 'Using registry reference grammar' : 'Using edited registry reference grammar'} · {referenceGrammar.id}</p>}
+          <ChallengeEditor key={editorRevision} grammar={grammar} onChange={text => { setGrammar(text); setValid(null); setStatus('Edited grammar needs validation.'); }}/>
+          <button type="button" onClick={() => void validate().catch(report)}>Validate grammar</button>
+          <p className={valid === true ? "state good" : valid === false ? "state bad" : "state"} role="status">{status}</p>
+        </section>
+        <section className="work-panel"><h2>Players</h2>
+          {players.map((config, index) => {
+            const update = (patch: Partial<typeof config>) => setPlayers(current =>
+              current.map((item, i) => i === index ? { ...item, ...patch } : item));
+            return <fieldset className={index === 0 ? 'white-player' : 'black-player'} key={index}>
+              <legend>{index === 0 ? 'White' : 'Black'}</legend>
+              <AgentSettings value={config} update={update} agents={agents} checkpoints={chess}/>
+              <label className="check"><input type="checkbox" checked={config.challenged}
+                onChange={event => update({ challenged: event.target.checked })}/> Apply challenge</label>
+            </fieldset>;
+          })}
+          <fieldset className="batch-settings"><legend>Match setup</legend>
+            <div className="match-fields">
+              <label>Games<input type="number" min={1} max={100} required value={count}
+                onChange={event => setCount(Number(event.target.value))}/></label>
+              <label>Max plies per game<input type="number" min={1} max={5000} required value={maxPlies}
+                onChange={event => setMaxPlies(Number(event.target.value))}/></label>
+              <label>Seed<input type="number" placeholder="Random" value={seed}
+                onChange={event => setSeed(event.target.value)}/></label>
+            </div>
+            <label className="check"><input type="checkbox" checked={alternate}
+              onChange={event => setAlternate(event.target.checked)}/> Alternate colors between games</label>
+          </fieldset>
+          <button className="run-button" disabled={busy}>
+            {operation === 'submitting' ? 'Submitting…' : count === 1 ? 'Run game' : 'Run batch'}
+          </button>
+          {operation === 'submitting' && <div className="operation-progress">
+            <progress aria-label="Match submission in progress"/>
+            <small role="status">Validating the challenge and preparing the agents.</small>
+          </div>}
+        </section>
+      </form>
+    </div>
+    {tab === 'Runs' && <div className="runs-workspace">
+      <aside className="work-panel"><h2>Run history</h2>
+        {runs.map(item => <button key={item.id} aria-pressed={item.id === run?.id} onClick={() => selectRun(item.id)}>
+          {new Date(item.created_at).toLocaleString()} · {item.status}
+        </button>)}
+      </aside>
+      <section className="work-panel">
+        {status && <p role="alert">{status}</p>}
+        {run ? <>
+          <div className="run-summary">
+            <span className={`state ${active(run.status) ? 'busy' : run.status === 'complete' ? 'good' : ''}`}>{run.status}</span>
+            <strong>{run.completed_games} / {run.game_count} games finished</strong>
+            {active(run.status) && <button disabled={run.status === 'cancelling'} onClick={() => void api.cancelBatch(run.id).catch(report)}>Cancel run</button>}
+          </div>
+          <progress className="batch-progress" aria-label="Games finished"
+            value={run.completed_games} max={run.game_count}/>
+          {run.aggregate_results && <p className="scoreline">
+            First configured agent · {firstAgentWins} wins · {run.aggregate_results.draws} draws · {firstAgentLosses} losses ·
+            {' '}{run.aggregate_results.violations} rule failures
+          </p>}
+          <div className="game-picker">
+            {run.live_game && <button aria-pressed={game?.id === run.live_game.id} onClick={() => setGameId('')}>Live game {run.completed_games + 1}</button>}
+            {run.games.map((item, index) => <button key={item.id} aria-pressed={game?.id === item.id}
+              onClick={() => setGameId(item.id)}>Game {index + 1} · {item.result ?? item.status}</button>)}
+          </div>
+          {game ? <GameViewer key={game.id} game={game} agents={agents} checkpoints={chess}
+            natural={run.natural_language} submittedGrammar={run.challenge} challengeId={run.challenge_id}
+            originalPrediction={run.original_prediction} parser={parsers.find(item =>
+              item.checkpoint_id === run.parser_checkpoint)?.display_name ?? run.parser_checkpoint}/> : <p>Waiting for the first game.</p>}
+        </> : <p>No saved runs.</p>}
+      </section>
+    </div>}
+    {browserOpen && <GameplayChallengeBrowser initialQuery={natural} onClose={() => setBrowserOpen(false)}
+      onSelect={challenge => {
+        setNatural(challenge.text);
+        setChallengeId(challenge.challenge_id);
+        if (challenge.reference_grammar) {
+          setGrammar(challenge.reference_grammar);
+          setReferenceGrammar({ id: challenge.challenge_id, grammar: challenge.reference_grammar });
+          setPrediction('');
+          setTranslationSource(undefined);
+          setEditorRevision(revision => revision + 1);
+          setValid(true);
+          setStatus('Validated reference grammar loaded.');
+        } else {
+          setStatus('This result has no validated grammar. Translate to replace the current grammar.');
+          setValid(null);
+        }
+        setBrowserOpen(false);
+      }}/>}
+  </>;
 }
-
-export default function App(){const[view,setView]=useState<'play'|'data'>('play');return <><nav className="app-switcher"><button className={view==='play'?'active':''} onClick={()=>setView('play')}>Gameplay</button><button className={view==='data'?'active':''} onClick={()=>setView('data')}>Dataset &amp; NLP</button></nav>{view==='play'?<GameplayApp/>:<DatasetViewer/>}</>}

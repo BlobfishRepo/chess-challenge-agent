@@ -25,3 +25,23 @@ def test_current_base_best_is_recommended_when_present(tmp_path):
     assert len(rows) == 1
     assert rows[0].recommended is True
     assert rows[0].to_dict()["recommended"] is True
+
+
+def test_portable_catalog_without_experiment_directory(tmp_path):
+    root = tmp_path / "checkpoints" / "parser"
+    checkpoint = root / "corrective-qwen" / "checkpoint-003"
+    checkpoint.mkdir(parents=True)
+    (root / "catalog.json").write_text(json.dumps({
+        "reference_root": "checkpoints/parser/corrective-qwen",
+        "preferred": "checkpoint-003",
+        "checkpoints": {"checkpoint-003": "Corrective Qwen, epoch 3"},
+        "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    }), encoding="utf-8")
+    for name in ("adapter_model.safetensors", "adapter_config.json", "tokenizer.json",
+                 "tokenizer_config.json", "nlp_configuration.json"):
+        (checkpoint / name).touch()
+
+    entry, = CheckpointService(tmp_path).discover()
+    assert entry.path == checkpoint
+    assert entry.checkpoint_id == "corrective-qwen-checkpoint-003"
+    assert entry.recommended

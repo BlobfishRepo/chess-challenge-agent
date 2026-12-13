@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+from threading import Lock
 from pathlib import Path
 
 from chess_app.core import GameSnapshot
@@ -11,6 +12,7 @@ from chess_app.core import GameSnapshot
 BENCHMARK_NNUE = "e2f8e50330ce33126c13f8921110619986b66f3b14944e3972975e06ce694926"
 # Stockfish sf_18 cb3d4ee9, prepare_frozen_nnue.py, MinGW x86-64.
 WINDOWS_NNUE = "1ad6e9ce6f3bdddc7f7a6096647965d2b0990ad39da5dd4ceb453b6de20eff3f"
+_SEARCH_LOCK = Lock()
 
 
 def default_nnue_path() -> Path:
@@ -55,7 +57,70 @@ class CheckpointMCTSAgent:
         self._agent = RootGuidedMCTSAgent(config, evaluator, seed=seed)
 
     def choose_move(self, state: GameSnapshot) -> str:
-        return self._agent.choose_move(state)
+        from chess_app.mcts_training.state import from_snapshot
+        return self.choose_game_move(from_snapshot(state))
+
+    def choose_game_move(self, game) -> str:
+        return self.inspect_move(game)["move"]
+
+    def estimate_moves(self, game):
+        """Score every chess-legal destination from the mover's perspective."""
+        from chess_app.mcts_training.frozen_nnue import bounded_value, service
+        from chess_app.mcts_training.state import clone_game, terminal_value
+
+        board = game.board
+        if game.is_over:
+            return []
+        mover = board.turn
+        compliant = set(game.compliant_moves())
+        rows = []
+        with _SEARCH_LOCK:
+            evaluator = self._agent.evaluator
+            helper = service(evaluator.executable)
+            for move in board.legal_moves:
+                # Work on a copy so iteration and SAN continue using the root board.
+                child_board = board.copy(stack=False)
+                child_board.push(move)
+                terminal = False
+                if move in compliant:
+                    child = clone_game(game)
+                    child.submit_move(move)
+                    terminal = child.is_over
+                value = (terminal_value(child, mover) if terminal
+                         else bounded_value(-helper.centipawns(child_board), evaluator.scale))
+                rows.append({"move": move.uci(), "san": board.san(move), "value": value,
+                             "compliant": move in compliant, "terminal": terminal})
+        return sorted(rows, key=lambda row: (not row["compliant"], -row["value"], row["move"]))
+
+    def inspect_move(self, game, should_stop=lambda: False, *, static=False):
+        import chess
+
+        from chess_app.mcts_training.frozen_nnue import service
+        from chess_app.orchestration.search_report import search_report
+
+        while not _SEARCH_LOCK.acquire(timeout=.1):
+            if should_stop():
+                raise InterruptedError("Search cancelled")
+        try:
+            if should_stop():
+                raise InterruptedError("Search cancelled")
+            result = self._agent.search(game, should_stop=should_stop)
+            report = search_report(result)
+            if static:
+                helper = service(self._agent.evaluator.executable)
+                board = game.board
+                if not board.is_check():
+                    report["static_nnue_cp"] = helper.centipawns(board)
+                for row in report["candidates"]:
+                    if should_stop():
+                        raise InterruptedError("Search cancelled")
+                    board.push(chess.Move.from_uci(row["move"]))
+                    if not board.is_check() and not board.is_game_over():
+                        row["static_nnue_cp"] = -helper.centipawns(board)
+                    board.pop()
+            return report
+        finally:
+            _SEARCH_LOCK.release()
 
     def close(self) -> None:
         close = getattr(self._agent.evaluator, "close", None)

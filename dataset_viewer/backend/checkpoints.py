@@ -35,13 +35,11 @@ class CheckpointService:
     def __init__(self, repository_root: Path):
         self.repository_root = repository_root.resolve()
         self.allowed_root = (self.repository_root / "artifacts" / "nlp").resolve()
-        self._models: dict[tuple[str, str], Seq2SeqTranslator] = {}
-        self._model_locks: dict[tuple[str, str], threading.Lock] = {}
+        self._models: dict[tuple[str, str, bool | None], Any] = {}
+        self._model_locks: dict[tuple[str, str, bool | None], threading.Lock] = {}
         self._lock = threading.RLock()
 
     def discover(self) -> list[Checkpoint]:
-        if not self.allowed_root.is_dir():
-            return []
         found: list[Checkpoint] = []
         for config_path in self.allowed_root.rglob("nlp_configuration.json"):
             checkpoint = config_path.parent.resolve()
@@ -70,6 +68,18 @@ class CheckpointService:
             found.append(Checkpoint(checkpoint_id, checkpoint, relative, model_name, size,
                                     str(data.get("checkpoint_role") or checkpoint.name),
                                     data.get("checkpoint_epoch"), experiment_folder, display_name, recommended))
+        catalog_path = self.repository_root / "checkpoints/parser/catalog.json"
+        if catalog_path.is_file():
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+            for folder, label in catalog["checkpoints"].items():
+                relative = f'{catalog["reference_root"]}/{folder}'
+                path = self.repository_root / relative
+                required = ("adapter_model.safetensors", "adapter_config.json",
+                            "tokenizer.json", "tokenizer_config.json", "nlp_configuration.json")
+                if all((path / name).is_file() for name in required):
+                    found.append(Checkpoint(f"corrective-qwen-{folder}", path, relative,
+                                            catalog["base_model"], "1.5B", folder, None,
+                                            "Finalized parsers", label, folder == catalog["preferred"]))
         return sorted(found, key=lambda item: (item.experiment_folder.casefold(), item.display_name.casefold(), item.size))
 
     @staticmethod
@@ -95,7 +105,8 @@ class CheckpointService:
         checkpoint = self.resolve(checkpoint_id)
         if device not in {"cpu", "cuda"}:
             raise ValueError("Device must be cpu or cuda")
-        key = checkpoint_id, device
+        causal = checkpoint_id.startswith("corrective-qwen-")
+        key = checkpoint_id, device, constrained if causal else None
         with self._lock:
             if key not in self._models:
                 if device == "cuda":
@@ -103,8 +114,13 @@ class CheckpointService:
                     torch, _, _ = ml_dependencies()
                     if not torch.cuda.is_available():
                         raise ValueError("CUDA is not available in this Python environment")
-                self._models[key] = Seq2SeqTranslator(checkpoint.path, device=device, torch_threads=1)
+                if causal:
+                    from chess_app.nlp.causal import CausalTranslator
+                    self._models[key] = CausalTranslator(checkpoint.path, device=device, constrained=constrained)
+                else:
+                    self._models[key] = Seq2SeqTranslator(checkpoint.path, device=device, torch_threads=1)
                 self._model_locks[key] = threading.Lock()
             model, lock = self._models[key], self._model_locks[key]
         with lock:
-            return model.inspect(text, constrained=constrained), checkpoint
+            diagnostic = model.inspect(text) if causal else model.inspect(text, constrained=constrained)
+            return diagnostic, checkpoint

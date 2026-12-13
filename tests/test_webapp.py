@@ -38,7 +38,7 @@ def scripted(*moves):
 
 
 def test_agent_registry_metadata_validation_and_seed():
-    assert [item.type for item in agent_registry.definitions()] == ["random", "ppo", "mcts-checkpoint"]
+    assert {"random", "ppo", "mcts-checkpoint", "rollout-mcts"} <= {item.type for item in agent_registry.definitions()}
     first = agent_registry.create(config(), seed=4)
     second = agent_registry.create(config(), seed=4)
     state_moves = tuple(move.uci() for move in chess.Board().legal_moves)
@@ -75,6 +75,112 @@ def test_match_maximum_plies_and_replay_positions():
         assert item["fen_before"] == board.fen()
         board.push_uci(item["uci"])
         assert item["fen_after"] == board.fen()
+
+
+def test_black_challenge_is_enforced_when_both_players_are_assigned():
+    challenge = "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TO(T),e5))))"
+    record = run_match(challenge=challenge, challenged_color=chess.WHITE, both_constrained=True,
+                       white_config=scripted("e2e4"), black_config=scripted("e7e5"),
+                       registry=scripted_registry(), max_plies=2)
+    assert record["challenged_color"] == "both"
+    assert record["winner"] == "white"
+    assert record["rejected_attempt"]["uci"] == "e7e5"
+
+
+def test_old_active_runs_are_reported_as_interrupted_without_rewriting(tmp_path):
+    store = BatchStore(tmp_path)
+    store.save({"id": "old", "status": "running"})
+    with TestClient(create_app(storage_path=tmp_path)) as client:
+        assert client.get("/api/batches/old").json()["status"] == "interrupted"
+    assert store.load("old")["status"] == "running"
+
+
+def test_alternating_batch_swaps_agents_and_their_challenge(tmp_path):
+    with TestClient(create_app(storage_path=tmp_path)) as client:
+        response = client.post("/api/batches", json={
+            "challenge": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+            "challenged_color": "white", "alternate_colors": True,
+            "white_agent": {"type": "rollout-mcts", "parameters": {"simulations": 2, "plies": 1}},
+            "black_agent": config(), "game_count": 2, "max_plies": 2, "seed": 19,
+            "natural_language": "White may not capture.", "challenge_id": "CH000042",
+        })
+        assert response.status_code == 202, response.text
+        endpoint = f'/api/batches/{response.json()["id"]}'
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            result = client.get(endpoint).json()
+            if result["status"] == "complete":
+                break
+            time.sleep(.02)
+        assert result["completed_games"] == 2
+        assert result["challenge_id"] == "CH000042"
+        first, second = result["games"]
+        assert first["challenged_color"] == "white" and second["challenged_color"] == "black"
+        assert first["white_agent"] == second["black_agent"]
+        assert first["seed"] == 19 and second["seed"] == 21
+        search = second["moves"][1]["search"]
+        assert search["simulations"] == 2
+        assert sum(row["visits"] for row in search["candidates"]) == 2
+
+
+def test_live_updates_and_cancellation_preserve_committed_moves(tmp_path, monkeypatch):
+    from threading import Event
+
+    release = Event()
+
+    class WaitingBlack:
+        def choose_move(self, state):
+            release.wait(5)
+            return "e7e5"
+
+    registry = scripted_registry()
+    registry.register(AgentDefinition("wait", "Wait", "", (), lambda *_: WaitingBlack()))
+    monkeypatch.setattr(agent_registry, "create", registry.create)
+    with TestClient(create_app(storage_path=tmp_path)) as client:
+        response = client.post("/api/batches", json={
+            "challenge": "CHALLENGE()", "challenged_color": "neither",
+            "white_agent": scripted("e2e4"), "black_agent": {"type": "wait"},
+            "game_count": 1, "max_plies": 2,
+        })
+        assert response.status_code == 202, response.text
+        endpoint = f'/api/batches/{response.json()["id"]}'
+        try:
+            for _ in range(100):
+                result = client.get(endpoint).json()
+                if (result.get("live_game") or {}).get("ply_count") == 1:
+                    break
+                time.sleep(.02)
+            assert result["live_game"]["moves"][0]["uci"] == "e2e4"
+            assert client.post(f"{endpoint}/cancel").json()["status"] == "cancelling"
+        finally:
+            release.set()
+        for _ in range(100):
+            result = client.get(endpoint).json()
+            if result["status"] == "cancelled":
+                break
+            time.sleep(.02)
+        assert result["status"] == "cancelled" and result["completed_games"] == 0
+        assert result["games"][0]["ply_count"] == 1 and "live_game" not in result
+
+
+def test_analysis_replays_obligations_and_keeps_original_history(tmp_path):
+    record = run_match(
+        challenge="CHALLENGE(WHEN(EQ(TO(T),e4),EQ(TO(T),f3)))",
+        challenged_color=chess.WHITE, white_config=scripted("e2e4"), black_config=scripted("e7e5"),
+        registry=scripted_registry(), max_plies=2,
+    )
+    BatchStore(tmp_path).save({"id": "test", "status": "complete", "games": [record]})
+    with TestClient(create_app(storage_path=tmp_path)) as client:
+        request = {"game_id": record["id"], "ply": 2}
+        result = client.post("/api/analysis/position", json=request).json()
+        assert set(result["compliant"]) == {"g1f3", "d1f3", "f2f3"}
+        assert "d2d4" in result["legal"] and "d2d4" in result["excluded"]
+        assert result["progress"]["rules"][0]["progress"]["obligation_count"] == 1
+        response = client.post("/api/analysis/position", json={**request, "moves": ["d2d4"]})
+        assert response.status_code == 422
+        branch = client.post("/api/analysis/position", json={**request, "moves": ["g1f3"]}).json()
+        assert branch["progress"]["rules"][0]["progress"]["obligation_count"] == 0
+        assert client.get(f'/api/games/{record["id"]}').json()["ply_count"] == 2
 
 
 def test_match_records_versioned_rm_history_aligned_with_every_ply(tmp_path):

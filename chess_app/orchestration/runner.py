@@ -84,10 +84,28 @@ def _cleanup(agent: Any) -> None:
         close()
 
 
+def search_perspective(game, mirrored: bool):
+    if not mirrored or game.board.turn == chess.WHITE:
+        return game
+    view = game.clone_for_search(lambda controller: controller)
+    view.candidate, view.opponent = view.opponent, view.candidate
+    return view
+
+
+def inspect_agent(agent, game, should_stop, *, static=False):
+    if hasattr(agent, "inspect_move"):
+        return agent.inspect_move(game, should_stop, static=static)
+    if hasattr(agent, "search"):
+        from chess_app.orchestration.search_report import search_report
+        return search_report(agent.search(game, should_stop=should_stop))
+    return {"move": agent.choose_move(game.snapshot()), "candidates": []}
+
+
 def run_match(
     *,
     challenge: str,
-    challenged_color: chess.Color,
+    challenged_color: chess.Color | None,
+    both_constrained: bool = False,
     white_config: dict[str, Any],
     black_config: dict[str, Any],
     seed: int | None = None,
@@ -96,18 +114,26 @@ def run_match(
     batch_id: str | None = None,
     game_id: str | None = None,
     registry: AgentRegistry = agent_registry,
+    on_progress=None,
+    should_stop=lambda: False,
 ) -> dict[str, Any]:
     if max_plies < 1:
         raise ValueError("max_plies must be positive")
     game_id = game_id or str(uuid4())
     started_at = _now()
-    game = ChessGame(challenge, challenged_color, initial_fen)
+    if both_constrained:
+        from chess_app.mcts_training.mirrored_game import MirroredChallengeGame
+        game = MirroredChallengeGame(challenge, chess.WHITE, initial_fen)
+    else:
+        game = ChessGame(challenge if challenged_color is not None else "CHALLENGE()",
+                         challenged_color, initial_fen)
     canonical_challenge = challenge_text(game.challenge)
     initial_snapshot = game.snapshot()
     challenge_rules = [{"index": index, "rule_id": progress.rule_id, "kind": progress.rule.kind,
                         "expression": rule_text(progress.rule)}
                        for index, progress in enumerate(initial_snapshot.challenge_progress)]
     progress_by_ply = [_serialize_progress(initial_snapshot, 0)]
+    black_progress = [_serialize_progress(game.opponent.snapshot(), 0)] if both_constrained else None
     agents: dict[chess.Color, Any] = {}
     moves: list[dict[str, Any]] = []
     rejected_attempt: dict[str, Any] | None = None
@@ -116,13 +142,57 @@ def run_match(
     winner: str | None = None
     result_code: str | None = None
     status = "running"
+    def record():
+        return {
+            "id": game_id,
+            "batch_id": batch_id,
+            "created_at": started_at,
+            "completed_at": None if status == "running" else _now(),
+            "status": status,
+            "initial_fen": initial_fen,
+            "record_schema_version": MATCH_RECORD_SCHEMA_VERSION,
+            "grammar_version": GRAMMAR_VERSION,
+            "challenge": canonical_challenge,
+            "challenge_rules": challenge_rules,
+            "challenge_progress_by_ply": progress_by_ply,
+            "black_challenge_progress_by_ply": black_progress,
+            "challenged_color": "both" if both_constrained else _color_name(challenged_color),
+            "white_agent": white_config,
+            "black_agent": black_config,
+            "seed": seed,
+            "max_plies": max_plies,
+            "moves": moves,
+            "ply_count": len(moves),
+            "winner": winner,
+            "result": result_code,
+            "termination_reason": termination_reason,
+            "violated_rules": (rejected_attempt["violated_rules"] if rejected_attempt else
+                               ([_rule_text(rule) for rule in game.result.violated_rules]
+                                if game.result is not None else [])),
+            "rejected_attempt": rejected_attempt,
+            "error": error,
+        }
+
     try:
+        if on_progress:
+            on_progress(record())
         agents[chess.WHITE] = registry.create(white_config, seed=seed)
         agents[chess.BLACK] = registry.create(black_config, seed=None if seed is None else seed + 1)
         while not game.is_over and len(moves) < max_plies:
+            if should_stop():
+                break
             state = game.snapshot()
             actor = state.turn
-            uci = agents[actor].choose_move(state)
+            if both_constrained and actor == chess.BLACK:
+                state = game.opponent.snapshot()
+            player = agents[actor]
+            search = None
+            if hasattr(player, "inspect_move") or hasattr(player, "search"):
+                search = inspect_agent(player, search_perspective(game, both_constrained), should_stop)
+                search["excluded"] = sorted(set(state.legal_moves) - set(state.compliant_moves))
+            uci = search["move"] if search else player.choose_move(state)
+            if should_stop():
+                break
             move = chess.Move.from_uci(uci)
             before = game.board
             san = before.san(move)
@@ -138,8 +208,13 @@ def run_match(
                     "fen_after": game.board.fen(),
                     "in_check": game.board.is_check(),
                     "check_square": chess.square_name(game.board.king(game.board.turn)) if game.board.is_check() else None,
+                    **({"search": search} if search else {}),
                 })
                 progress_by_ply.append(_serialize_progress(game.snapshot(), len(moves)))
+                if black_progress is not None:
+                    black_progress.append(_serialize_progress(game.opponent.snapshot(), len(moves)))
+                if on_progress:
+                    on_progress(record())
             else:
                 rejected_attempt = {
                     "color": _color_name(actor), "uci": uci, "san": san,
@@ -151,9 +226,15 @@ def run_match(
             termination_reason = game.result.reason.value
             winner = _color_name(game.result.winner)
             result_code = game.result.result_code
+        elif should_stop():
+            status = "cancelled"
+            termination_reason = "cancelled"
         elif len(moves) >= max_plies:
             status = "incomplete"
             termination_reason = "maximum_plies"
+    except InterruptedError:
+        status = "cancelled"
+        termination_reason = "cancelled"
     except Exception as exc:  # Agent failures become records rather than killing a batch.
         status = "error"
         termination_reason = "agent_error"
@@ -166,31 +247,4 @@ def run_match(
                 error = error or f"agent cleanup failed: {exc}"
                 status = "error"
                 termination_reason = "agent_error"
-    return {
-        "id": game_id,
-        "batch_id": batch_id,
-        "created_at": started_at,
-        "completed_at": _now(),
-        "status": status,
-        "initial_fen": initial_fen,
-        "record_schema_version": MATCH_RECORD_SCHEMA_VERSION,
-        "grammar_version": GRAMMAR_VERSION,
-        "challenge": canonical_challenge,
-        "challenge_rules": challenge_rules,
-        "challenge_progress_by_ply": progress_by_ply,
-        "challenged_color": _color_name(challenged_color),
-        "white_agent": white_config,
-        "black_agent": black_config,
-        "seed": seed,
-        "max_plies": max_plies,
-        "moves": moves,
-        "ply_count": len(moves),
-        "winner": winner,
-        "result": result_code,
-        "termination_reason": termination_reason,
-        "violated_rules": (rejected_attempt["violated_rules"] if rejected_attempt else
-                           ([_rule_text(rule) for rule in game.result.violated_rules]
-                            if game.result is not None else [])),
-        "rejected_attempt": rejected_attempt,
-        "error": error,
-    }
+    return record()

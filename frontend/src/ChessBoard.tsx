@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Chessboard, type ChessboardOptions } from 'react-chessboard';
+import { estimateColor, formatEstimate } from './moveValues';
+import type { MoveEstimate } from './types';
 
 type Arrow = { startSquare: string; endSquare: string; color: string };
 
@@ -14,9 +16,11 @@ export const CLASSIC_THEME: BoardTheme = {
 };
 export const ANALYSIS_THEME: BoardTheme = { ...CLASSIC_THEME, light: '#d7d7d2', dark: '#858985' };
 
-type Props = { id: string; fen: string; orientation: 'white' | 'black'; lastMove?: string | null; checkSquare?: string | null; analysis?: boolean; onMove?: (uci: string) => Promise<boolean> };
+type Props = { id: string; fen: string; orientation: 'white' | 'black'; lastMove?: string | null; checkSquare?: string | null;
+  analysis?: boolean; onMove?: (uci: string) => Promise<boolean>; onSquare?: (square: string) => void;
+  overlay?: Record<string, string>; valueTiles?: Record<string, MoveEstimate> };
 
-export function ChessBoard({ id, fen, orientation, lastMove, checkSquare, analysis = false, onMove }: Props) {
+export function ChessBoard({ id, fen, orientation, lastMove, checkSquare, analysis = false, onMove, onSquare, overlay, valueTiles }: Props) {
   const [arrows, setArrows] = useState<Arrow[]>([]);
   const [circles, setCircles] = useState<Record<string, string>>({});
   const modifiers = useRef({ shift: false, ctrl: false, alt: false });
@@ -36,11 +40,15 @@ export function ChessBoard({ id, fen, orientation, lastMove, checkSquare, analys
   for (const [square, color] of Object.entries(circles)) {
     squareStyles[square] = { ...squareStyles[square], boxShadow: `inset 0 0 0 clamp(4px, .7vw, 8px) ${color}`, borderRadius: '50%' };
   }
+  for (const [square, color] of Object.entries(overlay ?? {})) {
+    squareStyles[square] = { ...squareStyles[square], boxShadow: `inset 0 0 0 4px ${color}` };
+  }
   const options: ChessboardOptions = {
     id, position: fen, boardOrientation: orientation,
     allowDragging: Boolean(onMove), allowDrawingArrows: true, arrows,
     lightSquareStyle: { backgroundColor: theme.light }, darkSquareStyle: { backgroundColor: theme.dark },
     squareStyles, boardStyle: { borderRadius: 5, boxShadow: '0 12px 30px rgba(0,0,0,.28)', overflow: 'hidden' },
+    onSquareClick: ({ square }) => onSquare?.(square),
     clearArrowsOnClick: false, clearArrowsOnPositionChange: true,
     onArrowsChange: ({ arrows: next }) => setArrows(next),
     onSquareRightClick: ({ square }) => {
@@ -54,5 +62,17 @@ export function ChessBoard({ id, fen, orientation, lastMove, checkSquare, analys
       return false;
     },
   };
-  return <div className={`board-shell ${analysis ? 'analysis-board' : ''}`} onContextMenu={(event) => event.preventDefault()}><Chessboard options={options} /></div>;
+  const files = orientation === 'white' ? 'abcdefgh' : 'hgfedcba';
+  const ranks = orientation === 'white' ? '87654321' : '12345678';
+  return <div className={`board-shell ${analysis ? 'analysis-board' : ''}`} onContextMenu={(event) => event.preventDefault()}>
+    <Chessboard options={options} />
+    {valueTiles && <div className="move-value-grid" aria-hidden="true">
+      {Object.entries(valueTiles).map(([destination, row]) => <div key={destination}
+        className={`move-value-tile${row.compliant ? '' : ' excluded'}`}
+        style={{ gridColumn: files.indexOf(destination[0]) + 1, gridRow: ranks.indexOf(destination[1]) + 1,
+          color: estimateColor(row.value) }}>
+        <span>{row.compliant ? '' : '× '}{formatEstimate(row.value)}{row.terminal ? '*' : ''}</span>
+      </div>)}
+    </div>}
+  </div>;
 }

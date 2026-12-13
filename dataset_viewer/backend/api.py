@@ -145,6 +145,13 @@ def create_app() -> FastAPI:
         try: return app.state.registry.detail(challenge_id.upper())
         except KeyError: raise HTTPException(404, "Challenge not found") from None
 
+    @app.get("/api/gameplay/challenges")
+    def gameplay_challenges(q: str = Query("", max_length=512),
+                            offset: int = Query(0, ge=0), limit: int = Query(30, ge=1, le=60),
+                            grammar_only: bool = True):
+        return app.state.registry.gameplay_challenges(q, offset=offset, limit=limit,
+                                                     grammar_only=grammar_only)
+
     @app.get("/api/performance/latest")
     def latest_performance(challenge_id: str, checkpoint_id: str,
                            text_variant_id: str | None = None,

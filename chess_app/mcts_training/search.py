@@ -161,6 +161,7 @@ class SearchResult:
     seconds: float
     diagnostics: dict = field(default_factory=dict)
     action_values: dict[str, float | None] = field(default_factory=dict)
+    priors: dict[str, float] = field(default_factory=dict)
 
 
 class MCTSAgent:
@@ -301,7 +302,8 @@ class MCTSAgent:
         node.minimax = value
         return value
 
-    def search(self, game: ChessGame, *, temperature: float = 0.0, add_noise: bool = False) -> SearchResult:
+    def search(self, game: ChessGame, *, temperature: float = 0.0, add_noise: bool = False,
+               should_stop=lambda: False) -> SearchResult:
         if game.is_over:
             raise ValueError("cannot search a terminal game")
         if not math.isfinite(temperature) or temperature < 0:
@@ -327,6 +329,8 @@ class MCTSAgent:
                                                or isinstance(root.game, MirroredChallengeGame))
         probe_board = root.game.board
         for move, edge in root.edges.items():
+            if should_stop():
+                raise InterruptedError("Search cancelled")
             if not probe_rules:
                 # SELF can win immediately only through ordinary checkmate.
                 # Avoid running the rule controller on nonmating probe moves.
@@ -363,6 +367,8 @@ class MCTSAgent:
                 edge.prior = (1 - self.config.noise_fraction) * edge.prior + self.config.noise_fraction * sample / total
         completed_simulations = 0
         for _ in range(self.config.simulations):
+            if should_stop():
+                raise InterruptedError("Search cancelled")
             # At least one visit supplies an honest policy target. Time limits
             # are soft and checked between complete simulations.
             if completed_simulations and self._move_deadline is not None and perf_counter() >= self._move_deadline:
@@ -444,6 +450,7 @@ class MCTSAgent:
         action_values = {action: edge.q if edge.visits else None
                          for action, edge in root.edges.items()}
         result = SearchResult(move, policy, visits, value, completed_simulations,
-                              perf_counter() - started, diagnostics, action_values)
+                              perf_counter() - started, diagnostics, action_values,
+                              {action: edge.prior for action, edge in root.edges.items()})
         self.last_result = result
         return result
