@@ -219,7 +219,7 @@ export default function App() {
           {new Date(item.created_at).toLocaleString()} · {item.status}
         </button>)}
       </aside>
-      <section className="work-panel">
+      <section className="work-panel run-content">
         {status && <p role="alert">{status}</p>}
         {run ? <>
           <div className="run-summary">
@@ -238,7 +238,7 @@ export default function App() {
             {run.games.map((item, index) => <button key={item.id} aria-pressed={game?.id === item.id}
               onClick={() => setGameId(item.id)}>Game {index + 1} · {item.result ?? item.status}</button>)}
           </div>
-          {game ? <GameViewer key={game.id} game={game} agents={agents} checkpoints={chess}
+          {game ? <GameViewer key={game.id} game={game} agents={agents}
             natural={run.natural_language} submittedGrammar={run.challenge} challengeId={run.challenge_id}
             originalPrediction={run.original_prediction} parser={parsers.find(item =>
               item.checkpoint_id === run.parser_checkpoint)?.display_name ?? run.parser_checkpoint}/> : <p>Waiting for the first game.</p>}

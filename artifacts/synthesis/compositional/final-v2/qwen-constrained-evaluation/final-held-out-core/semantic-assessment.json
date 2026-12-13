@@ -1,0 +1,787 @@
+{
+  "split": "DS000008:test",
+  "population": 10,
+  "roster": "artifacts/synthesis/compositional/final-v2/qwen-constrained-evaluation/final-held-out-core/selection.json",
+  "method": "Single-reviewer comparison of saved grammar outputs to the prompt and reference interpretation, using the established Core validation categories. Noncanonical cases were reviewed for behavior through their grammar predicates and rule scopes. No exhaustive trajectory search or independent agreement estimate.",
+  "categories": {
+    "A": "Canonical match",
+    "B": "Behavioral equivalence supported by an implementation argument",
+    "C": "Localized repair",
+    "D": "Structural reconstruction",
+    "E": "Major misunderstanding or invalid expression requiring rebuilding"
+  },
+  "models": {
+    "flan_t5_base_epoch_20": {
+      "source": "artifacts/synthesis/compositional/final-v2/qwen-constrained-evaluation/final-held-out-core/flan_t5_base_epoch_20.json",
+      "counts": {
+        "A": 1,
+        "B": 0,
+        "C": 1,
+        "D": 6,
+        "E": 2
+      },
+      "confirmed_semantic_count": 1,
+      "examples": [
+        {
+          "example_id": "EX000600",
+          "challenge_id": "CH000192",
+          "text": "Chess, but you move to dark squares on odd moves, or move to light squares on even moves.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(FROM(T)),DARK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+          "validation_error": null,
+          "category": "E",
+          "explanation": "Forbids leaving dark squares and bans several piece types. Neither the destination-color rule nor the player's move parity is represented."
+        },
+        {
+          "example_id": "EX000617",
+          "challenge_id": "CH000209",
+          "text": "Chess, but the only piece, or pawn, you can take is the piece, or pawn, your opponent just moved.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),NEQ(TYPE(MAN(T)),CAPTURED_TYPE(T))),AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Builds a set of capture-type tests. It needs a same-piece condition tied to the opponent's immediately preceding move, including the reference's en-passant handling."
+        },
+        {
+          "example_id": "EX000678",
+          "challenge_id": "CH001076",
+          "text": "Move a piece or pawn to b5 at least once.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))",
+          "validation_error": null,
+          "category": "A",
+          "explanation": "Matches the reference requirement to move to b5 at least once."
+        },
+        {
+          "example_id": "EX000679",
+          "challenge_id": "CH001077",
+          "text": "Move your queen, then make a capture, in that order.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Keeps the two-step sequence. Change the first event from capturing a queen to moving one's queen, and drop the queen-victim restriction from the second capture."
+        },
+        {
+          "example_id": "EX000680",
+          "challenge_id": "CH001078",
+          "text": "Win while attacking an enemy rook.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(AT_END(EXISTS(r,MANS(OPP,ROOK),ATTACKED(r))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(AT_END(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Uses a terminal condition, but tests an opponent rook capture. The terminal predicate must inspect enemy rooks currently under attack."
+        },
+        {
+          "example_id": "EX000681",
+          "challenge_id": "CH001079",
+          "text": "Give check at least once with a capture and once without capturing.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(AT_END(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),CHECK(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),CHECK(T))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(ACHIEVE(AND(CAPTURE(T),CHECK(T))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Uses one capture-and-check objective and omits the independent noncapture check. The existing predicate also lacks the SELF actor filter."
+        },
+        {
+          "example_id": "EX000682",
+          "challenge_id": "CH000072-0001",
+          "text": "If you move a piece other than a pawn from the kingside to the queenside, you lose.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TO(PREVIOUS_TURN(T,SELF)),TO(PREVIOUS_TURN(T,SELF))),EQ(TO(PREVIOUS_TURN(T,SELF)),TO(PREVIOUS_TURN(T,SELF))),EQ(TO(T),e1))),FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),DEFINED(PREVIOUS_TURN(T,SELF)))))",
+          "validation_error": null,
+          "category": "E",
+          "explanation": "Restricts previous-move-dependent outcomes and the square e1. It does not model a crossing between the two file groups."
+        },
+        {
+          "example_id": "EX000683",
+          "challenge_id": "CH001080",
+          "text": "At some point, have a pawn on the h-file while your opponent has no pawn on that file.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EXISTS(p,MANS(SELF,PAWN),EQ(FILE(SQUARE(p)),H)),FORALL(o,MANS(OPP,PAWN),NEQ(FILE(SQUARE(o)),H)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),H))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Tests a pawn moving to the h-file. The condition needs simultaneous board occupancy, including the absence of opposing h-file pawns."
+        },
+        {
+          "example_id": "EX000684",
+          "challenge_id": "CH001081",
+          "text": "Never have two of your bishops attacked at the same time.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(EXISTS(b,MANS(SELF,BISHOP),EXISTS(c,MANS(SELF,BISHOP),AND(NEQ(SQUARE(b),SQUARE(c)),ATTACKED(b),ATTACKED(c))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),FORBID(EXISTS(m,MANS(SELF,BISHOP),ATTACKED(m))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Triggers on a single attacked bishop or an opponent capture of a bishop. The intended failure is two distinct friendly bishops attacked in the same position."
+        },
+        {
+          "example_id": "EX000685",
+          "challenge_id": "CH001082",
+          "text": "Capture with a queen at least once, and win with a queen on one of the four central squares.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),AT_END(EXISTS(q,MANS(SELF,QUEEN),OR(EQ(SQUARE(q),d4),EQ(SQUARE(q),e4),EQ(SQUARE(q),d5),EQ(SQUARE(q),e5)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN),EQ(DISTANCE(FROM(T),TO(T)),1))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Restricts queen captures to one-square moves and omits the independent terminal condition for a queen on a central square."
+        }
+      ]
+    },
+    "original_qwen_epoch_5": {
+      "source": "artifacts/synthesis/compositional/final-v2/qwen-constrained-evaluation/final-held-out-core/original_qwen_epoch_5.json",
+      "counts": {
+        "A": 2,
+        "B": 0,
+        "C": 2,
+        "D": 6,
+        "E": 0
+      },
+      "confirmed_semantic_count": 2,
+      "examples": [
+        {
+          "example_id": "EX000600",
+          "challenge_id": "CH000192",
+          "text": "Chess, but you move to dark squares on odd moves, or move to light squares on even moves.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0)),AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),1))),WHEN(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),1)),AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Uses two WHEN clauses about parity changes and never checks square colors. Rebuild as a restriction on each own move's destination, conditional on own-move parity."
+        },
+        {
+          "example_id": "EX000617",
+          "challenge_id": "CH000209",
+          "text": "Chess, but the only piece, or pawn, you can take is the piece, or pawn, your opponent just moved.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),EQ(CAPTURED_TYPE(T),CAPTURED_TYPE(PREVIOUS_TURN(T,OPP)))),WHEN(AND(EQ(ACTOR(T),OPP),CAPTURE(T)),NOT(EQ(CAPTURED_TYPE(T),CAPTURED_TYPE(PREVIOUS_TURN(T,OPP))))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Compares victim piece types and adds future obligations for both players. The reference instead checks the identity of the current victim via the immediately preceding opponent move."
+        },
+        {
+          "example_id": "EX000678",
+          "challenge_id": "CH001076",
+          "text": "Move a piece or pawn to b5 at least once.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))",
+          "validation_error": null,
+          "category": "A",
+          "explanation": "Matches the reference requirement to move to b5 at least once."
+        },
+        {
+          "example_id": "EX000679",
+          "challenge_id": "CH001077",
+          "text": "Move your queen, then make a capture, in that order.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+          "validation_error": null,
+          "category": "A",
+          "explanation": "Matches the reference sequence of an own queen move followed by an own capture."
+        },
+        {
+          "example_id": "EX000680",
+          "challenge_id": "CH001078",
+          "text": "Win while attacking an enemy rook.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(AT_END(EXISTS(r,MANS(OPP,ROOK),ATTACKED(r))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),ATTACKED(MAN(T)),EQ(CAPTURED_TYPE(T),ROOK))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Tests whether the mover was attacked and a rook was captured. The terminal predicate must inspect an attacked opponent rook in the final position."
+        },
+        {
+          "example_id": "EX000681",
+          "challenge_id": "CH001079",
+          "text": "Give check at least once with a capture and once without capturing.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(AT_END(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),CHECK(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),CHECK(T))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),CHECK(T))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Both goals are already present. Add CAPTURE to the first check objective so the second noncapture check cannot satisfy both."
+        },
+        {
+          "example_id": "EX000682",
+          "challenge_id": "CH000072-0001",
+          "text": "If you move a piece other than a pawn from the kingside to the queenside, you lose.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),PAWN),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(TO(T)),5))))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Uses global turn parity and destination ranks. The forbidden condition needs departure and arrival files partitioned into kingside and queenside."
+        },
+        {
+          "example_id": "EX000683",
+          "challenge_id": "CH001080",
+          "text": "At some point, have a pawn on the h-file while your opponent has no pawn on that file.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EXISTS(p,MANS(SELF,PAWN),EQ(FILE(SQUARE(p)),H)),FORALL(o,MANS(OPP,PAWN),NEQ(FILE(SQUARE(o)),H)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(EXISTS(m,MANS(SELF,PAWN),EQ(FILE(SQUARE(m)),H))),FORBID(AND(EQ(ACTOR(T),OPP),NOT(EXISTS(m,MANS(OPP,PAWN),EQ(FILE(SQUARE(m)),H))))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Splits the occupancy tests into an achievement and a separate restriction on opponent moves. Both board conditions must hold at the same instant."
+        },
+        {
+          "example_id": "EX000684",
+          "challenge_id": "CH001081",
+          "text": "Never have two of your bishops attacked at the same time.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(EXISTS(b,MANS(SELF,BISHOP),EXISTS(c,MANS(SELF,BISHOP),AND(NEQ(SQUARE(b),SQUARE(c)),ATTACKED(b),ATTACKED(c))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(EXISTS(m,MANS(SELF,BISHOP),EXISTS(n,MANS(SELF,BISHOP),AND(NEQ(SQUARE(m),SQUARE(n)),ATTACKED(MAN(T)),ATTACKED(MAN(T)))))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Finds two distinct friendly bishops, but tests the moved piece twice. Apply ATTACKED to each of the two bound bishops."
+        },
+        {
+          "example_id": "EX000685",
+          "challenge_id": "CH001082",
+          "text": "Capture with a queen at least once, and win with a queen on one of the four central squares.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),AT_END(EXISTS(q,MANS(SELF,QUEEN),OR(EQ(SQUARE(q),d4),EQ(SQUARE(q),e4),EQ(SQUARE(q),d5),EQ(SQUARE(q),e5)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),c1),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Gets the queen-capture objective right. The other objective needs a terminal board condition for a friendly queen on a central square, replacing the c1 rook-capture event."
+        }
+      ]
+    },
+    "compositional_qwen_epoch_5": {
+      "source": "artifacts/synthesis/compositional/final-v2/qwen-constrained-evaluation/final-held-out-core/compositional_qwen_epoch_5.json",
+      "counts": {
+        "A": 2,
+        "B": 0,
+        "C": 4,
+        "D": 3,
+        "E": 1
+      },
+      "confirmed_semantic_count": 2,
+      "examples": [
+        {
+          "example_id": "EX000600",
+          "challenge_id": "CH000192",
+          "text": "Chess, but you move to dark squares on odd moves, or move to light squares on even moves.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(TO(T)),DARK),EQ(MOD(PLAYER_TURN_NUMBER(T),2),1))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Uses an own-move forbid with both relevant observables. Reverse the odd-turn dark-square test and add the even-turn light-square branch inside the predicate."
+        },
+        {
+          "example_id": "EX000617",
+          "challenge_id": "CH000209",
+          "text": "Chess, but the only piece, or pawn, you can take is the piece, or pawn, your opponent just moved.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),DEFINED(PREVIOUS_TURN(T,OPP)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Keeps the own-capture forbid and previous-opponent reference. Replace the victim-type comparison block with the reference's defined-turn, victim-square and en-passant guard."
+        },
+        {
+          "example_id": "EX000678",
+          "challenge_id": "CH001076",
+          "text": "Move a piece or pawn to b5 at least once.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))",
+          "validation_error": null,
+          "category": "A",
+          "explanation": "Matches the reference requirement to move to b5 at least once."
+        },
+        {
+          "example_id": "EX000679",
+          "challenge_id": "CH001077",
+          "text": "Move your queen, then make a capture, in that order.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+          "validation_error": null,
+          "category": "A",
+          "explanation": "Matches the reference sequence of an own queen move followed by an own capture."
+        },
+        {
+          "example_id": "EX000680",
+          "challenge_id": "CH001078",
+          "text": "Win while attacking an enemy rook.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(AT_END(EXISTS(r,MANS(OPP,ROOK),ATTACKED(r))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),ATTACKED(MAN(T)),EQ(CAPTURED_TYPE(T),ROOK)) ))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Uses an at-any-time capture predicate about the mover. Both terminal scope and the board-state test for an attacked enemy rook need replacement."
+        },
+        {
+          "example_id": "EX000681",
+          "challenge_id": "CH001079",
+          "text": "Give check at least once with a capture and once without capturing.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(AT_END(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),CHECK(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),CHECK(T))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Keeps separate own-move objectives. Require capture in the first objective and check in the second."
+        },
+        {
+          "example_id": "EX000682",
+          "challenge_id": "CH000072-0001",
+          "text": "If you move a piece other than a pawn from the kingside to the queenside, you lose.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(AND(IN(ROOK,MINOR),EQ(FILE(TO(T)),C),EQ(RANK(TO(T)),2)),AND(IN(ROOK,MINOR),EQ(FILE(TO(T)),D),EQ(RANK(TO(T)),1))))))",
+          "validation_error": null,
+          "category": "E",
+          "explanation": "The fixed destination tests are gated by IN(ROOK,MINOR), which is false. It also fails to represent the crossing between file groups."
+        },
+        {
+          "example_id": "EX000683",
+          "challenge_id": "CH001080",
+          "text": "At some point, have a pawn on the h-file while your opponent has no pawn on that file.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EXISTS(p,MANS(SELF,PAWN),EQ(FILE(SQUARE(p)),H)),FORALL(o,MANS(OPP,PAWN),NEQ(FILE(SQUARE(o)),H)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PAWN),EQ(FILE(SQUARE(m)),H)),EXISTS(n,MANS(OPP,PAWN),EQ(FILE(SQUARE(n)),H)))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Both h-file occupancy queries appear in one objective. Negate the opponent-pawn existence condition and remove the extra SELF-turn gate."
+        },
+        {
+          "example_id": "EX000684",
+          "challenge_id": "CH001081",
+          "text": "Never have two of your bishops attacked at the same time.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(EXISTS(b,MANS(SELF,BISHOP),EXISTS(c,MANS(SELF,BISHOP),AND(NEQ(SQUARE(b),SQUARE(c)),ATTACKED(b),ATTACKED(c))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,BISHOP),EXISTS(n,MANS(SELF,BISHOP),EQ(SQUARE(m),SQUARE(n)))))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Selects bishops on the same square and never tests attack. The distinctness and both attacked predicates are required, without the opponent-turn gate."
+        },
+        {
+          "example_id": "EX000685",
+          "challenge_id": "CH001082",
+          "text": "Capture with a queen at least once, and win with a queen on one of the four central squares.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),AT_END(EXISTS(q,MANS(SELF,QUEEN),OR(EQ(SQUARE(q),d4),EQ(SQUARE(q),e4),EQ(SQUARE(q),d5),EQ(SQUARE(q),e5)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),4)),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Represents four queen captures and an additional queen-capture goal. Replace the count goal with the missing final central-square occupancy rule."
+        }
+      ]
+    },
+    "corrective_qwen_epoch_3": {
+      "source": "artifacts/synthesis/compositional/final-v2/qwen-constrained-evaluation/final-held-out-core/corrective_qwen_epoch_3.json",
+      "counts": {
+        "A": 2,
+        "B": 0,
+        "C": 5,
+        "D": 1,
+        "E": 2
+      },
+      "confirmed_semantic_count": 2,
+      "examples": [
+        {
+          "example_id": "EX000600",
+          "challenge_id": "CH000192",
+          "text": "Chess, but you move to dark squares on odd moves, or move to light squares on even moves.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(TO(T)),DARK),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Correctly forbids dark destinations on even own moves. Add a branch forbidding light destinations on odd own moves."
+        },
+        {
+          "example_id": "EX000617",
+          "challenge_id": "CH000209",
+          "text": "Chess, but the only piece, or pawn, you can take is the piece, or pawn, your opponent just moved.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),DEFINED(PREVIOUS_TURN(T,OPP)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP)))))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Keeps the own-capture forbid and previous-opponent reference. Replace the victim-type comparison block with the reference's defined-turn, victim-square and en-passant guard."
+        },
+        {
+          "example_id": "EX000678",
+          "challenge_id": "CH001076",
+          "text": "Move a piece or pawn to b5 at least once.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))",
+          "validation_error": null,
+          "category": "A",
+          "explanation": "Matches the reference requirement to move to b5 at least once."
+        },
+        {
+          "example_id": "EX000679",
+          "challenge_id": "CH001077",
+          "text": "Move your queen, then make a capture, in that order.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+          "validation_error": null,
+          "category": "A",
+          "explanation": "Matches the reference sequence of an own queen move followed by an own capture."
+        },
+        {
+          "example_id": "EX000680",
+          "challenge_id": "CH001078",
+          "text": "Win while attacking an enemy rook.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(AT_END(EXISTS(r,MANS(OPP,ROOK),ATTACKED(r))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(EXISTS(r,MANS(OPP,ROOK),ATTACKED(r))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Identifies the attacked opponent rook correctly. Change ACHIEVE to AT_END so it must still be attacked in the final position."
+        },
+        {
+          "example_id": "EX000681",
+          "challenge_id": "CH001079",
+          "text": "Give check at least once with a capture and once without capturing.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(AT_END(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),CHECK(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),CHECK(T))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),EQ(TYPE(MAN(T)),PAWN))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Keeps separate own-move objectives. Add capture to the first check and replace the pawn-only atom in the second with a check predicate."
+        },
+        {
+          "example_id": "EX000682",
+          "challenge_id": "CH000072-0001",
+          "text": "If you move a piece other than a pawn from the kingside to the queenside, you lose.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(AND(OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F)),LTE(RANK(TO(T)),2)),AND(OR(EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H),EQ(FILE(FROM(T)),A),EQ(FILE(FROM(T)),B)),GTE(RANK(TO(T)),7))))))",
+          "validation_error": null,
+          "category": "D",
+          "explanation": "Includes origin files and excludes pawns, but groups files incorrectly and checks destination ranks. Rebuild the crossing predicate around kingside origin and queenside destination files."
+        },
+        {
+          "example_id": "EX000683",
+          "challenge_id": "CH001080",
+          "text": "At some point, have a pawn on the h-file while your opponent has no pawn on that file.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EXISTS(p,MANS(SELF,PAWN),EQ(FILE(SQUARE(p)),H)),FORALL(o,MANS(OPP,PAWN),NEQ(FILE(SQUARE(o)),H)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(ACHIEVE(EXISTS(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,PAWN),0),EQ(FILE(SQUARE(m)),H),NOT(EVER_OCCURRED(AND(GT(COUNT_MANS(OPP,PAWN),0),EQ(FILE(SQUARE(m)),H)))))))",
+          "validation_error": "expected ')', found 'end of input' at position 172",
+          "category": "E",
+          "explanation": "The incomplete expression fails static parsing. It also tests whether the opponent has pawns anywhere rather than requiring no opponent pawns on the h-file."
+        },
+        {
+          "example_id": "EX000684",
+          "challenge_id": "CH001081",
+          "text": "Never have two of your bishops attacked at the same time.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(FORBID(EXISTS(b,MANS(SELF,BISHOP),EXISTS(c,MANS(SELF,BISHOP),AND(NEQ(SQUARE(b),SQUARE(c)),ATTACKED(b),ATTACKED(c))))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(FORBID(EXISTS(m,MANS(SELF,BISHOP),EXISTS(n,MANS(SELF,BISHOP),ATTACKED(m) )))",
+          "validation_error": "expected ')', found 'end of input' at position 86",
+          "category": "E",
+          "explanation": "The incomplete expression fails static parsing. It checks one attacked bishop and omits a distinctness guard and the second attacked-bishop test."
+        },
+        {
+          "example_id": "EX000685",
+          "challenge_id": "CH001082",
+          "text": "Capture with a queen at least once, and win with a queen on one of the four central squares.",
+          "reference": {
+            "status": "translated",
+            "grammar_version": "1.1.0",
+            "rules": [
+              "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),AT_END(EXISTS(q,MANS(SELF,QUEEN),OR(EQ(SQUARE(q),d4),EQ(SQUARE(q),e4),EQ(SQUARE(q),d5),EQ(SQUARE(q),e5)))))"
+            ],
+            "assumptions": [],
+            "reason": ""
+          },
+          "raw_prediction": "TRANSLATED\nCHALLENGE(AT_END(EXISTS(q,MANS(SELF,QUEEN),EQ(SQUARE(q),c1)  )),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN),LTE(RANK(TO(T)),4))))",
+          "validation_error": null,
+          "category": "C",
+          "explanation": "Has both a terminal and an achievement rule. Replace c1 with the four center squares and remove the extra capture-destination rank restriction."
+        }
+      ]
+    }
+  }
+}

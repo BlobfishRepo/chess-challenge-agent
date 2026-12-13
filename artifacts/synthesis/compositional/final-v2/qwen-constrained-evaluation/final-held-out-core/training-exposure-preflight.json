@@ -1,0 +1,99 @@
+{
+  "scope": "Training manifests and training rows plus Core split membership only; protected test wording and labels were not resolved.",
+  "core_shared_registry_ids": 21,
+  "shared_by_original_core_split": {
+    "validation": 2,
+    "train": 17,
+    "test": 2
+  },
+  "checkpoints": {
+    "flan_t5_base_epoch_20": {
+      "training_rows": 1629,
+      "core_ids_in_training": 0,
+      "shared_historical_core_ids_in_training": 0,
+      "direct_test_ids_in_training": 0,
+      "reconstructed_train_sha256": "6cc3fe30070c382499b28c1255d25d4c9a4ffcffc7bdcc140c5186005c358d9a",
+      "archived_test_holdout": {
+        "source": "DS000008:test",
+        "examples": 10,
+        "rows_sha256": "6e2f1121a1a0d3af17a6b3df90b094c99fb6b462897c59218a1a65271d0a24b7",
+        "selected_validation": false
+      }
+    },
+    "original_qwen_epoch_5": {
+      "training_rows": 1629,
+      "core_ids_in_training": 0,
+      "shared_historical_core_ids_in_training": 0,
+      "direct_test_ids_in_training": 0,
+      "reconstructed_train_sha256": "6cc3fe30070c382499b28c1255d25d4c9a4ffcffc7bdcc140c5186005c358d9a",
+      "archived_test_holdout": {
+        "source": "DS000008:test",
+        "examples": 10,
+        "rows_sha256": "6e2f1121a1a0d3af17a6b3df90b094c99fb6b462897c59218a1a65271d0a24b7",
+        "selected_validation": false
+      }
+    },
+    "compositional_qwen_epoch_5": {
+      "training_rows": 6093,
+      "core_ids_in_training": 0,
+      "shared_historical_core_ids_in_training": 0,
+      "direct_test_ids_in_training": 0,
+      "reconstructed_train_sha256": "7b6c3d0edefb7c0921f189c6d4fea6aa4f283119b7526ae20f45fe5f13784713",
+      "archived_test_holdout": {
+        "source": "DS000008:test",
+        "examples": 10,
+        "rows_sha256": "6e2f1121a1a0d3af17a6b3df90b094c99fb6b462897c59218a1a65271d0a24b7",
+        "selected_validation": false
+      }
+    },
+    "corrective_all_epochs": {
+      "training_rows": 1131,
+      "core_ids_in_training": 0,
+      "shared_historical_core_ids_in_training": 0,
+      "direct_test_ids_in_training": 0,
+      "warm_start": "compositional_qwen_epoch_5",
+      "archived_holdout_gate": [
+        {
+          "source": "DS000008:validation",
+          "rows_checked": 10,
+          "overlapping_holdout_rows": 0
+        },
+        {
+          "source": "DS000008:test",
+          "rows_checked": 10,
+          "overlapping_holdout_rows": 0
+        },
+        {
+          "source": "DS000008:train",
+          "rows_checked": 50,
+          "overlapping_holdout_rows": 0
+        },
+        {
+          "source": "DS000009:validation",
+          "rows_checked": 67,
+          "overlapping_holdout_rows": 0
+        },
+        {
+          "source": "DS000010:validation",
+          "rows_checked": 114,
+          "overlapping_holdout_rows": 0
+        },
+        {
+          "source": "DS000011:validation",
+          "rows_checked": 777,
+          "overlapping_holdout_rows": 0
+        },
+        {
+          "source": "DS000012",
+          "rows_checked": 393,
+          "overlapping_holdout_rows": 0
+        },
+        {
+          "source": "DS000013",
+          "rows_checked": 384,
+          "overlapping_holdout_rows": 0
+        }
+      ]
+    }
+  }
+}

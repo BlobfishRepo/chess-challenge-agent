@@ -1,0 +1,3523 @@
+{
+  "epoch": 1,
+  "population": "generic",
+  "decoder": "causal_constrained",
+  "baseline_populations": {
+    "DS000009": {
+      "examples": 67,
+      "status_accuracy": 1,
+      "canonical_match_rate": 0.5074626865671642,
+      "invalid_outputs": 0,
+      "supported_examples": 67,
+      "rejected_examples": 0,
+      "executable_rate_on_supported": 1,
+      "false_acceptance_rate": null,
+      "fixture_count": 0,
+      "fixture_accuracy": null,
+      "macro_behavior_accuracy": null,
+      "macro_balanced_behavior_accuracy": null,
+      "macro_forbidden_move_recall": null,
+      "macro_allowed_move_accuracy": null,
+      "status_confusion": {
+        "translated->translated": 67
+      },
+      "transitions": {
+        "exact -> exact": 33,
+        "executable_incorrect -> executable_incorrect": 21,
+        "invalid_or_rejected -> executable_incorrect": 12,
+        "invalid_or_rejected -> exact": 1
+      },
+      "target_macro_exact": 0.43001063264221157,
+      "truncations": 0,
+      "constraint_failures": 0,
+      "mean_tokens": 37.37313432835821,
+      "latency_seconds": {
+        "mean": 2.7080554194073367,
+        "median": 1.9950990000215825,
+        "p95": 6.737487020005938
+      }
+    },
+    "combined": {
+      "examples": 67,
+      "status_accuracy": 1,
+      "canonical_match_rate": 0.5074626865671642,
+      "invalid_outputs": 0,
+      "supported_examples": 67,
+      "rejected_examples": 0,
+      "executable_rate_on_supported": 1,
+      "false_acceptance_rate": null,
+      "fixture_count": 0,
+      "fixture_accuracy": null,
+      "macro_behavior_accuracy": null,
+      "macro_balanced_behavior_accuracy": null,
+      "macro_forbidden_move_recall": null,
+      "macro_allowed_move_accuracy": null,
+      "status_confusion": {
+        "translated->translated": 67
+      },
+      "transitions": {
+        "exact -> exact": 33,
+        "executable_incorrect -> executable_incorrect": 21,
+        "invalid_or_rejected -> executable_incorrect": 12,
+        "invalid_or_rejected -> exact": 1
+      },
+      "target_macro_exact": 0.43001063264221157,
+      "truncations": 0,
+      "constraint_failures": 0,
+      "mean_tokens": 37.37313432835821,
+      "latency_seconds": {
+        "mean": 2.7080554194073367,
+        "median": 1.9950990000215825,
+        "p95": 6.737487020005938
+      }
+    }
+  },
+  "validation_report": {
+    "metrics": {
+      "examples": 67,
+      "status_accuracy": 1,
+      "canonical_match_rate": 0.4626865671641791,
+      "invalid_outputs": 0,
+      "supported_examples": 67,
+      "rejected_examples": 0,
+      "executable_rate_on_supported": 1,
+      "false_acceptance_rate": null,
+      "fixture_count": 0,
+      "fixture_accuracy": null,
+      "macro_behavior_accuracy": null,
+      "macro_balanced_behavior_accuracy": null,
+      "macro_forbidden_move_recall": null,
+      "macro_allowed_move_accuracy": null,
+      "status_confusion": {
+        "translated->translated": 67
+      }
+    },
+    "details": [
+      {
+        "example_id": "EX000097",
+        "group_id": "root:CH000101",
+        "text": "Pacifist challenge: you cannot check or capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000154",
+        "group_id": "root:CH000012",
+        "text": "Only capture with pawns.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000156",
+        "group_id": "root:CH000111",
+        "text": "Your pawns cannot capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000187",
+        "group_id": "root:CH000983",
+        "text": "The challenge fails whenever this is true: you castle.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000188",
+        "group_id": "root:CH000983",
+        "text": "Required: The following event or state is forbidden: you castle.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000189",
+        "group_id": "root:CH000983",
+        "text": "Formal challenge requirement: The challenge fails whenever this is true: you castle.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000310",
+        "group_id": "root:CH000111",
+        "text": "All pawn captures are forbidden for both colors.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000311",
+        "group_id": "root:CH000111",
+        "text": "A pawn taking a unit is losing regardless of who moved it.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000312",
+        "group_id": "root:CH000111",
+        "text": "The challenge ends if either player captures with a pawn.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000349",
+        "group_id": "root:CH001024",
+        "text": "Every turn of yours must be a non-capturing move.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000350",
+        "group_id": "root:CH001024",
+        "text": "Taking any enemy unit with any of your units is forbidden.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000351",
+        "group_id": "root:CH001024",
+        "text": "A capture on your turn immediately loses the challenge.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000352",
+        "group_id": "root:CH000983",
+        "text": "Castling is forbidden for you.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000353",
+        "group_id": "root:CH000983",
+        "text": "You lose if you perform either kind of castling.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000354",
+        "group_id": "root:CH000983",
+        "text": "Your king may move, but you may never castle.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000370",
+        "group_id": "root:CH000101",
+        "text": "Your turns must neither take a unit nor deliver check.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000371",
+        "group_id": "root:CH000101",
+        "text": "Giving check or capturing anything on your turn is forbidden.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000372",
+        "group_id": "root:CH000101",
+        "text": "You lose whenever your move checks the enemy king or takes an enemy unit.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KING))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000373",
+        "group_id": "root:CH000012",
+        "text": "You must use a pawn whenever you capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),NOT(EQ(RANK(TO(T)),2)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000374",
+        "group_id": "root:CH000012",
+        "text": "Your non-pawn units are forbidden from taking anything.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(TYPE(MAN(T)),PIECE))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000375",
+        "group_id": "root:CH000012",
+        "text": "Captures by you require a pawn as the moving unit.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),NOT(EQ(CAPTURED_TYPE(T),PAWN)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000388",
+        "group_id": "root:CH000111",
+        "text": "Pawn captures by you are not permitted.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000389",
+        "group_id": "root:CH000111",
+        "text": "You must avoid taking anything with a pawn.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000390",
+        "group_id": "root:CH000111",
+        "text": "Your pawns may move quietly but may never take a unit.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000391",
+        "group_id": "root:CH000111",
+        "text": "Pawns on both teams are allowed quiet moves only.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),NEQ(DELTA_RANK(T),0))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000407",
+        "group_id": "root:CH001024",
+        "text": "Any of your captures, including en passant, is a losing move.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000408",
+        "group_id": "root:CH000983",
+        "text": "Performing a castle with your own king fails this challenge.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000414",
+        "group_id": "root:CH000101",
+        "text": "On each of your turns, capturing and giving check are both losing actions.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000415",
+        "group_id": "root:CH000012",
+        "text": "Taking with a knight, bishop, rook, queen, or king loses; your pawn captures are fine.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(TYPE(MAN(T)),PIECE),OR(EQ(RANK(FROM(T)),2),EQ(RANK(FROM(T)),7)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000427",
+        "group_id": "root:CH000111",
+        "text": "A pawn of yours taking an enemy unit is a losing action.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000428",
+        "group_id": "root:CH000111",
+        "text": "Neither White nor Black may make any pawn capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000441",
+        "group_id": "root:CH001024",
+        "text": "You must leave opposing units uncaptured by all of your moves.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000442",
+        "group_id": "root:CH000983",
+        "text": "Neither a kingside nor a queenside castle is permitted on your turn.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000448",
+        "group_id": "root:CH000101",
+        "text": "No move of yours may be a capture or a checking move.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000449",
+        "group_id": "root:CH000012",
+        "text": "Whenever you take an enemy unit, the mover has to be one of your pawns.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000461",
+        "group_id": "root:CH000111",
+        "text": "Any time one of your pawns takes another unit, the challenge fails.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000463",
+        "group_id": "root:CH000111",
+        "text": "Neither player's pawns may capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000464",
+        "group_id": "root:CH000111",
+        "text": "Both players' pawns cannot capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000469",
+        "group_id": "root:CH001024",
+        "text": "You cannot capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000470",
+        "group_id": "root:CH001024",
+        "text": "You may not capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000471",
+        "group_id": "root:CH001024",
+        "text": "You must not capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000472",
+        "group_id": "root:CH000983",
+        "text": "You cannot castle.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000473",
+        "group_id": "root:CH000983",
+        "text": "You may not castle.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000474",
+        "group_id": "root:CH000983",
+        "text": "You must not castle.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000486",
+        "group_id": "root:CH000101",
+        "text": "Pacifist: you cannot check or capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000487",
+        "group_id": "root:CH000101",
+        "text": "You cannot capture or give check.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(CAPTURE(T),OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000488",
+        "group_id": "root:CH000101",
+        "text": "You may not check or capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(CHECK(T),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000489",
+        "group_id": "root:CH000012",
+        "text": "You can only capture with pawns.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000490",
+        "group_id": "root:CH000012",
+        "text": "Only your pawns may capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000494",
+        "group_id": "root:CH000111",
+        "text": "You cannot capture with pawns.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000495",
+        "group_id": "root:CH000111",
+        "text": "Pawn captures are forbidden for you.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000504",
+        "group_id": "root:CH000101",
+        "text": "Pacifist: cannot check or capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000516",
+        "group_id": "root:CH000060",
+        "text": "If two consecutive moves of one player are of the same vector, you lose.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(DELTA_FILE(T),DELTA_FILE(PREVIOUS_TURN(T,ACTOR(T)))),EQ(DELTA_RANK(T),DELTA_RANK(PREVIOUS_TURN(T,ACTOR(T)))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000523",
+        "group_id": "root:CH000098",
+        "text": "You can only move your king. Challenge starts on move 2.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),2),NEQ(TYPE(MAN(T)),KING))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KING),GT(TURN_NUMBER(T),1))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000531",
+        "group_id": "root:CH000012",
+        "text": "Chess, but you can only capture with pawns.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000550",
+        "group_id": "root:CH000111",
+        "text": "Pawns cannot capture.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000587",
+        "group_id": "root:CH000179",
+        "text": "You move your king until you're put in check.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CHECK(T)))),NEQ(TYPE(MAN(T)),KING))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(CHECK(T)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000700",
+        "group_id": "root:CH000239",
+        "text": "You cannot move a non-pawn piece if one of your pawns occupies the square immediately in front of it.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EXISTS(m,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(m)),FILE(FROM(T))),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(SQUARE(m)),ADD(RANK(FROM(T)),1))),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(SQUARE(m)),SUB(RANK(FROM(T)),1)))))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PAWN),EXISTS(n,MANS(SELF,PAWN),EQ(SQUARE(m),SQUARE(n)))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000727",
+        "group_id": "root:CH000274",
+        "text": "Chess, but every time one of your pawns steps on a square, you gain one piece step. Your pieces can only move by consuming three piece steps.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),GT(ADD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))),ADD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE))))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN)))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(WITHIN_AFTER(3,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(FROM(T)),FILE(TO(T)))),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000742",
+        "group_id": "root:CH000292",
+        "text": "The marriage counseling went wrong. Your opponent's queen and king must not move toward each other.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),OR(AND(EQ(TYPE(MAN(T)),QUEEN),EXISTS(m,MANS(OPP,KING),LT(DISTANCE(TO(T),SQUARE(m)),DISTANCE(FROM(T),SQUARE(m))))),AND(EQ(TYPE(MAN(T)),KING),EXISTS(m,MANS(OPP,QUEEN),LT(DISTANCE(TO(T),SQUARE(m)),DISTANCE(FROM(T),SQUARE(m)))))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,QUEEN),EXISTS(n,MANS(OPP,KING),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000899",
+        "group_id": "root:CH001135",
+        "text": "Within the first 18 plies, this must happen: at least one of your opponent's kings is on a light square.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(WITHIN(18,EXISTS(m,MANS(OPP,KING),EQ(COLOR(SQUARE(m)),LIGHT))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(WITHIN(18,EXISTS(m,MANS(OPP,KING),EQ(COLOR(SQUARE(m)),LIGHT))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000915",
+        "group_id": "root:CH001151",
+        "text": "When you win, this must be true: the difference in the players' major pieces counts is at most one.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(AT_END(LTE(ABS(SUB(COUNT_MANS(SELF,MAJOR),COUNT_MANS(OPP,MAJOR))),1)))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(AT_END(LTE(ABS(SUB(COUNT_MANS(SELF,MAJOR),COUNT_MANS(OPP,MAJOR))),1)))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000932",
+        "group_id": "root:CH001168",
+        "text": "Whenever your opponent makes a capture, within the next 8 plies this must be true: at least one of your non-pawn pieces is attacked and defended. The trigger ply does not count, and ending with a response still due fails. At least once, a move must end with this condition: you castle.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(WITHIN_AFTER(8,AND(EQ(ACTOR(T),OPP),CAPTURE(T)),EXISTS(m,MANS(SELF,PIECE),AND(ATTACKED(m),DEFENDED(m)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(WITHIN_AFTER(8,AND(EQ(ACTOR(T),OPP),CAPTURE(T)),EXISTS(m,MANS(SELF,PIECE),AND(ATTACKED(m),DEFENDED(m)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000946",
+        "group_id": "root:CH001182",
+        "text": "Whenever you give a check that is not checkmate, on your next turn this must be true: you move a king. The triggering move cannot count, and ending with a response still due fails.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(WHEN(AND(AND(EQ(ACTOR(T),SELF),CHECK(T)),NOT(CHECKMATE(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(WHEN(AND(AND(EQ(ACTOR(T),SELF),CHECK(T)),NOT(CHECKMATE(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000948",
+        "group_id": "root:CH001184",
+        "text": "In each complete non-overlapping block of 18 plies, this must be true at least once: you capture en passant or either player promotes a pawn. Ignore an incomplete final block.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(EACH_BLOCK(18,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(EACH_BLOCK(18,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))),AT_END(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX000990",
+        "group_id": "root:CH001226",
+        "text": "If your opponent gives check, it must be on a strictly later ply than one on which your opponent captures a pawn. At least once, a move must end with this condition: your opponent gives check.",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),OPP),CHECK(T))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": false,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      },
+      {
+        "example_id": "EX001009",
+        "group_id": "root:CH001245",
+        "text": "Complete these milestones in order on distinct plies: your opponent castles; then you move a king; then your opponent moves a knight. A later outstanding milestone cannot occur ahead of schedule. When you win, this must be true: all of your opponent's major pieces are undefended (also true if there are none).",
+        "expected": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT))),AT_END(FORALL(m,MANS(OPP,MAJOR),NOT(DEFENDED(m)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "prediction": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT))),AT_END(FORALL(m,MANS(OPP,MAJOR),NOT(DEFENDED(m)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "error": null,
+        "actual_status": "translated",
+        "status_correct": true,
+        "canonical_match": true,
+        "fixtures": [],
+        "legal_move_comparisons": 0,
+        "behavior_accuracy": null,
+        "forbidden_move_recall": null,
+        "allowed_move_accuracy": null,
+        "balanced_behavior_accuracy": null
+      }
+    ],
+    "limitations": "Behavior agreement is sampled, not proof of equivalence. Seed references and the template baseline share developer design; seed scores are wiring diagnostics."
+  },
+  "latency_seconds": {
+    "mean": 2.607825032833689,
+    "median": 2.036834300000919
+  },
+  "truncations": 0,
+  "raw_generations": {
+    "Pacifist challenge: you cannot check or capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))",
+      "finished": true,
+      "generated_tokens": 44,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 5.008746799983783
+    },
+    "Only capture with pawns.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 28,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.385455899988301
+    },
+    "Your pawns cannot capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.6206260999897495
+    },
+    "The challenge fails whenever this is true: you castle.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.7612763999786694
+    },
+    "Required: The following event or state is forbidden: you castle.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.601345000002766
+    },
+    "Formal challenge requirement: The challenge fails whenever this is true: you castle.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.6589040999824647
+    },
+    "All pawn captures are forbidden for both colors.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 27,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.082594799983781
+    },
+    "A pawn taking a unit is losing regardless of who moved it.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 27,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.61435459999484
+    },
+    "The challenge ends if either player captures with a pawn.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 27,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.7392783999966923
+    },
+    "Every turn of yours must be a non-capturing move.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.6404135999910068
+    },
+    "Taking any enemy unit with any of your units is forbidden.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.5818049000226893
+    },
+    "A capture on your turn immediately loses the challenge.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.5963033000007272
+    },
+    "Castling is forbidden for you.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.3813864999974612
+    },
+    "You lose if you perform either kind of castling.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.3913236999942455
+    },
+    "Your king may move, but you may never castle.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.5535998000123072
+    },
+    "Your turns must neither take a unit nor deliver check.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))",
+      "finished": true,
+      "generated_tokens": 31,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.4035294000059366
+    },
+    "Giving check or capturing anything on your turn is forbidden.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))",
+      "finished": true,
+      "generated_tokens": 31,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.89957769998
+    },
+    "You lose whenever your move checks the enemy king or takes an enemy unit.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KING))))))",
+      "finished": true,
+      "generated_tokens": 44,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KING))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 3.0792476999922656
+    },
+    "You must use a pawn whenever you capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),NOT(EQ(RANK(TO(T)),2)))))",
+      "finished": true,
+      "generated_tokens": 46,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),NOT(EQ(RANK(TO(T)),2)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 3.8188758000032976
+    },
+    "Your non-pawn units are forbidden from taking anything.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(TYPE(MAN(T)),PIECE))))",
+      "finished": true,
+      "generated_tokens": 35,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(TYPE(MAN(T)),PIECE))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.2916777999780606
+    },
+    "Captures by you require a pawn as the moving unit.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),NOT(EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "finished": true,
+      "generated_tokens": 48,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),NOT(EQ(CAPTURED_TYPE(T),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 3.3491858999768738
+    },
+    "Pawn captures by you are not permitted.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.112460399977863
+    },
+    "You must avoid taking anything with a pawn.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.0111954000021797
+    },
+    "Your pawns may move quietly but may never take a unit.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.036834300000919
+    },
+    "Pawns on both teams are allowed quiet moves only.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),NEQ(DELTA_RANK(T),0))))",
+      "finished": true,
+      "generated_tokens": 33,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),NEQ(DELTA_RANK(T),0))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.688104700006079
+    },
+    "Any of your captures, including en passant, is a losing move.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.56702449999284
+    },
+    "Performing a castle with your own king fails this challenge.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.253114299994195
+    },
+    "On each of your turns, capturing and giving check are both losing actions.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))",
+      "finished": true,
+      "generated_tokens": 31,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.7278210000076797
+    },
+    "Taking with a knight, bishop, rook, queen, or king loses; your pawn captures are fine.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(TYPE(MAN(T)),PIECE),OR(EQ(RANK(FROM(T)),2),EQ(RANK(FROM(T)),7)))))",
+      "finished": true,
+      "generated_tokens": 56,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(TYPE(MAN(T)),PIECE),OR(EQ(RANK(FROM(T)),2),EQ(RANK(FROM(T)),7)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 4.355316100001801
+    },
+    "A pawn of yours taking an enemy unit is a losing action.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.8939685000223108
+    },
+    "Neither White nor Black may make any pawn capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 27,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.761786300019594
+    },
+    "You must leave opposing units uncaptured by all of your moves.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.4731948999979068
+    },
+    "Neither a kingside nor a queenside castle is permitted on your turn.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.5825525000109337
+    },
+    "No move of yours may be a capture or a checking move.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))",
+      "finished": true,
+      "generated_tokens": 31,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CAPTURE(T),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.785005599987926
+    },
+    "Whenever you take an enemy unit, the mover has to be one of your pawns.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 35,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.409005200024694
+    },
+    "Any time one of your pawns takes another unit, the challenge fails.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.0893021000083536
+    },
+    "Neither player's pawns may capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 27,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.4594701000023633
+    },
+    "Both players' pawns cannot capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 27,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.629966799984686
+    },
+    "You cannot capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.3310652000072878
+    },
+    "You may not capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.4237231999868527
+    },
+    "You must not capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.6656519999960437
+    },
+    "You cannot castle.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.4279745999956504
+    },
+    "You may not castle.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.3974428999936208
+    },
+    "You must not castle.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 25,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.4505787000234704
+    },
+    "Pacifist: you cannot check or capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))",
+      "finished": true,
+      "generated_tokens": 44,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.470433399983449
+    },
+    "You cannot capture or give check.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)))))",
+      "finished": true,
+      "generated_tokens": 53,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),OR(EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 4.390925700019579
+    },
+    "You may not check or capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CHECK(T),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 21,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CHECK(T),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.3464056999946479
+    },
+    "You can only capture with pawns.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 35,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NEQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.975790099997539
+    },
+    "Only your pawns may capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.9513233000179753
+    },
+    "You cannot capture with pawns.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.9683303000056185
+    },
+    "Pawn captures are forbidden for you.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 1.9481853999895975
+    },
+    "Pacifist: cannot check or capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))",
+      "finished": true,
+      "generated_tokens": 44,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.3946067999931984
+    },
+    "If two consecutive moves of one player are of the same vector, you lose.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T))))))  )",
+      "finished": true,
+      "generated_tokens": 44,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(DEFINED(PREVIOUS_TURN(T,ACTOR(T))),EQ(FROM(T),TO(PREVIOUS_TURN(T,ACTOR(T)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 3.3905006000131834
+    },
+    "You can only move your king. Challenge starts on move 2.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KING),GT(TURN_NUMBER(T),1))))",
+      "finished": true,
+      "generated_tokens": 39,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NEQ(TYPE(MAN(T)),KING),GT(TURN_NUMBER(T),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 3.398451099987142
+    },
+    "Chess, but you can only capture with pawns.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.164809999987483
+    },
+    "Pawns cannot capture.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))",
+      "finished": true,
+      "generated_tokens": 34,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.331346699997084
+    },
+    "You move your king until you're put in check.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(CHECK(T)))))",
+      "finished": true,
+      "generated_tokens": 37,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 3.0073215999873355
+    },
+    "You cannot move a non-pawn piece if one of your pawns occupies the square immediately in front of it.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PAWN),EXISTS(n,MANS(SELF,PAWN),EQ(SQUARE(m),SQUARE(n)))))))",
+      "finished": true,
+      "generated_tokens": 53,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PAWN),EXISTS(n,MANS(SELF,PAWN),EQ(SQUARE(m),SQUARE(n)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 4.427731500007212
+    },
+    "Chess, but every time one of your pawns steps on a square, you gain one piece step. Your pieces can only move by consuming three piece steps.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN_AFTER(3,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(FROM(T)),FILE(TO(T)))),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))",
+      "finished": true,
+      "generated_tokens": 76,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(3,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(FROM(T)),FILE(TO(T)))),AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 6.628953699982958
+    },
+    "The marriage counseling went wrong. Your opponent's queen and king must not move toward each other.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,QUEEN),EXISTS(n,MANS(OPP,KING),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))))",
+      "finished": true,
+      "generated_tokens": 58,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,QUEEN),EXISTS(n,MANS(OPP,KING),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 4.737554599996656
+    },
+    "Within the first 18 plies, this must happen: at least one of your opponent's kings is on a light square.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN(18,EXISTS(m,MANS(OPP,KING),EQ(COLOR(SQUARE(m)),LIGHT))))",
+      "finished": true,
+      "generated_tokens": 33,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(18,EXISTS(m,MANS(OPP,KING),EQ(COLOR(SQUARE(m)),LIGHT))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.7001642000104766
+    },
+    "When you win, this must be true: the difference in the players' major pieces counts is at most one.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(AT_END(LTE(ABS(SUB(COUNT_MANS(SELF,MAJOR),COUNT_MANS(OPP,MAJOR))),1)))",
+      "finished": true,
+      "generated_tokens": 37,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(LTE(ABS(SUB(COUNT_MANS(SELF,MAJOR),COUNT_MANS(OPP,MAJOR))),1)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 2.917419700010214
+    },
+    "Whenever your opponent makes a capture, within the next 8 plies this must be true: at least one of your non-pawn pieces is attacked and defended. The trigger ply does not count, and ending with a response still due fails. At least once, a move must end with this condition: you castle.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN_AFTER(8,AND(EQ(ACTOR(T),OPP),CAPTURE(T)),EXISTS(m,MANS(SELF,PIECE),AND(ATTACKED(m),DEFENDED(m)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "finished": true,
+      "generated_tokens": 69,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(8,AND(EQ(ACTOR(T),OPP),CAPTURE(T)),EXISTS(m,MANS(SELF,PIECE),AND(ATTACKED(m),DEFENDED(m)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 6.021042399981525
+    },
+    "Whenever you give a check that is not checkmate, on your next turn this must be true: you move a king. The triggering move cannot count, and ending with a response still due fails.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(WHEN(AND(AND(EQ(ACTOR(T),SELF),CHECK(T)),NOT(CHECKMATE(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))",
+      "finished": true,
+      "generated_tokens": 50,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(AND(EQ(ACTOR(T),SELF),CHECK(T)),NOT(CHECKMATE(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 4.304505899985088
+    },
+    "In each complete non-overlapping block of 18 plies, this must be true at least once: you capture en passant or either player promotes a pawn. Ignore an incomplete final block.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(EACH_BLOCK(18,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))),AT_END(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "finished": true,
+      "generated_tokens": 94,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(18,ACHIEVE(OR(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))),AT_END(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 8.494393700006185
+    },
+    "If your opponent gives check, it must be on a strictly later ply than one on which your opponent captures a pawn. At least once, a move must end with this condition: your opponent gives check.": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),OPP),CHECK(T))))",
+      "finished": true,
+      "generated_tokens": 52,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 4.180789400008507
+    },
+    "Complete these milestones in order on distinct plies: your opponent castles; then you move a king; then your opponent moves a knight. A later outstanding milestone cannot occur ahead of schedule. When you win, this must be true: all of your opponent's major pieces are undefended (also true if there are none).": {
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT))),AT_END(FORALL(m,MANS(OPP,MAJOR),NOT(DEFENDED(m)))))",
+      "finished": true,
+      "generated_tokens": 84,
+      "truncated": false,
+      "translation": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT))),AT_END(FORALL(m,MANS(OPP,MAJOR),NOT(DEFENDED(m)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "decoding": "causal_constrained",
+      "latency_seconds": 7.581223899993347
+    }
+  }
+}

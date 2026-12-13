@@ -1,0 +1,104 @@
+{
+  "locked_at_utc": "2026-12-13T07:45:05.734000+00:00",
+  "selection_rule": [
+    "Maximize confirmed A+B on saved Core NLP validation (60).",
+    "Then maximize pooled canonical matches across full synthesis validation (958).",
+    "Then maximize held-out structure canonical matches; then prefer the earlier epoch."
+  ],
+  "selected_corrective_epoch": 3,
+  "validation_evidence": {
+    "1": {
+      "core_ab": 26,
+      "synthesis_exact": 723,
+      "held_out_structure_exact": 253,
+      "synthesis": {
+        "generic": {
+          "n": 67,
+          "exact": 31,
+          "baseline_exact": 34,
+          "report": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/full-validation-generic-001.json"
+        },
+        "expanded": {
+          "n": 114,
+          "exact": 107,
+          "baseline_exact": 98,
+          "report": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/full-validation-expanded-001.json"
+        },
+        "familiar": {
+          "n": 393,
+          "exact": 332,
+          "baseline_exact": 364,
+          "report": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/full-validation-familiar-001.json"
+        },
+        "compositional": {
+          "n": 384,
+          "exact": 253,
+          "baseline_exact": 310,
+          "report": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/full-validation-compositional-001.json"
+        }
+      }
+    },
+    "3": {
+      "core_ab": 26,
+      "synthesis_exact": 781,
+      "held_out_structure_exact": 273,
+      "synthesis": {
+        "generic": {
+          "n": 67,
+          "exact": 35,
+          "baseline_exact": 34,
+          "report": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/full-validation-generic-003.json"
+        },
+        "expanded": {
+          "n": 114,
+          "exact": 111,
+          "baseline_exact": 98,
+          "report": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/full-validation-expanded-003.json"
+        },
+        "familiar": {
+          "n": 393,
+          "exact": 362,
+          "baseline_exact": 364,
+          "report": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/full-validation-familiar-003.json"
+        },
+        "compositional": {
+          "n": 384,
+          "exact": 273,
+          "baseline_exact": 310,
+          "report": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/full-validation-compositional-003.json"
+        }
+      }
+    }
+  },
+  "roster": [
+    {
+      "name": "flan_t5_base_epoch_20",
+      "checkpoint": "runs/expanded-synthesis-base-native-30ep-v1/best",
+      "decoder": "seq2seq",
+      "weights": "model.safetensors",
+      "weights_sha256": "3048343305da99b149a5da19cf117cdde4d98de28de3b71ef341fd32902b52ca"
+    },
+    {
+      "name": "original_qwen_epoch_5",
+      "checkpoint": "runs/qwen2.5-coder-1.5b-pilot/main-v3/checkpoint-005",
+      "decoder": "causal",
+      "weights": "adapter_model.safetensors",
+      "weights_sha256": "199d5aefd9d68fe712f58cd87cee097a322f915c0f037f500910c733d370538a"
+    },
+    {
+      "name": "compositional_qwen_epoch_5",
+      "checkpoint": "artifacts/synthesis/compositional/final-v2/qwen-training-v1/checkpoint-005",
+      "decoder": "causal",
+      "weights": "adapter_model.safetensors",
+      "weights_sha256": "0f867a9d450b90a99d1821712ec9ad078fe852fbf80eced9427de4fafb8b4764"
+    },
+    {
+      "name": "corrective_qwen_epoch_3",
+      "checkpoint": "artifacts/synthesis/compositional/final-v2/qwen-targeted-corrective-v1/checkpoint-003",
+      "decoder": "causal",
+      "weights": "adapter_model.safetensors",
+      "weights_sha256": "c8f3528acc8eac1e39ec0e1f3133121b3408d0c83751d03186d76214eb4ee091"
+    }
+  ],
+  "generation": "Constrained greedy, native checkpoint tokenizer, saved generation limits"
+}

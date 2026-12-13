@@ -1,0 +1,392 @@
+{
+  "checkpoint": {
+    "name": "flan_t5_base_epoch_20",
+    "checkpoint": "runs/expanded-synthesis-base-native-30ep-v1/best",
+    "decoder": "seq2seq",
+    "weights": "model.safetensors",
+    "weights_sha256": "3048343305da99b149a5da19cf117cdde4d98de28de3b71ef341fd32902b52ca"
+  },
+  "n": 10,
+  "counts": {
+    "static_valid": 10,
+    "reward_machine_initializes": 10,
+    "canonical_match": 1
+  },
+  "latency_seconds": {
+    "mean": 2.515663900002255,
+    "median": 1.5675626000011107
+  },
+  "execution_scope": "Reward-machine initialization from ordinary starting position, not a proof over all histories",
+  "details": [
+    {
+      "example_id": "EX000600",
+      "challenge_id": "CH000192",
+      "text": "Chess, but you move to dark squares on odd moves, or move to light squares on even moves.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(FROM(T)),DARK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(FROM(T)),DARK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 261,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 8.408566500002053,
+      "canonical_match": false
+    },
+    {
+      "example_id": "EX000617",
+      "challenge_id": "CH000209",
+      "text": "Chess, but the only piece, or pawn, you can take is the piece, or pawn, your opponent just moved.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),NEQ(TYPE(MAN(T)),CAPTURED_TYPE(T))),AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),NEQ(TYPE(MAN(T)),CAPTURED_TYPE(T))),AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 156,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 3.8600712999759708,
+      "canonical_match": false
+    },
+    {
+      "example_id": "EX000678",
+      "challenge_id": "CH001076",
+      "text": "Move a piece or pawn to b5 at least once.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 36,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 0.7632578999910038,
+      "canonical_match": true
+    },
+    {
+      "example_id": "EX000679",
+      "challenge_id": "CH001077",
+      "text": "Move your queen, then make a capture, in that order.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 79,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 1.960807700001169,
+      "canonical_match": false
+    },
+    {
+      "example_id": "EX000680",
+      "challenge_id": "CH001078",
+      "text": "Win while attacking an enemy rook.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(EXISTS(r,MANS(OPP,ROOK),ATTACKED(r))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(AT_END(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(AT_END(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 50,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 1.1326527000055648,
+      "canonical_match": false
+    },
+    {
+      "example_id": "EX000681",
+      "challenge_id": "CH001079",
+      "text": "Give check at least once with a capture and once without capturing.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),CHECK(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),CHECK(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(CAPTURE(T),CHECK(T))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(ACHIEVE(AND(CAPTURE(T),CHECK(T))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 28,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 0.487939800019376,
+      "canonical_match": false
+    },
+    {
+      "example_id": "EX000682",
+      "challenge_id": "CH000072-0001",
+      "text": "If you move a piece other than a pawn from the kingside to the queenside, you lose.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TO(PREVIOUS_TURN(T,SELF)),TO(PREVIOUS_TURN(T,SELF))),EQ(TO(PREVIOUS_TURN(T,SELF)),TO(PREVIOUS_TURN(T,SELF))),EQ(TO(T),e1))),FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),DEFINED(PREVIOUS_TURN(T,SELF)))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TO(PREVIOUS_TURN(T,SELF)),TO(PREVIOUS_TURN(T,SELF))),EQ(TO(PREVIOUS_TURN(T,SELF)),TO(PREVIOUS_TURN(T,SELF))),EQ(TO(T),e1))),FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),DEFINED(PREVIOUS_TURN(T,SELF)))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 191,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 4.134209100011503,
+      "canonical_match": false
+    },
+    {
+      "example_id": "EX000683",
+      "challenge_id": "CH001080",
+      "text": "At some point, have a pawn on the h-file while your opponent has no pawn on that file.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EXISTS(p,MANS(SELF,PAWN),EQ(FILE(SQUARE(p)),H)),FORALL(o,MANS(OPP,PAWN),NEQ(FILE(SQUARE(o)),H)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),H))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),H))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 53,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 1.2740088000136893,
+      "canonical_match": false
+    },
+    {
+      "example_id": "EX000684",
+      "challenge_id": "CH001081",
+      "text": "Never have two of your bishops attacked at the same time.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(EXISTS(b,MANS(SELF,BISHOP),EXISTS(c,MANS(SELF,BISHOP),AND(NEQ(SQUARE(b),SQUARE(c)),ATTACKED(b),ATTACKED(c))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),FORBID(EXISTS(m,MANS(SELF,BISHOP),ATTACKED(m))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),FORBID(EXISTS(m,MANS(SELF,BISHOP),ATTACKED(m))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 77,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 1.7883142000064254,
+      "canonical_match": false
+    },
+    {
+      "example_id": "EX000685",
+      "challenge_id": "CH001082",
+      "text": "Capture with a queen at least once, and win with a queen on one of the four central squares.",
+      "expected": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),AT_END(EXISTS(q,MANS(SELF,QUEEN),OR(EQ(SQUARE(q),d4),EQ(SQUARE(q),e4),EQ(SQUARE(q),d5),EQ(SQUARE(q),e5)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "diagnostic": {
+        "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN),EQ(DISTANCE(FROM(T),TO(T)),1))))",
+        "finished": true,
+        "translation": {
+          "status": "translated",
+          "grammar_version": "1.1.0",
+          "rules": [
+            "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN),EQ(DISTANCE(FROM(T),TO(T)),1))))"
+          ],
+          "assumptions": [],
+          "reason": ""
+        },
+        "validation_error": null,
+        "decoding": "grammar_constrained",
+        "constraint_failure": false,
+        "generated_tokens": 63,
+        "truncated": false
+      },
+      "static_valid": true,
+      "reward_machine_initializes": true,
+      "runtime_error": null,
+      "seconds": 1.346810999995796,
+      "canonical_match": false
+    }
+  ]
+}
