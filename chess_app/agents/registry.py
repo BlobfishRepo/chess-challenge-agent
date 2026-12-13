@@ -80,6 +80,20 @@ def _ppo_factory(parameters: dict[str, Any], seed: int | None) -> MoveSelector:
     return _load_ppo(str(Path(path).resolve()), device)
 
 
+def _mcts_factory(parameters: dict[str, Any], seed: int | None) -> MoveSelector:
+    from chess_app.agents.mcts_agent import CheckpointMCTSAgent, default_nnue_path
+
+    checkpoint = Path(str(parameters.get("checkpoint") or os.environ.get(
+        "CHESS_MCTS_MODEL", "artifacts/mcts/final-agent/final-agent.pt"))).resolve()
+    nnue = Path(parameters.get("nnue") or default_nnue_path()).resolve()
+    device = str(parameters.get("device") or os.environ.get("CHESS_MCTS_DEVICE", "cpu"))
+    simulations = int(parameters.get("simulations", 64))
+    if simulations < 1 or simulations > 100000:
+        raise ValueError("MCTS simulations must be between 1 and 100000")
+    return CheckpointMCTSAgent(checkpoint, nnue, device=device,
+                               simulations=simulations, seed=seed or 0)
+
+
 agent_registry = AgentRegistry()
 agent_registry.register(AgentDefinition(
     type="random",
@@ -94,4 +108,16 @@ agent_registry.register(AgentDefinition(
     description="A trained MaskablePPO policy conditioned on Grammar v1.1.0 and reward-machine progress.",
     parameters=(),
     factory=_ppo_factory,
+))
+agent_registry.register(AgentDefinition(
+    type="mcts-checkpoint",
+    label="Final Core MCTS agent",
+    description="The evaluated policy checkpoint with frozen NNUE value and reward-machine-aware MCTS.",
+    parameters=(
+        AgentParameter("checkpoint", "path", description="Compatible reward-machine MCTS .pt checkpoint."),
+        AgentParameter("nnue", "path", description="Frozen Stockfish helper implementing frozen_eval."),
+        AgentParameter("device", "string", description="PyTorch device (cpu or cuda)."),
+        AgentParameter("simulations", "integer", description="MCTS simulations per move."),
+    ),
+    factory=_mcts_factory,
 ))

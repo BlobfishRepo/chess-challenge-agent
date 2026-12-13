@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import threading
+from contextlib import AsyncExitStack, asynccontextmanager
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -134,7 +135,21 @@ class BatchManager:
 def create_app(*, storage_path: Path | None = None) -> FastAPI:
     store = BatchStore(storage_path or Path("generated_games") / "batches")
     manager = BatchManager(store)
-    app = FastAPI(title="Chess Challenges API", version="1.0.0")
+    dataset_app = None
+    try:
+        from dataset_viewer.backend.api import create_app as create_dataset_app
+        dataset_app = create_dataset_app()
+    except ImportError:
+        pass
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        async with AsyncExitStack() as stack:
+            if dataset_app is not None:
+                await stack.enter_async_context(dataset_app.router.lifespan_context(dataset_app))
+            yield
+
+    app = FastAPI(title="Chess Challenges API", version="1.1.0", lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_methods=["*"], allow_headers=["*"])
 
     @app.get("/api/agents")
@@ -142,6 +157,19 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
         return [{"type": item.type, "label": item.label, "description": item.description,
                  "parameters": [{"name": p.name, "type": p.type, "required": p.required, "description": p.description} for p in item.parameters]}
                 for item in agent_registry.definitions()]
+
+    @app.get("/api/chess-checkpoints")
+    def chess_checkpoints() -> list[dict[str, Any]]:
+        from chess_app.agents.mcts_agent import default_nnue_path
+
+        checkpoint = Path("artifacts/mcts/final-agent/final-agent.pt").resolve()
+        nnue = default_nnue_path()
+        if not checkpoint.is_file():
+            return []
+        return [{"id": "final-core-20261207", "name": "Final Core agent",
+                 "path": str(checkpoint), "nnue": str(nnue), "available": nnue.is_file(),
+                 "blocker": None if nnue.is_file() else
+                    "Frozen Stockfish 18 NNUE helper with frozen_eval is not installed."}]
 
     @app.post("/api/challenges/validate")
     def validate_challenge(payload: dict[str, Any]) -> dict[str, Any]:
@@ -201,6 +229,10 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
     @app.post("/api/evaluations")
     def evaluate(_: EvaluationRequest) -> dict[str, Any]:
         return {"available": False, "provider": None, "score": None, "message": "No evaluator is configured."}
+
+    if dataset_app is not None:
+        # Retain the dataset viewer unchanged behind a collision-free prefix.
+        app.mount("/dataset-api", dataset_app)
 
     return app
 

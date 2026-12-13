@@ -3,6 +3,7 @@ import random
 import time
 
 import chess
+import pytest
 from fastapi.testclient import TestClient
 
 from chess_app.agents import AgentDefinition, AgentParameter, AgentRegistry, RandomAgent, agent_registry
@@ -37,13 +38,31 @@ def scripted(*moves):
 
 
 def test_agent_registry_metadata_validation_and_seed():
-    assert [item.type for item in agent_registry.definitions()] == ["random", "ppo"]
+    assert [item.type for item in agent_registry.definitions()] == ["random", "ppo", "mcts-checkpoint"]
     first = agent_registry.create(config(), seed=4)
     second = agent_registry.create(config(), seed=4)
     state_moves = tuple(move.uci() for move in chess.Board().legal_moves)
     from chess_app.core.player import GameSnapshot
     state = GameSnapshot(chess.STARTING_FEN, chess.WHITE, state_moves, state_moves, None)
     assert first.choose_move(state) == second.choose_move(state)
+
+
+def test_mcts_rejects_wrong_helper_before_constructing_evaluator(tmp_path, monkeypatch):
+    pytest.importorskip("torch")
+    from chess_app.agents.mcts_agent import CheckpointMCTSAgent
+    from chess_app.mcts_training import core_stockfish_eval, network
+
+    checkpoint = tmp_path / "model.pt"
+    checkpoint.touch()
+    helper = tmp_path / "stockfish"
+    helper.write_bytes(b"wrong build")
+    monkeypatch.setattr(network, "load_checkpoint", lambda *args, **kwargs: (
+        None, {"metadata": {"frozen_nnue_sha256": "0" * 64}},
+    ))
+    monkeypatch.setattr(core_stockfish_eval, "candidate_evaluator",
+                        lambda *args: pytest.fail("Unverified helper reached evaluator"))
+    with pytest.raises(ValueError, match="Frozen NNUE helper checksum mismatch"):
+        CheckpointMCTSAgent(checkpoint, helper)
 
 
 def test_match_maximum_plies_and_replay_positions():

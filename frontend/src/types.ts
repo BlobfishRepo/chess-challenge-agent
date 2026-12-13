@@ -1,5 +1,7 @@
 export type AgentConfig = { type: string; parameters: Record<string, unknown> };
 export type AgentDefinition = { type: string; label: string; description: string; parameters: Array<{name: string; type: string; required: boolean; description: string}> };
+export type ChessCheckpoint = { id: string; name: string; path: string; nnue: string; available: boolean; blocker: string | null };
+export type NLPCheckpoint = { checkpoint_id: string; display_name: string; name: string; recommended: boolean };
 export type MoveRecord = { ply: number; color: 'white' | 'black'; uci: string; san: string; fen_before: string; fen_after: string; in_check: boolean; check_square: string | null };
 export type RuleProgressRecord = {
   index: number; rule_id: string; kind: string; expression: string; state: string;
