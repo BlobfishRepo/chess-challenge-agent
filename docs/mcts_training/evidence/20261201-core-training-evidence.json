@@ -1,0 +1,4617 @@
+{
+  "files": [
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-mcts/summary.json",
+      "sha256": "89a37acfe4caef78558a569ff937878eff6fcee035a0cb7ba328670e6233882a",
+      "data": {
+        "attempts": 152,
+        "completed": 102,
+        "optimizer_updates": 152,
+        "terminal_label_positions": 6349,
+        "search_policy_positions": 12695,
+        "terminal_value_observations": 9728,
+        "rl_verified": true,
+        "terminal_policy_observations": 9728,
+        "active_terminal_policy_observations": 9725,
+        "terminal_policy_label_positions": 5924,
+        "policy_outcome_rl_verified": true,
+        "observation_count_scope": "Optimizer outcome samples include replay/resampling; label-position counts count collected trajectory positions",
+        "stop_reason": "round_budget",
+        "frozen_backbone_weight": 1.0,
+        "endgame_tablebase": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v10/tablebases",
+        "playing_strength_validated": false,
+        "final_validation": {
+          "samples": 2122,
+          "policy_kl": 0.7231262882962528,
+          "value_mse": 0.31666784529187114,
+          "teacher_top_move_agreement": 0.28699340245051835,
+          "objective": 1.039794133588124,
+          "scope": "Teacher imitation on reserved episodes; not playing strength."
+        },
+        "scope": "Teacher/outcome/visit fitting diagnostics only; no claim of playing gain before frozen comparison"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-mcts/coverage.json",
+      "sha256": "31209dd572c592512d3d55d3c1ed7e2cecfb9a71d3c69c1762e407a515227dba",
+      "data": {
+        "registered_training_rules": 50,
+        "all_rule_colors_have_policy_targets": true,
+        "missing_rule_colors": [],
+        "conditions": [
+          {
+            "challenge": "CH000003-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000003-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH000013-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000013-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000016",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000016",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000023-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000023-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000045",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000045",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000050-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000050-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000064",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000064",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000079",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000079",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000185",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000185",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000194",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000194",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000199",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000199",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000200",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000200",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH000207",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000207",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000208",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000208",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000217",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH000217",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001025",
+            "color": "black",
+            "attempts": 2,
+            "completed": 2
+          },
+          {
+            "challenge": "CH001025",
+            "color": "white",
+            "attempts": 2,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001032",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001032",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001033",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001033",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001036-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001036-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001037",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001037",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001038",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001038",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001039",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001039",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001040",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001040",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001041",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001041",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001042",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001042",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001043",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001043",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001044",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001044",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001045",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001045",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001046",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001046",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001047",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001047",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001048",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001048",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001049",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001049",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001050",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001050",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001051",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001051",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001052",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001052",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001053",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001053",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001054",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001054",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001055",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001055",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001056",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001056",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001057",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001057",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001058",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001058",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001059",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001059",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001060",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001060",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001061",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001061",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001062",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001062",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001063",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001063",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001064",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001064",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001065",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001065",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001066",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001066",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001067",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001067",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "standard",
+            "color": "black",
+            "attempts": 25,
+            "completed": 14
+          },
+          {
+            "challenge": "standard",
+            "color": "white",
+            "attempts": 25,
+            "completed": 17
+          }
+        ],
+        "scope": "Actual trajectory coverage only; completion and fitting do not establish playing strength"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-mcts/configuration.json",
+      "sha256": "a1e1d61971d03ccddf667354de3bf7503e93a1e8d1de2efb2c87030a6ea26790",
+      "data": {
+        "arguments": {
+          "policy": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results/mate_policy/policy.pt",
+          "corpus": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results/mate_policy/teacher.npz",
+          "nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "output": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v22/online-full-core-mcts",
+          "tablebase": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v10/tablebases",
+          "ordinary_fraction": 0.3333333333333333,
+          "variant": "mcts",
+          "scope": "core",
+          "policy_mode": "root",
+          "trainable": "context",
+          "value_head_only_grad": true,
+          "neural_exploration": 0.1,
+          "policy_outcome_weight": 0.5,
+          "actor_clip": 0.2,
+          "device": "cuda",
+          "reuse_tree": true,
+          "solve_tree": true,
+          "fpu_parent": false,
+          "threads": 2,
+          "rounds": 19,
+          "games_per_round": 8,
+          "workers": 4,
+          "simulations": 128,
+          "max_plies": 768,
+          "updates_per_round": 8,
+          "batch_size": 64,
+          "replay_games": 256,
+          "exploration_plies": 12,
+          "patience": 2,
+          "seconds": 5400.0,
+          "game_seconds": 90.0,
+          "move_seconds": 0.0,
+          "nnue_scale": 400.0,
+          "c_puct": 1.5,
+          "minimax_weight": 0.25,
+          "fpu_reduction": 0.2,
+          "learning_rate": 0.0001,
+          "teacher_weight": 1.0,
+          "anchor_weight": 0.25,
+          "outcome_weight": 0.1,
+          "max_teacher_regression": 0.05,
+          "seed": 2321200000,
+          "extend_checks": false,
+          "ab_mode": "full",
+          "ab_depth": 2,
+          "ab_nodes": 256,
+          "ab_every": 16,
+          "ab_seconds": 0.05,
+          "ab_weight": 0.5,
+          "nnue_prior_weight": 0.0,
+          "nnue_prior_temperature": 0.1
+        },
+        "input_sha256": {
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results/mate_policy/policy.pt": "579cbc4d044b2e2e4cd0b368d04136deb3b3e7573af2bc90542af36f6757eb6f",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results/mate_policy/teacher.npz": "e6915eec62bbf50bbcf3b21915249be48c49b26d222f20c11a12b78a73958308",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish": "e2f8e50330ce33126c13f8921110619986b66f3b14944e3972975e06ce694926",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v10/tablebases/manifest.json": "2e83d4558bbe6c933080918557d0c53093521b7dd142130d86ed3b7467a5be3f"
+        },
+        "source_sha256": {
+          "frozen_rl.py": "2b07183fba50335945005f4475ba6f7b7011bc02c06bf21f8b9ccb9b9337a05a",
+          "search.py": "1fe401c88b6336d70598e1c2905150f949222ffee124f56ef5211c6dd42fff18",
+          "frozen_nnue.py": "ccf17cca2a05f92d769a946925ed4b54fdb07bee489eb8f53f04bbe14096ef9f",
+          "network.py": "b8d94433b341e7b768e79a296474e306ec9fee5ed4f7ac6d9f348ff64935f1dc",
+          "train.py": "d60ae32286be09ed2b95edcfe81e7727460033bf1e5037eb8d01e65d254d28e1",
+          "outcome_actor.py": "505fe0596d28cb45aa347f21f9d8ede7b4041449ff10a3a1e9e3b327ec59a180"
+        },
+        "dataset": {
+          "schema": "registry-full-game-v1",
+          "datasets": [
+            {
+              "dataset_id": "DS000008",
+              "name": "Core",
+              "manifest_hash": "1db4fa5bdb419dfa247b47e015c4f4fd04ac53416d2e0b489a260e19e160ea56",
+              "ordinary_chess_baseline": {
+                "annotation_id": "AN000569",
+                "challenge_id": "CH000163",
+                "example_id": "EX000571",
+                "grammar": "CHALLENGE()"
+              }
+            }
+          ],
+          "splits": {
+            "train": [
+              {
+                "name": "CH001025",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000358",
+                    "challenge_id": "CH001025",
+                    "root_id": "CH001025",
+                    "annotation_id": "AN000358",
+                    "text_variant_id": "TV001176"
+                  }
+                ]
+              },
+              {
+                "name": "CH001033",
+                "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000507",
+                    "challenge_id": "CH001033",
+                    "root_id": "CH001033",
+                    "annotation_id": "AN000505",
+                    "text_variant_id": "TV001322"
+                  }
+                ]
+              },
+              {
+                "name": "CH001037",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000511",
+                    "challenge_id": "CH001037",
+                    "root_id": "CH001037",
+                    "annotation_id": "AN000509",
+                    "text_variant_id": "TV001326"
+                  }
+                ]
+              },
+              {
+                "name": "CH000064",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000517",
+                    "challenge_id": "CH000064",
+                    "root_id": "CH000064",
+                    "annotation_id": "AN000515",
+                    "text_variant_id": "TV000063"
+                  }
+                ]
+              },
+              {
+                "name": "CH000079",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(COLOR(TO(T)),COLOR(TO(PREVIOUS_TURN(T,OPP)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000518",
+                    "challenge_id": "CH000079",
+                    "root_id": "CH000079",
+                    "annotation_id": "AN000516",
+                    "text_variant_id": "TV000078"
+                  }
+                ]
+              },
+              {
+                "name": "CH000016",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(IN(TYPE(MAN(T)),PIECE),IN(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PIECE)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000533",
+                    "challenge_id": "CH000016",
+                    "root_id": "CH000016",
+                    "annotation_id": "AN000531",
+                    "text_variant_id": "TV000016"
+                  }
+                ]
+              },
+              {
+                "name": "CH000045",
+                "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000536",
+                    "challenge_id": "CH000045",
+                    "root_id": "CH000045",
+                    "annotation_id": "AN000534",
+                    "text_variant_id": "TV000044"
+                  }
+                ]
+              },
+              {
+                "name": "CH000003-0001",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000555",
+                    "challenge_id": "CH000003-0001",
+                    "root_id": "CH000003",
+                    "annotation_id": "AN000553",
+                    "text_variant_id": "TV000975"
+                  }
+                ]
+              },
+              {
+                "name": "CH000013-0001",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000556",
+                    "challenge_id": "CH000013-0001",
+                    "root_id": "CH000013",
+                    "annotation_id": "AN000554",
+                    "text_variant_id": "TV000977"
+                  }
+                ]
+              },
+              {
+                "name": "CH000023-0001",
+                "grammar": "CHALLENGE(FORBID(EXISTS(q,MANS(SELF,QUEEN),ATTACKED(q))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000563",
+                    "challenge_id": "CH000023-0001",
+                    "root_id": "CH000023",
+                    "annotation_id": "AN000561",
+                    "text_variant_id": "TV001775"
+                  }
+                ]
+              },
+              {
+                "name": "CH000185",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),LT(DISTANCE(FROM(T),TO(T)),3))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000593",
+                    "challenge_id": "CH000185",
+                    "root_id": "CH000185",
+                    "annotation_id": "AN000591",
+                    "text_variant_id": "TV001352"
+                  }
+                ]
+              },
+              {
+                "name": "CH000194",
+                "grammar": "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,PAWN),EXISTS(o,MANS(OPP,PAWN),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000602",
+                    "challenge_id": "CH000194",
+                    "root_id": "CH000194",
+                    "annotation_id": "AN000600",
+                    "text_variant_id": "TV001361"
+                  }
+                ]
+              },
+              {
+                "name": "CH000199",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(DELTA_FILE(T),0))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000607",
+                    "challenge_id": "CH000199",
+                    "root_id": "CH000199",
+                    "annotation_id": "AN000605",
+                    "text_variant_id": "TV001366"
+                  }
+                ]
+              },
+              {
+                "name": "CH000200",
+                "grammar": "CHALLENGE(FORBID(EXISTS(n,MANS(SELF,KNIGHT),NOT(EXISTS(m,MANS(SELF,PIECE),AND(NEQ(SQUARE(n),SQUARE(m)),EQ(DISTANCE(SQUARE(n),SQUARE(m)),1)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000608",
+                    "challenge_id": "CH000200",
+                    "root_id": "CH000200",
+                    "annotation_id": "AN000606",
+                    "text_variant_id": "TV001367"
+                  }
+                ]
+              },
+              {
+                "name": "CH000207",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000615",
+                    "challenge_id": "CH000207",
+                    "root_id": "CH000207",
+                    "annotation_id": "AN000613",
+                    "text_variant_id": "TV001374"
+                  }
+                ]
+              },
+              {
+                "name": "CH000208",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FILE(FROM(T)),FILE(FROM(PREVIOUS_TURN(T,SELF)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000616",
+                    "challenge_id": "CH000208",
+                    "root_id": "CH000208",
+                    "annotation_id": "AN000614",
+                    "text_variant_id": "TV001375"
+                  }
+                ]
+              },
+              {
+                "name": "CH000217",
+                "grammar": "CHALLENGE(AT_END(EQ(COUNT_MANS(SELF,PAWN),0)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000625",
+                    "challenge_id": "CH000217",
+                    "root_id": "CH000217",
+                    "annotation_id": "AN000623",
+                    "text_variant_id": "TV001384"
+                  }
+                ]
+              },
+              {
+                "name": "CH000050-0001",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000637",
+                    "challenge_id": "CH000050-0001",
+                    "root_id": "CH000050",
+                    "annotation_id": "AN000635",
+                    "text_variant_id": "TV001779"
+                  }
+                ]
+              },
+              {
+                "name": "CH001032",
+                "grammar": "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000638",
+                    "challenge_id": "CH001032",
+                    "root_id": "CH001032",
+                    "annotation_id": "AN000636",
+                    "text_variant_id": "TV001780"
+                  }
+                ]
+              },
+              {
+                "name": "CH001036-0001",
+                "grammar": "CHALLENGE(WITHIN_AFTER(8,AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000639",
+                    "challenge_id": "CH001036-0001",
+                    "root_id": "CH001036",
+                    "annotation_id": "AN000637",
+                    "text_variant_id": "TV001781"
+                  }
+                ]
+              },
+              {
+                "name": "CH001038",
+                "grammar": "CHALLENGE(AT_END(GTE(COUNT_MANS(SELF,PAWN),1)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000640",
+                    "challenge_id": "CH001038",
+                    "root_id": "CH001038",
+                    "annotation_id": "AN000638",
+                    "text_variant_id": "TV001782"
+                  }
+                ]
+              },
+              {
+                "name": "CH001039",
+                "grammar": "CHALLENGE(AT_END(GTE(ADD(COUNT_MANS(SELF,ROOK),COUNT_MANS(SELF,QUEEN)),1)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000641",
+                    "challenge_id": "CH001039",
+                    "root_id": "CH001039",
+                    "annotation_id": "AN000639",
+                    "text_variant_id": "TV001783"
+                  }
+                ]
+              },
+              {
+                "name": "CH001040",
+                "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000642",
+                    "challenge_id": "CH001040",
+                    "root_id": "CH001040",
+                    "annotation_id": "AN000640",
+                    "text_variant_id": "TV001784"
+                  }
+                ]
+              },
+              {
+                "name": "CH001041",
+                "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000643",
+                    "challenge_id": "CH001041",
+                    "root_id": "CH001041",
+                    "annotation_id": "AN000641",
+                    "text_variant_id": "TV001785"
+                  }
+                ]
+              },
+              {
+                "name": "CH001042",
+                "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000644",
+                    "challenge_id": "CH001042",
+                    "root_id": "CH001042",
+                    "annotation_id": "AN000642",
+                    "text_variant_id": "TV001786"
+                  }
+                ]
+              },
+              {
+                "name": "CH001043",
+                "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000645",
+                    "challenge_id": "CH001043",
+                    "root_id": "CH001043",
+                    "annotation_id": "AN000643",
+                    "text_variant_id": "TV001787"
+                  }
+                ]
+              },
+              {
+                "name": "CH001044",
+                "grammar": "CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000646",
+                    "challenge_id": "CH001044",
+                    "root_id": "CH001044",
+                    "annotation_id": "AN000644",
+                    "text_variant_id": "TV001788"
+                  }
+                ]
+              },
+              {
+                "name": "CH001045",
+                "grammar": "CHALLENGE(AT_END(EXISTS(n,MANS(SELF,KNIGHT),DEFENDED(n))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000647",
+                    "challenge_id": "CH001045",
+                    "root_id": "CH001045",
+                    "annotation_id": "AN000645",
+                    "text_variant_id": "TV001789"
+                  }
+                ]
+              },
+              {
+                "name": "CH001046",
+                "grammar": "CHALLENGE(AT_END(GTE(SUB(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)),0)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000648",
+                    "challenge_id": "CH001046",
+                    "root_id": "CH001046",
+                    "annotation_id": "AN000646",
+                    "text_variant_id": "TV001790"
+                  }
+                ]
+              },
+              {
+                "name": "CH001047",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LTE(DELTA_RANK(T),-3))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000649",
+                    "challenge_id": "CH001047",
+                    "root_id": "CH001047",
+                    "annotation_id": "AN000647",
+                    "text_variant_id": "TV001791"
+                  }
+                ]
+              },
+              {
+                "name": "CH001048",
+                "grammar": "CHALLENGE(FORBID(EXISTS(r,MANS(SELF,ROOK),AND(EQ(FILE(SQUARE(r)),A),ATTACKED(r)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000650",
+                    "challenge_id": "CH001048",
+                    "root_id": "CH001048",
+                    "annotation_id": "AN000648",
+                    "text_variant_id": "TV001792"
+                  }
+                ]
+              },
+              {
+                "name": "CH001049",
+                "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000651",
+                    "challenge_id": "CH001049",
+                    "root_id": "CH001049",
+                    "annotation_id": "AN000649",
+                    "text_variant_id": "TV001793"
+                  }
+                ]
+              },
+              {
+                "name": "CH001050",
+                "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000652",
+                    "challenge_id": "CH001050",
+                    "root_id": "CH001050",
+                    "annotation_id": "AN000650",
+                    "text_variant_id": "TV001794"
+                  }
+                ]
+              },
+              {
+                "name": "CH001051",
+                "grammar": "CHALLENGE(AT_END(GT(COUNT_MANS(SELF,MINOR),COUNT_MANS(OPP,MINOR))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000653",
+                    "challenge_id": "CH001051",
+                    "root_id": "CH001051",
+                    "annotation_id": "AN000651",
+                    "text_variant_id": "TV001795"
+                  }
+                ]
+              },
+              {
+                "name": "CH001052",
+                "grammar": "CHALLENGE(FORBID(GTE(SUB(COUNT_MANS(OPP,MAJOR),COUNT_MANS(SELF,MAJOR)),2)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000654",
+                    "challenge_id": "CH001052",
+                    "root_id": "CH001052",
+                    "annotation_id": "AN000652",
+                    "text_variant_id": "TV001796"
+                  }
+                ]
+              },
+              {
+                "name": "CH001053",
+                "grammar": "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,MINOR),AND(ATTACKED(p),NOT(DEFENDED(p))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000655",
+                    "challenge_id": "CH001053",
+                    "root_id": "CH001053",
+                    "annotation_id": "AN000653",
+                    "text_variant_id": "TV001797"
+                  }
+                ]
+              },
+              {
+                "name": "CH001054",
+                "grammar": "CHALLENGE(FORBID(NOT(EXISTS(p,MANS(SELF,PAWN),OR(EQ(FILE(SQUARE(p)),D),EQ(FILE(SQUARE(p)),E))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000656",
+                    "challenge_id": "CH001054",
+                    "root_id": "CH001054",
+                    "annotation_id": "AN000654",
+                    "text_variant_id": "TV001798"
+                  }
+                ]
+              },
+              {
+                "name": "CH001055",
+                "grammar": "CHALLENGE(FORBID(EXISTS(r,MANS(SELF,ROOK),EXISTS(n,MANS(SELF,KNIGHT),EQ(FILE(SQUARE(r)),FILE(SQUARE(n)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000657",
+                    "challenge_id": "CH001055",
+                    "root_id": "CH001055",
+                    "annotation_id": "AN000655",
+                    "text_variant_id": "TV001799"
+                  }
+                ]
+              },
+              {
+                "name": "CH001056",
+                "grammar": "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),EXISTS(p0,MANS(SELF,KNIGHT),AND(GTE(RANK(SQUARE(p0)),2),LTE(RANK(SQUARE(p0)),7),DEFENDED(p0))),EXISTS(p1,MANS(SELF,BISHOP),AND(GTE(RANK(SQUARE(p1)),2),LTE(RANK(SQUARE(p1)),7),DEFENDED(p1))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000658",
+                    "challenge_id": "CH001056",
+                    "root_id": "CH001056",
+                    "annotation_id": "AN000656",
+                    "text_variant_id": "TV001800"
+                  }
+                ]
+              },
+              {
+                "name": "CH001057",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000659",
+                    "challenge_id": "CH001057",
+                    "root_id": "CH001057",
+                    "annotation_id": "AN000657",
+                    "text_variant_id": "TV001801"
+                  }
+                ]
+              },
+              {
+                "name": "CH001058",
+                "grammar": "CHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),CHECK(T))),2)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000660",
+                    "challenge_id": "CH001058",
+                    "root_id": "CH001058",
+                    "annotation_id": "AN000658",
+                    "text_variant_id": "TV001802"
+                  }
+                ]
+              },
+              {
+                "name": "CH001059",
+                "grammar": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),CHECKMATE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000661",
+                    "challenge_id": "CH001059",
+                    "root_id": "CH001059",
+                    "annotation_id": "AN000659",
+                    "text_variant_id": "TV001803"
+                  }
+                ]
+              },
+              {
+                "name": "CH001060",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))),AT_END(GTE(COUNT_MANS(SELF,ROOK),2)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000662",
+                    "challenge_id": "CH001060",
+                    "root_id": "CH001060",
+                    "annotation_id": "AN000660",
+                    "text_variant_id": "TV001804"
+                  }
+                ]
+              },
+              {
+                "name": "CH001061",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))),FORBID(GT(SUB(COUNT_MANS(OPP,PAWN),COUNT_MANS(SELF,PAWN)),2)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000663",
+                    "challenge_id": "CH001061",
+                    "root_id": "CH001061",
+                    "annotation_id": "AN000661",
+                    "text_variant_id": "TV001805"
+                  }
+                ]
+              },
+              {
+                "name": "CH001062",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),LT(ADD(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))),3))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000664",
+                    "challenge_id": "CH001062",
+                    "root_id": "CH001062",
+                    "annotation_id": "AN000662",
+                    "text_variant_id": "TV001806"
+                  }
+                ]
+              },
+              {
+                "name": "CH001063",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),12),CHECK(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),16),CHECK(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000665",
+                    "challenge_id": "CH001063",
+                    "root_id": "CH001063",
+                    "annotation_id": "AN000663",
+                    "text_variant_id": "TV001807"
+                  }
+                ]
+              },
+              {
+                "name": "CH001064",
+                "grammar": "CHALLENGE(FORBID(AND(EXISTS(p,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(p)),B),ATTACKED(p))),EXISTS(p,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(p)),G),ATTACKED(p))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000666",
+                    "challenge_id": "CH001064",
+                    "root_id": "CH001064",
+                    "annotation_id": "AN000664",
+                    "text_variant_id": "TV001808"
+                  }
+                ]
+              },
+              {
+                "name": "CH001065",
+                "grammar": "CHALLENGE(AT_END(EXISTS(k,MANS(SELF,KING),EXISTS(p,MANS(SELF,ALL),EXISTS(q,MANS(SELF,ALL),AND(NEQ(SQUARE(k),SQUARE(p)),NEQ(SQUARE(k),SQUARE(q)),NEQ(SQUARE(p),SQUARE(q)),EQ(DISTANCE(SQUARE(k),SQUARE(p)),1),EQ(DISTANCE(SQUARE(k),SQUARE(q)),1)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000667",
+                    "challenge_id": "CH001065",
+                    "root_id": "CH001065",
+                    "annotation_id": "AN000665",
+                    "text_variant_id": "TV001809"
+                  }
+                ]
+              },
+              {
+                "name": "CH001066",
+                "grammar": "CHALLENGE(AT_END(AND(GT(COUNT_MANS(SELF,MINOR),0),FORALL(p,MANS(SELF,MINOR),DEFENDED(p)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000668",
+                    "challenge_id": "CH001066",
+                    "root_id": "CH001066",
+                    "annotation_id": "AN000666",
+                    "text_variant_id": "TV001810"
+                  }
+                ]
+              },
+              {
+                "name": "CH001067",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(COLOR(TO(T)),LIGHT),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),LTE(TURN_NUMBER(T),20),CAPTURE(T),EQ(COLOR(TO(T)),DARK))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000669",
+                    "challenge_id": "CH001067",
+                    "root_id": "CH001067",
+                    "annotation_id": "AN000667",
+                    "text_variant_id": "TV001811"
+                  }
+                ]
+              }
+            ],
+            "validation": [
+              {
+                "name": "CH000186",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),AND(NEQ(FILE(TO(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))),NEQ(RANK(TO(T)),RANK(TO(PREVIOUS_TURN(T,OPP))))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000594",
+                    "challenge_id": "CH000186",
+                    "root_id": "CH000186",
+                    "annotation_id": "AN000592",
+                    "text_variant_id": "TV001353"
+                  }
+                ]
+              },
+              {
+                "name": "CH001068",
+                "grammar": "CHALLENGE(AT_END(EXISTS(p,MANS(SELF,PAWN),EQ(SQUARE(p),e4))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000670",
+                    "challenge_id": "CH001068",
+                    "root_id": "CH001068",
+                    "annotation_id": "AN000668",
+                    "text_variant_id": "TV001812"
+                  }
+                ]
+              },
+              {
+                "name": "CH001069",
+                "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000671",
+                    "challenge_id": "CH001069",
+                    "root_id": "CH001069",
+                    "annotation_id": "AN000669",
+                    "text_variant_id": "TV001813"
+                  }
+                ]
+              },
+              {
+                "name": "CH001070",
+                "grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000672",
+                    "challenge_id": "CH001070",
+                    "root_id": "CH001070",
+                    "annotation_id": "AN000670",
+                    "text_variant_id": "TV001814"
+                  }
+                ]
+              },
+              {
+                "name": "CH001071",
+                "grammar": "CHALLENGE(WITHIN_AFTER(6,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000673",
+                    "challenge_id": "CH001071",
+                    "root_id": "CH001071",
+                    "annotation_id": "AN000671",
+                    "text_variant_id": "TV001815"
+                  }
+                ]
+              },
+              {
+                "name": "CH001072",
+                "grammar": "CHALLENGE(EACH_BLOCK(24,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000674",
+                    "challenge_id": "CH001072",
+                    "root_id": "CH001072",
+                    "annotation_id": "AN000672",
+                    "text_variant_id": "TV001816"
+                  }
+                ]
+              },
+              {
+                "name": "CH001073",
+                "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000675",
+                    "challenge_id": "CH001073",
+                    "root_id": "CH001073",
+                    "annotation_id": "AN000673",
+                    "text_variant_id": "TV001817"
+                  }
+                ]
+              },
+              {
+                "name": "CH001074",
+                "grammar": "CHALLENGE(FORBID(EXISTS(n,MANS(SELF,KNIGHT),EXISTS(m,MANS(SELF,KNIGHT),AND(NEQ(SQUARE(n),SQUARE(m)),EQ(FILE(SQUARE(n)),FILE(SQUARE(m))))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000676",
+                    "challenge_id": "CH001074",
+                    "root_id": "CH001074",
+                    "annotation_id": "AN000674",
+                    "text_variant_id": "TV001818"
+                  }
+                ]
+              },
+              {
+                "name": "CH001075",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),GT(DELTA_RANK(T),0),OR(AND(EQ(RANK(TO(T)),7),EQ(RANK(FROM(T)),6)),AND(EQ(RANK(TO(T)),2),EQ(RANK(FROM(T)),3))))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EXISTS(q,MANS(SELF,QUEEN),EQ(SQUARE(q),TO(T))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000677",
+                    "challenge_id": "CH001075",
+                    "root_id": "CH001075",
+                    "annotation_id": "AN000675",
+                    "text_variant_id": "TV001819"
+                  }
+                ]
+              }
+            ],
+            "test": [
+              {
+                "name": "CH000192",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000600",
+                    "challenge_id": "CH000192",
+                    "root_id": "CH000192",
+                    "annotation_id": "AN000598",
+                    "text_variant_id": "TV001359"
+                  }
+                ]
+              },
+              {
+                "name": "CH000209",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000617",
+                    "challenge_id": "CH000209",
+                    "root_id": "CH000209",
+                    "annotation_id": "AN000615",
+                    "text_variant_id": "TV001376"
+                  }
+                ]
+              },
+              {
+                "name": "CH001076",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000678",
+                    "challenge_id": "CH001076",
+                    "root_id": "CH001076",
+                    "annotation_id": "AN000676",
+                    "text_variant_id": "TV001820"
+                  }
+                ]
+              },
+              {
+                "name": "CH001077",
+                "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000679",
+                    "challenge_id": "CH001077",
+                    "root_id": "CH001077",
+                    "annotation_id": "AN000677",
+                    "text_variant_id": "TV001821"
+                  }
+                ]
+              },
+              {
+                "name": "CH001078",
+                "grammar": "CHALLENGE(AT_END(EXISTS(r,MANS(OPP,ROOK),ATTACKED(r))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000680",
+                    "challenge_id": "CH001078",
+                    "root_id": "CH001078",
+                    "annotation_id": "AN000678",
+                    "text_variant_id": "TV001822"
+                  }
+                ]
+              },
+              {
+                "name": "CH001079",
+                "grammar": "CHALLENGE(AT_END(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),CHECK(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),CHECK(T))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000681",
+                    "challenge_id": "CH001079",
+                    "root_id": "CH001079",
+                    "annotation_id": "AN000679",
+                    "text_variant_id": "TV001823"
+                  }
+                ]
+              },
+              {
+                "name": "CH000072-0001",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000682",
+                    "challenge_id": "CH000072-0001",
+                    "root_id": "CH000072",
+                    "annotation_id": "AN000680",
+                    "text_variant_id": "TV001824"
+                  }
+                ]
+              },
+              {
+                "name": "CH001080",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EXISTS(p,MANS(SELF,PAWN),EQ(FILE(SQUARE(p)),H)),FORALL(o,MANS(OPP,PAWN),NEQ(FILE(SQUARE(o)),H)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000683",
+                    "challenge_id": "CH001080",
+                    "root_id": "CH001080",
+                    "annotation_id": "AN000681",
+                    "text_variant_id": "TV001825"
+                  }
+                ]
+              },
+              {
+                "name": "CH001081",
+                "grammar": "CHALLENGE(FORBID(EXISTS(b,MANS(SELF,BISHOP),EXISTS(c,MANS(SELF,BISHOP),AND(NEQ(SQUARE(b),SQUARE(c)),ATTACKED(b),ATTACKED(c))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000684",
+                    "challenge_id": "CH001081",
+                    "root_id": "CH001081",
+                    "annotation_id": "AN000682",
+                    "text_variant_id": "TV001826"
+                  }
+                ]
+              },
+              {
+                "name": "CH001082",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),AT_END(EXISTS(q,MANS(SELF,QUEEN),OR(EQ(SQUARE(q),d4),EQ(SQUARE(q),e4),EQ(SQUARE(q),d5),EQ(SQUARE(q),e5)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000685",
+                    "challenge_id": "CH001082",
+                    "root_id": "CH001082",
+                    "annotation_id": "AN000683",
+                    "text_variant_id": "TV001827"
+                  }
+                ]
+              }
+            ]
+          },
+          "include_standard_chess": true,
+          "experiment_scope": "core",
+          "opening_quarantine": [
+            "CH000189"
+          ]
+        },
+        "opening_audit": [
+          {
+            "challenge": "CH001025",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001033",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001037",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000064",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000079",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000016",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000045",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000003-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000013-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000023-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000185",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000194",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000199",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000200",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000207",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000208",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000217",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000050-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001032",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001036-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001038",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001039",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001040",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001041",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001042",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001043",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001044",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001045",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001046",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001047",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001048",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001049",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001050",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001051",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001052",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001053",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001054",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001055",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001056",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001057",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001058",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001059",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001060",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001061",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001062",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001063",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001064",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001065",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001066",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001067",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000186",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH000189",
+            "forced_opening_loss": true,
+            "witnesses": {
+              "white": {
+                "a2a3": [
+                  "e7e6"
+                ],
+                "a2a4": [
+                  "e7e6"
+                ],
+                "b1a3": [
+                  "e7e6"
+                ],
+                "b1c3": [
+                  "g7g6"
+                ],
+                "b2b3": [
+                  "f7f6"
+                ],
+                "b2b4": [
+                  "f7f6"
+                ],
+                "c2c3": [
+                  "g7g6"
+                ],
+                "c2c4": [
+                  "g7g6"
+                ],
+                "d2d3": [
+                  "g8h6"
+                ],
+                "d2d4": [
+                  "g8h6"
+                ],
+                "e2e3": [
+                  "a7a6"
+                ],
+                "e2e4": [
+                  "a7a6"
+                ],
+                "f2f3": [
+                  "a7a6"
+                ],
+                "f2f4": [
+                  "a7a6"
+                ],
+                "g1f3": [
+                  "a7a6"
+                ],
+                "g1h3": [
+                  "a7a6"
+                ],
+                "g2g3": [
+                  "a7a6"
+                ],
+                "g2g4": [
+                  "a7a6"
+                ],
+                "h2h3": [
+                  "a7a6"
+                ],
+                "h2h4": [
+                  "a7a6"
+                ]
+              },
+              "black": {
+                "a2a3": []
+              }
+            },
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001068",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001069",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001070",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001071",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001072",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001073",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001074",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001075",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          }
+        ],
+        "terminal_rewards": "authoritative controller +/-1,0; cutoffs have no outcome label",
+        "objective": "MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE + policy_outcome_weight*fresh terminal mixture PPO",
+        "actor_protocol": "Conditional frozen MCTS proposal + neural mixture; recorded exact behavior probability; fresh completed games only; MCTS is not differentiated",
+        "frozen_backbone": "Stockfish18 big NNUE; no gradients; static values only; outcome student not used in search",
+        "trainable_parameters": 51154,
+        "total_parameters": 364066,
+        "outcome_gradient_scope": "auxiliary head only",
+        "scope": "Online development experiment; promotion requires separate frozen playing confirmation"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-mcts/progress.json",
+      "sha256": "b8b4b8208f0d4a8f833d4a2175955eb241c3cccae2cffab89bc1b7588d9e81a7",
+      "data": {
+        "phase": "stopped",
+        "variant": "mcts",
+        "iteration": 19,
+        "attempts": 152,
+        "completed": 102,
+        "optimizer_updates": 152,
+        "terminal_label_positions": 6349,
+        "search_policy_positions": 12695,
+        "terminal_value_observations": 9728,
+        "elapsed_seconds": 2703.4670593698975,
+        "terminal_policy_observations": 9728,
+        "active_terminal_policy_observations": 9725,
+        "terminal_policy_label_positions": 5924,
+        "policy_outcome_rl_verified": true,
+        "frozen_backbone_weight": 1.0,
+        "endgame_tablebase": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v10/tablebases",
+        "rl_verified": true,
+        "playing_strength_validated": false,
+        "observation_count_scope": "Optimizer outcome samples include replay/resampling; label-position counts count collected trajectory positions",
+        "stop_reason": "round_budget",
+        "final_validation": {
+          "samples": 2122,
+          "policy_kl": 0.7231262882962528,
+          "value_mse": 0.31666784529187114,
+          "teacher_top_move_agreement": 0.28699340245051835,
+          "objective": 1.039794133588124,
+          "scope": "Teacher imitation on reserved episodes; not playing strength."
+        },
+        "scope": "Teacher/outcome/visit fitting diagnostics only; no claim of playing gain before frozen comparison"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-mcts/history.csv",
+      "sha256": "996f94a3a52db5114726808c5b3ba8b0db1ac78d15cada44f720774bd4abbfaa",
+      "data": "iteration,attempts,completed,elapsed_seconds,terminal_policy_label_positions,collected_terminal_positions,collected_policy_positions,terminal_value_observations,terminal_policy_observations,active_terminal_policy_observations,actor_ratio_mean,actor_nonzero_advantages,actor_active_advantages,actor_clipped_fraction,policy_kl,teacher_policy_kl,parent_policy_kl,outcome_mse,terminal_policy_loss,updates,reserved_teacher_policy_kl\r\n1,8,4,177.91094506089576,275,291,826,512,512,509,1.0016800910234451,64.0,63.625,0.005859375,0.5427971482276917,0.806443989276886,0.0067922275920864195,1.2342996299266815,-0.020635052118450403,8,0.7251559247620032\r\n2,16,12,251.28033940377645,525,575,1110,512,512,512,1.0001064538955688,64.0,64.0,0.0,0.5474739968776703,0.7751264274120331,0.015070922207087278,1.5811740010976791,0.04779990017414093,8,0.7243900496818119\r\n3,24,16,374.78650576178916,639,693,1805,512,512,512,0.9997987225651741,64.0,64.0,0.0,0.5824612826108932,0.6763187944889069,0.013599746278487146,1.4668072760105133,-0.004235348431393504,8,0.7243342655767931\r\n4,32,24,420.3186213748995,919,997,2109,512,512,512,0.9999621659517288,64.0,64.0,0.0,0.6398194134235382,0.6780412942171097,0.0227563523221761,1.4675252735614777,-0.008746377425268292,8,0.7240626472667295\r\n5,40,30,554.2983828189317,1189,1277,2583,512,512,512,0.9998152107000351,64.0,64.0,0.0,0.6765349954366684,0.7064996659755707,0.026520092273131013,1.3355059325695038,0.0068779203575104475,8,0.7236675798162664\r\n6,48,36,697.0484697499778,1507,1637,3299,512,512,512,0.9997459426522255,64.0,64.0,0.0,0.7098387330770493,0.6924238055944443,0.02551545691676438,1.2874991595745087,0.04253176134079695,8,0.7230174705512562\r\n7,56,41,816.7430619199295,1760,1899,4048,512,512,512,0.9999916106462479,64.0,64.0,0.0,0.6379453986883163,0.6681453585624695,0.02757579763419926,1.3621795922517776,0.03819975908845663,8,0.7228813009594658\r\n8,64,49,945.0215360599104,2278,2449,4598,512,512,512,0.9994669258594513,64.0,64.0,0.0,0.6672205477952957,0.6484705060720444,0.030895186122506857,1.2224268093705177,0.027268019504845142,8,0.7229961679298624\r\n9,72,53,1113.6878829707857,2691,2897,5464,512,512,512,1.0000218898057938,64.0,64.0,0.0,0.6479982286691666,0.6461513936519623,0.0375044965185225,1.1645162850618362,-0.01212534960359335,8,0.7228166758171463\r\n10,80,59,1243.6112644248642,3103,3333,6174,512,512,512,1.0008436813950539,64.0,64.0,0.0,0.6352523863315582,0.6426895409822464,0.03007129649631679,1.0429757162928581,0.09984379587695003,8,0.7227149301829144\r\n11,88,62,1428.0845052688383,3448,3690,7122,512,512,512,0.9997632205486298,64.0,64.0,0.0,0.5729286074638367,0.7744714766740799,0.033672992372885346,1.0384846031665802,-0.011725535616278648,8,0.7228291481873766\r\n12,96,69,1571.1908124219626,3892,4153,7712,512,512,512,0.9998769238591194,64.0,64.0,0.0,0.5678931772708893,0.6454211473464966,0.03191097197122872,1.069509357213974,0.012219967204146087,8,0.7225443024774636\r\n13,104,73,1753.1155791578349,4098,4372,8482,512,512,512,1.000333197414875,64.0,64.0,0.0,0.6167458742856979,0.7403336316347122,0.03180150757543743,0.98811324685812,-0.05109237972646952,8,0.7224846065999425\r\n14,112,80,1867.3591691348702,4406,4691,8961,512,512,512,1.000147059559822,64.0,64.0,0.0,0.5747111737728119,0.6637890487909317,0.03708673804067075,0.9904956817626953,0.08078700164332986,8,0.7224690170359993\r\n15,120,84,2015.5022751989309,4640,4939,9756,512,512,512,0.9999610185623169,64.0,64.0,0.0,0.6510975956916809,0.6877476423978806,0.02865292807109654,0.9896414130926132,0.020158676430583,8,0.7224507255446337\r\n16,128,87,2198.039353431901,4871,5213,10478,512,512,512,1.0004637762904167,64.0,64.0,0.0,0.6101455390453339,0.6615104228258133,0.03655487624928355,0.8713908866047859,-0.03718859003856778,8,0.7233606710622718\r\n17,136,92,2367.786240978865,5189,5549,11110,512,512,512,0.9998697191476822,64.0,64.0,0.0,0.5946327596902847,0.6472628861665726,0.042479094583541155,0.9100686460733414,-0.012388122268021107,8,0.7234371969095387\r\n18,144,97,2530.787034962792,5518,5891,11956,512,512,512,1.0008455514907837,64.0,64.0,0.0,0.5437793731689453,0.6992798298597336,0.04318149387836456,0.9845548570156097,0.08605225593782961,8,0.7229327993725517\r\n19,152,102,2702.2929145949893,5924,6349,12695,512,512,512,0.999848946928978,64.0,64.0,0.0,0.5794684886932373,0.6834359467029572,0.03719316958449781,0.8952048420906067,0.008730617817491293,8,0.7231262882962528\r\n"
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-hybrid/summary.json",
+      "sha256": "488af887a33e1e19f4fda0aa2ce75c5a02a7b983eb95974b6a6d98fc69f25302",
+      "data": {
+        "attempts": 152,
+        "completed": 91,
+        "optimizer_updates": 152,
+        "terminal_label_positions": 4858,
+        "search_policy_positions": 11288,
+        "terminal_value_observations": 9728,
+        "rl_verified": true,
+        "terminal_policy_observations": 9728,
+        "active_terminal_policy_observations": 9721,
+        "terminal_policy_label_positions": 4562,
+        "policy_outcome_rl_verified": true,
+        "observation_count_scope": "Optimizer outcome samples include replay/resampling; label-position counts count collected trajectory positions",
+        "stop_reason": "round_budget",
+        "frozen_backbone_weight": 1.0,
+        "endgame_tablebase": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v10/tablebases",
+        "playing_strength_validated": false,
+        "final_validation": {
+          "samples": 2122,
+          "policy_kl": 0.7234194501181125,
+          "value_mse": 0.2919899125238503,
+          "teacher_top_move_agreement": 0.2855796418473139,
+          "objective": 1.0154093626419627,
+          "scope": "Teacher imitation on reserved episodes; not playing strength."
+        },
+        "scope": "Teacher/outcome/visit fitting diagnostics only; no claim of playing gain before frozen comparison"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-hybrid/coverage.json",
+      "sha256": "af742a16674a2a0d7308d41df07009f0163a7d940c8f8641d33f552c678b7ebf",
+      "data": {
+        "registered_training_rules": 50,
+        "all_rule_colors_have_policy_targets": true,
+        "missing_rule_colors": [],
+        "conditions": [
+          {
+            "challenge": "CH000003-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH000003-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000013-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000013-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000016",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000016",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000023-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000023-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000045",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000045",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000050-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000050-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000064",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000064",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000079",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000079",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000185",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000185",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000194",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000194",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000199",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000199",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000200",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000200",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000207",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000207",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000208",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000208",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH000217",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH000217",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001025",
+            "color": "black",
+            "attempts": 2,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001025",
+            "color": "white",
+            "attempts": 2,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001032",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001032",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001033",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001033",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001036-0001",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001036-0001",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001037",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001037",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001038",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001038",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001039",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001039",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001040",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001040",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001041",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001041",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001042",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001042",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001043",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001043",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001044",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001044",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001045",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001045",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001046",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001046",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001047",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001047",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001048",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001048",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001049",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001049",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001050",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001050",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001051",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001051",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001052",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001052",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001053",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001053",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001054",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001054",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001055",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001055",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001056",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001056",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001057",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001057",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001058",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001058",
+            "color": "white",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001059",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001059",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001060",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001060",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001061",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001061",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001062",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001062",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001063",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001063",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001064",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001064",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001065",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001065",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001066",
+            "color": "black",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001066",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "CH001067",
+            "color": "black",
+            "attempts": 1,
+            "completed": 1
+          },
+          {
+            "challenge": "CH001067",
+            "color": "white",
+            "attempts": 1,
+            "completed": 0
+          },
+          {
+            "challenge": "standard",
+            "color": "black",
+            "attempts": 25,
+            "completed": 13
+          },
+          {
+            "challenge": "standard",
+            "color": "white",
+            "attempts": 25,
+            "completed": 15
+          }
+        ],
+        "scope": "Actual trajectory coverage only; completion and fitting do not establish playing strength"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-hybrid/configuration.json",
+      "sha256": "78732288be967be62c53db70ebd0ca46f63239e67b359f580ad44ff70aa3c81b",
+      "data": {
+        "arguments": {
+          "policy": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results/mate_policy/policy.pt",
+          "corpus": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results/mate_policy/teacher.npz",
+          "nnue": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish",
+          "output": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v22/online-full-core-hybrid",
+          "tablebase": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v10/tablebases",
+          "ordinary_fraction": 0.3333333333333333,
+          "variant": "hybrid",
+          "scope": "core",
+          "policy_mode": "root",
+          "trainable": "context",
+          "value_head_only_grad": true,
+          "neural_exploration": 0.1,
+          "policy_outcome_weight": 0.5,
+          "actor_clip": 0.2,
+          "device": "cuda",
+          "reuse_tree": true,
+          "solve_tree": true,
+          "fpu_parent": false,
+          "threads": 2,
+          "rounds": 19,
+          "games_per_round": 8,
+          "workers": 4,
+          "simulations": 128,
+          "max_plies": 768,
+          "updates_per_round": 8,
+          "batch_size": 64,
+          "replay_games": 256,
+          "exploration_plies": 12,
+          "patience": 2,
+          "seconds": 5400.0,
+          "game_seconds": 120.0,
+          "move_seconds": 0.0,
+          "nnue_scale": 400.0,
+          "c_puct": 1.5,
+          "minimax_weight": 0.25,
+          "fpu_reduction": 0.2,
+          "learning_rate": 0.0001,
+          "teacher_weight": 1.0,
+          "anchor_weight": 0.25,
+          "outcome_weight": 0.1,
+          "max_teacher_regression": 0.05,
+          "seed": 2321200000,
+          "extend_checks": false,
+          "ab_mode": "full",
+          "ab_depth": 2,
+          "ab_nodes": 256,
+          "ab_every": 16,
+          "ab_seconds": 0.05,
+          "ab_weight": 0.5,
+          "nnue_prior_weight": 0.0,
+          "nnue_prior_temperature": 0.1
+        },
+        "input_sha256": {
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results/mate_policy/policy.pt": "579cbc4d044b2e2e4cd0b368d04136deb3b3e7573af2bc90542af36f6757eb6f",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v7/results/mate_policy/teacher.npz": "e6915eec62bbf50bbcf3b21915249be48c49b26d222f20c11a12b78a73958308",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v5/static-helper/src/stockfish": "e2f8e50330ce33126c13f8921110619986b66f3b14944e3972975e06ce694926",
+          "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v10/tablebases/manifest.json": "2e83d4558bbe6c933080918557d0c53093521b7dd142130d86ed3b7467a5be3f"
+        },
+        "source_sha256": {
+          "frozen_rl.py": "2b07183fba50335945005f4475ba6f7b7011bc02c06bf21f8b9ccb9b9337a05a",
+          "search.py": "1fe401c88b6336d70598e1c2905150f949222ffee124f56ef5211c6dd42fff18",
+          "frozen_nnue.py": "ccf17cca2a05f92d769a946925ed4b54fdb07bee489eb8f53f04bbe14096ef9f",
+          "network.py": "b8d94433b341e7b768e79a296474e306ec9fee5ed4f7ac6d9f348ff64935f1dc",
+          "train.py": "d60ae32286be09ed2b95edcfe81e7727460033bf1e5037eb8d01e65d254d28e1",
+          "outcome_actor.py": "505fe0596d28cb45aa347f21f9d8ede7b4041449ff10a3a1e9e3b327ec59a180"
+        },
+        "dataset": {
+          "schema": "registry-full-game-v1",
+          "datasets": [
+            {
+              "dataset_id": "DS000008",
+              "name": "Core",
+              "manifest_hash": "1db4fa5bdb419dfa247b47e015c4f4fd04ac53416d2e0b489a260e19e160ea56",
+              "ordinary_chess_baseline": {
+                "annotation_id": "AN000569",
+                "challenge_id": "CH000163",
+                "example_id": "EX000571",
+                "grammar": "CHALLENGE()"
+              }
+            }
+          ],
+          "splits": {
+            "train": [
+              {
+                "name": "CH001025",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000358",
+                    "challenge_id": "CH001025",
+                    "root_id": "CH001025",
+                    "annotation_id": "AN000358",
+                    "text_variant_id": "TV001176"
+                  }
+                ]
+              },
+              {
+                "name": "CH001033",
+                "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000507",
+                    "challenge_id": "CH001033",
+                    "root_id": "CH001033",
+                    "annotation_id": "AN000505",
+                    "text_variant_id": "TV001322"
+                  }
+                ]
+              },
+              {
+                "name": "CH001037",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000511",
+                    "challenge_id": "CH001037",
+                    "root_id": "CH001037",
+                    "annotation_id": "AN000509",
+                    "text_variant_id": "TV001326"
+                  }
+                ]
+              },
+              {
+                "name": "CH000064",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FROM(T),TO(PREVIOUS_TURN(T,SELF))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000517",
+                    "challenge_id": "CH000064",
+                    "root_id": "CH000064",
+                    "annotation_id": "AN000515",
+                    "text_variant_id": "TV000063"
+                  }
+                ]
+              },
+              {
+                "name": "CH000079",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(COLOR(TO(T)),COLOR(TO(PREVIOUS_TURN(T,OPP)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000518",
+                    "challenge_id": "CH000079",
+                    "root_id": "CH000079",
+                    "annotation_id": "AN000516",
+                    "text_variant_id": "TV000078"
+                  }
+                ]
+              },
+              {
+                "name": "CH000016",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(IN(TYPE(MAN(T)),PIECE),IN(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PIECE)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000533",
+                    "challenge_id": "CH000016",
+                    "root_id": "CH000016",
+                    "annotation_id": "AN000531",
+                    "text_variant_id": "TV000016"
+                  }
+                ]
+              },
+              {
+                "name": "CH000045",
+                "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000536",
+                    "challenge_id": "CH000045",
+                    "root_id": "CH000045",
+                    "annotation_id": "AN000534",
+                    "text_variant_id": "TV000044"
+                  }
+                ]
+              },
+              {
+                "name": "CH000003-0001",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),EQ(FILE(TO(T)),A))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000555",
+                    "challenge_id": "CH000003-0001",
+                    "root_id": "CH000003",
+                    "annotation_id": "AN000553",
+                    "text_variant_id": "TV000975"
+                  }
+                ]
+              },
+              {
+                "name": "CH000013-0001",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000556",
+                    "challenge_id": "CH000013-0001",
+                    "root_id": "CH000013",
+                    "annotation_id": "AN000554",
+                    "text_variant_id": "TV000977"
+                  }
+                ]
+              },
+              {
+                "name": "CH000023-0001",
+                "grammar": "CHALLENGE(FORBID(EXISTS(q,MANS(SELF,QUEEN),ATTACKED(q))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000563",
+                    "challenge_id": "CH000023-0001",
+                    "root_id": "CH000023",
+                    "annotation_id": "AN000561",
+                    "text_variant_id": "TV001775"
+                  }
+                ]
+              },
+              {
+                "name": "CH000185",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),LT(DISTANCE(FROM(T),TO(T)),3))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000593",
+                    "challenge_id": "CH000185",
+                    "root_id": "CH000185",
+                    "annotation_id": "AN000591",
+                    "text_variant_id": "TV001352"
+                  }
+                ]
+              },
+              {
+                "name": "CH000194",
+                "grammar": "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,PAWN),EXISTS(o,MANS(OPP,PAWN),EQ(DISTANCE(SQUARE(p),SQUARE(o)),1)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000602",
+                    "challenge_id": "CH000194",
+                    "root_id": "CH000194",
+                    "annotation_id": "AN000600",
+                    "text_variant_id": "TV001361"
+                  }
+                ]
+              },
+              {
+                "name": "CH000199",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(DELTA_FILE(T),0))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000607",
+                    "challenge_id": "CH000199",
+                    "root_id": "CH000199",
+                    "annotation_id": "AN000605",
+                    "text_variant_id": "TV001366"
+                  }
+                ]
+              },
+              {
+                "name": "CH000200",
+                "grammar": "CHALLENGE(FORBID(EXISTS(n,MANS(SELF,KNIGHT),NOT(EXISTS(m,MANS(SELF,PIECE),AND(NEQ(SQUARE(n),SQUARE(m)),EQ(DISTANCE(SQUARE(n),SQUARE(m)),1)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000608",
+                    "challenge_id": "CH000200",
+                    "root_id": "CH000200",
+                    "annotation_id": "AN000606",
+                    "text_variant_id": "TV001367"
+                  }
+                ]
+              },
+              {
+                "name": "CH000207",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000615",
+                    "challenge_id": "CH000207",
+                    "root_id": "CH000207",
+                    "annotation_id": "AN000613",
+                    "text_variant_id": "TV001374"
+                  }
+                ]
+              },
+              {
+                "name": "CH000208",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(FILE(FROM(T)),FILE(FROM(PREVIOUS_TURN(T,SELF)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000616",
+                    "challenge_id": "CH000208",
+                    "root_id": "CH000208",
+                    "annotation_id": "AN000614",
+                    "text_variant_id": "TV001375"
+                  }
+                ]
+              },
+              {
+                "name": "CH000217",
+                "grammar": "CHALLENGE(AT_END(EQ(COUNT_MANS(SELF,PAWN),0)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000625",
+                    "challenge_id": "CH000217",
+                    "root_id": "CH000217",
+                    "annotation_id": "AN000623",
+                    "text_variant_id": "TV001384"
+                  }
+                ]
+              },
+              {
+                "name": "CH000050-0001",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(CASTLE(T)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000637",
+                    "challenge_id": "CH000050-0001",
+                    "root_id": "CH000050",
+                    "annotation_id": "AN000635",
+                    "text_variant_id": "TV001779"
+                  }
+                ]
+              },
+              {
+                "name": "CH001032",
+                "grammar": "CHALLENGE(WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000638",
+                    "challenge_id": "CH001032",
+                    "root_id": "CH001032",
+                    "annotation_id": "AN000636",
+                    "text_variant_id": "TV001780"
+                  }
+                ]
+              },
+              {
+                "name": "CH001036-0001",
+                "grammar": "CHALLENGE(WITHIN_AFTER(8,AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000639",
+                    "challenge_id": "CH001036-0001",
+                    "root_id": "CH001036",
+                    "annotation_id": "AN000637",
+                    "text_variant_id": "TV001781"
+                  }
+                ]
+              },
+              {
+                "name": "CH001038",
+                "grammar": "CHALLENGE(AT_END(GTE(COUNT_MANS(SELF,PAWN),1)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000640",
+                    "challenge_id": "CH001038",
+                    "root_id": "CH001038",
+                    "annotation_id": "AN000638",
+                    "text_variant_id": "TV001782"
+                  }
+                ]
+              },
+              {
+                "name": "CH001039",
+                "grammar": "CHALLENGE(AT_END(GTE(ADD(COUNT_MANS(SELF,ROOK),COUNT_MANS(SELF,QUEEN)),1)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000641",
+                    "challenge_id": "CH001039",
+                    "root_id": "CH001039",
+                    "annotation_id": "AN000639",
+                    "text_variant_id": "TV001783"
+                  }
+                ]
+              },
+              {
+                "name": "CH001040",
+                "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000642",
+                    "challenge_id": "CH001040",
+                    "root_id": "CH001040",
+                    "annotation_id": "AN000640",
+                    "text_variant_id": "TV001784"
+                  }
+                ]
+              },
+              {
+                "name": "CH001041",
+                "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000643",
+                    "challenge_id": "CH001041",
+                    "root_id": "CH001041",
+                    "annotation_id": "AN000641",
+                    "text_variant_id": "TV001785"
+                  }
+                ]
+              },
+              {
+                "name": "CH001042",
+                "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000644",
+                    "challenge_id": "CH001042",
+                    "root_id": "CH001042",
+                    "annotation_id": "AN000642",
+                    "text_variant_id": "TV001786"
+                  }
+                ]
+              },
+              {
+                "name": "CH001043",
+                "grammar": "CHALLENGE(EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000645",
+                    "challenge_id": "CH001043",
+                    "root_id": "CH001043",
+                    "annotation_id": "AN000643",
+                    "text_variant_id": "TV001787"
+                  }
+                ]
+              },
+              {
+                "name": "CH001044",
+                "grammar": "CHALLENGE(EACH_BLOCK(16,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000646",
+                    "challenge_id": "CH001044",
+                    "root_id": "CH001044",
+                    "annotation_id": "AN000644",
+                    "text_variant_id": "TV001788"
+                  }
+                ]
+              },
+              {
+                "name": "CH001045",
+                "grammar": "CHALLENGE(AT_END(EXISTS(n,MANS(SELF,KNIGHT),DEFENDED(n))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000647",
+                    "challenge_id": "CH001045",
+                    "root_id": "CH001045",
+                    "annotation_id": "AN000645",
+                    "text_variant_id": "TV001789"
+                  }
+                ]
+              },
+              {
+                "name": "CH001046",
+                "grammar": "CHALLENGE(AT_END(GTE(SUB(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)),0)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000648",
+                    "challenge_id": "CH001046",
+                    "root_id": "CH001046",
+                    "annotation_id": "AN000646",
+                    "text_variant_id": "TV001790"
+                  }
+                ]
+              },
+              {
+                "name": "CH001047",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LTE(DELTA_RANK(T),-3))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000649",
+                    "challenge_id": "CH001047",
+                    "root_id": "CH001047",
+                    "annotation_id": "AN000647",
+                    "text_variant_id": "TV001791"
+                  }
+                ]
+              },
+              {
+                "name": "CH001048",
+                "grammar": "CHALLENGE(FORBID(EXISTS(r,MANS(SELF,ROOK),AND(EQ(FILE(SQUARE(r)),A),ATTACKED(r)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000650",
+                    "challenge_id": "CH001048",
+                    "root_id": "CH001048",
+                    "annotation_id": "AN000648",
+                    "text_variant_id": "TV001792"
+                  }
+                ]
+              },
+              {
+                "name": "CH001049",
+                "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000651",
+                    "challenge_id": "CH001049",
+                    "root_id": "CH001049",
+                    "annotation_id": "AN000649",
+                    "text_variant_id": "TV001793"
+                  }
+                ]
+              },
+              {
+                "name": "CH001050",
+                "grammar": "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000652",
+                    "challenge_id": "CH001050",
+                    "root_id": "CH001050",
+                    "annotation_id": "AN000650",
+                    "text_variant_id": "TV001794"
+                  }
+                ]
+              },
+              {
+                "name": "CH001051",
+                "grammar": "CHALLENGE(AT_END(GT(COUNT_MANS(SELF,MINOR),COUNT_MANS(OPP,MINOR))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000653",
+                    "challenge_id": "CH001051",
+                    "root_id": "CH001051",
+                    "annotation_id": "AN000651",
+                    "text_variant_id": "TV001795"
+                  }
+                ]
+              },
+              {
+                "name": "CH001052",
+                "grammar": "CHALLENGE(FORBID(GTE(SUB(COUNT_MANS(OPP,MAJOR),COUNT_MANS(SELF,MAJOR)),2)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000654",
+                    "challenge_id": "CH001052",
+                    "root_id": "CH001052",
+                    "annotation_id": "AN000652",
+                    "text_variant_id": "TV001796"
+                  }
+                ]
+              },
+              {
+                "name": "CH001053",
+                "grammar": "CHALLENGE(FORBID(EXISTS(p,MANS(SELF,MINOR),AND(ATTACKED(p),NOT(DEFENDED(p))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000655",
+                    "challenge_id": "CH001053",
+                    "root_id": "CH001053",
+                    "annotation_id": "AN000653",
+                    "text_variant_id": "TV001797"
+                  }
+                ]
+              },
+              {
+                "name": "CH001054",
+                "grammar": "CHALLENGE(FORBID(NOT(EXISTS(p,MANS(SELF,PAWN),OR(EQ(FILE(SQUARE(p)),D),EQ(FILE(SQUARE(p)),E))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000656",
+                    "challenge_id": "CH001054",
+                    "root_id": "CH001054",
+                    "annotation_id": "AN000654",
+                    "text_variant_id": "TV001798"
+                  }
+                ]
+              },
+              {
+                "name": "CH001055",
+                "grammar": "CHALLENGE(FORBID(EXISTS(r,MANS(SELF,ROOK),EXISTS(n,MANS(SELF,KNIGHT),EQ(FILE(SQUARE(r)),FILE(SQUARE(n)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000657",
+                    "challenge_id": "CH001055",
+                    "root_id": "CH001055",
+                    "annotation_id": "AN000655",
+                    "text_variant_id": "TV001799"
+                  }
+                ]
+              },
+              {
+                "name": "CH001056",
+                "grammar": "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),EXISTS(p0,MANS(SELF,KNIGHT),AND(GTE(RANK(SQUARE(p0)),2),LTE(RANK(SQUARE(p0)),7),DEFENDED(p0))),EXISTS(p1,MANS(SELF,BISHOP),AND(GTE(RANK(SQUARE(p1)),2),LTE(RANK(SQUARE(p1)),7),DEFENDED(p1))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000658",
+                    "challenge_id": "CH001056",
+                    "root_id": "CH001056",
+                    "annotation_id": "AN000656",
+                    "text_variant_id": "TV001800"
+                  }
+                ]
+              },
+              {
+                "name": "CH001057",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000659",
+                    "challenge_id": "CH001057",
+                    "root_id": "CH001057",
+                    "annotation_id": "AN000657",
+                    "text_variant_id": "TV001801"
+                  }
+                ]
+              },
+              {
+                "name": "CH001058",
+                "grammar": "CHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),CHECK(T))),2)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000660",
+                    "challenge_id": "CH001058",
+                    "root_id": "CH001058",
+                    "annotation_id": "AN000658",
+                    "text_variant_id": "TV001802"
+                  }
+                ]
+              },
+              {
+                "name": "CH001059",
+                "grammar": "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),CHECKMATE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000661",
+                    "challenge_id": "CH001059",
+                    "root_id": "CH001059",
+                    "annotation_id": "AN000659",
+                    "text_variant_id": "TV001803"
+                  }
+                ]
+              },
+              {
+                "name": "CH001060",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))),AT_END(GTE(COUNT_MANS(SELF,ROOK),2)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000662",
+                    "challenge_id": "CH001060",
+                    "root_id": "CH001060",
+                    "annotation_id": "AN000660",
+                    "text_variant_id": "TV001804"
+                  }
+                ]
+              },
+              {
+                "name": "CH001061",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CAPTURE(T))),FORBID(GT(SUB(COUNT_MANS(OPP,PAWN),COUNT_MANS(SELF,PAWN)),2)))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000663",
+                    "challenge_id": "CH001061",
+                    "root_id": "CH001061",
+                    "annotation_id": "AN000661",
+                    "text_variant_id": "TV001805"
+                  }
+                ]
+              },
+              {
+                "name": "CH001062",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),LT(ADD(ABS(DELTA_FILE(T)),ABS(DELTA_RANK(T))),3))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000664",
+                    "challenge_id": "CH001062",
+                    "root_id": "CH001062",
+                    "annotation_id": "AN000662",
+                    "text_variant_id": "TV001806"
+                  }
+                ]
+              },
+              {
+                "name": "CH001063",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),12),CHECK(T))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(PLAYER_TURN_NUMBER(T),16),CHECK(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000665",
+                    "challenge_id": "CH001063",
+                    "root_id": "CH001063",
+                    "annotation_id": "AN000663",
+                    "text_variant_id": "TV001807"
+                  }
+                ]
+              },
+              {
+                "name": "CH001064",
+                "grammar": "CHALLENGE(FORBID(AND(EXISTS(p,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(p)),B),ATTACKED(p))),EXISTS(p,MANS(SELF,PAWN),AND(EQ(FILE(SQUARE(p)),G),ATTACKED(p))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000666",
+                    "challenge_id": "CH001064",
+                    "root_id": "CH001064",
+                    "annotation_id": "AN000664",
+                    "text_variant_id": "TV001808"
+                  }
+                ]
+              },
+              {
+                "name": "CH001065",
+                "grammar": "CHALLENGE(AT_END(EXISTS(k,MANS(SELF,KING),EXISTS(p,MANS(SELF,ALL),EXISTS(q,MANS(SELF,ALL),AND(NEQ(SQUARE(k),SQUARE(p)),NEQ(SQUARE(k),SQUARE(q)),NEQ(SQUARE(p),SQUARE(q)),EQ(DISTANCE(SQUARE(k),SQUARE(p)),1),EQ(DISTANCE(SQUARE(k),SQUARE(q)),1)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000667",
+                    "challenge_id": "CH001065",
+                    "root_id": "CH001065",
+                    "annotation_id": "AN000665",
+                    "text_variant_id": "TV001809"
+                  }
+                ]
+              },
+              {
+                "name": "CH001066",
+                "grammar": "CHALLENGE(AT_END(AND(GT(COUNT_MANS(SELF,MINOR),0),FORALL(p,MANS(SELF,MINOR),DEFENDED(p)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000668",
+                    "challenge_id": "CH001066",
+                    "root_id": "CH001066",
+                    "annotation_id": "AN000666",
+                    "text_variant_id": "TV001810"
+                  }
+                ]
+              },
+              {
+                "name": "CH001067",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(COLOR(TO(T)),LIGHT),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),LTE(TURN_NUMBER(T),20),CAPTURE(T),EQ(COLOR(TO(T)),DARK))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000669",
+                    "challenge_id": "CH001067",
+                    "root_id": "CH001067",
+                    "annotation_id": "AN000667",
+                    "text_variant_id": "TV001811"
+                  }
+                ]
+              }
+            ],
+            "validation": [
+              {
+                "name": "CH000186",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),AND(NEQ(FILE(TO(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))),NEQ(RANK(TO(T)),RANK(TO(PREVIOUS_TURN(T,OPP))))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000594",
+                    "challenge_id": "CH000186",
+                    "root_id": "CH000186",
+                    "annotation_id": "AN000592",
+                    "text_variant_id": "TV001353"
+                  }
+                ]
+              },
+              {
+                "name": "CH001068",
+                "grammar": "CHALLENGE(AT_END(EXISTS(p,MANS(SELF,PAWN),EQ(SQUARE(p),e4))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000670",
+                    "challenge_id": "CH001068",
+                    "root_id": "CH001068",
+                    "annotation_id": "AN000668",
+                    "text_variant_id": "TV001812"
+                  }
+                ]
+              },
+              {
+                "name": "CH001069",
+                "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000671",
+                    "challenge_id": "CH001069",
+                    "root_id": "CH001069",
+                    "annotation_id": "AN000669",
+                    "text_variant_id": "TV001813"
+                  }
+                ]
+              },
+              {
+                "name": "CH001070",
+                "grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000672",
+                    "challenge_id": "CH001070",
+                    "root_id": "CH001070",
+                    "annotation_id": "AN000670",
+                    "text_variant_id": "TV001814"
+                  }
+                ]
+              },
+              {
+                "name": "CH001071",
+                "grammar": "CHALLENGE(WITHIN_AFTER(6,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000673",
+                    "challenge_id": "CH001071",
+                    "root_id": "CH001071",
+                    "annotation_id": "AN000671",
+                    "text_variant_id": "TV001815"
+                  }
+                ]
+              },
+              {
+                "name": "CH001072",
+                "grammar": "CHALLENGE(EACH_BLOCK(24,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000674",
+                    "challenge_id": "CH001072",
+                    "root_id": "CH001072",
+                    "annotation_id": "AN000672",
+                    "text_variant_id": "TV001816"
+                  }
+                ]
+              },
+              {
+                "name": "CH001073",
+                "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000675",
+                    "challenge_id": "CH001073",
+                    "root_id": "CH001073",
+                    "annotation_id": "AN000673",
+                    "text_variant_id": "TV001817"
+                  }
+                ]
+              },
+              {
+                "name": "CH001074",
+                "grammar": "CHALLENGE(FORBID(EXISTS(n,MANS(SELF,KNIGHT),EXISTS(m,MANS(SELF,KNIGHT),AND(NEQ(SQUARE(n),SQUARE(m)),EQ(FILE(SQUARE(n)),FILE(SQUARE(m))))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000676",
+                    "challenge_id": "CH001074",
+                    "root_id": "CH001074",
+                    "annotation_id": "AN000674",
+                    "text_variant_id": "TV001818"
+                  }
+                ]
+              },
+              {
+                "name": "CH001075",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),GT(DELTA_RANK(T),0),OR(AND(EQ(RANK(TO(T)),7),EQ(RANK(FROM(T)),6)),AND(EQ(RANK(TO(T)),2),EQ(RANK(FROM(T)),3))))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EXISTS(q,MANS(SELF,QUEEN),EQ(SQUARE(q),TO(T))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000677",
+                    "challenge_id": "CH001075",
+                    "root_id": "CH001075",
+                    "annotation_id": "AN000675",
+                    "text_variant_id": "TV001819"
+                  }
+                ]
+              }
+            ],
+            "test": [
+              {
+                "name": "CH000192",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),1),NEQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),NEQ(COLOR(TO(T)),LIGHT))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000600",
+                    "challenge_id": "CH000192",
+                    "root_id": "CH000192",
+                    "annotation_id": "AN000598",
+                    "text_variant_id": "TV001359"
+                  }
+                ]
+              },
+              {
+                "name": "CH000209",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))),EN_PASSANT(T)))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000617",
+                    "challenge_id": "CH000209",
+                    "root_id": "CH000209",
+                    "annotation_id": "AN000615",
+                    "text_variant_id": "TV001376"
+                  }
+                ]
+              },
+              {
+                "name": "CH001076",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TO(T),b5))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000678",
+                    "challenge_id": "CH001076",
+                    "root_id": "CH001076",
+                    "annotation_id": "AN000676",
+                    "text_variant_id": "TV001820"
+                  }
+                ]
+              },
+              {
+                "name": "CH001077",
+                "grammar": "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000679",
+                    "challenge_id": "CH001077",
+                    "root_id": "CH001077",
+                    "annotation_id": "AN000677",
+                    "text_variant_id": "TV001821"
+                  }
+                ]
+              },
+              {
+                "name": "CH001078",
+                "grammar": "CHALLENGE(AT_END(EXISTS(r,MANS(OPP,ROOK),ATTACKED(r))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000680",
+                    "challenge_id": "CH001078",
+                    "root_id": "CH001078",
+                    "annotation_id": "AN000678",
+                    "text_variant_id": "TV001822"
+                  }
+                ]
+              },
+              {
+                "name": "CH001079",
+                "grammar": "CHALLENGE(AT_END(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),CHECK(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),NOT(CAPTURE(T)),CHECK(T))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000681",
+                    "challenge_id": "CH001079",
+                    "root_id": "CH001079",
+                    "annotation_id": "AN000679",
+                    "text_variant_id": "TV001823"
+                  }
+                ]
+              },
+              {
+                "name": "CH000072-0001",
+                "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(FROM(T)),G),EQ(FILE(FROM(T)),H)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),B),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000682",
+                    "challenge_id": "CH000072-0001",
+                    "root_id": "CH000072",
+                    "annotation_id": "AN000680",
+                    "text_variant_id": "TV001824"
+                  }
+                ]
+              },
+              {
+                "name": "CH001080",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EXISTS(p,MANS(SELF,PAWN),EQ(FILE(SQUARE(p)),H)),FORALL(o,MANS(OPP,PAWN),NEQ(FILE(SQUARE(o)),H)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000683",
+                    "challenge_id": "CH001080",
+                    "root_id": "CH001080",
+                    "annotation_id": "AN000681",
+                    "text_variant_id": "TV001825"
+                  }
+                ]
+              },
+              {
+                "name": "CH001081",
+                "grammar": "CHALLENGE(FORBID(EXISTS(b,MANS(SELF,BISHOP),EXISTS(c,MANS(SELF,BISHOP),AND(NEQ(SQUARE(b),SQUARE(c)),ATTACKED(b),ATTACKED(c))))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000684",
+                    "challenge_id": "CH001081",
+                    "root_id": "CH001081",
+                    "annotation_id": "AN000682",
+                    "text_variant_id": "TV001826"
+                  }
+                ]
+              },
+              {
+                "name": "CH001082",
+                "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),QUEEN))),AT_END(EXISTS(q,MANS(SELF,QUEEN),OR(EQ(SQUARE(q),d4),EQ(SQUARE(q),e4),EQ(SQUARE(q),d5),EQ(SQUARE(q),e5)))))",
+                "sources": [
+                  {
+                    "dataset_id": "DS000008",
+                    "example_id": "EX000685",
+                    "challenge_id": "CH001082",
+                    "root_id": "CH001082",
+                    "annotation_id": "AN000683",
+                    "text_variant_id": "TV001827"
+                  }
+                ]
+              }
+            ]
+          },
+          "include_standard_chess": true,
+          "experiment_scope": "core",
+          "opening_quarantine": [
+            "CH000189"
+          ]
+        },
+        "opening_audit": [
+          {
+            "challenge": "CH001025",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001033",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001037",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000064",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000079",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000016",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000045",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000003-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000013-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000023-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000185",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000194",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000199",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000200",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000207",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000208",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000217",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000050-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001032",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001036-0001",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001038",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001039",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001040",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001041",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001042",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001043",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001044",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001045",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001046",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001047",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001048",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001049",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001050",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001051",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001052",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001053",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001054",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001055",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001056",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001057",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001058",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001059",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001060",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001061",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001062",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001063",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001064",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001065",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001066",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH001067",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "train"
+          },
+          {
+            "challenge": "CH000186",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH000189",
+            "forced_opening_loss": true,
+            "witnesses": {
+              "white": {
+                "a2a3": [
+                  "e7e6"
+                ],
+                "a2a4": [
+                  "e7e6"
+                ],
+                "b1a3": [
+                  "e7e6"
+                ],
+                "b1c3": [
+                  "g7g6"
+                ],
+                "b2b3": [
+                  "f7f6"
+                ],
+                "b2b4": [
+                  "f7f6"
+                ],
+                "c2c3": [
+                  "g7g6"
+                ],
+                "c2c4": [
+                  "g7g6"
+                ],
+                "d2d3": [
+                  "g8h6"
+                ],
+                "d2d4": [
+                  "g8h6"
+                ],
+                "e2e3": [
+                  "a7a6"
+                ],
+                "e2e4": [
+                  "a7a6"
+                ],
+                "f2f3": [
+                  "a7a6"
+                ],
+                "f2f4": [
+                  "a7a6"
+                ],
+                "g1f3": [
+                  "a7a6"
+                ],
+                "g1h3": [
+                  "a7a6"
+                ],
+                "g2g3": [
+                  "a7a6"
+                ],
+                "g2g4": [
+                  "a7a6"
+                ],
+                "h2h3": [
+                  "a7a6"
+                ],
+                "h2h4": [
+                  "a7a6"
+                ]
+              },
+              "black": {
+                "a2a3": []
+              }
+            },
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001068",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001069",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001070",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001071",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001072",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001073",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001074",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          },
+          {
+            "challenge": "CH001075",
+            "forced_opening_loss": false,
+            "witnesses": {},
+            "scope": "Black: opponent first ply; White: every first move has an immediate losing reply; no general solvability claim",
+            "split": "validation"
+          }
+        ],
+        "terminal_rewards": "authoritative controller +/-1,0; cutoffs have no outcome label",
+        "objective": "MCTS visit CE + teacher_weight*teacher CE + anchor_weight*KL(initial||policy) + outcome_weight*terminal student MSE + policy_outcome_weight*fresh terminal mixture PPO",
+        "actor_protocol": "Conditional frozen MCTS proposal + neural mixture; recorded exact behavior probability; fresh completed games only; MCTS is not differentiated",
+        "frozen_backbone": "Stockfish18 big NNUE; no gradients; static values only; outcome student not used in search",
+        "trainable_parameters": 51154,
+        "total_parameters": 364066,
+        "outcome_gradient_scope": "auxiliary head only",
+        "scope": "Online development experiment; promotion requires separate frozen playing confirmation"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-hybrid/progress.json",
+      "sha256": "6338446ab50fb97a96bbe2f695d275941f449664efdf846e294af1997a779d35",
+      "data": {
+        "phase": "stopped",
+        "variant": "hybrid",
+        "iteration": 19,
+        "attempts": 152,
+        "completed": 91,
+        "optimizer_updates": 152,
+        "terminal_label_positions": 4858,
+        "search_policy_positions": 11288,
+        "terminal_value_observations": 9728,
+        "elapsed_seconds": 3780.15790741588,
+        "terminal_policy_observations": 9728,
+        "active_terminal_policy_observations": 9721,
+        "terminal_policy_label_positions": 4562,
+        "policy_outcome_rl_verified": true,
+        "frozen_backbone_weight": 1.0,
+        "endgame_tablebase": "/common/home/jb2154/chess-challenge-agent/artifacts/mcts/mcts-research-20261201-v10/tablebases",
+        "rl_verified": true,
+        "playing_strength_validated": false,
+        "observation_count_scope": "Optimizer outcome samples include replay/resampling; label-position counts count collected trajectory positions",
+        "stop_reason": "round_budget",
+        "final_validation": {
+          "samples": 2122,
+          "policy_kl": 0.7234194501181125,
+          "value_mse": 0.2919899125238503,
+          "teacher_top_move_agreement": 0.2855796418473139,
+          "objective": 1.0154093626419627,
+          "scope": "Teacher imitation on reserved episodes; not playing strength."
+        },
+        "scope": "Teacher/outcome/visit fitting diagnostics only; no claim of playing gain before frozen comparison"
+      }
+    },
+    {
+      "path": "mcts-research-20261201-v22/online-full-core-hybrid/history.csv",
+      "sha256": "732448318551d9893b4c46880216ebda4286e194505bbfaec109e9737959d111",
+      "data": "iteration,attempts,completed,elapsed_seconds,terminal_policy_label_positions,collected_terminal_positions,collected_policy_positions,terminal_value_observations,terminal_policy_observations,active_terminal_policy_observations,actor_ratio_mean,actor_nonzero_advantages,actor_active_advantages,actor_clipped_fraction,policy_kl,teacher_policy_kl,parent_policy_kl,outcome_mse,terminal_policy_loss,updates,reserved_teacher_policy_kl\r\n1,8,6,213.55535366293043,380,415,615,512,512,505,1.0068652778863907,64.0,63.125,0.02734375,0.6054672598838806,0.6755543500185013,0.008090432587778196,1.3788996487855911,0.013939572731032968,8,0.7250222036234059\r\n2,16,14,296.1610423149541,671,722,922,512,512,512,0.9993009194731712,64.0,64.0,0.0,0.5782875120639801,0.7263335734605789,0.0174262176733464,1.3446270823478699,0.02085222234018147,8,0.7251528543082192\r\n3,24,20,450.51163209881634,955,1024,1478,512,512,512,1.0000291466712952,64.0,64.0,0.0,0.6421077102422714,0.6749466359615326,0.018530497327446938,1.4070135056972504,0.05195385357365012,8,0.7253961895682922\r\n4,32,27,583.440463244915,1168,1250,1842,512,512,512,0.9999984726309776,64.0,64.0,0.0,0.6267969757318497,0.5935274213552475,0.017068000975996256,1.3566471189260483,0.07202434213832021,8,0.7248222753756682\r\n5,40,35,738.4949827129021,1486,1584,2176,512,512,512,1.0000687688589096,64.0,64.0,0.0,0.5786243081092834,0.702630952000618,0.016106181661598384,1.2357380539178848,0.06373154069297016,8,0.7248551047825791\r\n6,48,42,893.5410371839534,1886,2016,2745,512,512,512,0.9998781979084015,64.0,64.0,0.0,0.610920786857605,0.7427076697349548,0.01874104398302734,1.2440828457474709,0.04641087201889604,8,0.7249959142111474\r\n7,56,47,1036.7214285379741,2054,2199,3263,512,512,512,0.9997633025050163,64.0,64.0,0.0,0.5952286720275879,0.6993492096662521,0.023026261013001204,1.19472236931324,0.06894769775681198,8,0.7249012604622657\r\n8,64,52,1242.8298351129051,2344,2507,3880,512,512,512,0.9998151361942291,64.0,64.0,0.0,0.6594932228326797,0.6832867711782455,0.025912733748555183,1.1653983294963837,0.08224137825891376,8,0.7249415466855091\r\n9,72,54,1487.1781140919775,2509,2678,4703,512,512,512,1.0003372952342033,64.0,64.0,0.0,0.5755939185619354,0.6565692722797394,0.02400973578915,1.1424856260418892,0.020711813122034073,8,0.7242780068817283\r\n10,80,60,1665.0155359099153,2830,3029,5298,512,512,512,0.9998980984091759,64.0,64.0,0.0,0.67917200922966,0.6704145520925522,0.02005027642007917,1.0866958275437355,-0.0005765245296061039,8,0.7245753806902484\r\n11,88,63,1908.312863512896,3095,3304,6083,512,512,512,0.9996977373957634,64.0,64.0,0.0,0.6830096393823624,0.7558234632015228,0.037347523495554924,0.9967843592166901,-0.009584187529981136,8,0.7251516588446557\r\n12,96,66,2151.6482616118155,3186,3402,6773,512,512,512,1.0000487118959427,64.0,64.0,0.0,0.5618497729301453,0.7083716094493866,0.03318365546874702,1.0182229429483414,-0.016196714714169502,8,0.725085194665907\r\n13,104,67,2395.470086709829,3225,3442,7492,512,512,512,1.0007482692599297,64.0,64.0,0.0,0.63602015376091,0.7003001570701599,0.027090027229860425,1.0037487670779228,-0.0034364787861704826,8,0.7252480042194219\r\n14,112,74,2564.2186948808376,3455,3690,7846,512,512,512,0.9998994693160057,64.0,64.0,0.0,0.6012440323829651,0.657463550567627,0.03642643732018769,0.9879949912428856,0.053232974372804165,8,0.7251614886112195\r\n15,120,78,2804.3090408248827,3682,3928,8622,512,512,512,0.9999859258532524,64.0,64.0,0.0,0.6270209401845932,0.6727105230093002,0.040773109532892704,1.009043388068676,0.0035415245220065117,8,0.724572716514307\r\n16,128,80,3048.4627993279137,3778,4029,9265,512,512,512,0.9986843839287758,64.0,64.0,0.0,0.5852685570716858,0.6953045427799225,0.03930397192016244,0.8700215294957161,0.05907762050628662,8,0.7241743664826906\r\n17,136,82,3291.9177971759345,3983,4241,10042,512,512,512,0.9998555183410645,64.0,64.0,0.0,0.6179909557104111,0.7072433829307556,0.04466354846954346,0.9627794772386551,-0.01986352726817131,8,0.7239320271426388\r\n18,144,87,3536.908680096036,4293,4576,10647,512,512,512,0.9998707473278046,64.0,64.0,0.0,0.6018008589744568,0.7214712202548981,0.0423103584907949,0.9312258064746857,0.018262652214616537,8,0.723699012418382\r\n19,152,91,3778.913310969947,4562,4858,11288,512,512,512,1.000078797340393,64.0,64.0,0.0,0.6383344233036041,0.7055870890617371,0.04373228503391147,0.8910641074180603,-0.014853097032755613,8,0.7234194501181125\r\n"
+    }
+  ],
+  "model_change_audit": {
+    "mcts": {
+      "frozen_parameter_l2_change": 0.0,
+      "policy_parameter_l2_change": 0.372968746912025,
+      "groups": {
+        "board": {
+          "parameters": 275296,
+          "l2_change": 0.0
+        },
+        "embedding": {
+          "parameters": 2048,
+          "l2_change": 0.04894691201694501
+        },
+        "grammar": {
+          "parameters": 17104,
+          "l2_change": 0.2138514204089881
+        },
+        "context": {
+          "parameters": 11264,
+          "l2_change": 0.13286574812026763
+        },
+        "shared": {
+          "parameters": 32896,
+          "l2_change": 0.0
+        },
+        "value": {
+          "parameters": 8321,
+          "l2_change": 0.869542692164512
+        },
+        "move_head": {
+          "parameters": 12417,
+          "l2_change": 0.27078432181836415
+        },
+        "move_board": {
+          "parameters": 4208,
+          "l2_change": 0.0
+        },
+        "squares": {
+          "parameters": 512,
+          "l2_change": 0.0
+        }
+      },
+      "checkpoint_sha256": {
+        "initial.pt": "dab00483226eb5ff617d8db721e139c313c3db488107f2adb380f5030809f95b",
+        "final.pt": "7447ac4a5f976685798d61ad04bf545a5b9e8df8b5422dbe628040a600875301"
+      }
+    },
+    "hybrid": {
+      "frozen_parameter_l2_change": 0.0,
+      "policy_parameter_l2_change": 0.3773694450296607,
+      "groups": {
+        "board": {
+          "parameters": 275296,
+          "l2_change": 0.0
+        },
+        "embedding": {
+          "parameters": 2048,
+          "l2_change": 0.05827304240219789
+        },
+        "grammar": {
+          "parameters": 17104,
+          "l2_change": 0.22327628420245782
+        },
+        "context": {
+          "parameters": 11264,
+          "l2_change": 0.1300538954383419
+        },
+        "shared": {
+          "parameters": 32896,
+          "l2_change": 0.0
+        },
+        "value": {
+          "parameters": 8321,
+          "l2_change": 0.8090711923788986
+        },
+        "move_head": {
+          "parameters": 12417,
+          "l2_change": 0.26878548280225606
+        },
+        "move_board": {
+          "parameters": 4208,
+          "l2_change": 0.0
+        },
+        "squares": {
+          "parameters": 512,
+          "l2_change": 0.0
+        }
+      },
+      "checkpoint_sha256": {
+        "initial.pt": "dab00483226eb5ff617d8db721e139c313c3db488107f2adb380f5030809f95b",
+        "final.pt": "4a3330d5b88b2efe98bd7e4d7ea42b7cec27d574a824e8b148b359e5dcd73b06"
+      }
+    }
+  },
+  "scope": "Actual full-Core training coverage and parameter changes; no playing improvement claim"
+}
