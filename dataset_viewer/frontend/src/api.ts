@@ -1,7 +1,19 @@
 import type { BatchJob, ChallengeRow, Checkpoint, Dataset, DatasetDraft, Detail, DraftPreview, InferenceResult, RuntimeCapabilities } from './types';
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`${import.meta.env.VITE_DATASET_API_PREFIX ?? ''}${path}`, options);
+  const url = `${import.meta.env.VITE_DATASET_API_PREFIX ?? ''}${path}`;
+  const retryable = !options?.method || options.method === 'GET';
+  let response: Response | undefined;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      response = await fetch(url, options);
+      if (!retryable || ![502, 503, 504].includes(response.status) || attempt === 2) break;
+    } catch (error) {
+      if (!retryable || attempt === 2) throw error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 200 * (attempt + 1)));
+  }
+  if (!response) throw new Error('The backend is temporarily unavailable.');
   if (!response.ok) { let message = `${response.status} ${response.statusText}`; try { message = (await response.json()).detail ?? message; } catch {} throw new Error(message); }
   return response.json() as Promise<T>;
 }

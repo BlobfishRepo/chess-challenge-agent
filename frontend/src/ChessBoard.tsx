@@ -27,7 +27,10 @@ export function ChessBoard({ id, fen, orientation, lastMove, checkSquare, analys
   const theme = analysis ? ANALYSIS_THEME : CLASSIC_THEME;
   useEffect(() => { setArrows([]); setCircles({}); }, [fen]);
   useEffect(() => {
-    const update = (event: KeyboardEvent) => { modifiers.current = { shift: event.shiftKey, ctrl: event.ctrlKey || event.metaKey, alt: event.altKey }; };
+    const update = (event: KeyboardEvent) => {
+      modifiers.current = { shift: event.shiftKey, ctrl: event.ctrlKey || event.metaKey, alt: event.altKey };
+      if (event.type === 'keydown' && event.key === 'Escape') { setArrows([]); setCircles({}); }
+    };
     window.addEventListener('keydown', update); window.addEventListener('keyup', update);
     return () => { window.removeEventListener('keydown', update); window.removeEventListener('keyup', update); };
   }, []);
@@ -64,11 +67,14 @@ export function ChessBoard({ id, fen, orientation, lastMove, checkSquare, analys
   };
   const files = orientation === 'white' ? 'abcdefgh' : 'hgfedcba';
   const ranks = orientation === 'white' ? '87654321' : '12345678';
+  const annotationCount = arrows.length + Object.keys(circles).length;
   return <div className={`board-shell ${analysis ? 'analysis-board' : ''}`} onContextMenu={(event) => event.preventDefault()}>
     <Chessboard options={options} />
+    {annotationCount > 0 && <button type="button" className="clear-board-annotations"
+      onClick={() => { setArrows([]); setCircles({}); }} title="Clear board annotations (Escape)">Clear marks</button>}
     {valueTiles && <div className="move-value-grid" aria-hidden="true">
       {Object.entries(valueTiles).map(([destination, row]) => <div key={destination}
-        className={`move-value-tile${row.compliant ? '' : ' excluded'}`}
+        className={`move-value-tile${row.compliant ? '' : ' excluded'}${row.hasExcluded && row.compliant ? ' mixed' : ''}`}
         style={{ gridColumn: files.indexOf(destination[0]) + 1, gridRow: ranks.indexOf(destination[1]) + 1,
           color: estimateColor(row.value) }}>
         <span>{row.compliant ? '' : '× '}{formatEstimate(row.value)}{row.terminal ? '*' : ''}</span>

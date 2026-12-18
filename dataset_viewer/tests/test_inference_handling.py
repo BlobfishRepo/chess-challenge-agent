@@ -138,3 +138,33 @@ def test_persisted_result_is_reconciled_against_current_ground_truth(tmp_path):
         assert result["performance_category"] == "correct"
     finally:
         service._executor.shutdown(wait=True, cancel_futures=True)
+
+
+def test_batch_records_oversized_input_and_continues(tmp_path):
+    class Registry:
+        def detail(self, challenge_id):
+            return {"challenge": {"challenge_text": challenge_id}, "variants": [{
+                "variant_type": "canonical", "text_variant_id": f"TV-{challenge_id}"}]}
+        def inference_input(self, challenge_id, text_variant_id=None):
+            return challenge_id, {"grammar": "CHALLENGE()"}
+
+    class Checkpoints:
+        def resolve(self, checkpoint_id): return SimpleNamespace(name=checkpoint_id)
+        def inspect(self, checkpoint_id, text, device, *, constrained=True):
+            if text == "TOO-LONG":
+                raise ValueError("Prompt plus configured completion exceeds checkpoint sequence limit")
+            return {"translation": {"status": "translated", "rules": ["CHALLENGE()"]}}, SimpleNamespace(name=checkpoint_id)
+
+    service = InferenceService(Registry(), Checkpoints(), tmp_path)
+    try:
+        job_id = service.start_batch("model", ["OK-1", "TOO-LONG", "OK-2"], "cpu", "canonical")
+        deadline = time.monotonic() + 2
+        while service.get_job(job_id)["status"] not in {"complete", "failed"} and time.monotonic() < deadline:
+            time.sleep(.01)
+        job = service.get_job(job_id)
+        assert job["status"] == "complete" and job["completed"] == job["total"] == 3
+        assert [row["performance_category"] for row in job["results"]] == ["correct", "inference_error", "correct"]
+        assert "1 example(s)" in job["error"]
+        assert len(list(tmp_path.glob("batch-*.json"))) == 1
+    finally:
+        service._executor.shutdown(wait=True, cancel_futures=True)

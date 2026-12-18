@@ -150,9 +150,21 @@ class InferenceService:
             for cid, vid, text, ground in inputs:
                 if self._cancel_requested(job_id):
                     self._finish_cancel(job_id); return
-                result = self.infer(job["checkpoint_id"], text, job["device"], challenge_id=cid,
-                                    text_variant_id=vid, ground=ground,
-                                    constrained_decoding=job["constrained_decoding"])
+                try:
+                    result = self.infer(job["checkpoint_id"], text, job["device"], challenge_id=cid,
+                                        text_variant_id=vid, ground=ground,
+                                        constrained_decoding=job["constrained_decoding"])
+                except Exception as error:
+                    result = {"challenge_id": cid, "text_variant_id": vid, "input_text": text,
+                              "checkpoint_id": job["checkpoint_id"], "checkpoint_name": job["checkpoint_name"],
+                              "device": job["device"], "ground_truth": ground.get("grammar") if ground else None,
+                              "raw_generation": None, "translation": None, "validation_error": str(error),
+                              "grammar_valid": False, "decoding": "not_run",
+                              "constrained_decoding": job["constrained_decoding"], "constraint_failure": False,
+                              "exact_match": False if ground and ground.get("grammar") else None,
+                              "predicted_grammar": None, "performance_category": "inference_error",
+                              "duration_seconds": 0.0, "reward_machine": visualize_grammar(None),
+                              "evaluated_at": datetime.now(timezone.utc).isoformat()}
                 with self._lock:
                     if self._cancel_requested(job_id):
                         self._finish_cancel(job_id); return
@@ -165,8 +177,10 @@ class InferenceService:
                               "exact_match_accuracy": sum(r["exact_match"] is True for r in exact_rows) / len(exact_rows) if exact_rows else None,
                               "ground_truth_examples": len(exact_rows),
                               "mean_inference_latency": sum(r["duration_seconds"] for r in rows) / len(rows) if rows else 0}
+            errors = sum(row.get("performance_category") == "inference_error" for row in rows)
+            job["error"] = f"{errors} example(s) could not be evaluated; see the result rows." if errors else None
+            self._persist({**job, "status": "complete"})
             job["status"] = "complete"
-            self._persist(job)
         except Exception as error:
             if self._cancel_requested(job_id): self._finish_cancel(job_id)
             else: job.update(status="failed", error=str(error))

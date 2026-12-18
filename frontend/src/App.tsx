@@ -222,17 +222,17 @@ export default function App() {
       <section className="work-panel run-content">
         {status && <p role="alert">{status}</p>}
         {run ? <>
-          <div className="run-summary">
+          <div className="run-summary compact-run-summary">
             <span className={`state ${active(run.status) ? 'busy' : run.status === 'complete' ? 'good' : ''}`}>{run.status}</span>
             <strong>{run.completed_games} / {run.game_count} games finished</strong>
+            {run.aggregate_results && <span className="compact-scoreline">
+              First agent: {firstAgentWins}W · {run.aggregate_results.draws}D · {firstAgentLosses}L · {run.aggregate_results.violations} rule failures
+            </span>}
             {active(run.status) && <button disabled={run.status === 'cancelling'} onClick={() => void api.cancelBatch(run.id).catch(report)}>Cancel run</button>}
           </div>
-          <progress className="batch-progress" aria-label="Games finished"
+          {active(run.status) && <progress className="batch-progress" aria-label="Games finished"
             value={run.completed_games} max={run.game_count}/>
-          {run.aggregate_results && <p className="scoreline">
-            First configured agent · {firstAgentWins} wins · {run.aggregate_results.draws} draws · {firstAgentLosses} losses ·
-            {' '}{run.aggregate_results.violations} rule failures
-          </p>}
+          }
           <div className="game-picker">
             {run.live_game && <button aria-pressed={game?.id === run.live_game.id} onClick={() => setGameId('')}>Live game {run.completed_games + 1}</button>}
             {run.games.map((item, index) => <button key={item.id} aria-pressed={game?.id === item.id}

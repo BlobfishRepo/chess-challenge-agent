@@ -11,14 +11,16 @@ export function estimateColor(value: number) {
 }
 
 export function destinationTiles(moves: MoveEstimate[], origin: string) {
-  const tiles: Record<string, MoveEstimate> = {};
+  const groups: Record<string, MoveEstimate[]> = {};
   for (const move of moves) {
     if (origin && !move.move.startsWith(origin)) continue;
     const destination = move.move.slice(2, 4);
-    const previous = tiles[destination];
-    if (!previous || (move.compliant !== previous.compliant ? move.compliant : move.value > previous.value)) {
-      tiles[destination] = move;
-    }
+    (groups[destination] ??= []).push(move);
   }
-  return tiles;
+  return Object.fromEntries(Object.entries(groups).map(([destination, rows]) => {
+    const representative = rows.reduce((best, row) =>
+      row.compliant !== best.compliant ? (row.compliant ? row : best) : row.value > best.value ? row : best);
+    return [destination, { ...representative, aggregateCount: rows.length,
+      hasExcluded: rows.some(row => !row.compliant) }];
+  }));
 }

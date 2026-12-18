@@ -40,5 +40,6 @@ export type Batch = {
 export type AnalysisPosition = { fen: string; turn: 'white' | 'black'; legal: string[]; compliant: string[];
   excluded: string[]; terminal: boolean; progress: ChallengeProgressRecord; black_progress: ChallengeProgressRecord | null };
 export type AnalysisJob = { id: string; status: string; result?: SearchReport; error?: string };
-export type MoveEstimate = { move: string; san: string; value: number; compliant: boolean; terminal: boolean };
+export type MoveEstimate = { move: string; san: string; value: number; compliant: boolean; terminal: boolean;
+  aggregateCount?: number; hasExcluded?: boolean };
 export type MoveValueReport = { turn: 'white' | 'black'; moves: MoveEstimate[] };

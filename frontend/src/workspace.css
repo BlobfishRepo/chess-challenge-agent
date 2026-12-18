@@ -298,3 +298,53 @@ body { margin: 0; }
   .play-workspace, .runs-workspace { padding: 8px; grid-template-columns: 1fr; grid-auto-rows: minmax(0, 1fr); }
   .viewer-grid { grid-template-columns: 1fr; }
 }
+
+/* Compact, presentation-oriented Runs workspace. */
+.compact-run-summary { min-height: 30px; padding: 0 0 4px; gap: 6px 10px; }
+.compact-run-summary .state { margin: 0; }
+.compact-scoreline { color: #405779; font-size: .86rem; }
+.run-content > .batch-progress { margin: 2px 0 5px; }
+.run-content > .scoreline { display: none; }
+.game-picker { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; margin: 3px 0 5px; padding-bottom: 2px; }
+.game-picker button { flex: none; margin-bottom: 0; padding-block: 4px; }
+.compact-game-header { min-height: 27px; margin: 0 0 5px; font-size: .88rem; }
+.compact-game-header .state { margin: 0; padding-block: 2px; }
+.replay-analysis-grid { grid-template-columns: minmax(400px, 1.35fr) minmax(250px, .72fr) minmax(290px, .93fr); gap: 10px; min-height: 0; }
+.move-analysis-panel, .reward-analysis-panel { min-width: 0; min-height: 0; overflow: hidden; border: 1px solid #d8dfeb; border-radius: 6px; background: #fdfefe; }
+.move-analysis-panel { display: grid; grid-template-rows: minmax(0, 1.15fr) minmax(0, .85fr); }
+.move-value-list, .history-panel { min-height: 0; padding: 9px; display: flex; flex-direction: column; }
+.history-panel { border-top: 1px solid #d8dfeb; }
+.move-value-list h2, .history-panel h2 { margin: 0; font-size: .95rem; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.panel-heading button { padding: 3px 6px; margin: 0; }
+.filter-note { margin: 4px 0; color: #52647a; font-size: .76rem; }
+.move-value-list ul { flex: 1; min-height: 0; max-height: none; }
+.history-panel .moves { flex: 1; min-height: 0; max-height: none; }
+.challenge-excluded-move { border: 2px solid #a52b38 !important; background: #fff0f1 !important; }
+.challenge-excluded-move b { color: #8e1f2b; text-transform: uppercase; font-size: .7rem; }
+.move-value-tile.excluded { box-shadow: inset 0 0 0 4px #9b1827; }
+.move-value-tile.excluded::after { content: '×'; position: absolute; inset: 0; display: grid; place-items: center; color: #8d1120; font: 900 clamp(26px, 4vw, 54px)/1 sans-serif; text-shadow: 0 1px #fff; }
+.move-value-tile.mixed { box-shadow: inset 0 0 0 4px #833f91; }
+.move-value-tile.mixed::after { content: 'mixed'; position: absolute; left: 2px; top: 2px; padding: 1px 3px; background: #fff; color: #6f287c; border-radius: 3px; font-size: 9px; font-weight: 800; }
+.evaluation-status { min-height: 28px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.evaluation-status .check { margin: 0; display: flex; }
+.evaluation-status small { min-width: 145px; }
+.clear-board-annotations { position: absolute; z-index: 4; top: 5px; right: 5px; padding: 3px 6px !important; margin: 0 !important; opacity: .88; }
+.reward-analysis-panel { overflow: auto; }
+.reward-analysis-panel .rm-inspector { border: 0; padding: 9px; }
+.progress-color { display: flex !important; grid-template-columns: 1fr auto; align-items: center; margin: 6px 9px 0 !important; }
+.rm-state-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 9px; }
+.rm-state-track span { padding: 5px 2px; border: 1px solid #cad5df; border-radius: 4px; color: #718095; text-align: center; font-size: .65rem; }
+.rm-state-track span.current { color: #13233a; border-width: 2px; font-weight: 800; background: #d9f0e7; }
+.rm-state-track span.current.failed { background: #f8dfe1; border-color: #a12e3a; }
+.rm-state-track span.current.satisfied { background: #d9f0e7; border-color: #176b60; }
+.rm-state-track span.current.pending { background: #fff2c9; border-color: #a47a1e; }
+.rm-expression { margin-top: 8px; font-size: .75rem; }
+.rm-expression code { max-height: none; }
+.reward-analysis-panel > .challenge-card { margin: 5px 9px 9px; }
+
+@media (max-width: 1250px) and (min-width: 781px) {
+  .replay-analysis-grid { grid-template-columns: minmax(380px, 1.25fr) minmax(240px, .75fr); }
+  .reward-analysis-panel { grid-column: 2; }
+  .move-analysis-panel { grid-row: span 2; }
+}

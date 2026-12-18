@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkpointForFolder, folderFor } from '../src/modelSelection.ts';
+import { checkpointForFolder, defaultCheckpoint, folderFor } from '../src/modelSelection.ts';
 import type { Checkpoint } from '../src/types.ts';
 
 const checkpoints:Checkpoint[]=[
@@ -22,4 +22,11 @@ test('checkpoint selection is retained within a folder and falls back when chang
 test('an empty checkpoint catalog has no selected folder or model',()=>{
   assert.equal(folderFor([], ''), '');
   assert.equal(checkpointForFolder([], '', ''), '');
+});
+
+test('corrective Qwen epoch 3 is the evaluation default',()=>{
+  const choices=[...checkpoints,{...checkpoints[0],checkpoint_id:'corrective-qwen-checkpoint-003',recommended:false}];
+  assert.equal(defaultCheckpoint(choices),'corrective-qwen-checkpoint-003');
+  assert.equal(defaultCheckpoint(checkpoints),'a');
+  assert.equal(defaultCheckpoint([]),'');
 });

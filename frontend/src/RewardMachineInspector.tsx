@@ -18,10 +18,14 @@ export function RewardMachineInspector({ game, ply }: { game: GameRecord; ply: n
       const rows = progressRows(rule);
       return <article className={`rm-rule ${changed ? 'changed' : ''}`} key={rule.rule_id}>
         <div className="rm-rule-title"><strong>{rule.kind}</strong><span className={`rm-status ${rule.status}`}>{statusLabel(rule.status)}</span></div>
-        <code title={rule.expression}>{rule.expression}</code>
+        <div className="rm-state-track" aria-label={`Runtime state: ${statusLabel(rule.status)}`}>
+          {['pending', 'active', 'satisfied', 'failed'].map(state => <span key={state}
+            className={`${rule.status === state ? 'current' : ''} ${state}`}>{statusLabel(state)}</span>)}
+        </div>
         {transition && <div className="rm-transition"><span>Changed this ply</span><strong>{transition}</strong></div>}
         {rows.length > 0 && <dl>{rows.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>}
         {rule.reward !== 0 && <small>Transition reward: {rule.reward > 0 ? '+' : ''}{rule.reward}</small>}
+        <details className="rm-expression"><summary>Rule expression</summary><code title={rule.expression}>{rule.expression}</code></details>
       </article>;
     })}</div>
   </section>;
