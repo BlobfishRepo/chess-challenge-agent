@@ -36,6 +36,7 @@ export default function App() {
   const [runs, setRuns] = useState<Batch[]>([]);
   const [selected, setSelected] = useState('');
   const [count, setCount] = useState(4);
+  const [parallelGames, setParallelGames] = useState(2);
   const [maxPlies, setMaxPlies] = useState(100);
   const [seed, setSeed] = useState('');
   const [alternate, setAlternate] = useState(false);
@@ -44,7 +45,9 @@ export default function App() {
   const runId = run?.id;
   const runActive = !!run && active(run.status);
   const [gameId, setGameId] = useState('');
-  const game = run?.games.find(item => item.id === gameId) ?? run?.live_game ?? run?.games.at(-1);
+  const liveGames = run?.live_games ?? (run?.live_game ? [run.live_game] : []);
+  const game = run?.games.find(item => item.id === gameId)
+    ?? liveGames.find(item => item.id === gameId) ?? liveGames[0] ?? run?.games.at(-1);
   const firstAgentWins = run?.games.filter(item =>
     item.winner === (item.colors_swapped ? 'black' : 'white')).length ?? 0;
   const firstAgentLosses = run?.games.filter(item =>
@@ -131,7 +134,7 @@ export default function App() {
         : (black.challenged ? 'black' : 'neither');
       const batch = await api.createBatch({ challenge: grammar, challenged_color: assignment,
         white_agent: agentConfig(white, chess), black_agent: agentConfig(black, chess),
-        game_count: count, max_plies: maxPlies, alternate_colors: alternate,
+        game_count: count, parallel_games: parallelGames, max_plies: maxPlies, alternate_colors: alternate,
         seed: seed === '' ? null : Number(seed), natural_language: translationSource?.text ?? (natural.trim() || null),
         original_prediction: prediction || null, parser_checkpoint: translationSource?.parser ?? null,
         challenge_id: challengeId });
@@ -195,6 +198,9 @@ export default function App() {
             <div className="match-fields">
               <label>Games<input type="number" min={1} max={100} required value={count}
                 onChange={event => setCount(Number(event.target.value))}/></label>
+              <label>Parallel games<select value={parallelGames} onChange={event => setParallelGames(Number(event.target.value))}>
+                {[1, 2, 3, 4].map(workers => <option key={workers} value={workers}>{workers}</option>)}
+              </select></label>
               <label>Max plies per game<input type="number" min={1} max={5000} required value={maxPlies}
                 onChange={event => setMaxPlies(Number(event.target.value))}/></label>
               <label>Seed<input type="number" placeholder="Random" value={seed}
@@ -234,9 +240,10 @@ export default function App() {
             value={run.completed_games} max={run.game_count}/>
           }
           <div className="game-picker">
-            {run.live_game && <button aria-pressed={game?.id === run.live_game.id} onClick={() => setGameId('')}>Live game {run.completed_games + 1}</button>}
+            {liveGames.map(item => <button key={item.id} aria-pressed={game?.id === item.id}
+              onClick={() => setGameId(item.id)}>Live game {item.game_number ?? run.completed_games + 1}</button>)}
             {run.games.map((item, index) => <button key={item.id} aria-pressed={game?.id === item.id}
-              onClick={() => setGameId(item.id)}>Game {index + 1} · {item.result ?? item.status}</button>)}
+              onClick={() => setGameId(item.id)}>Game {item.game_number ?? index + 1} · {item.result ?? item.status}</button>)}
           </div>
           {game ? <GameViewer key={game.id} game={game} agents={agents}
             natural={run.natural_language} submittedGrammar={run.challenge} challengeId={run.challenge_id}

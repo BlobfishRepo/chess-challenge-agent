@@ -19,7 +19,7 @@ export type ChallengeProgressRecord = {
 export type ChallengeRuleRecord = { index: number; rule_id: string; kind: string; expression: string };
 export type GameRecord = {
   id: string; batch_id: string; status: string; initial_fen: string; challenge: string;
-  created_at?: string; completed_at?: string | null; colors_swapped?: boolean;
+  created_at?: string; completed_at?: string | null; colors_swapped?: boolean; game_number?: number;
   challenged_color: 'white' | 'black' | 'both' | null; white_agent: AgentConfig; black_agent: AgentConfig;
   seed: number | null; max_plies: number; moves: MoveRecord[]; ply_count: number;
   winner: 'white' | 'black' | null; result: string | null; termination_reason: string;
@@ -32,7 +32,7 @@ export type Batch = {
   id: string; created_at: string; updated_at: string; status: string; completed_games: number;
   challenge: string; challenged_color: 'white' | 'black' | 'both' | 'neither'; white_agent: AgentConfig; black_agent: AgentConfig;
   game_count: number; seed: number | null; max_plies: number; games: GameRecord[];
-  live_game?: GameRecord; natural_language?: string;
+  live_game?: GameRecord; live_games?: GameRecord[]; natural_language?: string;
   challenge_id?: string | null;
   original_prediction?: string; parser_checkpoint?: string;
   aggregate_results?: { white_wins: number; black_wins: number; draws: number; violations: number; incomplete_or_errors: number };

@@ -6,7 +6,7 @@ import json
 import logging
 import threading
 from contextlib import AsyncExitStack, asynccontextmanager
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
@@ -23,7 +23,8 @@ from chess_app.core import ChessGame
 from chess_app.grammar import ParseError, ValidationError, parse_challenge, expression_text
 from chess_app.orchestration.runner import run_match
 from chess_app.web.persistence import BatchStore
-from chess_app.web.analysis import AnalysisJobs, continuation, position
+from chess_app.web.analysis import AnalysisJobs, ReplayMoveValues, continuation, position
+from chess_app.web.batch_worker import run_isolated_match
 
 
 class AgentConfig(BaseModel):
@@ -37,6 +38,7 @@ class BatchRequest(BaseModel):
     white_agent: AgentConfig
     black_agent: AgentConfig
     game_count: int = Field(default=8, ge=1, le=100)
+    parallel_games: int = Field(default=1, ge=1, le=4)
     seed: int | None = None
     max_plies: int = Field(default=500, ge=1, le=5000)
     alternate_colors: bool = False
@@ -73,18 +75,20 @@ def _color(value: str) -> chess.Color:
 
 
 class BatchManager:
-    def __init__(self, store: BatchStore) -> None:
+    def __init__(self, store: BatchStore, replay_values: ReplayMoveValues) -> None:
         self.store = store
+        self.replay_values = replay_values
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="chess-batches")
         self.lock = threading.RLock()
         self.cancelled: set[str] = set()
         self.active: set[str] = set()
-        self.live: dict[str, dict[str, Any]] = {}
+        self.live: dict[str, dict[int, dict[str, Any]]] = {}
 
     def visible(self, batch: dict[str, Any]) -> dict[str, Any]:
         with self.lock:
-            if batch["id"] in self.live:
-                batch = {**batch, "live_game": self.live[batch["id"]]}
+            if live := self.live.get(batch["id"]):
+                live_games = [live[index] for index in sorted(live)]
+                batch = {**batch, "live_game": live_games[0], "live_games": live_games}
             if batch["status"] in {"queued", "running", "cancelling"} and batch["id"] not in self.active:
                 return {**batch, "status": "interrupted"}
         return batch
@@ -134,13 +138,15 @@ class BatchManager:
             batch["status"] = "running"
             batch["updated_at"] = _now()
             self.store.save(batch)
-        for index in range(batch["game_count"]):
+        workers = min(batch.get("parallel_games", 1), batch["game_count"])
+
+        def stopped():
             with self.lock:
-                if batch_id in self.cancelled:
-                    batch["status"] = "cancelled"
-                    batch["updated_at"] = _now()
-                    self.store.save(batch)
-                    return
+                return batch_id in self.cancelled
+
+        def play(index):
+            if stopped():
+                return index, None
             game_seed = None if batch["seed"] is None else batch["seed"] + index * 2
             assignment = batch["challenged_color"]
             swapped = batch.get("alternate_colors", False) and index % 2 == 1
@@ -152,35 +158,59 @@ class BatchManager:
 
             def publish(record):
                 # Match records append immutable entries, so copy the changing lists only.
-                snapshot = {**record, "colors_swapped": swapped}
+                snapshot = {**record, "colors_swapped": swapped, "game_number": index + 1}
                 for field in ("moves", "challenge_progress_by_ply", "black_challenge_progress_by_ply"):
                     if snapshot[field] is not None:
                         snapshot[field] = list(snapshot[field])
                 with self.lock:
-                    self.live[batch_id] = snapshot
+                    self.live.setdefault(batch_id, {})[index] = snapshot
 
-            def stopped():
-                with self.lock:
-                    return batch_id in self.cancelled
-
-            game = run_match(
+            options = dict(
                 challenge=batch["challenge"],
                 challenged_color=None if assignment == "neither" else _color(assignment),
                 both_constrained=assignment == "both",
                 white_config=white, black_config=black,
                 seed=game_seed, max_plies=batch["max_plies"], batch_id=batch_id,
-                on_progress=publish, should_stop=stopped,
             )
+            game = (run_match(**options, on_progress=publish, should_stop=stopped) if workers == 1
+                    else run_isolated_match(options, publish, stopped))
+            game.update(colors_swapped=swapped, game_number=index + 1)
+            return index, game
+
+        finished = {}
+
+        def save_result(index, game):
+            if game is None:
+                return
             with self.lock:
-                self.live.pop(batch_id, None)
-                game["colors_swapped"] = swapped
-                batch["games"].append(game)
+                self.live.get(batch_id, {}).pop(index, None)
+                finished[index] = game
+                batch["games"] = [finished[number] for number in sorted(finished)]
                 batch["completed_games"] = sum(item["status"] != "cancelled" for item in batch["games"])
                 batch["aggregate_results"] = self._aggregate(batch["games"])
                 if batch_id in self.cancelled:
                     batch["status"] = "cancelling"
                 batch["updated_at"] = _now()
                 self.store.save(batch)
+            self.replay_values.prefetch(game)
+        if workers == 1:
+            for index in range(batch["game_count"]):
+                if stopped():
+                    break
+                save_result(*play(index))
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = [pool.submit(play, index) for index in range(batch["game_count"])]
+                error = None
+                for future in as_completed(futures):
+                    try:
+                        save_result(*future.result())
+                    except Exception as exc:
+                        error = exc
+                        with self.lock:
+                            self.cancelled.add(batch_id)
+                if error is not None:
+                    raise error
         with self.lock:
             batch["status"] = "cancelled" if batch_id in self.cancelled else "complete"
             batch["updated_at"] = _now()
@@ -212,7 +242,8 @@ class BatchManager:
 
 def create_app(*, storage_path: Path | None = None) -> FastAPI:
     store = BatchStore(storage_path or Path("generated_games") / "batches")
-    manager = BatchManager(store)
+    replay_values = ReplayMoveValues()
+    manager = BatchManager(store, replay_values)
     analysis_jobs = AnalysisJobs()
     dataset_app = None
     try:
@@ -224,6 +255,7 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         async with AsyncExitStack() as stack:
+            stack.callback(replay_values.close)
             if dataset_app is not None:
                 await stack.enter_async_context(dataset_app.router.lifespan_context(dataset_app))
             yield
@@ -291,9 +323,9 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
     def get_game(game_id: str) -> dict[str, Any]:
         with manager.lock:
             for batch in store.list():
-                live = manager.visible(batch).get("live_game")
-                if live and live["id"] == game_id:
-                    return live
+                for live in manager.live.get(batch["id"], {}).values():
+                    if live["id"] == game_id:
+                        return live
                 for game in batch.get("games", []):
                     if game.get("id") == game_id:
                         return game
@@ -341,15 +373,7 @@ def create_app(*, storage_path: Path | None = None) -> FastAPI:
     @app.post("/api/analysis/move-values")
     def move_values(request: ContinuationRequest):
         try:
-            game, _ = continuation(get_game(request.game_id), request.ply, request.moves)
-            turn = "white" if game.board.turn else "black"
-            if game.is_over:
-                return {"turn": turn, "moves": []}
-            agent = agent_registry.create({"type": "mcts-checkpoint", "parameters": {}})
-            try:
-                return {"turn": turn, "moves": agent.estimate_moves(game)}
-            finally:
-                agent.close()
+            return replay_values.get(get_game(request.game_id), request.ply, request.moves)
         except (ValueError, OSError, RuntimeError, ImportError) as exc:
             raise HTTPException(422, str(exc)) from exc
 

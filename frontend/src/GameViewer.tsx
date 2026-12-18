@@ -7,6 +7,7 @@ import type { AgentDefinition, GameRecord, MoveEstimate, MoveValueReport } from 
 
 export function label(value: string) { return value?.replaceAll('_', ' ').replace(/\b\w/g, char => char.toUpperCase()); }
 type MoveFilter = { mode: 'origin' | 'destination'; square: string } | null;
+const sessionMoveValues = new Map<string, MoveValueReport>();
 
 function pieceColor(fen: string, square: string): 'white' | 'black' | null {
   const rank = fen.split(' ')[0].split('/')[8 - Number(square[1])]; let file = 0;
@@ -38,7 +39,10 @@ export function GameViewer({ game, agents, natural, submittedGrammar, originalPr
   const [valueResult, setValueResult] = useState<{ key: string; report?: MoveValueReport; error?: string }>();
   const ply = cursor ?? game.moves.length;
   const move = game.moves[ply - 1]; const fen = move?.fen_after ?? game.initial_fen;
-  const positionKey = `${game.id}:${ply}`; const result = valueResult?.key === positionKey ? valueResult : undefined;
+  const positionKey = `${game.id}:${ply}`;
+  const cachedReport = sessionMoveValues.get(positionKey);
+  const result = cachedReport ? { report: cachedReport, error: undefined }
+    : valueResult?.key === positionKey ? valueResult : undefined;
   const values = showValues ? result?.report : undefined;
   const visibleValues = values?.moves.filter(row => !filter || (filter.mode === 'origin'
     ? row.move.startsWith(filter.square) : row.move.slice(2, 4) === filter.square)) ?? [];
@@ -46,8 +50,10 @@ export function GameViewer({ game, agents, natural, submittedGrammar, originalPr
     ? originTiles(values.moves, filter.square) : destinationTiles(values.moves, filter?.square ?? ''), [values, filter]);
 
   useEffect(() => {
-    if (!showValues) return; const controller = new AbortController();
+    if (!showValues || sessionMoveValues.has(positionKey)) return;
+    const controller = new AbortController();
     void api.moveValues(game.id, ply, controller.signal).then(report => {
+      sessionMoveValues.set(positionKey, report);
       if (!controller.signal.aborted) setValueResult({ key: positionKey, report });
     }).catch(error => { if (!controller.signal.aborted) setValueResult({ key: positionKey, error: (error as Error).message }); });
     return () => controller.abort();

@@ -95,13 +95,13 @@ def test_old_active_runs_are_reported_as_interrupted_without_rewriting(tmp_path)
     assert store.load("old")["status"] == "running"
 
 
-def test_alternating_batch_swaps_agents_and_their_challenge(tmp_path):
+def test_parallel_alternating_batch_swaps_agents_and_their_challenge(tmp_path):
     with TestClient(create_app(storage_path=tmp_path)) as client:
         response = client.post("/api/batches", json={
             "challenge": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))",
             "challenged_color": "white", "alternate_colors": True,
             "white_agent": {"type": "rollout-mcts", "parameters": {"simulations": 2, "plies": 1}},
-            "black_agent": config(), "game_count": 2, "max_plies": 2, "seed": 19,
+            "black_agent": config(), "game_count": 2, "parallel_games": 2, "max_plies": 2, "seed": 19,
             "natural_language": "White may not capture.", "challenge_id": "CH000042",
         })
         assert response.status_code == 202, response.text
@@ -115,6 +115,7 @@ def test_alternating_batch_swaps_agents_and_their_challenge(tmp_path):
         assert result["completed_games"] == 2
         assert result["challenge_id"] == "CH000042"
         first, second = result["games"]
+        assert [first["game_number"], second["game_number"]] == [1, 2]
         assert first["challenged_color"] == "white" and second["challenged_color"] == "black"
         assert first["white_agent"] == second["black_agent"]
         assert first["seed"] == 19 and second["seed"] == 21

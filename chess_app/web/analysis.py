@@ -1,5 +1,6 @@
 """Isolated continuations reconstructed from committed match history."""
 
+import logging
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event, Lock
 from uuid import uuid4
@@ -44,6 +45,68 @@ def position(game, mirrored, ply):
         "progress": _serialize_progress(game.snapshot(), ply),
         "black_progress": _serialize_progress(game.opponent.snapshot(), ply) if mirrored else None,
     }
+
+
+class ReplayMoveValues:
+    """Keep committed replay estimates in memory for the API process lifetime."""
+
+    def __init__(self):
+        self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="replay-values")
+        self.lock = Lock()
+        self.stopping = Event()
+        self.reports = {}
+        self.agent = None
+
+    def _estimate(self, game):
+        if not game.is_over and self.agent is None:
+            self.agent = agent_registry.create({"type": "mcts-checkpoint", "parameters": {}})
+        return {"turn": "white" if game.board.turn else "black",
+                "moves": [] if game.is_over else self.agent.estimate_moves(game)}
+
+    def get(self, record, ply, moves):
+        key = (record["id"], ply)
+        with self.lock:
+            if not moves and key in self.reports:
+                return self.reports[key]
+            game, _ = continuation(record, ply, moves)
+            report = self._estimate(game)
+            if not moves:
+                self.reports[key] = report
+            return report
+
+    def prefetch(self, record):
+        if self.stopping.is_set():
+            return
+        try:
+            self.pool.submit(self._prefetch, record)
+        except RuntimeError:
+            if not self.stopping.is_set():
+                raise
+
+    def _prefetch(self, record):
+        try:
+            game, _ = continuation(record, 0, [])
+            for ply in range(len(record["moves"]) + 1):
+                if self.stopping.is_set():
+                    return
+                key = (record["id"], ply)
+                with self.lock:
+                    if key not in self.reports:
+                        self.reports[key] = self._estimate(game)
+                if ply < len(record["moves"]):
+                    uci = record["moves"][ply]["uci"]
+                    if game.is_over or not game.submit_move(uci).committed:
+                        raise ValueError(f"Could not replay {uci} at ply {ply + 1}")
+        except (ValueError, OSError, RuntimeError, ImportError):
+            logging.getLogger(__name__).warning("Replay prefetch failed for %s", record["id"], exc_info=True)
+
+    def close(self):
+        self.stopping.set()
+        self.pool.shutdown(cancel_futures=True)
+        with self.lock:
+            if self.agent is not None:
+                self.agent.close()
+                self.agent = None
 
 
 class AnalysisJobs:
