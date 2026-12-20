@@ -68,6 +68,9 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("validate", help="Validate registry integrity")
     export = commands.add_parser("export-review", help="Export active translations for human review")
     export.add_argument("--output", type=Path, required=True)
+    template = commands.add_parser("export-approval-template", help="Create hash-bound approval rows for selected annotations")
+    template.add_argument("--annotations", required=True, help="Comma-separated annotation IDs")
+    template.add_argument("--output", type=Path, required=True)
     approve = commands.add_parser("approve-annotations", help="Validate/apply an explicit approval manifest")
     approve.add_argument("path", type=Path); approve.add_argument("--batch-id", required=True)
     approve.add_argument("--apply", action="store_true", help="Write only when every approval is valid")
@@ -181,6 +184,13 @@ def main(argv: list[str] | None = None) -> int:
             if output.exists(): raise ValueError(f"Output already exists: {output}")
             artifact = build_annotation_review_export(snapshot); write_json(output, artifact)
             _print({"mode": "created", "output": str(output), **artifact["counts"]}); return 0
+        if args.command == "export-approval-template":
+            from chess_app.registry.review_export import build_approval_template
+            output = _path(args.output)
+            if output.exists(): raise ValueError(f"Output already exists: {output}")
+            ids = [value.strip().upper() for value in args.annotations.split(",") if value.strip()]
+            artifact = build_approval_template(snapshot, ids); write_json(output, artifact)
+            _print({"mode": "created", "output": str(output), "count": artifact["count"]}); return 0
         if args.command == "approve-annotations":
             rows = load_batch(_path(args.path))
             _, report = approve_annotations(snapshot, rows, batch_id=args.batch_id)

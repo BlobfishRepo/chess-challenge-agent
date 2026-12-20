@@ -4,7 +4,7 @@ import pytest
 
 from chess_app.registry.approvals import annotation_review_hashes, approve_annotations
 from chess_app.registry.releases import resolve_dataset_release
-from chess_app.registry.review_export import build_annotation_review_export
+from chess_app.registry.review_export import build_annotation_review_export, build_approval_template
 from chess_app.registry.storage import load_registry, write_registry
 from chess_app.registry.validation import validate_registry
 from tests.test_registry import _snapshot
@@ -17,6 +17,15 @@ def _manifest(snapshot, annotation_id="AN000001", **changes):
            **annotation_review_hashes(snapshot, annotation)}
     row.update(changes)
     return row
+
+
+def test_approval_template_keeps_human_decision_fields_blank():
+    snapshot = _snapshot()
+    result = build_approval_template(snapshot, ["AN000001"])
+    row = result["approvals"][0]
+    assert row["annotation_id"] == "AN000001"
+    assert row["approval_id"] is None and row["reviewer"] is None and row["approved_at"] is None
+    assert row["text_sha256"] and row["grammar_sha256"]
 
 
 def test_approval_dry_run_and_atomic_apply_preserve_links_provenance_and_datasets(tmp_path):

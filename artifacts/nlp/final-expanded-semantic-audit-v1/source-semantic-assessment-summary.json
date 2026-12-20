@@ -1,0 +1,547 @@
+{
+  "schema": "final-expanded-semantic-summary-v2",
+  "method": "Same five-category rubric as the previous benchmark. Exact rows use saved canonical flags; all other rows assessed individually against the frozen grammar and wording. Independent rule reordering and safely flattened conjunctions are equivalent. Local predicate, selector, guard, or numeric repairs are minor; missing independent requirements and temporal scope changes are partial if recognizable requirements survive; nonexecutable or fundamentally incorrect outputs are major. Judgments are AI-assisted, not human-verified or exhaustive runtime equivalence proofs.",
+  "supplement_source_sha256": "65d8ddbe3c9e48beb9bcf057ac0ef1dd3ab24359a077eda0feedc9d90f722d20",
+  "original_assessment_source_sha256": "4798afce077a51461211c627f691eb1b92311d1008a65a58849062bd43fb1610",
+  "reviewed_predictions": 1148,
+  "new_predictions": 144,
+  "dataset_counts": {
+    "natural": 65,
+    "synthetic_familiar": 94,
+    "synthetic_held_out_original": 92,
+    "synthetic_held_out_temporal_supplement": 36,
+    "combined_held_out": 128,
+    "total": 287
+  },
+  "summary": {
+    "compositional_qwen_epoch_5": {
+      "natural": {
+        "total": 65,
+        "counts": {
+          "Exact": 1,
+          "Equivalent": 3,
+          "Minor Error": 10,
+          "Partial Translation": 21,
+          "Major Error": 30
+        },
+        "semantic_correct": 4,
+        "correct_or_locally_repairable": 14,
+        "static_valid": 65,
+        "executable": 65,
+        "latency_total_seconds": 338.5763474004343
+      },
+      "synthetic_familiar": {
+        "total": 94,
+        "counts": {
+          "Exact": 55,
+          "Equivalent": 2,
+          "Minor Error": 27,
+          "Partial Translation": 10,
+          "Major Error": 0
+        },
+        "semantic_correct": 57,
+        "correct_or_locally_repairable": 84,
+        "static_valid": 94,
+        "executable": 94,
+        "latency_total_seconds": 443.58404549967963
+      },
+      "synthetic_held_out": {
+        "total": 92,
+        "counts": {
+          "Exact": 71,
+          "Equivalent": 2,
+          "Minor Error": 15,
+          "Partial Translation": 4,
+          "Major Error": 0
+        },
+        "semantic_correct": 73,
+        "correct_or_locally_repairable": 88,
+        "static_valid": 92,
+        "executable": 92,
+        "latency_total_seconds": 435.9382934004534
+      },
+      "synthetic_held_out_temporal_supplement": {
+        "total": 36,
+        "counts": {
+          "Exact": 5,
+          "Equivalent": 5,
+          "Minor Error": 7,
+          "Partial Translation": 15,
+          "Major Error": 4
+        },
+        "semantic_correct": 10,
+        "correct_or_locally_repairable": 17,
+        "static_valid": 35,
+        "executable": 35,
+        "latency_total_seconds": 605.2799454999622
+      },
+      "combined_held_out": {
+        "total": 128,
+        "counts": {
+          "Exact": 76,
+          "Equivalent": 7,
+          "Minor Error": 22,
+          "Partial Translation": 19,
+          "Major Error": 4
+        },
+        "semantic_correct": 83,
+        "correct_or_locally_repairable": 105,
+        "static_valid": 127,
+        "executable": 127,
+        "latency_total_seconds": 1041.2182389004156
+      },
+      "all": {
+        "total": 287,
+        "counts": {
+          "Exact": 132,
+          "Equivalent": 12,
+          "Minor Error": 59,
+          "Partial Translation": 50,
+          "Major Error": 34
+        },
+        "semantic_correct": 144,
+        "correct_or_locally_repairable": 203,
+        "static_valid": 286,
+        "executable": 286,
+        "latency_total_seconds": 1823.3786318005295
+      }
+    },
+    "corrective_qwen_epoch_3": {
+      "natural": {
+        "total": 65,
+        "counts": {
+          "Exact": 1,
+          "Equivalent": 5,
+          "Minor Error": 9,
+          "Partial Translation": 20,
+          "Major Error": 30
+        },
+        "semantic_correct": 6,
+        "correct_or_locally_repairable": 15,
+        "static_valid": 62,
+        "executable": 62,
+        "latency_total_seconds": 378.55462360044476
+      },
+      "synthetic_familiar": {
+        "total": 94,
+        "counts": {
+          "Exact": 51,
+          "Equivalent": 7,
+          "Minor Error": 34,
+          "Partial Translation": 0,
+          "Major Error": 2
+        },
+        "semantic_correct": 58,
+        "correct_or_locally_repairable": 92,
+        "static_valid": 92,
+        "executable": 92,
+        "latency_total_seconds": 510.143691100413
+      },
+      "synthetic_held_out": {
+        "total": 92,
+        "counts": {
+          "Exact": 59,
+          "Equivalent": 8,
+          "Minor Error": 21,
+          "Partial Translation": 4,
+          "Major Error": 0
+        },
+        "semantic_correct": 67,
+        "correct_or_locally_repairable": 88,
+        "static_valid": 92,
+        "executable": 92,
+        "latency_total_seconds": 429.5923149003647
+      },
+      "synthetic_held_out_temporal_supplement": {
+        "total": 36,
+        "counts": {
+          "Exact": 8,
+          "Equivalent": 6,
+          "Minor Error": 15,
+          "Partial Translation": 6,
+          "Major Error": 1
+        },
+        "semantic_correct": 14,
+        "correct_or_locally_repairable": 29,
+        "static_valid": 36,
+        "executable": 36,
+        "latency_total_seconds": 245.30487260012887
+      },
+      "combined_held_out": {
+        "total": 128,
+        "counts": {
+          "Exact": 67,
+          "Equivalent": 14,
+          "Minor Error": 36,
+          "Partial Translation": 10,
+          "Major Error": 1
+        },
+        "semantic_correct": 81,
+        "correct_or_locally_repairable": 117,
+        "static_valid": 128,
+        "executable": 128,
+        "latency_total_seconds": 674.8971875004936
+      },
+      "all": {
+        "total": 287,
+        "counts": {
+          "Exact": 119,
+          "Equivalent": 26,
+          "Minor Error": 79,
+          "Partial Translation": 30,
+          "Major Error": 33
+        },
+        "semantic_correct": 145,
+        "correct_or_locally_repairable": 224,
+        "static_valid": 282,
+        "executable": 282,
+        "latency_total_seconds": 1563.5955022013513
+      }
+    },
+    "flan_t5_base_epoch_20": {
+      "natural": {
+        "total": 65,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 0,
+          "Minor Error": 5,
+          "Partial Translation": 12,
+          "Major Error": 48
+        },
+        "semantic_correct": 0,
+        "correct_or_locally_repairable": 5,
+        "static_valid": 63,
+        "executable": 62,
+        "latency_total_seconds": 154.65493499988224
+      },
+      "synthetic_familiar": {
+        "total": 94,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 7,
+          "Minor Error": 12,
+          "Partial Translation": 49,
+          "Major Error": 26
+        },
+        "semantic_correct": 7,
+        "correct_or_locally_repairable": 19,
+        "static_valid": 94,
+        "executable": 94,
+        "latency_total_seconds": 164.7031160001643
+      },
+      "synthetic_held_out": {
+        "total": 92,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 6,
+          "Minor Error": 20,
+          "Partial Translation": 39,
+          "Major Error": 27
+        },
+        "semantic_correct": 6,
+        "correct_or_locally_repairable": 26,
+        "static_valid": 91,
+        "executable": 90,
+        "latency_total_seconds": 155.54643999959808
+      },
+      "synthetic_held_out_temporal_supplement": {
+        "total": 36,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 0,
+          "Minor Error": 4,
+          "Partial Translation": 12,
+          "Major Error": 20
+        },
+        "semantic_correct": 0,
+        "correct_or_locally_repairable": 4,
+        "static_valid": 36,
+        "executable": 36,
+        "latency_total_seconds": 79.11172920046374
+      },
+      "combined_held_out": {
+        "total": 128,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 6,
+          "Minor Error": 24,
+          "Partial Translation": 51,
+          "Major Error": 47
+        },
+        "semantic_correct": 6,
+        "correct_or_locally_repairable": 30,
+        "static_valid": 127,
+        "executable": 126,
+        "latency_total_seconds": 234.65816920006182
+      },
+      "all": {
+        "total": 287,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 13,
+          "Minor Error": 41,
+          "Partial Translation": 112,
+          "Major Error": 121
+        },
+        "semantic_correct": 13,
+        "correct_or_locally_repairable": 54,
+        "static_valid": 284,
+        "executable": 282,
+        "latency_total_seconds": 554.0162202001084
+      }
+    },
+    "original_qwen_epoch_5": {
+      "natural": {
+        "total": 65,
+        "counts": {
+          "Exact": 1,
+          "Equivalent": 2,
+          "Minor Error": 12,
+          "Partial Translation": 14,
+          "Major Error": 36
+        },
+        "semantic_correct": 3,
+        "correct_or_locally_repairable": 15,
+        "static_valid": 64,
+        "executable": 61,
+        "latency_total_seconds": 360.85877719998825
+      },
+      "synthetic_familiar": {
+        "total": 94,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 18,
+          "Minor Error": 10,
+          "Partial Translation": 56,
+          "Major Error": 10
+        },
+        "semantic_correct": 18,
+        "correct_or_locally_repairable": 28,
+        "static_valid": 93,
+        "executable": 93,
+        "latency_total_seconds": 515.6648893007077
+      },
+      "synthetic_held_out": {
+        "total": 92,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 11,
+          "Minor Error": 21,
+          "Partial Translation": 49,
+          "Major Error": 11
+        },
+        "semantic_correct": 11,
+        "correct_or_locally_repairable": 32,
+        "static_valid": 91,
+        "executable": 90,
+        "latency_total_seconds": 498.01401350065134
+      },
+      "synthetic_held_out_temporal_supplement": {
+        "total": 36,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 3,
+          "Minor Error": 11,
+          "Partial Translation": 18,
+          "Major Error": 4
+        },
+        "semantic_correct": 3,
+        "correct_or_locally_repairable": 14,
+        "static_valid": 36,
+        "executable": 36,
+        "latency_total_seconds": 301.2431355002336
+      },
+      "combined_held_out": {
+        "total": 128,
+        "counts": {
+          "Exact": 0,
+          "Equivalent": 14,
+          "Minor Error": 32,
+          "Partial Translation": 67,
+          "Major Error": 15
+        },
+        "semantic_correct": 14,
+        "correct_or_locally_repairable": 46,
+        "static_valid": 127,
+        "executable": 126,
+        "latency_total_seconds": 799.257149000885
+      },
+      "all": {
+        "total": 287,
+        "counts": {
+          "Exact": 1,
+          "Equivalent": 34,
+          "Minor Error": 54,
+          "Partial Translation": 137,
+          "Major Error": 61
+        },
+        "semantic_correct": 35,
+        "correct_or_locally_repairable": 89,
+        "static_valid": 284,
+        "executable": 280,
+        "latency_total_seconds": 1675.780815501581
+      }
+    }
+  },
+  "supplement_exact_half_deadline_diagnostic": {
+    "compositional_qwen_epoch_5": [
+      {
+        "example_id": "EX007933",
+        "operator": "WITHIN_AFTER",
+        "reference": 24,
+        "prediction": 12
+      },
+      {
+        "example_id": "EX007937",
+        "operator": "WITHIN",
+        "reference": 16,
+        "prediction": 8
+      },
+      {
+        "example_id": "EX007940",
+        "operator": "WITHIN_AFTER",
+        "reference": 18,
+        "prediction": 9
+      },
+      {
+        "example_id": "EX007944",
+        "operator": "WITHIN_AFTER",
+        "reference": 30,
+        "prediction": 15
+      },
+      {
+        "example_id": "EX007950",
+        "operator": "WITHIN",
+        "reference": 20,
+        "prediction": 10
+      },
+      {
+        "example_id": "EX007958",
+        "operator": "WITHIN_AFTER",
+        "reference": 28,
+        "prediction": 14
+      },
+      {
+        "example_id": "EX007961",
+        "operator": "WITHIN",
+        "reference": 28,
+        "prediction": 14
+      },
+      {
+        "example_id": "EX007964",
+        "operator": "WITHIN",
+        "reference": 24,
+        "prediction": 12
+      }
+    ],
+    "corrective_qwen_epoch_3": [
+      {
+        "example_id": "EX007933",
+        "operator": "WITHIN_AFTER",
+        "reference": 24,
+        "prediction": 12
+      },
+      {
+        "example_id": "EX007937",
+        "operator": "WITHIN",
+        "reference": 16,
+        "prediction": 8
+      },
+      {
+        "example_id": "EX007940",
+        "operator": "WITHIN_AFTER",
+        "reference": 18,
+        "prediction": 9
+      },
+      {
+        "example_id": "EX007944",
+        "operator": "WITHIN_AFTER",
+        "reference": 30,
+        "prediction": 15
+      },
+      {
+        "example_id": "EX007950",
+        "operator": "WITHIN",
+        "reference": 20,
+        "prediction": 10
+      },
+      {
+        "example_id": "EX007958",
+        "operator": "WITHIN_AFTER",
+        "reference": 28,
+        "prediction": 14
+      },
+      {
+        "example_id": "EX007961",
+        "operator": "WITHIN",
+        "reference": 28,
+        "prediction": 14
+      },
+      {
+        "example_id": "EX007964",
+        "operator": "WITHIN",
+        "reference": 24,
+        "prediction": 12
+      }
+    ],
+    "flan_t5_base_epoch_20": [
+      {
+        "example_id": "EX007933",
+        "operator": "WITHIN_AFTER",
+        "reference": 24,
+        "prediction": 12
+      },
+      {
+        "example_id": "EX007944",
+        "operator": "WITHIN_AFTER",
+        "reference": 30,
+        "prediction": 15
+      },
+      {
+        "example_id": "EX007958",
+        "operator": "WITHIN_AFTER",
+        "reference": 28,
+        "prediction": 14
+      },
+      {
+        "example_id": "EX007961",
+        "operator": "WITHIN",
+        "reference": 28,
+        "prediction": 14
+      },
+      {
+        "example_id": "EX007964",
+        "operator": "WITHIN",
+        "reference": 24,
+        "prediction": 12
+      }
+    ],
+    "original_qwen_epoch_5": [
+      {
+        "example_id": "EX007933",
+        "operator": "WITHIN_AFTER",
+        "reference": 24,
+        "prediction": 12
+      },
+      {
+        "example_id": "EX007940",
+        "operator": "WITHIN_AFTER",
+        "reference": 18,
+        "prediction": 9
+      },
+      {
+        "example_id": "EX007944",
+        "operator": "WITHIN_AFTER",
+        "reference": 30,
+        "prediction": 15
+      },
+      {
+        "example_id": "EX007958",
+        "operator": "WITHIN_AFTER",
+        "reference": 28,
+        "prediction": 14
+      }
+    ]
+  },
+  "qualification": "Temporal supplement constructed after aggregate results were inspected to address documented operator-coverage gap; report separately as well as combined. Checkpoints remained frozen. No new inference, runtime fixtures, or prior semantic label changes."
+}

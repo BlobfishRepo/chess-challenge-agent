@@ -1,0 +1,1245 @@
+{
+  "schema": "frozen-model-collection-results-v1",
+  "status": "complete",
+  "checkpoint": {
+    "name": "compositional_qwen_epoch_5",
+    "checkpoint": "artifacts/synthesis/compositional/final-v2/qwen-training-v1/checkpoint-005",
+    "decoder": "causal",
+    "weights": "adapter_model.safetensors",
+    "weights_sha256": "0f867a9d450b90a99d1821712ec9ad078fe852fbf80eced9427de4fafb8b4764"
+  },
+  "collection": {
+    "dataset_id": "DS000018",
+    "manifest_hash": null,
+    "membership_sha256": "beef3a4d855c3451dba3b868e2fecef0d372f149e65452ff17d2254aba8cdde5"
+  },
+  "details": [
+    {
+      "example_id": "EX007932",
+      "challenge_id": "CH003693",
+      "text_variant_id": "TV008959",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent captures one of your knights, take one of their rooks within the following 30 plies. At some point after your move, have fewer bishops than your opponent.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(30,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),LT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN_AFTER(30,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),LT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(30,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),LT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.1558661999879405,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:34:02.949540+00:00"
+    },
+    {
+      "example_id": "EX007933",
+      "challenge_id": "CH003694",
+      "text_variant_id": "TV008960",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent captures one of your knights, capture an enemy rook within your next twelve moves. At least once, your opponent must respond to your check by giving check themselves.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(24,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN_AFTER(12,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(12,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 118.71815049997531,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:01.672494+00:00"
+    },
+    {
+      "example_id": "EX007934",
+      "challenge_id": "CH003695",
+      "text_variant_id": "TV008961",
+      "dataset_id": "DS000018",
+      "text": "Move a rook at least once in every complete block of twelve plies. At some point after an opponent move, have more queens than your opponent.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(12,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),GT(COUNT_MANS(SELF,QUEEN),COUNT_MANS(OPP,QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(EACH_BLOCK(12,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),GT(COUNT_MANS(SELF,QUEEN),COUNT_MANS(OPP,QUEEN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(12,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),GT(COUNT_MANS(SELF,QUEEN),COUNT_MANS(OPP,QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": true,
+      "latency_seconds": 5.192625200026669,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:06.870743+00:00"
+    },
+    {
+      "example_id": "EX007935",
+      "challenge_id": "CH003696",
+      "text_variant_id": "TV008962",
+      "dataset_id": "DS000018",
+      "text": "Capture an enemy pawn within the first 22 plies. Never move a rook more than two squares at a time.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(22,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),GT(DISTANCE(FROM(T),TO(T)),2)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),GT(DISTANCE(FROM(T),TO(T)),2)))),WITHIN(22,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),GT(DISTANCE(FROM(T),TO(T)),2)))),WITHIN(22,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.721278399927542,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:12.597853+00:00"
+    },
+    {
+      "example_id": "EX007936",
+      "challenge_id": "CH003697",
+      "text_variant_id": "TV008963",
+      "dataset_id": "DS000018",
+      "text": "You cannot capture a queen until you have captured a bishop. Never move a knight on your next turn after giving check.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))),EQ(TYPE(MAN(T)),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.9983468999853358,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:16.601156+00:00"
+    },
+    {
+      "example_id": "EX007937",
+      "challenge_id": "CH003698",
+      "text_variant_id": "TV008964",
+      "dataset_id": "DS000018",
+      "text": "Capture a knight within your first eight moves. Your opponent must also capture one of your queens using a rook at some point.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(16,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))) ,WITHIN(8,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))),WITHIN(8,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 7.565535900066607,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:24.172986+00:00"
+    },
+    {
+      "example_id": "EX007938",
+      "challenge_id": "CH003699",
+      "text_variant_id": "TV008965",
+      "dataset_id": "DS000018",
+      "text": "Capture a knight and then a bishop, with no earlier bishop captures. Your rooks may move no more than one square at a time.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),GT(DISTANCE(FROM(T),TO(T)),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),GT(DISTANCE(FROM(T),TO(T)),1)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),GT(DISTANCE(FROM(T),TO(T)),1)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 7.510372199933045,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:31.691416+00:00"
+    },
+    {
+      "example_id": "EX007939",
+      "challenge_id": "CH003700",
+      "text_variant_id": "TV008966",
+      "dataset_id": "DS000018",
+      "text": "Capture a knight, then capture a pawn on a later turn. You cannot capture a pawn before the knight, and you must never finish your turn with more pawns than your opponent.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),GT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),GT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),GT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": true,
+      "latency_seconds": 7.448706299997866,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:39.147778+00:00"
+    },
+    {
+      "example_id": "EX007940",
+      "challenge_id": "CH003701",
+      "text_variant_id": "TV008967",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent gives check with a bishop, capture one of their queens within your next nine moves. Never move a pawn onto the b-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(18,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),B)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),B)))),WITHIN_AFTER(9,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),B)))),WITHIN_AFTER(9,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 7.803062099963427,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:46.958578+00:00"
+    },
+    {
+      "example_id": "EX007941",
+      "challenge_id": "CH003702",
+      "text_variant_id": "TV008968",
+      "dataset_id": "DS000018",
+      "text": "Capture a queen and then a pawn, without capturing a pawn before the queen. You must also castle from a light square at some point.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CASTLE(T),EQ(COLOR(FROM(T)),LIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T),EQ(COLOR(FROM(T)),LIGHT))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T),EQ(COLOR(FROM(T)),LIGHT))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.09262749995105,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:53.058859+00:00"
+    },
+    {
+      "example_id": "EX007942",
+      "challenge_id": "CH003703",
+      "text_variant_id": "TV008969",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent gives check with a knight, your immediate reply must capture a rook. At least once, capture a bishop in immediate response to your opponent castling.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),KNIGHT),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),KNIGHT),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),KNIGHT),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.832560200011358,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:36:59.897710+00:00"
+    },
+    {
+      "example_id": "EX007943",
+      "challenge_id": "CH003704",
+      "text_variant_id": "TV008970",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent gives check with a bishop, your immediate reply must capture a pawn. After every opponent move, you must have at least as many rooks as they do.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),BISHOP),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),OPP),LT(COUNT_MANS(SELF,ROOK),COUNT_MANS(OPP,ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,PAWN),EQ(d2, m)  ))))),FORBID(AND(EQ(ACTOR(T),OPP),CHECK(T),NOT(CAPTURE(T)))))",
+      "predicted": null,
+      "validation_error": "EQ arguments must have matching types, got Square and Man",
+      "static_valid": false,
+      "executable": false,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 73.92491999990307,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:38:13.824209+00:00"
+    },
+    {
+      "example_id": "EX007944",
+      "challenge_id": "CH003705",
+      "text_variant_id": "TV008971",
+      "dataset_id": "DS000018",
+      "text": "Whenever the opponent gives check with a rook, capture an enemy queen within your next fifteen moves. Your opponent cannot capture a pawn on their next turn after castling.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(30,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))),WITHIN_AFTER(15,AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)) ,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))),WITHIN_AFTER(15,AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 9.725560500053689,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:38:23.557721+00:00"
+    },
+    {
+      "example_id": "EX007945",
+      "challenge_id": "CH003706",
+      "text_variant_id": "TV008972",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent captures one of your knights, capture an enemy bishop within the following 30 plies. Your opponent cannot give check with a move starting on the sixth rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(30,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),FORBID(AND(EQ(ACTOR(T),OPP),AND(CHECK(T),EQ(RANK(FROM(T)),6)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN_AFTER(30,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(30,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.013785499962978,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:38:28.577031+00:00"
+    },
+    {
+      "example_id": "EX007946",
+      "challenge_id": "CH003707",
+      "text_variant_id": "TV008973",
+      "dataset_id": "DS000018",
+      "text": "You cannot capture a knight until you have captured a pawn. At some point after an opponent move, have fewer bishops than your opponent.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),LT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),LT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP)))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),OPP),CAPTURE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),LT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP)))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),OPP),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.065319100045599,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:38:33.648723+00:00"
+    },
+    {
+      "example_id": "EX007947",
+      "challenge_id": "CH003708",
+      "text_variant_id": "TV008974",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent gives check with a rook, capture a pawn within the following twelve plies. You cannot castle.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(12,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),CHECK(T)))),WITHIN_AFTER(12,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),CHECK(T)))),WITHIN_AFTER(12,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.84777180000674,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:38:40.503330+00:00"
+    },
+    {
+      "example_id": "EX007948",
+      "challenge_id": "CH003709",
+      "text_variant_id": "TV008975",
+      "dataset_id": "DS000018",
+      "text": "Capture a knight within the first 26 plies. Your opponent cannot move a bishop until they have captured one of your bishops, unless the bishop move itself makes that capture.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(26,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),BISHOP),NOT(EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN(26,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),SEQUENCE(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(26,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),SEQUENCE(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 77.7111260999227,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:39:58.221435+00:00"
+    },
+    {
+      "example_id": "EX007949",
+      "challenge_id": "CH003710",
+      "text_variant_id": "TV008976",
+      "dataset_id": "DS000018",
+      "text": "Move a knight at least once in every complete block of fourteen plies, counting both players' moves. At least once, your opponent must give check in immediate response to one of your captures.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(14,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(EACH_BLOCK(14,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(14,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.1964245000854135,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:40:03.424197+00:00"
+    },
+    {
+      "example_id": "EX007950",
+      "challenge_id": "CH003711",
+      "text_variant_id": "TV008977",
+      "dataset_id": "DS000018",
+      "text": "Capture an enemy queen within your first ten moves. You must also move a queen on or after a turn on which you capture an enemy queen.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(20,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),WITHIN(10,AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.726037299958989,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:40:08.156203+00:00"
+    },
+    {
+      "example_id": "EX007951",
+      "challenge_id": "CH003712",
+      "text_variant_id": "TV008978",
+      "dataset_id": "DS000018",
+      "text": "You cannot capture an enemy queen until you have captured a bishop. You must also move a bishop at least five squares in a single move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),GT(DISTANCE(FROM(T),TO(T)),4)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.574110500048846,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:40:12.736219+00:00"
+    },
+    {
+      "example_id": "EX007952",
+      "challenge_id": "CH003713",
+      "text_variant_id": "TV008979",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent captures one of your queens, capture a bishop on your next move. Never castle queenside.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(CASTLE(T),EQ(FILE(TO(T)),C)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.418348699924536,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:40:18.161381+00:00"
+    },
+    {
+      "example_id": "EX007953",
+      "challenge_id": "CH003714",
+      "text_variant_id": "TV008980",
+      "dataset_id": "DS000018",
+      "text": "Capture a knight and then a pawn. You cannot capture a pawn before your first knight capture, and your bishops must never land on light squares.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(COLOR(TO(T)),LIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.996768999961205,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:40:22.164050+00:00"
+    },
+    {
+      "example_id": "EX007954",
+      "challenge_id": "CH003715",
+      "text_variant_id": "TV008981",
+      "dataset_id": "DS000018",
+      "text": "Capture an enemy bishop within the first 18 plies. At least once, give check on a move that leaves you with more pawns than your opponent.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(18,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CHECK(T),GT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN(18,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CHECK(T),GT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(18,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CHECK(T),GT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": true,
+      "latency_seconds": 5.662615499924868,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:40:27.832967+00:00"
+    },
+    {
+      "example_id": "EX007955",
+      "challenge_id": "CH003716",
+      "text_variant_id": "TV008982",
+      "dataset_id": "DS000018",
+      "text": "You cannot capture a queen until you have captured a knight. Your opponent must perform an en passant capture from a dark square at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EN_PASSANT(T),EQ(COLOR(FROM(T)),DARK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.693972200038843,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:40:30.532155+00:00"
+    },
+    {
+      "example_id": "EX007956",
+      "challenge_id": "CH003717",
+      "text_variant_id": "TV008983",
+      "dataset_id": "DS000018",
+      "text": "Capture a bishop within the first 28 plies. Your opponent cannot move a bishop on two consecutive turns of their own.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(28,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP))))),EQ(TYPE(MAN(T)),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP))))))),WITHIN(28,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP))))))),WITHIN(28,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.993900700006634,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:40:36.532630+00:00"
+    },
+    {
+      "example_id": "EX007957",
+      "challenge_id": "CH003718",
+      "text_variant_id": "TV008984",
+      "dataset_id": "DS000018",
+      "text": "Capture a pawn and then a knight, with no knight captures before your first pawn capture. Your opponent cannot castle kingside.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),FORBID(AND(EQ(ACTOR(T),OPP),AND(CASTLE(T),EQ(FILE(TO(T)),G)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 78.04304969997611,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:41:54.581412+00:00"
+    },
+    {
+      "example_id": "EX007958",
+      "challenge_id": "CH003719",
+      "text_variant_id": "TV008985",
+      "dataset_id": "DS000018",
+      "text": "Whenever you lose a rook to an enemy capture, capture an opposing knight within your next fourteen moves. Never move a pawn from a dark square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(28,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),EQ(COLOR(FROM(T)),DARK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),EQ(COLOR(FROM(T)),DARK)))),WITHIN_AFTER(14,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),EQ(COLOR(FROM(T)),DARK)))),WITHIN_AFTER(14,AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 7.855677200015634,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:42:02.444797+00:00"
+    },
+    {
+      "example_id": "EX007959",
+      "challenge_id": "CH003720",
+      "text_variant_id": "TV008986",
+      "dataset_id": "DS000018",
+      "text": "Capture a bishop and then a pawn, without capturing a pawn before the bishop. You cannot give check in immediate response to an opponent capture.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CAPTURE(PREVIOUS_TURN(T,OPP))),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CAPTURE(PREVIOUS_TURN(T,OPP))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CAPTURE(PREVIOUS_TURN(T,OPP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 7.513121200026944,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:42:09.965932+00:00"
+    },
+    {
+      "example_id": "EX007960",
+      "challenge_id": "CH003721",
+      "text_variant_id": "TV008987",
+      "dataset_id": "DS000018",
+      "text": "Whenever your opponent captures one of your queens, your next move must capture a bishop. Your opponent must also move a pawn onto a light square at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),PAWN),EQ(COLOR(TO(T)),LIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),PAWN),EQ(COLOR(FROM(T)),LIGHT)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),PAWN),EQ(COLOR(FROM(T)),LIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 7.34357450006064,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:42:17.316601+00:00"
+    },
+    {
+      "example_id": "EX007961",
+      "challenge_id": "CH003722",
+      "text_variant_id": "TV008988",
+      "dataset_id": "DS000018",
+      "text": "Capture a bishop within your first fourteen moves. Never finish one of your turns with fewer pawns than your opponent.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(28,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),FORBID(AND(EQ(ACTOR(T),SELF),LT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))),WITHIN(14,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))),WITHIN(14,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.191720600007102,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:42:22.515477+00:00"
+    },
+    {
+      "example_id": "EX007962",
+      "challenge_id": "CH003723",
+      "text_variant_id": "TV008989",
+      "dataset_id": "DS000018",
+      "text": "Whenever the opponent gives check with a queen, capture an enemy pawn within the following 24 plies. At some point after your move, have more bishops than your opponent.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(24,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),QUEEN),CHECK(T))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WITHIN_AFTER(24,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),QUEEN),CHECK(T))),GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(24,AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),QUEEN),CHECK(T))),GT(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.8446081000147387,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:42:26.365785+00:00"
+    },
+    {
+      "example_id": "EX007963",
+      "challenge_id": "CH003724",
+      "text_variant_id": "TV008990",
+      "dataset_id": "DS000018",
+      "text": "Capture a knight before capturing any pawns, and capture at least one pawn afterward. Separately, on at least one occasion, give check and capture an enemy rook on your very next move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.085162400035188,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:42:30.456473+00:00"
+    },
+    {
+      "example_id": "EX007964",
+      "challenge_id": "CH003725",
+      "text_variant_id": "TV008991",
+      "dataset_id": "DS000018",
+      "text": "Capture an enemy queen within your first twelve moves. Never move one of your queens onto the second rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(24,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EQ(RANK(TO(T)),2)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EQ(RANK(TO(T)),2)))),WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EQ(RANK(TO(T)),2)))),WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.088672499987297,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:42:35.552229+00:00"
+    },
+    {
+      "example_id": "EX007965",
+      "challenge_id": "CH003726",
+      "text_variant_id": "TV008992",
+      "dataset_id": "DS000018",
+      "text": "Move a bishop at least once in every complete block of ten plies, counting both players' moves. Additionally, make a bishop move of at least four squares sometime during the game.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),GT(DISTANCE(FROM(T),TO(T)),3)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),GT(DISTANCE(FROM(T),TO(T)),3))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),GT(DISTANCE(FROM(T),TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 76.87820430006832,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:43:52.437366+00:00"
+    },
+    {
+      "example_id": "EX007966",
+      "challenge_id": "CH003727",
+      "text_variant_id": "TV008993",
+      "dataset_id": "DS000018",
+      "text": "Give check at least once in every complete block of eight plies. Never capture en passant with a pawn starting on the c-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(8,ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EN_PASSANT(T),EQ(FILE(FROM(T)),C)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(EACH_BLOCK(8,ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EN_PASSANT(T),EQ(FILE(FROM(T)),C)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(8,ACHIEVE(AND(EQ(ACTOR(T),SELF),CHECK(T)))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EN_PASSANT(T),EQ(FILE(FROM(T)),C)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": true,
+      "latency_seconds": 4.409801100031473,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:43:56.853137+00:00"
+    },
+    {
+      "example_id": "EX007967",
+      "challenge_id": "CH003728",
+      "text_variant_id": "TV008994",
+      "dataset_id": "DS000018",
+      "text": "Capture a pawn before capturing any rooks, and capture at least one rook afterward. At some point after an opponent move, have fewer pawns than your opponent.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),LT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),LT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),ACHIEVE(AND(EQ(ACTOR(T),OPP),LT(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": true,
+      "latency_seconds": 7.436561100068502,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T16:44:04.296862+00:00"
+    }
+  ],
+  "metrics": {
+    "examples": 36,
+    "static_valid": 35,
+    "executable": 35,
+    "canonical_match": 5,
+    "latency_seconds": {
+      "mean": 16.813331819443395,
+      "median": 5.857589549967088,
+      "total": 605.2799454999622
+    }
+  }
+}

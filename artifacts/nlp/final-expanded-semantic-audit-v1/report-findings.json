@@ -1,0 +1,109 @@
+{
+  "rows_audited": 1148,
+  "classification_changes": 0,
+  "prediction_integrity_errors": 0,
+  "non_normal_form_equivalence_claims": 15,
+  "targeted_runtime_evidence": {
+    "contexts_compared": 45045,
+    "mismatches": [],
+    "scope": "deterministic legal-game traces for non-normal-form equivalence claims; supportive, not exhaustive proof"
+  },
+  "reference_or_description_concerns": [
+    {
+      "scope": "supplied_summary",
+      "status": "confirmed_summary_diagnostic_error",
+      "detail": "The supplied half-deadline diagnostic includes rows based on broad token matching; at least EX007964/original_qwen uses the correct deadline and is Equivalent. Audited aggregates are recomputed from rows."
+    },
+    {
+      "scope": "temporal_deadline_wording",
+      "status": "not_a_reference_error",
+      "detail": "Descriptions such as 'first twelve moves' map to WITHIN(24, actor=SELF) because the production deadline unit is global plies; predictions using 12 halve the allowed personal moves."
+    },
+    {
+      "scope": "temporal-held-out-024",
+      "status": "reviewed_feasibility_retained",
+      "detail": "The reference and wording are consistent; feasibility is color-specific (Black) and was explicitly accepted."
+    }
+  ],
+  "principal_findings": [
+    "Canonical matching substantially understates correctness because safe Boolean flattening, binder renaming, and independent rule reordering account for many Equivalent outputs.",
+    "The principal remaining failures are omitted independent requirements and temporal-scope substitutions, which consistently fall under Partial Translation rather than Minor Error.",
+    "Deadline-only numeric errors are Minor Error; combining a deadline error with an omitted or changed independent rule is Partial Translation.",
+    "Compositional and corrective Qwen materially outperform the original Qwen and FLAN checkpoints on semantic correctness, especially on synthetic held-out structure.",
+    "The temporal supplement remains separately reported because it was constructed after the original coverage gap was identified."
+  ],
+  "overall_by_checkpoint": {
+    "compositional_qwen_epoch_5": {
+      "total": 287,
+      "counts": {
+        "Exact": 132,
+        "Equivalent": 12,
+        "Minor Error": 59,
+        "Partial Translation": 50,
+        "Major Error": 34
+      },
+      "semantic_correct": 144,
+      "semantic_correct_rate": 0.5017421602787456,
+      "correct_or_locally_repairable": 203,
+      "correct_or_locally_repairable_rate": 0.7073170731707317,
+      "static_valid": 286,
+      "executable": 286,
+      "canonical_match": 132,
+      "latency_seconds": 1823.3786318005295
+    },
+    "corrective_qwen_epoch_3": {
+      "total": 287,
+      "counts": {
+        "Exact": 119,
+        "Equivalent": 26,
+        "Minor Error": 79,
+        "Partial Translation": 30,
+        "Major Error": 33
+      },
+      "semantic_correct": 145,
+      "semantic_correct_rate": 0.5052264808362369,
+      "correct_or_locally_repairable": 224,
+      "correct_or_locally_repairable_rate": 0.7804878048780488,
+      "static_valid": 282,
+      "executable": 282,
+      "canonical_match": 119,
+      "latency_seconds": 1563.5955022013513
+    },
+    "flan_t5_base_epoch_20": {
+      "total": 287,
+      "counts": {
+        "Exact": 0,
+        "Equivalent": 13,
+        "Minor Error": 41,
+        "Partial Translation": 112,
+        "Major Error": 121
+      },
+      "semantic_correct": 13,
+      "semantic_correct_rate": 0.04529616724738676,
+      "correct_or_locally_repairable": 54,
+      "correct_or_locally_repairable_rate": 0.18815331010452963,
+      "static_valid": 284,
+      "executable": 282,
+      "canonical_match": 0,
+      "latency_seconds": 554.0162202001084
+    },
+    "original_qwen_epoch_5": {
+      "total": 287,
+      "counts": {
+        "Exact": 1,
+        "Equivalent": 34,
+        "Minor Error": 54,
+        "Partial Translation": 137,
+        "Major Error": 61
+      },
+      "semantic_correct": 35,
+      "semantic_correct_rate": 0.12195121951219512,
+      "correct_or_locally_repairable": 89,
+      "correct_or_locally_repairable_rate": 0.31010452961672474,
+      "static_valid": 284,
+      "executable": 280,
+      "canonical_match": 1,
+      "latency_seconds": 1675.780815501581
+    }
+  }
+}

@@ -1,0 +1,3149 @@
+{
+  "schema": "frozen-model-collection-results-v1",
+  "status": "complete",
+  "checkpoint": {
+    "name": "flan_t5_base_epoch_20",
+    "checkpoint": "runs/expanded-synthesis-base-native-30ep-v1/best",
+    "decoder": "seq2seq",
+    "weights": "model.safetensors",
+    "weights_sha256": "3048343305da99b149a5da19cf117cdde4d98de28de3b71ef341fd32902b52ca"
+  },
+  "collection": {
+    "dataset_id": "DS000017",
+    "manifest_hash": null,
+    "membership_sha256": "da4c4658c31ebbe367aa11021cadd7f51a5bff2833f64dcf13b9e16b3182a599"
+  },
+  "details": [
+    {
+      "example_id": "EX007746",
+      "challenge_id": "CH003507",
+      "text_variant_id": "TV008773",
+      "dataset_id": "DS000017",
+      "text": "Never end your move with a pawn of yours adjacent to every surviving opposing rook, if the opponent has at least one rook.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(EXISTS(m,MANS(OPP,ALL),EXISTS(n,MANS(OPP,ROOK),EQ(DISTANCE(SQUARE(m),SQUARE(n)),1)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(EXISTS(m,MANS(OPP,ALL),EXISTS(n,MANS(OPP,ROOK),EQ(DISTANCE(SQUARE(m),SQUARE(n)),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.073659799993038,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:32.349062+00:00"
+    },
+    {
+      "example_id": "EX007749",
+      "challenge_id": "CH003510",
+      "text_variant_id": "TV008776",
+      "dataset_id": "DS000017",
+      "text": "Make at least one capture with a rook starting on the h-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),CAPTURE(T),EQ(FILE(FROM(T)),H)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(FILE(TO(T)),H))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(FILE(TO(T)),H))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.186936100013554,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:33.540088+00:00"
+    },
+    {
+      "example_id": "EX007750",
+      "challenge_id": "CH003511",
+      "text_variant_id": "TV008777",
+      "dataset_id": "DS000017",
+      "text": "At some point after your move, all surviving friendly bishops and enemy queens must share a single rank, with at least one of each remaining. You must also capture an enemy bishop.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,BISHOP),0),FORALL(m,MANS(SELF,BISHOP),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(GTE(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,MINOR))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(GTE(COUNT_MANS(SELF,BISHOP),COUNT_MANS(OPP,MINOR))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.5506494999863207,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:35.097590+00:00"
+    },
+    {
+      "example_id": "EX007755",
+      "challenge_id": "CH003516",
+      "text_variant_id": "TV008782",
+      "dataset_id": "DS000017",
+      "text": "At least once, play a capture and have the other side reply by moving a knight.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))),EQ(TYPE(MAN(T)),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),KNIGHT))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),KNIGHT))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.3824233999475837,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:36.485007+00:00"
+    },
+    {
+      "example_id": "EX007759",
+      "challenge_id": "CH003520",
+      "text_variant_id": "TV008786",
+      "dataset_id": "DS000017",
+      "text": "End one of your turns with a pawn on the same file as every remaining enemy rook, including at least one such rook. You must also take a rook sometime.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(FILE(TO(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(FILE(TO(T)),FILE(TO(PREVIOUS_TURN(T,OPP)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.6615771999349818,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:38.151914+00:00"
+    },
+    {
+      "example_id": "EX007760",
+      "challenge_id": "CH003521",
+      "text_variant_id": "TV008787",
+      "dataset_id": "DS000017",
+      "text": "Your opponent must not make a rook capture onto the third rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),CAPTURE(T),EQ(RANK(TO(T)),3)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),OR(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),3),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),OR(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),6)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),7))))),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),6))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),OR(AND(EQ(ACTOR(T),OPP),EQ(RANK(TO(T)),3),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),OR(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),6)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),7))))),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),6))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.775244900025427,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:43.936819+00:00"
+    },
+    {
+      "example_id": "EX007761",
+      "challenge_id": "CH003522",
+      "text_variant_id": "TV008788",
+      "dataset_id": "DS000017",
+      "text": "At least once, move a pawn and have the opponent reply by moving a pawn.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,SELF))))),EQ(TYPE(MAN(T)),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.5244459999958053,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:45.466472+00:00"
+    },
+    {
+      "example_id": "EX007762",
+      "challenge_id": "CH003523",
+      "text_variant_id": "TV008789",
+      "dataset_id": "DS000017",
+      "text": "Checkmate your opponent with a move starting on the b-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CHECKMATE(T),EQ(FILE(FROM(T)),B)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CHECKMATE(T))),BEFORE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CHECKMATE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),B))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CHECKMATE(T))),BEFORE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),CHECKMATE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),B))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.8429570000153035,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:48.316541+00:00"
+    },
+    {
+      "example_id": "EX007763",
+      "challenge_id": "CH003524",
+      "text_variant_id": "TV008790",
+      "dataset_id": "DS000017",
+      "text": "Take an enemy piece or pawn with a rook that lands on the d-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),CAPTURE(T),EQ(FILE(TO(T)),D)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(FILE(TO(T)),D))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(FILE(TO(T)),D))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.2165192000102252,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:49.537278+00:00"
+    },
+    {
+      "example_id": "EX007767",
+      "challenge_id": "CH003528",
+      "text_variant_id": "TV008794",
+      "dataset_id": "DS000017",
+      "text": "Have a friendly rook and an opposing queen on matching square colors after one of your moves. Separately, make a move responding to an enemy check.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,QUEEN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(COLOR(TO(T)),COLOR(TO(T))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(COLOR(TO(T)),COLOR(TO(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.9608480000169948,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:50.502446+00:00"
+    },
+    {
+      "example_id": "EX007771",
+      "challenge_id": "CH003532",
+      "text_variant_id": "TV008798",
+      "dataset_id": "DS000017",
+      "text": "Don't finish a move on the common file of all your knights when all friendly knights are more than one square away from every opposing queen. This restriction applies only if at least one of each is present.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),AND(GT(DISTANCE(SQUARE(m),SQUARE(n)),1),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),GT(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.9714200000744313,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:51.478628+00:00"
+    },
+    {
+      "example_id": "EX007772",
+      "challenge_id": "CH003533",
+      "text_variant_id": "TV008799",
+      "dataset_id": "DS000017",
+      "text": "When capturing an enemy pawn, you must move the same type of piece or pawn as on your preceding turn of your own. Your opening move is exempt if you haven't moved before.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,SELF))))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.918405600008555,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:57.409557+00:00"
+    },
+    {
+      "example_id": "EX007773",
+      "challenge_id": "CH003534",
+      "text_variant_id": "TV008800",
+      "dataset_id": "DS000017",
+      "text": "Deliver checkmate with a move that starts on a dark square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CHECKMATE(T),EQ(COLOR(FROM(T)),DARK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CHECKMATE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),CHECKMATE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.2048651999793947,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:20:58.618558+00:00"
+    },
+    {
+      "example_id": "EX007774",
+      "challenge_id": "CH003535",
+      "text_variant_id": "TV008801",
+      "dataset_id": "DS000017",
+      "text": "Finish a turn with a friendly rook and an enemy pawn on the same rank. Also capture an opposing pawn sometime.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,PAWN),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.7044748000334948,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:00.327938+00:00"
+    },
+    {
+      "example_id": "EX007775",
+      "challenge_id": "CH003536",
+      "text_variant_id": "TV008802",
+      "dataset_id": "DS000017",
+      "text": "Play a bishop move ending on the g-file at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(FILE(TO(T)),G)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(FILE(TO(T)),G))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(FILE(TO(T)),G))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.7836667998926714,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:01.115288+00:00"
+    },
+    {
+      "example_id": "EX007777",
+      "challenge_id": "CH003538",
+      "text_variant_id": "TV008804",
+      "dataset_id": "DS000017",
+      "text": "Capture en passant and leave at least one friendly pawn defended after your next move of your own.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EXISTS(m,MANS(SELF,PAWN),DEFENDED(m)),AND(DEFINED(PREVIOUS_TURN(T,SELF)),EN_PASSANT(PREVIOUS_TURN(T,SELF)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),EXISTS(m,MANS(SELF,PAWN),DEFENDED(m))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),EXISTS(m,MANS(SELF,PAWN),DEFENDED(m))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.6073287999024615,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:02.727839+00:00"
+    },
+    {
+      "example_id": "EX007778",
+      "challenge_id": "CH003539",
+      "text_variant_id": "TV008805",
+      "dataset_id": "DS000017",
+      "text": "Never move a bishop on two consecutive turns of your own, even if they are different bishops.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,SELF))))),EQ(TYPE(MAN(T)),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(MOD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(MOD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),ROOK))),1),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),DEFINED(PREVIOUS_TURN(T,SELF)),EQ(MOD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(MOD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),ROOK))),1),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.008048000046983,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:08.747739+00:00"
+    },
+    {
+      "example_id": "EX007779",
+      "challenge_id": "CH003540",
+      "text_variant_id": "TV008806",
+      "dataset_id": "DS000017",
+      "text": "Your opponent must not take a knight of yours on the turn immediately after you capture en passant.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),EN_PASSANT(PREVIOUS_TURN(T,SELF))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.363086299970746,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:10.115532+00:00"
+    },
+    {
+      "example_id": "EX007781",
+      "challenge_id": "CH003542",
+      "text_variant_id": "TV008808",
+      "dataset_id": "DS000017",
+      "text": "At least once, end your move on the file of a friendly bishop that is adjacent to an enemy knight afterward.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,BISHOP),EXISTS(n,MANS(OPP,KNIGHT),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),1),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),EQ(FILE(TO(T)),B))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),EQ(FILE(TO(T)),B))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.1046285000629723,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:11.224368+00:00"
+    },
+    {
+      "example_id": "EX007786",
+      "challenge_id": "CH003547",
+      "text_variant_id": "TV008813",
+      "dataset_id": "DS000017",
+      "text": "After one of your turns, get all surviving friendly rooks and enemy bishops onto squares of one color, with at least one of each still present. Also take an enemy bishop sometime.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),EVER_OCCURRED(AND(EQ(ACTOR(T),SEL",
+      "predicted": null,
+      "validation_error": "No valid next tokenizer tokens for grammar prefix",
+      "static_valid": false,
+      "executable": false,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.897663200041279,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:18.123971+00:00"
+    },
+    {
+      "example_id": "EX007788",
+      "challenge_id": "CH003549",
+      "text_variant_id": "TV008815",
+      "dataset_id": "DS000017",
+      "text": "The opponent needs to move a rook on two successive turns of their own, not necessarily using the same rook.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP))))),EQ(TYPE(MAN(T)),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),NOT(EQ(TYPE(MAN(T)),ROOK)),NOT(EQ(TYPE(MAN(PREVIOUS_TURN(T,OPP))),ROOK)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),NOT(EQ(TYPE(MAN(T)),ROOK)),NOT(EQ(TYPE(MAN(PREVIOUS_TURN(T,OPP))),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.722029099939391,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:19.851373+00:00"
+    },
+    {
+      "example_id": "EX007789",
+      "challenge_id": "CH003550",
+      "text_variant_id": "TV008816",
+      "dataset_id": "DS000017",
+      "text": "End a turn on the common file of all your surviving pawns while every pawn of yours is adjacent to every surviving enemy bishop. There must be at least one of each.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),1),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(FILE(TO(T)),C))),EXISTS(m,MANS(SELF,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(m)))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(FILE(TO(T)),C))),EXISTS(m,MANS(SELF,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(m)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.0772662999806926,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:21.935650+00:00"
+    },
+    {
+      "example_id": "EX007792",
+      "challenge_id": "CH003553",
+      "text_variant_id": "TV008819",
+      "dataset_id": "DS000017",
+      "text": "On consecutive turns of your own, first move something other than a queen, then move a queen.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,SELF))))),EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),NOT(EQ(TYPE(MAN(T)),QUEEN)),NOT(EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),QUEEN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),NOT(EQ(TYPE(MAN(T)),QUEEN)),NOT(EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.5934004000155255,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:23.534362+00:00"
+    },
+    {
+      "example_id": "EX007793",
+      "challenge_id": "CH003554",
+      "text_variant_id": "TV008820",
+      "dataset_id": "DS000017",
+      "text": "On at least one occasion, the opponent must reply to one of your rook moves with a rook move of their own.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,SELF))))),EQ(TYPE(MAN(T)),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.7935698999790475,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:24.331912+00:00"
+    },
+    {
+      "example_id": "EX007795",
+      "challenge_id": "CH003556",
+      "text_variant_id": "TV008822",
+      "dataset_id": "DS000017",
+      "text": "Don't end your move on the common file of all your pawns if every pawn of yours is within two king steps of every enemy rook in the resulting position. Ignore this restriction if either group is gone.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),2),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),3)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),6))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),3)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),6))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.598469099961221,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:26.936847+00:00"
+    },
+    {
+      "example_id": "EX007797",
+      "challenge_id": "CH003558",
+      "text_variant_id": "TV008824",
+      "dataset_id": "DS000017",
+      "text": "Whenever the opponent checks your king, your immediate reply cannot be a pawn move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))),EQ(TYPE(MAN(T)),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),CHECK(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.192282299976796,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:28.133653+00:00"
+    },
+    {
+      "example_id": "EX007798",
+      "challenge_id": "CH003559",
+      "text_variant_id": "TV008825",
+      "dataset_id": "DS000017",
+      "text": "The opponent's queen may not capture anything from the second rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T),EQ(RANK(FROM(T)),2)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.6382889000233263,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:28.776306+00:00"
+    },
+    {
+      "example_id": "EX007801",
+      "challenge_id": "CH003562",
+      "text_variant_id": "TV008828",
+      "dataset_id": "DS000017",
+      "text": "The opponent must castle and then capture one of your pawns on their next turn.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),OPP),CASTLE(T)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.3235676999902353,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:30.104872+00:00"
+    },
+    {
+      "example_id": "EX007802",
+      "challenge_id": "CH003563",
+      "text_variant_id": "TV008829",
+      "dataset_id": "DS000017",
+      "text": "At some point, answer an opposing queen move with a queen move of your own.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP))))),EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.7754204999655485,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:30.884629+00:00"
+    },
+    {
+      "example_id": "EX007803",
+      "challenge_id": "CH003564",
+      "text_variant_id": "TV008830",
+      "dataset_id": "DS000017",
+      "text": "After one of your moves, every friendly bishop must share a file with at least one enemy queen, and you must still have a bishop. Also capture an enemy queen sometime.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,BISHOP),0),FORALL(m,MANS(SELF,BISHOP),EXISTS(n,MANS(OPP,QUEEN),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),GT(COUNT_MANS(OPP,QUEEN),0))),ACHIEVE(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),GT(COUNT_MANS(OPP,QUEEN),0))),ACHIEVE(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.6955503999488428,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:32.585904+00:00"
+    },
+    {
+      "example_id": "EX007805",
+      "challenge_id": "CH003566",
+      "text_variant_id": "TV008832",
+      "dataset_id": "DS000017",
+      "text": "Never let the opponent finish a turn on the common file of your knights when every friendly knight is more than two king steps away from every enemy queen. Both groups must still exist for this restriction to apply.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),AND(GT(DISTANCE(SQUARE(m),SQUARE(n)),2),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT),GT(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.9407063000835478,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:33.531224+00:00"
+    },
+    {
+      "example_id": "EX007806",
+      "challenge_id": "CH003567",
+      "text_variant_id": "TV008833",
+      "dataset_id": "DS000017",
+      "text": "If you castle, your opponent cannot immediately reply with a bishop move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CASTLE(PREVIOUS_TURN(T,SELF))),EQ(TYPE(MAN(T)),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.1947876999620348,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:34.730697+00:00"
+    },
+    {
+      "example_id": "EX007810",
+      "challenge_id": "CH003571",
+      "text_variant_id": "TV008837",
+      "dataset_id": "DS000017",
+      "text": "On your first move after castling, you are not allowed to move a bishop.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CASTLE(PREVIOUS_TURN(T,SELF))),EQ(TYPE(MAN(T)),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T),EQ(FILE(TO(T)),C))),BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CASTLE(T),EQ(FILE(TO(T)),C))),BEFORE(AND(EQ(ACTOR(T),SELF),CASTLE(T)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.9255389999598265,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:36.662919+00:00"
+    },
+    {
+      "example_id": "EX007811",
+      "challenge_id": "CH003572",
+      "text_variant_id": "TV008838",
+      "dataset_id": "DS000017",
+      "text": "Respond to an enemy check by moving a queen on at least one occasion.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))),EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.585718399961479,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:37.252455+00:00"
+    },
+    {
+      "example_id": "EX007813",
+      "challenge_id": "CH003574",
+      "text_variant_id": "TV008840",
+      "dataset_id": "DS000017",
+      "text": "The opponent can't move a rook immediately after making a capture on their previous turn.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),CAPTURE(PREVIOUS_TURN(T,OPP))),EQ(TYPE(MAN(T)),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),CAPTURE(T)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),CAPTURE(T)),AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.122278599999845,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:38.379547+00:00"
+    },
+    {
+      "example_id": "EX007815",
+      "challenge_id": "CH003576",
+      "text_variant_id": "TV008842",
+      "dataset_id": "DS000017",
+      "text": "Your rook cannot give check when it starts its move on the fifth rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),CHECK(T),EQ(RANK(FROM(T)),5)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.8492206999799237,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:39.233224+00:00"
+    },
+    {
+      "example_id": "EX007817",
+      "challenge_id": "CH003578",
+      "text_variant_id": "TV008844",
+      "dataset_id": "DS000017",
+      "text": "At least once, make a capture and have the opponent capture a rook of yours in immediate reply.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.7301692999899387,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:39.967818+00:00"
+    },
+    {
+      "example_id": "EX007818",
+      "challenge_id": "CH003579",
+      "text_variant_id": "TV008845",
+      "dataset_id": "DS000017",
+      "text": "Finish a turn with a rook on the same rank as an enemy pawn. At some point, also play a reply to an enemy en passant capture.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,PAWN),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),EN_PASSANT(PREVIOUS_TURN(T,OPP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),5))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),5))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.4205807999242097,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:41.394287+00:00"
+    },
+    {
+      "example_id": "EX007819",
+      "challenge_id": "CH003580",
+      "text_variant_id": "TV008846",
+      "dataset_id": "DS000017",
+      "text": "At least once, the opponent needs to finish a move on the common file of all your pawns while every pawn of yours is within two king steps of every enemy rook. At least one of each must remain.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),2),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),C))),EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),C))),EACH_BLOCK(20,ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.934194999979809,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:43.335087+00:00"
+    },
+    {
+      "example_id": "EX007820",
+      "challenge_id": "CH003581",
+      "text_variant_id": "TV008847",
+      "dataset_id": "DS000017",
+      "text": "At the end of one of your own turns, have at least one queen, with every friendly queen sharing a rank with an opposing bishop. Also take a bishop during the game.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,QUEEN),0),FORALL(m,MANS(SELF,QUEEN),EXISTS(n,MANS(OPP,BISHOP),EQ(RANK(SQUARE(m)),RANK(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.558048199978657,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:44.898971+00:00"
+    },
+    {
+      "example_id": "EX007821",
+      "challenge_id": "CH003582",
+      "text_variant_id": "TV008848",
+      "dataset_id": "DS000017",
+      "text": "Make a capture, then have the opponent give check in their immediate reply.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.0044592999620363,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:45.908352+00:00"
+    },
+    {
+      "example_id": "EX007822",
+      "challenge_id": "CH003583",
+      "text_variant_id": "TV008849",
+      "dataset_id": "DS000017",
+      "text": "The opponent must make a rook capture from the f-file at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),CAPTURE(T),EQ(FILE(FROM(T)),F)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(FILE(FROM(T)),F))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(FILE(FROM(T)),F))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.7353332000784576,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:46.647941+00:00"
+    },
+    {
+      "example_id": "EX007825",
+      "challenge_id": "CH003586",
+      "text_variant_id": "TV008852",
+      "dataset_id": "DS000017",
+      "text": "Castle at some point and have the opponent respond with a knight move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),CASTLE(PREVIOUS_TURN(T,SELF))),EQ(TYPE(MAN(T)),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.1984997000545263,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:47.851895+00:00"
+    },
+    {
+      "example_id": "EX007828",
+      "challenge_id": "CH003589",
+      "text_variant_id": "TV008855",
+      "dataset_id": "DS000017",
+      "text": "Don't start your checkmating move on the a-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CHECKMATE(T),EQ(FILE(FROM(T)),A)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.6027914000442252,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:48.458675+00:00"
+    },
+    {
+      "example_id": "EX007831",
+      "challenge_id": "CH003592",
+      "text_variant_id": "TV008858",
+      "dataset_id": "DS000017",
+      "text": "Your opponent is not allowed to move a queen from the third rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),QUEEN),EQ(RANK(FROM(T)),3)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.6227025000844151,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:49.085735+00:00"
+    },
+    {
+      "example_id": "EX007834",
+      "challenge_id": "CH003595",
+      "text_variant_id": "TV008861",
+      "dataset_id": "DS000017",
+      "text": "Never capture with a pawn that starts its move on the fourth rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),CAPTURE(T),EQ(RANK(FROM(T)),4)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),EQ(RANK(TO(T)),4)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN),EQ(RANK(TO(T)),4)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.0407871999777853,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:50.131655+00:00"
+    },
+    {
+      "example_id": "EX007836",
+      "challenge_id": "CH003597",
+      "text_variant_id": "TV008863",
+      "dataset_id": "DS000017",
+      "text": "When the opponent takes en passant, respond by capturing an enemy bishop on at least one occasion.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),EN_PASSANT(PREVIOUS_TURN(T,OPP))),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.9229953000321984,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:51.059697+00:00"
+    },
+    {
+      "example_id": "EX007837",
+      "challenge_id": "CH003598",
+      "text_variant_id": "TV008864",
+      "dataset_id": "DS000017",
+      "text": "Don't play knight moves on consecutive turns of your own, even with different knights.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,SELF))))),EQ(TYPE(MAN(T)),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),NOT(EQ(TYPE(MAN(T)),KNIGHT)),NOT(EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),KNIGHT)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),NOT(EQ(TYPE(MAN(T)),KNIGHT)),NOT(EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.5217097999993712,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:52.587163+00:00"
+    },
+    {
+      "example_id": "EX007839",
+      "challenge_id": "CH003600",
+      "text_variant_id": "TV008866",
+      "dataset_id": "DS000017",
+      "text": "Have all surviving friendly rooks and enemy bishops occupy squares of the same color after one of your turns, with both groups present. Also make a capture before your last move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.914094900013879,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:56.509747+00:00"
+    },
+    {
+      "example_id": "EX007841",
+      "challenge_id": "CH003602",
+      "text_variant_id": "TV008868",
+      "dataset_id": "DS000017",
+      "text": "After one of your turns, have at least one rook and every friendly rook on the same square color as at least one enemy queen. Take an opposing queen sometime in the game.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,QUEEN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(COLOR(TO(T)),COLOR(TO(T))))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(COLOR(TO(T)),COLOR(TO(T))))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.0956256999634206,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:58.612159+00:00"
+    },
+    {
+      "example_id": "EX007843",
+      "challenge_id": "CH003604",
+      "text_variant_id": "TV008870",
+      "dataset_id": "DS000017",
+      "text": "The opponent may not make queen moves on two successive turns of their own.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP))))),EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),NOT(EQ(TYPE(MAN(T)),QUEEN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),NOT(EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.9653150999220088,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:21:59.582547+00:00"
+    },
+    {
+      "example_id": "EX007844",
+      "challenge_id": "CH003605",
+      "text_variant_id": "TV008871",
+      "dataset_id": "DS000017",
+      "text": "End one of your turns with all friendly rooks and enemy queens sharing a single rank, with both groups still represented. Also give check on a move other than your last move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),DEFINED(PREVIOUS_TURN(T,SELF))),EQ(RANK(FROM(T)),COUNT_EVENTS(AND(GT(TURN_NUMBER(T),1),EQ(MOD(TURN_NUMBER(T),10),1))))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,SELF)),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),DEFINED(PREVIOUS_TURN(T,SELF))),EQ(RANK(FROM(T)),COUNT_EVENTS(AND(GT(TURN_NUMBER(T),1),EQ(MOD(TURN_NUMBER(T),10),1))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.1821266999468207,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:02.772112+00:00"
+    },
+    {
+      "example_id": "EX007845",
+      "challenge_id": "CH003606",
+      "text_variant_id": "TV008872",
+      "dataset_id": "DS000017",
+      "text": "After one of your moves, have at least one pawn remaining and each friendly pawn standing on the same color square as some enemy queen. Also, make a reply to an opposing check.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),EXISTS(n,MANS(OPP,QUEEN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CHECK(PREVIOUS_TURN(T,OPP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),GT(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(ACTOR(T),OPP),CHECK(T)),EQ(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN))),EXISTS(m,MANS(SELF,PIECE),ATTACKED(m))),EXISTS(m,MANS(OPP,QUEEN),ATTACKED(m))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),GT(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(ACTOR(T),OPP),CHECK(T)),EQ(COUNT_MANS(OPP,QUEEN),COUNT_MANS(OPP,QUEEN))),EXISTS(m,MANS(SELF,PIECE),ATTACKED(m))),EXISTS(m,MANS(OPP,QUEEN),ATTACKED(m))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.806678400025703,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:06.587456+00:00"
+    },
+    {
+      "example_id": "EX007847",
+      "challenge_id": "CH003608",
+      "text_variant_id": "TV008874",
+      "dataset_id": "DS000017",
+      "text": "At some point after your move, all friendly bishops and all enemy knights must share a file, with both groups represented. Also play a reply to an enemy castle at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,BISHOP),0),FORALL(m,MANS(SELF,BISHOP),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(FILE(SQUARE(m)),FILE(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(FORALL(m,MANS(SELF,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(m))))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CASTLE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(FORALL(m,MANS(SELF,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(m))))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.7435383999254555,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:08.337666+00:00"
+    },
+    {
+      "example_id": "EX007853",
+      "challenge_id": "CH003614",
+      "text_variant_id": "TV008880",
+      "dataset_id": "DS000017",
+      "text": "At some point after your move, have a pawn on the same rank as all remaining enemy queens, including at least one queen. Additionally, give check before your last move of the game.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),EQ(RANK(SQUARE(m)),RANK(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),OR(GT(COUNT_MANS(OPP,QUEEN),0),AND(EQ(ACTOR(T),SELF),CHECK(T))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),OR(GT(COUNT_MANS(OPP,QUEEN),0),AND(EQ(ACTOR(T),SELF),CHECK(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.5422703999793157,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:09.886159+00:00"
+    },
+    {
+      "example_id": "EX007854",
+      "challenge_id": "CH003615",
+      "text_variant_id": "TV008881",
+      "dataset_id": "DS000017",
+      "text": "At some point, make a rook capture from a light square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),CAPTURE(T),EQ(COLOR(FROM(T)),LIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(COLOR(FROM(T)),LIGHT))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(COLOR(FROM(T)),LIGHT))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.818696100031957,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:10.710044+00:00"
+    },
+    {
+      "example_id": "EX007857",
+      "challenge_id": "CH003618",
+      "text_variant_id": "TV008884",
+      "dataset_id": "DS000017",
+      "text": "Don't deliver checkmate by moving a piece or pawn from a dark square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CHECKMATE(T),EQ(COLOR(FROM(T)),DARK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.6084408999886364,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:11.322710+00:00"
+    },
+    {
+      "example_id": "EX007859",
+      "challenge_id": "CH003620",
+      "text_variant_id": "TV008886",
+      "dataset_id": "DS000017",
+      "text": "Make at least one move with a pawn starting on the fifth rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),EQ(RANK(FROM(T)),5)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(RANK(TO(T)),5))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(RANK(TO(T)),5))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.8156544000376016,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:12.143561+00:00"
+    },
+    {
+      "example_id": "EX007860",
+      "challenge_id": "CH003621",
+      "text_variant_id": "TV008887",
+      "dataset_id": "DS000017",
+      "text": "End one of your turns with a queen sharing a rank with all the opponent's remaining knights, with at least one enemy knight alive. Also respond to an opposing castle at some point.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,KNIGHT),0),FORALL(n,MANS(OPP,KNIGHT),EQ(RANK(SQUARE(m)),RANK(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.177912599989213,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:13.327215+00:00"
+    },
+    {
+      "example_id": "EX007862",
+      "challenge_id": "CH003623",
+      "text_variant_id": "TV008889",
+      "dataset_id": "DS000017",
+      "text": "At the end of one of your turns, have at least one pawn, with every pawn of yours on the same square color as at least one opposing bishop. Also capture a bishop sometime.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,PAWN),0),FORALL(m,MANS(SELF,PAWN),EXISTS(n,MANS(OPP,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(COLOR(FROM(T)),COLOR(TO(T))),EXISTS(m,MANS(SELF,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(m)))))),ACHIEVE(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),EQ(COLOR(FROM(T)),COLOR(TO(T))),EXISTS(m,MANS(SELF,BISHOP),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(m)))))),ACHIEVE(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.85506470000837,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:16.190273+00:00"
+    },
+    {
+      "example_id": "EX007864",
+      "challenge_id": "CH003625",
+      "text_variant_id": "TV008891",
+      "dataset_id": "DS000017",
+      "text": "At some point after your turn, one of your pawns must share a file with every remaining enemy queen, with at least one such queen alive. Also take an opposing queen sometime.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PAWN),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.7470619999803603,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:17.944312+00:00"
+    },
+    {
+      "example_id": "EX007866",
+      "challenge_id": "CH003627",
+      "text_variant_id": "TV008893",
+      "dataset_id": "DS000017",
+      "text": "End one of your turns with at least one rook and every rook of yours sharing a rank with an opposing queen. Also make a capture on a turn before another move of yours.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,QUEEN),EQ(RANK(SQUARE(m)),RANK(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CAPTURE(PREVIOUS_TURN(T,SELF))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),GT(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),3)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),6))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),GT(DISTANCE(FROM(T),TO(T)),1),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),3)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),6))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.846712699974887,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:20.799101+00:00"
+    },
+    {
+      "example_id": "EX007867",
+      "challenge_id": "CH003628",
+      "text_variant_id": "TV008894",
+      "dataset_id": "DS000017",
+      "text": "Capture something with a bishop that lands on the c-file at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),CAPTURE(T),EQ(FILE(TO(T)),C)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),BISHOP),EQ(FILE(TO(T)),C))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),BISHOP),EQ(FILE(TO(T)),C))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.0634013001108542,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:21.867668+00:00"
+    },
+    {
+      "example_id": "EX007874",
+      "challenge_id": "CH003635",
+      "text_variant_id": "TV008901",
+      "dataset_id": "DS000017",
+      "text": "On the opponent's immediate reply to your en passant capture, none of your rooks may be defended in the resulting position.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EXISTS(m,MANS(SELF,ROOK),DEFENDED(m)),AND(DEFINED(PREVIOUS_TURN(T,SELF)),EN_PASSANT(PREVIOUS_TURN(T,SELF)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))),FORBID(EXISTS(m,MANS(SELF,ROOK),NOT(DEFENDED(m)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))),FORBID(EXISTS(m,MANS(SELF,ROOK),NOT(DEFENDED(m)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.3230749000795186,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:23.196665+00:00"
+    },
+    {
+      "example_id": "EX007876",
+      "challenge_id": "CH003637",
+      "text_variant_id": "TV008903",
+      "dataset_id": "DS000017",
+      "text": "Have a rook sharing a rank with an opposing queen after one of your turns. Also take an enemy queen sometime.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,QUEEN),EQ(RANK(SQUARE(m)),RANK(SQUARE(n))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.873355699935928,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:25.076808+00:00"
+    },
+    {
+      "example_id": "EX007877",
+      "challenge_id": "CH003638",
+      "text_variant_id": "TV008904",
+      "dataset_id": "DS000017",
+      "text": "Get the other player to move onto the file of one of your pawns at a time when that pawn is more than three king steps away from at least one of their rooks, judged after the move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,PAWN),EXISTS(n,MANS(OPP,ROOK),AND(GT(DISTANCE(SQUARE(m),SQUARE(n)),3),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),GT(DISTANCE(FROM(T),TO(T)),3))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),GT(DISTANCE(FROM(T),TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.0770467000547796,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:26.159926+00:00"
+    },
+    {
+      "example_id": "EX007879",
+      "challenge_id": "CH003640",
+      "text_variant_id": "TV008906",
+      "dataset_id": "DS000017",
+      "text": "The opponent may not capture en passant with a pawn starting on the d-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EN_PASSANT(T),EQ(FILE(FROM(T)),D)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EN_PASSANT(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.550740999984555,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:26.714917+00:00"
+    },
+    {
+      "example_id": "EX007880",
+      "challenge_id": "CH003641",
+      "text_variant_id": "TV008907",
+      "dataset_id": "DS000017",
+      "text": "Have all surviving friendly rooks and enemy queens on squares of one color after one of your moves, while both groups still exist. Capture a queen at some point too.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,ROOK),0),FORALL(m,MANS(SELF,ROOK),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.4583577000303194,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:28.179831+00:00"
+    },
+    {
+      "example_id": "EX007881",
+      "challenge_id": "CH003642",
+      "text_variant_id": "TV008908",
+      "dataset_id": "DS000017",
+      "text": "At least once, the opponent must finish a move on the common file of your remaining knights, with each of those knights within two king steps of every enemy pawn. Both groups must be nonempty.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,PAWN),0),FORALL(n,MANS(OPP,PAWN),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),2),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),C))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),D))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),C))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),PAWN),EQ(FILE(TO(T)),D))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.9711798999924213,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:30.158229+00:00"
+    },
+    {
+      "example_id": "EX007884",
+      "challenge_id": "CH003645",
+      "text_variant_id": "TV008911",
+      "dataset_id": "DS000017",
+      "text": "Your rooks are forbidden from moving to the c-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),EQ(FILE(TO(T)),C)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(FILE(TO(T)),C))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK),EQ(FILE(TO(T)),C))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.9928232000675052,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:31.156774+00:00"
+    },
+    {
+      "example_id": "EX007886",
+      "challenge_id": "CH003647",
+      "text_variant_id": "TV008913",
+      "dataset_id": "DS000017",
+      "text": "Never make a knight capture that lands on the fourth rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),CAPTURE(T),EQ(RANK(TO(T)),4)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),EQ(RANK(TO(T)),4))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),EQ(RANK(TO(T)),4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.7859621999086812,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:31.948232+00:00"
+    },
+    {
+      "example_id": "EX007887",
+      "challenge_id": "CH003648",
+      "text_variant_id": "TV008914",
+      "dataset_id": "DS000017",
+      "text": "Deliver checkmate by playing a move from the c-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CHECKMATE(T),EQ(FILE(FROM(T)),C)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(AND(EQ(ACTOR(T),SELF),CHECKMATE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.6293563999934122,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:32.582266+00:00"
+    },
+    {
+      "example_id": "EX007890",
+      "challenge_id": "CH003651",
+      "text_variant_id": "TV008917",
+      "dataset_id": "DS000017",
+      "text": "At some point after you move, retain at least one knight and have each of your knights share a file with at least one enemy bishop. Also capture an enemy bishop at some point.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),EXISTS(n,MANS(OPP,BISHOP),EQ(FILE(SQUARE(m)),FILE(SQUARE(n)))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(GTE(COUNT_MANS(SELF,KNIGHT),COUNT_MANS(OPP,BISHOP))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(GTE(COUNT_MANS(SELF,KNIGHT),COUNT_MANS(OPP,BISHOP))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.556821299949661,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:34.145807+00:00"
+    },
+    {
+      "example_id": "EX007891",
+      "challenge_id": "CH003652",
+      "text_variant_id": "TV008918",
+      "dataset_id": "DS000017",
+      "text": "If your opponent moves a rook in reply to one of your moves, your preceding move must also have been a rook move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),NEQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,SELF))))),EQ(TYPE(MAN(T)),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),ROOK)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(PREVIOUS_TURN(T,OPP))),ROOK))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),ROOK)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(PREVIOUS_TURN(T,OPP))),ROOK))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": false,
+      "execution_error": "MAN cannot consume an undefined value; guard it with DEFINED(...)",
+      "canonical_match": false,
+      "latency_seconds": 1.833681199932471,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:35.982592+00:00"
+    },
+    {
+      "example_id": "EX007894",
+      "challenge_id": "CH003655",
+      "text_variant_id": "TV008921",
+      "dataset_id": "DS000017",
+      "text": "Don't finish a move on the common file of all your knights when each knight is within three king steps of every enemy queen. This restriction applies only if you still have a knight and they still have a queen.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,QUEEN),0),FORALL(n,MANS(OPP,QUEEN),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),3),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(TO(T)),C))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(TO(T)),D))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(TO(T)),C))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(TO(T)),D))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.870277400012128,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:37.860318+00:00"
+    },
+    {
+      "example_id": "EX007897",
+      "challenge_id": "CH003658",
+      "text_variant_id": "TV008924",
+      "dataset_id": "DS000017",
+      "text": "You can't move a queen to the g-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),G)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),G))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN),EQ(FILE(TO(T)),G))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.9885300000896677,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:38.854371+00:00"
+    },
+    {
+      "example_id": "EX007898",
+      "challenge_id": "CH003659",
+      "text_variant_id": "TV008925",
+      "dataset_id": "DS000017",
+      "text": "Move a bishop from the third rank at least once during the game.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(RANK(FROM(T)),3)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.5338919000932947,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:40.394479+00:00"
+    },
+    {
+      "example_id": "EX007899",
+      "challenge_id": "CH003660",
+      "text_variant_id": "TV008926",
+      "dataset_id": "DS000017",
+      "text": "Your opponent must move a rook from the seventh rank at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),EQ(RANK(FROM(T)),7)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.6200384000549093,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:41.019442+00:00"
+    },
+    {
+      "example_id": "EX007900",
+      "challenge_id": "CH003661",
+      "text_variant_id": "TV008927",
+      "dataset_id": "DS000017",
+      "text": "Never end a move with a queen of yours within two king steps of every remaining enemy rook, if there is still an opposing rook on the board.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),LTE(DISTANCE(SQUARE(m),SQUARE(n)),2)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN_AFTER(4,AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.453590799937956,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:42.479382+00:00"
+    },
+    {
+      "example_id": "EX007902",
+      "challenge_id": "CH003663",
+      "text_variant_id": "TV008929",
+      "dataset_id": "DS000017",
+      "text": "Make a knight move to the b-file at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(TO(T)),B)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(TO(T)),B))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(TO(T)),B))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.8282868999522179,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:43.313322+00:00"
+    },
+    {
+      "example_id": "EX007903",
+      "challenge_id": "CH003664",
+      "text_variant_id": "TV008930",
+      "dataset_id": "DS000017",
+      "text": "After one of your moves, a friendly bishop and an enemy pawn need to occupy squares of the same color. You must also castle and play another move on a later turn.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,BISHOP),EXISTS(n,MANS(OPP,PAWN),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CASTLE(PREVIOUS_TURN(T,SELF))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T)))),AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T)))),AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.82990770007018,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:45.149842+00:00"
+    },
+    {
+      "example_id": "EX007905",
+      "challenge_id": "CH003666",
+      "text_variant_id": "TV008932",
+      "dataset_id": "DS000017",
+      "text": "The opponent cannot finish a move on the common file of all your knights when each friendly knight is within three king steps of every enemy bishop. Ignore this restriction if either group has no survivors.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),3),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(FROM(T)),B))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT),EQ(FILE(FROM(T)),B))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),ROOK))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.406201099976897,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:51.569908+00:00"
+    },
+    {
+      "example_id": "EX007907",
+      "challenge_id": "CH003668",
+      "text_variant_id": "TV008934",
+      "dataset_id": "DS000017",
+      "text": "Your opponent can never capture with a rook onto a light square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),ROOK),CAPTURE(T),EQ(COLOR(TO(T)),LIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(COLOR(TO(T)),LIGHT)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(COLOR(TO(T)),LIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.1158547999802977,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:52.695817+00:00"
+    },
+    {
+      "example_id": "EX007911",
+      "challenge_id": "CH003672",
+      "text_variant_id": "TV008938",
+      "dataset_id": "DS000017",
+      "text": "Never let your opponent use a queen to capture onto the fourth rank.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T),EQ(RANK(TO(T)),4)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T),EQ(RANK(TO(T)),4))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T),EQ(RANK(TO(T)),4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.188888999982737,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:53.894116+00:00"
+    },
+    {
+      "example_id": "EX007917",
+      "challenge_id": "CH003678",
+      "text_variant_id": "TV008944",
+      "dataset_id": "DS000017",
+      "text": "Don't let the other player finish a turn on the common file of all your queens when every enemy bishop is more than two king steps from every friendly queen. This restriction applies only while both groups are still present.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(GT(COUNT_MANS(SELF,QUEEN),0),FORALL(m,MANS(SELF,QUEEN),AND(GT(COUNT_MANS(OPP,BISHOP),0),FORALL(n,MANS(OPP,BISHOP),AND(GT(DISTANCE(SQUARE(m),SQUARE(n)),2),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP),GT(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.8658909999066964,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:54.765847+00:00"
+    },
+    {
+      "example_id": "EX007919",
+      "challenge_id": "CH003680",
+      "text_variant_id": "TV008946",
+      "dataset_id": "DS000017",
+      "text": "On two consecutive turns of your own, move a bishop, not necessarily the same one.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,SELF)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,SELF))))),EQ(TYPE(MAN(T)),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),NOT(EQ(TYPE(MAN(T)),BISHOP)),NEQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),NOT(EQ(TYPE(MAN(T)),BISHOP)),NEQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.523945999913849,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:56.296160+00:00"
+    },
+    {
+      "example_id": "EX007920",
+      "challenge_id": "CH003681",
+      "text_variant_id": "TV008947",
+      "dataset_id": "DS000017",
+      "text": "Finish a move on the file of a friendly bishop that is within two king steps of an enemy knight in the resulting position.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,BISHOP),EXISTS(n,MANS(OPP,KNIGHT),AND(LTE(DISTANCE(SQUARE(m),SQUARE(n)),2),EQ(FILE(TO(T)),FILE(SQUARE(m)))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),EQ(FILE(FROM(T)),B))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),EQ(FILE(FROM(T)),B))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.0819308999925852,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:57.383924+00:00"
+    },
+    {
+      "example_id": "EX007921",
+      "challenge_id": "CH003682",
+      "text_variant_id": "TV008948",
+      "dataset_id": "DS000017",
+      "text": "Capture en passant, then finish your next turn with at least one friendly bishop defended.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EXISTS(m,MANS(SELF,BISHOP),DEFENDED(m)),AND(DEFINED(PREVIOUS_TURN(T,SELF)),EN_PASSANT(PREVIOUS_TURN(T,SELF)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),EXISTS(m,MANS(SELF,BISHOP),DEFENDED(m))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),SELF),EN_PASSANT(T)),EXISTS(m,MANS(SELF,BISHOP),DEFENDED(m))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CASTLE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.7649611999513581,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:22:59.155525+00:00"
+    },
+    {
+      "example_id": "EX007923",
+      "challenge_id": "CH003684",
+      "text_variant_id": "TV008950",
+      "dataset_id": "DS000017",
+      "text": "The other player must move a knight that starts on the third rank at some point during the game.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),AND(EQ(TYPE(MAN(T)),KNIGHT),EQ(RANK(FROM(T)),3)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT),EQ(RANK(TO(T)),3))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KNIGHT),EQ(RANK(TO(T)),3))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.1200144999893382,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:23:00.281336+00:00"
+    },
+    {
+      "example_id": "EX007925",
+      "challenge_id": "CH003686",
+      "text_variant_id": "TV008952",
+      "dataset_id": "DS000017",
+      "text": "Don't move your queen in reply to an enemy queen move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(DEFINED(PREVIOUS_TURN(T,OPP)),EQ(TYPE(MAN(T)),TYPE(MAN(PREVIOUS_TURN(T,OPP))))),EQ(TYPE(MAN(T)),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 0.7748241000808775,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:23:01.061339+00:00"
+    },
+    {
+      "example_id": "EX007927",
+      "challenge_id": "CH003688",
+      "text_variant_id": "TV008954",
+      "dataset_id": "DS000017",
+      "text": "Finish one of your turns with a friendly rook and an enemy knight on squares of the same color. You must also make a reply to an opposing castle.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(OPP,KNIGHT),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),CASTLE(PREVIOUS_TURN(T,OPP))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),OR(EQ(COLOR(FROM(T)),COLOR(TO(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),EQ(COLOR(TO(T)),COLOR(TO(T))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),CASTLE(T)))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),OR(EQ(COLOR(FROM(T)),COLOR(TO(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KNIGHT))),EQ(COLOR(TO(T)),COLOR(TO(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.8718918999657035,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:23:04.943554+00:00"
+    },
+    {
+      "example_id": "EX007928",
+      "challenge_id": "CH003689",
+      "text_variant_id": "TV008955",
+      "dataset_id": "DS000017",
+      "text": "Finish one of your turns with all friendly knights and enemy rooks on squares of a single color, with at least one of each. Also give check on a turn before another move of yours.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(GT(COUNT_MANS(SELF,KNIGHT),0),FORALL(m,MANS(SELF,KNIGHT),AND(GT(COUNT_MANS(OPP,ROOK),0),FORALL(n,MANS(OPP,ROOK),EQ(COLOR(SQUARE(m)),COLOR(SQUARE(n))))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),CHECK(PREVIOUS_TURN(T,SELF))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T)))),AND(EQ(ACTOR(T),SELF),CHECK(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T))),EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),CASTLE(T)))),AND(EQ(ACTOR(T),SELF),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.4133026000345126,
+      "checkpoint_name": "flan_t5_base_epoch_20",
+      "evaluated_at_utc": "2026-12-20T15:23:06.363891+00:00"
+    }
+  ],
+  "metrics": {
+    "examples": 92,
+    "static_valid": 91,
+    "executable": 90,
+    "canonical_match": 0,
+    "latency_seconds": {
+      "mean": 1.6907221739086749,
+      "median": 1.3433269999804907,
+      "total": 155.54643999959808
+    }
+  }
+}

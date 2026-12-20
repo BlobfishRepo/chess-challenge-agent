@@ -1,0 +1,194 @@
+{
+  "schema": "held-out-temporal-distribution-v1",
+  "requested": {
+    "WITHIN": 8,
+    "WITHIN_AFTER": 8,
+    "SEQUENCE": 8,
+    "BEFORE": 4,
+    "WHEN": 4,
+    "EACH_BLOCK": 4
+  },
+  "selected_by_primary_operator": {
+    "BEFORE": 4,
+    "EACH_BLOCK": 4,
+    "SEQUENCE": 8,
+    "WHEN": 4,
+    "WITHIN": 8,
+    "WITHIN_AFTER": 8
+  },
+  "selected_total": 36,
+  "unmet_quotas": {},
+  "generation_families": {
+    "BEFORE+material": 1,
+    "BEFORE+movement": 1,
+    "BEFORE+previous_event": 1,
+    "BEFORE+special_events": 1,
+    "EACH_BLOCK+material": 1,
+    "EACH_BLOCK+movement": 1,
+    "EACH_BLOCK+previous_event": 1,
+    "EACH_BLOCK+special_events": 1,
+    "SEQUENCE+material": 2,
+    "SEQUENCE+movement": 2,
+    "SEQUENCE+previous_event": 2,
+    "SEQUENCE+special_events": 2,
+    "WHEN+material": 1,
+    "WHEN+movement": 1,
+    "WHEN+previous_event": 1,
+    "WHEN+special_events": 1,
+    "WITHIN+event_board": 1,
+    "WITHIN+material": 1,
+    "WITHIN+movement": 2,
+    "WITHIN+occurrence": 2,
+    "WITHIN+piece_roles": 1,
+    "WITHIN+previous_piece": 1,
+    "WITHIN_AFTER+material": 2,
+    "WITHIN_AFTER+movement": 2,
+    "WITHIN_AFTER+previous_event": 2,
+    "WITHIN_AFTER+special_events": 2
+  },
+  "distinct_abstract_structures": 36,
+  "important_constructs": {
+    "WITHIN": 8,
+    "WITHIN_AFTER": 8,
+    "SEQUENCE": 8,
+    "BEFORE": 4,
+    "WHEN": 4,
+    "EACH_BLOCK": 4,
+    "ACHIEVE": 18,
+    "FORBID": 19,
+    "AT_END": 0,
+    "PREVIOUS_TURN": 8,
+    "COUNT_EVENTS": 0,
+    "EXISTS": 0,
+    "FORALL": 0
+  },
+  "comparison": {
+    "existing_familiar": {
+      "targets": 100,
+      "distinct_structures": 64,
+      "maximum_targets_per_structure": 9,
+      "generation_families": {
+        "WITHIN_AFTER": 6,
+        "deadline_and_restriction": 6,
+        "event_board": 3,
+        "event_count": 1,
+        "final_and_restriction": 1,
+        "final_and_temporal": 4,
+        "four_rules": 6,
+        "independent_quantifiers": 4,
+        "mixed_actor_restrictions": 3,
+        "movement": 1,
+        "multiple_restrictions": 3,
+        "multiple_temporal": 9,
+        "negation": 3,
+        "nested_mixed_quantifiers": 7,
+        "nested_relationship": 8,
+        "piece_roles": 4,
+        "previous_piece": 1,
+        "quantified_and_event": 7,
+        "quantified_current_piece": 3,
+        "quantified_deadline": 3,
+        "quantified_event": 1,
+        "quantified_geometry": 7,
+        "quantified_history": 3,
+        "special_events": 1,
+        "three_way": 5
+      },
+      "top_level_operators": {
+        "ACHIEVE": 48,
+        "AT_END": 11,
+        "FORBID": 49,
+        "SEQUENCE": 9,
+        "WITHIN": 28,
+        "WITHIN_AFTER": 6
+      },
+      "important_constructs": {
+        "FORBID": 43,
+        "ACHIEVE": 41,
+        "AT_END": 11,
+        "BEFORE": 0,
+        "SEQUENCE": 9,
+        "WHEN": 0,
+        "WITHIN": 28,
+        "WITHIN_AFTER": 6,
+        "EACH_BLOCK": 0,
+        "PREVIOUS_TURN": 4,
+        "COUNT_EVENTS": 1,
+        "COUNT_MANS": 26,
+        "EXISTS": 38,
+        "FORALL": 12,
+        "CAPTURE": 64,
+        "CHECK": 26,
+        "CASTLE": 6,
+        "EN_PASSANT": 0
+      },
+      "quality_flags": {}
+    },
+    "existing_held_out": {
+      "targets": 100,
+      "distinct_structures": 79,
+      "maximum_targets_per_structure": 2,
+      "generation_families": {
+        "movement": 9,
+        "nested_mixed_quantifiers": 4,
+        "previous_event": 12,
+        "previous_piece": 12,
+        "quantified_and_event": 12,
+        "quantified_and_history": 12,
+        "quantified_current_piece": 12,
+        "quantified_history": 3,
+        "special_events": 12,
+        "three_way": 12
+      },
+      "top_level_operators": {
+        "ACHIEVE": 85,
+        "FORBID": 39
+      },
+      "important_constructs": {
+        "FORBID": 39,
+        "ACHIEVE": 61,
+        "AT_END": 0,
+        "BEFORE": 0,
+        "SEQUENCE": 0,
+        "WHEN": 0,
+        "WITHIN": 0,
+        "WITHIN_AFTER": 0,
+        "EACH_BLOCK": 0,
+        "PREVIOUS_TURN": 39,
+        "COUNT_EVENTS": 0,
+        "COUNT_MANS": 31,
+        "EXISTS": 27,
+        "FORALL": 31,
+        "CAPTURE": 33,
+        "CHECK": 9,
+        "CASTLE": 12,
+        "EN_PASSANT": 8
+      },
+      "quality_flags": {}
+    },
+    "combined_held_out_if_all_accepted": 128,
+    "full_benchmark_if_all_accepted": 287
+  },
+  "exclusions": {
+    "obvious_short_capture_deadline": 3
+  },
+  "review_concerns": [
+    "Natural descriptions are deterministic builder outputs and require human semantic review.",
+    "Feasibility uses static and obvious-conflict checks only; no full-game search was performed.",
+    "A prior expanded-test structural overlap is reported but is not disqualifying unless it also occurred in historical training."
+  ],
+  "exposure_gaps_carried_forward": [
+    {
+      "source": "registry:DS000002",
+      "reason": "release resolution failed; indexed resolvable membership without training attribution: expected ')', found 'end of input' at position 317"
+    },
+    {
+      "source": "registry:DS000014",
+      "reason": "release resolution failed; indexed resolvable membership without training attribution: Translated labels require both violating and allowed fixtures"
+    },
+    {
+      "source": "artifacts/nlp/exports/challenge-grammar-v1",
+      "reason": "tracked historical export is unavailable or unreadable in this checkout"
+    }
+  ]
+}

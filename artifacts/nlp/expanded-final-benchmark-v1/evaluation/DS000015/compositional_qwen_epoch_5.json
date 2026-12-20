@@ -1,0 +1,2239 @@
+{
+  "schema": "frozen-model-collection-results-v1",
+  "status": "complete",
+  "checkpoint": {
+    "name": "compositional_qwen_epoch_5",
+    "checkpoint": "artifacts/synthesis/compositional/final-v2/qwen-training-v1/checkpoint-005",
+    "decoder": "causal",
+    "weights": "adapter_model.safetensors",
+    "weights_sha256": "0f867a9d450b90a99d1821712ec9ad078fe852fbf80eced9427de4fafb8b4764"
+  },
+  "collection": {
+    "dataset_id": "DS000015",
+    "manifest_hash": null,
+    "membership_sha256": "e5ebcdb37f86440bb8a38cbfb703f72ea35c01b0103b2e4c9b243b3065db9a78"
+  },
+  "details": [
+    {
+      "example_id": "EX007679",
+      "challenge_id": "CH000166",
+      "text_variant_id": "TV001333",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your pawns and pieces can't cross the halfway line.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),GT(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),LT(RANK(TO(T)),5))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),IN(TYPE(MAN(T)),PIECE),GT(DISTANCE(FROM(T),TO(T)),1)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(TYPE(MAN(T)),PAWN),IN(TYPE(MAN(T)),PIECE),GT(DISTANCE(FROM(T),TO(T)),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.919779899995774,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:39:45.611912+00:00"
+    },
+    {
+      "example_id": "EX007680",
+      "challenge_id": "CH000169",
+      "text_variant_id": "TV001336",
+      "dataset_id": "DS000015",
+      "text": "White pieces cannot be taken on white squares, and black pieces cannot be taken on black squares. Not pawns.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),PAWN)),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(COLOR(TO(T)),LIGHT))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),EQ(COLOR(FROM(T)),DARK),EQ(CAPTURED_TYPE(T),PAWN))),FORBID(AND(CAPTURE(T),EQ(COLOR(FROM(T)),LIGHT),EQ(CAPTURED_TYPE(T),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(COLOR(FROM(T)),DARK),EQ(CAPTURED_TYPE(T),PAWN))),FORBID(AND(CAPTURE(T),EQ(COLOR(FROM(T)),LIGHT),EQ(CAPTURED_TYPE(T),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.743314199964516,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:39:50.360851+00:00"
+    },
+    {
+      "example_id": "EX007681",
+      "challenge_id": "CH000212",
+      "text_variant_id": "TV001379",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it's Father's Day. Your pieces and pawns can only capture enemy pieces and pawns 3 squares near your king, like a child trying to impress his father.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EXISTS(m,MANS(SELF,KING),OR(AND(NOT(EN_PASSANT(T)),GT(DISTANCE(TO(T),SQUARE(m)),3)),AND(EN_PASSANT(T),DEFINED(PREVIOUS_TURN(T,OPP)),GT(DISTANCE(TO(PREVIOUS_TURN(T,OPP)),SQUARE(m)),3))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),3),NEQ(CAPTURED_TYPE(T),KING)) ))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),3),NEQ(CAPTURED_TYPE(T),KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.162251799949445,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:39:53.527982+00:00"
+    },
+    {
+      "example_id": "EX007682",
+      "challenge_id": "CH000216",
+      "text_variant_id": "TV001383",
+      "dataset_id": "DS000015",
+      "text": "Chess, but every piece or pawn that is on a prime number rank cannot die.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EN_PASSANT(T),EQ(MOD(TURN_NUMBER(T),2),1)),AND(NOT(EN_PASSANT(T)),OR(EQ(RANK(TO(T)),2),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),EQ(RANK(SQUARE(MAN(T))),MOD(RANK(SQUARE(MAN(T))),2)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(RANK(SQUARE(MAN(T))),MOD(RANK(SQUARE(MAN(T))),2)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.216804899973795,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:39:55.748888+00:00"
+    },
+    {
+      "example_id": "EX007683",
+      "challenge_id": "CH000300",
+      "text_variant_id": "TV001467",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you've got a cold. Every second move, you sneeze and must move a piece, not pawn, at least three squares.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),OR(EQ(TYPE(MAN(T)),PAWN),LT(DISTANCE(FROM(T),TO(T)),3))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),LTE(DISTANCE(FROM(T),TO(T)),2),EQ(RANK(FROM(T)),RANK(TO(T))),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),LTE(DISTANCE(FROM(T),TO(T)),2),EQ(RANK(FROM(T)),RANK(TO(T))),GT(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.597480900003575,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:00.352653+00:00"
+    },
+    {
+      "example_id": "EX007684",
+      "challenge_id": "CH000302",
+      "text_variant_id": "TV001469",
+      "dataset_id": "DS000015",
+      "text": "Your opponent's king is very much in love with their queen. Their queen must never leave their kingside.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(EXISTS(m,MANS(OPP,QUEEN),EXISTS(n,MANS(OPP,KING),GT(DISTANCE(SQUARE(m),SQUARE(n)),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,KING),EXISTS(n,MANS(OPP,QUEEN),EQ(SQUARE(m),SQUARE(n)))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EXISTS(m,MANS(SELF,KING),EXISTS(n,MANS(OPP,QUEEN),EQ(SQUARE(m),SQUARE(n)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.3591414000838995,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:03.716447+00:00"
+    },
+    {
+      "example_id": "EX007685",
+      "challenge_id": "CH000304",
+      "text_variant_id": "TV001471",
+      "dataset_id": "DS000015",
+      "text": "Chess, but reverse capture logic applies. Your pawns can only capture pieces, and your pieces can only capture pawns.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),EQ(CAPTURED_TYPE(T),PAWN)),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),NOT(EQ(CAPTURED_TYPE(T),PAWN))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN),NEQ(TYPE(MAN(T)),PAWN))),FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN),NEQ(TYPE(MAN(T)),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN),NEQ(TYPE(MAN(T)),PAWN))),FORBID(AND(EQ(ACTOR(T),OPP),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN),NEQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.795065800077282,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:09.517978+00:00"
+    },
+    {
+      "example_id": "EX007686",
+      "challenge_id": "CH000308",
+      "text_variant_id": "TV001475",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you're Genghis Khan. You can only capture with a horsey (knight), and you must promote your pawns to horseys.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(TYPE(MAN(T)),KNIGHT))))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)),NOT(EXISTS(m,MANS(SELF,KNIGHT),EQ(SQUARE(m),TO(T))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),KNIGHT))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),NOT(EQ(CAPTURED_TYPE(T),PAWN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),KNIGHT))),FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),NOT(EQ(CAPTURED_TYPE(T),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.899085099925287,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:14.424275+00:00"
+    },
+    {
+      "example_id": "EX007687",
+      "challenge_id": "CH000310",
+      "text_variant_id": "TV001477",
+      "dataset_id": "DS000015",
+      "text": "All captures by your pieces and pawns must be to the left.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),GTE(DELTA_FILE(T),0)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),GT(COUNT_MANS(SELF,PIECE),COUNT_MANS(OPP,PIECE)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),GT(COUNT_MANS(SELF,PIECE),COUNT_MANS(OPP,PIECE)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.8707710000453517,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:17.299285+00:00"
+    },
+    {
+      "example_id": "EX007688",
+      "challenge_id": "CH000312",
+      "text_variant_id": "TV001479",
+      "dataset_id": "DS000015",
+      "text": "Chess, but the enemy king has COVID. You must remain at least six squares away from him at all times.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(EXISTS(m,MANS(SELF,KING),EXISTS(n,MANS(OPP,KING),LT(DISTANCE(SQUARE(m),SQUARE(n)),6)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,KING),EXISTS(n,MANS(OPP,KING),LTE(DISTANCE(SQUARE(m),SQUARE(n)),5))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,KING),EXISTS(n,MANS(OPP,KING),LTE(DISTANCE(SQUARE(m),SQUARE(n)),5))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.539138499996625,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:20.844054+00:00"
+    },
+    {
+      "example_id": "EX007689",
+      "challenge_id": "CH000338",
+      "text_variant_id": "TV001505",
+      "dataset_id": "DS000015",
+      "text": "You can only check the opponent's king as many times as they check yours.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(GT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CHECK(T))),COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CHECK(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CHECK(T))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CHECK(T))))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),NOT(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CHECK(T))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CHECK(T))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.021615499979816,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:24.871117+00:00"
+    },
+    {
+      "example_id": "EX007691",
+      "challenge_id": "CH000375",
+      "text_variant_id": "TV001542",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you must impress your Asian parents. All your achievements—captures, checks, and checkmate—must happen on the A-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(OR(CAPTURE(T),CHECK(T)),NEQ(FILE(TO(T)),A)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(FILE(TO(T)),B))),FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),EQ(FILE(TO(T)),C))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),EQ(FILE(TO(T)),D))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(FILE(TO(T)),B))),FORBID(AND(EQ(ACTOR(T),SELF),CHECK(T),EQ(FILE(TO(T)),C))),FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),EQ(FILE(TO(T)),D))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.8843874000012875,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:30.763167+00:00"
+    },
+    {
+      "example_id": "EX007692",
+      "challenge_id": "CH000384",
+      "text_variant_id": "TV001551",
+      "dataset_id": "DS000015",
+      "text": "Chess, but the enemy king is hungry. Your opponent's king must consume three of your pieces before you can checkmate.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING),CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),PAWN)))),3)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))),3)),BEFORE(AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),OPP),CHECK(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))),3)),BEFORE(AND(EQ(ACTOR(T),SELF),CHECK(T)),AND(EQ(ACTOR(T),OPP),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.808296800008975,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:35.578288+00:00"
+    },
+    {
+      "example_id": "EX007693",
+      "challenge_id": "CH000404",
+      "text_variant_id": "TV001571",
+      "dataset_id": "DS000015",
+      "text": "Chess, but all checks must be captures, and all captures must be checks.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(CAPTURE(T),NOT(CHECK(T))),AND(CHECK(T),NOT(CAPTURE(T)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),NOT(CHECK(T)))),FORBID(NOT(CAPTURE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),NOT(CHECK(T)))),FORBID(NOT(CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.2808654999826103,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:37.863608+00:00"
+    },
+    {
+      "example_id": "EX007694",
+      "challenge_id": "CH000408",
+      "text_variant_id": "TV001575",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your king is horny. He must capture the opponent’s queen himself before the game ends.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),OPP),CAPTURE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),BEFORE(AND(EQ(ACTOR(T),SELF),CAPTURE(T)),AND(EQ(ACTOR(T),OPP),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.2795085000107065,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:42.149210+00:00"
+    },
+    {
+      "example_id": "EX007695",
+      "challenge_id": "CH000415",
+      "text_variant_id": "TV001582",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it’s Rush E. You may only play moves to and from the e-file.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(NEQ(FILE(FROM(T)),E),NEQ(FILE(TO(T)),E)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.9675540999742225,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:49.124279+00:00"
+    },
+    {
+      "example_id": "EX007696",
+      "challenge_id": "CH000418",
+      "text_variant_id": "TV001585",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you live in an absolute theocracy. Your bishops live; enemy bishops die.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),AT_END(EQ(COUNT_MANS(OPP,BISHOP),0)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.8146691999863833,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:50.943812+00:00"
+    },
+    {
+      "example_id": "EX007697",
+      "challenge_id": "CH000419",
+      "text_variant_id": "TV001586",
+      "dataset_id": "DS000015",
+      "text": "Chess, but only pawns can capture.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(TYPE(MAN(T)),PAWN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.4829125999240205,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:40:52.430509+00:00"
+    },
+    {
+      "example_id": "EX007698",
+      "challenge_id": "CH000423",
+      "text_variant_id": "TV001590",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you are sexist. Your king must get more captures than your queen, and your queen must capture at least once.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(GT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),CAPTURE(T)))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T)))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KING))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),NOT(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KING))))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 8.916499799932353,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:01.355042+00:00"
+    },
+    {
+      "example_id": "EX007699",
+      "challenge_id": "CH000425",
+      "text_variant_id": "TV001592",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you’re a Star Wars fan. Open with c3, then play R2d2 and Bb8 in either order.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(PLAYER_TURN_NUMBER(T),1),OR(NEQ(FROM(T),c2),NEQ(TO(T),c3))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),EQ(RANK(FROM(T)),2),EQ(TO(T),d2)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(TO(T),b8)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),CAPTURED_TYPE(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(SEQUENCE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),CAPTURED_TYPE(T))),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),ROOK)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.182485099998303,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:06.544331+00:00"
+    },
+    {
+      "example_id": "EX007700",
+      "challenge_id": "CH000426",
+      "text_variant_id": "TV001593",
+      "dataset_id": "DS000015",
+      "text": "Chess, but every move, the amount of material points you are allowed to capture increases by one.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(AND(OR(EQ(CAPTURED_TYPE(T),KNIGHT),EQ(CAPTURED_TYPE(T),BISHOP)),LT(PLAYER_TURN_NUMBER(T),3)),AND(EQ(CAPTURED_TYPE(T),ROOK),LT(PLAYER_TURN_NUMBER(T),5)),AND(EQ(CAPTURED_TYPE(T),QUEEN),LT(PLAYER_TURN_NUMBER(T),9)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN),LTE(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN),LTE(COUNT_MANS(SELF,PAWN),COUNT_MANS(OPP,PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.763238300103694,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:10.312409+00:00"
+    },
+    {
+      "example_id": "EX007701",
+      "challenge_id": "CH000427",
+      "text_variant_id": "TV001594",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you are Thanos. Exactly half the board population must be gone by the end of the game. Perfectly balanced, as all things should be.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(EQ(ADD(COUNT_MANS(SELF,ALL),COUNT_MANS(OPP,ALL)),16)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(COUNT_MANS(SELF,ALL),COUNT_MANS(OPP,ALL)))),AT_END(GT(COUNT_MANS(SELF,ALL),COUNT_MANS(OPP,ALL))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(COUNT_MANS(SELF,ALL),COUNT_MANS(OPP,ALL)))),AT_END(GT(COUNT_MANS(SELF,ALL),COUNT_MANS(OPP,ALL))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.52752220002003,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:13.845782+00:00"
+    },
+    {
+      "example_id": "EX007702",
+      "challenge_id": "CH000429",
+      "text_variant_id": "TV001596",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it’s National Wildlife Day. Knights and bishops must not die.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),OR(EQ(CAPTURED_TYPE(T),KNIGHT),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.6748941000550985,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:15.524717+00:00"
+    },
+    {
+      "example_id": "EX007703",
+      "challenge_id": "CH000431",
+      "text_variant_id": "TV001598",
+      "dataset_id": "DS000015",
+      "text": "Chess, but the game must last at least 52 moves.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(GTE(PLAYER_TURN_NUMBER(T),52)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(MOD(TURN_NUMBER(T),2),1),LTE(DISTANCE(FROM(T),TO(T)),1),GT(TURN_NUMBER(T),48))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),LT(MOD(TURN_NUMBER(T),2),1),LTE(DISTANCE(FROM(T),TO(T)),1),GT(TURN_NUMBER(T),48))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.40558390005026,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:18.935867+00:00"
+    },
+    {
+      "example_id": "EX007704",
+      "challenge_id": "CH000433",
+      "text_variant_id": "TV001600",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it’s September 11th. Take out your opponent’s rooks with your bishops.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),NOT(EQ(TYPE(MAN(T)),BISHOP))))),AT_END(EQ(COUNT_MANS(OPP,ROOK),0)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(CAPTURED_TYPE(T),ROOK)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(CAPTURED_TYPE(T),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.952311599976383,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:21.893296+00:00"
+    },
+    {
+      "example_id": "EX007705",
+      "challenge_id": "CH000440",
+      "text_variant_id": "TV001607",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you’re a turtle. All your moves must be one or two squares long.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),2))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),2))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),2))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": true,
+      "latency_seconds": 1.8143298000795767,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:23.711834+00:00"
+    },
+    {
+      "example_id": "EX007706",
+      "challenge_id": "CH000444",
+      "text_variant_id": "TV001611",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you must unlock captures of enemy piece types in alphabetical order, not pawns. Once a type is unlocked, you may keep capturing it even after unlocking later types.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),GT(PLAYER_TURN_NUMBER(T),PLAYER_TURN_NUMBER(T)),EQ(TYPE(MAN(T)),PAWN)) ))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),IN(CAPTURED_TYPE(T),PIECE),GT(PLAYER_TURN_NUMBER(T),PLAYER_TURN_NUMBER(T)),EQ(TYPE(MAN(T)),PAWN))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.626223300001584,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:27.343601+00:00"
+    },
+    {
+      "example_id": "EX007707",
+      "challenge_id": "CH000450",
+      "text_variant_id": "TV001617",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your king hired cowards. You may only move pieces and pawns within the 5×5 square centered on your king.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),KING)),EXISTS(m,MANS(SELF,KING),OR(GT(DISTANCE(FROM(T),SQUARE(m)),2),GT(DISTANCE(TO(T),SQUARE(m)),2)))))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),GT(DISTANCE(FROM(T),TO(T)),2)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),4))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),4))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.599924899986945,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:28.947905+00:00"
+    },
+    {
+      "example_id": "EX007708",
+      "challenge_id": "CH000452",
+      "text_variant_id": "TV001619",
+      "dataset_id": "DS000015",
+      "text": "Chess, but all your remaining pieces and pawns must be on the queenside together at some point during the game.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(FORALL(m,MANS(SELF,ALL),OR(EQ(FILE(SQUARE(m)),A),EQ(FILE(SQUARE(m)),B),EQ(FILE(SQUARE(m)),C),EQ(FILE(SQUARE(m)),D)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(GT(RANK(TO(T)),1),LT(RANK(TO(T)),8)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(GT(RANK(TO(T)),1),LT(RANK(TO(T)),8)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.492373700020835,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:31.445558+00:00"
+    },
+    {
+      "example_id": "EX007709",
+      "challenge_id": "CH000461",
+      "text_variant_id": "TV001628",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you’re doing a desperate siege. You must capture the two enemy rooks, and only the two rooks.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),ROOK))))),AT_END(EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),2)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),2)),FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NEQ(CAPTURED_TYPE(T),ROOK)))),AT_END(EQ(COUNT_MANS(SELF,ROOK),2)))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),2)),FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NEQ(CAPTURED_TYPE(T),ROOK)))),AT_END(EQ(COUNT_MANS(SELF,ROOK),2)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.67531640001107,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:38.128501+00:00"
+    },
+    {
+      "example_id": "EX007710",
+      "challenge_id": "CH000463",
+      "text_variant_id": "TV001630",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it’s No Knight November. All four knights must die before anything else.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),KNIGHT)),LT(COUNT_EVENTS(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),4))),AT_END(GTE(COUNT_EVENTS(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),4)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)),AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 8.475999200018123,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:46.612324+00:00"
+    },
+    {
+      "example_id": "EX007711",
+      "challenge_id": "CH000470",
+      "text_variant_id": "TV001637",
+      "dataset_id": "DS000015",
+      "text": "Chess, but everyone lives on the edge. Both players can only give checks on the edges of the board.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CHECK(T),NOT(OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),H),EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CHECK(T),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CHECK(T),IN(TYPE(MAN(T)),PIECE),OR(EQ(FILE(FROM(T)),C),EQ(FILE(FROM(T)),D),EQ(FILE(FROM(T)),E),EQ(FILE(FROM(T)),F),EQ(FILE(TO(T)),C),EQ(FILE(TO(T)),D),EQ(FILE(TO(T)),E),EQ(FILE(TO(T)),F)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 7.433861400000751,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:41:54.054990+00:00"
+    },
+    {
+      "example_id": "EX007712",
+      "challenge_id": "CH000471",
+      "text_variant_id": "TV001638",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your king must reach the other side of the board before you win.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),8)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),1)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(TO(T)),5))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(TO(T)),5))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.965412299963646,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:00.027147+00:00"
+    },
+    {
+      "example_id": "EX007713",
+      "challenge_id": "CH000478",
+      "text_variant_id": "TV001645",
+      "dataset_id": "DS000015",
+      "text": "Chess, but all your pieces, not pawns, are extreme introverts. If they get within one square of an enemy piece, not pawn, the game ends.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(EXISTS(m,MANS(SELF,PIECE),EXISTS(n,MANS(OPP,PIECE),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PIECE),EXISTS(n,MANS(OPP,PIECE),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PIECE),EXISTS(n,MANS(OPP,PIECE),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.7730736000230536,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:03.817292+00:00"
+    },
+    {
+      "example_id": "EX007714",
+      "challenge_id": "CH000479",
+      "text_variant_id": "TV001646",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you must force the opponent’s king onto your side of the board before checkmating them.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),GTE(RANK(TO(T)),5)),AND(EQ(MOD(TURN_NUMBER(T),2),0),LTE(RANK(TO(T)),4))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),NOT(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CHECKMATE(T),NOT(AND(EVER_OCCURRED(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),EVER_OCCURRED(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.41141260007862,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:09.235394+00:00"
+    },
+    {
+      "example_id": "EX007715",
+      "challenge_id": "CH000481",
+      "text_variant_id": "TV001648",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you must capture exactly eight enemy pieces.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),PAWN))))),8)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(AT_END(EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T))),8)))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(AT_END(EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T))),8)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.02472340001259,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:11.264128+00:00"
+    },
+    {
+      "example_id": "EX007716",
+      "challenge_id": "CH000482",
+      "text_variant_id": "TV001649",
+      "dataset_id": "DS000015",
+      "text": "Chess, but captures can only happen on even-numbered turns.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NEQ(MOD(PLAYER_TURN_NUMBER(T),2),0)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(MOD(PLAYER_TURN_NUMBER(T),2),1))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(MOD(PLAYER_TURN_NUMBER(T),2),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.3940732999471948,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:13.662837+00:00"
+    },
+    {
+      "example_id": "EX007717",
+      "challenge_id": "CH000484",
+      "text_variant_id": "TV001651",
+      "dataset_id": "DS000015",
+      "text": "Chess, but Black can only capture on odd-numbered moves, and White can only capture on even-numbered moves.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),NEQ(MOD(PLAYER_TURN_NUMBER(T),2),0)),AND(EQ(MOD(TURN_NUMBER(T),2),0),NEQ(MOD(PLAYER_TURN_NUMBER(T),2),1))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(TURN_NUMBER(T),2),0),CAPTURE(T))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(MOD(TURN_NUMBER(T),2),1),CAPTURE(T))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(TURN_NUMBER(T),2),0),CAPTURE(T))),FORBID(AND(EQ(ACTOR(T),OPP),EQ(MOD(TURN_NUMBER(T),2),1),CAPTURE(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.434196999995038,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:18.103657+00:00"
+    },
+    {
+      "example_id": "EX007718",
+      "challenge_id": "CH000485",
+      "text_variant_id": "TV001652",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you must alternate moving left, straight, and right, in that exact order.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),3),1),GTE(DELTA_FILE(T),0)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),3),2),NEQ(DELTA_FILE(T),0)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),3),0),LTE(DELTA_FILE(T),0))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),OR(NEQ(MOD(SUB(PLAYER_TURN_NUMBER(T),1),PLAYER_TURN_NUMBER(PREVIOUS_TURN(T,SELF))),3),EQ(DISTANCE(TO(T),FROM(PREVIOUS_TURN(T,SELF))),1)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,SELF)),OR(NEQ(MOD(SUB(PLAYER_TURN_NUMBER(T),1),PLAYER_TURN_NUMBER(PREVIOUS_TURN(T,SELF))),3),EQ(DISTANCE(TO(T),FROM(PREVIOUS_TURN(T,SELF))),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.516570299980231,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:23.626869+00:00"
+    },
+    {
+      "example_id": "EX007719",
+      "challenge_id": "CH000489",
+      "text_variant_id": "TV001656",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your king hates children. Starting on move three, he cannot be next to minor pieces.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(OR(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),3)),AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,SELF)),GTE(PLAYER_TURN_NUMBER(PREVIOUS_TURN(T,SELF)),3))),EXISTS(m,MANS(SELF,KING),OR(EXISTS(n,MANS(SELF,MINOR),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1)),EXISTS(n,MANS(OPP,MINOR),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,KING),EXISTS(n,MANS(SELF,MINOR),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))),AT_END(GT(COUNT_MANS(SELF,KING),COUNT_MANS(OPP,KING))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,KING),EXISTS(n,MANS(SELF,MINOR),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))),AT_END(GT(COUNT_MANS(SELF,KING),COUNT_MANS(OPP,KING))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.017338900011964,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:28.651825+00:00"
+    },
+    {
+      "example_id": "EX007720",
+      "challenge_id": "CH000491",
+      "text_variant_id": "TV001658",
+      "dataset_id": "DS000015",
+      "text": "Chess, but the church is late on its payments. A bishop must give a check every five moves.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),CHECK(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),4),CHECK(T)) ))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP))),4),CHECK(T))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.974322200054303,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:32.631943+00:00"
+    },
+    {
+      "example_id": "EX007721",
+      "challenge_id": "CH000493",
+      "text_variant_id": "TV001660",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it’s a furry convention. No knights may die, and you must finish with at least five horseys on the board.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AT_END(GTE(ADD(COUNT_MANS(SELF,KNIGHT),COUNT_MANS(OPP,KNIGHT)),5)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AT_END(GTE(COUNT_MANS(SELF,PAWN),5)))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AT_END(GTE(COUNT_MANS(SELF,PAWN),5)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.7684518999885768,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:35.405474+00:00"
+    },
+    {
+      "example_id": "EX007722",
+      "challenge_id": "CH000496",
+      "text_variant_id": "TV001663",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you must alternate between moving pawns and pieces.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),OR(AND(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PAWN)),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),NEQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PAWN)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,OPP)),OR(NOT(IN(TYPE(MAN(T)),PIECE)),NEQ(CAPTURED_TYPE(T),PAWN)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),DEFINED(PREVIOUS_TURN(T,OPP)),OR(NOT(IN(TYPE(MAN(T)),PIECE)),NEQ(CAPTURED_TYPE(T),PAWN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.704621299984865,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:40.116317+00:00"
+    },
+    {
+      "example_id": "EX007723",
+      "challenge_id": "CH000499",
+      "text_variant_id": "TV001666",
+      "dataset_id": "DS000015",
+      "text": "Chess, but yours is longer. Every move must cover at least as much distance as your opponent’s last move.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),LT(DISTANCE(FROM(T),TO(T)),DISTANCE(FROM(PREVIOUS_TURN(T,OPP)),TO(PREVIOUS_TURN(T,OPP))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),GT(DISTANCE(TO(T),TO(PREVIOUS_TURN(T,OPP))),DISTANCE(FROM(T),FROM(PREVIOUS_TURN(T,OPP)))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),DEFINED(PREVIOUS_TURN(T,OPP)),GT(DISTANCE(TO(T),TO(PREVIOUS_TURN(T,OPP))),DISTANCE(FROM(T),FROM(PREVIOUS_TURN(T,OPP)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.9382675999077037,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:44.060856+00:00"
+    },
+    {
+      "example_id": "EX007724",
+      "challenge_id": "CH000502",
+      "text_variant_id": "TV001669",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your pieces and pawns are racist. They will only capture targets on a different-colored square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EN_PASSANT(T)),EQ(COLOR(FROM(T)),COLOR(TO(T)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(COLOR(TO(T)),COLOR(FROM(T))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(COLOR(TO(T)),COLOR(FROM(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.314265799941495,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:46.380155+00:00"
+    },
+    {
+      "example_id": "EX007725",
+      "challenge_id": "CH000514",
+      "text_variant_id": "TV001681",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you can only move pieces, not pawns, to squares of the opposite color.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),EQ(COLOR(FROM(T)),COLOR(TO(T)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(TO(T)),DARK))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(TO(T)),DARK))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.5240475999889895,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:47.909451+00:00"
+    },
+    {
+      "example_id": "EX007726",
+      "challenge_id": "CH000517",
+      "text_variant_id": "TV001684",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you're a sniper. Your pieces can only capture targets at least two squares away.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),CAPTURE(T),LT(DISTANCE(FROM(T),TO(T)),2)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),LTE(DISTANCE(FROM(T),TO(T)),1))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),LTE(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 2.0593362000072375,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:49.973553+00:00"
+    },
+    {
+      "example_id": "EX007727",
+      "challenge_id": "CH000522",
+      "text_variant_id": "TV001689",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it's a black market. Every five moves you must purchase—capture—a piece, not pawn, on a dark square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),PAWN)),EQ(COLOR(TO(T)),DARK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(TO(T)),LIGHT),EQ(MOD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(COLOR(TO(T)),DARK))),5),0))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(COLOR(TO(T)),LIGHT),EQ(MOD(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(COLOR(TO(T)),DARK))),5),0))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.960858599981293,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:53.940880+00:00"
+    },
+    {
+      "example_id": "EX007728",
+      "challenge_id": "CH000527",
+      "text_variant_id": "TV001694",
+      "dataset_id": "DS000015",
+      "text": "Chess, but the bridge collapsed on ranks four and five, and ranks three and six are flooded. Pieces cannot move to ranks four or five, and pawns cannot move to ranks three or six.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(NOT(EQ(TYPE(MAN(T)),PAWN)),OR(EQ(RANK(TO(T)),4),EQ(RANK(TO(T)),5))),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),6)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(EQ(RANK(TO(T)),4)),FORBID(EQ(RANK(TO(T)),5)),FORBID(EQ(RANK(TO(T)),3)),FORBID(EQ(RANK(TO(T)),6)))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(EQ(RANK(TO(T)),4)),FORBID(EQ(RANK(TO(T)),5)),FORBID(EQ(RANK(TO(T)),3)),FORBID(EQ(RANK(TO(T)),6)))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.8610690999776125,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:42:57.809192+00:00"
+    },
+    {
+      "example_id": "EX007729",
+      "challenge_id": "CH000532",
+      "text_variant_id": "TV001699",
+      "dataset_id": "DS000015",
+      "text": "Chess, but once a piece crosses the center line, it cannot return.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),GTE(RANK(FROM(T)),5),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),LTE(RANK(FROM(T)),4),GTE(RANK(TO(T)),5)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(TO(T)),5))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(TO(T)),5))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.664743000059389,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:02.480762+00:00"
+    },
+    {
+      "example_id": "EX007730",
+      "challenge_id": "CH000537",
+      "text_variant_id": "TV001704",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your queen can only move closer to the enemy king, and your king can only move closer to the enemy queen.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EXISTS(m,MANS(OPP,KING),GTE(DISTANCE(TO(T),SQUARE(m)),DISTANCE(FROM(T),SQUARE(m))))))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),NOT(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),NOT(EXISTS(m,MANS(OPP,QUEEN),LT(DISTANCE(TO(T),SQUARE(m)),DISTANCE(FROM(T),SQUARE(m)))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(CAPTURED_TYPE(T),KING)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)),AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(CAPTURED_TYPE(T),KING)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(CAPTURED_TYPE(T),QUEEN))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.271343900007196,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:08.759216+00:00"
+    },
+    {
+      "example_id": "EX007731",
+      "challenge_id": "CH000538",
+      "text_variant_id": "TV001705",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you're no coward. Every move must bring your piece or pawn closer to the enemy king.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(OPP,KING),GTE(DISTANCE(TO(T),SQUARE(m)),DISTANCE(FROM(T),SQUARE(m)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PIECE),EXISTS(n,MANS(OPP,KING),GT(DISTANCE(SQUARE(m),SQUARE(n)),DISTANCE(FROM(T),TO(T))))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PIECE),EXISTS(n,MANS(OPP,KING),GT(DISTANCE(SQUARE(m),SQUARE(n)),DISTANCE(FROM(T),TO(T))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.37406409997493,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:13.140885+00:00"
+    },
+    {
+      "example_id": "EX007732",
+      "challenge_id": "CH000540",
+      "text_variant_id": "TV001707",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it's an RPG. You start at level one, level up with every capture, and your pieces cannot move farther than your level.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),OR(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))),AND(NOT(CAPTURE(T)),GT(DISTANCE(FROM(T),TO(T)),ADD(1,COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(AND(EQ(MOD(TURN_NUMBER(T),1),2),LTE(RANK(TO(T)),MOD(TURN_NUMBER(T),1))),AND(EQ(MOD(TURN_NUMBER(T),1),1),GTE(RANK(TO(T)),SUB(MOD(TURN_NUMBER(T),1),1)))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),OR(AND(EQ(MOD(TURN_NUMBER(T),1),2),LTE(RANK(TO(T)),MOD(TURN_NUMBER(T),1))),AND(EQ(MOD(TURN_NUMBER(T),1),1),GTE(RANK(TO(T)),SUB(MOD(TURN_NUMBER(T),1),1)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 6.268640200025402,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:19.417510+00:00"
+    },
+    {
+      "example_id": "EX007733",
+      "challenge_id": "CH000543",
+      "text_variant_id": "TV001710",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you can only move pieces and pawns from anywhere to an edge, or from an edge to anywhere.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(OR(OR(EQ(FILE(FROM(T)),A),EQ(FILE(FROM(T)),H),EQ(RANK(FROM(T)),1),EQ(RANK(FROM(T)),8)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),H),EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(GT(DISTANCE(FROM(T),TO(T)),1),NEQ(FILE(TO(T)),FILE(FROM(T))),EQ(RANK(TO(T)),ADD(RANK(FROM(T)),1))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),OR(GT(DISTANCE(FROM(T),TO(T)),1),NEQ(FILE(TO(T)),FILE(FROM(T))),EQ(RANK(TO(T)),ADD(RANK(FROM(T)),1))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.898333900026046,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:24.323162+00:00"
+    },
+    {
+      "example_id": "EX007734",
+      "challenge_id": "CH000544",
+      "text_variant_id": "TV001711",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your pieces are melee brawlers. Every capture must be to an adjacent square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 1.7787965000607073,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:26.107100+00:00"
+    },
+    {
+      "example_id": "EX007735",
+      "challenge_id": "CH000548",
+      "text_variant_id": "TV001715",
+      "dataset_id": "DS000015",
+      "text": "Chess, but Alexandra and Hikaru are getting married. Your rooks must be on adjacent squares.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(ACHIEVE(EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(SELF,ROOK),EQ(DISTANCE(SQUARE(m),SQUARE(n)),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(SELF,ROOK),GT(DISTANCE(SQUARE(m),SQUARE(n)),1))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(SELF,ROOK),GT(DISTANCE(SQUARE(m),SQUARE(n)),1))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.3829330999869853,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:29.497277+00:00"
+    },
+    {
+      "example_id": "EX007736",
+      "challenge_id": "CH000552",
+      "text_variant_id": "TV001719",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you can only make a single pawn move during the entire game.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),GT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),8)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),1))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),8)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),1))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.407735100015998,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:34.913440+00:00"
+    },
+    {
+      "example_id": "EX007737",
+      "challenge_id": "CH000553",
+      "text_variant_id": "TV001720",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you have bad reflexes. You cannot capture the last piece or pawn your opponent moved.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),DEFINED(PREVIOUS_TURN(T,OPP)),OR(EN_PASSANT(T),EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(DISTANCE(FROM(T),TO(T)),1),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(DISTANCE(FROM(T),TO(T)),2))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(DISTANCE(FROM(T),TO(T)),1),DEFINED(PREVIOUS_TURN(T,OPP)),EQ(DISTANCE(FROM(T),TO(T)),2))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.9601518000708893,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:43:38.879678+00:00"
+    },
+    {
+      "example_id": "EX007738",
+      "challenge_id": "CH000555",
+      "text_variant_id": "TV001722",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you're highly responsive to prayers. Whenever your opponent moves a bishop, you must move your king. You cannot capture their bishops.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 76.86941270006355,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:44:55.756569+00:00"
+    },
+    {
+      "example_id": "EX007739",
+      "challenge_id": "CH000557",
+      "text_variant_id": "TV001724",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you cannot check the enemy king or capture anything for the first fifteen moves.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(LTE(PLAYER_TURN_NUMBER(T),15),OR(CAPTURE(T),CHECK(T))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))),WITHIN(14,AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))),WITHIN(14,AND(EQ(ACTOR(T),SELF),OR(CHECK(T),CAPTURE(T)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.9236829000292346,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:44:59.686848+00:00"
+    },
+    {
+      "example_id": "EX007740",
+      "challenge_id": "CH000575",
+      "text_variant_id": "TV001742",
+      "dataset_id": "DS000015",
+      "text": "Chess, but your opponent keeps spilling glue. You cannot move pieces or pawns adjacent to the piece your opponent just moved.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),LTE(DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP))),1)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PIECE),EXISTS(n,MANS(OPP,PIECE),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PIECE),EXISTS(n,MANS(OPP,PIECE),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.7595799000700936,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:45:03.462484+00:00"
+    },
+    {
+      "example_id": "EX007741",
+      "challenge_id": "CH000579",
+      "text_variant_id": "TV001746",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you're always a little slower than your opponent. Move a shorter distance than their last move, or an equal distance if they moved one square.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(AND(EQ(DISTANCE(FROM(PREVIOUS_TURN(T,OPP)),TO(PREVIOUS_TURN(T,OPP))),1),GT(DISTANCE(FROM(T),TO(T)),1)),AND(GT(DISTANCE(FROM(PREVIOUS_TURN(T,OPP)),TO(PREVIOUS_TURN(T,OPP))),1),GTE(DISTANCE(FROM(T),TO(T)),DISTANCE(FROM(PREVIOUS_TURN(T,OPP)),TO(PREVIOUS_TURN(T,OPP))))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PIECE),GTE(DISTANCE(SQUARE(m),TO(T)),DISTANCE(SQUARE(m),FROM(T)))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(SELF,PIECE),GTE(DISTANCE(SQUARE(m),TO(T)),DISTANCE(SQUARE(m),FROM(T)))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 3.070360300014727,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:45:06.539304+00:00"
+    },
+    {
+      "example_id": "EX007743",
+      "challenge_id": "CH000593",
+      "text_variant_id": "TV001760",
+      "dataset_id": "DS000015",
+      "text": "Chess, but only your king can capture anywhere. Your other pieces can capture only on the board edges, and your pawns cannot capture on the edges.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),H),EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8))),AND(NOT(OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),KING))),NOT(OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),H),EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(TO(T)),5))))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),IN(TYPE(MAN(T)),PIECE),CAPTURE(T),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),GTE(RANK(TO(T)),5))))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 5.882316800067201,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:45:12.430783+00:00"
+    },
+    {
+      "example_id": "EX007744",
+      "challenge_id": "CH000361",
+      "text_variant_id": "TV008771",
+      "dataset_id": "DS000015",
+      "text": "Chess, but it's September 11th. You can only move your towers (rooks) and pawns, and if either of your towers is captured, you lose.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(OR(EQ(TYPE(MAN(T)),ROOK),EQ(TYPE(MAN(T)),PAWN))))),FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NEQ(CAPTURED_TYPE(T),PAWN))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NEQ(CAPTURED_TYPE(T),PAWN))),FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.15293019998353,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:45:16.590323+00:00"
+    },
+    {
+      "example_id": "EX007745",
+      "challenge_id": "CH000582",
+      "text_variant_id": "TV008772",
+      "dataset_id": "DS000015",
+      "text": "Chess, but you're a 100-rated player. You can only capture with the woman, and if she is captured, you lose.",
+      "reference": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(TYPE(MAN(T)),QUEEN))))),FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "raw_generation": "TRANSLATED\nCHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),2),OR(EQ(RANK(TO(T)),7),EQ(RANK(TO(T)),8)))))",
+      "predicted": {
+        "status": "translated",
+        "grammar_version": "1.1.0",
+        "rules": [
+          "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),CAPTURE(T),EQ(TYPE(MAN(T)),ROOK),EQ(RANK(TO(T)),2),OR(EQ(RANK(TO(T)),7),EQ(RANK(TO(T)),8)))))"
+        ],
+        "assumptions": [],
+        "reason": ""
+      },
+      "validation_error": null,
+      "static_valid": true,
+      "executable": true,
+      "execution_error": null,
+      "canonical_match": false,
+      "latency_seconds": 4.086074499995448,
+      "checkpoint_name": "compositional_qwen_epoch_5",
+      "evaluated_at_utc": "2026-12-20T14:45:20.682855+00:00"
+    }
+  ],
+  "metrics": {
+    "examples": 65,
+    "static_valid": 65,
+    "executable": 65,
+    "canonical_match": 1,
+    "latency_seconds": {
+      "mean": 5.208866883083605,
+      "median": 3.9601518000708893,
+      "total": 338.5763474004343
+    }
+  }
+}

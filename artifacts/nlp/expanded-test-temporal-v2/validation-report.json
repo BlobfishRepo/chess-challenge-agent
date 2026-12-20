@@ -1,0 +1,42 @@
+{
+  "schema": "held-out-temporal-revision-validation-v2",
+  "created_at_utc": "2026-12-20T16:25:06.830024+00:00",
+  "source_file_sha256_expected": "38b8d58a64f4e891caeb0187ce88fd71073714ef8a54c2d2a4b74455ff08b9eb",
+  "source_file_sha256_actual": "461b6de9e440eec9facf97bd7f0b34737e39673d2addc4816455897a40c99bc7",
+  "source_file_hash_match": false,
+  "source_row_hashes_match": true,
+  "source_hash_resolution": "row-level grammar hashes authoritative; bundle mismatch retained as provenance warning",
+  "input_count": 36,
+  "accepted_count": 36,
+  "modified_grammar_count": 5,
+  "modified_source_candidate_ids": [
+    "temporal-held-out-004",
+    "temporal-held-out-012",
+    "temporal-held-out-020",
+    "temporal-held-out-030",
+    "temporal-held-out-036"
+  ],
+  "operator_distribution": {
+    "BEFORE": 4,
+    "EACH_BLOCK": 4,
+    "SEQUENCE": 8,
+    "WHEN": 4,
+    "WITHIN": 8,
+    "WITHIN_AFTER": 8
+  },
+  "failures": [],
+  "exposure_gaps": [
+    {
+      "source": "registry:DS000002",
+      "reason": "release resolution failed; indexed resolvable membership without training attribution: expected ')', found 'end of input' at position 317"
+    },
+    {
+      "source": "registry:DS000014",
+      "reason": "release resolution failed; indexed resolvable membership without training attribution: Translated labels require both violating and allowed fixtures"
+    },
+    {
+      "source": "artifacts/nlp/exports/challenge-grammar-v1",
+      "reason": "tracked historical export is unavailable or unreadable in this checkout"
+    }
+  ]
+}

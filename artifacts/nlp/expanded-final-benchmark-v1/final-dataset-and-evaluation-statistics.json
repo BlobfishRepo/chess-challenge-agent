@@ -1,0 +1,665 @@
+{
+  "schema": "expanded-final-benchmark-statistics-v1",
+  "collections": [
+    {
+      "dataset_id": "DS000015",
+      "population": "natural",
+      "examples": 65,
+      "distinct_targets": 65
+    },
+    {
+      "dataset_id": "DS000016",
+      "population": "synthetic_familiar",
+      "examples": 94,
+      "distinct_targets": 94
+    },
+    {
+      "dataset_id": "DS000017",
+      "population": "synthetic_held_out",
+      "examples": 92,
+      "distinct_targets": 92
+    }
+  ],
+  "totals": {
+    "examples": 251,
+    "distinct_targets": 251,
+    "model_predictions": 1004
+  },
+  "input_disposition": {
+    "schema": "expanded-final-validation-v1",
+    "natural_input": 70,
+    "natural_eligible": 65,
+    "synthetic_input": 200,
+    "synthetic_eligible": 186,
+    "synthetic_by_population": {
+      "familiar": 94,
+      "held_out": 92
+    },
+    "exclusions": [
+      {
+        "population": "natural",
+        "id": "CH000309",
+        "reason": "historical_overlap",
+        "audit": {
+          "exact_wording_overlap": [],
+          "exact_target_overlap": [
+            "registry:DS000007:train",
+            "registry:DS000008:train"
+          ],
+          "structural_overlap": [
+            "registry:DS000007:train#training",
+            "registry:DS000008:train#training"
+          ],
+          "training_structural_overlap": [
+            "registry:DS000007:train#training",
+            "registry:DS000008:train#training"
+          ],
+          "challenge_ancestry_overlap": [],
+          "grammar_valid": true,
+          "eligible_exact": false
+        }
+      },
+      {
+        "population": "natural",
+        "id": "CH000390",
+        "reason": "historical_overlap",
+        "audit": {
+          "exact_wording_overlap": [],
+          "exact_target_overlap": [
+            "checkpoint:compositional_qwen_epoch_5:DS000010",
+            "checkpoint:corrective_qwen_epoch_3",
+            "checkpoint:flan_t5_base_epoch_20:DS000010",
+            "checkpoint:original_qwen_epoch_5:DS000010",
+            "registry:DS000010:train"
+          ],
+          "structural_overlap": [
+            "archive:artifacts/nlp/.archive/flan-combined-v1/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v1/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v2/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v3/train.json#training",
+            "archive:artifacts/nlp/.archive/realistic-dataset-v2/test.json",
+            "archive:artifacts/nlp/.archive/realistic-dataset-v2/train.json#training",
+            "archive:artifacts/nlp/.archive/realistic-dataset-v2/validation.json",
+            "checkpoint:compositional_qwen_epoch_5:DS000009#training",
+            "checkpoint:compositional_qwen_epoch_5:DS000010#training",
+            "checkpoint:corrective_qwen_epoch_3#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000009#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000010#training",
+            "checkpoint:original_qwen_epoch_5:DS000009#training",
+            "checkpoint:original_qwen_epoch_5:DS000010#training",
+            "registry:DS000001:train#training",
+            "registry:DS000002:fallback",
+            "registry:DS000004:train#training",
+            "registry:DS000005:train#training",
+            "registry:DS000006:train#training",
+            "registry:DS000007:train#training",
+            "registry:DS000009:train#training",
+            "registry:DS000010:train#training",
+            "registry:DS000010:validation"
+          ],
+          "training_structural_overlap": [
+            "archive:artifacts/nlp/.archive/flan-combined-v1/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v1/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v2/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v3/train.json#training",
+            "archive:artifacts/nlp/.archive/realistic-dataset-v2/test.json",
+            "archive:artifacts/nlp/.archive/realistic-dataset-v2/train.json#training",
+            "archive:artifacts/nlp/.archive/realistic-dataset-v2/validation.json",
+            "checkpoint:compositional_qwen_epoch_5:DS000009#training",
+            "checkpoint:compositional_qwen_epoch_5:DS000010#training",
+            "checkpoint:corrective_qwen_epoch_3#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000009#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000010#training",
+            "checkpoint:original_qwen_epoch_5:DS000009#training",
+            "checkpoint:original_qwen_epoch_5:DS000010#training",
+            "registry:DS000001:train#training",
+            "registry:DS000002:fallback",
+            "registry:DS000004:train#training",
+            "registry:DS000005:train#training",
+            "registry:DS000006:train#training",
+            "registry:DS000007:train#training",
+            "registry:DS000009:train#training",
+            "registry:DS000010:train#training",
+            "registry:DS000010:validation"
+          ],
+          "challenge_ancestry_overlap": [],
+          "grammar_valid": true,
+          "eligible_exact": false
+        }
+      },
+      {
+        "population": "natural",
+        "id": "CH000413",
+        "reason": "historical_overlap",
+        "audit": {
+          "exact_wording_overlap": [],
+          "exact_target_overlap": [
+            "archive:artifacts/nlp/.archive/flan-combined-v1/train.json",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v1/train.json",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v2/train.json",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v3/train.json",
+            "checkpoint:compositional_qwen_epoch_5:DS000009",
+            "checkpoint:flan_t5_base_epoch_20:DS000009",
+            "checkpoint:original_qwen_epoch_5:DS000009",
+            "registry:DS000001:train",
+            "registry:DS000002:fallback",
+            "registry:DS000004:train",
+            "registry:DS000005:train",
+            "registry:DS000006:train",
+            "registry:DS000007:test",
+            "registry:DS000009:train"
+          ],
+          "structural_overlap": [
+            "archive:artifacts/nlp/.archive/flan-combined-v1/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v1/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v2/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v3/train.json#training",
+            "checkpoint:compositional_qwen_epoch_5:DS000009#training",
+            "checkpoint:compositional_qwen_epoch_5:DS000010#training",
+            "checkpoint:corrective_qwen_epoch_3#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000009#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000010#training",
+            "checkpoint:original_qwen_epoch_5:DS000009#training",
+            "checkpoint:original_qwen_epoch_5:DS000010#training",
+            "registry:DS000001:train#training",
+            "registry:DS000002:fallback",
+            "registry:DS000004:train#training",
+            "registry:DS000005:train#training",
+            "registry:DS000006:train#training",
+            "registry:DS000007:test",
+            "registry:DS000007:train#training",
+            "registry:DS000009:train#training",
+            "registry:DS000010:train#training"
+          ],
+          "training_structural_overlap": [
+            "archive:artifacts/nlp/.archive/flan-combined-v1/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v1/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v2/train.json#training",
+            "archive:artifacts/nlp/.archive/flan-viewer-pairs-v3/train.json#training",
+            "checkpoint:compositional_qwen_epoch_5:DS000009#training",
+            "checkpoint:compositional_qwen_epoch_5:DS000010#training",
+            "checkpoint:corrective_qwen_epoch_3#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000009#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000010#training",
+            "checkpoint:original_qwen_epoch_5:DS000009#training",
+            "checkpoint:original_qwen_epoch_5:DS000010#training",
+            "registry:DS000001:train#training",
+            "registry:DS000002:fallback",
+            "registry:DS000004:train#training",
+            "registry:DS000005:train#training",
+            "registry:DS000006:train#training",
+            "registry:DS000007:test",
+            "registry:DS000007:train#training",
+            "registry:DS000009:train#training",
+            "registry:DS000010:train#training"
+          ],
+          "challenge_ancestry_overlap": [],
+          "grammar_valid": true,
+          "eligible_exact": false
+        }
+      },
+      {
+        "population": "natural",
+        "id": "CH000468",
+        "reason": "historical_overlap",
+        "audit": {
+          "exact_wording_overlap": [],
+          "exact_target_overlap": [
+            "checkpoint:compositional_qwen_epoch_5:DS000010",
+            "checkpoint:corrective_qwen_epoch_3",
+            "checkpoint:flan_t5_base_epoch_20:DS000010",
+            "checkpoint:original_qwen_epoch_5:DS000010",
+            "registry:DS000010:train"
+          ],
+          "structural_overlap": [
+            "checkpoint:compositional_qwen_epoch_5:DS000010#training",
+            "checkpoint:corrective_qwen_epoch_3#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000010#training",
+            "checkpoint:original_qwen_epoch_5:DS000010#training",
+            "registry:DS000010:train#training",
+            "registry:DS000010:validation"
+          ],
+          "training_structural_overlap": [
+            "checkpoint:compositional_qwen_epoch_5:DS000010#training",
+            "checkpoint:corrective_qwen_epoch_3#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000010#training",
+            "checkpoint:original_qwen_epoch_5:DS000010#training",
+            "registry:DS000010:train#training",
+            "registry:DS000010:validation"
+          ],
+          "challenge_ancestry_overlap": [],
+          "grammar_valid": true,
+          "eligible_exact": false
+        }
+      },
+      {
+        "population": "natural",
+        "id": "CH000516",
+        "reason": "historical_overlap",
+        "audit": {
+          "exact_wording_overlap": [],
+          "exact_target_overlap": [
+            "checkpoint:compositional_qwen_epoch_5:DS000010",
+            "checkpoint:corrective_qwen_epoch_3",
+            "checkpoint:flan_t5_base_epoch_20:DS000010",
+            "checkpoint:original_qwen_epoch_5:DS000010",
+            "registry:DS000010:train"
+          ],
+          "structural_overlap": [
+            "checkpoint:compositional_qwen_epoch_5:DS000010#training",
+            "checkpoint:corrective_qwen_epoch_3#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000010#training",
+            "checkpoint:original_qwen_epoch_5:DS000010#training",
+            "registry:DS000010:train#training"
+          ],
+          "training_structural_overlap": [
+            "checkpoint:compositional_qwen_epoch_5:DS000010#training",
+            "checkpoint:corrective_qwen_epoch_3#training",
+            "checkpoint:flan_t5_base_epoch_20:DS000010#training",
+            "checkpoint:original_qwen_epoch_5:DS000010#training",
+            "registry:DS000010:train#training"
+          ],
+          "challenge_ancestry_overlap": [],
+          "grammar_valid": true,
+          "eligible_exact": false
+        }
+      },
+      {
+        "population": "familiar",
+        "id": "test-familiar-016",
+        "reason": "review_exclusion",
+        "flags": [
+          "infeasible_standard_start"
+        ],
+        "note": "Both starting rooks have adjacent friendly pawns; no legal first own move can remove all such adjacencies, even after a single opponent opening move."
+      },
+      {
+        "population": "familiar",
+        "id": "test-familiar-033",
+        "reason": "review_exclusion",
+        "flags": [
+          "infeasible_standard_start"
+        ],
+        "note": "The first opponent move cannot bring every opposing knight within one square of every friendly bishop in the starting position."
+      },
+      {
+        "population": "familiar",
+        "id": "test-familiar-039",
+        "reason": "review_exclusion",
+        "flags": [
+          "infeasible_standard_start"
+        ],
+        "note": "At the first own move at least one friendly knight is necessarily far from the opposing queen; the queen remains on the board."
+      },
+      {
+        "population": "familiar",
+        "id": "test-familiar-041",
+        "reason": "review_exclusion",
+        "flags": [
+          "infeasible_standard_start"
+        ],
+        "note": "Friendly bishops start on the same files as enemy c- and f-pawns; a single opening move cannot resolve both alignments before the first opponent move."
+      },
+      {
+        "population": "familiar",
+        "id": "test-familiar-048",
+        "reason": "review_exclusion",
+        "flags": [
+          "infeasible_standard_start"
+        ],
+        "note": "On the first own move, friendly pawns are still too far from enemy knights to satisfy all pairwise distances."
+      },
+      {
+        "population": "familiar",
+        "id": "test-familiar-058",
+        "reason": "review_exclusion",
+        "flags": [
+          "infeasible_standard_start"
+        ],
+        "note": "The queen starts on the d-file opposite an enemy pawn and cannot move on the first own turn; the enemy pawn cannot leave that file on an opening move."
+      },
+      {
+        "population": "held_out",
+        "id": "test-held_out-011",
+        "reason": "review_exclusion",
+        "flags": [
+          "vacuous_standard_rules"
+        ],
+        "note": "A standard castle never starts on rank six."
+      },
+      {
+        "population": "held_out",
+        "id": "test-held_out-014",
+        "reason": "review_exclusion",
+        "flags": [
+          "vacuous_standard_rules"
+        ],
+        "note": "The king never ends standard castling on the f-file."
+      },
+      {
+        "population": "held_out",
+        "id": "test-held_out-018",
+        "reason": "review_exclusion",
+        "flags": [
+          "impossible_standard_rules"
+        ],
+        "note": "En passant begins from rank five for White or rank four for Black, not rank three."
+      },
+      {
+        "population": "held_out",
+        "id": "test-held_out-039",
+        "reason": "review_exclusion",
+        "flags": [
+          "redundant_victory_requirement"
+        ],
+        "note": "An opposing checkmate already means SELF cannot win, regardless of whether it starts on rank four."
+      },
+      {
+        "population": "held_out",
+        "id": "test-held_out-042",
+        "reason": "review_exclusion",
+        "flags": [
+          "impossible_standard_rules"
+        ],
+        "note": "The king cannot castle to rank five."
+      },
+      {
+        "population": "held_out",
+        "id": "test-held_out-043",
+        "reason": "review_exclusion",
+        "flags": [
+          "vacuous_standard_rules"
+        ],
+        "note": "The king never lands on the b-file while castling in standard chess."
+      },
+      {
+        "population": "held_out",
+        "id": "test-held_out-088",
+        "reason": "review_exclusion",
+        "flags": [
+          "infeasible_standard_start"
+        ],
+        "note": "The first opponent move cannot bring at least one opposing bishop within two king steps of each friendly rook; both sides still have their bishops and rooks."
+      },
+      {
+        "population": "held_out",
+        "id": "test-held_out-099",
+        "reason": "review_exclusion",
+        "flags": [
+          "infeasible_standard_start"
+        ],
+        "note": "The first opposing move cannot bring an opposing knight within two king steps of each friendly rook; both sides still have their knights and rooks."
+      }
+    ]
+  },
+  "comparative_evaluation": [
+    {
+      "dataset_id": "DS000015",
+      "population": "natural",
+      "model": "compositional_qwen_epoch_5",
+      "examples": 65,
+      "static_valid": 65,
+      "executable": 65,
+      "canonical_match": 1,
+      "latency_seconds": {
+        "mean": 5.208866883083605,
+        "median": 3.9601518000708893,
+        "total": 338.5763474004343
+      },
+      "static_valid_rate": 1.0,
+      "executable_rate": 1.0,
+      "canonical_match_rate": 0.015384615384615385
+    },
+    {
+      "dataset_id": "DS000015",
+      "population": "natural",
+      "model": "corrective_qwen_epoch_3",
+      "examples": 65,
+      "static_valid": 62,
+      "executable": 62,
+      "canonical_match": 1,
+      "latency_seconds": {
+        "mean": 5.823917286160689,
+        "median": 3.5572103000013158,
+        "total": 378.55462360044476
+      },
+      "static_valid_rate": 0.9538461538461539,
+      "executable_rate": 0.9538461538461539,
+      "canonical_match_rate": 0.015384615384615385
+    },
+    {
+      "dataset_id": "DS000015",
+      "population": "natural",
+      "model": "flan_t5_base_epoch_20",
+      "examples": 65,
+      "static_valid": 63,
+      "executable": 62,
+      "canonical_match": 0,
+      "latency_seconds": {
+        "mean": 2.3793066923058808,
+        "median": 2.0521996000315994,
+        "total": 154.65493499988224
+      },
+      "static_valid_rate": 0.9692307692307692,
+      "executable_rate": 0.9538461538461539,
+      "canonical_match_rate": 0.0
+    },
+    {
+      "dataset_id": "DS000015",
+      "population": "natural",
+      "model": "original_qwen_epoch_5",
+      "examples": 65,
+      "static_valid": 64,
+      "executable": 61,
+      "canonical_match": 1,
+      "latency_seconds": {
+        "mean": 5.551673495384435,
+        "median": 4.27338290004991,
+        "total": 360.85877719998825
+      },
+      "static_valid_rate": 0.9846153846153847,
+      "executable_rate": 0.9384615384615385,
+      "canonical_match_rate": 0.015384615384615385
+    },
+    {
+      "dataset_id": "DS000016",
+      "population": "synthetic_familiar",
+      "model": "compositional_qwen_epoch_5",
+      "examples": 94,
+      "static_valid": 94,
+      "executable": 94,
+      "canonical_match": 55,
+      "latency_seconds": {
+        "mean": 4.7189792074434,
+        "median": 4.418036749993917,
+        "total": 443.58404549967963
+      },
+      "static_valid_rate": 1.0,
+      "executable_rate": 1.0,
+      "canonical_match_rate": 0.5851063829787234
+    },
+    {
+      "dataset_id": "DS000016",
+      "population": "synthetic_familiar",
+      "model": "corrective_qwen_epoch_3",
+      "examples": 94,
+      "static_valid": 92,
+      "executable": 92,
+      "canonical_match": 51,
+      "latency_seconds": {
+        "mean": 5.4270605436214145,
+        "median": 4.59120200003963,
+        "total": 510.143691100413
+      },
+      "static_valid_rate": 0.9787234042553191,
+      "executable_rate": 0.9787234042553191,
+      "canonical_match_rate": 0.5425531914893617
+    },
+    {
+      "dataset_id": "DS000016",
+      "population": "synthetic_familiar",
+      "model": "flan_t5_base_epoch_20",
+      "examples": 94,
+      "static_valid": 94,
+      "executable": 94,
+      "canonical_match": 0,
+      "latency_seconds": {
+        "mean": 1.752160808512386,
+        "median": 1.6295759500353597,
+        "total": 164.7031160001643
+      },
+      "static_valid_rate": 1.0,
+      "executable_rate": 1.0,
+      "canonical_match_rate": 0.0
+    },
+    {
+      "dataset_id": "DS000016",
+      "population": "synthetic_familiar",
+      "model": "original_qwen_epoch_5",
+      "examples": 94,
+      "static_valid": 93,
+      "executable": 93,
+      "canonical_match": 0,
+      "latency_seconds": {
+        "mean": 5.48579669468838,
+        "median": 4.458518699975684,
+        "total": 515.6648893007077
+      },
+      "static_valid_rate": 0.9893617021276596,
+      "executable_rate": 0.9893617021276596,
+      "canonical_match_rate": 0.0
+    },
+    {
+      "dataset_id": "DS000017",
+      "population": "synthetic_held_out",
+      "model": "compositional_qwen_epoch_5",
+      "examples": 92,
+      "static_valid": 92,
+      "executable": 92,
+      "canonical_match": 71,
+      "latency_seconds": {
+        "mean": 4.738459710874493,
+        "median": 4.223995800013654,
+        "total": 435.9382934004534
+      },
+      "static_valid_rate": 1.0,
+      "executable_rate": 1.0,
+      "canonical_match_rate": 0.7717391304347826
+    },
+    {
+      "dataset_id": "DS000017",
+      "population": "synthetic_held_out",
+      "model": "corrective_qwen_epoch_3",
+      "examples": 92,
+      "static_valid": 92,
+      "executable": 92,
+      "canonical_match": 59,
+      "latency_seconds": {
+        "mean": 4.669481683699616,
+        "median": 3.825585449987557,
+        "total": 429.5923149003647
+      },
+      "static_valid_rate": 1.0,
+      "executable_rate": 1.0,
+      "canonical_match_rate": 0.6413043478260869
+    },
+    {
+      "dataset_id": "DS000017",
+      "population": "synthetic_held_out",
+      "model": "flan_t5_base_epoch_20",
+      "examples": 92,
+      "static_valid": 91,
+      "executable": 90,
+      "canonical_match": 0,
+      "latency_seconds": {
+        "mean": 1.6907221739086749,
+        "median": 1.3433269999804907,
+        "total": 155.54643999959808
+      },
+      "static_valid_rate": 0.9891304347826086,
+      "executable_rate": 0.9782608695652174,
+      "canonical_match_rate": 0.0
+    },
+    {
+      "dataset_id": "DS000017",
+      "population": "synthetic_held_out",
+      "model": "original_qwen_epoch_5",
+      "examples": 92,
+      "static_valid": 91,
+      "executable": 90,
+      "canonical_match": 0,
+      "latency_seconds": {
+        "mean": 5.413195798920123,
+        "median": 3.6285186499590054,
+        "total": 498.01401350065134
+      },
+      "static_valid_rate": 0.9891304347826086,
+      "executable_rate": 0.9782608695652174,
+      "canonical_match_rate": 0.0
+    },
+    {
+      "dataset_id": "ALL",
+      "population": "pooled",
+      "model": "compositional_qwen_epoch_5",
+      "examples": 251,
+      "static_valid": 251,
+      "executable": 251,
+      "canonical_match": 127,
+      "static_valid_rate": 1.0,
+      "executable_rate": 1.0,
+      "canonical_match_rate": 0.5059760956175299,
+      "latency_seconds": {
+        "total": 1218.0986863005674,
+        "mean": 4.8529828139464835
+      }
+    },
+    {
+      "dataset_id": "ALL",
+      "population": "pooled",
+      "model": "corrective_qwen_epoch_3",
+      "examples": 251,
+      "static_valid": 246,
+      "executable": 246,
+      "canonical_match": 111,
+      "static_valid_rate": 0.9800796812749004,
+      "executable_rate": 0.9800796812749004,
+      "canonical_match_rate": 0.44223107569721115,
+      "latency_seconds": {
+        "total": 1318.2906296012225,
+        "mean": 5.252153902793715
+      }
+    },
+    {
+      "dataset_id": "ALL",
+      "population": "pooled",
+      "model": "flan_t5_base_epoch_20",
+      "examples": 251,
+      "static_valid": 248,
+      "executable": 246,
+      "canonical_match": 0,
+      "static_valid_rate": 0.9880478087649402,
+      "executable_rate": 0.9800796812749004,
+      "canonical_match_rate": 0.0,
+      "latency_seconds": {
+        "total": 474.9044909996446,
+        "mean": 1.8920497649388233
+      }
+    },
+    {
+      "dataset_id": "ALL",
+      "population": "pooled",
+      "model": "original_qwen_epoch_5",
+      "examples": 251,
+      "static_valid": 248,
+      "executable": 244,
+      "canonical_match": 1,
+      "static_valid_rate": 0.9880478087649402,
+      "executable_rate": 0.9721115537848606,
+      "canonical_match_rate": 0.00398406374501992,
+      "latency_seconds": {
+        "total": 1374.5376800013473,
+        "mean": 5.476245737057161
+      }
+    }
+  ]
+}

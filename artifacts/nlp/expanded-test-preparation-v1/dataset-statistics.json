@@ -1,0 +1,123 @@
+{
+  "schema": "final-report-nlp-dataset-statistics-v1",
+  "datasets": [
+    {
+      "dataset_id": "DS000008",
+      "name": "Core",
+      "distinct_grammar_targets": 70,
+      "nl_examples": 70,
+      "splits": {
+        "test": {
+          "examples": 10,
+          "distinct_grammar_targets": 10
+        },
+        "train": {
+          "examples": 50,
+          "distinct_grammar_targets": 50
+        },
+        "validation": {
+          "examples": 10,
+          "distinct_grammar_targets": 10
+        }
+      },
+      "training_and_evaluation_use": "Chess-agent Core 50/10/10 preserved; NLP projection used 50 train + 10 validation as a 60-example semantic/model-comparison population; historical 10 used only for prior final evaluation."
+    },
+    {
+      "dataset_id": "DS000009",
+      "name": "Generic Core",
+      "distinct_grammar_targets": 310,
+      "nl_examples": 666,
+      "splits": {
+        "train": {
+          "examples": 599,
+          "distinct_grammar_targets": 291
+        },
+        "validation": {
+          "examples": 67,
+          "distinct_grammar_targets": 19
+        }
+      },
+      "training_and_evaluation_use": "Generic Core training for all original FLAN/Qwen runs and compositional warm start; validation used throughout model comparison and corrective selection."
+    },
+    {
+      "dataset_id": "DS000010",
+      "name": "Expanded Synthesis",
+      "distinct_grammar_targets": 454,
+      "nl_examples": 1144,
+      "splits": {
+        "train": {
+          "examples": 1030,
+          "distinct_grammar_targets": 416
+        },
+        "validation": {
+          "examples": 114,
+          "distinct_grammar_targets": 38
+        }
+      },
+      "training_and_evaluation_use": "Expanded Synthesis training for all original FLAN/Qwen runs and compositional warm start; validation used throughout model comparison and corrective selection."
+    },
+    {
+      "dataset_id": "DS000011",
+      "name": "Compositional Synthesis",
+      "distinct_grammar_targets": 1747,
+      "nl_examples": 5241,
+      "splits": {
+        "train": {
+          "examples": 4464,
+          "distinct_grammar_targets": 1488
+        },
+        "validation": {
+          "examples": 777,
+          "distinct_grammar_targets": 259
+        }
+      },
+      "training_and_evaluation_use": "Added for compositional Qwen training; validation split projected exactly into familiar DS000012 and held-out DS000013 and used in corrective selection."
+    },
+    {
+      "dataset_id": "DS000014",
+      "name": "Targeted Refinement",
+      "distinct_grammar_targets": 77,
+      "nl_examples": 231,
+      "splits": {
+        "train": {
+          "examples": 231,
+          "distinct_grammar_targets": 77
+        }
+      },
+      "training_and_evaluation_use": "Targeted corrective additions; corrective Qwen warm-started from compositional epoch 5."
+    }
+  ],
+  "model_comparison_validation": {
+    "core_semantic": 60,
+    "generic": 67,
+    "expanded": 114,
+    "compositional_total": 777,
+    "familiar_projection": 393,
+    "held_out_projection": 384,
+    "pooled_checkpoint_selection": 958
+  },
+  "corrective_replay": {
+    "unique_plan_rows": 1131,
+    "composition": {
+      "expansion": {
+        "unique_examples": 180,
+        "distinct_targets": 60,
+        "plan_rows": 180
+      },
+      "replay": {
+        "unique_examples": 900,
+        "distinct_targets": 900,
+        "plan_rows": 900
+      },
+      "timing": {
+        "unique_examples": 51,
+        "distinct_targets": 17,
+        "plan_rows": 51
+      }
+    },
+    "weighted_training_draws_per_epoch": 1311,
+    "epochs": 3,
+    "optimizer_example_presentations": 3933,
+    "note": "The 231 new DS000014 examples comprise 180 expansion and 51 timing rows. Training weights repeat the 180 expansion rows once per epoch, producing 1,311 draws from 1,131 unique plan rows; three epochs produce 3,933 presentations."
+  }
+}

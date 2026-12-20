@@ -1,0 +1,1327 @@
+[
+  {
+    "challenge_id": "CH000166",
+    "original_text": "Chess, but your pawns and pieces can't cross the halfway line.",
+    "evaluation_text": "Chess, but your pawns and pieces can't cross the halfway line.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),GT(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),LT(RANK(TO(T)),5))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Personal half: White ranks 1–4, Black ranks 5–8. Verify TURN_NUMBER is one-based and parity identifies White/Black. Supersedes legacy unsupported judgment only if confirmed.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000169",
+    "original_text": "White pieces cannot be taken on white squares, and black pieces cannot be taken on black squares. Not pawns.",
+    "evaluation_text": "White pieces cannot be taken on white squares, and black pieces cannot be taken on black squares. Not pawns.",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),PAWN)),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(COLOR(TO(T)),DARK)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(COLOR(TO(T)),LIGHT))))))",
+    "review_decision": "accepted_with_simplification",
+    "review_note": "",
+    "prior_review_note": "Both sides; victim color is opposite the mover. a1 is dark, a8 light. Verify one-based ply parity; no en passant because non-pawns only.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000212",
+    "original_text": "Chess, but it's Father's Day. Your pieces and pawns can only capture enemy pieces and pawns 3 squares near your king, like a child trying to impress his father.",
+    "evaluation_text": "Chess, but it's Father's Day. Your pieces and pawns can only capture enemy pieces and pawns 3 squares near your king, like a child trying to impress his father.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EXISTS(m,MANS(SELF,KING),OR(AND(NOT(EN_PASSANT(T)),GT(DISTANCE(TO(T),SQUARE(m)),3)),AND(EN_PASSANT(T),DEFINED(PREVIOUS_TURN(T,OPP)),GT(DISTANCE(TO(PREVIOUS_TURN(T,OPP)),SQUARE(m)),3))))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Capture target within three squares of own king. For en passant use actual captured pawn square (previous opposing destination). A king capture is always within one square of pre-move king. Prior unsupported; review.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000216",
+    "original_text": "Chess, but every piece or pawn that is on a prime number rank cannot die.",
+    "evaluation_text": "Chess, but every piece or pawn that is on a prime number rank cannot die.",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EN_PASSANT(T),EQ(MOD(TURN_NUMBER(T),2),1)),AND(NOT(EN_PASSANT(T)),OR(EQ(RANK(TO(T)),2),EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),5),EQ(RANK(TO(T)),7)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Both sides; source explicitly names ranks 2,3,5,7. White en passant kills a pawn on rank 5; Black en passant kills a pawn on rank 4. Verify one-based ply parity.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000300",
+    "original_text": "Chess, but you've got a cold. Every second move, you sneeze and must move a piece, not pawn, at least three squares.",
+    "evaluation_text": "Chess, but you've got a cold. Every second move, you sneeze and must move a piece, not pawn, at least three squares.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),2),0),OR(EQ(TYPE(MAN(T)),PAWN),LT(DISTANCE(FROM(T),TO(T)),3))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Every second own move; at least three squares by Chebyshev distance; non-pawn mover.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000302",
+    "original_text": "Your opponent's king is very much in love with their queen. Their queen must never leave their kingside.",
+    "evaluation_text": "Your opponent's king is very much in love with their queen. Their queen must never leave their kingside.",
+    "grammar": "CHALLENGE(FORBID(EXISTS(m,MANS(OPP,QUEEN),EXISTS(n,MANS(OPP,KING),GT(DISTANCE(SQUARE(m),SQUARE(n)),1)))))",
+    "review_decision": "revised",
+    "review_note": "User interprets kingside as staying adjacent to opposing king; any surviving opposing queen must stay within one square of their king after either player moves.",
+    "prior_review_note": "Interpreted as opponent queen moves only to kingside files E–H, not a board-wide invariant: queen starts on d-file. Confirm source before admission.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000304",
+    "original_text": "Chess, but reverse capture logic applies. Your pawns can only capture pieces, and your pieces can only capture pawns.",
+    "evaluation_text": "Chess, but reverse capture logic applies. Your pawns can only capture pieces, and your pieces can only capture pawns.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),EQ(CAPTURED_TYPE(T),PAWN)),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),NOT(EQ(CAPTURED_TYPE(T),PAWN))))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Pawn-vs-piece capture reversal. CH000319 and CH000588 express the same requirement; omit them.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000308",
+    "original_text": "Chess, but you're Genghis Khan. You can only capture with a horsey (knight), and you must promote your pawns to horseys.",
+    "evaluation_text": "Chess, but you're Genghis Khan. You can only capture with a horsey (knight), and you must promote your pawns to horseys.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(TYPE(MAN(T)),KNIGHT))))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)),NOT(EXISTS(m,MANS(SELF,KNIGHT),EQ(SQUARE(m),TO(T))))))))",
+    "review_decision": "accepted",
+    "review_note": "No required promotion; knight-only promotions and captures.",
+    "prior_review_note": "Knight-only captures; any pawn promotion must be to a knight. Confirm whether at least one promotion is additionally required, and TYPE(MAN(T)) is pre-promotion mover type.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000310",
+    "original_text": "All captures by your pieces and pawns must be to the left.",
+    "evaluation_text": "All captures by your pieces and pawns must be to the left.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),GTE(DELTA_FILE(T),0)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Left relative to the moving player.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000312",
+    "original_text": "Chess, but the enemy king has COVID. You must remain at least six squares away from him at all times.",
+    "evaluation_text": "Chess, but the enemy king has COVID. You must remain at least six squares away from him at all times.",
+    "grammar": "CHALLENGE(FORBID(EXISTS(m,MANS(SELF,KING),EXISTS(n,MANS(OPP,KING),LT(DISTANCE(SQUARE(m),SQUARE(n)),6)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Interpret “you” as your king, not every friendly chessman, and six squares as Chebyshev distance. Confirm source before admission.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000338",
+    "original_text": "You can only check the opponent's king as many times as they check yours.",
+    "evaluation_text": "You can only check the opponent's king as many times as they check yours.",
+    "grammar": "CHALLENGE(FORBID(GT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CHECK(T))),COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),CHECK(T))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Running cap: your check count must never exceed the opponent’s. Verify COUNT_EVENTS includes the evaluated move and that source means a running limit, not just equality at victory.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000361",
+    "original_text": "Chess, but it's September 11th. You can only move your towers (rooks) and pawns, and if you lose either of your towers, the video ends.",
+    "evaluation_text": "Chess, but it's September 11th. You can only move your towers (rooks) and pawns, and if either of your towers is captured, you lose.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(OR(EQ(TYPE(MAN(T)),ROOK),EQ(TYPE(MAN(T)),PAWN))))),FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+    "review_decision": "revise_wording",
+    "review_note": "Create reviewed wording variant, retain original source wording/provenance; rerun exposure check.",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000375",
+    "original_text": "Chess, but you must impress your Asian parents. All your achievements—captures, checks, and checkmate—must happen on the A-file.",
+    "evaluation_text": "Chess, but you must impress your Asian parents. All your achievements—captures, checks, and checkmate—must happen on the A-file.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(OR(CAPTURE(T),CHECK(T)),NEQ(FILE(TO(T)),A)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Achievements refer to destination file of the move; checkmate implies giving check.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000384",
+    "original_text": "Chess, but the enemy king is hungry. Your opponent's king must consume three of your pieces before you can checkmate.",
+    "evaluation_text": "Chess, but the enemy king is hungry. Your opponent's king must consume three of your pieces before you can checkmate.",
+    "grammar": "CHALLENGE(AT_END(GTE(COUNT_EVENTS(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING),CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),PAWN)))),3)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Opponent king captures at least three non-pawns. Counts at victory; all such opponent events precede SELF’s checkmate. Source says pieces, not pawns.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000404",
+    "original_text": "Chess, but all checks must be captures, and all captures must be checks.",
+    "evaluation_text": "Chess, but all checks must be captures, and all captures must be checks.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(CAPTURE(T),NOT(CHECK(T))),AND(CHECK(T),NOT(CAPTURE(T)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Both implications, applied to challenged player by default.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000408",
+    "original_text": "Chess, but your king is horny. He must capture the opponent’s queen himself before the game ends.",
+    "evaluation_text": "Chess, but your king is horny. He must capture the opponent’s queen himself before the game ends.",
+    "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v1/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v1/preview.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v2/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v2/preview.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v3/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v3/preview.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v4/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v4/preview.json",
+        "archive:artifacts/synthesis/compositional/final-v1/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/final-v1/preview.json",
+        "archive:artifacts/synthesis/compositional/final-v1/selected-targets.json",
+        "archive:artifacts/synthesis/compositional/final-v2/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/final-v2/selected-targets.json",
+        "checkpoint:compositional_qwen_epoch_5:DS000011#training",
+        "registry:DS000011:train#training",
+        "registry:DS000011:validation",
+        "registry:DS000012"
+      ],
+      "training_structural_overlap": [
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v1/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v1/preview.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v2/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v2/preview.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v3/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v3/preview.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v4/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/.archive/compositional-refinement-v4/preview.json",
+        "archive:artifacts/synthesis/compositional/final-v1/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/final-v1/preview.json",
+        "archive:artifacts/synthesis/compositional/final-v1/selected-targets.json",
+        "archive:artifacts/synthesis/compositional/final-v2/candidate-inventory.json",
+        "archive:artifacts/synthesis/compositional/final-v2/selected-targets.json",
+        "checkpoint:compositional_qwen_epoch_5:DS000011#training",
+        "registry:DS000011:train#training",
+        "registry:DS000011:validation",
+        "registry:DS000012"
+      ],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000415",
+    "original_text": "Chess, but it’s Rush E. You may only play moves to and from the e-file.",
+    "evaluation_text": "Chess, but it’s Rush E. You may only play moves to and from the e-file.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(NEQ(FILE(FROM(T)),E),NEQ(FILE(TO(T)),E)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Both source and destination must be on e-file; source explicitly says both.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000418",
+    "original_text": "Chess, but you live in an absolute theocracy. Your bishops live; enemy bishops die.",
+    "evaluation_text": "Chess, but you live in an absolute theocracy. Your bishops live; enemy bishops die.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))),AT_END(EQ(COUNT_MANS(OPP,BISHOP),0)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "No friendly bishop dies; no enemy bishop remains at victory.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000419",
+    "original_text": "Chess, but only pawns can capture.",
+    "evaluation_text": "Chess, but only pawns can capture.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(TYPE(MAN(T)),PAWN))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000423",
+    "original_text": "Chess, but you are sexist. Your king must get more captures than your queen, and your queen must capture at least once.",
+    "evaluation_text": "Chess, but you are sexist. Your king must get more captures than your queen, and your queen must capture at least once.",
+    "grammar": "CHALLENGE(AT_END(GT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),CAPTURE(T)))),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T)))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),CAPTURE(T)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "King capture count strictly exceeds queen capture count; queen makes at least one capture. Verify COUNT_EVENTS includes terminal move.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000425",
+    "original_text": "Chess, but you’re a Star Wars fan. Open with c3, then play R2d2 and Bb8 in either order.",
+    "evaluation_text": "Chess, but you’re a Star Wars fan. Open with c3, then play R2d2 and Bb8 in either order.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(PLAYER_TURN_NUMBER(T),1),OR(NEQ(FROM(T),c2),NEQ(TO(T),c3))))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),ROOK),EQ(RANK(FROM(T)),2),EQ(TO(T),d2)))),ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),BISHOP),EQ(TO(T),b8)))))",
+    "review_decision": "accepted",
+    "review_note": "One-sided White-specific challenge intentionally allowed. First move restriction plus two independent ACHIEVE rules permits either order.",
+    "prior_review_note": "Conventional algebraic notation: c3 opening, rook from rank 2 to d2, bishop to b8. White-specific opening; other two moves in either order. Verify intended color policy.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000426",
+    "original_text": "Chess, but every move, the amount of material points you are allowed to capture increases by one.",
+    "evaluation_text": "Chess, but every move, the amount of material points you are allowed to capture increases by one.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(AND(OR(EQ(CAPTURED_TYPE(T),KNIGHT),EQ(CAPTURED_TYPE(T),BISHOP)),LT(PLAYER_TURN_NUMBER(T),3)),AND(EQ(CAPTURED_TYPE(T),ROOK),LT(PLAYER_TURN_NUMBER(T),5)),AND(EQ(CAPTURED_TYPE(T),QUEEN),LT(PLAYER_TURN_NUMBER(T),9)))))))",
+    "review_decision": "accepted",
+    "review_note": "User confirmed per-move capture value cap, not cumulative budget.",
+    "prior_review_note": "Assume capture value cap equals own move number (pawn 1, knight/bishop 3, rook 5, queen 9); no cumulative spending. Confirm source interpretation.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000427",
+    "original_text": "Chess, but you are Thanos. Exactly half the board population must be gone by the end of the game. Perfectly balanced, as all things should be.",
+    "evaluation_text": "Chess, but you are Thanos. Exactly half the board population must be gone by the end of the game. Perfectly balanced, as all things should be.",
+    "grammar": "CHALLENGE(AT_END(EQ(ADD(COUNT_MANS(SELF,ALL),COUNT_MANS(OPP,ALL)),16)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "16 surviving chessmen in total, irrespective of side; promotions still count as one chessman.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000429",
+    "original_text": "Chess, but it’s National Wildlife Day. Knights and bishops must not die.",
+    "evaluation_text": "Chess, but it’s National Wildlife Day. Knights and bishops must not die.",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(EQ(CAPTURED_TYPE(T),KNIGHT),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Both players; no knight or bishop captured.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000431",
+    "original_text": "Chess, but the game must last at least 52 moves.",
+    "evaluation_text": "Chess, but the game must last at least 52 moves.",
+    "grammar": "CHALLENGE(AT_END(GTE(PLAYER_TURN_NUMBER(T),52)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "52 full moves / at least 52 moves by SELF. Preserve cleaned wording “at least,” although rough transcript says exactly. Verify terminal move indexing.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000433",
+    "original_text": "Chess, but it’s September 11th. Take out your opponent’s rooks with your bishops.",
+    "evaluation_text": "Chess, but it’s September 11th. Take out your opponent’s rooks with your bishops.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)),NOT(EQ(TYPE(MAN(T)),BISHOP))))),AT_END(EQ(COUNT_MANS(OPP,ROOK),0)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Every enemy rook capture uses a bishop; all opposing rooks gone at victory.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000440",
+    "original_text": "Chess, but you’re a turtle. All your moves must be one or two squares long.",
+    "evaluation_text": "Chess, but you’re a turtle. All your moves must be one or two squares long.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),GT(DISTANCE(FROM(T),TO(T)),2))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [
+        "checkpoint:compositional_qwen_epoch_5:DS000009#training",
+        "checkpoint:flan_t5_base_epoch_20:DS000009#training",
+        "checkpoint:original_qwen_epoch_5:DS000009#training",
+        "registry:DS000007:train#training",
+        "registry:DS000009:train#training"
+      ],
+      "training_structural_overlap": [
+        "checkpoint:compositional_qwen_epoch_5:DS000009#training",
+        "checkpoint:flan_t5_base_epoch_20:DS000009#training",
+        "checkpoint:original_qwen_epoch_5:DS000009#training",
+        "registry:DS000007:train#training",
+        "registry:DS000009:train#training"
+      ],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000444",
+    "original_text": "Chess, but you must unlock captures of enemy piece types in alphabetical order, not pawns. Once a type is unlocked, you may keep capturing it even after unlocking later types.",
+    "evaluation_text": "Chess, but you must unlock captures of enemy piece types in alphabetical order, not pawns. Once a type is unlocked, you may keep capturing it even after unlocking later types.",
+    "grammar": "CHALLENGE(BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))),BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))),BEFORE(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Alphabetical order of capturable non-pawns: bishop, knight, queen, rook; pawn captures unrestricted. Earlier types can be captured again. Confirm cleaned “unlock” meaning (rough source implies a different monotone ordering).",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000450",
+    "original_text": "Chess, but your king hired cowards. You may only move pieces and pawns within the 5×5 square centered on your king.",
+    "evaluation_text": "Chess, but your king hired cowards. You may only move pieces and pawns within the 5×5 square centered on your king.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),KING)),EXISTS(m,MANS(SELF,KING),OR(GT(DISTANCE(FROM(T),SQUARE(m)),2),GT(DISTANCE(TO(T),SQUARE(m)),2)))))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),GT(DISTANCE(FROM(T),TO(T)),2)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Both endpoints within Chebyshev 2 of pre-move king; king movements naturally fit. Confirm “within” means endpoints, not merely destination.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000452",
+    "original_text": "Chess, but all your remaining pieces and pawns must be on the queenside together at some point during the game.",
+    "evaluation_text": "Chess, but all your remaining pieces and pawns must be on the queenside together at some point during the game.",
+    "grammar": "CHALLENGE(ACHIEVE(FORALL(m,MANS(SELF,ALL),OR(EQ(FILE(SQUARE(m)),A),EQ(FILE(SQUARE(m)),B),EQ(FILE(SQUARE(m)),C),EQ(FILE(SQUARE(m)),D)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "All surviving friendly chessmen, including king and pawns, on files A–D simultaneously after any ply.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000461",
+    "original_text": "Chess, but you’re doing a desperate siege. You must capture the two enemy rooks, and only the two rooks.",
+    "evaluation_text": "Chess, but you’re doing a desperate siege. You must capture the two enemy rooks, and only the two rooks.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),ROOK))))),AT_END(EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))),2)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Exactly two captures, both opposing rooks. Verify terminal count includes terminal move.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000463",
+    "original_text": "Chess, but it’s No Knight November. All four knights must die before anything else.",
+    "evaluation_text": "Chess, but it’s No Knight November. All four knights must die before anything else.",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),KNIGHT)),LT(COUNT_EVENTS(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),4))),AT_END(GTE(COUNT_EVENTS(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),4)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Across both players, four knight captures must occur before any other capture. Assumes original four knights are intended; promotions could change the identity of knights captured. Review semantic adequacy and COUNT_EVENTS.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000470",
+    "original_text": "Chess, but everyone lives on the edge. Both players can only give checks on the edges of the board.",
+    "evaluation_text": "Chess, but everyone lives on the edge. Both players can only give checks on the edges of the board.",
+    "grammar": "CHALLENGE(FORBID(AND(CHECK(T),NOT(OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),H),EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Both players give check only on a move ending on a board edge.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000471",
+    "original_text": "Chess, but your king must reach the other side of the board before you win.",
+    "evaluation_text": "Chess, but your king must reach the other side of the board before you win.",
+    "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),EQ(RANK(TO(T)),8)),AND(EQ(MOD(TURN_NUMBER(T),2),0),EQ(RANK(TO(T)),1)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "King reaches far back rank at some point. Verify global ply parity.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [
+        "checkpoint:compositional_qwen_epoch_5:DS000009#training",
+        "checkpoint:corrective_qwen_epoch_3#training",
+        "checkpoint:flan_t5_base_epoch_20:DS000009#training",
+        "checkpoint:original_qwen_epoch_5:DS000009#training",
+        "registry:DS000009:train#training"
+      ],
+      "training_structural_overlap": [
+        "checkpoint:compositional_qwen_epoch_5:DS000009#training",
+        "checkpoint:corrective_qwen_epoch_3#training",
+        "checkpoint:flan_t5_base_epoch_20:DS000009#training",
+        "checkpoint:original_qwen_epoch_5:DS000009#training",
+        "registry:DS000009:train#training"
+      ],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000478",
+    "original_text": "Chess, but all your pieces, not pawns, are extreme introverts. If they get within one square of an enemy piece, not pawn, the game ends.",
+    "evaluation_text": "Chess, but all your pieces, not pawns, are extreme introverts. If they get within one square of an enemy piece, not pawn, the game ends.",
+    "grammar": "CHALLENGE(FORBID(EXISTS(m,MANS(SELF,PIECE),EXISTS(n,MANS(OPP,PIECE),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Both players’ moves can cause neighboring surviving non-pawns; kings included by PIECE.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000479",
+    "original_text": "Chess, but you must force the opponent’s king onto your side of the board before checkmating them.",
+    "evaluation_text": "Chess, but you must force the opponent’s king onto your side of the board before checkmating them.",
+    "grammar": "CHALLENGE(ACHIEVE(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),KING),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),GTE(RANK(TO(T)),5)),AND(EQ(MOD(TURN_NUMBER(T),2),0),LTE(RANK(TO(T)),4))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Opponent king reaches SELF’s half at least once; when OPP moves White, SELF is Black and vice versa. Verify global ply parity.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000481",
+    "original_text": "Chess, but you must capture exactly eight enemy pieces.",
+    "evaluation_text": "Chess, but you must capture exactly eight enemy pieces.",
+    "grammar": "CHALLENGE(AT_END(EQ(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),PAWN))))),8)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Exactly eight non-pawn captures; source explicitly contrasts eight with seven starting capturable non-pawns, so promoted pieces count. Verify terminal history.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000482",
+    "original_text": "Chess, but captures can only happen on even-numbered turns.",
+    "evaluation_text": "Chess, but captures can only happen on even-numbered turns.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NEQ(MOD(PLAYER_TURN_NUMBER(T),2),0)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Default: SELF’s even personal moves. Wording lacks explicit actor; confirm against source before admitting.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000484",
+    "original_text": "Chess, but Black can only capture on odd-numbered moves, and White can only capture on even-numbered moves.",
+    "evaluation_text": "Chess, but Black can only capture on odd-numbered moves, and White can only capture on even-numbered moves.",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),NEQ(MOD(PLAYER_TURN_NUMBER(T),2),0)),AND(EQ(MOD(TURN_NUMBER(T),2),0),NEQ(MOD(PLAYER_TURN_NUMBER(T),2),1))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Absolute White/Black and own move-number parity (not global ply parity for the capture timing). Verify indexing.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000485",
+    "original_text": "Chess, but you must alternate moving left, straight, and right, in that exact order.",
+    "evaluation_text": "Chess, but you must alternate moving left, straight, and right, in that exact order.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(EQ(MOD(PLAYER_TURN_NUMBER(T),3),1),GTE(DELTA_FILE(T),0)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),3),2),NEQ(DELTA_FILE(T),0)),AND(EQ(MOD(PLAYER_TURN_NUMBER(T),3),0),LTE(DELTA_FILE(T),0))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "First own move left (negative delta), then straight (zero), then right (positive), repeated. Source confirms first move left.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000489",
+    "original_text": "Chess, but your king hates children. Starting on move three, he cannot be next to minor pieces.",
+    "evaluation_text": "Chess, but your king hates children. Starting on move three, he cannot be next to minor pieces.",
+    "grammar": "CHALLENGE(FORBID(AND(OR(AND(EQ(ACTOR(T),SELF),GTE(PLAYER_TURN_NUMBER(T),3)),AND(EQ(ACTOR(T),OPP),DEFINED(PREVIOUS_TURN(T,SELF)),GTE(PLAYER_TURN_NUMBER(PREVIOUS_TURN(T,SELF)),3))),EXISTS(m,MANS(SELF,KING),OR(EXISTS(n,MANS(SELF,MINOR),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1)),EXISTS(n,MANS(OPP,MINOR),LTE(DISTANCE(SQUARE(m),SQUARE(n)),1)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "From SELF’s third move onward, king cannot be adjacent to either side’s bishops or knights. Includes opponent’s moves; confirm timing of activation and both-side scope.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000491",
+    "original_text": "Chess, but the church is late on its payments. A bishop must give a check every five moves.",
+    "evaluation_text": "Chess, but the church is late on its payments. A bishop must give a check every five moves.",
+    "grammar": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),BISHOP),CHECK(T)))))",
+    "review_decision": "revised",
+    "review_note": "User approved at least one bishop check per complete block of five personal moves. Ten global plies, SELF-gated.",
+    "prior_review_note": "Every fifth personal move must be a bishop check. If source means at least one per five-move block instead, change to EACH_BLOCK(10,ACHIEVE(...)).",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000493",
+    "original_text": "Chess, but it’s a furry convention. No knights may die, and you must finish with at least five horseys on the board.",
+    "evaluation_text": "Chess, but it’s a furry convention. No knights may die, and you must finish with at least five horseys on the board.",
+    "grammar": "CHALLENGE(FORBID(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT))),AT_END(GTE(ADD(COUNT_MANS(SELF,KNIGHT),COUNT_MANS(OPP,KNIGHT)),5)))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "No knight capture by either player, at least five knights in total at victory (promotion).",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000496",
+    "original_text": "Chess, but you must alternate between moving pawns and pieces.",
+    "evaluation_text": "Chess, but you must alternate between moving pawns and pieces.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,SELF)),OR(AND(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PAWN)),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),NEQ(TYPE(MAN(PREVIOUS_TURN(T,SELF))),PAWN)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Alternate pawn and non-pawn moves; either may be first. Verify",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000499",
+    "original_text": "Chess, but yours is longer. Every move must cover at least as much distance as your opponent’s last move.",
+    "evaluation_text": "Chess, but yours is longer. Every move must cover at least as much distance as your opponent’s last move.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),LT(DISTANCE(FROM(T),TO(T)),DISTANCE(FROM(PREVIOUS_TURN(T,OPP)),TO(PREVIOUS_TURN(T,OPP))))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "White’s first move has no opposing predecessor and is exempt.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000502",
+    "original_text": "Chess, but your pieces and pawns are racist. They will only capture targets on a different-colored square.",
+    "evaluation_text": "Chess, but your pieces and pawns are racist. They will only capture targets on a different-colored square.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EN_PASSANT(T)),EQ(COLOR(FROM(T)),COLOR(TO(T)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Capture target’s original square differs in color from mover’s origin. En passant captures an adjacent pawn on the same rank, hence its actual capture target is always opposite color.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000514",
+    "original_text": "Chess, but you can only move pieces, not pawns, to squares of the opposite color.",
+    "evaluation_text": "Chess, but you can only move pieces, not pawns, to squares of the opposite color.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),EQ(COLOR(FROM(T)),COLOR(TO(T)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000517",
+    "original_text": "Chess, but you're a sniper. Your pieces can only capture targets at least two squares away.",
+    "evaluation_text": "Chess, but you're a sniper. Your pieces can only capture targets at least two squares away.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),CAPTURE(T),LT(DISTANCE(FROM(T),TO(T)),2)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000522",
+    "original_text": "Chess, but it's a black market. Every five moves you must purchase—capture—a piece, not pawn, on a dark square.",
+    "evaluation_text": "Chess, but it's a black market. Every five moves you must purchase—capture—a piece, not pawn, on a dark square.",
+    "grammar": "CHALLENGE(EACH_BLOCK(10,ACHIEVE(AND(EQ(ACTOR(T),SELF),CAPTURE(T),NOT(EQ(CAPTURED_TYPE(T),PAWN)),EQ(COLOR(TO(T)),DARK)))))",
+    "review_decision": "revised",
+    "review_note": "User accepted either interpretation; chose the same five-personal-move block convention as CH000491.",
+    "prior_review_note": "Every fifth own move must capture a non-pawn on a dark square (a1 is dark). If requirement is once per five-move block rather than exactly each fifth, change to EACH_BLOCK.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000527",
+    "original_text": "Chess, but the bridge collapsed on ranks four and five, and ranks three and six are flooded. Pieces cannot move to ranks four or five, and pawns cannot move to ranks three or six.",
+    "evaluation_text": "Chess, but the bridge collapsed on ranks four and five, and ranks three and six are flooded. Pieces cannot move to ranks four or five, and pawns cannot move to ranks three or six.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),OR(AND(NOT(EQ(TYPE(MAN(T)),PAWN)),OR(EQ(RANK(TO(T)),4),EQ(RANK(TO(T)),5))),AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(RANK(TO(T)),3),EQ(RANK(TO(T)),6)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000532",
+    "original_text": "Chess, but once a piece crosses the center line, it cannot return.",
+    "evaluation_text": "Chess, but once a piece crosses the center line, it cannot return.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),OR(AND(EQ(MOD(TURN_NUMBER(T),2),1),GTE(RANK(FROM(T)),5),LTE(RANK(TO(T)),4)),AND(EQ(MOD(TURN_NUMBER(T),2),0),LTE(RANK(FROM(T)),4),GTE(RANK(TO(T)),5)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Non-pawns only; once on opponent half, cannot move back to own half. Crossing is actor-relative. Verify ply parity.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000537",
+    "original_text": "Chess, but your queen can only move closer to the enemy king, and your king can only move closer to the enemy queen.",
+    "evaluation_text": "Chess, but your queen can only move closer to the enemy king, and your king can only move closer to the enemy queen.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),QUEEN),EXISTS(m,MANS(OPP,KING),GTE(DISTANCE(TO(T),SQUARE(m)),DISTANCE(FROM(T),SQUARE(m))))))),FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),KING),NOT(AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN))),NOT(EXISTS(m,MANS(OPP,QUEEN),LT(DISTANCE(TO(T),SQUARE(m)),DISTANCE(FROM(T),SQUARE(m)))))))))",
+    "review_decision": "accepted",
+    "review_note": "User confirmed king cannot move without surviving opponent queen, except a move that captures one.",
+    "prior_review_note": "Queen moves closer to the opposing king; king moves closer to an opposing queen, with capturing a queen inherently moving closer to it. If promoted enemy queens exist, interpret as approaching at least one. Verify whether queen absence disables king moves.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000538",
+    "original_text": "Chess, but you're no coward. Every move must bring your piece or pawn closer to the enemy king.",
+    "evaluation_text": "Chess, but you're no coward. Every move must bring your piece or pawn closer to the enemy king.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),EXISTS(m,MANS(OPP,KING),GTE(DISTANCE(TO(T),SQUARE(m)),DISTANCE(FROM(T),SQUARE(m)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Each own move strictly reduces the moving chessman’s distance to enemy king; enemy king’s square is unchanged during a SELF move.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000540",
+    "original_text": "Chess, but it's an RPG. You start at level one, level up with every capture, and your pieces cannot move farther than your level.",
+    "evaluation_text": "Chess, but it's an RPG. You start at level one, level up with every capture, and your pieces cannot move farther than your level.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(NOT(EQ(TYPE(MAN(T)),PAWN)),OR(AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T))))),AND(NOT(CAPTURE(T)),GT(DISTANCE(FROM(T),TO(T)),ADD(1,COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),CAPTURE(T)))))))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Level = 1 + earlier own captures; non-pawn moves cannot exceed level BEFORE moving, so a capture cannot pay for its own distance. This formula assumes COUNT_EVENTS includes current move; verify actual evaluator.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000543",
+    "original_text": "Chess, but you can only move pieces and pawns from anywhere to an edge, or from an edge to anywhere.",
+    "evaluation_text": "Chess, but you can only move pieces and pawns from anywhere to an edge, or from an edge to anywhere.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),NOT(OR(OR(EQ(FILE(FROM(T)),A),EQ(FILE(FROM(T)),H),EQ(RANK(FROM(T)),1),EQ(RANK(FROM(T)),8)),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),H),EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000544",
+    "original_text": "Chess, but your pieces are melee brawlers. Every capture must be to an adjacent square.",
+    "evaluation_text": "Chess, but your pieces are melee brawlers. Every capture must be to an adjacent square.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),GT(DISTANCE(FROM(T),TO(T)),1)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "All own captures, including pawn captures; Chebyshev distance.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [
+        "registry:DS000007:train#training",
+        "registry:DS000008:train#training"
+      ],
+      "training_structural_overlap": [
+        "registry:DS000007:train#training",
+        "registry:DS000008:train#training"
+      ],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000548",
+    "original_text": "Chess, but Alexandra and Hikaru are getting married. Your rooks must be on adjacent squares.",
+    "evaluation_text": "Chess, but Alexandra and Hikaru are getting married. Your rooks must be on adjacent squares.",
+    "grammar": "CHALLENGE(ACHIEVE(EXISTS(m,MANS(SELF,ROOK),EXISTS(n,MANS(SELF,ROOK),EQ(DISTANCE(SQUARE(m),SQUARE(n)),1)))))",
+    "review_decision": "accepted",
+    "review_note": "User confirmed adjacency at some point, rather than terminal adjacency.",
+    "prior_review_note": "Treat pairing as an achievement at some point (rooks start nonadjacent). Confirm source does not require adjacency at victory or afterward, and that at least two original rooks are intended.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000552",
+    "original_text": "Chess, but you can only make a single pawn move during the entire game.",
+    "evaluation_text": "Chess, but you can only make a single pawn move during the entire game.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(EQ(TYPE(MAN(T)),PAWN),GT(COUNT_EVENTS(AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),PAWN))),1)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "At most one pawn move. Verify COUNT_EVENTS includes current move; if source means exactly one, add a separate achievement. Review before admission.",
+    "prior_review_priority": "confirm interpretation/runtime",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000553",
+    "original_text": "Chess, but you have bad reflexes. You cannot capture the last piece or pawn your opponent moved.",
+    "evaluation_text": "Chess, but you have bad reflexes. You cannot capture the last piece or pawn your opponent moved.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),DEFINED(PREVIOUS_TURN(T,OPP)),OR(EN_PASSANT(T),EQ(TO(T),TO(PREVIOUS_TURN(T,OPP))))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Cannot capture the piece just moved by OPP; en passant always captures the last-moved enemy pawn. Castling: MAN(T) represents king, not rook.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000555",
+    "original_text": "Chess, but you're highly responsive to prayers. Whenever your opponent moves a bishop, you must move your king. You cannot capture their bishops.",
+    "evaluation_text": "Chess, but you're highly responsive to prayers. Whenever your opponent moves a bishop, you must move your king. You cannot capture their bishops.",
+    "grammar": "CHALLENGE(WHEN(AND(EQ(ACTOR(T),OPP),EQ(TYPE(MAN(T)),BISHOP)),AND(EQ(ACTOR(T),SELF),EQ(TYPE(MAN(T)),KING))),FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [
+        "archive:artifacts/nlp/.archive/flan-combined-v1/train.json#training",
+        "archive:artifacts/nlp/.archive/flan-viewer-pairs-v1/train.json#training",
+        "archive:artifacts/nlp/.archive/flan-viewer-pairs-v2/train.json#training",
+        "archive:artifacts/nlp/.archive/flan-viewer-pairs-v3/train.json#training",
+        "registry:DS000001:train#training",
+        "registry:DS000002:fallback",
+        "registry:DS000004:train#training",
+        "registry:DS000005:train#training",
+        "registry:DS000006:train#training",
+        "registry:DS000007:validation",
+        "registry:DS000008:train#training"
+      ],
+      "training_structural_overlap": [
+        "archive:artifacts/nlp/.archive/flan-combined-v1/train.json#training",
+        "archive:artifacts/nlp/.archive/flan-viewer-pairs-v1/train.json#training",
+        "archive:artifacts/nlp/.archive/flan-viewer-pairs-v2/train.json#training",
+        "archive:artifacts/nlp/.archive/flan-viewer-pairs-v3/train.json#training",
+        "registry:DS000001:train#training",
+        "registry:DS000002:fallback",
+        "registry:DS000004:train#training",
+        "registry:DS000005:train#training",
+        "registry:DS000006:train#training",
+        "registry:DS000007:validation",
+        "registry:DS000008:train#training"
+      ],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000557",
+    "original_text": "Chess, but you cannot check the enemy king or capture anything for the first fifteen moves.",
+    "evaluation_text": "Chess, but you cannot check the enemy king or capture anything for the first fifteen moves.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(LTE(PLAYER_TURN_NUMBER(T),15),OR(CAPTURE(T),CHECK(T))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000575",
+    "original_text": "Chess, but your opponent keeps spilling glue. You cannot move pieces or pawns adjacent to the piece your opponent just moved.",
+    "evaluation_text": "Chess, but your opponent keeps spilling glue. You cannot move pieces or pawns adjacent to the piece your opponent just moved.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),LTE(DISTANCE(FROM(T),TO(PREVIOUS_TURN(T,OPP))),1)))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Pre-move adjacency to previous opposing mover’s destination; first White move exempt.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000579",
+    "original_text": "Chess, but you're always a little slower than your opponent. Move a shorter distance than their last move, or an equal distance if they moved one square.",
+    "evaluation_text": "Chess, but you're always a little slower than your opponent. Move a shorter distance than their last move, or an equal distance if they moved one square.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(DEFINED(PREVIOUS_TURN(T,OPP)),OR(AND(EQ(DISTANCE(FROM(PREVIOUS_TURN(T,OPP)),TO(PREVIOUS_TURN(T,OPP))),1),GT(DISTANCE(FROM(T),TO(T)),1)),AND(GT(DISTANCE(FROM(PREVIOUS_TURN(T,OPP)),TO(PREVIOUS_TURN(T,OPP))),1),GTE(DISTANCE(FROM(T),TO(T)),DISTANCE(FROM(PREVIOUS_TURN(T,OPP)),TO(PREVIOUS_TURN(T,OPP))))))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "Distance strictly shorter except when opponent moved one square; first White move exempt.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000582",
+    "original_text": "Chess, but you're a 100-rated player. You can only capture with the woman, and if she is captured, the video ends.",
+    "evaluation_text": "Chess, but you're a 100-rated player. You can only capture with the woman, and if she is captured, you lose.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),NOT(EQ(TYPE(MAN(T)),QUEEN))))),FORBID(AND(EQ(ACTOR(T),OPP),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+    "review_decision": "revise_wording",
+    "review_note": "Analogous to user-approved CH000361 wording change; preserve original source wording and register reviewed test variant; rerun overlap check.",
+    "prior_review_note": "",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  },
+  {
+    "challenge_id": "CH000593",
+    "original_text": "Chess, but only your king can capture anywhere. Your other pieces can capture only on the board edges, and your pawns cannot capture on the edges.",
+    "evaluation_text": "Chess, but only your king can capture anywhere. Your other pieces can capture only on the board edges, and your pawns cannot capture on the edges.",
+    "grammar": "CHALLENGE(FORBID(AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),OR(AND(EQ(TYPE(MAN(T)),PAWN),OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),H),EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8))),AND(NOT(OR(EQ(TYPE(MAN(T)),PAWN),EQ(TYPE(MAN(T)),KING))),NOT(OR(EQ(FILE(TO(T)),A),EQ(FILE(TO(T)),H),EQ(RANK(TO(T)),1),EQ(RANK(TO(T)),8)))))))))",
+    "review_decision": "accepted_as_proposed",
+    "review_note": "",
+    "prior_review_note": "King captures anywhere, other non-pawns only when landing on edge, pawn cannot capture on edge. En passant target cannot be on edge in standard chess.",
+    "prior_review_priority": "ordinary review",
+    "overlap_audit": {
+      "exact_wording_overlap": [],
+      "exact_target_overlap": [],
+      "structural_overlap": [],
+      "training_structural_overlap": [],
+      "challenge_ancestry_overlap": [],
+      "grammar_valid": true,
+      "eligible_exact": true
+    }
+  }
+]

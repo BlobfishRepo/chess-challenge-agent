@@ -157,3 +157,26 @@ def build_annotation_review_export(snapshot: RegistrySnapshot) -> dict[str, Any]
         },
         "roots": root_records,
     }
+
+
+def build_approval_template(snapshot: RegistrySnapshot, annotation_ids: list[str]) -> dict[str, Any]:
+    """Create hash-bound rows while leaving the human decision fields blank."""
+    variants = {row["text_variant_id"]: row for row in snapshot.text_variants}
+    annotations = {row["annotation_id"]: row for row in snapshot.annotations}
+    rows = []
+    for annotation_id in dict.fromkeys(annotation_ids):
+        annotation = annotations.get(annotation_id)
+        if annotation is None: raise ValueError(f"Unknown annotation: {annotation_id}")
+        if annotation.get("annotation_state") == "superseded": raise ValueError(f"Superseded annotation: {annotation_id}")
+        if annotation.get("status") != "translated" or not annotation.get("grammar"):
+            raise ValueError(f"Approval template requires a translated annotation: {annotation_id}")
+        validate_challenge(parse_challenge(annotation["grammar"]))
+        variant = variants[annotation["text_variant_id"]]
+        rows.append({"approval_id": None, "annotation_id": annotation_id, "reviewer": None,
+                     "approved_at": None, "text_sha256": text_hash(variant["text"]),
+                     "grammar_sha256": text_hash(annotation["grammar"]),
+                     "review_context": {"challenge_id": annotation["challenge_id"],
+                                        "text": variant["text"], "grammar": annotation["grammar"]}})
+    return {"schema": "annotation-approval-template-v1", "count": len(rows),
+            "instructions": "After human semantic review, fill approval_id, reviewer, and timezone-aware approved_at. Approval remains atomic.",
+            "approvals": rows}

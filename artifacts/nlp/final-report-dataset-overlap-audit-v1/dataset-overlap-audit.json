@@ -1,0 +1,553 @@
+{
+  "schema": "final-report-dataset-overlap-audit-v1",
+  "created_at_utc": "2026-12-20T17:56:07.383156+00:00",
+  "scope": {
+    "datasets": [
+      "DS000008",
+      "DS000009",
+      "DS000010",
+      "DS000011",
+      "DS000012",
+      "DS000013",
+      "DS000014",
+      "DS000015",
+      "DS000016",
+      "DS000017",
+      "DS000018"
+    ],
+    "report_datasets": [
+      "DS000008",
+      "DS000009",
+      "DS000010",
+      "DS000011",
+      "DS000014",
+      "DS000015",
+      "DS000016",
+      "DS000017",
+      "DS000018"
+    ],
+    "canonical_identity": "grammar_identity; parameter-abstract structure is not overlap",
+    "core_policy": "DS000008 train+validation reclassified as 60-example NLP semantic validation; registry test ten retired",
+    "projection_policy": "DS000012 and DS000013 reported as subsets of DS000011 validation"
+  },
+  "dataset_statistics": [
+    {
+      "dataset_id": "DS000008",
+      "name": "Core",
+      "nl_examples": 70,
+      "distinct_canonical_targets": 70,
+      "distinct_normalized_wordings": 70,
+      "report_addition": true,
+      "subset_note": null
+    },
+    {
+      "dataset_id": "DS000009",
+      "name": "Generic Core",
+      "nl_examples": 666,
+      "distinct_canonical_targets": 310,
+      "distinct_normalized_wordings": 666,
+      "report_addition": true,
+      "subset_note": null
+    },
+    {
+      "dataset_id": "DS000010",
+      "name": "Expanded Synthesis",
+      "nl_examples": 1144,
+      "distinct_canonical_targets": 454,
+      "distinct_normalized_wordings": 1144,
+      "report_addition": true,
+      "subset_note": null
+    },
+    {
+      "dataset_id": "DS000011",
+      "name": "Compositional Synthesis",
+      "nl_examples": 5241,
+      "distinct_canonical_targets": 1747,
+      "distinct_normalized_wordings": 5241,
+      "report_addition": true,
+      "subset_note": null
+    },
+    {
+      "dataset_id": "DS000012",
+      "name": "Compositional Synthesis — Familiar Structures",
+      "nl_examples": 393,
+      "distinct_canonical_targets": 131,
+      "distinct_normalized_wordings": 393,
+      "report_addition": false,
+      "subset_note": "Projection of DS000011 validation; not an independent addition"
+    },
+    {
+      "dataset_id": "DS000013",
+      "name": "Compositional Synthesis — Held-out Structures",
+      "nl_examples": 384,
+      "distinct_canonical_targets": 128,
+      "distinct_normalized_wordings": 384,
+      "report_addition": false,
+      "subset_note": "Projection of DS000011 validation; not an independent addition"
+    },
+    {
+      "dataset_id": "DS000014",
+      "name": "Targeted Refinement",
+      "nl_examples": 231,
+      "distinct_canonical_targets": 77,
+      "distinct_normalized_wordings": 231,
+      "report_addition": true,
+      "subset_note": null
+    },
+    {
+      "dataset_id": "DS000015",
+      "name": "Expanded Final Natural",
+      "nl_examples": 65,
+      "distinct_canonical_targets": 65,
+      "distinct_normalized_wordings": 65,
+      "report_addition": true,
+      "subset_note": null
+    },
+    {
+      "dataset_id": "DS000016",
+      "name": "Expanded Final Synthetic Familiar",
+      "nl_examples": 94,
+      "distinct_canonical_targets": 94,
+      "distinct_normalized_wordings": 94,
+      "report_addition": true,
+      "subset_note": null
+    },
+    {
+      "dataset_id": "DS000017",
+      "name": "Expanded Final Synthetic Held-out",
+      "nl_examples": 92,
+      "distinct_canonical_targets": 92,
+      "distinct_normalized_wordings": 92,
+      "report_addition": true,
+      "subset_note": null
+    },
+    {
+      "dataset_id": "DS000018",
+      "name": "Expanded Final Synthetic Held-out Temporal Supplement",
+      "nl_examples": 36,
+      "distinct_canonical_targets": 36,
+      "distinct_normalized_wordings": 36,
+      "report_addition": true,
+      "subset_note": null
+    }
+  ],
+  "partition_statistics": [
+    {
+      "dataset_id": "DS000008",
+      "name": "Core",
+      "partition": "test",
+      "nl_examples": 10,
+      "distinct_canonical_targets": 10,
+      "distinct_normalized_wordings": 10,
+      "intentional_within_partition_reuse": 0
+    },
+    {
+      "dataset_id": "DS000008",
+      "name": "Core",
+      "partition": "train",
+      "nl_examples": 50,
+      "distinct_canonical_targets": 50,
+      "distinct_normalized_wordings": 50,
+      "intentional_within_partition_reuse": 0
+    },
+    {
+      "dataset_id": "DS000008",
+      "name": "Core",
+      "partition": "validation",
+      "nl_examples": 10,
+      "distinct_canonical_targets": 10,
+      "distinct_normalized_wordings": 10,
+      "intentional_within_partition_reuse": 0
+    },
+    {
+      "dataset_id": "DS000009",
+      "name": "Generic Core",
+      "partition": "train",
+      "nl_examples": 599,
+      "distinct_canonical_targets": 291,
+      "distinct_normalized_wordings": 599,
+      "intentional_within_partition_reuse": 308
+    },
+    {
+      "dataset_id": "DS000009",
+      "name": "Generic Core",
+      "partition": "validation",
+      "nl_examples": 67,
+      "distinct_canonical_targets": 19,
+      "distinct_normalized_wordings": 67,
+      "intentional_within_partition_reuse": 48
+    },
+    {
+      "dataset_id": "DS000010",
+      "name": "Expanded Synthesis",
+      "partition": "train",
+      "nl_examples": 1030,
+      "distinct_canonical_targets": 416,
+      "distinct_normalized_wordings": 1030,
+      "intentional_within_partition_reuse": 614
+    },
+    {
+      "dataset_id": "DS000010",
+      "name": "Expanded Synthesis",
+      "partition": "validation",
+      "nl_examples": 114,
+      "distinct_canonical_targets": 38,
+      "distinct_normalized_wordings": 114,
+      "intentional_within_partition_reuse": 76
+    },
+    {
+      "dataset_id": "DS000011",
+      "name": "Compositional Synthesis",
+      "partition": "train",
+      "nl_examples": 4464,
+      "distinct_canonical_targets": 1488,
+      "distinct_normalized_wordings": 4464,
+      "intentional_within_partition_reuse": 2976
+    },
+    {
+      "dataset_id": "DS000011",
+      "name": "Compositional Synthesis",
+      "partition": "validation",
+      "nl_examples": 777,
+      "distinct_canonical_targets": 259,
+      "distinct_normalized_wordings": 777,
+      "intentional_within_partition_reuse": 518
+    },
+    {
+      "dataset_id": "DS000012",
+      "name": "Compositional Synthesis — Familiar Structures",
+      "partition": "evaluation",
+      "nl_examples": 393,
+      "distinct_canonical_targets": 131,
+      "distinct_normalized_wordings": 393,
+      "intentional_within_partition_reuse": 262
+    },
+    {
+      "dataset_id": "DS000013",
+      "name": "Compositional Synthesis — Held-out Structures",
+      "partition": "evaluation",
+      "nl_examples": 384,
+      "distinct_canonical_targets": 128,
+      "distinct_normalized_wordings": 384,
+      "intentional_within_partition_reuse": 256
+    },
+    {
+      "dataset_id": "DS000014",
+      "name": "Targeted Refinement",
+      "partition": "train",
+      "nl_examples": 231,
+      "distinct_canonical_targets": 77,
+      "distinct_normalized_wordings": 231,
+      "intentional_within_partition_reuse": 154
+    },
+    {
+      "dataset_id": "DS000015",
+      "name": "Expanded Final Natural",
+      "partition": "evaluation",
+      "nl_examples": 65,
+      "distinct_canonical_targets": 65,
+      "distinct_normalized_wordings": 65,
+      "intentional_within_partition_reuse": 0
+    },
+    {
+      "dataset_id": "DS000016",
+      "name": "Expanded Final Synthetic Familiar",
+      "partition": "evaluation",
+      "nl_examples": 94,
+      "distinct_canonical_targets": 94,
+      "distinct_normalized_wordings": 94,
+      "intentional_within_partition_reuse": 0
+    },
+    {
+      "dataset_id": "DS000017",
+      "name": "Expanded Final Synthetic Held-out",
+      "partition": "evaluation",
+      "nl_examples": 92,
+      "distinct_canonical_targets": 92,
+      "distinct_normalized_wordings": 92,
+      "intentional_within_partition_reuse": 0
+    },
+    {
+      "dataset_id": "DS000018",
+      "name": "Expanded Final Synthetic Held-out Temporal Supplement",
+      "partition": "evaluation",
+      "nl_examples": 36,
+      "distinct_canonical_targets": 36,
+      "distinct_normalized_wordings": 36,
+      "intentional_within_partition_reuse": 0
+    }
+  ],
+  "exact_target_overlaps": [
+    {
+      "left_dataset_id": "DS000011",
+      "left_partition": "train",
+      "right_dataset_id": "DS000014",
+      "right_partition": "train",
+      "shared_canonical_targets": 12
+    },
+    {
+      "left_dataset_id": "DS000011",
+      "left_partition": "validation",
+      "right_dataset_id": "DS000012",
+      "right_partition": "evaluation",
+      "shared_canonical_targets": 131
+    },
+    {
+      "left_dataset_id": "DS000011",
+      "left_partition": "validation",
+      "right_dataset_id": "DS000013",
+      "right_partition": "evaluation",
+      "shared_canonical_targets": 128
+    }
+  ],
+  "ds000014_reused_targets": {
+    "count": 12,
+    "targets": [
+      {
+        "canonical_target": "('WITHIN(l:12,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:BISHOP)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:12,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:QUEEN)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(12,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:4,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:PAWN)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(4,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:6,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:BISHOP)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:6,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:KNIGHT)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),KNIGHT)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:6,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:PAWN)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:6,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:QUEEN)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:6,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:ROOK)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(6,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:8,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:BISHOP)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),BISHOP)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:8,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:PAWN)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),PAWN)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:8,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:QUEEN)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),QUEEN)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      },
+      {
+        "canonical_target": "('WITHIN(l:8,AND(AND(CAPTURE(s:T),EQ(CAPTURED_TYPE(s:T),s:ROOK)),EQ(ACTOR(s:T),s:SELF)))',)",
+        "representative_grammar": "CHALLENGE(WITHIN(8,AND(EQ(ACTOR(T),SELF),AND(CAPTURE(T),EQ(CAPTURED_TYPE(T),ROOK)))))",
+        "earlier_training_locations": [
+          {
+            "dataset_id": "DS000011",
+            "partition": "train"
+          }
+        ]
+      }
+    ]
+  },
+  "nlp_role_partitions": {
+    "training": [
+      {
+        "dataset_id": "DS000009",
+        "partition": "train"
+      },
+      {
+        "dataset_id": "DS000010",
+        "partition": "train"
+      },
+      {
+        "dataset_id": "DS000011",
+        "partition": "train"
+      },
+      {
+        "dataset_id": "DS000014",
+        "partition": "train"
+      }
+    ],
+    "validation": [
+      {
+        "dataset_id": "DS000008",
+        "partition": "train"
+      },
+      {
+        "dataset_id": "DS000008",
+        "partition": "validation"
+      },
+      {
+        "dataset_id": "DS000009",
+        "partition": "validation"
+      },
+      {
+        "dataset_id": "DS000010",
+        "partition": "validation"
+      },
+      {
+        "dataset_id": "DS000011",
+        "partition": "validation"
+      }
+    ],
+    "final_test": [
+      {
+        "dataset_id": "DS000015",
+        "partition": "evaluation"
+      },
+      {
+        "dataset_id": "DS000016",
+        "partition": "evaluation"
+      },
+      {
+        "dataset_id": "DS000017",
+        "partition": "evaluation"
+      },
+      {
+        "dataset_id": "DS000018",
+        "partition": "evaluation"
+      }
+    ],
+    "retired_historical_test": [
+      {
+        "dataset_id": "DS000008",
+        "partition": "test"
+      }
+    ]
+  },
+  "cross_role_overlap": [
+    {
+      "left_role": "training",
+      "right_role": "validation",
+      "shared_canonical_targets": 0,
+      "shared_normalized_wordings": 0
+    },
+    {
+      "left_role": "training",
+      "right_role": "final_test",
+      "shared_canonical_targets": 0,
+      "shared_normalized_wordings": 0
+    },
+    {
+      "left_role": "training",
+      "right_role": "retired_historical_test",
+      "shared_canonical_targets": 0,
+      "shared_normalized_wordings": 0
+    },
+    {
+      "left_role": "validation",
+      "right_role": "final_test",
+      "shared_canonical_targets": 0,
+      "shared_normalized_wordings": 0
+    },
+    {
+      "left_role": "validation",
+      "right_role": "retired_historical_test",
+      "shared_canonical_targets": 0,
+      "shared_normalized_wordings": 0
+    },
+    {
+      "left_role": "final_test",
+      "right_role": "retired_historical_test",
+      "shared_canonical_targets": 0,
+      "shared_normalized_wordings": 0
+    }
+  ],
+  "reported_totals": {
+    "grammar_target_memberships": 2935,
+    "globally_unique_grammar_targets": 2923,
+    "duplicate_memberships_due_to_cross_dataset_overlap": 12,
+    "training_examples": 6324,
+    "validation_examples": 1018,
+    "final_test_examples": 287,
+    "retired_historical_test_examples": 10,
+    "claims": {
+      "grammar_target_memberships": 2935,
+      "training_examples": 6324,
+      "validation_examples": 1018,
+      "final_test_examples": 287
+    },
+    "claims_confirmed": {
+      "grammar_target_memberships": true,
+      "training_examples": true,
+      "validation_examples": true,
+      "final_test_examples": true
+    }
+  }
+}

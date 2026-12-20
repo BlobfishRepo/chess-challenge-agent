@@ -1,0 +1,163 @@
+{
+  "schema": "temporal-supplement-evaluation-results-v1",
+  "dataset_composition": {
+    "dataset_id": "DS000018",
+    "targets": 36,
+    "primary_operators": {
+      "BEFORE": 4,
+      "EACH_BLOCK": 4,
+      "SEQUENCE": 8,
+      "WHEN": 4,
+      "WITHIN": 8,
+      "WITHIN_AFTER": 8
+    },
+    "identity_changes": 5,
+    "color_specific_reviewed": [
+      "temporal-held-out-024"
+    ]
+  },
+  "supplementary_results": [
+    {
+      "dataset_id": "DS000018",
+      "population": "synthetic_held_out_temporal_supplement",
+      "model": "compositional_qwen_epoch_5",
+      "examples": 36,
+      "static_valid": 35,
+      "static_valid_rate": 0.9722222222222222,
+      "executable": 35,
+      "executable_rate": 0.9722222222222222,
+      "canonical_match": 5,
+      "canonical_match_rate": 0.1388888888888889,
+      "latency_seconds": {
+        "total": 605.2799454999622,
+        "mean": 16.813331819443395
+      }
+    },
+    {
+      "dataset_id": "DS000018",
+      "population": "synthetic_held_out_temporal_supplement",
+      "model": "corrective_qwen_epoch_3",
+      "examples": 36,
+      "static_valid": 36,
+      "static_valid_rate": 1.0,
+      "executable": 36,
+      "executable_rate": 1.0,
+      "canonical_match": 8,
+      "canonical_match_rate": 0.2222222222222222,
+      "latency_seconds": {
+        "total": 245.30487260012887,
+        "mean": 6.814024238892468
+      }
+    },
+    {
+      "dataset_id": "DS000018",
+      "population": "synthetic_held_out_temporal_supplement",
+      "model": "flan_t5_base_epoch_20",
+      "examples": 36,
+      "static_valid": 36,
+      "static_valid_rate": 1.0,
+      "executable": 36,
+      "executable_rate": 1.0,
+      "canonical_match": 0,
+      "canonical_match_rate": 0.0,
+      "latency_seconds": {
+        "total": 79.11172920046374,
+        "mean": 2.197548033346215
+      }
+    },
+    {
+      "dataset_id": "DS000018",
+      "population": "synthetic_held_out_temporal_supplement",
+      "model": "original_qwen_epoch_5",
+      "examples": 36,
+      "static_valid": 36,
+      "static_valid_rate": 1.0,
+      "executable": 36,
+      "executable_rate": 1.0,
+      "canonical_match": 0,
+      "canonical_match_rate": 0.0,
+      "latency_seconds": {
+        "total": 301.2431355002336,
+        "mean": 8.36786487500649
+      }
+    }
+  ],
+  "combined_held_out_results": [
+    {
+      "dataset_ids": [
+        "DS000017",
+        "DS000018"
+      ],
+      "population": "synthetic_held_out_combined",
+      "model": "compositional_qwen_epoch_5",
+      "examples": 128,
+      "static_valid": 127,
+      "static_valid_rate": 0.9921875,
+      "executable": 127,
+      "executable_rate": 0.9921875,
+      "canonical_match": 76,
+      "canonical_match_rate": 0.59375,
+      "latency_seconds": {
+        "total": 1041.2182389004156,
+        "mean": 8.134517491409497
+      }
+    },
+    {
+      "dataset_ids": [
+        "DS000017",
+        "DS000018"
+      ],
+      "population": "synthetic_held_out_combined",
+      "model": "corrective_qwen_epoch_3",
+      "examples": 128,
+      "static_valid": 128,
+      "static_valid_rate": 1.0,
+      "executable": 128,
+      "executable_rate": 1.0,
+      "canonical_match": 67,
+      "canonical_match_rate": 0.5234375,
+      "latency_seconds": {
+        "total": 674.8971875004936,
+        "mean": 5.272634277347606
+      }
+    },
+    {
+      "dataset_ids": [
+        "DS000017",
+        "DS000018"
+      ],
+      "population": "synthetic_held_out_combined",
+      "model": "flan_t5_base_epoch_20",
+      "examples": 128,
+      "static_valid": 127,
+      "static_valid_rate": 0.9921875,
+      "executable": 126,
+      "executable_rate": 0.984375,
+      "canonical_match": 0,
+      "canonical_match_rate": 0.0,
+      "latency_seconds": {
+        "total": 234.65816920006182,
+        "mean": 1.833266946875483
+      }
+    },
+    {
+      "dataset_ids": [
+        "DS000017",
+        "DS000018"
+      ],
+      "population": "synthetic_held_out_combined",
+      "model": "original_qwen_epoch_5",
+      "examples": 128,
+      "static_valid": 127,
+      "static_valid_rate": 0.9921875,
+      "executable": 126,
+      "executable_rate": 0.984375,
+      "canonical_match": 0,
+      "canonical_match_rate": 0.0,
+      "latency_seconds": {
+        "total": 799.257149000885,
+        "mean": 6.244196476569414
+      }
+    }
+  ]
+}
